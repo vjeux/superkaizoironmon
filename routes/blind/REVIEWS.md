@@ -39,6 +39,8 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 20. **Houndoom → Slowking — second Forest trainer.** [Tape](coach-20.route) · [choices](coach-20.txt) · [review](what-if-20.tsv). Extrasensory and sand finished Goldeen despite paralysis. The checkpoint score was 15,708. After passing two Charmander and a lower-level Slowking, Houndoom committed to level-eight Slowking without seeing stats. The third throw worked. Slowking had 35 Special Attack and Dragon Claw, beat Rick and defeated Doug's Tropius, but sustained a burn. Potion did not prevent Muk from finishing the run. The controller wrongly treated Tail Glow, Curse and Dragon Dance as unavailable in the Forest. The old singleton menu is recorded as forced; the rule did not force that limitation. Add early setup to the model, reflect its persistence within the same trainer, and account for player accuracy drops. Test it offline without replaying a different choice on this cartridge.
 
+21. **Lileep — lab loss.** [Tape](coach-21.route) · [choices](coach-21.txt) · [review](what-if-21.tsv). Frustration took 35 columns after the faster Barboach missed Thunder. Dragon Rage knocked out Lileep before a second attack. Magic Coat has positive priority but cannot stop a damage move. Correct the prompt to distinguish a priority attack from a fast status move. No evidence to change the chosen attack.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.

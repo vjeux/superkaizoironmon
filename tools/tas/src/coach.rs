@@ -290,6 +290,22 @@ fn slowking_menu_has_setup_only_where_permitted() {
         [11, 14]
     ));
 }
+fn priority_hit(m: &Move) -> bool {
+    m.priority > 0 && m.power > 0
+}
+#[test]
+fn magic_coat_cannot_finish_a_faster_opponent() {
+    let mut m = Move {
+        id: 277,
+        priority: 4,
+        ..Default::default()
+    };
+    assert!(!priority_hit(&m));
+    m.id = 98;
+    m.priority = 1;
+    m.power = 40;
+    assert!(priority_hit(&m));
+}
 fn describe(m: &Move) -> String {
     format!(
         "{} power={} acc={} type={} prio={}{}",
@@ -467,7 +483,7 @@ impl Play {
                 if ok { "" } else { " unavailable" }
             )?;
             if ok {
-                priority |= m.priority > 0;
+                priority |= priority_hit(m);
                 if matches!(m.id, 13 | 76 | 91 | 130 | 143 | 340) {
                     writeln!(
                         info,
@@ -485,7 +501,7 @@ impl Play {
                 if priority {
                     "check whether priority can prevent a lethal reply."
                 } else {
-                    "no positive-priority move offered; account for a hit before acting."
+                    "no positive-priority attack offered; account for a hit before acting."
                 }
             )?;
         }
