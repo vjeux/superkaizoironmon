@@ -235,6 +235,10 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 118. **Pewter loss — Rust review.** [Tape](coach-118.route) · [choices](coach-118.txt) · [review](what-if-118.tsv). 8 trainer wins, 61 decisions, 30 own and 37 opposing move announcements. Last opposing move: MUD-SLAP. Escape failures: 11. Rejected: 0. Compare spending medicine against repeat pressure. Close: 15; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
 
+119. **lab loss — Rust review.** [Tape](coach-119.route) · [choices](coach-119.txt) · [review](what-if-119.tsv). 0 trainer wins, 2 decisions, 1 own and 2 opposing move announcements. Last opposing move: ANCIENTPOWER. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 1; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 2. Policy held fixed.
+
+120. **Gyarados — technical lock after wild Block, not a faint.** [Tape](coach-120.route) · [choices](coach-120.txt) · [review](what-if-120.tsv). The first learned scout decision favored searching. Committed to Exeggutor L8, which used Block during four failed throws. The controller repeated Run 394 times without advancing a turn. Keeping the entire prefix, it threw the fifth ball, then used Hyper Potion, Potion and X Speed. The wild moves shown were Comet Punch, Block, BubbleBeam and Screech. No attack against the wild, no switch, no remaining ball or usable item, and Gyarados still alive. Recognize confirmed Block during capture. Use the reserved ball rather than loop on Run. Investigate purchasing extra balls before scouting. The worksheet keeps every commitment; repeated refusals are one incident.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.
