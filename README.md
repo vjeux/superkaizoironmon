@@ -21,6 +21,19 @@ Omit `872857 2` to watch from the start at 1×. `prove` verifies the randomized 
 
 See [verification notes](VERIFICATION.md) for what is and is not checked, the frame convention, how to inspect a turn without running the whole tape, and how to generate a shorter prefix.
 
+## Record a video with game audio
+
+Unlike `watch`, `capture` records the core's stereo output. It plays the same unbranched controller tape from power-on, checks every published WRAM checkpoint, audits the finish and confirms the recorded frame count. Use a fresh private directory outside the checkout and a full FFmpeg/FFprobe build with `libx264rgb`, `libx264`, H.264 4:4:4 decoding and AAC. The master is native 240×160 lossless RGB video plus raw 32,768 Hz stereo PCM. The command below scales each pixel to an 8×8 block and muxes the sound for playback without changing the frame rate or aspect ratio.
+
+```text
+target/release/skim capture BUILD/mgba_libretro.so PRIVATE/run/game.gba routes/26281796.route routes/26281796.checks PRIVATE/master
+ffmpeg -n -nostdin -v error -threads 4 -i PRIVATE/master/native.mp4 -f s16le -ar 32768 -ac 2 -i PRIVATE/master/audio.s16le -filter_threads 4 -vf scale=1920:1280:flags=neighbor:out_range=tv:out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_trc bt709 -color_primaries bt709 -color_range tv -c:v libx264 -preset veryfast -crf 17 -threads 32 -g 240 -video_track_timescale 262144 -vsync 0 -c:a aac -ar 48000 -b:a 160k -movflags +faststart -fs 12884901888 PRIVATE/run.mp4
+ffprobe -v error -show_entries stream=codec_name,avg_frame_rate,width,height,pix_fmt,color_range,duration,nb_frames,sample_rate -of compact PRIVATE/run.mp4
+target/release/chapters routes/26281796.tsv
+```
+
+`capture` requires 48 GiB free at start and caps the native video at 16 GiB. The optional final argument is a frame limit for testing; only a full capture requires the Hall of Fame and emits `events.tsv`. Keep `verified.txt` as a completion marker. Check the final MP4 for **882,221 video frames**, `262144/4389` fps, TV-range YUV420p, and 48 kHz audio. The `chapters` command converts observed map and battle markers to timestamps with a one-second lead-in.
+
 ## From the lab to the League
 
 `routes/parcel.route` is the first 21,684 frames. It sets Fast/Off/Set, talks to Mom, picks the middle ball, wins the lab battle, learns Crabhammer and delivers the parcel. Lapras's Poké Doll is removed in the lab before leaving. The older exploratory opening at a0e5f72 left this inert item attached and is superseded. Expected final work-RAM SHA-256: `54fd517a2208420dce238bedc4a76e3793050801c3fce24f111b9cdd10cf3652`. `opening.route` is a cross-seed timing experiment, not the selected run.

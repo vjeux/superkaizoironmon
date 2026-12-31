@@ -44,6 +44,7 @@ static LIVE: AtomicBool = AtomicBool::new(false);
 thread_local! {
     static FORMAT: Cell<u32> = const {Cell::new(0)};
     static SCREEN: Cell<(*const u8,usize)> = const {Cell::new((ptr::null(),0))};
+    static SOUND: std::cell::RefCell<Option<Vec<i16>>> = const {std::cell::RefCell::new(None)};
     static KEYS: Cell<u16> = const { Cell::new(0) };
     static RAM: Cell<[*const u8;2]> = const {Cell::new([ptr::null();2])};
 }
@@ -90,7 +91,16 @@ extern "C" fn video(p: *const c_void, w: u32, h: u32, pitch: usize) {
         SCREEN.set((p.cast(), pitch))
     }
 }
-extern "C" fn audio(_: *const i16, n: usize) -> usize {
+extern "C" fn audio(samples: *const i16, n: usize) -> usize {
+    // mGBA passes interleaved stereo frames. Copy before returning, when
+    // recording only: libretro owns the callback's buffer.
+    if !samples.is_null() && n <= 16_384 {
+        SOUND.with_borrow_mut(|dst| {
+            if let Some(buf) = dst {
+                buf.extend_from_slice(unsafe { slice::from_raw_parts(samples, 2 * n) });
+            }
+        });
+    }
     n
 }
 
@@ -121,6 +131,7 @@ impl Drop for Core {
             (self.deinit)();
         }
         SCREEN.set((ptr::null(), 0));
+        SOUND.set(None);
         RAM.set([ptr::null(); 2]);
     }
 }
@@ -247,7 +258,20 @@ impl Core {
         }
         Ok((format, width, p, pitch))
     }
-    fn pixels(&self, out: &mut impl std::io::Write) -> Result<()> {
+    pub fn record_audio(&mut self) {
+        SOUND.set(Some(Vec::with_capacity(2048)));
+    }
+    pub fn drain_audio(&self, pcm: &mut Vec<u8>) {
+        SOUND.with_borrow_mut(|dst| {
+            if let Some(buf) = dst {
+                pcm.extend(buf.drain(..).flat_map(i16::to_le_bytes));
+            }
+        });
+    }
+    pub fn video_format(&self) -> Result<&'static str> {
+        Ok(self.screen()?.0)
+    }
+    pub fn pixels(&self, out: &mut impl std::io::Write) -> Result<()> {
         let (_, width, p, pitch) = self.screen()?;
         for y in 0..160 {
             // Read visible pixels only, between calls to the pinned core.

@@ -1,5 +1,6 @@
 mod audit;
 mod battle;
+mod capture;
 mod core;
 #[cfg(test)]
 mod fixtures;
@@ -49,6 +50,7 @@ fn probe() -> Vec<u8> {
 }
 
 const USAGE: &str = "skim commands:
+  capture CORE ROM ROUTE REFERENCE_CHECKS OUTPUT_DIR [FRAMES]
   watch CORE ROM ROUTE [FIRST_FRAME SPEED]
   prove CORE ROM ROUTE OUT_PREFIX [REFERENCE_CHECKS]
   build CORE ROM ROUTE OUT.movie
@@ -159,6 +161,12 @@ fn run() -> Result<()> {
     let args: Vec<_> = env::args().skip(1).collect();
     let a: Vec<_> = args.iter().map(String::as_str).collect();
     match &a[..] {
+        ["capture", so, rom, route, checks, out] => {
+            capture::capture(so, rom, route, checks, out, END)
+        }
+        ["capture", so, rom, route, checks, out, n] => {
+            capture::capture(so, rom, route, checks, out, n.parse()?)
+        }
         ["watch", so, rom, route, opts @ ..] => {
             let (from, speed) = match *opts {
                 [] => (0, 1),
