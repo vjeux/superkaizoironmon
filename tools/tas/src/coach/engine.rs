@@ -30,6 +30,43 @@ impl Reply {
         last.start.map(|n| n.saturating_sub(last.end.unwrap_or(hp)))
     }
 }
+fn recharge_due(announced: bool, direct: Option<u32>, missed: bool, lines: &str) -> bool {
+    announced
+        && direct.is_some_and(|n| n > 0)
+        && !missed
+        && !lines.contains("MUST RECHARGE")
+        && !lines.contains("DUG A HOLE")
+        && !lines.contains(" SENT OUT ")
+}
+#[test]
+fn beam_after_potion_uses_post_heal_window() {
+    let mut reply = Reply::default();
+    let beam = "FOE CHARMELEON USED HYPER BEAM!\nA CRITICAL HIT!";
+    reply.move_start(true, 34);
+    let hit = reply.loss(3);
+    assert_eq!(hit, Some(31));
+    assert!(recharge_due(true, hit, false, beam));
+    assert!(!recharge_due(
+        true,
+        reply.loss(3),
+        false,
+        "FOE CHARMELEON MUST RECHARGE!"
+    ));
+    // A heal can hide an entire hit in the net HP delta: 14 -> 34 -> 24.
+    reply.move_start(true, 34);
+    assert!(recharge_due(true, reply.loss(24), false, beam));
+    reply.move_start(true, 34);
+    reply.residual(34);
+    assert!(!recharge_due(true, reply.loss(30), false, beam));
+    assert!(!recharge_due(true, Some(10), true, beam));
+    assert!(!recharge_due(
+        true,
+        Some(10),
+        false,
+        "TRAINER SENT OUT SEADRA!"
+    ));
+    assert!(!recharge_due(false, Some(10), false, "FOE USED BITE!"));
+}
 #[test]
 fn recoil_is_not_part_of_the_enemy_hit() {
     let mut h = Reply::default();
@@ -417,17 +454,16 @@ impl Intel {
         {
             self.tempo = first;
         }
-        self.recharge = recharging_move
-            && notes.previous.is_some_and(|prev| u32::from(prev.4) > v.hp)
-            && !lines.contains("MUST RECHARGE")
-            && !foe_missed
-            && !lines.contains("DUG A HOLE");
         let before = notes.incoming;
         notes.observe(v);
         self.last_loss = self
             .observed
             .loss(v.hp)
             .filter(|_| !lines.contains(" SENT OUT "));
+        // Potion use deliberately clears notes.previous: there is no attack
+        // whose bar change we should learn. It does NOT erase an opponent's
+        // hit after the heal. Use the reply window, not net turn HP.
+        self.recharge = recharge_due(recharging_move, self.last_loss, foe_missed, lines);
         if let Some(loss) = self.last_loss {
             let estimated = if crit { loss.div_ceil(2) } else { loss };
             if estimated > 0 && estimated >= before {

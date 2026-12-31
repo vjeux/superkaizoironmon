@@ -73,15 +73,11 @@ pub(crate) fn safari_choice(
 }
 pub fn battle_event(text: &str, hp: u32) {
     if !text.starts_with("FOE ")
-        && (text.contains("IS HURT BY POISON") || text.contains("IS HURT BY ITS BURN"))
+        && (text.contains("IS HURT BY POISON")
+            || text.contains("IS HURT BY ITS BURN")
+            || text.contains("IS BUFFETED BY")
+            || text.contains("HURT ITSELF"))
     {
-        SEAT.with_borrow_mut(|s| {
-            if let Some(s) = s {
-                s.intel.observed.residual(hp);
-            }
-        });
-    }
-    if !text.starts_with("FOE ") && text.contains("HURT ITSELF") {
         SEAT.with_borrow_mut(|s| {
             if let Some(s) = s {
                 s.intel.observed.residual(hp);

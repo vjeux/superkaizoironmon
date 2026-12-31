@@ -28,6 +28,7 @@ struct Lead {
     // A synthetic stress condition: each foe has one Oran Berry. Both
     // variants heal; only the challenger uses the announced recovery.
     berry_observation: Option<bool>,
+    past_camper: bool,
 }
 impl Lead {
     fn new(g: &mut Dice, t: &Tables, s: &Species, level: u32) -> Self {
@@ -46,6 +47,7 @@ impl Lead {
             shift: false,
             fresh_heal: false,
             berry_observation: None,
+            past_camper: false,
         }
     }
     fn grow(&mut self, n: u32) {
@@ -68,6 +70,7 @@ impl Lead {
         let mut stages = player::setup::Stages::default();
         for (j, &level) in levels.iter().enumerate() {
             if levels == GYM && j == 2 {
+                self.past_camper = true;
                 side = self.actor;
                 recharge = false;
             }
@@ -544,6 +547,81 @@ pub(super) fn opening(t: &Tables, n: u64, budget: usize, offset: u64, mode: &str
             "{name} first={} through={} with-potion={} gains={} losses={}",
             s.first, s.wins, s.med, s.better, s.worse
         )
+    }
+    Ok(())
+}
+/// Compare predictors on the locked Pewter window, not isolated first hits.
+/// Keep the runner, medicine, opponent selection rule and indexed dice fixed.
+/// No leader setup. Pressure and Smart may both use earlier observed replies.
+pub(super) fn gym_probe(t: &Tables, n: u64, budget: usize, offset: u64, shift: bool) -> Result<()> {
+    if !(192..=12288).contains(&budget) || offset.checked_add(n).is_none() {
+        return Err("bad Pewter probe range".into());
+    }
+    let workers = thread::available_parallelism()
+        .map_or(1, |n| n.get())
+        .min(76) as u64;
+    let mut totals = [Score::default(); 4];
+    let now = std::time::Instant::now();
+    thread::scope(|s| {
+        let jobs = (0..workers)
+            .map(|i| {
+                s.spawn(move || {
+                    let mut scores = [Score::default(); 4];
+                    for at in (i..n).step_by(workers as usize) {
+                        let key = offset + at;
+                        let mut g = Dice(key);
+                        let mut species = g.draw(&t.species);
+                        while !species.eligible() || bst(species) < 420 {
+                            species = g.draw(&t.species);
+                        }
+                        let level = 18 + g.get(3);
+                        let mut runner = Lead::new(&mut g, t, species, level);
+                        runner.med = g.get(2) == 1;
+                        runner.smart_bench = true;
+                        runner.shift = shift;
+                        let idx = 2 * usize::from(runner.med);
+                        let eval = |mut p: Lead| {
+                            // A fresh send-out at the boundary but *not* a heal.
+                            let survived = p.block(t, GYM, key ^ 0xa2c9fb, budget, false);
+                            ResultRow {
+                                survived,
+                                med: p.med,
+                                first: p.past_camper,
+                            }
+                        };
+                        let old = eval(runner.clone());
+                        runner.smart_plan = true;
+                        let new = eval(runner);
+                        scores[idx].add(old, old);
+                        scores[idx + 1].add(new, old);
+                    }
+                    scores
+                })
+            })
+            .collect::<Vec<_>>();
+        for job in jobs {
+            for (dst, src) in totals.iter_mut().zip(job.join().unwrap()) {
+                dst.merge(src);
+            }
+        }
+    });
+    assert_eq!(totals[0].total + totals[2].total, n as u32);
+    println!(
+        "Pewter planner probe n={n} budget={budget} offset={offset} shift={shift} elapsed={:?}",
+        now.elapsed()
+    );
+    for (i, s) in totals.into_iter().enumerate() {
+        println!(
+            "potion={} smart={} trials={} camper={} gym={} with-potion={} gains={} losses={}",
+            i / 2,
+            i % 2,
+            s.total,
+            s.first,
+            s.wins,
+            s.med,
+            s.better,
+            s.worse
+        );
     }
     Ok(())
 }

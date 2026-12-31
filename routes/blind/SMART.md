@@ -28,6 +28,12 @@ After game 151, `skim berry-save STOCK.gba 48000 12288 1045528000` and `berry-sh
 
 The main evaluator improved lab wins 5,994 → 6,487 (547 gains, 54 losses) and two-trainer Forest clears 3,560 → 3,796 (378 gains, 142 losses), including 1,914 → 2,041 with medicine left. The alternate selector gave 6,577 → 7,095 lab wins and 4,075 → 4,331 Forest clears, with 2,117 → 2,260 carrying medicine. Keep the recovery guard. This measures sensitivity to a known measurement error, not prevalence: real opponents do **not** all have Oran Berries. The runs share draws; do not add the sample sizes. The scenarios here do not exercise the separate recoil and residual text guards.
 
+## Locked Pewter comparison
+
+`skim pewter-smart STOCK.gba 48000 12288 1095082000` and `pewter-shift` isolate the same four-move predictor from the first Forest fights, this time with level 18–20, 420+ BST synthetic runners, four attacks, and no setup. The camper's two foes and Brock's six form one locked block, carrying HP, PP and the remaining Potion across the trainer boundary but resetting recharge and stat changes. Half the scenarios start without a Potion. Both variants face the same hypothetical opponent parties and dice. Neither can inspect those parties. This simple simulator has no berries, move learning, full status dynamics or exact XP in this probe.
+
+**Keep pressure prediction in Pewter.** With the Smart-style selector the pressure model cleared 1,579 blocks against 1,538 for the challenger (186 gained, 227 lost); with the shifted selector it was 1,854 against 1,803 (188 gained, 239 lost). With a Potion remaining, the counts fell from 440 to 416 and 485 to 453 respectively. The direction is unfavorable in both no-Potion and Potion bands. This is not a claim that the actual AI lacks the Smart flags, or a reason to undo the separately tested Forest change.
+
 ## Paired pressure vs Smart tests
 
 At offset 519857000, the model-based evaluator measured 4,469 → 4,483 lab wins (176 gains, 162 losses) and 2,470 → 2,558 Forest clears (449 gains, 361 losses). With Potion left: 348 → 326. Under the different evaluator: 4,881 → 4,882 in the lab (189 gains, 188 losses) and 2,803 → 2,831 through the Forest (442 gains, 414 losses). With Potion: 370 → 343. These are 24,000 pairs **per band**. The lab gain is too small to distinguish from noise. Neither test with unrestricted healing demonstrates improved resource retention.
