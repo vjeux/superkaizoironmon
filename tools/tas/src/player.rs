@@ -106,6 +106,23 @@ pub fn has_offense(v: &View) -> bool {
                     && accuracy(m, v.mine.ability) >= 75)
     })
 }
+#[test]
+fn conversion_two_replaces_the_last_revealed_type() {
+    let mut n = Notes::default();
+    n.record("FOE SPINDA USED CONVERSION 2!");
+    n.record("BUT IT FAILED!");
+    assert_eq!(n.transformed_type, None);
+    n.record("FOE SPINDA TRANSFORMED INTO THE POISON TYPE!");
+    assert_eq!(n.transformed_type, Some(3));
+    n.previous = Some((1, 8, 1, 32, 18));
+    n.no_progress[2] = 2;
+    n.record("FOE SPINDA TRANSFORMED INTO THE ROCK TYPE! ");
+    assert_eq!(n.transformed_type, Some(5));
+    assert!(n.previous.is_none());
+    assert_eq!(n.no_progress[2], 0);
+    n.record("TRAINER SENT OUT SPINDA!");
+    assert_eq!(n.transformed_type, None);
+}
 fn offensive(m: &Move) -> bool {
     offensive_at(m, m.power)
 }
@@ -378,7 +395,7 @@ impl Notes {
         {
             self.poison = true
         }
-        if line.contains("COLOR CHANGE MADE IT THE ") {
+        if line.contains("COLOR CHANGE MADE IT THE ") || line.contains(" TRANSFORMED INTO THE ") {
             let types = [
                 "NORMAL", "FIGHTING", "FLYING", "POISON", "GROUND", "ROCK", "BUG", "GHOST",
                 "STEEL", "???", "FIRE", "WATER", "GRASS", "ELECTRIC", "PSYCHIC", "ICE", "DRAGON",
@@ -386,8 +403,11 @@ impl Notes {
             ];
             self.transformed_type = types
                 .iter()
-                .position(|t| line.ends_with(&format!("THE {t} TYPE!")))
+                .position(|t| line.trim_end().ends_with(&format!("THE {t} TYPE!")))
                 .map(|i| i as u8);
+            self.enemy_changed();
+            self.ineffective = 0;
+            self.no_progress = [0; 18];
         }
         for (i, stat) in ["DEFENSE", "SP. DEF"].iter().enumerate() {
             if line.contains(stat) {

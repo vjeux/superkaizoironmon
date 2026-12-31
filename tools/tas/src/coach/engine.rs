@@ -55,6 +55,7 @@ pub(super) struct Intel {
     weather: Option<u8>,
     last_loss: Option<u32>,
     strongest_physical: Option<bool>,
+    ohko_risk: bool,
     pub scouts: usize,
     pub seek: bool,
     pub pp_low: bool,
@@ -67,6 +68,7 @@ pub(super) struct Intel {
     psywave: bool,
     recharge: bool,
     paralyzed: bool,
+    frozen: bool,
     tempo: Option<bool>,
     turns: u32,
     last_speed: u32,
@@ -185,12 +187,14 @@ impl Intel {
                 self.foe_aim = 0;
                 self.psywave = false;
                 self.strongest_physical = None;
+                self.ohko_risk = false;
                 physical = None;
                 self.speed_stage = 0;
                 recharging_move = false;
                 self.asleep = false;
                 self.roots = false;
                 self.paralyzed = false;
+                self.frozen = false;
                 self.tempo = None;
                 self.turns = 0;
                 self.rejected.clear();
@@ -217,6 +221,12 @@ impl Intel {
                 }
                 if l.contains("WOKE UP") || l.contains(" USED ") && !l.contains("SLEEP TALK") {
                     self.asleep = false
+                }
+                if l.contains("FROZEN SOLID") || l.contains("WAS FROZEN") {
+                    self.frozen = true;
+                }
+                if l.contains("THAWED") || l.contains(" USED ") {
+                    self.frozen = false;
                 }
                 if l.contains("IS PARALYZED") || l.contains("WAS PARALYZED") {
                     self.paralyzed = true;
@@ -250,6 +260,16 @@ impl Intel {
                     .find(|m| m.name == name);
                 let prio = announced.as_ref().map(|m| m.priority);
                 if foe {
+                    self.ohko_risk |= announced.as_ref().is_some_and(|m| {
+                        matches!(m.id, 12 | 32 | 90 | 329)
+                            && v.mine.ability != 5
+                            && v.level >= v.mine.level
+                            && !(m.id == 90 && v.mine.ability == 26)
+                            && v.mine
+                                .types
+                                .iter()
+                                .all(|&x| r.chart[m.kind as usize][x as usize] > 0)
+                    });
                     physical = announced
                         .filter(|m| m.power > 0 && !matches!(m.id, 237 | 311))
                         .map(|m| m.kind <= 8);
@@ -349,9 +369,11 @@ impl Intel {
             seen_faster: self.tempo,
             asleep: self.asleep,
             foe_paralyzed: self.paralyzed,
+            foe_frozen: self.frozen,
             recharge: self.recharge,
             stages: self.stages,
             reserves: self.reserves,
+            ohko_risk: self.ohko_risk,
             can_setup: self.setup_allowed,
             evasion: (self.evasion - self.aim).clamp(-6, 6),
             accuracy_drop: self.foe_aim.min(0).unsigned_abs(),

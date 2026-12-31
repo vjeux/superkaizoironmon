@@ -41,6 +41,12 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 21. **Lileep — lab loss.** [Tape](coach-21.route) · [choices](coach-21.txt) · [review](what-if-21.tsv). Frustration took 35 columns after the faster Barboach missed Thunder. Dragon Rage knocked out Lileep before a second attack. Magic Coat has positive priority but cannot stop a damage move. Correct the prompt to distinguish a priority attack from a fast status move. No evidence to change the chosen attack.
 
+22. **Barboach — lab loss.** [Tape](coach-22.route) · [choices](coach-22.txt) · [review](what-if-22.tsv). Acid Armor reached the Defense cap, but could not protect against the Horn Drills that missed. Conversion 2 changed Spinda to Poison and later to Rock. The model carried forward damage that Wing Attack had done before Rock resisted it. Recognize both announcements, clear prior hit estimates, include Sludge poisoning and penalize prolonged exposure to known one-hit moves.
+
+23. **Togepi — lab loss.** [Tape](coach-23.route) · [choices](coach-23.txt) · [review](what-if-23.tsv). Kecleon hit first with Hydro Pump, but Togepi survived to use Facade. Contact triggered Poison Point and the poison tick ended the run. All four options made contact. Quick Attack would give priority, not remove that risk. The compact postgame summary now retains contact-ability and residual-damage messages as well as move announcements.
+
+24. **Cascoon — lab loss.** [Tape](coach-24.route) · [choices](coach-24.txt) · [review](what-if-24.tsv). Togepi attacked first. Four Rock Blast strikes took 22 columns. Sludge Bomb ended it before the second Rock Blast. The opening attack had a credible high roll but the search underpriced Spark and Ice Punch. Include their ability to deny future replies; compare quartered Speed, not automatic precedence, after paralysis.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.

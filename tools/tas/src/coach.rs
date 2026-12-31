@@ -420,7 +420,15 @@ impl Play {
             v.foe.name,
             v.level,
             v.pixels,
-            v.foe.types,
+            self.straight
+                .as_ref()
+                .unwrap()
+                .blind
+                .as_ref()
+                .unwrap()
+                .notes
+                .transformed_type
+                .map_or(v.foe.types, |t| [t, t]),
             v.foe.base.iter().map(|&x| x as u32).sum::<u32>()
         );
         let prior = SEAT.with_borrow_mut(|s| {

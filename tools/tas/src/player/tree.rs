@@ -45,6 +45,7 @@ pub struct Context {
     pub stages: Stages,
     pub reserves: u8,
     pub can_setup: bool,
+    pub ohko_risk: bool,
     pub last_physical: Option<bool>,
     pub full_restore: bool,
     pub immobilized: bool,
@@ -63,6 +64,7 @@ pub struct Context {
     pub burn: bool,
     pub paralyzed: bool,
     pub foe_paralyzed: bool,
+    pub foe_frozen: bool,
     pub seen_faster: Option<bool>,
 }
 #[derive(Debug)]
@@ -82,6 +84,7 @@ struct Position {
     cured: bool,
     asleep: bool,
     paralyzed: bool,
+    frozen: bool,
     weak: u8,
     smoke: u8,
     drop: [u8; 2],
@@ -210,6 +213,60 @@ fn supported(m: &Move) -> bool {
                 | 319
                 | 321
         )
+}
+fn spark_and_ice(p: &mut Position, id: usize, user: u8, target: Actor, sun: bool, roll: u32) {
+    if p.poison || p.asleep || p.paralyzed || p.frozen || target.ability == 19 {
+        return;
+    }
+    let grace = if user == 32 { 2 } else { 1 };
+    let chance = match id {
+        34 | 87 | 122 | 209 | 225 | 340 => 30,
+        9 | 84 | 85 => 10,
+        192 => 100,
+        _ => 0,
+    };
+    if target.ability != 7 && roll < chance * grace {
+        p.paralyzed = true;
+    }
+    if matches!(id, 8 | 58 | 59 | 181)
+        && !sun
+        && !target.types.contains(&15)
+        && target.ability != 40
+        && roll < 10 * grace
+    {
+        p.frozen = true;
+    }
+}
+#[test]
+fn denied_turns_are_conditional() {
+    let mut foe = Actor {
+        stats: [20; 6],
+        level: 8,
+        types: [0; 2],
+        ability: 0,
+    };
+    for (id, ability, expected) in [
+        (209, 0, 30),
+        (209, 32, 60),
+        (8, 0, 10),
+        (85, 0, 10),
+        (350, 0, 0),
+    ] {
+        let mut hits = 0;
+        for roll in 0..100 {
+            let mut p = Position::default();
+            spark_and_ice(&mut p, id, ability, foe, false, roll);
+            hits += u32::from(p.paralyzed || p.frozen);
+        }
+        assert_eq!(hits, expected);
+    }
+    foe.ability = 19;
+    let mut p = Position::default();
+    spark_and_ice(&mut p, 209, 0, foe, false, 0);
+    assert!(!p.paralyzed);
+    foe.ability = 0;
+    spark_and_ice(&mut p, 8, 0, foe, true, 0);
+    assert!(!p.frozen);
 }
 fn strikes(id: usize, roll: u32) -> u32 {
     match id {
@@ -351,6 +408,7 @@ fn observation(p: Position, w: World, max: u32) -> u64 {
     for x in [
         p.asleep,
         p.paralyzed,
+        p.frozen,
         p.confused,
         p.poison,
         p.used,
@@ -413,9 +471,9 @@ impl Tree<'_> {
                 || p.stages.apply(m.id).is_some_and(|s| s == p.stages)
                 || (m.id == 252 && (p.elapsed != 0 || !self.ctx.first_turn))
                 || (m.id == 138 && !p.asleep)
-                || (sleep(m.id) && (p.asleep || p.paralyzed || p.poison))
+                || (sleep(m.id) && (p.asleep || p.paralyzed || p.poison || p.frozen))
                 || (matches!(m.id, 78 | 86 | 137 | 77 | 92 | 261)
-                    && (p.asleep || p.paralyzed || p.poison))
+                    && (p.asleep || p.paralyzed || p.poison || p.frozen))
                 || (matches!(m.id, 48 | 109) && p.confused)
                 || (matches!(m.id, 113 | 115) && p.screen != 0)
                 || (p.elapsed > 0 && !effective(m) && p.elapsed > 4)
@@ -496,8 +554,25 @@ impl Tree<'_> {
                 return;
             }
         }
+        if p.frozen {
+            if !r.at(t, 46).is_multiple_of(5) {
+                return;
+            }
+            p.frozen = false;
+        }
+        if p.paralyzed && r.at(t, 5).is_multiple_of(4) {
+            return;
+        }
+        // Stress a *revealed* OHKO move on some replies. The frequency is
+        // a sensitivity assumption; do not treat defense as protection.
+        if self.ctx.ohko_risk && r.at(t, 62).is_multiple_of(3) {
+            if r.at(t, 63) % 100 < 30 + self.v.level.saturating_sub(self.v.mine.level) {
+                p.hp = 0;
+            }
+            return;
+        }
         let adjusted = reply_accuracy(w.reply_acc, self.ctx.accuracy_drop.saturating_add(p.smoke));
-        if (p.paralyzed && r.at(t, 5).is_multiple_of(4)) || r.at(t, 6) % 100 >= adjusted {
+        if r.at(t, 6) % 100 >= adjusted {
             return;
         }
         let crit = !matches!(self.v.mine.ability, 4 | 75) && r.at(t, 7).is_multiple_of(16);
@@ -547,14 +622,23 @@ impl Tree<'_> {
             self.reply(p, w, r, t)
         } else {
             let m = &self.v.moves[a];
-            let faster = if p.stages.0[2] != self.ctx.stages.0[2] || p.cured && self.ctx.paralyzed {
-                let speed = p.stages.scale(self.ctx.stages, 2, self.v.mine.stats[3]);
-                speed * if p.cured && self.ctx.paralyzed { 4 } else { 1 } > w.foe.stats[3]
+            let changed = p.stages.0[2] != self.ctx.stages.0[2]
+                || p.cured && self.ctx.paralyzed
+                || p.paralyzed != self.ctx.foe_paralyzed;
+            let faster = if changed || p.paralyzed && self.ctx.seen_faster.is_none() {
+                let speed = p.stages.scale(self.ctx.stages, 2, self.v.mine.stats[3])
+                    * if p.cured && self.ctx.paralyzed { 4 } else { 1 };
+                let theirs = if p.paralyzed {
+                    w.foe.stats[3] / 4
+                } else {
+                    w.foe.stats[3]
+                };
+                speed > theirs || speed == theirs && r.at(t, 47).is_multiple_of(2)
             } else {
                 w.faster
             };
-            let first = m.priority > w.selected.priority
-                || m.priority == w.selected.priority && (faster || p.paralyzed);
+            let first =
+                m.priority > w.selected.priority || m.priority == w.selected.priority && faster;
             let release = p.charged > 0;
             let hiding = matches!(m.id, 91 | 340);
             let hp_before_reply = p.hp;
@@ -736,9 +820,28 @@ impl Tree<'_> {
                         let dealt = d.min(p.enemy);
                         p.enemy -= dealt;
                         if dealt > 0 {
-                            if m.id == 87 && !p.poison && !p.asleep && r.at(t, 45) % 100 < 30 {
-                                p.paralyzed = true;
+                            if matches!(m.id, 124 | 188)
+                                && !p.poison
+                                && !p.asleep
+                                && !p.paralyzed
+                                && !p.frozen
+                                && !matches!(target.ability, 17 | 19)
+                                && !ineffective_status(92, target.types)
+                                && r.at(t, 50) % 100 < 30
+                            {
+                                p.poison = true;
                             }
+                            if m.kind == 10 {
+                                p.frozen = false;
+                            }
+                            spark_and_ice(
+                                p,
+                                m.id,
+                                me.ability,
+                                target,
+                                self.ctx.weather.unwrap_or(me.ability) == 70,
+                                r.at(t, 45) % 100,
+                            );
                             if matches!(m.id, 60 | 93 | 324) && r.at(t, 44) % 100 < 10 {
                                 p.confused = true;
                             }
@@ -862,6 +965,7 @@ impl Tree<'_> {
             asleep: self.ctx.asleep,
             poison: self.notes.poison,
             paralyzed: self.ctx.foe_paralyzed,
+            frozen: self.ctx.foe_frozen,
             ..Position::default()
         };
         let mut path = [(0u32, 0u8); HORIZON];
