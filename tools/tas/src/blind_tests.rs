@@ -82,6 +82,7 @@ fn learn_immunity_only_from_battle_text() {
     };
     let pick = crate::player::tree::search(&v, &notes, &chart, ctx, 3072).unwrap();
     assert_eq!(pick.first, 2, "{pick:?}");
+    assert!(!pick.report.contains("1:n=") && !pick.report.contains("2:n="));
     assert_eq!(
         pick.report,
         crate::player::tree::search(&v, &notes, &chart, ctx, 3072)
@@ -143,6 +144,33 @@ fn public_planner_races_heals_against_knockouts() {
         ..Default::default()
     };
     assert_eq!(search(&v, &notes, &chart, ctx, 3072).unwrap().first, 0);
+    let cure = Context {
+        mask: 32,
+        paralyzed: true,
+        ..Default::default()
+    };
+    assert_eq!(search(&v, &notes, &chart, cure, 768).unwrap().first, 5);
+    assert!(
+        search(
+            &v,
+            &notes,
+            &chart,
+            Context {
+                mask: 32,
+                ..Default::default()
+            },
+            768
+        )
+        .is_none()
+    );
+    let dual = Context {
+        mask: 49,
+        burn: true,
+        heal: 20,
+        ..Default::default()
+    };
+    let evidence = search(&v, &notes, &chart, dual, 1536).unwrap().report;
+    assert!(evidence.contains("5:n=") && evidence.contains("6:n="));
     assert_eq!(notes.race(&v, &chart, 20, DEPLOY), Some(Act::Attack(0)));
     let mut notes = Notes::default();
     notes.incoming = 32;

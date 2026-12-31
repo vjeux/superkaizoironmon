@@ -7,7 +7,40 @@ use crate::{
     rom::Rom,
 };
 #[derive(Default)]
+pub(super) struct Reply {
+    start: Option<u32>,
+    end: Option<u32>,
+}
+impl Reply {
+    pub fn move_start(&mut self, foe: bool, hp: u32) {
+        if foe {
+            self.start = Some(hp);
+            self.end = None
+        } else if self.start.is_some() {
+            self.end = Some(hp);
+        }
+    }
+    fn loss(&mut self, hp: u32) -> Option<u32> {
+        let last = std::mem::take(self);
+        last.start.map(|n| n.saturating_sub(last.end.unwrap_or(hp)))
+    }
+}
+#[test]
+fn recoil_is_not_part_of_the_enemy_hit() {
+    let mut h = Reply::default();
+    h.move_start(true, 20);
+    h.move_start(false, 12);
+    assert_eq!(h.loss(10), Some(8));
+    assert_eq!(h.loss(9), None);
+    h.move_start(false, 20);
+    h.move_start(true, 18);
+    assert_eq!(h.loss(10), Some(8));
+}
+#[derive(Default)]
 pub(super) struct Intel {
+    pub observed: Reply,
+    weather: Option<u8>,
+    last_loss: Option<u32>,
     pub scouts: usize,
     pub seek: bool,
     pub risk: bool,
@@ -17,6 +50,8 @@ pub(super) struct Intel {
     roots: bool,
     evasion: i8,
     speed_stage: i8,
+    foe_aim: i8,
+    psywave: bool,
     recharge: bool,
     paralyzed: bool,
     tempo: Option<bool>,
@@ -56,6 +91,41 @@ fn update_stage(stage: i8, l: &str) -> i8 {
         })
     .clamp(-6, 6)
 }
+fn read_weather(l: &str) -> Option<u8> {
+    if l.contains("SUNLIGHT GOT BRIGHT")
+        || l.contains("SUNLIGHT IS STRONG")
+        || l.contains("DROUGHT INTENSIFIED")
+    {
+        Some(70)
+    } else if l.contains("DRIZZLE MADE IT RAIN")
+        || l.contains("RAIN CONTINUES TO FALL")
+        || l.contains("IT STARTED TO RAIN")
+    {
+        Some(2)
+    } else if l.contains("RAIN STOPPED")
+        || l.contains("SUNLIGHT FADED")
+        || l.contains("SANDSTORM BREWED")
+        || l.contains("STARTED TO HAIL")
+    {
+        Some(0)
+    } else {
+        None
+    }
+}
+#[test]
+fn sunlight_overrides_drizzle_until_fading() {
+    let mut w = None;
+    for l in [
+        "POLITOED'S DRIZZLE MADE IT RAIN!",
+        "FOE BLAZIKEN USED SUNNY DAY!",
+        "THE SUNLIGHT GOT BRIGHT!",
+        "POLITOED USED BUBBLEBEAM!",
+    ] {
+        w = read_weather(l).or(w)
+    }
+    assert_eq!(w, Some(70));
+    assert_eq!(read_weather("THE SUNLIGHT FADED."), Some(0));
+}
 impl Intel {
     pub fn update(&mut self, lines: &str, v: &View, r: &Rom, notes: &mut Notes) {
         let mut first = None;
@@ -71,12 +141,22 @@ impl Intel {
         let mut recharging_move = false;
         let mut foe_missed = false;
         for l in lines.lines() {
+            if let Some(w) = read_weather(l) {
+                if self.weather != Some(w) {
+                    notes.enemy_changed();
+                    notes.incoming = 0;
+                }
+                self.weather = Some(w);
+            }
             if l.contains(" WOULD LIKE TO BATTLE!") {
+                self.weather = None;
                 self.reflect = false;
                 self.turns = 0;
             }
             if l.contains(" SENT OUT ") {
                 self.evasion = 0;
+                self.foe_aim = 0;
+                self.psywave = false;
                 self.speed_stage = 0;
                 recharging_move = false;
                 self.asleep = false;
@@ -113,6 +193,9 @@ impl Intel {
                     self.paralyzed = true;
                     self.tempo = None
                 }
+                if l.contains("ACCURACY") {
+                    self.foe_aim = update_stage(self.foe_aim, l);
+                }
                 if l.contains("EVASIVENESS") {
                     self.evasion = update_stage(self.evasion, l);
                 }
@@ -138,6 +221,7 @@ impl Intel {
                     .find(|m| m.name == name)
                     .map(|m| m.priority);
                 if foe {
+                    self.psywave = name == "PSYWAVE";
                     recharging_move = matches!(
                         name,
                         "FRENZY PLANT" | "BLAST BURN" | "HYDRO CANNON" | "HYPER BEAM"
@@ -170,7 +254,13 @@ impl Intel {
             && !lines.contains("DUG A HOLE");
         let before = notes.incoming;
         notes.observe(v);
-        if crit {
+        self.last_loss = self
+            .observed
+            .loss(v.hp)
+            .filter(|_| !lines.contains(" SENT OUT "));
+        if let Some(loss) = self.last_loss {
+            notes.incoming = before.max(if crit { loss.div_ceil(2) } else { loss })
+        } else if crit {
             notes.incoming = before.max(notes.incoming.div_ceil(2))
         }
         if v.lab {
@@ -208,6 +298,10 @@ impl Intel {
             .iter()
             .filter(|x| x.2 > 0)
             .max_by_key(|x| (x.2.min(v.mine.stats[0] - v.hp), std::cmp::Reverse(x.2)));
+        let cure = meds.iter().find(|x| x.2 == 0);
+        if cure.is_some() {
+            mask |= 32;
+        }
         if med.is_some() {
             mask |= 16;
         }
@@ -215,13 +309,18 @@ impl Intel {
             return None;
         }
         let ctx = Context {
+            weather: self.weather,
             mask,
+            full_restore: status != 0 && med.is_some_and(|m| m.1 == 19),
+            immobilized: status & 0x27 != 0,
             heal: med.map_or(0, |x| x.2),
             seen_faster: self.tempo,
             asleep: self.asleep,
             foe_paralyzed: self.paralyzed,
             recharge: self.recharge,
             evasion: self.evasion,
+            accuracy_drop: self.foe_aim.min(0).unsigned_abs(),
+            psywave: self.psywave,
             speed_stage: self.speed_stage,
             roots: self.roots,
             reflect: self.reflect,
@@ -235,7 +334,14 @@ impl Intel {
             if i < 4 {
                 format!("move{}", i + 1)
             } else {
-                format!("item{}", med.unwrap().0)
+                format!(
+                    "item{}",
+                    if i == 4 {
+                        med.unwrap().0
+                    } else {
+                        cure.unwrap().0
+                    }
+                )
             }
         };
         let plan = Plan {
@@ -252,13 +358,16 @@ impl Intel {
                 }
             ),
             analysis: format!(
-                "Tree: nodes={} transitions={} next-order-hint={:?} asleep={} reflect={} heal={:?} {}",
+                "Tree: nodes={} transitions={} reply-window-loss={:?} next-order-hint={:?} asleep={} reflect={} heal={:?} cure={:?} weather={:?} {}",
                 result.nodes,
                 result.transitions,
+                self.last_loss,
                 self.tempo,
                 self.asleep,
                 self.reflect,
                 med.map(|m| m.0),
+                cure.map(|m| m.0),
+                self.weather,
                 result.report
             ),
         };

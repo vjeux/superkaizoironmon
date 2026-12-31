@@ -242,7 +242,7 @@ impl Play {
                 if self.is_blind()
                     && let Some(text) = dialogue.line(&self.c)?
                 {
-                    crate::coach::event(text);
+                    crate::coach::battle_event(text, self.hp(false));
                     self.straight
                         .as_mut()
                         .unwrap()

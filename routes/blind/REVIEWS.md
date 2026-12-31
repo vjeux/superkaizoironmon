@@ -17,6 +17,16 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
    **The missing Potion was a real controller bug.** An unmodified stock replay (`skim audit-bag GAME.gba coach-09.route 36219`) shows that spending item 22 at frame 37,352 left a hole before item 13. The old reader stopped at that hole. The game compacts when the pocket opens. Read all 42 public item IDs, drop empty slots, and verify the row again in the menu. A Potion would take HP from 11 to 31 before the reply, not guarantee survival. Added the regression as well as visible evasion, speed changes and a recharge window after a damaging recharge move. No retry.
 
+10. **Abra — lab loss.** [Tape](coach-10.route) · [choices](coach-10.txt) · [review](what-if-10.tsv). SmellingSalt moved before Volt Tackle. The ten-point net loss included recoil, which the original forecast counted as enemy pressure in addition to charging for recoil. The tree preferred attacking over Berry Juice. Log our own HP when each move is announced to isolate the reply window. This still need not be pure attack damage. The second SmellingSalt hit before Abra could move. We have not established that a heal would have won.
+
+11. **Crobat — lab loss.** [Tape](coach-11.route) · [choices](coach-11.txt) · [review](what-if-11.tsv). Politoed survived the same-type Sludge Bomb and returned a fatal Hydro Pump. Bite had flinch potential but used Special Attack 7 instead of Attack 20. No evidence to switch the policy. The one-game driver now automatically compares the two replays, not independent attempts.
+
+12. **Politoed — first Forest trainer.** [Tape](coach-12.route) · [choices](coach-12.txt) · [review](what-if-12.tsv). Glare failed to prevent the lab win. In the Forest, Blaziken replaced Drizzle with Sunny Day before the first hit; BubbleBeam took only twelve columns each time. Sacred Fire plus burn beat Potion. Track public weather-change messages and reset damage assumptions. A status-only cure was offered but not yet evaluated by the tree.
+
+13. **Azurill — lab loss.** [Tape](coach-13.route) · [choices](coach-13.txt) · [review](what-if-13.tsv). Mega Punch took thirteen columns; Totodile switched from Psywave to Volt Tackle and knocked out Azurill before a second attack. Smokescreen was on the menu, not in the tree. Include accuracy drops in future estimates and avoid treating one Psywave roll as a repeatable hit.
+
+14. **Mawile — lab loss.** [Tape](coach-14.route) · [choices](coach-14.txt) · [review](what-if-14.tsv). Three Mega Kicks connected for ten columns each. Egg Bomb came before the fourth. Modeling Bone Rush as double power understated high hit counts and omitted per-strike damage. Sample the 3:3:1:1 distribution of two to five strikes with separate rolls. Testing also exposed an immune move winning through noise in the search: prune it when a damaging alternative exists. Status-only cures now compete separately from HP heals.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.

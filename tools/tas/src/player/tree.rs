@@ -9,7 +9,8 @@ use crate::{
 };
 use std::collections::HashMap;
 const BAG: usize = 4;
-const N: usize = 5;
+const CURE: usize = 5;
+const N: usize = 6;
 const HORIZON: usize = 9;
 #[derive(Clone, Copy, Default, Debug)]
 struct Edge {
@@ -37,12 +38,17 @@ struct Node {
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Context {
     pub heal: u32,
+    pub full_restore: bool,
+    pub immobilized: bool,
     pub asleep: bool,
     pub reflect: bool,
     pub roots: bool,
+    pub weather: Option<u8>,
     pub recharge: bool,
     pub evasion: i8,
     pub speed_stage: i8,
+    pub accuracy_drop: u8,
+    pub psywave: bool,
     pub poisoned: bool,
     pub first_turn: bool,
     pub mask: u8,
@@ -65,9 +71,11 @@ struct Position {
     enemy: u32,
     pp: [u8; 4],
     used: bool,
+    cured: bool,
     asleep: bool,
     paralyzed: bool,
     weak: u8,
+    smoke: u8,
     drop: [u8; 2],
     def_drop: [u8; 2],
     poison: bool,
@@ -112,7 +120,10 @@ fn supported(m: &Move) -> bool {
         || sleep(m.id)
         || matches!(
             m.id,
-            39 | 43
+            28 | 108
+                | 148
+                | 39
+                | 43
                 | 45
                 | 48
                 | 77
@@ -130,6 +141,38 @@ fn supported(m: &Move) -> bool {
                 | 319
                 | 321
         )
+}
+fn strikes(id: usize, roll: u32) -> u32 {
+    match id {
+        24 | 41 | 155 => 2,
+        3 | 4 | 31 | 42 | 131 | 140 | 154 | 198 | 292 | 331 | 333 | 350 => {
+            [2, 2, 2, 3, 3, 3, 4, 5][(roll % 8) as usize]
+        }
+        _ => 1,
+    }
+}
+#[test]
+fn bone_rush_and_fixed_pairs() {
+    assert_eq!(
+        (0..8).map(|i| strikes(198, i)).collect::<Vec<_>>(),
+        [2, 2, 2, 3, 3, 3, 4, 5]
+    );
+    assert_eq!(strikes(155, 7), 2);
+    assert_eq!(strikes(5, 7), 1);
+}
+fn reply_accuracy(base: u32, drops: u8) -> u32 {
+    base * 3 / (3 + u32::from(drops.min(6)))
+}
+#[test]
+fn smoke_stacks_but_caps() {
+    assert_eq!(reply_accuracy(100, 0), 100);
+    assert_eq!(reply_accuracy(100, 1), 75);
+    assert_eq!(reply_accuracy(100, 2), 60);
+    assert_eq!(reply_accuracy(100, 7), 33);
+    assert!(supported(&Move {
+        id: 108,
+        ..Default::default()
+    }));
 }
 fn aim(m: &Move, ability: u8, evasion: i8) -> u32 {
     if evasion == 0
@@ -161,6 +204,49 @@ fn minimize_changes_accuracy() {
     assert_eq!(aim(&m, 0, 1), 63);
     assert_eq!(aim(&m, 14, 1), 81);
     assert_eq!(aim(&m, 0, 0), 85);
+}
+// The shared calculator uses Drizzle/Drought as entry-weather defaults. Set
+// the weather on a damage-only copy for Fire and Water, retaining suppressors
+// and the actual combatants for all ability-dependent selection logic.
+fn field_damage(
+    m: &Move,
+    power: u8,
+    mut me: Actor,
+    foe: Actor,
+    chart: &Chart,
+    weather: Option<u8>,
+) -> u32 {
+    if let Some(w) = weather
+        && matches!(m.kind, 10 | 11)
+        && !matches!(me.ability, 13 | 77)
+    {
+        me.ability = w;
+    }
+    damage(m, power, me, foe, chart)
+}
+#[test]
+fn weather_changes_water_but_not_physical_attack() {
+    let me = Actor {
+        stats: [25, 20, 19, 18, 18, 13],
+        level: 7,
+        ability: 2,
+        types: [11, 11],
+    };
+    let mut foe = me;
+    foe.types = [10, 1];
+    foe.ability = 0;
+    let mut m = Move {
+        id: 61,
+        kind: 11,
+        power: 65,
+        ..Default::default()
+    };
+    let chart = [[10; 18]; 18];
+    let calc = |m: &Move, w| field_damage(m, m.power, me, foe, &chart, w);
+    assert!(calc(&m, None) > calc(&m, Some(0)));
+    assert!(calc(&m, Some(0)) > calc(&m, Some(70)));
+    m.kind = 3;
+    assert_eq!(calc(&m, None), calc(&m, Some(70)));
 }
 fn roots(hp: u32, max: u32) -> u32 {
     if hp == 0 {
@@ -198,12 +284,14 @@ fn observation(p: Position, w: World, max: u32) -> u64 {
         p.confused,
         p.poison,
         p.used,
+        p.cured,
         p.recover,
     ] {
         key = key * 2 + u64::from(x)
     }
     for x in [
         p.weak,
+        p.smoke,
         p.drop[0],
         p.drop[1],
         p.def_drop[0],
@@ -236,7 +324,15 @@ impl Tree<'_> {
             return 1 << (p.charged - 1);
         }
         let mut mask = self.ctx.mask;
-        if p.used || p.hp == self.v.mine.stats[0] || self.ctx.heal == 0 {
+        if p.cured
+            || !(self.ctx.burn || self.ctx.paralyzed || self.ctx.poisoned || self.ctx.immobilized)
+        {
+            mask &= !(1 << CURE);
+        }
+        if p.used
+            || p.hp == self.v.mine.stats[0] && (!self.ctx.full_restore || p.cured)
+            || self.ctx.heal == 0
+        {
             mask &= !(1 << BAG)
         }
         for (i, m) in self.v.moves.iter().enumerate() {
@@ -257,6 +353,9 @@ impl Tree<'_> {
     }
     fn hint(&self, p: Position, i: usize, b: u32) -> i32 {
         let max = self.v.mine.stats[0];
+        if i == CURE {
+            return if self.ctx.immobilized { 3000 } else { 0 };
+        }
         if i == BAG {
             return if p.hp * 3 <= max && self.ctx.heal >= max / 3 {
                 3700
@@ -323,7 +422,8 @@ impl Tree<'_> {
                 return;
             }
         }
-        if (p.paralyzed && r.at(t, 5).is_multiple_of(4)) || r.at(t, 6) % 100 >= w.reply_acc {
+        let adjusted = reply_accuracy(w.reply_acc, self.ctx.accuracy_drop.saturating_add(p.smoke));
+        if (p.paralyzed && r.at(t, 5).is_multiple_of(4)) || r.at(t, 6) % 100 >= adjusted {
             return;
         }
         let crit = !matches!(self.v.mine.ability, 4 | 75) && r.at(t, 7).is_multiple_of(16);
@@ -346,13 +446,22 @@ impl Tree<'_> {
         if p.recover {
             p.recover = false;
             self.reply(p, w, r, t)
+        } else if a == CURE {
+            p.cured = true;
+            self.reply(p, w, r, t)
         } else if a == BAG {
             p.used = true;
+            p.cured |= self.ctx.full_restore;
             p.hp = (p.hp + self.ctx.heal).min(self.v.mine.stats[0]);
             self.reply(p, w, r, t)
         } else {
             let m = &self.v.moves[a];
-            let first = m.priority > 0 || m.priority == 0 && (w.faster || p.paralyzed);
+            let faster = if p.cured && self.ctx.paralyzed {
+                self.v.mine.stats[3] * 4 > w.foe.stats[3]
+            } else {
+                w.faster
+            };
+            let first = m.priority > 0 || m.priority == 0 && (faster || p.paralyzed);
             let release = p.charged > 0;
             let hiding = matches!(m.id, 91 | 340);
             if !(first || release && hiding) {
@@ -365,8 +474,16 @@ impl Tree<'_> {
                 p.pp[a] = p.pp[a].saturating_sub(1)
             }
             p.charged = 0;
-            if self.ctx.paralyzed && r.at(t, 10).is_multiple_of(4) { /* lost turn */
-            } else if charge(m.id) && !release && !(m.id == 76 && self.v.mine.ability == 70) {
+            if !p.cured && self.ctx.immobilized && r.at(t, 20) % 100 < 25 {
+                p.cured = true;
+            }
+            if !p.cured
+                && (self.ctx.immobilized || self.ctx.paralyzed && r.at(t, 10).is_multiple_of(4))
+            { /* lost turn */
+            } else if charge(m.id)
+                && !release
+                && !(m.id == 76 && self.ctx.weather.unwrap_or(self.v.mine.ability) == 70)
+            {
                 p.charged = a as u8 + 1;
                 avoid = hiding;
             } else if r.at(t, 11) % 100 < aim(m, self.v.mine.ability, self.ctx.evasion) {
@@ -377,6 +494,7 @@ impl Tree<'_> {
                             avoid = true;
                         }
                     }
+                    28 | 108 | 148 => p.smoke = (p.smoke + 1).min(6),
                     48 | 109 => p.confused = true,
                     78 | 86 | 137 => {
                         if m.id != 86 || !w.foe.types.contains(&4) {
@@ -424,10 +542,20 @@ impl Tree<'_> {
                         let mut target = w.foe;
                         let mut me = self.v.mine;
                         let (atk, def) = if side == 0 { (1, 2) } else { (4, 5) };
+                        if self.ctx.burn && p.cured && me.ability != 62 {
+                            me.stats[1] *= 2;
+                        }
                         me.stats[atk] = stage(me.stats[atk], p.drop[side]);
                         target.stats[def] = stage(target.stats[def], p.def_drop[side]);
-                        let mut pow = power(m, p.hp, me.stats[0], self.v.lab);
-                        if m.id == 263 && (self.ctx.poisoned || self.ctx.burn || self.ctx.paralyzed)
+                        let count = strikes(m.id, r.at(t, 21));
+                        let mut pow = if count > 1 {
+                            m.power
+                        } else {
+                            power(m, p.hp, me.stats[0], self.v.lab)
+                        };
+                        if m.id == 263
+                            && !p.cured
+                            && (self.ctx.poisoned || self.ctx.burn || self.ctx.paralyzed)
                         {
                             pow = pow.saturating_mul(2)
                         }
@@ -437,9 +565,10 @@ impl Tree<'_> {
                         let mut d = if pow == 0 {
                             0
                         } else {
-                            damage(m, pow, me, target, self.chart)
+                            field_damage(m, pow, me, target, self.chart, self.ctx.weather)
                         };
                         if self.notes.damage[a] > 0
+                            && count == 1
                             && d > 0
                             && !matches!(m.id, 284 | 323 | 315 | 354 | 276)
                             && !(self.ctx.roots || self.ctx.reflect && side == 0)
@@ -459,12 +588,39 @@ impl Tree<'_> {
                             d = p.enemy.saturating_sub(p.hp)
                         }
                         if !matches!(m.id, 49 | 69 | 82 | 101 | 162 | 283) {
-                            d = d * (85 + r.at(t, 12) % 16) / 85;
-                            if r.at(t, 13).is_multiple_of(16) {
-                                d *= 2
-                            } else if self.ctx.reflect && side == 0 && t < 3 {
-                                d = d.div_ceil(2)
-                            }
+                            let low = d;
+                            d = (0..u64::from(count))
+                                .map(|strike| {
+                                    let amount = low * (85 + r.at(t, 12 + strike * 32) % 16) / 85;
+                                    let crit_rate = if matches!(
+                                        m.id,
+                                        2 | 13
+                                            | 75
+                                            | 143
+                                            | 152
+                                            | 163
+                                            | 177
+                                            | 238
+                                            | 299
+                                            | 314
+                                            | 342
+                                            | 348
+                                    ) {
+                                        8
+                                    } else {
+                                        16
+                                    };
+                                    if !matches!(target.ability, 4 | 75)
+                                        && r.at(t, 13 + strike * 32).is_multiple_of(crit_rate)
+                                    {
+                                        amount * 2
+                                    } else if self.ctx.reflect && side == 0 && t < 3 {
+                                        amount.div_ceil(2)
+                                    } else {
+                                        amount
+                                    }
+                                })
+                                .sum();
                         }
                         if m.id == 206 {
                             d = d.min(p.enemy.saturating_sub(1))
@@ -524,7 +680,7 @@ impl Tree<'_> {
         if p.enemy > 0 && p.poison {
             p.enemy = p.enemy.saturating_sub((w.foe.stats[0] / 8).max(1))
         }
-        if p.enemy > 0 && (self.ctx.poisoned || self.ctx.burn) {
+        if p.enemy > 0 && !p.cured && (self.ctx.poisoned || self.ctx.burn) {
             p.hp = p.hp.saturating_sub((self.v.mine.stats[0] / 8).max(1))
         }
     }
@@ -649,12 +805,13 @@ pub fn search(
         }
         for (i, m) in v.moves.iter().enumerate() {
             if ctx.mask & (1 << i) != 0 && effective(m) {
-                let x = damage(
+                let x = field_damage(
                     m,
                     power(m, v.hp, v.mine.stats[0], v.lab),
                     v.mine,
                     foe,
                     chart,
+                    ctx.weather,
                 );
                 prior[i] +=
                     (x.min(foe.stats[0]) * accuracy(m, v.mine.ability) / foe.stats[0]) as i32;
@@ -664,7 +821,7 @@ pub fn search(
         let (a, d) = if physical { (1, 2) } else { (4, 5) };
         let power = [45, 60, 70, 80, 90, 100, 120, 135][(r.at(0, 2) % 8) as usize];
         let raw = (v.level * 2 / 5 + 2) * power * foe.stats[a] / v.mine.stats[d].max(1) / 50 + 2;
-        let hit = if notes.incoming > 0 && k % 4 != 0 {
+        let hit = if notes.incoming > 0 && !ctx.psywave && k % 4 != 0 {
             notes.incoming * 100 / 92
         } else {
             raw * [75, 100, 100, 100, 125, 150, 200, 100][k % 8] / 100
@@ -689,6 +846,26 @@ pub fn search(
                 72 + (r.at(0, 3) % 20)
             },
         });
+    }
+    // Do not let sampling noise or a nonterminal leaf rank an immune hit
+    // ahead of a real attack. Keep a fallback if no damaging alternative
+    // exists (e.g. a locked moveset must still advance the game).
+    let mut blocked = 0u8;
+    let mut damaging = 0u8;
+    for (i, m) in v.moves.iter().enumerate() {
+        if ctx.mask & (1 << i) == 0 || !effective(m) {
+            continue;
+        }
+        if m.id != 237
+            && (prior[i] == 0 || notes.no_progress[m.kind as usize] >= 2 && notes.damage[i] == 0)
+        {
+            blocked |= 1 << i
+        } else if m.id != 138 || ctx.asleep {
+            damaging |= 1 << i
+        }
+    }
+    if damaging != 0 {
+        ctx.mask &= !blocked;
     }
     let mut tree = Tree {
         v,
