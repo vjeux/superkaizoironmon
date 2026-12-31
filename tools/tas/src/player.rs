@@ -177,7 +177,7 @@ pub(crate) fn accuracy(m: &Move, ab: u8) -> u32 {
 }
 /// Coverage over all ordinary public type matchups, excluding knowledge of
 /// this game's encounters. Penalize losing the only reliable or high-PP hit.
-fn loadout(moves: [&Move; 4], me: Actor, chart: &Chart) -> u64 {
+pub(crate) fn loadout(moves: [&Move; 4], me: Actor, chart: &Chart) -> u64 {
     let mut total = 0;
     let mut budget = 0;
     for ty in (0..18).filter(|&t| t != 9) {

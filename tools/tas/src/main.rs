@@ -13,6 +13,7 @@ mod field;
 #[cfg(test)]
 mod fixtures;
 mod horizon;
+mod late;
 mod medicine;
 mod mind;
 mod movie;
@@ -20,6 +21,7 @@ mod play;
 mod player;
 mod randomize;
 mod rom;
+mod safari;
 mod school;
 mod scout;
 mod speed;
@@ -192,10 +194,14 @@ fn run() -> Result<()> {
         ["capture", so, rom, route, checks, out, n] => {
             capture::capture(so, rom, route, checks, out, n.parse()?)
         }
-        ["school", stock, count] => school::run(stock, count.parse()?, 0, 0),
-        ["arena", stock, count, budget, offset] => {
-            school::run(stock, count.parse()?, budget.parse()?, offset.parse()?)
-        }
+        ["school", stock, count] => school::run(stock, count.parse()?, 0, 0, false),
+        [mode @ ("arena" | "opponents"), stock, count, budget, offset] => school::run(
+            stock,
+            count.parse()?,
+            budget.parse()?,
+            offset.parse()?,
+            *mode == "opponents",
+        ),
         ["audit-bag", rom, route, from] => medicine::audit_bag(rom, route, from.parse()?),
         ["audit-catch", rom, route, from] => field::audit_capture(rom, route, from.parse()?),
         ["menus", rom, route, from, out] => speed::menus(rom, route, from.parse()?, out),
@@ -234,6 +240,7 @@ fn run() -> Result<()> {
             }
             Ok(())
         }
+        ["field-test", clean, game, from, case, out] => late::fixture(clean, game, from, case, out),
         ["finish-field", clean, rom, old, out] => blind::finish_field(clean, rom, old, out),
         ["finish-lab", clean, rom, old, out] => blind::finish_lab(clean, rom, old, out),
         ["dialogue", rom, route, after] => dialogue::replay(rom, route, after.parse()?),

@@ -232,6 +232,7 @@ impl Play {
                 return Err("deposit check failed".into());
             }
             self.fixed("heal n v5,51 v7,1")?;
+            self.blind_mut().runners.push(visible.id);
             self.blind_mut().pivoted = true;
             return Ok(());
         }

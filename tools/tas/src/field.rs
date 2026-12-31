@@ -152,6 +152,13 @@ impl Play {
         if !self.is_blind() || self.map() != 3005 || self.r(0x2024029, 1) != 2 || self.locked() {
             return Err("Cut requires partner in Vermilion".into());
         }
+        self.teach_partner(1)
+    }
+    pub(crate) fn teach_partner(&mut self, hm: u32) -> Result<()> {
+        if !self.is_blind() || !(1..=4).contains(&hm) || self.r(0x2024029, 1) != 2 || self.locked()
+        {
+            return Err("expected a free field and exactly one helper".into());
+        }
         self.fixed("Start -:55")?;
         for _ in 0..7 {
             let row = self.r(0x20370f4, 1);
@@ -198,12 +205,26 @@ impl Play {
             return Err("wrong key item selected".into());
         }
         self.fixed("A -:125")?;
-        if self.cb() != 0x81318dd || self.r(0x203b114, 2) + self.r(0x203b116, 2) != 0 {
-            return Err("expected first disc in TM case".into());
+        if self.cb() != 0x81318dd {
+            return Err("TM case not active".into());
+        }
+        for _ in 0..59 {
+            let cursor = self.r(0x203b114, 2) + self.r(0x203b116, 2);
+            if cursor == hm - 1 {
+                break;
+            }
+            self.fixed(if cursor < hm - 1 {
+                "Down -:8"
+            } else {
+                "Up -:8"
+            })?;
+        }
+        if self.r(0x203b114, 2) + self.r(0x203b116, 2) != hm - 1 {
+            return Err("HM cursor".into());
         }
         self.fixed("A -:38")?;
-        if self.r(0x203ad30, 2) != 339 {
-            return Err("first disc is not HM01".into());
+        if self.r(0x203ad30, 2) != 338 + hm {
+            return Err("wrong HM selected".into());
         }
         self.fixed("A -:155")?;
         if self.cb() != 0x811ec19 {
@@ -215,10 +236,18 @@ impl Play {
         if self.r(0x203b0a9, 1) != 1 {
             return Err("field partner not selected".into());
         }
-        println!("cut\t{}\tHM01 to field partner", self.inputs.len());
-        self.fixed("A -:35 *A:390 *B:310")?;
+        println!("field\t{}\tHM{hm:02} to field partner", self.inputs.len());
+        if hm == 1 {
+            self.fixed("A -:35 *A:390 *B:310")?;
+        } else {
+            self.fixed("A -:35 *A:102 -:120")?;
+            for _ in 1..hm {
+                self.fixed("Down -:12")?;
+            }
+            self.fixed("*A:370 *B:350")?;
+        }
         if self.cb() != 0x80565c9 {
-            return Err("did not return from teaching Cut".into());
+            return Err("did not return from teaching partner".into());
         }
         Ok(())
     }

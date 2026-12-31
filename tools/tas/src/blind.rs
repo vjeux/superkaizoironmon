@@ -18,7 +18,12 @@ pub(crate) fn permitted(a: u32, n: usize, sb: u32) -> bool {
     let end = a.saturating_add(n as u32 - 1);
     if matches!(
         (a, n),
-        (0x2023c3c, 2) | (0x2023c66, 1) | (0x20370f4, 1) | (0x2023c12, 2)
+        (0x2039994, 1)
+            | (0x2039996, 2)
+            | (0x2023c3c, 2)
+            | (0x2023c66, 1)
+            | (0x20370f4, 1)
+            | (0x2023c12, 2)
     ) {
         return true;
     }
@@ -121,7 +126,7 @@ fn denies_hidden_state() {
     assert!(permitted(MY + 130, 1, saved));
     assert!(!permitted(MY + 88, 4, saved));
 }
-const STOCK: &str = "729041b940afe031302d630fdbe57c0c145f3f7b6d9b8eca5e98678d0ca4d059";
+pub(crate) const STOCK: &str = "729041b940afe031302d630fdbe57c0c145f3f7b6d9b8eca5e98678d0ca4d059";
 const MY: u32 = 0x2023be4;
 const INTRO: &str = include_str!("../../../routes/blind/intro.inputs");
 const ROAD: &str = include_str!("../../../routes/blind/brock.inputs");
@@ -136,6 +141,8 @@ pub struct Blind {
     pub must_pivot: bool,
     pub pp_low: bool,
     pub wins: usize,
+    pub runners: Vec<usize>,
+    pub final_runner: Option<usize>,
 }
 impl Play {
     pub(crate) fn is_blind(&self) -> bool {
@@ -185,6 +192,20 @@ impl Play {
                         }
                         continue;
                     }
+                }
+                if self.late_token(t)? {
+                    continue;
+                }
+                if t == "teach-fly" {
+                    self.teach_partner(2)?;
+                    continue;
+                }
+                if let Some(id) = t.strip_prefix("key:") {
+                    let id = id.parse::<u32>()?;
+                    if !(0..30).any(|j| self.r(self.sb() + 0x3b8 + j * 4, 2) == id) {
+                        return Err(format!("key item {id} not acquired").into());
+                    }
+                    continue;
                 }
                 if t == "teach-cut" {
                     self.teach_cut()?;
@@ -236,6 +257,7 @@ impl Play {
             if self.r(0x2024029, 1) != 1 {
                 return Err("lab choice UI".into());
             }
+            self.blind_mut().runners.push(id);
             self.walk("g6,7")?;
             self.frames(32, 22);
             self.battle(0)?;
@@ -295,7 +317,10 @@ impl Play {
             } else {
                 0
             },
-            long_window: matches!(self.map(), 1001..=1199 | 6002 | 7005 | 9006 | 10016),
+            long_window: matches!(
+                self.map(),
+                1001..=1199 | 5001 | 6002 | 7005 | 9006 | 10016 | 11003 | 12000 | 14002 | 14003
+            ),
         };
         Ok((v, r.chart))
     }
@@ -624,10 +649,16 @@ pub fn run(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         println!("stage\tAnne\t{}", p.inputs.len());
         p.fixed(include_str!("../../../routes/blind/erika.inputs"))?;
         println!("stage\tErika\t{}", p.inputs.len());
+        if crate::coach::active() {
+            p.late_game()?;
+        }
         Ok(())
     })();
     let wins = p.blind_mut().wins;
     let status = match res {
+        Ok(()) if crate::coach::active() => {
+            "Hall of Fame candidate, pending independent verification".to_string()
+        }
         Ok(()) => "stage complete".to_string(),
         Err(e) => e.to_string(),
     };

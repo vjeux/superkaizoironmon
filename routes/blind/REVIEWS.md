@@ -27,6 +27,8 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 14. **Mawile — lab loss.** [Tape](coach-14.route) · [choices](coach-14.txt) · [review](what-if-14.tsv). Three Mega Kicks connected for ten columns each. Egg Bomb came before the fourth. Modeling Bone Rush as double power understated high hit counts and omitted per-strike damage. Sample the 3:3:1:1 distribution of two to five strikes with separate rolls. Testing also exposed an immune move winning through noise in the search: prune it when a damaging alternative exists. Status-only cures now compete separately from HP heals.
 
+15. **Seadra — lab loss.** [Tape](coach-15.route) · [choices](coach-15.txt) · [review](what-if-15.tsv). Wigglytuff was poisoned before its previously unknown Facade hit. The status doubled the move's power. Do not hard-code a ban on poison based on a single reveal. A four-move challenger tested on new paired synthetic blocks did not beat the current policy. Keep it offline and focus on the incomplete route.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.

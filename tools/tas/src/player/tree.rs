@@ -7,6 +7,9 @@ use crate::{
     rom::{Chart, Move},
     scout::Actor,
 };
+mod opponent;
+use opponent::Attack;
+pub use opponent::Pool;
 use std::collections::HashMap;
 const BAG: usize = 4;
 const CURE: usize = 5;
@@ -93,6 +96,8 @@ struct World {
     physical: bool,
     faster: bool,
     reply_acc: u32,
+    moves: Option<[Attack; 4]>,
+    selected: Attack,
 }
 #[derive(Clone, Copy)]
 struct Draw(u64);
@@ -427,7 +432,15 @@ impl Tree<'_> {
             return;
         }
         let crit = !matches!(self.v.mine.ability, 4 | 75) && r.at(t, 7).is_multiple_of(16);
-        let mut hit = w.hit * (85 + r.at(t, 8) % 16) / 100;
+        let mut hit = if w.moves.is_some() {
+            if w.selected.hit == 0 {
+                return;
+            }
+            w.selected.amount(*p)
+        } else {
+            w.hit
+        };
+        hit = hit * (85 + r.at(t, 8) % 16) / 100;
         if crit {
             hit *= 2
         } else {
@@ -440,7 +453,14 @@ impl Tree<'_> {
         }
         p.hp = p.hp.saturating_sub(hit.max(1));
     }
-    fn apply(&self, p: &mut Position, w: World, r: Draw, t: usize, a: usize) {
+    fn apply(&self, p: &mut Position, mut w: World, r: Draw, t: usize, a: usize) {
+        if let Some(set) = w.moves {
+            let at = Attack::pick(set, *p, r, t);
+            w.hit = at.hit;
+            w.reply_acc = at.acc;
+            w.physical = at.physical;
+            w.selected = at;
+        }
         p.elapsed += 1;
         let mut avoid = false;
         if p.recover {
@@ -461,7 +481,8 @@ impl Tree<'_> {
             } else {
                 w.faster
             };
-            let first = m.priority > 0 || m.priority == 0 && (faster || p.paralyzed);
+            let first = m.priority > w.selected.priority
+                || m.priority == w.selected.priority && (faster || p.paralyzed);
             let release = p.charged > 0;
             let hiding = matches!(m.id, 91 | 340);
             if !(first || release && hiding) {
@@ -768,8 +789,18 @@ pub fn search(
     v: &View,
     notes: &Notes,
     chart: &Chart,
+    ctx: Context,
+    budget: usize,
+) -> Option<Search> {
+    search_with(v, notes, chart, ctx, budget, None)
+}
+pub fn search_with(
+    v: &View,
+    notes: &Notes,
+    chart: &Chart,
     mut ctx: Context,
     budget: usize,
+    pool: Option<Pool<'_>>,
 ) -> Option<Search> {
     if notes.blocked || budget == 0 {
         return None;
@@ -836,6 +867,8 @@ pub fn search(
             v.mine.stats[3] > foe.stats[3] || v.mine.stats[3] == foe.stats[3] && k % 2 == 0,
         );
         worlds.push(World {
+            moves: pool.map(|p| p.fill(v, foe, chart, ctx.weather, r)),
+            selected: Attack::default(),
             foe,
             hit: hit.max(1),
             physical,

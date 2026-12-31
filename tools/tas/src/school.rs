@@ -28,6 +28,8 @@ struct Tables {
     species: Vec<Species>,
     moves: Vec<Move>,
     chart: Chart,
+    public: Vec<Move>,
+    paired: bool,
 }
 fn spread(g: &mut Dice, s: &Species, l: u32) -> Actor {
     let mut w = [0; 6];
@@ -92,6 +94,8 @@ fn simulate(tab: &Tables, id: u64, weights: Option<Prices>, tree_budget: usize) 
         let mut their = enemy.stats[0];
         let options: [&Move; 4] = std::array::from_fn(|_| r.draw(&tab.moves));
         let mut notes = Notes::default();
+        let mut seen = [0usize; 4];
+        let mut last = None;
         let mut v = View {
             mine,
             hp,
@@ -129,9 +133,9 @@ fn simulate(tab: &Tables, id: u64, weights: Option<Prices>, tree_budget: usize) 
                 recharge = false;
                 None
             } else if tree_budget > 0 {
-                use crate::player::tree::{Context, search};
+                use crate::player::tree::{Context, Pool, search_with};
                 notes.observe(&v);
-                search(
+                search_with(
                     &v,
                     &notes,
                     &tab.chart,
@@ -142,6 +146,11 @@ fn simulate(tab: &Tables, id: u64, weights: Option<Prices>, tree_budget: usize) 
                         ..Context::default()
                     },
                     tree_budget,
+                    (tab.paired && weights.is_none()).then_some(Pool {
+                        all: &tab.public,
+                        seen,
+                        last,
+                    }),
                 )
                 .map(|s| {
                     if s.first == 4 {
@@ -210,6 +219,14 @@ fn simulate(tab: &Tables, id: u64, weights: Option<Prices>, tree_budget: usize) 
             if (hit_first || !matches!(action, Some(Act::Attack(_)))) && their > 0 && !flinch {
                 hp = hp.saturating_sub(enemy_damage)
             }
+            if their > 0 && !flinch && p >= 20 {
+                if !seen.contains(&reply.id)
+                    && let Some(slot) = seen.iter_mut().find(|x| **x == 0)
+                {
+                    *slot = reply.id;
+                }
+                last = Some((reply.id, enemy_damage));
+            }
             if hp == 0 {
                 return j;
             }
@@ -257,7 +274,16 @@ fn evaluate(
                     let length = [2, 3, 6, 6][band];
                     let mut base = false;
                     for (ix, &w) in prices.iter().enumerate() {
-                        let n = simulate(tab, id, w, if ix == 1 { tree_budget } else { 0 });
+                        let n = simulate(
+                            tab,
+                            id,
+                            w,
+                            if ix == 1 || tab.paired {
+                                tree_budget
+                            } else {
+                                0
+                            },
+                        );
                         let ok = n == length;
                         if ix == 0 {
                             base = ok
@@ -296,7 +322,7 @@ fn evaluate(
     }
     results
 }
-pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64) -> Result<()> {
+pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, paired: bool) -> Result<()> {
     if !(1000..=2_000_000).contains(&n) || !n.is_multiple_of(4) {
         return Err("expected 1000..2000000 synthetic trials, multiple of four".into());
     }
@@ -306,6 +332,10 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64) -> Result<()> {
     }
     let rom = Rom::open(&bytes)?;
     let tab = Tables {
+        paired,
+        public: (1..=354)
+            .map(|i| rom.attack(i))
+            .collect::<Result<Vec<_>>>()?,
         species: (1..=251)
             .chain(277..=411)
             .map(|i| rom.species(i))
@@ -326,7 +356,12 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64) -> Result<()> {
     if tree_budget > 0 {
         let t = std::time::Instant::now();
         println!(
-            "paired stress: first=previous policy, second=tree({tree_budget}), offset={offset}"
+            "paired stress: {} budget={tree_budget}, offset={offset}",
+            if paired {
+                "tree vs four-move tree"
+            } else {
+                "previous policy vs tree"
+            }
         );
         evaluate(&tab, &[Some(DEPLOY), None], n, offset, tree_budget);
         println!("elapsed={:?}", t.elapsed());

@@ -544,12 +544,26 @@ impl Play {
             if self.pos() != from {
                 self.walk(&format!("g{},{}", from.0, from.1))?;
             }
+            let step_start = self.inputs.len();
             self.one_step(dir)?;
             self.frames(0, 18);
             self.settle(false)?;
+            // Pushing does not require the avatar to change tile. When a
+            // battle, dialogue or map animation consumes the input, check
+            // the visible tiles again rather than eliminating the sole push.
+            if self.is_blind()
+                && self.inputs.len() - step_start > 120
+                && self.grid(false)?.objects.contains(&rock)
+            {
+                continue;
+            }
             // FireRed pushes the boulder while the player stays on the adjacent tile.
             let live = self.grid(false)?;
             if live.objects.contains(&rock) {
+                println!(
+                    "push obstruction {rock:?} towards {dest:?}, dir={dir}, elapsed={}",
+                    self.inputs.len() - step_start
+                );
                 banned.insert((rock, dir));
                 continue;
             }

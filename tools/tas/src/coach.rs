@@ -48,6 +48,22 @@ fn propose(action: &str, goal: &str) {
 pub fn active() -> bool {
     SEAT.with_borrow(Option::is_some)
 }
+pub(crate) fn safari_choice(
+    p: &Play,
+    view: &str,
+    choices: &[String],
+    suggestion: &str,
+    why: &str,
+) -> Result<String> {
+    if !choices.iter().any(|x| x == suggestion) {
+        return Err("invalid Safari policy proposal".into());
+    }
+    if !active() {
+        return Ok(suggestion.to_owned());
+    }
+    propose(suggestion, why);
+    ask(p, view, choices)
+}
 pub fn battle_event(text: &str, hp: u32) {
     if let Some((actor, _)) = text.split_once(" USED ") {
         SEAT.with_borrow_mut(|s| {
@@ -321,6 +337,11 @@ fn enabled(m: &Move, ability: u8, lab: bool) -> bool {
 impl Play {
     fn coach_turn(&mut self, bag: bool) -> Result<String> {
         let (v, chart) = self.visible()?;
+        let current = self.r(MON, 2) as usize;
+        let state = self.blind_mut();
+        if state.final_runner.is_none() && !state.runners.contains(&current) {
+            state.runners.push(current);
+        }
         if v.lab && matches!(v.mine.ability, 4 | 53 | 75) {
             self.blind_mut().must_pivot = true;
         }
