@@ -1,15 +1,21 @@
 mod audit;
 mod battle;
+mod campaign;
 mod capture;
 mod core;
+mod field;
 #[cfg(test)]
 mod fixtures;
+mod horizon;
+mod mind;
 mod movie;
 mod play;
 mod randomize;
 mod rom;
 mod scout;
+mod straight;
 mod tape;
+mod think;
 mod turns;
 mod walk;
 use std::{env, fs, io::Write, path::Path, process::Command};
@@ -60,6 +66,7 @@ const USAGE: &str = "skim commands:
   list ROUTE FROM TO                (print non-neutral input intervals)
   join OUT.route FILE:FROM:TO ...   (TO may be 'end')
   drive ROM FROM TO STEPS...       (use ./core.so)
+  straight ROM FROM TO STEPS...    (forward only; think for AI + campaign planning)
   roll TOOLS CLEAN SEED OUT_DIR
   doctor TOOLS OUT_DIR
   scout LEAD_LEVEL GOAL_LEVEL ROM ...
@@ -199,7 +206,8 @@ fn run() -> Result<()> {
             }
             Ok(())
         }
-        ["drive", rom, from, out, steps @ ..] => play::drive(rom, from, out, steps),
+        ["drive", rom, from, out, steps @ ..] => play::drive(rom, from, out, steps, false),
+        ["straight", rom, from, out, steps @ ..] => play::drive(rom, from, out, steps, true),
         ["doctor", tools, dir] => randomize::doctor(tools, dir),
         ["roll", tools, clean, seed, dir] => randomize::roll(tools, clean, seed, dir),
         ["probe", file] => new_file(file, &probe()),

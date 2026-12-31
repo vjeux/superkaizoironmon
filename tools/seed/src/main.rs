@@ -2,6 +2,7 @@
 mod data;
 mod evolution;
 mod moves;
+mod pairs;
 mod random;
 #[cfg(test)]
 mod tests;
@@ -337,6 +338,7 @@ fn run() -> Result<(), &'static str> {
         ("inspect", 2) => Roll::generate(&d, start)
             .ok_or("no evolution candidate")?
             .print(&d, true),
+        ("pairs", 6) => pairs::run(&d, start, number(2)?, number(3)?, number(4)?, &args[5])?,
         ("search", 3..=4) => {
             let count = number(2)?;
             let limit = if args.len() == 4 { number(3)? } else { 10 };

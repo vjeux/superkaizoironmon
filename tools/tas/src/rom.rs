@@ -116,7 +116,7 @@ pub struct Slot {
     pub slot: usize,
 }
 pub struct Rom<'a> {
-    bytes: &'a [u8],
+    pub(crate) bytes: &'a [u8],
     delta: usize,
     pub chart: Chart,
 }

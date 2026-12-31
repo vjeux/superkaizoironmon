@@ -239,6 +239,13 @@ impl Play {
     }
     pub fn settle(&mut self, yes: bool) -> Result<()> {
         for i in 0..6000 {
+            if self.straight.is_some()
+                && self.r(0x2024029, 1) > 0
+                && self.r(0x20242dc, 2) > 0
+                && self.r(0x20242da, 2) == 0
+            {
+                return Err("lead fainted in field or wild encounter".into());
+            }
             if self.cb() == 0x8011115 {
                 let flags = self.r(0x2022b4c, 4);
                 if flags & 8 != 0 || (self.map() == 1093 && flags & 0xa000 == 0xa000) {
@@ -278,10 +285,14 @@ impl Play {
         let before = self.pos();
         let map = self.map();
         let at = self.inputs.len();
-        let state = self.c.snapshot()?;
-        for delay in 0..=3 {
+        let state = if self.straight.is_none() {
+            Some(self.c.snapshot()?)
+        } else {
+            None
+        };
+        for delay in 0..=if state.is_some() { 3 } else { 0 } {
             if delay > 0 {
-                self.c.restore(&state)?;
+                self.c.restore(state.as_ref().unwrap())?;
                 self.inputs.truncate(at);
                 self.frames(0, delay)
             }

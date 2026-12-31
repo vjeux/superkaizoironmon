@@ -29,6 +29,12 @@ impl Actor {
     }
     /// Rough full-HP estimate, neutral natures, without badge boosts/EVs/stages or berries.
     pub fn hit(&self, m: &Move, target: &Self, chart: &Chart, crit: bool) -> u32 {
+        self.scaled(m, target, chart, crit, if crit { 100 } else { 85 })
+    }
+    pub fn full_hit(&self, m: &Move, target: &Self, chart: &Chart) -> u32 {
+        self.scaled(m, target, chart, false, 100)
+    }
+    fn scaled(&self, m: &Move, target: &Self, chart: &Chart, crit: bool, scale: u32) -> u32 {
         let t = m.kind;
         let a = target.ability;
         if matches!((a, t), (10, 13) | (11, 11) | (18, 10) | (26, 4))
@@ -75,7 +81,7 @@ impl Actor {
         if self.types.contains(&t) {
             d = d * 3 / 2
         }
-        (d * eff / 100 * if crit { 100 } else { 85 } / 100).max(1)
+        (d * eff / 100 * scale / 100).max(1)
     }
 }
 #[derive(Debug, Clone, Copy, Default)]

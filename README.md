@@ -8,6 +8,8 @@ The [power-on audit](routes/26281796.tsv#L1148-L1162) records **172 trainer wins
 
 This is a **fixed-seed TAS**, not a blind competition entry, a first-clear claim or a speed record. We used the [Super Kaizo rules](https://github.com/PyroMikeGit/SuperKaizoIronMON/tree/9b547782744e7b8bde5cf7051ae07caa41c95667), the [inherited gameplay rules](https://gist.github.com/valiant-code/adb18d248fa0fae7da6b639e2ee8f9c1) and the [FireRed settings](https://gist.github.com/UTDZac/a147c497424dfbd537d8c4b0c22b5621#fire-red--leaf-green). The authoring process is deliberately different from a human attempt: fix the middle ball before searching, inspect seeds, read RAM, retry from private checkpoints and manipulate luck with controller timing. The final tape is **only** `hold` and `mash` commands, no branches, no starting save and no memory patches during play. The game itself runs in mGBA, not the planning model. No cartridge, game art, savestate or BIOS is included.
 
+**Separate experiment:** [Strategy without in-game RNG manipulation](routes/natural/README.md) is in development. The completed movie above uses timing manipulation.
+
 ## Watch or check the run
 
 After [building the tools, core and randomized cartridge](#reproduce), run these from the checkout. `PRIVATE` is an existing scratch directory outside the repository. Use a new output prefix. `watch` uses `ffplay` for local, silent playback. An optional starting frame fast-forwards from boot without displaying the prefix; the speed factor drops **display** frames only. For example, start at the Champion's room at 2×:

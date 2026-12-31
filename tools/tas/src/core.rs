@@ -120,7 +120,7 @@ pub struct Core {
     deinit: Simple,
     size: unsafe extern "C" fn() -> usize,
     save: unsafe extern "C" fn(*mut u8, usize) -> bool,
-    load: unsafe extern "C" fn(*const u8, usize) -> bool,
+    load: Option<unsafe extern "C" fn(*const u8, usize) -> bool>,
     _lib: Library,
     _local: PhantomData<Rc<()>>,
 }
@@ -213,7 +213,7 @@ impl Core {
                 deinit,
                 size,
                 save,
-                load,
+                load: Some(load),
                 _lib: lib,
                 _local: PhantomData,
             };
@@ -395,8 +395,13 @@ impl Core {
             Ok(Snapshot(b))
         }
     }
+    /// A forward-only authoring session gives up its restore capability before input.
+    pub fn forward_only(&mut self) {
+        self.load = None;
+    }
     pub fn restore(&mut self, s: &Snapshot) -> Result<()> {
-        if !unsafe { (self.load)(s.0.as_ptr(), s.0.len()) } {
+        let load = self.load.ok_or("forward-only session cannot restore")?;
+        if !unsafe { load(s.0.as_ptr(), s.0.len()) } {
             return Err("restore failed".into());
         }
         Ok(())

@@ -23,7 +23,7 @@ impl Play {
     fn hp(&self, enemy: bool) -> u32 {
         self.r(MON + 88 * u32::from(enemy) + 40, 2)
     }
-    fn actor(&self, i: u32) -> Actor {
+    pub(crate) fn actor(&self, i: u32) -> Actor {
         let a = MON + i * 88;
         Actor {
             stats: [44, 2, 4, 6, 8, 10].map(|x| self.r(a + x, 2)),
@@ -36,7 +36,7 @@ impl Play {
         self.frames(k, 1);
         self.frames(0, 1)
     }
-    fn cursor(&mut self, addr: u32, target: u32) -> Result<()> {
+    pub(crate) fn cursor(&mut self, addr: u32, target: u32) -> Result<()> {
         for _ in 0..12 {
             let k = self.r(addr, 1);
             if k == target {
@@ -56,11 +56,12 @@ impl Play {
         // First prompt: decline learning. Second prompt: confirm giving up.
         let q = self.r(0x2023d74, 4);
         // Slot 0 is reserved for the level-up attack on each leg of seed 26281796.
+        let pair = (self.r(MON, 2), self.r(0x2024022, 2));
         let learn = q == 0x081d8a9c
-            && matches!(
-                (self.r(MON, 2), self.r(0x2024022, 2)),
-                (131, 152) | (327, 323)
-            );
+            && match &self.straight {
+                Some(p) => p.learn.contains(&pair),
+                None => matches!(pair, (131, 152) | (327, 323)),
+            };
         let press = if q == 0x081d8aab || learn { A } else { B };
         self.frames(
             if self.inputs.last() == Some(&press) {
@@ -248,7 +249,13 @@ impl Play {
                     if turns > 50 {
                         return Err("too many turns".into());
                     }
-                    self.turn(limit)?;
+                    if self.straight.as_ref().is_some_and(|p| p.planning) {
+                        self.deliberate()?
+                    } else if self.straight.is_some() {
+                        self.choose()?
+                    } else {
+                        self.turn(limit)?
+                    }
                     continue;
                 }
                 if turns > 0 && self.hp(false) == 0 {

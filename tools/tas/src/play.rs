@@ -11,6 +11,7 @@ pub struct Play {
     pub c: Core,
     pub inputs: Vec<u16>,
     pub cart: Vec<u8>,
+    pub straight: Option<crate::straight::Policy>,
 }
 impl Play {
     pub fn frames(&mut self, k: u16, n: usize) {
@@ -95,6 +96,69 @@ impl Play {
         Err("no catch in timing window".into())
     }
     fn token(&mut self, t: &str) -> Result<()> {
+        if let Some(policy) = self.straight.as_mut() {
+            if [
+                "starter:", "gap:", "retime:", "align:", "tune:", "segment:", "clip:", "catch:",
+                "hunt:", "fight:", "@",
+            ]
+            .iter()
+            .any(|x| t.starts_with(x))
+            {
+                return Err("not available in straight mode".into());
+            }
+            if let Some(learn) = t.strip_prefix("learn:") {
+                let (a, b) = learn.split_once(':').ok_or("learn:species:move")?;
+                policy.learn.push((a.parse()?, b.parse()?));
+                return Ok(());
+            }
+            if t == "think" {
+                policy.planning = true;
+                return Ok(());
+            }
+            if t == "fight" {
+                return self.battle(0);
+            }
+            if t == "helper" {
+                return self.helper();
+            }
+            if t == "switches" {
+                return self.switches();
+            }
+            if t == "rest3" {
+                if self.map() != 3021 {
+                    return Err("not Route 3".into());
+                }
+                if self.r(0x20242da, 2) * 10 < self.r(0x20242dc, 2) * 9
+                    || self.r(0x20242d4, 4) != 0
+                    || self.r(0x2023c08, 1).min(self.r(0x2023c09, 1)) < 2
+                {
+                    for op in ["g0,12", "w", "v17,25", "heal", "g46,22", "e"] {
+                        self.token(op)?;
+                    }
+                }
+                return Ok(());
+            }
+            if t == "relieve" {
+                if self.r(0x20242da, 2) * 10 < self.r(0x20242dc, 2) * 9
+                    || self.r(0x20242d4, 4) != 0
+                    || self.r(0x2023c08, 1).min(self.r(0x2023c09, 1)) < 2
+                {
+                    let seq = match self.map() {
+                        1000 => "v29,62 v7,10 s v26,26 heal n v5,51 v7,1",
+                        3043 => "s v22,19 heal n",
+                        3044 => "w s v22,19 heal n e",
+                        _ => return Err("not a retreat area".into()),
+                    };
+                    for op in seq.split_whitespace() {
+                        self.token(op)?;
+                    }
+                }
+                return Ok(());
+            }
+            if t == "learn-auto" {
+                return self.plan_learn();
+            }
+        }
         if let Some(args) = t.strip_prefix("retime:") {
             // Move a block of menu inputs into neighboring idle frames. No
             // additional emulated frames, and never load the older game state.
@@ -407,12 +471,13 @@ impl Play {
         Ok(())
     }
 }
-pub fn drive(rom: &str, from: &str, out: &str, steps: &[&str]) -> Result<()> {
+pub fn drive(rom: &str, from: &str, out: &str, steps: &[&str], straight: bool) -> Result<()> {
     let (c, h) = start("./core.so", rom)?;
     let mut p = Play {
         c,
         inputs: Vec::new(),
         cart: fs::read(rom)?,
+        straight: straight.then(crate::straight::Policy::default),
     };
     if let Some(prefix) = from.strip_prefix('+') {
         let (prefix, limit) = if let Some((file, n)) = prefix.split_once(':') {
@@ -441,6 +506,10 @@ pub fn drive(rom: &str, from: &str, out: &str, steps: &[&str]) -> Result<()> {
             .map(|x| u16::from_le_bytes([x[0], x[1]]))
             .collect();
         p.c.restore(&Snapshot(state))?;
+    }
+    if straight {
+        p.c.forward_only();
+        println!("forward-only start={} restore=disabled", p.inputs.len());
     }
     let prev = p.inputs.len();
     let mut failure = None;

@@ -40,6 +40,22 @@ impl Random {
         self.calls += 1;
         ((self.bits(26) << 27) | self.bits(27)) as f64 / (1u64 << 53) as f64
     }
+    /// Advance six nextDouble calls, returning a lower bound for each weight
+    /// in 2^-26 units. The all-integer test avoids 6 divisions and roundings
+    /// on every species except the small set that can overflow.
+    #[inline(always)]
+    pub fn coarse_six(&mut self) -> [u32; 6] {
+        self.calls += 6;
+        self.steps += 12;
+        let mut s = self.state;
+        let v = std::array::from_fn(|_| {
+            let t = s.wrapping_mul(A).wrapping_add(11);
+            s = t.wrapping_mul(A).wrapping_add(11);
+            ((t >> 22) & 0x3ff_ffff) as u32
+        });
+        self.state = s & MASK;
+        v
+    }
     pub fn shuffle<T>(&mut self, a: &mut [T]) {
         for i in (1..a.len()).rev() {
             a.swap(i, self.index(i + 1));
