@@ -25,6 +25,9 @@ struct Lead {
     smart_plan: bool,
     shift: bool,
     fresh_heal: bool,
+    // A synthetic stress condition: each foe has one Oran Berry. Both
+    // variants heal; only the challenger uses the announced recovery.
+    berry_observation: Option<bool>,
 }
 impl Lead {
     fn new(g: &mut Dice, t: &Tables, s: &Species, level: u32) -> Self {
@@ -42,6 +45,7 @@ impl Lead {
             smart_plan: false,
             shift: false,
             fresh_heal: false,
+            berry_observation: None,
         }
     }
     fn grow(&mut self, n: u32) {
@@ -72,6 +76,7 @@ impl Lead {
             let species = g.draw(&t.species);
             let other = spread(&mut g, species, level);
             let mut hp = other.stats[0];
+            let mut berry = self.berry_observation;
             let moves: [&Move; 4] = std::array::from_fn(|_| g.draw(&t.moves));
             let mut notes = Notes::default();
             let mut observed = None;
@@ -268,6 +273,14 @@ impl Lead {
                 }
                 if hp == 0 {
                     break;
+                }
+                if hp * 2 <= other.stats[0]
+                    && let Some(use_text) = berry.take()
+                {
+                    hp = (hp + 10).min(other.stats[0]);
+                    if use_text {
+                        notes.record("FOE TARGET'S ORAN BERRY RESTORED HEALTH!");
+                    }
                 }
             }
             if hp > 0 {
@@ -473,14 +486,19 @@ pub(super) fn opening(t: &Tables, n: u64, budget: usize, offset: u64, mode: &str
                             }
                         };
                         let potion = mode.starts_with("potion-");
+                        let berry = mode.starts_with("berry-");
                         runner.setup = smart;
                         runner.smart_bench = smart;
-                        runner.smart_plan = potion;
-                        runner.shift =
-                            matches!(mode, "smart-shift" | "shift-save" | "potion-shift-save");
+                        runner.smart_plan = potion || (berry && band == 1);
+                        runner.berry_observation = berry.then_some(false);
+                        runner.shift = matches!(
+                            mode,
+                            "smart-shift" | "shift-save" | "potion-shift-save" | "berry-shift-save"
+                        );
                         let base = eval(runner.clone());
                         runner.setup = true;
-                        runner.smart_plan = smart;
+                        runner.smart_plan = smart && (!berry || band == 1);
+                        runner.berry_observation = berry.then_some(true);
                         runner.fresh_heal = potion;
                         let setup = eval(runner);
                         tally[band * 2].add(base, base);
@@ -500,7 +518,9 @@ pub(super) fn opening(t: &Tables, n: u64, budget: usize, offset: u64, mode: &str
         "Paired lab + Forest: 3 attacks and one public boost; n={n} each, budget={budget}, offset={offset}, elapsed={:?}",
         start.elapsed()
     );
-    let names = if mode.starts_with("potion-") {
+    let names = if mode.starts_with("berry-") {
+        ["lab net", "lab clean", "Forest net", "Forest clean"]
+    } else if mode.starts_with("potion-") {
         [
             "lab control",
             "lab control (repeat)",

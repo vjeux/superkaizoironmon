@@ -200,7 +200,8 @@ fn run() -> Result<()> {
         [
             mode @ ("reflex" | "arena" | "opponents" | "checkpoints" | "opening" | "smart-opening"
             | "smart-shift" | "smart-save" | "shift-save" | "potion-save"
-            | "potion-shift-save" | "crossing" | "crossing-check"),
+            | "potion-shift-save" | "berry-save" | "berry-shift-save" | "crossing"
+            | "crossing-check"),
             stock,
             count,
             budget,

@@ -364,6 +364,8 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> 
             | "shift-save"
             | "potion-save"
             | "potion-shift-save"
+            | "berry-save"
+            | "berry-shift-save"
     ) {
         return route::opening(&tab, n, tree_budget, offset, mode);
     }
