@@ -31,6 +31,8 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 16. **Phanpy — lab loss.** [Tape](coach-16.route) · [choices](coach-16.txt) · [review](what-if-16.tsv). Two Psybeams took 15 columns in total. The third ViceGrip landed before the last choice could execute. Keep the accurate hit as an option, include secondary confusion, and stop scoring Thunder Wave against Ground when an attack can connect. This game did not reach the new [Forest checkpoint decision](CHECKPOINTS.md).
 
+17. **Spinda — lab loss with preventable mistakes.** [Tape](coach-17.route) · [choices](coach-17.txt) · [review](what-if-17.tsv). The model treated Spit Up as a 100-power move despite having no stockpiles. It wasted two turns, then mistakenly penalized Weather Ball because it shared a type with the failed move. Treecko finished with Frenzy Plant. Remove unsupported Spit Up, distinguish failed prerequisites from immunity and model Kinesis and the paralysis chance of Thunder. No claim that the better opening wins this game.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.

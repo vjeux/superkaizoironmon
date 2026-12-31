@@ -339,7 +339,12 @@ impl Notes {
                 self.saw_our_attack = true
             }
         }
-        if !self.last_foe_action && line.contains("ATTACK MISSED") {
+        if !self.last_foe_action
+            && (line.contains("ATTACK MISSED")
+                || line.contains("BUT IT FAILED")
+                || line.contains("FAILED TO SPIT UP"))
+        {
+            // A failed prerequisite is not evidence of type immunity.
             self.reported_miss = true
         }
         if !self.last_foe_action && line.contains("CRITICAL HIT") {
@@ -444,7 +449,10 @@ impl Notes {
                             loss
                         };
                         self.no_progress[kind] = 0;
-                    } else if v.pixels == u32::from(bar) {
+                    } else if v.pixels == u32::from(bar)
+                        && v.moves[slot].power > 0
+                        && !matches!(v.moves[slot].id, 138 | 173 | 255 | 264)
+                    {
                         self.no_progress[kind] = self.no_progress[kind].saturating_add(1);
                         self.ineffective |= 1 << slot;
                     }

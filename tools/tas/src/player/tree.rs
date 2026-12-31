@@ -136,12 +136,38 @@ fn status_immunities_are_move_specific() {
     assert!(ineffective_status(261, [10, 10]));
     assert!(!ineffective_status(60, [10, 4]));
 }
+#[test]
+fn no_spit_up_without_stockpile() {
+    let mut n = Notes::default();
+    n.record("SPINDA USED SPIT UP!");
+    n.record("BUT IT FAILED TO SPIT UP A THING!");
+    assert!(n.reported_miss);
+    assert!(!supported(&Move {
+        id: 255,
+        power: 100,
+        ..Default::default()
+    }));
+    assert!(supported(&Move {
+        id: 311,
+        power: 50,
+        ..Default::default()
+    }));
+    assert!(supported(&Move {
+        id: 134,
+        ..Default::default()
+    }));
+}
 fn supported(m: &Move) -> bool {
-    (effective(m) && !matches!(m.id, 117 | 173 | 264 | 283 | 329 | 12 | 32 | 90 | 206 | 353))
+    (effective(m)
+        && !matches!(
+            m.id,
+            117 | 173 | 255 | 264 | 283 | 329 | 12 | 32 | 90 | 206 | 353
+        ))
         || sleep(m.id)
         || matches!(
             m.id,
             28 | 108
+                | 134
                 | 148
                 | 39
                 | 43
@@ -531,7 +557,7 @@ impl Tree<'_> {
                             avoid = true;
                         }
                     }
-                    28 | 108 | 148 => p.smoke = (p.smoke + 1).min(6),
+                    28 | 108 | 134 | 148 => p.smoke = (p.smoke + 1).min(6),
                     48 | 109 => p.confused = true,
                     78 | 86 | 137 => {
                         if m.id != 86 || !w.foe.types.contains(&4) {
@@ -665,6 +691,9 @@ impl Tree<'_> {
                         let dealt = d.min(p.enemy);
                         p.enemy -= dealt;
                         if dealt > 0 {
+                            if m.id == 87 && !p.poison && !p.asleep && r.at(t, 45) % 100 < 30 {
+                                p.paralyzed = true;
+                            }
                             if matches!(m.id, 60 | 93 | 324) && r.at(t, 44) % 100 < 10 {
                                 p.confused = true;
                             }

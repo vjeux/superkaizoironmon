@@ -275,7 +275,7 @@ fn enabled(m: &Move, ability: u8, lab: bool) -> bool {
     // Additional conservative exclusions: healing, forced self-KO, indirect
     // calls and permanent setup. Choosing a move never relaxes the rules.
     player::legal(m, ability, lab)
-        && !matches!(m.id, 256 | 275 | 287 | 289 | 303 | 312)
+        && !matches!(m.id, 255 | 256 | 275 | 287 | 289 | 303 | 312)
         && (lab
             || m.power > 0
             || matches!(
