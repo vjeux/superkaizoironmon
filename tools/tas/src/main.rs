@@ -201,7 +201,8 @@ fn run() -> Result<()> {
             mode @ ("reflex" | "arena" | "opponents" | "checkpoints" | "opening" | "smart-opening"
             | "smart-shift" | "smart-save" | "shift-save" | "potion-save"
             | "potion-shift-save" | "berry-save" | "berry-shift-save" | "crossing"
-            | "crossing-check" | "pewter-smart" | "pewter-shift" | "pewter-value"),
+            | "crossing-check" | "pewter-smart" | "pewter-shift" | "pewter-value"
+            | "carry-smart" | "carry-shift"),
             stock,
             count,
             budget,

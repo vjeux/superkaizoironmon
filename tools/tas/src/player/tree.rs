@@ -8,6 +8,8 @@ use crate::{
     rom::{Chart, Move},
     scout::Actor,
 };
+mod gym;
+mod hiding;
 mod opponent;
 pub(crate) mod smart;
 use super::setup;
@@ -26,11 +28,13 @@ struct Edge {
     dead: u32,
 }
 impl Edge {
-    fn add(&mut self, v: i32) {
+    fn add(&mut self, v: i32, p: Position) {
         self.sum += i64::from(v);
         self.n += 1;
-        self.won += u32::from(v >= 10000);
-        self.dead += u32::from(v < 0)
+        // Resource scoring must not redefine the combat outcome. In a
+        // locked block even a narrow KO can have poor continuation value.
+        self.won += u32::from(p.hp > 0 && p.enemy == 0);
+        self.dead += u32::from(p.hp == 0)
     }
     fn mean(self) -> i32 {
         (self.sum / i64::from(self.n.max(1))) as i32
@@ -46,6 +50,10 @@ pub struct Context {
     pub heal: u32,
     pub stages: Stages,
     pub reserves: u8,
+    // Exact number of subsequent forced opponents in the fixed Pewter
+    // block. Zero selects the baseline (also used outside that block).
+    pub gym_tail: u8,
+    pub repeat_id: Option<usize>,
     pub can_setup: bool,
     pub ohko_risk: bool,
     pub last_physical: Option<bool>,
@@ -805,10 +813,15 @@ impl Tree<'_> {
             let first =
                 m.priority > w.selected.priority || m.priority == w.selected.priority && faster;
             let release = p.charged > 0;
-            let hiding = matches!(m.id, 91 | 340);
             let hp_before_reply = p.hp;
-            if !(first || release && hiding) {
-                self.reply(p, w, r, t)
+            // When slower we are still hidden before releasing. When faster
+            // the opponent instead attacks after takeoff on the charge turn.
+            if !first {
+                if !release {
+                    self.reply(p, w, r, t)
+                } else if let Some(exposed) = hiding::exposed(w, m.id) {
+                    self.reply(p, exposed, r, t)
+                }
             }
             if p.hp == 0 || p.enemy == 0 {
                 return;
@@ -829,7 +842,13 @@ impl Tree<'_> {
                 && !(m.id == 76 && self.ctx.weather.unwrap_or(self.v.mine.ability) == 70)
             {
                 p.charged = a as u8 + 1;
-                avoid = hiding;
+                if first {
+                    if let Some(exposed) = hiding::exposed(w, m.id) {
+                        w = exposed;
+                    } else {
+                        avoid = true;
+                    }
+                }
             } else if r.at(t, 11) % 100 < aim(m, self.v.mine.ability, self.ctx.evasion) {
                 match m.id {
                     id if p.stages.apply(id).is_some() => p.stages = p.stages.apply(id).unwrap(),
@@ -1129,7 +1148,23 @@ impl Tree<'_> {
             hp as i32 + pressure * (pp as i32 * 28 - taxes) + carry
         };
         if p.enemy == 0 {
-            return 12500 + reserve - 50 * i32::from(p.elapsed);
+            let immediate = 12500 + reserve - 50 * i32::from(p.elapsed);
+            if (1..=7).contains(&self.ctx.gym_tail)
+                && matches!(self.ctx.heal, 0 | 20)
+                && self.v.long_window
+                && !self.v.lab
+            {
+                let next = gym::relative(
+                    self.ctx.gym_tail,
+                    p.hp,
+                    self.v.mine.stats[0],
+                    !p.used && self.ctx.heal == 20,
+                );
+                // Shrink a pooled, resource-only forecast toward the existing
+                // tactical evaluation. The latter also prices PP and recharge.
+                return (immediate + (next * 16 / 10 - 1000)) / 2;
+            }
+            return immediate;
         }
         ((48 - bar(p, w)) as i32 * 115 + reserve / 3 + if p.asleep { 450 } else { 0 }).max(0)
     }
@@ -1181,7 +1216,7 @@ impl Tree<'_> {
         for &(node, a) in &path[..len] {
             let n = &mut self.nodes[node as usize];
             n.visits += 1;
-            n.edges[a as usize].add(val)
+            n.edges[a as usize].add(val, p)
         }
         val
     }
@@ -1278,7 +1313,14 @@ pub fn search_with(
         );
         worlds.push(World {
             moves: pool.map(|p| p.fill(v, foe, chart, ctx.weather, r)),
-            selected: Attack::default(),
+            selected: Attack {
+                id: if repeats {
+                    ctx.repeat_id.unwrap_or_default()
+                } else {
+                    0
+                },
+                ..Default::default()
+            },
             foe,
             hit: hit.max(1),
             physical,

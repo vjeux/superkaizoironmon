@@ -30,6 +30,7 @@ struct Lead {
     // variants heal; only the challenger uses the announced recovery.
     berry_observation: Option<bool>,
     past_camper: bool,
+    gym_value: bool,
 }
 impl Lead {
     fn new(g: &mut Dice, t: &Tables, s: &Species, level: u32) -> Self {
@@ -49,6 +50,7 @@ impl Lead {
             fresh_heal: false,
             berry_observation: None,
             past_camper: false,
+            gym_value: false,
         }
     }
     fn grow(&mut self, n: u32) {
@@ -166,6 +168,11 @@ impl Lead {
                     smart: self.smart_plan,
                     can_setup: self.setup && levels != GYM,
                     reserves: (levels.len() - 1 - j) as u8,
+                    gym_tail: if self.gym_value && levels == GYM {
+                        (GYM.len() - 1 - j) as u8
+                    } else {
+                        0
+                    },
                     mask: if med { 31 } else { 15 },
                     heal: if med { 20 } else { 0 },
                     seen_faster: observed,
@@ -565,7 +572,14 @@ pub(super) fn opening(t: &Tables, n: u64, budget: usize, offset: u64, mode: &str
 /// Compare predictors on the locked Pewter window, not isolated first hits.
 /// Keep the runner, medicine, opponent selection rule and indexed dice fixed.
 /// No leader setup. Pressure and Smart may both use earlier observed replies.
-pub(super) fn gym_probe(t: &Tables, n: u64, budget: usize, offset: u64, shift: bool) -> Result<()> {
+pub(super) fn gym_probe(
+    t: &Tables,
+    n: u64,
+    budget: usize,
+    offset: u64,
+    shift: bool,
+    carry: bool,
+) -> Result<()> {
     if !(192..=12288).contains(&budget) || offset.checked_add(n).is_none() {
         return Err("bad Pewter probe range".into());
     }
@@ -602,7 +616,8 @@ pub(super) fn gym_probe(t: &Tables, n: u64, budget: usize, offset: u64, shift: b
                             }
                         };
                         let old = eval(runner.clone());
-                        runner.smart_plan = true;
+                        runner.smart_plan = !carry;
+                        runner.gym_value = carry;
                         let new = eval(runner);
                         scores[idx].add(old, old);
                         scores[idx + 1].add(new, old);
@@ -619,12 +634,12 @@ pub(super) fn gym_probe(t: &Tables, n: u64, budget: usize, offset: u64, shift: b
     });
     assert_eq!(totals[0].total + totals[2].total, n as u32);
     println!(
-        "Pewter planner probe n={n} budget={budget} offset={offset} shift={shift} elapsed={:?}",
+        "Pewter planner probe n={n} budget={budget} offset={offset} shift={shift} carry={carry} elapsed={:?}",
         now.elapsed()
     );
     for (i, s) in totals.into_iter().enumerate() {
         println!(
-            "potion={} smart={} trials={} camper={} gym={} with-potion={} gains={} losses={}",
+            "potion={} challenger={} trials={} camper={} gym={} with-potion={} gains={} losses={}",
             i / 2,
             i % 2,
             s.total,

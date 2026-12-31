@@ -553,6 +553,12 @@ impl Intel {
             solar_release: self.solar_release,
             stages: self.stages,
             reserves: self.reserves,
+            gym_tail: 0,
+            repeat_id: self
+                .tells
+                .last
+                .filter(|(_, loss)| *loss == notes.incoming)
+                .map(|(id, _)| id),
             ohko_risk: self.ohko_risk,
             can_setup: self.setup_allowed,
             evasion: (self.evasion - self.aim).clamp(-6, 6),
