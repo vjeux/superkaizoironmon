@@ -1,5 +1,8 @@
 mod audit;
 mod battle;
+mod blind;
+#[cfg(test)]
+mod blind_tests;
 mod campaign;
 mod capture;
 mod core;
@@ -10,6 +13,7 @@ mod horizon;
 mod mind;
 mod movie;
 mod play;
+mod player;
 mod randomize;
 mod rom;
 mod scout;
@@ -66,7 +70,8 @@ const USAGE: &str = "skim commands:
   list ROUTE FROM TO                (print non-neutral input intervals)
   join OUT.route FILE:FROM:TO ...   (TO may be 'end')
   drive ROM FROM TO STEPS...       (use ./core.so)
-  straight ROM FROM TO STEPS...    (forward only; think for AI + campaign planning)
+  blind STOCK ROM BALL_ORDER OUT   (from boot; player information only)
+  straight ROM FROM TO STEPS...    (retired open-book research; not blind)
   roll TOOLS CLEAN SEED OUT_DIR
   doctor TOOLS OUT_DIR
   scout LEAD_LEVEL GOAL_LEVEL ROM ...
@@ -206,6 +211,7 @@ fn run() -> Result<()> {
             }
             Ok(())
         }
+        ["blind", clean, rom, order, out] => blind::run(clean, rom, order, out),
         ["drive", rom, from, out, steps @ ..] => play::drive(rom, from, out, steps, false),
         ["straight", rom, from, out, steps @ ..] => play::drive(rom, from, out, steps, true),
         ["doctor", tools, dir] => randomize::doctor(tools, dir),

@@ -95,7 +95,7 @@ impl Play {
         self.inputs.truncate(pos);
         Err("no catch in timing window".into())
     }
-    fn token(&mut self, t: &str) -> Result<()> {
+    pub(crate) fn token(&mut self, t: &str) -> Result<()> {
         if let Some(policy) = self.straight.as_mut() {
             if [
                 "starter:", "gap:", "retime:", "align:", "tune:", "segment:", "clip:", "catch:",
@@ -130,7 +130,7 @@ impl Play {
                 }
                 if self.r(0x20242da, 2) * 10 < self.r(0x20242dc, 2) * 9
                     || self.r(0x20242d4, 4) != 0
-                    || self.r(0x2023c08, 1).min(self.r(0x2023c09, 1)) < 2
+                    || self.low()
                 {
                     for op in ["g0,12", "w", "v17,25", "heal", "g46,22", "e"] {
                         self.token(op)?;
@@ -141,7 +141,7 @@ impl Play {
             if t == "relieve" {
                 if self.r(0x20242da, 2) * 10 < self.r(0x20242dc, 2) * 9
                     || self.r(0x20242d4, 4) != 0
-                    || self.r(0x2023c08, 1).min(self.r(0x2023c09, 1)) < 2
+                    || self.low()
                 {
                     let seq = match self.map() {
                         1000 => "v29,62 v7,10 s v26,26 heal n v5,51 v7,1",
@@ -376,6 +376,7 @@ impl Play {
             if self.r(0x20242da, 2) != self.r(0x20242dc, 2) || self.r(0x20242d4, 4) != 0 {
                 return Err("center did not heal".into());
             }
+            self.note_heal();
             return Ok(());
         }
         if t == "items" {

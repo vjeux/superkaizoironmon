@@ -8,6 +8,13 @@ const A: u16 = 256;
 const B: u16 = 1;
 impl Play {
     pub fn r(&self, a: u32, n: usize) -> u32 {
+        if self.is_blind() {
+            let sb = self.c.read(0x3005008, 4).expect("field state pointer");
+            assert!(
+                crate::blind::permitted(a, n, sb),
+                "non-public observation {a:08x} length {n}"
+            );
+        }
         self.c.read(a, n).expect("mapped US 1.1 RAM")
     }
     pub fn cb(&self) -> u32 {
@@ -249,7 +256,9 @@ impl Play {
                     if turns > 50 {
                         return Err("too many turns".into());
                     }
-                    if self.straight.as_ref().is_some_and(|p| p.planning) {
+                    if self.is_blind() {
+                        self.play_visible()?
+                    } else if self.straight.as_ref().is_some_and(|p| p.planning) {
                         self.deliberate()?
                     } else if self.straight.is_some() {
                         self.choose()?
@@ -266,12 +275,20 @@ impl Play {
                 if outcome != 1 {
                     return Err(format!("battle outcome {outcome}").into());
                 }
-                println!(
-                    "{} won trainer {} in {turns} turns",
-                    self.inputs.len(),
-                    self.r(0x20386ae, 2)
-                );
+                if self.is_blind() {
+                    self.note_victory();
+                    println!("{} won trainer in {turns} turns", self.inputs.len());
+                } else {
+                    println!(
+                        "{} won trainer {} in {turns} turns",
+                        self.inputs.len(),
+                        self.r(0x20386ae, 2)
+                    );
+                }
                 return Ok(());
+            }
+            if self.is_blind() && self.blind_learning()? {
+                continue;
             }
             self.skip();
             if !seen && self.inputs.len() - start > 3000 {

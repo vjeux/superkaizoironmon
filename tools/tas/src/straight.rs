@@ -5,6 +5,7 @@ const MON: u32 = 0x2023be4;
 #[derive(Clone, Default)]
 pub struct Policy {
     pub learn: Vec<(u32, u32)>,
+    pub blind: Option<crate::blind::Blind>,
     pub planning: bool,
     pub turns: usize,
 }

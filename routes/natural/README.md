@@ -1,6 +1,6 @@
 # A second experiment: plan without manipulating the cartridge RNG
 
-**Work in progress. No second clear claimed.** The existing published movie is intentionally RNG-manipulated. It is not evidence for this experiment.
+**Retired: not eligible for the [blind challenge](../blind/README.md).** All prescreened worlds and prefixes are excluded. No second clear claimed. The existing published movie is intentionally RNG-manipulated. It is not evidence for this experiment.
 
 ## Contract
 

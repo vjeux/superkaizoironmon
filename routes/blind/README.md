@@ -1,0 +1,34 @@
+# Blind Super Kaizo IronMON — in progress
+
+The earlier [movie](../../README.md) uses timing manipulation. The [intermediate experiment](../natural/README.md) stopped manipulating in-game rolls but still screened worlds and consulted hidden information. **Neither counts here.** No blind victory yet.
+
+## What counts
+
+The [Super rules](https://github.com/PyroMikeGit/SuperKaizoIronMON/tree/9b547782744e7b8bde5cf7051ae07caa41c95667) inherit the [standard rules](https://gist.github.com/valiant-code/adb18d248fa0fae7da6b639e2ee8f9c1#standard-ironmon-ruleset), including *Don't Give Up Without a Fight*. Pick before looking. If the chosen ball is banned, take the next in the predetermined order. Play the lab before deciding to retire. Lose a run, get a different randomization. No favorites, nemesis or shiny exceptions in this policy.
+
+* `blind-deal deal` draws 48-bit ZX worlds and independent, uniform permutations of the three balls from the OS. It rejects duplicates and the entire low-numbered region used by earlier research, not any species or matchup. All draws are written and synced **before** generation. The first digit is the ball to take, from left to right. Further digits are only for prohibited starters. There is no seed scorer, no picking from an inspected set and no holding a winning prefix to try another outcome. A bug or invalid attempt must be reported as such, not silently replaced.
+* Runs may execute concurrently, but one run cannot learn from another during play. Each starts with a blank save. The emulator gets the world; the strategy gets neither its bytes nor its seed, its log, or future opponents. The launcher uses the normal adapter to build the first world (only the seed/settings checks inspect its ZX log); later worlds don't request logs. `blind` cannot accept a checkpoint or an external input program. The emulator's restore function is dropped before input. Delays are fixed UI conventions, never selected by a roll. No alternate moves are tried on the cartridge.
+* This is a TAS, not a claim of manual play or of playing from pixels alone. The controller uses tracker-style read-only access to navigate the map, handle UI prompts and read information available in play, such as the runner's own stats, moves, status and PP. The visible opponent's species and level are the only opposing battle fields allowed. The opponent's health is read from the **48 pixels of the displayed bar**, not numerical HP. The decision code has no opponent move list, ability, IVs, current stats, exact HP, held item, reserves, AI choice or RNG. The clean, hash-checked stock game is the reference for type matchups, original base-stat totals, maps and move properties. The first pilot preceded the runtime address allowlist, so its log also included the trainer's ID after a win; that ID wasn't passed to the player.
+* The player compares plausible spreads based on public species totals, rather than looking up the actual spread. It estimates two-turn sequences, adjusts for priority, accuracy, recoil, drain and drops in power, and records which hits actually moved the bar. A level-up offer is considered only when it appears: compare replacing each slot on coverage and PP over the full type chart. Retreat to a Center when needed where the rules allow it. Those are predictions under uncertainty, not a solver for every battle effect. The fixed early route targets Forest experience before the optional Route 22 rival and deals with the Nugget and Misty as a single commitment.
+
+## Evidence and reproducibility
+
+[First draws](draws-001.tsv), SHA-256 `9b4feac1c3ca6848675f1f60ce7097a31781833d3d4659e7df21c0db4a96afd8`, and [all 96 outcomes](pilot.tsv). 64 lab losses, 32 lab wins, 24 voluntary retirements after a win, eight later losses. None beat Brock. [Draw 6's log](pilot-006.txt) and [controller inputs](pilot-006.route) follow Miltank through the lab and all five Forest trainers. The run ended before reaching the next Center. It wasn't retried. [Next 960 draws](draws-002.tsv) were fixed before starting the next batch, SHA-256 `2570ec7df54a02718bfa2351fd785ad122ed1318ad5c2db06028c2efd460e6f0`.
+
+Build as in the [main README](../../README.md). Work outside the checkout; use your own US 1.1 clean game and a `core.so` symlink to the specified mGBA build. Use new output prefixes. `BIN` below denotes the release binaries directory. Reproduce a past tape as a check, never as an opportunity to branch.
+
+```text
+BIN/skim roll ZX_DIR STOCK.gba 237233872540304 witness
+BIN/skim watch ./core.so witness/game.gba REPO/routes/blind/pilot-006.route
+BIN/skim blind STOCK.gba witness/game.gba 123 reproduction
+cmp reproduction.route REPO/routes/blind/pilot-006.route
+```
+
+To start independent new attempts:
+
+```text
+BIN/blind-deal deal 100 draws.tsv REPO/routes/blind/draws-001.tsv REPO/routes/blind/draws-002.tsv
+BIN/blind-deal ZX_DIR STOCK.gba draws.tsv attempts 8
+```
+
+`stage complete` means the end of the currently authored section, **not** a win. Use the recorded controller version to reproduce decisions. No game, save, game graphics, credentials or BIOS are distributed.
