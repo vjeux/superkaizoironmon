@@ -74,6 +74,7 @@ pub(super) struct Intel {
     paralyzed: bool,
     frozen: bool,
     confused: bool,
+    own_confused: bool,
     tempo: Option<bool>,
     turns: u32,
     last_speed: u32,
@@ -230,6 +231,20 @@ impl Intel {
                     notes.incoming = 0;
                 }
                 self.weather = Some(w);
+            }
+            if !l.starts_with("FOE ") {
+                if l.contains(" WOULD LIKE TO BATTLE!")
+                    || l.contains("SNAPPED OUT")
+                    || l.contains("CURED ITS CONFUSION")
+                {
+                    self.own_confused = false;
+                }
+                if l.contains(" IS CONFUSED")
+                    || l.contains(" BECAME CONFUSED")
+                    || l.contains(" WAS CONFUSED")
+                {
+                    self.own_confused = true;
+                }
             }
             if l.contains(" WOULD LIKE TO BATTLE!") {
                 self.sent = 0;
@@ -444,6 +459,7 @@ impl Intel {
             foe_paralyzed: self.paralyzed,
             foe_frozen: self.frozen,
             foe_confused: self.confused,
+            own_confused: self.own_confused,
             smart: self.use_smart,
             recharge: self.recharge,
             stages: self.stages,

@@ -68,6 +68,7 @@ pub struct Context {
     pub foe_paralyzed: bool,
     pub foe_frozen: bool,
     pub foe_confused: bool,
+    pub own_confused: bool,
     pub smart: bool,
     pub seen_faster: Option<bool>,
 }
@@ -96,6 +97,7 @@ struct Position {
     def_drop: [u8; 2],
     poison: bool,
     confused: bool,
+    own_confused: bool,
     charged: u8,
     recover: bool,
     guard: u8,
@@ -475,6 +477,45 @@ fn ingrain_heals_only_survivors() {
     assert_eq!(roots(20, 33), 22);
     assert_eq!(roots(1, 12), 2);
 }
+fn confusion_check(p: &mut Position, me: Actor, base: Stages, end: u32, coin: u32) -> bool {
+    if !p.own_confused {
+        return false;
+    }
+    // Unknown duration: approximate recovery, never read the countdown.
+    if end % 100 < 28 {
+        p.own_confused = false;
+        return false;
+    }
+    if coin % 2 == 1 {
+        return false;
+    }
+    let atk = stage(p.stages.scale(base, 0, me.stats[1]), p.drop[0]);
+    let def = p.stages.scale(base, 1, me.stats[2]);
+    let loss = (me.level * 2 / 5 + 2) * 40 * atk / def / 50 + 2;
+    p.hp = p.hp.saturating_sub(loss);
+    true
+}
+#[test]
+fn confusion_can_deny_our_hit_without_spending_pp() {
+    let mut p = Position {
+        hp: 17,
+        own_confused: true,
+        pp: [29; 4],
+        ..Default::default()
+    };
+    let me = Actor {
+        stats: [32, 14, 10, 11, 24, 7],
+        level: 5,
+        types: [5, 6],
+        ability: 35,
+    };
+    assert!(confusion_check(&mut p, me, Default::default(), 82, 0));
+    assert_eq!((p.hp, p.pp[0]), (11, 29));
+    assert!(!confusion_check(&mut p, me, Default::default(), 85, 1));
+    assert!(p.own_confused);
+    assert!(!confusion_check(&mut p, me, Default::default(), 0, 0));
+    assert!(!p.own_confused);
+}
 fn stage(n: u32, delta: u8) -> u32 {
     (n * 2 / (2 + u32::from(delta))).max(1)
 }
@@ -500,9 +541,11 @@ fn observation(p: Position, w: World, max: u32) -> u64 {
         p.used,
         p.cured,
         p.recover,
+        p.own_confused,
     ] {
         key = key * 2 + u64::from(x)
     }
+    // Radices reflect the stage cap, 4 move slots, 2 screen kinds and 5 turns.
     for x in [
         p.weak,
         p.smoke,
@@ -510,13 +553,12 @@ fn observation(p: Position, w: World, max: u32) -> u64 {
         p.drop[1],
         p.def_drop[0],
         p.def_drop[1],
-        p.charged,
-        p.guard,
-        p.screen,
     ] {
-        key = key * 8 + u64::from(x)
+        key = key * 7 + u64::from(x);
     }
-    // 109 HP combinations × 2^8 × 8^9 × 13^6 fits a u64.
+    key = key * 5 + u64::from(p.charged);
+    key = key * 3 + u64::from(p.guard);
+    key = key * 6 + u64::from(p.screen);
     key = key * 13 + u64::from(p.slower);
     for stage in p.stages.0 {
         key = key * 13 + (stage + 6) as u64;
@@ -747,16 +789,17 @@ impl Tree<'_> {
             if p.hp == 0 || p.enemy == 0 {
                 return;
             }
-            if !release {
-                p.pp[a] = p.pp[a].saturating_sub(1)
-            }
             p.charged = 0;
             if !p.cured && self.ctx.immobilized && r.at(t, 20) % 100 < 25 {
                 p.cured = true;
             }
-            if !p.cured
-                && (self.ctx.immobilized || self.ctx.paralyzed && r.at(t, 10).is_multiple_of(4))
-            { /* lost turn */
+            let denied = !p.cured && self.ctx.immobilized
+                || confusion_check(p, self.v.mine, self.ctx.stages, r.at(t, 86), r.at(t, 87))
+                || !p.cured && self.ctx.paralyzed && r.at(t, 10).is_multiple_of(4);
+            if !release && !denied {
+                p.pp[a] = p.pp[a].saturating_sub(1);
+            }
+            if denied { /* lost turn */
             } else if charge(m.id)
                 && !release
                 && !(m.id == 76 && self.ctx.weather.unwrap_or(self.v.mine.ability) == 70)
@@ -1077,6 +1120,7 @@ impl Tree<'_> {
             paralyzed: self.ctx.foe_paralyzed,
             frozen: self.ctx.foe_frozen,
             confused: self.ctx.foe_confused,
+            own_confused: self.ctx.own_confused,
             ..Position::default()
         };
         let mut path = [(0u32, 0u8); HORIZON];

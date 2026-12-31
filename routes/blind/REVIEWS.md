@@ -59,6 +59,8 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 30. **Dunsparce — lab loss.** [Tape](coach-30.route) · [choices](coach-30.txt) · [review](what-if-30.tsv). Sandslash moved first and took 18 of 19 HP. Swift dealt eight columns. Gust landed before the second attack. Keep Swift as a reliable hit but price the chance Rock Tomb gives to move first next turn. Apply known stage caps and recompute speed in hypothetical replies.
 
+31. **Armaldo — lab loss.** [Tape](coach-31.route) · [choices](coach-31.txt) · [review](what-if-31.tsv). Flatter left Armaldo confused. Lick did not paralyze. At 17 HP, Max Potion could restore 15 before the next reply but not cure confusion. Mist Ball knocked it out before the next Steel Wing. Include displayed confusion on our side, with uncertain recovery and a possible self-hit that costs the action but not attack PP. Do not use a private countdown.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.
