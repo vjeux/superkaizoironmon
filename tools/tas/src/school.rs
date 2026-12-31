@@ -375,6 +375,9 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> 
     if matches!(mode, "reflex" | "crossing") {
         return route::reflex::run(&tab, n, tree_budget, offset, mode == "crossing");
     }
+    if mode == "pewter-value" {
+        return route::continuation::fit(&tab, n, tree_budget, offset);
+    }
     if matches!(mode, "pewter-smart" | "pewter-shift") {
         return route::gym_probe(&tab, n, tree_budget, offset, mode == "pewter-shift");
     }

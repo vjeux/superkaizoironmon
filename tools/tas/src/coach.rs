@@ -218,7 +218,7 @@ pub fn client(dir: &str, fields: &[&str]) -> Result<()> {
     Ok(())
 }
 pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
-    let extending = matches!(order, "trap45" | "block120" | "pickup151");
+    let extending = matches!(order, "trap45" | "block120" | "pickup151" | "thief192");
     let mut seat = Seat {
         engine: extending || std::env::var_os("SKIM_REVIEW_ENGINE").is_some_and(|s| s == "1"),
         intel: engine::Intel::default(),
@@ -238,7 +238,15 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         if game != "adapter/game.gba" || out != "000001" {
             return Err("only the pinned field interruption can be extended".into());
         }
-        let (prior, log_sha, keys_sha, count, explanation) = if order == "pickup151" {
+        let (prior, log_sha, keys_sha, count, explanation) = if order == "thief192" {
+            (
+                "../coached192-stop",
+                "30f78047822979b528fdcdb580687bc58c35ab40f5d71031b1eb07f38d3925d7",
+                "74b17dbf334d399672f4358ba71842b68f85ab642a2284dcd5b964147b32b7bd",
+                30,
+                "Checkpoint: unchanged 60475-frame input; the announced Mental Herb was stolen from a trainer and is consumable.\n",
+            )
+        } else if order == "pickup151" {
             (
                 "../coached151-stop",
                 "2c990fe6805af9c97c31a67fad313bc5d887d9262c4decbc0c5c350fe5091cfd",
@@ -286,7 +294,9 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
     }
     SEAT.set(Some(seat));
-    let result = if order == "pickup151" {
+    let result = if order == "thief192" {
+        blind::resume_192(clean)
+    } else if order == "pickup151" {
         blind::resume_151(clean)
     } else if order == "block120" {
         blind::resume_120(clean)
@@ -307,6 +317,43 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::finish()?;
     }
     result
+}
+/// The preceding immutable commitment came just after a new send-out.
+/// Set up its public pre-action evidence only; no second evaluation or new
+/// decision. The replayed last-turn messages are processed once by Intel.
+pub(crate) fn carry_thief_prompt(v: &player::View) -> Result<()> {
+    SEAT.with_borrow_mut(|s| {
+        let seat = s.as_mut().ok_or("missing interrupted seat")?;
+        if seat.number != 30 || seat.saved != 60112 {
+            return Err("not the Thief commitment".into());
+        }
+        seat.previous_turn = Some((v.foe.id, v.level, v.hp, v.pixels));
+        seat.intel.carry_thief();
+        Ok(())
+    })
+}
+/// Keep the pinned original messages in the journal, not an extra copy
+/// that would count an attack twice. Hand the messages only to the planner.
+pub(crate) fn seal_thief_history() -> Result<()> {
+    SEAT.with_borrow_mut(|s| {
+        let seat = s.as_mut().ok_or("missing interrupted seat")?;
+        if seat.number != 30
+            || !seat.events.contains("FOE CHARIZARD USED THUNDER!")
+            || !seat.events.contains("SABLEYE USED THIEF!")
+            || !seat
+                .events
+                .contains("SABLEYE STOLE FOE CHARIZARD'S MENTAL HERB!")
+        {
+            return Err("missing on-screen trainer theft evidence".into());
+        }
+        let (_, suffix) = seat
+            .events
+            .split_once('\n')
+            .ok_or("missing original observations")?;
+        seat.intel.interrupted = Some(suffix.into());
+        seat.events.truncate(seat.events.find('\n').unwrap() + 1);
+        Ok(())
+    })
 }
 fn ask(p: &Play, view: &str, actions: &[String]) -> Result<String> {
     SEAT.with_borrow_mut(|s| {

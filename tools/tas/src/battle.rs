@@ -258,6 +258,10 @@ impl Play {
             && let Some(text) = dialogue.line(&self.c)?
         {
             crate::coach::battle_event(text, self.hp(false));
+            if text.contains(" STOLE FOE ") {
+                let trainer = self.r(0x2022b4c, 4) & 8 != 0;
+                self.blind_mut().trainer_item(text, trainer);
+            }
             self.blind_mut().notes.record(text);
             if text.starts_with("FOE ")
                 && (text.contains(" USED ")

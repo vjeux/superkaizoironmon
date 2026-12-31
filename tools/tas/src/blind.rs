@@ -159,6 +159,77 @@ pub struct Blind {
     pub permanent_block: bool,
     pub resume_trapped: bool,
     pub inspect_pickup: bool,
+    // Post-lab Trainer Thief/Covet receipt. The item must match both the
+    // announcement and our own held slot. Never works on a wild encounter.
+    pub stolen: Option<u32>,
+}
+fn trainer_consumable(line: &str) -> Option<u32> {
+    if line.starts_with("FOE ") || line.starts_with("WILD ") {
+        return None;
+    }
+    let (_, rest) = line.split_once(" STOLE FOE ")?;
+    let (_, name) = rest.rsplit_once("'S ")?;
+    Some(match name.strip_suffix('!')? {
+        "MENTAL HERB" => 185,
+        "WHITE HERB" => 180,
+        "BERRY JUICE" => 44,
+        "CHERI BERRY" => 133,
+        "CHESTO BERRY" => 134,
+        "PECHA BERRY" => 135,
+        "RAWST BERRY" => 136,
+        "ASPEAR BERRY" => 137,
+        "LEPPA BERRY" => 138,
+        "ORAN BERRY" => 139,
+        "PERSIM BERRY" => 140,
+        "LUM BERRY" => 141,
+        "SITRUS BERRY" => 142,
+        "FIGY BERRY" => 143,
+        "WIKI BERRY" => 144,
+        "MAGO BERRY" => 145,
+        "AGUAV BERRY" => 146,
+        "IAPAPA BERRY" => 147,
+        "LIECHI BERRY" => 168,
+        "GANLON BERRY" => 169,
+        "SALAC BERRY" => 170,
+        "PETAYA BERRY" => 171,
+        "APICOT BERRY" => 172,
+        "LANSAT BERRY" => 173,
+        "STARF BERRY" => 174,
+        _ => return None,
+    })
+}
+impl Blind {
+    pub(crate) fn trainer_item(&mut self, line: &str, trainer: bool) {
+        if trainer && !self.lab && line.contains(" STOLE FOE ") {
+            self.stolen = trainer_consumable(line);
+        }
+    }
+    fn permits_held(&self, id: u32) -> bool {
+        id == 0 || self.stolen == Some(id)
+    }
+}
+#[test]
+fn announced_trainer_theft_only() {
+    let mut b = Blind::default();
+    const MSG: &str = "SABLEYE STOLE FOE CHARIZARD'S MENTAL HERB!";
+    b.trainer_item(MSG, false);
+    assert!(!b.permits_held(185));
+    for line in [
+        "FOE SABLEYE STOLE FOE CHARIZARD'S MENTAL HERB!",
+        "SABLEYE STOLE WILD CHARIZARD'S MENTAL HERB!",
+        "SABLEYE STOLE FOE CHARIZARD'S LEFTOVERS!",
+        "SABLEYE PICKED UP A MENTAL HERB!",
+    ] {
+        b.trainer_item(line, true);
+        assert_eq!(b.stolen, None);
+    }
+    b.trainer_item(MSG, true);
+    assert!(b.permits_held(185));
+    assert!(!b.permits_held(180));
+    assert!(b.permits_held(0));
+    b.trainer_item("SABLEYE STOLE FOE CHARIZARD'S SITRUS BERRY!", true);
+    assert!(b.permits_held(142));
+    assert!(!b.permits_held(185));
 }
 impl Play {
     pub(crate) fn is_blind(&self) -> bool {
@@ -310,15 +381,15 @@ impl Play {
         self.c.hud()
     }
     pub(crate) fn visible(&self) -> Result<(View, crate::rom::Chart)> {
-        let lab = self
+        let state = self
             .straight
             .as_ref()
             .and_then(|p| p.blind.as_ref())
-            .ok_or("expected blind policy")?
-            .lab;
+            .ok_or("expected blind policy")?;
+        let lab = state.lab;
         let r = Rom::open(&self.cart)?;
         let mine = self.observed(0);
-        if !lab && self.r(MY + 46, 2) != 0 {
+        if !lab && !state.permits_held(self.r(MY + 46, 2)) {
             return Err("retired: held item after lab or catch".into());
         }
         if !lab
@@ -870,6 +941,96 @@ pub(crate) fn resume_151(clean: &str) -> Result<()> {
     }
     p.blind_mut().runners = vec![59, id];
     new_file("000001.start", b"123")?;
+    finish_first_trainer(p, &source, &prior)
+}
+/// A legal trainer Thief proc interrupted the second foe of this battle.
+/// Replay all original masks, including the Thief commitment, unaltered.
+/// The only carried information is the lead and the public display history
+/// from the send-out onward. There is no choice of command or timing here.
+pub(crate) fn resume_192(clean: &str) -> Result<()> {
+    let old = "../coached192-stop";
+    let cart = fs::read(clean)?;
+    let source = fs::read_to_string(format!("{old}/000001.route"))?;
+    let prior = fs::read_to_string(format!("{old}/results.tsv"))?;
+    if digest(&cart) != STOCK
+        || digest(source.as_bytes())
+            != "0baf1bcd37f53f8e2251ed257254edce48e5f38a1e163581bc8d4aa16ca166be"
+        || digest(prior.as_bytes())
+            != "4c26d2d642e5da842fba0277ff34314390818c6b43b621055568cf7f30dc5529"
+        || fs::read(format!("{old}/000001.start"))? != b"321"
+        || std::env::var_os("SKIM_RUN").is_some()
+    {
+        return Err("not the interrupted Thief draw".into());
+    }
+    let (mut c, h) = start("./core.so", "adapter/game.gba")?;
+    if h != "SKIM1 956f958d1ace6720037301df52ee8dacbdd42fef2567a9cdd45ec59e76084cd1 a6166491282a490e4a1544544616675208d493ceace4d7cc5fb987203d2280b4"
+    {
+        return Err("Thief replay identity".into());
+    }
+    c.forward_only();
+    let inputs = crate::tape::expand(&source)?;
+    if inputs.len() != 60475 {
+        return Err("Thief prefix length".into());
+    }
+    let mut p = Play {
+        c,
+        inputs: vec![],
+        cart,
+        straight: Some(Policy {
+            blind: Some(Blind {
+                wins: 1,
+                route_balls: true,
+                bought_balls: 6,
+                ..Default::default()
+            }),
+            ..Default::default()
+        }),
+    };
+    for &key in &inputs[..60112] {
+        p.frames(key, 1);
+    }
+    let (v, _) = p.visible()?;
+    let id = p.r(MY, 2) as usize;
+    if p.control() != 0x802e44d
+        || Rom::open(&p.cart)?.species(id)?.name != "SABLEYE"
+        || v.hp != 29
+        || v.foe.name != "CHARIZARD"
+        || v.pixels != 48
+        || v.moves[1].name != "THIEF"
+        || v.pp[1] != 10
+        || p.r(MY + 46, 2) != 0
+    {
+        return Err("Thief pre-action mismatch".into());
+    }
+    p.blind_mut().runners.push(id);
+    p.blind_mut().notes.remember(&v, 1);
+    crate::coach::carry_thief_prompt(&v)?;
+    let mut dialogue = crate::dialogue::Dialogue::default();
+    for &key in &inputs[60112..] {
+        p.frames(key, 1);
+        if p.r(MY + 40, 2) == 0 {
+            return Err("already fainted".into());
+        }
+        p.trainer_text(&mut dialogue)?;
+    }
+    crate::coach::seal_thief_history()?;
+    if p.inputs != inputs
+        || p.control() != 0x802e44d
+        || p.map() != 1000
+        || p.r(0x2024029, 1) != 1
+        || p.r(0x2022b4c, 4) & 8 == 0
+        || p.r(MY + 32, 1) != 46
+        || p.r(MY + 46, 2) != 185
+        || p.blind_mut().stolen != Some(185)
+        || p.r(MY + 40, 2) != 17
+        || p.r(MY + 42, 1) != 9
+    {
+        return Err("not the original Mental Herb interruption".into());
+    }
+    new_file("000001.start", b"321")?;
+    finish_first_trainer(p, &source, &prior)
+}
+fn finish_first_trainer(mut p: Play, source: &str, prior: &str) -> Result<()> {
     let res = (|| -> Result<()> {
         // The next command resolves the current encounter, not a new battle.
         p.settle(false)?;
@@ -893,7 +1054,7 @@ pub(crate) fn resume_151(clean: &str) -> Result<()> {
     let wins = p.blind_mut().wins;
     let line = format!("frames={} wins={wins} status={status}", p.inputs.len());
     let encoded = crate::tape::encode(&p.inputs);
-    if !crate::tape::expand(&encoded)?.starts_with(&crate::tape::expand(&source)?) {
+    if !crate::tape::expand(&encoded)?.starts_with(&crate::tape::expand(source)?) {
         return Err("changed interruption".into());
     }
     new_file("000001.route", encoded.as_bytes())?;

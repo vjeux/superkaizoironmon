@@ -8,6 +8,7 @@ use crate::{
     scout::Actor,
 };
 use std::thread;
+pub(super) mod continuation;
 pub(super) mod reflex;
 const RICK: &[u32] = &[9, 9];
 const DOUG: &[u32] = &[11, 11, 11];
@@ -65,10 +66,21 @@ impl Lead {
         self.pp = self.moves.each_ref().map(|m| u32::from(m.pp))
     }
     fn block(&mut self, t: &Tables, levels: &[u32], id: u64, budget: usize, save: bool) -> bool {
+        self.block_from(t, levels, id, budget, save, 0)
+    }
+    fn block_from(
+        &mut self,
+        t: &Tables,
+        levels: &[u32],
+        id: u64,
+        budget: usize,
+        save: bool,
+        start: usize,
+    ) -> bool {
         let mut recharge = false;
         let mut side = self.actor;
         let mut stages = player::setup::Stages::default();
-        for (j, &level) in levels.iter().enumerate() {
+        for (j, &level) in levels.iter().enumerate().skip(start) {
             if levels == GYM && j == 2 {
                 self.past_camper = true;
                 side = self.actor;

@@ -84,6 +84,7 @@ fn recoil_is_not_part_of_the_enemy_hit() {
 #[derive(Default)]
 pub(super) struct Intel {
     pub observed: Reply,
+    pub interrupted: Option<String>,
     // Built from the hash-checked stock reference and already displayed moves.
     public_moves: Vec<crate::rom::Move>,
     tells: Tells,
@@ -267,7 +268,15 @@ fn only_first_two_forest_trainers_and_displayed_moves() {
     assert_eq!(tells.seen, [87, 66, 0, 0]);
 }
 impl Intel {
+    pub(super) fn carry_thief(&mut self) {
+        self.sent = 2;
+        self.turns = 1;
+        self.last_speed = 19;
+        self.stages = crate::player::setup::Stages([-2, -2, 0, 0, 0]);
+    }
     pub fn update(&mut self, lines: &str, v: &View, r: &Rom, notes: &mut Notes) {
+        let pending = self.interrupted.take();
+        let lines = pending.as_deref().unwrap_or(lines);
         if self.public_moves.is_empty() {
             self.public_moves = (1..=354)
                 .map(|i| r.attack(i))

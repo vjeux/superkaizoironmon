@@ -201,7 +201,7 @@ fn run() -> Result<()> {
             mode @ ("reflex" | "arena" | "opponents" | "checkpoints" | "opening" | "smart-opening"
             | "smart-shift" | "smart-save" | "shift-save" | "potion-save"
             | "potion-shift-save" | "berry-save" | "berry-shift-save" | "crossing"
-            | "crossing-check" | "pewter-smart" | "pewter-shift"),
+            | "crossing-check" | "pewter-smart" | "pewter-shift" | "pewter-value"),
             stock,
             count,
             budget,
@@ -263,6 +263,9 @@ fn run() -> Result<()> {
         ["dialogue", rom, route, after] => dialogue::replay(rom, route, after.parse()?),
         ["resume-block-120", clean] => {
             coach::serve(clean, "adapter/game.gba", "block120", "000001")
+        }
+        ["resume-thief-192", clean] => {
+            coach::serve(clean, "adapter/game.gba", "thief192", "000001")
         }
         ["resume-pickup-151", clean] => {
             coach::serve(clean, "adapter/game.gba", "pickup151", "000001")
