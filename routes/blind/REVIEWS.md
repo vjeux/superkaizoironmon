@@ -371,6 +371,18 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 186. **Pewter loss — Rust review.** [Tape](coach-186.route) · [choices](coach-186.txt) · [review](what-if-186.tsv). 8 trainer wins, 56 decisions, 34 own and 28 opposing move announcements. Last opposing move: BODY SLAM. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 23; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 5. Policy held fixed.
 
+187. **lab loss — Rust review.** [Tape](coach-187.route) · [choices](coach-187.txt) · [review](what-if-187.tsv). 0 trainer wins, 3 decisions, 2 own and 3 opposing move announcements. Last opposing move: ROCK BLAST. Escape failures: 0. Rejected: 0. Compare spending medicine against repeat pressure. Close: 2; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 2. Policy held fixed.
+
+188. **lab loss — Rust review.** [Tape](coach-188.route) · [choices](coach-188.txt) · [review](what-if-188.tsv). 0 trainer wins, 1 decisions, 0 own and 1 opposing move announcements. Last opposing move: CROSS CHOP. Escape failures: 0. Rejected: 0. Check priority and action denial; do not infer attack damage. Close: 1; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
+
+189. **lab loss — Rust review.** [Tape](coach-189.route) · [choices](coach-189.txt) · [review](what-if-189.tsv). 0 trainer wins, 6 decisions, 3 own and 5 opposing move announcements. Last opposing move: AEROBLAST. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 1; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 6. Policy held fixed.
+
+190. **Forest loss — Rust review.** [Tape](coach-190.route) · [choices](coach-190.txt) · [review](what-if-190.tsv). 1 trainer wins, 18 decisions, 3 own and 6 opposing move announcements. Last opposing move: CRUNCH. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+191. **lab loss — Rust review.** [Tape](coach-191.route) · [choices](coach-191.txt) · [review](what-if-191.tsv). 0 trainer wins, 3 decisions, 2 own and 3 opposing move announcements. Last opposing move: THUNDER. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 1; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
+
+192. **Sableye — Thunder hit before Bounce and again in the air.** [Tape](coach-192.route) · [choices](coach-192.txt) · [review](what-if-192.tsv). Sableye beat Exploud in the lab, declined eleven Forest candidates, and beat Poochyena. After Tickle twice, special Thief took eight columns from Charizard and stole a legal consumable Mental Herb in a trainer fight. The empty-slot stop was not a loss. At 17/32 the controller valued Bounce slightly higher even though Thunder had already acted first and hit for 12. Allow documented trainer theft of consumables only. Correct the model: Thunder reaches airborne targets, so Bounce does not grant a protected turn here. Keep the actual loss, never run another input on this cartridge.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.
