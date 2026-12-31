@@ -19,6 +19,9 @@ Follow FAST.md with the same profiles and compiler flags. For each variant subst
 | `wide` | loops | coalesced | bound cycle cost on entry and backedges; keep the working registers local |
 | `thread` | wide | coalesced | computed-goto dispatch in cold Thumb regions (GCC/Clang) |
 | `turbo` | thread | coalesced | lower supported ROM Thumb loops with work-RAM access |
+| `regions` | turbo | coalesced | expand to guarded Thumb instruction regions (negative result) |
+| `sprint` | turbo | coalesced | specialize same-bank Thumb jumps and aligned IWRAM stack frames |
+| `channels` | sprint | coalesced | reuse stable PSG stereo mixes while preserving every sample |
 
 `native-core coverage game.bin` reports approximate instruction class and backward-edge coverage **excluding the previously recognized poll**; it emits no guest addresses or opcodes. These are retired instruction shares, not wall-clock fractions. The report attributes each site to the first containing backward edge in profile order; an internal branch may execute fewer times than the rest of the loop. On the completed-run profile, 17–32-instruction complex IWRAM loops accounted for 34.34% of non-poll instructions. Another 9.45% were 7–16-instruction linear IWRAM loops. The top 1,200 sites across both modes covered 85%, the top 4,800 covered 95%. That ranking is not the same thing as the compiler's separate per-mode budgets.
 
@@ -47,5 +50,24 @@ A later three-way comparison on the same 20,000 frames measured `phase` 10.341 s
 An unprofiled budget comparison on the game 20 prefix gave 8.719 / 8.857 / 8.968 s for `turbo` at 1,200 / 2,400 / 4,800 sites versus 9.780 s for `phase` and 8.144 s for `phase` PGO. All three budgets matched stock checks. Training `turbo` 1,200 on the same 20,000-frame prefix as `phase` and running the full 60,670-frame tape in a fresh three-way comparison gave **32.183 s original PGO, 27.326 s phase PGO, 24.805 s turbo PGO**. That is about 1.30× original PGO on this tape. The 120-frame checks, menu bars and end fingerprint agreed with stock. On held-out games 24 and 32, `turbo` PGO matched stock on every frame and menu edge (10,661 and 10,215 frames). This is still a small sample. Training/replay frames are never counted as additional game attempts.
 
 In 812 in-core samples of `phase` PGO, `_dmaEvent` fell to 0.7%. Thumb hot pages, ISA handlers and `skimThumb` remained 17.7%, 15.6% and 11.5% respectively. This motivated optimizing cold as well as hot instruction dispatch.
+
+## Whole-loop and subroutine measurements
+
+Further paired runs (same 20,000-frame prefix, stride 120, each compared to stock):
+
+| Comparison | `skim speed` wall seconds, in listed order |
+|---|---|
+| `phase`, `loops`, `wide` (non-PGO) | 10.341, 9.226, 9.344 |
+| `phase`, `turbo` with budgets 1,200 / 2,400 / 4,800 (non-PGO) | 9.780, 8.719, 8.857, 8.968 |
+| `turbo`, `regions` (non-PGO) | 8.958, 9.095 |
+| `turbo`, `sprint` (non-PGO) | 9.113, 8.447 |
+
+More compiled sites and broader Thumb regions did not help these trials. The stack path in `sprint` iterates only set register bits when all transferred words are aligned and inside internal work RAM. It charges the original bus stall **after** writing any loaded PC. A Thumb jump within the same in-bounds cartridge bank updates the last jump, prefetch and mask directly only when idle detection cannot observe the difference. All other transitions take the original path.
+
+Full 60,670-frame game 20, stride 120, one additional PGO comparison: original native 32.1830 s, `phase` 27.3257 s, `turbo` 24.8051 s. That's **2,446 frames/s, 1.297× original native**. All three matched stock. Held-out games 24 and 32 matched stock at stride 1 with `turbo` PGO. In 723 `turbo` samples, cold Thumb dispatch was 18.8%, Thumb hot pages 16.0%, `skimThumb` 6.4%, whole ARM loops 5.8%. Single-game improvements cannot be extrapolated from the number of guest instructions alone.
+
+## ROM-free differential tests
+
+`channels` checks that no square, wave or noise oscillator can step over the whole remaining sample batch, including the stale-channel refresh condition. Only under that guard, without an external mixer callback, can it reuse one stereo PSG mix. Every FIFO sample, bias, clipping operation and serialized output is retained. Run `rustc --edition=2024 PATH_TO_SAMPLE_TEST -o sample-driver` on `tools/tas/src/bin/native-core/sample-test.rs` in the same scratch layout as below, then `./sample-driver ./sprint/mgba_libretro.so ./build/mgba_libretro.so` with `channels` in `build`. Each file is checked against the loaded library's inode. 500,000 synthetic full audio states matched; for two million stable batches median CPU time was 0.0916 vs 0.0597 s. This measures only the favorable case; falling back on an active channel still costs the guard.
 
 The standalone `tools/tas/src/bin/native-core/dma-test.rs` is a source-only synthetic test. In a fresh private directory containing the pinned checkout named `mgba`, a build directory named `build` and an earlier reference `baseline/mgba_libretro.so`, compile with `rustc --edition=2024 PATH_TO_TEST -o dma-driver` and run `./dma-driver baseline build`. It writes a temporary host-ABI probe and executable there. The test compares 5,000 synthetic transfers both at a competing hardware event and after completion (including timestamps wrapping) before timing six interleaved runs. With 100,000 256-beat synthetic transfers per run, median CPU time fell from 0.7253 to 0.1997 s. This is a **subsystem microbenchmark**, not game throughput. The probe checks the device and inode of the loaded library via `dladdr` in *each* process, fails if the wrong object was loaded, and rejects comparisons without a reduction in scheduler ticks. An independent rerun with the load check and positive control matched all snapshots (622,777 vs 269,487 scheduler ticks), median 0.7233 vs 0.1968 s. Use a reference with plain DMA, not another coalescing build.

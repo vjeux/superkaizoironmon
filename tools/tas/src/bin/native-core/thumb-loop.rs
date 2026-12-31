@@ -214,6 +214,8 @@ pub(super) fn thumb(out: &mut String, block: &BTreeMap<u32, u32>, start: u32) ->
     Ok(true)
 }
 
+include!("regions.rs");
+
 #[test]
 fn operand_shapes() {
     for op in 0..=65535 {

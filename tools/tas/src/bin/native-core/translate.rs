@@ -108,6 +108,12 @@ pub fn generate_mode(
     fast: bool,
     variant: &str,
 ) -> Result<String> {
+    let regions = thumb && variant == "regions";
+    let variant = if variant == "regions" {
+        "turbo"
+    } else {
+        variant
+    };
     let lower_thumb = thumb && variant == "turbo";
     let variant = if variant == "turbo" {
         "thread"
@@ -150,7 +156,19 @@ pub fn generate_mode(
             writeln!(out, "case 0x{pc:x}: goto p{pc:x};")?;
         }
         writeln!(out, "default: goto fallback;}}")?;
+        let gates = if regions {
+            thumb_loop::regions(block)
+        } else {
+            BTreeMap::new()
+        };
         for (&pc, &op) in block {
+            if let Some(&gate) = gates.get(&pc) {
+                writeln!(out, "p{pc:x}: goto gate_{gate:x};")?;
+                if pc == gate {
+                    thumb_loop::emit_region(&mut out, block, &gates, pc)?;
+                }
+                continue;
+            }
             let idx = if thumb {
                 op >> 6
             } else {

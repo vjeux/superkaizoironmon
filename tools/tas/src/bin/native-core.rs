@@ -75,7 +75,15 @@ fn prepare(p: &Path, mode: &str) -> Result<()> {
         p,
         matches!(
             mode,
-            "dma" | "stream" | "pipeline" | "phase" | "loops" | "wide" | "thread" | "turbo"
+            "dma"
+                | "stream"
+                | "pipeline"
+                | "phase"
+                | "loops"
+                | "wide"
+                | "thread"
+                | "turbo"
+                | "regions"
         ),
     )?;
     if matches!(mode, "headless" | "profile") {
@@ -145,21 +153,37 @@ fn load(files: &[String]) -> Result<Vec<(u64, u32, u32)>> {
     rows.sort_unstable_by(|a, b| b.cmp(a));
     Ok(rows)
 }
+#[path = "native-core/audio.rs"]
+mod audio;
 #[path = "native-core/bus.rs"]
 mod bus;
 #[path = "native-core/dma.rs"]
 mod dma;
+#[path = "native-core/stack.rs"]
+mod stack;
 #[path = "native-core/translate.rs"]
 mod translate;
 fn compile(p: &Path, limit: usize, files: &[String], mode: &str) -> Result<()> {
+    let channels = mode == "channels";
+    let sprint = mode == "sprint" || channels;
+    let mode = if sprint { "turbo" } else { mode };
     let fast = !matches!(mode, "aot" | "dma");
     if files.is_empty() || !(8..=16384).contains(&limit) {
         return Err("need one or more local profiles, budget 8..16384".into());
     }
     let rows = load(files)?;
     prepare(p, mode)?;
+    if channels {
+        let file = "src/gba/audio.c";
+        let mut s = fs::read_to_string(p.join(file))?;
+        audio::prepare(&mut s)?;
+        save(p, file, &s)?;
+    }
     for (name, thumb) in [("src/arm/isa-thumb.c", true), ("src/arm/isa-arm.c", false)] {
         let mut s = source(p, name)?;
+        if thumb && sprint {
+            s = stack::prepare(&s)?;
+        }
         if matches!(mode, "bus" | "pipeline") {
             s = bus::specialize(&s)?;
         }
@@ -168,7 +192,7 @@ fn compile(p: &Path, limit: usize, files: &[String], mode: &str) -> Result<()> {
         } else {
             translate::SLOW_ARM
         });
-        if thumb && matches!(mode, "thread" | "turbo") {
+        if thumb && matches!(mode, "thread" | "turbo" | "regions") {
             s.push_str(&translate::thread::threaded(&source(
                 p,
                 "include/mgba/internal/arm/emitter-thumb.h",
@@ -199,7 +223,7 @@ fn compile(p: &Path, limit: usize, files: &[String], mode: &str) -> Result<()> {
 fn main() -> Result<()> {
     let args = env::args().skip(1).collect::<Vec<_>>();
     match args.first().map(String::as_str) {
-        Some("aot" | "burst" | "bus" | "dma" | "stream" | "pipeline" | "phase" | "loops" | "wide" | "thread" | "turbo") if args.len()>=4 => compile(Path::new(&args[1]), args[2].parse()?, &args[3..],&args[0]),
+        Some("aot" | "burst" | "bus" | "dma" | "stream" | "pipeline" | "phase" | "loops" | "wide" | "thread" | "turbo" | "regions" | "sprint" | "channels") if args.len()>=4 => compile(Path::new(&args[1]), args[2].parse()?, &args[3..],&args[0]),
         Some("headless" | "profile") if args.len()==2 => prepare(Path::new(&args[1]), &args[0]),
         Some("coverage") if args.len()>1 => translate::coverage(&load(&args[1..])?),
         Some("top") if args.len()>1 => {
@@ -220,6 +244,6 @@ fn main() -> Result<()> {
             }
             Ok(())
         }
-        _ => Err("native-core profile|headless MGBA_WORKTREE; aot|burst|bus|dma|stream|pipeline|phase|loops|wide|thread|turbo MGBA_WORKTREE LIMIT PROFILE...; coverage|top PROFILE...".into()),
+        _ => Err("native-core profile|headless MGBA_WORKTREE; aot|burst|bus|dma|stream|pipeline|phase|loops|wide|thread|turbo|regions|sprint|channels MGBA_WORKTREE LIMIT PROFILE...; coverage|top PROFILE...".into()),
     }
 }
