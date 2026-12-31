@@ -63,7 +63,7 @@ Further paired runs (same 20,000-frame prefix, stride 120, each compared to stoc
 | `turbo`, `sprint` (non-PGO) | 9.113, 8.447 |
 | `sprint`, `channels` (non-PGO) | 8.937, 9.145 |
 
-`channels` was not faster on this tape despite the favorable isolated mix benchmark. `sprint` separately matched the full game 20 checks and both game 24 and 32 at every frame. `turbo` PGO also matched the original stock checkpoints on the 109,552-frame Brock tape (35, 77 menu edges) and the 46,598-frame bind tape (45, 357 edges including the rejected inputs).
+Both `sprint` and `channels` matched the prefix. `channels` was not faster on this tape despite the favorable isolated mix benchmark. `sprint` separately matched the full game 20 checks and games 24 and 32 at every frame. `turbo` PGO also matched the original stock checkpoints on the 109,552-frame Brock tape (35, 77 menu edges) and the 46,598-frame bind tape (45, 357 edges including the rejected inputs). Treat single pairs as exploratory, not stable rankings. See [the time budget and a no-guest hardware experiment](SPEED-BUDGET.md) for what remains after removing pixel rendering.
 
 More compiled sites and broader Thumb regions did not help these trials. The stack path in `sprint` iterates only set register bits when all transferred words are aligned and inside internal work RAM. It charges the original bus stall **after** writing any loaded PC. A Thumb jump within the same in-bounds cartridge bank updates the last jump, prefetch and mask directly only when idle detection cannot observe the difference. All other transitions take the original path.
 
