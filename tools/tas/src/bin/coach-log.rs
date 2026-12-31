@@ -106,7 +106,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         {
             continue;
         }
-        summary.push_str(line.trim_end());
+        // Old journals can contain a sleep counter in the low three bits.
+        // Export a boolean asleep badge instead; never rewrite the original.
+        let mut sanitized = line.trim_end().to_owned();
+        if (line.starts_with("battle ") || line.starts_with("wild ") || line.contains(" | map "))
+            && let Some(at) = line.find("status=").or_else(|| line.find("status "))
+        {
+            let pos = at + 7;
+            if let Some(bits) = line
+                .get(pos..pos + 2)
+                .and_then(|s| u8::from_str_radix(s, 16).ok())
+                && bits & 7 != 0
+            {
+                sanitized.replace_range(pos..pos + 2, &format!("{:02x}", (bits & 0xf8) | 1));
+            }
+        }
+        summary.push_str(&sanitized);
         summary.push('\n');
     }
     if open

@@ -33,6 +33,8 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 17. **Spinda — lab loss with preventable mistakes.** [Tape](coach-17.route) · [choices](coach-17.txt) · [review](what-if-17.tsv). The model treated Spit Up as a 100-power move despite having no stockpiles. It wasted two turns, then mistakenly penalized Weather Ball because it shared a type with the failed move. Treecko finished with Frenzy Plant. Remove unsupported Spit Up, distinguish failed prerequisites from immunity and model Kinesis and the paralysis chance of Thunder. No claim that the better opening wins this game.
 
+18. **Scyther — lab loss and observation-boundary defect.** [Tape](coach-18.route) · [choices](coach-18.txt) · [review](what-if-18.tsv). Lovely Kiss put Scyther to sleep. At 12/26 after a 14-point hit, Berry Juice would have restored full HP before another reply but not cured sleep. The model narrowly preferred attacking; Double-Edge ended it. The automatic decision used the presence of sleep, but the raw private journal contained the hidden sleep counter. Keep the loss, disclose the defect and do not treat such a journal as a clean blind witness. The public export replaces the countdown with one asleep badge; future games normalize at the shared read boundary before the policy and journal. The historical input tape is unchanged.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.

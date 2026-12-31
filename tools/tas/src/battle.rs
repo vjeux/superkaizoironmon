@@ -6,6 +6,21 @@ const BATTLE: u32 = 0x8011115;
 const MON: u32 = 0x2023be4;
 const A: u16 = 256;
 const B: u16 = 1;
+// Visible badges only. The raw sleep field also encodes a private countdown;
+// remove it at the common read boundary before any policy or journal sees it.
+fn status_badge(bits: u32) -> u32 {
+    (bits & 0xf8) | u32::from(bits & 7 != 0)
+}
+#[test]
+fn no_sleep_duration_in_observations() {
+    for i in 1..=7 {
+        assert_eq!(status_badge(i), 1);
+        assert_eq!(status_badge(0xa000 | i), 1)
+    }
+    for i in [0, 8, 16, 32, 64, 128] {
+        assert_eq!(status_badge(i), i);
+    }
+}
 impl Play {
     pub fn r(&self, a: u32, n: usize) -> u32 {
         if self.is_blind() {
@@ -14,6 +29,12 @@ impl Play {
                 crate::blind::permitted(a, n, sb),
                 "non-public observation {a:08x} length {n}"
             );
+            if a == MON + 76 || a == 0x20242d4 {
+                return status_badge(self.c.read(a, n).expect("own status"));
+            }
+            if a == MON + 80 {
+                return self.c.read(a, n).expect("own move lock") & 0x80000000;
+            }
         }
         self.c.read(a, n).expect("mapped US 1.1 RAM")
     }
