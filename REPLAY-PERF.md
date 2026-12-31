@@ -42,9 +42,7 @@ Early paired non-PGO results on this shared host: `aot` 13.722 s vs `burst` 13.1
 
 For an initial PGO check I trained `phase` on only the first 20,000 frames of game 20. The full 60,670-frame game (including that training prefix) measured 60.805 s stock, 31.681 s previous PGO, 27.877 s phase PGO. That is 1.136× the previous optimized build on one shared-host run, not a 100× result or a stable throughput estimate. The every-120-frame checks, 41 menu observations and final fingerprints matched across all three. On held-out game 32, every frame of the 10,215-frame input and both menu observations matched stock under `phase` PGO. These were passive tests on previously finished runs, not new attempts or a change of live core.
 
-Additional **paired**, non-PGO checks on the same 20,000 frames, all with stock-matching stride-120 output: `aot` 13.102 s vs `stream` 12.272 s; `aot` 11.181 s vs `phase` 10.521 s; `phase` 9.867 s vs `loops` 9.027 s (1.093×). These pairs were run at different host loads; do not multiply the ratios or compare unpaired numbers. Nine ARM loop entries were compiled.
-
-Full game 20 (60,670 frames, stride 120, 41 menu observations): stock **60.805 s**, original PGO **31.681 s**, `phase` PGO **27.877 s** (2,176 frames/s, 2.18× stock, 1.136× original PGO). All check files matched byte for byte. Held-out game 32 (10,215 frames) also matched stock at stride 1. These timings include generating the requested comparisons, not ROM loading. This does not establish 100× real time or 100× stock.
+A later three-way comparison on the same 20,000 frames measured `phase` 10.341 s, `loops` 9.226 s, `wide` 9.344 s. Nine ARM loop entries were compiled. These are single trials under different host loads, so do not multiply the ratios. All three modes have passed the 20,000-frame stride-120 comparison against stock. Neither the private register file nor synthetic loop speed alone predicts end-to-end performance.
 
 In 812 in-core samples of `phase` PGO, `_dmaEvent` fell to 0.7%. Thumb hot pages, ISA handlers and `skimThumb` remained 17.7%, 15.6% and 11.5% respectively. This motivated optimizing cold as well as hot instruction dispatch.
 
