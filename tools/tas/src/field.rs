@@ -55,16 +55,18 @@ impl Play {
         if lost_capture(self.r(0x2023e8a, 1), self.r(0x20242da, 2)) {
             return Err("lead fainted during capture".into());
         }
-        if crate::coach::active()
-            && self.cb() == 0x8011115
+        if self.cb() == 0x8011115
             && let Some(line) = text.line(&self.c)?
             && (line.starts_with("WILD ")
                 || line.contains("CAN'T ESCAPE NOW!")
                 || line.contains("SUPER EFFECTIVE")
                 || line.contains("CRITICAL HIT"))
         {
-            if line.contains("CAN'T ESCAPE NOW!") && !line.starts_with("WILD ") {
+            if self.is_blind() && line.contains("CAN'T ESCAPE NOW!") && !line.starts_with("WILD ") {
                 self.blind_mut().permanent_block = true;
+            }
+            if line.starts_with("WILD ") && line.contains(" USED ") {
+                println!("wild-display\t{}\t{line}", self.inputs.len());
             }
             crate::coach::event(line);
         }

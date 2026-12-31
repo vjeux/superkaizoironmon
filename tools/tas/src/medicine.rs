@@ -2,6 +2,67 @@
 //! Let the ordinary battle menu spend the action; do not count on a free heal.
 use crate::{Result, play::Play};
 const M: u32 = 0x2023be4;
+fn return_key(i: usize) -> u16 {
+    if i == 0 {
+        256
+    } else if i >= 101 && i % 2 == 1 {
+        1
+    } else {
+        0
+    }
+}
+#[test]
+fn medicine_observation_does_not_change_buttons() {
+    let mut expected = vec![256, 0];
+    expected.extend([0; 99]);
+    expected.extend([1, 0].repeat(100));
+    assert_eq!(expected, (0..301).map(return_key).collect::<Vec<_>>());
+}
+/// Passive check: starting from a recorded item commitment, locate the lead
+/// confirmation. Execute only existing masks, not an alternate menu path.
+pub(crate) fn audit_return(game: &str, route: &str, from: usize) -> Result<()> {
+    let keys = crate::tape::expand(&std::fs::read_to_string(route)?)?;
+    let (mut c, _) = crate::start("./core.so", game)?;
+    c.forward_only();
+    let mut p = Play {
+        c,
+        inputs: Vec::new(),
+        cart: vec![],
+        straight: Some(crate::straight::Policy {
+            blind: Some(Default::default()),
+            ..Default::default()
+        }),
+    };
+    let mut dialogue = crate::dialogue::Dialogue::default();
+    for (i, &k) in keys.iter().enumerate() {
+        if i >= from
+            && i < from.saturating_add(800)
+            && k == 256
+            && p.cb() == 0x811ec19
+            && p.r(0x203b0a9, 1) == 0
+        {
+            let recorded = keys.get(i..i + 301).ok_or("short tail")?;
+            if !recorded.iter().copied().eq((0..301).map(return_key)) {
+                return Err("not the recorded item tail".into());
+            }
+            let trainer = p.r(0x2022b4c, 4) & 8 != 0;
+            for &mask in recorded {
+                p.frames(mask, 1);
+                p.observe_return(&mut dialogue, trainer)?;
+            }
+            println!(
+                "checked unmodified medicine tail [{i},{}) trainer={trainer}",
+                i + 301
+            );
+            return Ok(());
+        }
+        p.frames(k, 1);
+        if i >= from && p.cb() == 0x8011115 {
+            dialogue.line(&p.c)?;
+        }
+    }
+    Err("lead medicine selection missing".into())
+}
 fn heal_value(i: u32) -> u32 {
     match i {
         13 | 44 => 20,
@@ -175,7 +236,7 @@ impl Play {
         println!("clerk moved; continuing without sample");
         Ok(())
     }
-    pub(crate) fn medicine(&mut self) -> Result<bool> {
+    pub(crate) fn medicine(&mut self, dialogue: &mut crate::dialogue::Dialogue) -> Result<bool> {
         if self.blind_mut().lab {
             return Ok(false);
         }
@@ -225,7 +286,7 @@ impl Play {
         } else {
             return Ok(false);
         };
-        self.spend_medicine(j)
+        self.spend_medicine(j, dialogue, true)
     }
     pub(crate) fn medicine_actions(&self) -> Vec<(usize, u32, u32)> {
         let status = self.r(M + 76, 4) & 255;
@@ -239,7 +300,12 @@ impl Play {
             })
             .collect()
     }
-    pub(crate) fn spend_medicine(&mut self, j: usize) -> Result<bool> {
+    pub(crate) fn spend_medicine(
+        &mut self,
+        j: usize,
+        dialogue: &mut crate::dialogue::Dialogue,
+        trainer: bool,
+    ) -> Result<bool> {
         let hp = self.r(M + 40, 2);
         let max = self.r(M + 44, 2);
         let status = self.r(M + 76, 4) & 255;
@@ -261,14 +327,36 @@ impl Play {
         if self.cb() != 0x811ec19 || self.r(0x203b0a9, 1) != 0 {
             return Err("expected party lead for medicine".into());
         }
-        self.tap(256);
-        self.frames(0, 99);
-        self.mash(1, 200);
+        self.blind_mut().notes.previous = None;
+        // Keep the exact same button sequence. The opponent can announce
+        // a reply while the party menu is closing. Share the encounter's
+        // decoder across that boundary, including its duplicate suppression.
+        for i in 0..301 {
+            self.frames(return_key(i), 1);
+            self.observe_return(dialogue, trainer)?;
+        }
         if self.cb() != 0x8011115 {
             return Err("could not return to battle after medicine".into());
         }
-        self.blind_mut().notes.previous = None;
         Ok(true)
+    }
+    fn observe_return(
+        &mut self,
+        dialogue: &mut crate::dialogue::Dialogue,
+        trainer: bool,
+    ) -> Result<()> {
+        if self.cb() != 0x8011115 {
+            return Ok(());
+        }
+        if trainer {
+            self.trainer_text(dialogue)?;
+            if self.r(M + 40, 2) == 0 {
+                return Err("lead fainted".into());
+            }
+        } else {
+            self.watch_capture(dialogue)?;
+        }
+        Ok(())
     }
     fn use_bag_row(&mut self, j: usize, id: u32) -> Result<()> {
         self.cursor(0x2023ff8, 1)?;
@@ -371,7 +459,7 @@ impl Play {
                 self.use_bag_row(j, id)?;
                 self.frames(0, 38);
             } else {
-                self.spend_medicine(j)?;
+                self.spend_medicine(j, &mut text, false)?;
             }
             for _ in 0..2100 {
                 self.watch_capture(&mut text)?;

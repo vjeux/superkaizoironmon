@@ -435,7 +435,7 @@ impl Play {
                                     .into(),
                             );
                         }
-                        if self.coach_wild()? {
+                        if self.coach_wild(&mut wild_dialogue)? {
                             continue;
                         }
                         running = true;

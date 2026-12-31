@@ -672,7 +672,7 @@ impl Play {
         }
         ask(self, &prompt, &choices)
     }
-    pub(crate) fn coach_wild(&mut self) -> Result<bool> {
+    pub(crate) fn coach_wild(&mut self, dialogue: &mut crate::dialogue::Dialogue) -> Result<bool> {
         // No attack is ever offered. If escape is the only outcome we can
         // choose, do it; otherwise let the player conserve or use a heal.
         let medicine = self.medicine_actions();
@@ -716,18 +716,21 @@ impl Play {
         }
         let action = ask(self, &info, &possible)?;
         if let Some(j) = action.strip_prefix("item") {
-            self.spend_medicine(j.parse()?)
+            self.spend_medicine(j.parse()?, dialogue, false)
         } else {
             Ok(false)
         }
     }
-    pub(crate) fn coach_action(&mut self) -> Result<bool> {
+    pub(crate) fn coach_action(
+        &mut self,
+        dialogue: &mut crate::dialogue::Dialogue,
+    ) -> Result<bool> {
         if SEAT.with_borrow(|s| s.as_ref().unwrap().pending.is_some()) {
             return Ok(false);
         }
         let a = self.coach_turn(true)?;
         if let Some(j) = a.strip_prefix("item") {
-            return self.spend_medicine(j.parse()?);
+            return self.spend_medicine(j.parse()?, dialogue, true);
         }
         let i = a[4..].parse::<usize>()? - 1;
         SEAT.with_borrow_mut(|s| s.as_mut().unwrap().pending = Some(i));

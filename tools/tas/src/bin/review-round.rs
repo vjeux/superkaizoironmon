@@ -120,6 +120,14 @@ fn play(repo: &str, zx: &str, core: &str, start: usize, count: usize, path: &Pat
         if choices != a.choices || choices != r.choices {
             return Err("review coverage mismatch".into());
         }
+        if journal
+            .lines()
+            .filter(|l| l.starts_with("Alternative: "))
+            .count()
+            != choices
+        {
+            return Err(format!("game {n}: manual intervention. Run worksheet and review before signing; no further draw.").into());
+        }
         let frames = end
             .strip_prefix("frames=")
             .and_then(|l| l.split_whitespace().next())
@@ -226,14 +234,7 @@ fn play(repo: &str, zx: &str, core: &str, start: usize, count: usize, path: &Pat
             totals[8],
             totals[9]
         );
-        if wins >= 8
-            || a.denied > 0
-            || journal
-                .lines()
-                .filter(|l| l.starts_with("Alternative: "))
-                .count()
-                != choices
-        {
+        if wins >= 8 || a.denied > 0 {
             println!(
                 "Review checkpoint at game {n}: wins={wins}, rejected={}, no further draw.",
                 a.denied

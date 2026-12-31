@@ -179,6 +179,17 @@ fn entry(r: &mut Review, prompt: &str, n: usize, a: &str) -> Result<()> {
                 )?;
                 check="Check whether a legality guard, missing mechanic or resource reservation excluded the alternative.".into();
             }
+        } else if tree.is_empty() && text(prompt, "Alternative: ").is_none() {
+            // Manual interventions have no tree and no engine alternative.
+            // Allow the worksheet, never an automatic sign-off. Never
+            // manufacture rollout counts.
+            r.unscored += 1;
+            issue(r);
+            write!(
+                effect,
+                "Unscored manual choice: {selected} rather than {other}. No simulated survival comparison is available."
+            )?;
+            check="Stop for manual review of legal moves, PP, and whether either choice can still deal damage.".into();
         } else {
             return Err(format!("missing selected battle estimate at {n}").into());
         }
@@ -293,6 +304,16 @@ mod tests {
         assert_eq!(first.choices, 1);
         assert!(review(journal).unwrap().rows.starts_with(&first.rows));
         assert!(review(&p.replace("legal: move2", "legal: move1")).is_err());
+    }
+    #[test]
+    fn only_an_unscored_intervention_can_lack_a_tree() {
+        let before = "#1 frame 75\nbattle lab | LEAD L5 HP 5/30\nvs FOE L8 bar 1/48\n1: PROTECT power=0\n2: FAKE OUT power=40\nlegal: move1 move2\n";
+        let commit = "commit\t1\tmove2\tSpend PP while the foe is asleep\n";
+        let r = review(&format!("{before}{commit}")).unwrap();
+        assert_eq!(r.unscored, 1);
+        assert!(r.rows.contains("Unscored manual choice"));
+        assert!(review(&format!("{before}Alternative: move1\n{commit}")).is_err());
+        assert!(review(&format!("{before}Tree: malformed\n{commit}")).is_err());
     }
     #[test]
     fn reject_fabricated_scores() {

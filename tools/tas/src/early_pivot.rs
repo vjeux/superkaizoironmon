@@ -153,7 +153,7 @@ impl Play {
                         return Ok(());
                     }
                     if let Some(j) = choice.strip_prefix("item") {
-                        self.spend_medicine(j.parse()?)?;
+                        self.spend_medicine(j.parse()?, &mut text, false)?;
                         for _ in 0..1700 {
                             self.watch_capture(&mut text)?;
                             if self.control() == 0x802e44d || self.cb() == 0x80565c9 {

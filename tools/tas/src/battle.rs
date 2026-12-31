@@ -252,6 +252,24 @@ impl Play {
         }
         Ok(())
     }
+    pub(crate) fn trainer_text(&mut self, dialogue: &mut crate::dialogue::Dialogue) -> Result<()> {
+        if self.is_blind()
+            && self.cb() == BATTLE
+            && let Some(text) = dialogue.line(&self.c)?
+        {
+            crate::coach::battle_event(text, self.hp(false));
+            self.blind_mut().notes.record(text);
+            if text.starts_with("FOE ")
+                && (text.contains(" USED ")
+                    || text.contains(" WITH ")
+                    || text.contains(" ABSORB")
+                    || text.contains("COLOR CHANGE"))
+            {
+                println!("display\t{}\t{text}", self.inputs.len());
+            }
+        }
+        Ok(())
+    }
     pub fn battle(&mut self, limit: usize) -> Result<()> {
         let start = self.inputs.len();
         let mut seen = false;
@@ -260,27 +278,7 @@ impl Play {
         let mut turns = 0;
         while self.inputs.len() - start < if self.is_blind() { 180000 } else { 40000 } {
             if self.cb() == BATTLE {
-                if self.is_blind()
-                    && let Some(text) = dialogue.line(&self.c)?
-                {
-                    crate::coach::battle_event(text, self.hp(false));
-                    self.straight
-                        .as_mut()
-                        .unwrap()
-                        .blind
-                        .as_mut()
-                        .unwrap()
-                        .notes
-                        .record(text);
-                    if text.starts_with("FOE ")
-                        && (text.contains(" USED ")
-                            || text.contains(" WITH ")
-                            || text.contains(" ABSORB")
-                            || text.contains("COLOR CHANGE"))
-                    {
-                        println!("display\t{}\t{text}", self.inputs.len());
-                    }
-                }
+                self.trainer_text(&mut dialogue)?;
                 seen = true;
                 let ctrl = self.control();
                 if ACTION.contains(&ctrl) {
@@ -292,11 +290,11 @@ impl Play {
                         return Err("expected solo lead, singles".into());
                     }
                     if crate::coach::active() {
-                        if self.coach_action()? {
+                        if self.coach_action(&mut dialogue)? {
                             items += 1;
                             continue;
                         }
-                    } else if self.is_blind() && items < 8 && self.medicine()? {
+                    } else if self.is_blind() && items < 8 && self.medicine(&mut dialogue)? {
                         items += 1;
                         continue;
                     }
