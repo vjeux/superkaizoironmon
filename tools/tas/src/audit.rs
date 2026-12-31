@@ -13,6 +13,8 @@ pub struct Audit {
     badges: u32,
     last: u32,
     won: Option<u32>,
+    safari_throws: u32,
+    pivot: bool,
 }
 impl Audit {
     pub fn tick(&mut self, c: &Core, frame: usize, keys: u16) -> Result<()> {
@@ -42,6 +44,24 @@ impl Audit {
                 )?;
             }
             let map = r(sb + 4, 1) * 1000 + r(sb + 5, 1);
+            if !self.pivot
+                && map == 1066
+                && self.safari_throws == 1
+                && r(0x2024029, 1) == 3
+                && r(0x2023e8a, 1) == 7
+            {
+                self.pivot = true;
+                writeln!(
+                    self.report,
+                    "{frame}\tsafari-capture\tWest\tL{} Speed={} SpA={}",
+                    r(0x20243a0, 1),
+                    r(0x20243aa, 2),
+                    r(0x20243ac, 2)
+                )?;
+            }
+            if map == 1092 && (10..=12).contains(&r(sb, 2)) && (8..=10).contains(&r(sb + 2, 2)) {
+                return Err("entered purified zone".into());
+            }
             if self.map != Some(map) {
                 self.map = Some(map);
                 writeln!(
@@ -63,6 +83,27 @@ impl Audit {
             return Ok(());
         }
         let ctrl = r(0x3004fe0, 4);
+        if ctrl == 0x80dd5b9 && chosen {
+            let cursor = r(0x2023ff8, 1);
+            if cursor == 0 {
+                self.safari_throws += 1;
+                if self.map != Some(1066)
+                    || self.safari_throws > 1
+                    || self.badges != 15
+                    || r(0x2023c3c, 2) != 327
+                    || r(0x2023c66, 1) != 41
+                    || r(0x2023c5c, 1) != 11
+                {
+                    return Err(format!("unexpected Safari throw at {frame}").into());
+                }
+                writeln!(
+                    self.report,
+                    "{frame}\tsafari-ball\tCrawdaunt L41 Water Absorb"
+                )?;
+            } else if cursor != 3 {
+                return Err("unplanned Safari action".into());
+            }
+        }
         let action = matches!(ctrl, 0x802e44d | 0x80e7651);
         let moves = matches!(ctrl, 0x802ea25 | 0x80e799d);
         if !action && !moves {
@@ -82,8 +123,10 @@ impl Audit {
             if id != 327 && (item != 0 || matches!(ability, 4 | 75)) {
                 return Err(format!("hold or ability outside strategy at trainer {id}").into());
             }
-            if id == 327 && species != 131 {
-                return Err("wrong starter".into());
+            if species != if self.pivot { 327 } else { 131 } || (self.pivot && ability != 11) {
+                return Err(
+                    format!("wrong trainer lead at {frame}: {species} ability {ability}").into(),
+                );
             }
             let sb2 = r(0x300500c, 4);
             if !(0x02000000..0x0203f000).contains(&sb2) || r(sb2 + 21, 1) & 2 == 0 {
@@ -93,11 +136,18 @@ impl Audit {
         if !chosen {
             return Ok(());
         }
-        if action && !trainer {
-            if r(0x2023ff8, 1) != 3 {
-                return Err(format!("non-run wild action at frame {frame}").into());
+        let ghost = self.map == Some(1093) && flags & 0xa000 == 0xa000;
+        if action && ghost {
+            writeln!(self.report, "{frame}\tstory\tSilph Scope ghost")?;
+        }
+        if action && !trainer && !ghost {
+            match r(0x2023ff8, 1) {
+                3 => self.wild += 1,
+                1 if self.map == Some(3024) && r(0x2024029, 1) == 1 => {
+                    writeln!(self.report, "{frame}\tbag\tRoute 6 HM friend")?
+                }
+                _ => return Err(format!("unexpected wild action at frame {frame}").into()),
             }
-            self.wild += 1;
         }
         if moves {
             let slot = r(0x2023ffc, 1);
@@ -105,7 +155,9 @@ impl Audit {
                 return Err("move cursor outside grid".into());
             }
             let mv = r(0x2023bf0 + slot * 2, 2);
-            if !trainer || r(0x2023bce, 2) != 0 || !matches!(mv, 8 | 53 | 56 | 59 | 152 | 242 | 323)
+            if (!trainer && !ghost)
+                || r(0x2023bce, 2) != 0
+                || !matches!(mv, 8 | 53 | 56 | 59 | 152 | 242 | 323)
             {
                 return Err(format!("unplanned move #{mv} at {frame}").into());
             }

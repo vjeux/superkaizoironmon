@@ -88,7 +88,42 @@ impl Play {
         self.mash(1, 600);
         Ok(())
     }
+    fn catch(&mut self, max: usize) -> Result<()> {
+        let state = self.c.snapshot()?;
+        let pos = self.inputs.len();
+        let initial = self.r(0x2024029, 1);
+        for delay in 0..=max {
+            self.c.restore(&state)?;
+            self.inputs.truncate(pos);
+            self.frames(0, delay);
+            self.tap(256);
+            for i in 0..2600 {
+                self.frames(if i % 2 == 0 { 1 } else { 0 }, 1);
+                if i > 50 && self.control() == 0x802e44d {
+                    break;
+                }
+                if self.r(0x2024029, 1) == initial + 1
+                    && self.cb() == 0x80565c9
+                    && self.r(0x2023e8a, 1) == 7
+                {
+                    self.mash(1, 90);
+                    println!("capture at delay {delay}");
+                    return Ok(());
+                }
+            }
+        }
+        self.c.restore(&state)?;
+        self.inputs.truncate(pos);
+        Err("no catch in timing window".into())
+    }
     fn token(&mut self, t: &str) -> Result<()> {
+        if let Some(n) = t.strip_prefix("hunt:") {
+            let (off, count) = n.split_once(':').ok_or("hunt:offset:count")?;
+            return self.hunt(off.parse()?, count.parse()?);
+        }
+        if let Some(n) = t.strip_prefix("catch:") {
+            return self.catch(n.parse()?);
+        }
         if t == "heal" {
             for op in ["t7,3", "yes", "g7,8", "Down:12", "-:120", "done"] {
                 self.token(op)?;

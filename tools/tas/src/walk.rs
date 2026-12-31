@@ -78,12 +78,34 @@ impl Grid {
                 if matches!(b,0x10..=0x15|0x19..=0x1b) && !self.surf {
                     continue;
                 }
-                if (matches!(b,0x60..=0x71|0x54..=0x57))
-                    && (q != goal || !matches!(mode, 'g' | 'v'))
-                {
+                if matches!(b, 0x60..=0x71) && (q != goal || !matches!(mode, 'g' | 'v')) {
                     continue;
                 }
+                let mut slide = 0;
+                if (0x54..=0x57).contains(&b) {
+                    let mut direction = (0, 0);
+                    while slide < 160 {
+                        match self.get(q).2 {
+                            0x54 => direction = (1, 0),
+                            0x55 => direction = (-1, 0),
+                            0x56 => direction = (0, -1),
+                            0x57 => direction = (0, 1),
+                            0x58 => break,
+                            _ => (),
+                        }
+                        let dst = (q.0 + direction.0, q.1 + direction.1);
+                        if self.get(dst).0 != 0 || self.objects.contains(&dst) {
+                            break;
+                        }
+                        q = dst;
+                        slide += 1;
+                    }
+                    if slide == 160 {
+                        continue;
+                    }
+                }
                 let next = cost
+                    + slide * 5
                     + if jump {
                         21
                     } else if b == 2 {
@@ -154,6 +176,14 @@ impl Play {
                 }
             }
         }
+        // Never route through the purified healing zone of Pokémon Tower.
+        if self.map() == 1092 {
+            for x in 10..=12 {
+                for y in 8..=10 {
+                    g.objects.insert((x, y));
+                }
+            }
+        }
         let p = self.pos();
         if show {
             println!(
@@ -211,14 +241,11 @@ impl Play {
         for i in 0..6000 {
             if self.cb() == 0x8011115 {
                 let flags = self.r(0x2022b4c, 4);
-                if flags & 8 != 0 {
+                if flags & 8 != 0 || (self.map() == 1093 && flags & 0xa000 == 0xa000) {
                     self.battle(16)?;
                     continue;
                 }
-                if flags & 0x80 != 0 {
-                    return Err("Safari: explicit capture required".into());
-                }
-                if self.control() == 0x802e44d {
+                if self.control() == 0x802e44d || self.control() == 0x80dd5b9 {
                     let cursor = self.r(0x2023ff8, 1);
                     self.tap(match cursor {
                         0 | 2 => 128,
@@ -278,6 +305,90 @@ impl Play {
         self.settle(false)?;
         Ok(true)
     }
+    // Enter with Lapras and the field-only helper. Drive individual steps to keep
+    // the pre-encounter input boundary; branch on timing, never edit the encounter.
+    pub fn hunt(&mut self, first: usize, attempts: usize) -> Result<()> {
+        if self.map() != 1066 || self.r(0x2024029, 1) != 2 || self.pos().1 != 27 {
+            return Err("start on West grass row 27 with two party members".into());
+        }
+        let origin = self.c.snapshot()?;
+        let base = self.inputs.len();
+        let mut best = None;
+        let mut total = 0;
+        let mut slots = 0;
+        for i in first..first + attempts {
+            self.c.restore(&origin)?;
+            self.inputs.truncate(base);
+            self.frames(0, i);
+            let mut right = true;
+            for _ in 0..50 {
+                let (x, y) = self.pos();
+                if y != 27 || self.map() != 1066 || self.r(0x2039996, 2) < 5 {
+                    break;
+                }
+                if x >= 24 {
+                    right = false
+                } else if x <= 18 {
+                    right = true
+                }
+                let before = self.inputs.len();
+                for _ in 0..30 {
+                    self.frames(if right { 128 } else { 64 }, 1);
+                    if self.pos() != (x, y) || self.locked() {
+                        break;
+                    }
+                }
+                self.frames(0, 3);
+                for j in 0..1100 {
+                    if self.control() == 0x80dd5b9
+                        || (!self.locked()
+                            && self.r(0x203707b, 1) == 0
+                            && self.inputs.len() - before > 20)
+                    {
+                        break;
+                    }
+                    self.frames(if self.locked() && j % 2 == 0 { 1 } else { 0 }, 1)
+                }
+                if self.control() != 0x80dd5b9 {
+                    continue;
+                }
+                total += 1;
+                let a = 0x2023c3c;
+                if self.r(a, 2) == 327 && self.r(a + 42, 1) == 41 && self.r(a + 46, 2) == 0 {
+                    slots += 1;
+                    let speed = self.r(a + 6, 2);
+                    let spa = self.r(a + 8, 2);
+                    let ability = self.r(a + 32, 1);
+                    let score = speed * 5 + spa * 4 + if ability == 11 { 60 } else { 0 };
+                    if best.as_ref().is_none_or(|(s, _, _)| score > *s) {
+                        println!(
+                            "Crawdaunt delay={i} Speed={speed} SpA={spa} ability={ability} score={score}"
+                        );
+                        best = Some((score, self.inputs[base..].to_vec(), i))
+                    }
+                }
+                if total <= 3 {
+                    println!(
+                        "trial {i} species={} level={}",
+                        self.r(a, 2),
+                        self.r(a + 42, 1)
+                    )
+                }
+                break;
+            }
+        }
+        self.c.restore(&origin)?;
+        self.inputs.truncate(base);
+        let (_, trail, i) = best.ok_or_else(|| format!("no target among {total} encounters"))?;
+        for key in trail {
+            self.frames(key, 1)
+        }
+        if self.control() != 0x80dd5b9 || self.r(0x2023c3c, 2) != 327 {
+            return Err("encounter replay mismatch".into());
+        }
+        println!("{slots}/{total} matching encounters; using delay {i}");
+        Ok(())
+    }
     pub fn walk(&mut self, t: &str) -> Result<()> {
         if t == "grid" {
             self.grid(true)?;
@@ -293,6 +404,8 @@ impl Play {
         };
         let mut banned = HashSet::new();
         let mut final_step = None;
+        let mut visits = HashMap::new();
+        let mut last_step = None;
         for _ in 0..400 {
             self.settle(false)?;
             let curr = self.map();
@@ -307,6 +420,19 @@ impl Play {
                 return Ok(());
             }
             let pos = self.pos();
+            if final_step.is_some()
+                && last_step == Some(goal)
+                && pos != goal
+                && (entry == 14003 || (1047..=1057).contains(&entry))
+            {
+                println!("pad {goal:?} -> {pos:?}");
+                return Ok(());
+            }
+            let count = visits.entry(pos).or_insert(0);
+            *count += 1;
+            if *count > 6 {
+                return Err(format!("repeated position {pos:?} towards {t}").into());
+            }
             let grid = self.grid(false)?;
             if mode == 'v' {
                 let (_, _, b) = grid.get(goal);
@@ -325,8 +451,10 @@ impl Play {
                 mode = 'g'
             }
             let path = grid.path(pos, goal, mode, &banned)?;
-            if let Some(&(_, dir)) = path.first() {
+            if let Some(&(next, dir)) = path.first() {
+                last_step = Some(next);
                 if !self.one_step(dir)? {
+                    last_step = None;
                     banned.insert((pos, dir));
                 }
                 continue;

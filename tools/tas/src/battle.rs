@@ -55,8 +55,12 @@ impl Play {
     fn skip(&mut self) {
         // First prompt: decline learning. Second prompt: confirm giving up.
         let q = self.r(0x2023d74, 4);
-        // For seed 26281796 replace Arm Thrust with Crabhammer. The move picker starts on slot 0.
-        let learn = q == 0x081d8a9c && self.r(0x2024022, 2) == 152 && self.r(MON, 2) == 131;
+        // Slot 0 is reserved for the level-up attack on each leg of seed 26281796.
+        let learn = q == 0x081d8a9c
+            && matches!(
+                (self.r(MON, 2), self.r(0x2024022, 2)),
+                (131, 152) | (327, 323)
+            );
         let press = if q == 0x081d8aab || learn { A } else { B };
         self.frames(
             if self.inputs.last() == Some(&press) {
@@ -82,6 +86,7 @@ impl Play {
             if !m.usable()
                 || (matches!(me.ability, 37 | 74) && m.kind <= 8)
                 || matches!(m.id, 36 | 38 | 66 | 344 | 251 | 255)
+                || (self.r(MON, 2) == 327 && !matches!(m.id, 53 | 56 | 242 | 323))
             {
                 continue;
             }
@@ -134,7 +139,13 @@ impl Play {
                     }
                     self.skip();
                 }
-                if self.hp(false) == 0 || self.hp(true) >= opp || self.cb() != BATTLE {
+                // A mandatory flinch (e.g. first-turn Fake Out), sleep or a Protect turn
+                // can be survivable even though no action damages the opponent yet.
+                if self.hp(false) == 0
+                    || self.hp(true) > opp
+                    || self.cb() != BATTLE
+                    || (self.hp(true) == opp && !ACTION.contains(&self.control()))
+                {
                     continue;
                 }
                 let dealt = opp - self.hp(true);
@@ -190,8 +201,9 @@ impl Play {
                 seen = true;
                 let ctrl = self.control();
                 if ACTION.contains(&ctrl) {
-                    if self.r(0x2022b4c, 4) & 8 == 0 {
-                        return Err("not a trainer battle".into());
+                    let flags = self.r(0x2022b4c, 4);
+                    if flags & 8 == 0 && !(self.map() == 1093 && flags & 0xa000 == 0xa000) {
+                        return Err("not a trainer or the required Tower ghost".into());
                     }
                     if self.r(0x2023bce, 2) != 0 || self.r(0x2023bcc, 1) != 2 {
                         return Err("expected solo lead, singles".into());

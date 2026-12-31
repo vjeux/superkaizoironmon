@@ -15,6 +15,25 @@ target/release/skim audit BUILD/mgba_libretro.so PRIVATE/run/game.gba PRIVATE/br
 
 The separate `audit` pass checks the checkpoint stream and samples RAM at action boundaries, recording map changes, trainer IDs, choices and badges. It rejects a repeated trainer, a loss, an unexpected held item in a trainer battle after the lab, and moves outside this route's attack list. It is a partial check, not an adjudicator.
 
+`routes/misty.route` (163,272 frames) and `routes/anne.route` (214,453 frames) are longer input-only prefixes from power-on. The first has 34 verified trainer wins and both badges. Lapras fought the bridge trainers and the Rocket, went straight back to Misty's gym and finished before visiting Bill. The second has 46 trainer wins and HM01. The only battle on the ship was rival 427. Use `build` then `audit` as for Brock and compare [Misty's trace](routes/misty.tsv) or the [ship trace](routes/anne.tsv).
+
+Subsequent independently replayed prefixes, each with a matching TSV trace in `routes/`:
+
+* `surge.route`: 236,125 frames; 50 trainers. The only helper is a Route 6 Seviper. It learns Cut; Lapras remains the sole fighter. Both switches are pressed in order before challenging Surge.
+* `lavender.route`: 308,465 frames; 68 trainers. Rock Tunnel without Flash. Defeat the Tower rival on arrival, then leave to get the Scope.
+* `erika.route`: 360,154 frames; 78 trainers. Collect Tea and HM02, clear the gym before Rocket Hideout.
+* `flute.route`: 443,463 frames; 98 trainers. Route the spinner maze, collect the Silph Scope, teach Fly to the helper, revisit the Tower for the story, avoid the purified healing area, win the mandatory unveiled ghost fight, get the Flute, and **run** from the Route 12 static encounter. The story ghost is a separate event in the audit, not an optional wild kill or a trainer.
+* `safari.route`: 477,961 frames; 103 trainers. Reach Safari West with four badges; collect the Gold Teeth and Surf before going after the pivot. Don't clear Silph Co. or the dojo yet: that experience will be worth much more to the new lead. Final WRAM `c871165c58ff31723a85bb33bcefe884538ac62d3c88f54fee3addd1f08a6c30`.
+
+### What one frame buys
+
+Replaying the same prefix to frame 58,289 against Brock's second opponent, I tested two branches through frame 58,635. Both choose Crabhammer; the only decision changed was when to confirm it.
+
+* Press A immediately: Cyndaquil stays at **57/57**, Lapras falls to **87/98**.
+* Wait one frame and press A: Cyndaquil falls to **0/57**, Lapras stays at **98/98**.
+
+The second is the actual [movie input](routes/brock.tsv#L58). No RNG state was written. These were equal-horizon checks using `A - *B:344` and `- A - *B:343` respectively, where `-` is a neutral frame, starting with frame 58,289 (zero-based).
+
 ## Seed 26281796
 
 The middle ball was fixed *before* searching. In FireRed this is Squirtle's slot, **third** in ZX, with rival branch 327 in the lab and 439 in the final battle. Screened 28,000,000 seeds, built 1,760 complete randomizations from the shortlists, and scored both halves together. [Reproduction hashes and settings](routes/26281796.txt).
