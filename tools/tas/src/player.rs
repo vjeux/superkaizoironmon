@@ -37,6 +37,8 @@ pub struct Notes {
     pub shielded: bool,
     pub last_foe_action: bool,
     pub poison: bool,
+    pub choice_band: Option<String>,
+    pub sealed: Vec<String>,
 }
 fn legal(m: &Move, ab: u8, lab: bool) -> bool {
     m.id != 0
@@ -244,6 +246,17 @@ impl Notes {
             *self = Self::default();
             return;
         }
+        if let Some((_, x)) = line.split_once("EFFECT ALLOWS ONLY ")
+            && let Some((name, _)) = x.split_once(" TO BE USED")
+        {
+            self.choice_band = Some(name.to_owned());
+        }
+        if let Some((_, x)) = line.split_once("CAN'T USE THE SEALED ") {
+            let name = x.trim().trim_end_matches('!').to_owned();
+            if !self.sealed.contains(&name) {
+                self.sealed.push(name)
+            }
+        }
         let foe = line.starts_with("FOE ");
         if let Some((_, name)) = line.split_once(" USED ") {
             self.last_foe_action = foe;
@@ -358,10 +371,15 @@ impl Notes {
         }
         let possible = scenarios(v);
         let mut scores = [0i64; 4];
+        let allowed = |m: &Move| {
+            !self.sealed.contains(&m.name)
+                && self.choice_band.as_ref().is_none_or(|only| *only == m.name)
+        };
         let mut available = [false; 4];
         let mut fallback = None;
         for (i, m) in moves.iter().enumerate() {
-            if v.pp[i] == 0
+            if !allowed(m)
+                || v.pp[i] == 0
                 || m.id == v.disabled
                 || m.id == v.last_forbidden
                 || !legal(m, v.mine.ability, v.lab)
@@ -552,7 +570,8 @@ impl Notes {
                         v.lab
                             && v.pp[i] > 0
                             && legal(m, v.mine.ability, true)
-                            && !matches!(m.id, 256 | 275 | 287 | 289 | 312 | 138)
+                            && allowed(m)
+                            && !matches!(m.id, 256 | 275 | 287 | 289 | 303 | 312 | 138)
                             && m.id != v.disabled
                             && m.id != v.last_forbidden
                     })

@@ -357,8 +357,15 @@ pub fn finish_lab(clean: &str, game: &str, old: &str, out: &str) -> Result<()> {
     new_file(format!("{out}.start"), b"finish unfinished lab only")?;
     let (mut c, _) = start("./core.so", game)?;
     c.forward_only();
+    let mut prior_dialogue = crate::dialogue::Dialogue::default();
+    let mut prior_notes = Notes::default();
     for &k in &inputs {
-        c.frame(k)
+        c.frame(k);
+        if c.read(0x30030f4, 4)? == 0x8011115
+            && let Some(line) = prior_dialogue.line(&c)?
+        {
+            prior_notes.record(line);
+        }
     }
     let mut p = Play {
         c,
@@ -367,6 +374,7 @@ pub fn finish_lab(clean: &str, game: &str, old: &str, out: &str) -> Result<()> {
         straight: Some(Policy {
             blind: Some(Blind {
                 lab: true,
+                notes: prior_notes,
                 ..Blind::default()
             }),
             ..Policy::default()
@@ -423,6 +431,8 @@ pub fn run(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         println!("badge\tBrock\t{}", p.inputs.len());
         p.fixed(include_str!("../../../routes/blind/ship.inputs"))?;
         println!("stage\tAnne\t{}", p.inputs.len());
+        p.fixed(include_str!("../../../routes/blind/erika.inputs"))?;
+        println!("stage\tErika\t{}", p.inputs.len());
         Ok(())
     })();
     let wins = p.blind_mut().wins;

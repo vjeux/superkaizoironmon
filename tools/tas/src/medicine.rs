@@ -118,8 +118,17 @@ impl Play {
         self.cursor(0x2023ff8, 1)?;
         self.tap(256);
         self.frames(0, 100);
+        if self.cb() != 0x8107f59 && self.control() == 0x802e44d {
+            self.tap(256);
+            self.frames(0, 100)
+        }
         if self.cb() != 0x8107f59 {
-            return Err("bag did not open".into());
+            return Err(format!(
+                "bag did not open, UI={:x} action={:x}",
+                self.cb(),
+                self.control()
+            )
+            .into());
         }
         for _ in 0..2 {
             if self.r(0x203ad02, 2) == 0 {

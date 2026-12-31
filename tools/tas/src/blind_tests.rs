@@ -77,6 +77,60 @@ fn learn_immunity_only_from_battle_text() {
     assert_eq!(notes.decide(&v, &chart), Some(0));
 }
 #[test]
+fn visible_locks() {
+    let mut n = Notes::default();
+    n.record("CHOICE BAND'S EFFECT ALLOWS ONLY ICE PUNCH TO BE USED! ");
+    assert_eq!(n.choice_band.as_deref(), Some("ICE PUNCH"));
+    n.record("TAUROS CAN'T USE THE SEALED IRON TAIL! ");
+    assert_eq!(n.sealed, ["IRON TAIL"]);
+}
+#[test]
+fn fourth_accounting() {
+    let draws = include_str!("../../../routes/blind/draws-004.tsv");
+    let out = include_str!("../../../routes/blind/results-004.tsv");
+    let fixes = include_str!("../../../routes/blind/lab-completions-004.tsv");
+    assert_eq!(draws.lines().count(), out.lines().count());
+    let mut open = fixes.lines().skip(1);
+    let mut lab_wins = 0;
+    for (d, r) in draws.lines().zip(out.lines()) {
+        assert!(r.starts_with(d));
+        if !r.contains("wins=0 ") {
+            lab_wins += 1;
+            continue;
+        }
+        if r.ends_with("lead fainted") {
+            continue;
+        }
+        let f = open.next().unwrap().split('\t').collect::<Vec<_>>();
+        assert_eq!(f[0], d.split('\t').next().unwrap());
+        assert!(r.contains(&format!("frames={} ", f[1])));
+        lab_wins += usize::from(f[3] == "won then retired");
+    }
+    assert!(open.next().is_none());
+    assert_eq!(lab_wins, 843);
+    assert_eq!(
+        out.lines()
+            .filter(|s| s
+                .split("wins=")
+                .nth(1)
+                .unwrap()
+                .split_whitespace()
+                .next()
+                .unwrap()
+                .parse::<usize>()
+                .unwrap()
+                >= 9)
+            .count(),
+        7
+    );
+    assert_eq!(
+        tape::expand(include_str!("../../../routes/blind/vaporeon.route"))
+            .unwrap()
+            .len(),
+        213650
+    );
+}
+#[test]
 fn only_public_opponent_fields() {
     let sb = 0x202552c;
     for addr in 0x2023c3c..0x2023d44 {
@@ -150,7 +204,9 @@ fn disjoint_draws_and_complete_accounting() {
         assert!(third_report.contains(&format!("frames={frames} wins={won} ")));
     }
     let mut used = BTreeSet::new();
-    for data in [first, second, third, fourth] {
+    let fifth = include_str!("../../../routes/blind/draws-005.tsv");
+    assert_eq!(fifth.lines().count(), 9600);
+    for data in [first, second, third, fourth, fifth] {
         for (i, l) in data.lines().enumerate() {
             let row = l.split('\t').collect::<Vec<_>>();
             assert_eq!(row.len(), 3);
