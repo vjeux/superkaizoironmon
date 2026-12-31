@@ -23,6 +23,8 @@ pub(crate) fn permitted(a: u32, n: usize, sb: u32) -> bool {
             | (0x2023c3c, 2)
             | (0x2023c66, 1)
             | (0x20370f4, 1)
+            // sMenu: visible cursor and last row, not party data.
+            | (0x203ade6 | 0x203ade8,1)
             | (0x2023c12, 2)
     ) {
         return true;
@@ -637,7 +639,12 @@ pub fn run(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
             let (to_rival, after) = ROAD
                 .split_once("w g33,5 done e v26,26 heal")
                 .ok_or("missing Route 22 branch")?;
-            p.fixed(to_rival)?;
+            let (_, travel) = to_rival
+                .split_once("v6,12 n n v36,19")
+                .ok_or("missing post-lab route")?;
+            p.fixed("*B:200")?;
+            p.unequip_lead(1, 0)?;
+            p.fixed(&format!("v6,12 n n v36,19{travel}"))?;
             let next=p.field_choice("Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym",&["rival","skip"])?;
             if next == "rival" {
                 p.fixed("w g33,5 done e v26,26 heal")?;

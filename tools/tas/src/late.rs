@@ -194,6 +194,17 @@ pub fn fixture(clean: &str, game: &str, from: &str, case: &str, out: &str) -> Re
         }),
     };
     let result = (|| match case {
+        "equipment-lab" => p.unequip_lead(1, 0),
+        "equipment-solo" => p.unequip_lead(1, 1),
+        "equipment-switch" => {
+            p.expect_party(2)?;
+            p.start_menu(1)?;
+            p.fixed("A -:122 Right -:12 A -:33")?;
+            p.party_row_from_bottom(1, 2)?;
+            p.fixed("A -:24 Left -:12 A -:130 *B:220")?;
+            p.unequip_lead(2, 1)
+        }
+        "equipment-duo" => p.unequip_lead(2, 1),
         "forest" => p.forest_strength().map(|_| ()),
         "routes" => p.fixed(SAFFRON),
         "silph" => p.fixed(

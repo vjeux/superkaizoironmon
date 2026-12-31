@@ -69,6 +69,8 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 35. **Qwilfish → Walrein — first reviewed Brock fight.** [Tape](coach-35.route) · [choices](coach-35.txt) · [review](what-if-35.tsv). After a first-ball level-eight Forest pivot, Walrein cleared all five Forest trainers, the optional Route 22 rival and the camper. Mega Drain restored full HP against Brock’s Drowzee. Flame Wheel left Vileplume at 25 columns. It used Agility, then took in sunlight before Dragon Rage left two columns. SolarBeam knocked out Walrein from 82/82 before it could finish. Model the visible charge and order and keep fixed damage independent of prior bar estimates. A different second hit might have finished but is not a demonstrated win. First live use of partial Smart AI in the Forest; not a badge.
 
+36. **Meganium — equipment violation, not a faint.** [Tape](coach-36.route) · [choices](coach-36.txt) · [review](what-if-36.tsv). Dig won the lab, where Leftovers is permitted. Dig also added a party action, so the old fixed menu row failed to remove Leftovers. Meganium entered the Forest battle with it, and the guard stopped before a trainer action. This is not an eligible continuation. The original terminal record stands. Use the displayed menu length and cursor for Switch and Item, and require an empty held-item slot on Summary before travel. Never rewind this run.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.

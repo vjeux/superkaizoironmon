@@ -221,7 +221,10 @@ impl Play {
                 1 => (),
                 _ => return Err("unexpected start menu position".into()),
             }
-            self.fixed("A -:122 Right -:12 A -:33 Down -:8 A -:24 Left -:12 A -:130 *B:220 Start -:75 A -:122 A -:33 Down -:8 Down -:8 A -:25 Down -:8 A -:90 *B:200")?;
+            self.fixed("A -:122 Right -:12 A -:33")?;
+            self.party_row_from_bottom(1, 2)?;
+            self.fixed("A -:24 Left -:12 A -:130 *B:220")?;
+            self.unequip_lead(2, 1)?;
             if self.r(0x20242d8, 1) != level || self.r(0x20242da, 2) == 0 {
                 return Err("runner switch failed".into());
             }

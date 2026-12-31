@@ -152,6 +152,44 @@ impl Play {
         crate::coach::event(&summary);
         Ok(score)
     }
+    pub(crate) fn party_row_from_bottom(&mut self, slot: u32, above_cancel: u32) -> Result<()> {
+        let last = self.r(0x203ade8, 1);
+        if self.cb() != 0x811ec19
+            || self.r(0x203b0a9, 1) != slot
+            || !(2..=7).contains(&last)
+            || last <= above_cancel
+            || self.r(0x203ade6, 1) != 0
+        {
+            return Err(format!("expected party actions at slot {slot}, last row {last}").into());
+        }
+        for _ in 0..last - above_cancel {
+            self.fixed("Down -:9")?;
+        }
+        if self.r(0x203ade6, 1) != last - above_cancel {
+            return Err("party menu cursor mismatch".into());
+        }
+        Ok(())
+    }
+    // On field menus, Dig/Teleport/etc insert actions after Summary. The
+    // item entry is immediately before Cancel, regardless of the move set.
+    pub(crate) fn unequip_lead(&mut self, party: u32, row: u32) -> Result<()> {
+        self.expect_party(party)?;
+        self.start_menu(row)?;
+        self.fixed("A -:125 A -:34")?;
+        self.party_row_from_bottom(0, 1)?;
+        self.fixed("A -:25 Down -:8 A -:90 *B:210")?;
+        self.expect_party(party)?;
+        self.start_menu(row)?;
+        self.fixed("A -:125 A -:34 A -:135")?;
+        let item = self.label(0, 0x3074, 14)?;
+        self.fixed("*B:385")?;
+        self.expect_party(party)?;
+        if item != "NONE" {
+            return Err("item removal failed on the lead Summary page".into());
+        }
+        crate::coach::event("Checkpoint: Summary confirmed empty held item slot before travel.");
+        Ok(())
+    }
     pub(crate) fn forest_strength(&mut self) -> Result<u64> {
         self.fixed("map:1.0 badge:00")?;
         self.expect_party(1)?;
