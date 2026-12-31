@@ -357,7 +357,13 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> 
     };
     if matches!(
         mode,
-        "opening" | "smart-opening" | "smart-shift" | "smart-save" | "shift-save"
+        "opening"
+            | "smart-opening"
+            | "smart-shift"
+            | "smart-save"
+            | "shift-save"
+            | "potion-save"
+            | "potion-shift-save"
     ) {
         return route::opening(&tab, n, tree_budget, offset, mode);
     }

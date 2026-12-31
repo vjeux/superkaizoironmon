@@ -24,6 +24,7 @@ struct Lead {
     smart_bench: bool,
     smart_plan: bool,
     shift: bool,
+    fresh_heal: bool,
 }
 impl Lead {
     fn new(g: &mut Dice, t: &Tables, s: &Species, level: u32) -> Self {
@@ -40,6 +41,7 @@ impl Lead {
             smart_bench: false,
             smart_plan: false,
             shift: false,
+            fresh_heal: false,
         }
     }
     fn grow(&mut self, n: u32) {
@@ -134,7 +136,11 @@ impl Lead {
                 v.pp = self.pp;
                 v.pixels = (48 * hp / other.stats[0]).max(1);
                 notes.observe(&v);
-                let med = self.med && (!save || levels == GYM || self.hp * 4 <= side.stats[0]);
+                let med = self.med
+                    && (!save
+                        || levels == GYM
+                        || self.hp * 4 <= side.stats[0]
+                        || self.fresh_heal && turn == 0 && self.hp * 3 <= side.stats[0]);
                 let ctx = Context {
                     stages,
                     smart: self.smart_plan,
@@ -466,12 +472,16 @@ pub(super) fn opening(t: &Tables, n: u64, budget: usize, offset: u64, mode: &str
                                 forest(p, t, key ^ 0xa751, budget, mode.ends_with("-save"))
                             }
                         };
+                        let potion = mode.starts_with("potion-");
                         runner.setup = smart;
                         runner.smart_bench = smart;
-                        runner.shift = matches!(mode, "smart-shift" | "shift-save");
+                        runner.smart_plan = potion;
+                        runner.shift =
+                            matches!(mode, "smart-shift" | "shift-save" | "potion-shift-save");
                         let base = eval(runner.clone());
                         runner.setup = true;
                         runner.smart_plan = smart;
+                        runner.fresh_heal = potion;
                         let setup = eval(runner);
                         tally[band * 2].add(base, base);
                         tally[band * 2 + 1].add(setup, base);
@@ -490,7 +500,14 @@ pub(super) fn opening(t: &Tables, n: u64, budget: usize, offset: u64, mode: &str
         "Paired lab + Forest: 3 attacks and one public boost; n={n} each, budget={budget}, offset={offset}, elapsed={:?}",
         start.elapsed()
     );
-    let names = if smart {
+    let names = if mode.starts_with("potion-") {
+        [
+            "lab control",
+            "lab control (repeat)",
+            "Forest reserve",
+            "Forest fresh target",
+        ]
+    } else if smart {
         [
             "lab pressure",
             "lab Smart",

@@ -198,7 +198,8 @@ fn run() -> Result<()> {
         ["school", stock, count] => school::run(stock, count.parse()?, 0, 0, "school"),
         [
             mode @ ("reflex" | "arena" | "opponents" | "checkpoints" | "opening" | "smart-opening"
-            | "smart-shift" | "smart-save" | "shift-save"),
+            | "smart-shift" | "smart-save" | "shift-save" | "potion-save"
+            | "potion-shift-save"),
             stock,
             count,
             budget,
