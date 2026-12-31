@@ -323,11 +323,17 @@ fn capture_menu(
     hp: u32,
     max: u32,
     medicine: &[(usize, u32, u32)],
+    blocked: bool,
 ) -> (String, Vec<String>) {
     let mut prompt = format!(
         "wild capture: {remaining} throws in budget, HP {hp}/{max}; a failed throw gives the opponent a turn."
     );
-    let mut choices = options(&["ball", "flee"]);
+    let mut choices = options(&["ball"]);
+    if blocked {
+        prompt.push_str(" Block confirmed: RUN unavailable.");
+    } else {
+        choices.push("flee".into());
+    }
     for &(slot, id, amount) in medicine {
         write!(prompt, "\nitem{slot}: id={id} heal={amount}").unwrap();
         choices.push(format!("item{slot}"));
@@ -336,13 +342,18 @@ fn capture_menu(
 }
 #[test]
 fn miltank_can_heal_without_attacking() {
-    let (prompt, choices) = capture_menu(2, 8, 31, &[(1, 13, 20)]);
+    let (prompt, choices) = capture_menu(2, 8, 31, &[(1, 13, 20)], false);
+    let (trapped, legal) = capture_menu(2, 8, 31, &[(1, 13, 20)], true);
+    assert!(trapped.contains("RUN unavailable"));
+    assert_eq!(legal, ["ball", "item1"]);
+    assert!(parse("17\tflee\tleave", 17, &legal).is_none());
+    assert_eq!(capture_menu(1, 8, 31, &[], true).1, ["ball"]);
     assert!(prompt.contains("8/31"));
     assert!(prompt.contains("heal=20"));
     assert_eq!(choices, ["ball", "flee", "item1"]);
     assert!(parse("17\titem1\trecover", 17, &choices).is_some());
     assert!(parse("17\tmove1\tattack", 17, &choices).is_none());
-    assert_eq!(capture_menu(2, 31, 31, &[]).1, ["ball", "flee"]);
+    assert_eq!(capture_menu(2, 31, 31, &[], false).1, ["ball", "flee"]);
 }
 #[test]
 fn slowking_menu_has_setup_only_where_permitted() {
@@ -638,11 +649,12 @@ impl Play {
         }
         ask(self, info.trim_end(), &actions)
     }
-    pub(crate) fn coach_capture(&self, remaining: usize, hit: u32) -> Result<String> {
+    pub(crate) fn coach_capture(&mut self, remaining: usize, hit: u32) -> Result<String> {
         let hp = self.r(MON + 40, 2);
         let max = self.r(MON + 44, 2);
         let meds = self.medicine_actions();
-        let (mut prompt, choices) = capture_menu(remaining, hp, max, &meds);
+        let blocked = self.blind_mut().permanent_block;
+        let (mut prompt, choices) = capture_menu(remaining, hp, max, &meds, blocked);
         if hit > 0 {
             for &(slot, _, heal) in &meds {
                 if heal > 0 {
@@ -667,7 +679,7 @@ impl Play {
                     &format!("item{j}"),
                     "Survive another observed hit before risking a throw.",
                 );
-            } else if hit >= hp && remaining > 1 {
+            } else if !blocked && hit >= hp && remaining > 1 {
                 propose(
                     "flee",
                     "Break off a catch when another observed hit would knock out the lead.",

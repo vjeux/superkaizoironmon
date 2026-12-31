@@ -165,6 +165,7 @@ impl Play {
                     }
                 }
                 spent += 1;
+                self.blind_mut().rescue_throws = spent as u32;
                 self.throw_only()?;
                 for _ in 0..1700 {
                     self.watch_capture(&mut text)?;
