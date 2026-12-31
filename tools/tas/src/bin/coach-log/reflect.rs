@@ -135,25 +135,18 @@ pub fn validate(log: &str, rows: &str) -> Result<usize> {
 }
 #[test]
 fn full_reviews() {
-    macro_rules! check {
-        ($i:literal) => {
-            validate(
-                include_str!(concat!("../../../../../routes/blind/coach-", $i, ".txt")),
-                include_str!(concat!("../../../../../routes/blind/what-if-", $i, ".tsv")),
-            )
-            .unwrap()
-        };
+    for n in 1..=include_str!("../../../../../routes/blind/coached.tsv")
+        .lines()
+        .count()
+    {
+        let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../routes/blind");
+        let log = std::fs::read_to_string(base.join(format!("coach-{n:02}.txt"))).unwrap();
+        let review = std::fs::read_to_string(base.join(format!("what-if-{n:02}.tsv"))).unwrap();
+        let actual = validate(&log, &review).unwrap();
+        if n <= 7 {
+            assert_eq!(actual, [4, 4, 2, 1, 17, 2, 6][n - 1]);
+        }
     }
-    assert_eq!(
-        [
-            check!("01"),
-            check!("02"),
-            check!("03"),
-            check!("04"),
-            check!("05")
-        ],
-        [4, 4, 2, 1, 17]
-    );
 }
 #[test]
 fn rejects_missing_or_impossible_alternatives() {

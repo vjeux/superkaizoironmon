@@ -10,6 +10,15 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 ## Game reviews
 
+6. **Koffing — lab loss.** [Tape](coach-06.route) · [choices](coach-06.txt) · [review](what-if-06.tsv). Compound Eyes raised Mega Kick's base accuracy from 75 to 97 before other modifiers. It moved nine columns. With nine HP after Body Slam, Crunch tested the other defense rather than spending the turn on Metal Sound. It did not finish. Added damage class, adjusted accuracy and lethal repeat warnings.
+7. **Nidoqueen — lab loss.** [Tape](coach-07.route) · [choices](coach-07.txt) · [review](what-if-07.tsv). Tickle offset Withdraw but did not weaken special Crunch. Dig hit through Reflect and avoided a reply. The Hidden Power probe was speculative at best. A critical Crunch took 22/27 and the next hit landed before Dig. Treat Hidden Power type/power as unknown, not the stock placeholder. Track order, criticals and screens. This was the final fully manual game.
+8. **Silcoon — lab loss.** [Tape](coach-08.route) · [choices](coach-08.txt) · [review](what-if-08.tsv). First [tree](ENGINE.md) game. Lapras used Ingrain and recovered some of the first Vine Whip. Thunder ended the game before a second attack. Keep the type advantage, model root healing instead of treating the net bar change as raw damage, and remove awake Snore from the menu.
+9. **Crawdaunt — second Forest trainer.** [Tape](coach-09.route) · [choices](coach-09.txt) · [review](what-if-09.tsv). Fourfold Water damage beat Larvitar. Against Flareon, a miss after Minimize cost 30 HP. The Super Potion on the Frenzy Plant recharge turn preserved the run, and replacing Outrage with Flamethrower avoided lock-in. A full-health lead with six Crabhammer PP pressed on. Icy Wind slowed Golbat, but a critical Vital Throw left Crawdaunt at 11/45. Crabhammer failed to finish; Egg Bomb ended the game.
+
+   **The missing Potion was a real controller bug.** An unmodified stock replay (`skim audit-bag GAME.gba coach-09.route 36219`) shows that spending item 22 at frame 37,352 left a hole before item 13. The old reader stopped at that hole. The game compacts when the pocket opens. Read all 42 public item IDs, drop empty slots, and verify the row again in the menu. A Potion would take HP from 11 to 31 before the reply, not guarantee survival. Added the regression as well as visible evasion, speed changes and a recharge window after a damaging recharge move. No retry.
+
+## How to interpret these records
+
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.
 
 1. **Hypno — lab loss.** [Record](coach-01.txt) · [tape](coach-01.route). The first reply took 24/25 HP while the opposing bar moved five columns. The audit now records the first drop in HP between menus; a fixture checks that 25 → 1 is attached to action one.

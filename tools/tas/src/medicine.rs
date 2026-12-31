@@ -54,13 +54,53 @@ fn choose(items: &[u32], max: u32, hp: u32, status: u32, expected: u32, bar: u32
     }
     best.map(|(_, _, j)| j.0)
 }
+// FRLG removes the spent stack in place. The bag UI compacts the pocket
+// when reopened. Never treat an empty slot as the end of the inventory.
+fn compact(slots: impl IntoIterator<Item = u32>) -> Vec<u32> {
+    slots.into_iter().filter(|&id| id != 0).collect()
+}
+#[test]
+fn spent_middle_stack_does_not_hide_potion() {
+    let bag = compact([192, 0, 13, 0]);
+    assert_eq!(bag, [192, 13]);
+    assert_eq!(choose(&bag, 45, 11, 0, 17, 30), Some(1));
+}
+pub(crate) fn audit_bag(game: &str, route: &str, from: usize) -> Result<()> {
+    let keys = crate::tape::expand(&std::fs::read_to_string(route)?)?;
+    let (mut c, _) = crate::start("./core.so", game)?;
+    c.forward_only();
+    let mut prev = Vec::new();
+    for (i, k) in keys.into_iter().enumerate() {
+        c.frame(k);
+        if i + 1 < from {
+            continue;
+        }
+        let sb = c.read(0x3005008, 4)?;
+        if !(0x202552c..0x20255ac).contains(&sb) {
+            continue;
+        }
+        let mut slots = Vec::new();
+        for j in 0..42 {
+            let a = sb + 0x310 + j * 4;
+            assert!(crate::blind::permitted(a, 2, sb));
+            slots.push(c.read(a, 2)?);
+        }
+        if slots != prev {
+            let old: Vec<u32> = slots.iter().copied().take_while(|&id| id != 0).collect();
+            println!(
+                "{} original={old:?} compacted={:?}",
+                i + 1,
+                compact(slots.iter().copied())
+            );
+            prev = slots;
+        }
+    }
+    Ok(())
+}
 impl Play {
     pub(crate) fn bag_contents(&self) -> Vec<u32> {
         let ptr = self.sb() + 0x310;
-        (0..42)
-            .map(|j| self.r(ptr + j * 4, 2))
-            .take_while(|&x| x != 0)
-            .collect()
+        compact((0..42).map(|j| self.r(ptr + j * 4, 2)))
     }
     pub(crate) fn sample(&mut self) -> Result<()> {
         if self.map() != 3019 {
@@ -202,6 +242,11 @@ impl Play {
         for _ in 0..cursor.abs_diff(j as u32) {
             self.tap(if cursor > j as u32 { 16 } else { 32 });
             self.frames(0, 9)
+        }
+        if self.r(0x203ad04, 2) + self.r(0x203ad0a, 2) != j as u32
+            || self.r(self.sb() + 0x310 + 4 * j as u32, 2) != items[j]
+        {
+            return Err("bag row changed before medicine".into());
         }
         self.tap(256);
         self.frames(0, 34);

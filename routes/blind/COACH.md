@@ -2,6 +2,10 @@
 
 The player is now outside the emulator. `blind-deal coach` draws one new world and one independent ball order, records them before randomization, and runs exactly one game. It never launches another on a loss. The player running `skim turn` doesn't have to see the seed, the randomized game, a randomizer log or the emulator's address space. The [coach](../../tools/tas/src/coach.rs) is a Rust interface, **not** an embedded language model or a trained autonomous policy. In these attempts an AI assistant played the strategy role one decision at a time. The controller still performs routine walking, dialogue and menu navigation.
 
+## Engine mode (from game 8)
+
+See [search, evidence, sources and limitations](ENGINE.md). `blind-deal engine` uses the same one-game launcher, review gate and locked input path as `blind-deal coach`. The difference is who answers: the Rust planner handles modeled decisions; a missing plan pauses on the original socket. The reviewer checks finished tapes and decisions, not every routine turn in real time. No game is launched by a review command.
+
 ## Campaign commitments
 
 * **Lab and first trip.** Win the mandatory rival fight. Use only the predetermined starter, falling through to another ball only on a ban. No stat-based retirement. Plan how to cross Route 1 *before* the Route 1 clerk or the first shop is accessible. Starting with attempt 3, collect the bedroom PC item without previewing it; a random item need not be useful or even permitted. Only legal battle medicine can be spent. Avoid grass on the way to the first Center. Never attack a wild Pokémon for XP.

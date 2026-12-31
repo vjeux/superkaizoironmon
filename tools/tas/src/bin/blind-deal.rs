@@ -50,7 +50,8 @@ fn deal(n: usize, manifest: &str, prior: &[String]) -> Result<()> {
 fn main() -> Result<()> {
     let mut a = env::args().skip(1).collect::<Vec<_>>();
     // One sealed draw. Only the launcher sees seed + log, never the coach.
-    let coach = a.first().is_some_and(|s| s == "coach");
+    let engine = a.first().is_some_and(|s| s == "engine");
+    let coach = engine || a.first().is_some_and(|s| s == "coach");
     if coach {
         if a.len() < 5 {
             return Err("blind-deal coach ZX_DIR STOCK NEW_DIR PRIOR_LEDGER...".into());
@@ -188,6 +189,7 @@ fn main() -> Result<()> {
                     let o = Command::new(&bin)
                         .current_dir(&dir)
                         .env_remove("SKIM_RUN")
+                        .env("SKIM_REVIEW_ENGINE", if engine { "1" } else { "0" })
                         .arg(if coach { "coach" } else { "blind" })
                         .arg(&clean)
                         .arg(&game)

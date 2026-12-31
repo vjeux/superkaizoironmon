@@ -2,6 +2,10 @@
 
 The earlier [movie](../../README.md) uses timing manipulation. The [intermediate experiment](../natural/README.md) stopped manipulating in-game rolls but still screened worlds and consulted hidden information. **Neither counts here.** No blind victory yet.
 
+## Current single-game protocol
+
+The batch results below are historical. We now play **one** fresh world at a time, no voluntary stat retirement, with a [decision journal and review](COACH.md) before each next draw. The latest [search engine](ENGINE.md) runs counterfactuals on synthetic models only, never on the live game.
+
 ## What counts
 
 The [Super rules](https://github.com/PyroMikeGit/SuperKaizoIronMON/tree/9b547782744e7b8bde5cf7051ae07caa41c95667) inherit the [standard rules](https://gist.github.com/valiant-code/adb18d248fa0fae7da6b639e2ee8f9c1#standard-ironmon-ruleset), including *Don't Give Up Without a Fight*. Pick before looking. If the chosen ball is banned, take the next in the predetermined order. Play the lab before deciding to retire. Lose a run, get a different randomization. No favorites, nemesis or shiny exceptions in this policy.

@@ -10,7 +10,7 @@ This is a **fixed-seed TAS**, not a blind competition entry, a first-clear claim
 
 **Current experiment:** [Blind Super Kaizo](routes/blind/README.md) starts on fresh, unscreened worlds with a random ball order. No hidden opponent information or gameplay RNG search. The [open-book experiment](routes/natural/README.md) is retired and the completed movie above uses timing manipulation. Neither counts as a blind win.
 
-[Single-run play](routes/blind/COACH.md) pauses the game for an explicit decision on each trainer turn, move offer and supported route choice. The first three attempts include the complete controller tapes and the choices that led to each outcome.
+[Single-run play](routes/blind/COACH.md) journals each trainer turn, move offer and supported route choice. From game 8, a [Rust search engine](routes/blind/ENGINE.md) plays routine decisions and the coach reviews the completed game before another draw. No blind clear yet.
 
 [Headless native search](FAST.md) compiles hot ARM and Thumb blocks locally, preserving the emulated clock. Stock mGBA remains the verifier and playback core.
 

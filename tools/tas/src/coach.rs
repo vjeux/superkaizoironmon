@@ -16,8 +16,12 @@ use std::{
     os::unix::net::{UnixListener, UnixStream},
     path::Path,
 };
+mod engine;
 const MON: u32 = 0x2023be4;
 struct Seat {
+    engine: bool,
+    intel: engine::Intel,
+    planned: Option<engine::Plan>,
     socket: UnixListener,
     waiting: Option<UnixStream>,
     number: usize,
@@ -26,9 +30,21 @@ struct Seat {
     saved: usize,
     events: String,
     pending: Option<usize>,
+    previous_turn: Option<(usize, u32, u32, u32)>,
     offer: Option<(usize, Option<usize>)>,
 }
 thread_local! {static SEAT:RefCell<Option<Seat>>=const{RefCell::new(None)};}
+fn automatic() -> bool {
+    SEAT.with_borrow(|x| x.as_ref().is_some_and(|s| s.engine))
+}
+fn propose(action: &str, goal: &str) {
+    SEAT.with_borrow_mut(|s| {
+        let s = s.as_mut().unwrap();
+        if s.engine {
+            s.planned = Some(engine::Plan::simple(action, goal))
+        }
+    })
+}
 pub fn active() -> bool {
     SEAT.with_borrow(Option::is_some)
 }
@@ -81,6 +97,26 @@ impl Seat {
         );
         self.log.write_all(prompt.as_bytes())?;
         self.log.sync_data()?;
+        if self.engine
+            && let Some(plan) = self.planned.take()
+        {
+            let msg = format!("{n}\t{}\t{}", plan.action, plan.goal);
+            let (act, goal) =
+                parse(&msg, n, actions).ok_or("engine proposed an unavailable action")?;
+            if !plan.analysis.is_empty() {
+                writeln!(self.log, "{}", plan.analysis)?;
+            }
+            let alt = plan
+                .alternative
+                .or_else(|| actions.iter().find(|x| x.as_str() != act).cloned())
+                .unwrap_or_else(|| "forced".into());
+            writeln!(self.log, "Alternative: {alt}\ncommit\t{n}\t{act}\t{goal}")?;
+            self.log.sync_data()?;
+            return Ok(act.to_owned());
+        }
+        if self.engine {
+            eprintln!("manual intervention needed: {prompt}");
+        }
         self.answer(&prompt);
         loop {
             let (mut stream, _) = self.socket.accept()?;
@@ -129,6 +165,9 @@ pub fn client(dir: &str, fields: &[&str]) -> Result<()> {
 }
 pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
     let seat = Seat {
+        engine: std::env::var_os("SKIM_REVIEW_ENGINE").is_some_and(|s| s == "1"),
+        intel: engine::Intel::default(),
+        planned: None,
         socket: UnixListener::bind("turn.sock")?,
         waiting: None,
         number: 0,
@@ -137,6 +176,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         saved: 0,
         events: String::new(),
         pending: None,
+        previous_turn: None,
         offer: None,
     };
     SEAT.set(Some(seat));
@@ -270,8 +310,8 @@ fn enabled(m: &Move, ability: u8, lab: bool) -> bool {
 }
 impl Play {
     fn coach_turn(&mut self, bag: bool) -> Result<String> {
-        let (v, _) = self.visible()?;
-        if v.lab && matches!(v.mine.ability, 4 | 75) {
+        let (v, chart) = self.visible()?;
+        if v.lab && matches!(v.mine.ability, 4 | 53 | 75) {
             self.blind_mut().must_pivot = true;
         }
         let r = Rom::open(&self.cart)?;
@@ -295,12 +335,36 @@ impl Play {
             v.foe.types,
             v.foe.base.iter().map(|&x| x as u32).sum::<u32>()
         );
+        let prior = SEAT.with_borrow_mut(|s| {
+            let seat = s.as_mut().unwrap();
+            let changed = seat.events.contains(" SENT OUT ");
+            let old = seat
+                .previous_turn
+                .replace((v.foe.id, v.level, v.hp, v.pixels));
+            old.filter(|(species, l, _, _)| !changed && *species == v.foe.id && *l == v.level)
+        });
+        if let Some((_, _, old, bar)) = prior {
+            let hit = old.saturating_sub(v.hp);
+            writeln!(
+                info,
+                "Exposure: since previous prompt HP {old} -> {}, opposing bar {bar} -> {}. {}",
+                v.hp,
+                v.pixels,
+                if hit >= v.hp {
+                    "A repeat net loss would be lethal; check immediate finish, disruption, or medicine."
+                } else {
+                    "Net changes include healing/status."
+                }
+            )?;
+        }
         let (faster, tied) = player::tempo(&v);
         writeln!(
             info,
             "Tempo prior (equal priority, 48 hypothetical spreads): faster={faster} tied={tied} slower={}. Not observed enemy speed.",
             48 - faster - tied
         )?;
+        let status = self.r(MON + 76, 4);
+        let asleep = status & 7 != 0;
         let mut actions = vec![];
         let mut priority = false;
         for (i, m) in v.moves.iter().enumerate() {
@@ -308,15 +372,26 @@ impl Play {
                 continue;
             }
             let ok = v.pp[i] > 0
+                && (m.id != 173 || asleep)
                 && m.id != v.disabled
                 && m.id != v.last_forbidden
                 && enabled(m, v.mine.ability, v.lab);
             writeln!(
                 info,
-                "{}: {} PP {}{}",
+                "{}: {} PP {} {} ability-adjusted acc={}{}",
                 i + 1,
                 describe(m),
                 v.pp[i],
+                if m.id == 237 {
+                    "unknown type and power"
+                } else if m.power == 0 {
+                    "status"
+                } else if m.kind <= 8 {
+                    "physical"
+                } else {
+                    "special"
+                },
+                player::accuracy(m, v.mine.ability),
                 if ok { "" } else { " unavailable" }
             )?;
             if ok {
@@ -348,6 +423,23 @@ impl Play {
                 actions.push(format!("item{j}"));
             }
         }
+        if automatic() {
+            let meds = if bag { self.medicine_actions() } else { vec![] };
+            let status = self.r(MON + 76, 4) & 255;
+            let notes = &mut self
+                .straight
+                .as_mut()
+                .unwrap()
+                .blind
+                .as_mut()
+                .unwrap()
+                .notes;
+            SEAT.with_borrow_mut(|s| {
+                let s = s.as_mut().unwrap();
+                s.intel.update(&s.events, &v, &r, notes);
+                s.planned = s.intel.plan(&v, notes, &chart, &actions, &meds, status);
+            });
+        }
         ask(self, info.trim_end(), &actions)
     }
     pub(crate) fn coach_capture(&self, remaining: usize, hit: u32) -> Result<String> {
@@ -367,6 +459,28 @@ impl Play {
             }
             if hit >= hp {
                 prompt.push_str("\nExposure: another hit of that size is lethal. Reconsider the catch before spending a ball.");
+            }
+        }
+        if automatic() {
+            if let Some(&(j, _, _)) = meds
+                .iter()
+                .filter(|x| hit >= hp && hp.saturating_add(x.2).min(max) > hit)
+                .min_by_key(|x| x.2)
+            {
+                propose(
+                    &format!("item{j}"),
+                    "Survive another observed hit before risking a throw.",
+                );
+            } else if hit >= hp && remaining > 1 {
+                propose(
+                    "flee",
+                    "Break off a catch when another observed hit would knock out the lead.",
+                )
+            } else {
+                propose(
+                    "ball",
+                    "Spend one reserved capture attempt without attacking the wild target.",
+                )
             }
         }
         ask(self, &prompt, &choices)
@@ -392,6 +506,26 @@ impl Play {
         for (j, id, h) in medicine {
             write!(info, "\nitem{j}: id={id} heal={h}")?;
             possible.push(format!("item{j}"))
+        }
+        if automatic() {
+            let hp = self.r(MON + 40, 2);
+            let max = self.r(MON + 44, 2);
+            if let Some((slot, _, _)) = self
+                .medicine_actions()
+                .into_iter()
+                .filter(|x| x.2 == 0 || hp * 3 < max && x.2 > 0)
+                .min_by_key(|x| x.2)
+            {
+                propose(
+                    &format!("item{slot}"),
+                    "Treat urgent damage or status in battle before attempting another escape.",
+                )
+            } else {
+                propose(
+                    "flee",
+                    "Avoid exposure and preserve medicine on a wild encounter.",
+                )
+            }
         }
         let action = ask(self, &info, &possible)?;
         if let Some(j) = action.strip_prefix("item") {
@@ -441,6 +575,17 @@ impl Play {
                 choices.push(format!("replace{}", i + 1))
             }
         }
+        if automatic() {
+            let r = Rom::open(&self.cart)?;
+            let proposed = player::learn(self.actor(0), set, new, &r.chart)
+                .map_or("decline".to_owned(), |j| format!("replace{}", j + 1));
+            if choices.contains(&proposed) {
+                propose(
+                    &proposed,
+                    "Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.",
+                );
+            }
+        }
         let action = ask(self, &prompt, &choices)?;
         let answer = action
             .strip_prefix("replace")
@@ -461,6 +606,36 @@ impl Play {
             self.r(0x20242d4, 4) & 255,
             self.bag_contents()
         );
+        if automatic() {
+            let hp = self.r(0x20242da, 2);
+            let max = self.r(0x20242dc, 2);
+            let status = self.r(0x20242d4, 4) & 255;
+            if choices.contains(&"catch") {
+                let r = Rom::open(&self.cart)?;
+                let species = r.species(self.r(MON + 88, 2) as usize)?;
+                let level = self.r(MON + 130, 1);
+                let bst = species.base.iter().map(|&x| u32::from(x)).sum::<u32>();
+                let seen = SEAT.with_borrow_mut(|s| {
+                    let s = s.as_mut().unwrap();
+                    s.intel.scouts += 1;
+                    s.intel.scouts
+                });
+                let accept = level >= 8 && bst >= 470
+                    || level >= 6 && bst >= 515
+                    || !choices.contains(&"keep") && seen >= 6 && bst >= 430;
+                propose(
+                    if accept { "catch" } else { "pass" },
+                    &format!(
+                        "Forest candidate: level {level}, public BST {bst}, encounter {seen}. Compare potential to capture exposure without seeing stats."
+                    ),
+                );
+            } else {
+                SEAT.with_borrow_mut(|s| {
+                    let s = s.as_mut().unwrap();
+                    s.planned = s.intel.field(choices, hp, max, status);
+                });
+            }
+        }
         ask(self, &info, &options(choices))
     }
 }

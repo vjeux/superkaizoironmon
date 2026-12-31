@@ -8,6 +8,7 @@ mod reflect;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = env::args().skip(1).collect::<Vec<_>>();
     let (dir, out, review) = match args.as_slice() {
+        [dir, mode, _, _] if mode=="file"=>(dir,None,None),
         [dir, mode] if mode=="what-if"=>(dir,None,None),
         [dir, mode,_] if mode=="reflect"=>(dir,None,None),
         [dir, out] => (dir, Some(out), None),
@@ -91,6 +92,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "level-up: ",
             "Bedroom PC ",
             "Tempo prior ",
+            "Tree: ",
+            "Alternative: ",
             "Exposure: ",
             "item",
             "wild ",
@@ -114,6 +117,63 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     let report = audit::audit(&text).report();
     println!("{num} decisions, {last} prefix masks checked, {frames} total frames\n{report}");
+    if let [_, mode, root, number] = args.as_slice()
+        && mode == "file"
+    {
+        let number = number.parse::<usize>()?;
+        let root = Path::new(root);
+        let ledger = root.join("coached.tsv");
+        let data = fs::read_to_string(&ledger)?;
+        if number != data.lines().count() + 1 {
+            return Err("not the next coached game".into());
+        }
+        let row = fs::read_to_string(d.join("results.tsv"))?;
+        let rest = row
+            .trim_end()
+            .strip_prefix("1\t")
+            .ok_or("not a single game")?;
+        if row.lines().count() != 1
+            || !rest.ends_with(&end)
+            || data
+                .lines()
+                .any(|l| l.split('\t').nth(1) == rest.split('\t').next())
+        {
+            return Err("duplicate or incomplete game".into());
+        }
+        let verified = fs::read_to_string(d.join("reference.check"))?;
+        if !verified
+            .lines()
+            .last()
+            .is_some_and(|l| l.starts_with(&format!("end {frames} ")))
+            || verified != fs::read_to_string(d.join("native.check"))?
+        {
+            return Err("mismatched or missing stock replay".into());
+        }
+        let refs = fs::read_to_string(d.join("reflection.tsv"))?;
+        reflect::validate(&summary, &refs)?;
+        let notes = fs::read_to_string(d.join("review.txt"))?;
+        if !notes.starts_with(&format!("{end}\n")) || !notes.contains("\nCheck: ") {
+            return Err("review missing".into());
+        }
+        for (name, contents) in [
+            (format!("coach-{number:02}.route"), &route),
+            (format!("coach-{number:02}.txt"), &summary),
+            (format!("what-if-{number:02}.tsv"), &refs),
+        ] {
+            let path = root.join(name);
+            if path.exists() {
+                if fs::read_to_string(&path)? != *contents {
+                    return Err("conflicting published evidence".into());
+                }
+            } else {
+                fs::File::create_new(path)?.write_all(contents.as_bytes())?;
+            }
+        }
+        let mut f = fs::OpenOptions::new().append(true).open(ledger)?;
+        writeln!(f, "{number}\t{rest}")?;
+        f.sync_all()?;
+        println!("game {number} reviewed; native and stock checks match");
+    }
     if let Some(out) = out {
         let mut f = fs::File::create_new(out)?;
         f.write_all(summary.as_bytes())?;

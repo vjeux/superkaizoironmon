@@ -76,6 +76,19 @@ fn learn_immunity_only_from_battle_text() {
     notes.record("FOE MAGNEMITE USED CURSE!");
     notes.record("FOE MAGNEMITE'S DEFENSE ROSE!");
     assert_eq!(notes.immunity, 26);
+    let ctx = crate::player::tree::Context {
+        mask: 15,
+        ..Default::default()
+    };
+    let pick = crate::player::tree::search(&v, &notes, &chart, ctx, 3072).unwrap();
+    assert_eq!(pick.first, 2, "{pick:?}");
+    assert_eq!(
+        pick.report,
+        crate::player::tree::search(&v, &notes, &chart, ctx, 3072)
+            .unwrap()
+            .report
+    );
+    assert!(pick.transitions > pick.nodes);
     assert_eq!(notes.decide(&v, &chart), Some(2));
     notes.record("ARTIST MALLORIE SENT OUT MAGNEMITE!");
     assert_eq!(notes.immunity, 0);
@@ -123,10 +136,21 @@ fn public_planner_races_heals_against_knockouts() {
     };
     let mut notes = Notes::default();
     notes.incoming = 32;
+    use crate::player::tree::{Context, search};
+    let mut ctx = Context {
+        mask: 31,
+        heal: 20,
+        ..Default::default()
+    };
+    assert_eq!(search(&v, &notes, &chart, ctx, 3072).unwrap().first, 0);
     assert_eq!(notes.race(&v, &chart, 20, DEPLOY), Some(Act::Attack(0)));
     let mut notes = Notes::default();
     notes.incoming = 32;
     v.mine.stats[3] = 1;
+    ctx.heal = 75;
+    assert_eq!(search(&v, &notes, &chart, ctx, 3072).unwrap().first, 4);
+    ctx.mask = 15;
+    assert_eq!(search(&v, &notes, &chart, ctx, 3072).unwrap().first, 0);
     assert_eq!(notes.race(&v, &chart, 75, DEPLOY), Some(Act::Heal));
     assert!(notes.previous.is_none());
     v.disabled = 33;
@@ -134,6 +158,17 @@ fn public_planner_races_heals_against_knockouts() {
     v.moves[0].id = 15;
     v.disabled = 0;
     assert_eq!(notes.race(&v, &chart, 0, DEPLOY), None);
+}
+#[test]
+fn visible_ability_adjusts_kick_accuracy() {
+    let m = Move {
+        kind: 0,
+        accuracy: 75,
+        ..Move::default()
+    };
+    assert_eq!(crate::player::accuracy(&m, 14), 97);
+    assert_eq!(crate::player::accuracy(&m, 55), 60);
+    assert_eq!(crate::player::accuracy(&m, 0), 75);
 }
 #[test]
 fn visible_locks() {
@@ -164,36 +199,21 @@ fn coached_witnesses_are_complete_and_distinct() {
             seeds.insert(row.split('\t').nth(1).unwrap());
         }
     }
-    let games = [
-        (
-            include_str!("../../../routes/blind/coach-01.route"),
-            include_str!("../../../routes/blind/coach-01.txt"),
-            4,
-        ),
-        (
-            include_str!("../../../routes/blind/coach-02.route"),
-            include_str!("../../../routes/blind/coach-02.txt"),
-            4,
-        ),
-        (
-            include_str!("../../../routes/blind/coach-03.route"),
-            include_str!("../../../routes/blind/coach-03.txt"),
-            2,
-        ),
-        (
-            include_str!("../../../routes/blind/coach-04.route"),
-            include_str!("../../../routes/blind/coach-04.txt"),
-            1,
-        ),
-        (
-            include_str!("../../../routes/blind/coach-05.route"),
-            include_str!("../../../routes/blind/coach-05.txt"),
-            17,
-        ),
-    ];
-    assert_eq!(games.len(), rows.lines().count());
-    for ((tape, log, count), row) in games.into_iter().zip(rows.lines()) {
-        let frames = tape::expand(tape).unwrap().len();
+    let games = rows.lines().enumerate().map(|(index, row)| {
+        let num = index + 1;
+        let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../routes/blind");
+        let tape = std::fs::read_to_string(base.join(format!("coach-{num:02}.route"))).unwrap();
+        let log = std::fs::read_to_string(base.join(format!("coach-{num:02}.txt"))).unwrap();
+        let reviews = std::fs::read_to_string(base.join(format!("what-if-{num:02}.tsv"))).unwrap();
+        assert_eq!(
+            row.split('\t').next().unwrap().parse::<usize>().unwrap(),
+            num
+        );
+        (tape, log, reviews.lines().count())
+    });
+    assert!(rows.lines().count() >= 5);
+    for ((tape, log, count), row) in games.zip(rows.lines()) {
+        let frames = tape::expand(&tape).unwrap().len();
         let mut fields = row.split('\t');
         fields.next();
         assert!(seeds.insert(fields.next().unwrap()));

@@ -1,6 +1,7 @@
 //! Pure strategy. This module receives a player view and fixed Gen III
 //! mechanics. It has no link to a game instance, world, game file or seed.
 pub mod race;
+pub mod tree;
 use crate::{
     rom::{Chart, Move, Species},
     scout::Actor,
@@ -162,7 +163,7 @@ fn power(m: &Move, hp: u32, max: u32, lab: bool) -> u8 {
         _ => m.power,
     }
 }
-fn accuracy(m: &Move, ab: u8) -> u32 {
+pub(crate) fn accuracy(m: &Move, ab: u8) -> u32 {
     let h = if m.accuracy == 0 {
         100
     } else {
@@ -415,7 +416,11 @@ impl Notes {
         self.observe(v);
         self.baseline(v, chart)
     }
-    fn observe(&mut self, v: &View) {
+    pub(crate) fn enemy_changed(&mut self) {
+        self.damage = [0; 4];
+        self.previous = None;
+    }
+    pub(crate) fn observe(&mut self, v: &View) {
         if let Some((species, level, slot, bar, hp)) = self.previous {
             let slot = slot as usize;
             if (species as usize, level as u32) == (v.foe.id, v.level) {
@@ -664,7 +669,7 @@ impl Notes {
         self.remember(v, pick);
         Some(pick)
     }
-    fn remember(&mut self, v: &View, pick: usize) {
+    pub(crate) fn remember(&mut self, v: &View, pick: usize) {
         self.used_pp = v.pp[pick];
         self.previous = Some((
             v.foe.id as u16,

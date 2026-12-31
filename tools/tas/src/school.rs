@@ -66,7 +66,7 @@ fn resolve(a: Actor, m: &Move, b: Actor, hp: u32, chart: &Chart, roll: u32) -> u
 }
 // Fixed synthetic difficulty bands. Counterfactuals share the same independent
 // dice by opponent and turn: taking an extra turn cannot reroll later enemies.
-fn simulate(tab: &Tables, id: u64, weights: Option<Prices>) -> usize {
+fn simulate(tab: &Tables, id: u64, weights: Option<Prices>, tree_budget: usize) -> usize {
     let mut g = Dice(id);
     let (l, foes): (u32, &[u32]) = match id % 4 {
         0 => (7 + g.get(3), &[9, 9]),
@@ -128,6 +128,30 @@ fn simulate(tab: &Tables, id: u64, weights: Option<Prices>) -> usize {
             let action = if recharge {
                 recharge = false;
                 None
+            } else if tree_budget > 0 {
+                use crate::player::tree::{Context, search};
+                notes.observe(&v);
+                search(
+                    &v,
+                    &notes,
+                    &tab.chart,
+                    Context {
+                        mask: 31,
+                        first_turn: j == 0 && turn == 0,
+                        heal: potion,
+                        ..Context::default()
+                    },
+                    tree_budget,
+                )
+                .map(|s| {
+                    if s.first == 4 {
+                        notes.previous = None;
+                        Act::Heal
+                    } else {
+                        notes.remember(&v, s.first);
+                        Act::Attack(s.first)
+                    }
+                })
             } else if let Some(w) = weights.filter(|_| l >= 15) {
                 notes.race(&v, &tab.chart, potion, w)
             } else if potion > 0
@@ -211,7 +235,13 @@ impl Score {
         self.wins.iter().sum()
     }
 }
-fn evaluate(tab: &Tables, prices: &[Option<Prices>], n: u64, offset: u64) -> Vec<Score> {
+fn evaluate(
+    tab: &Tables,
+    prices: &[Option<Prices>],
+    n: u64,
+    offset: u64,
+    tree_budget: usize,
+) -> Vec<Score> {
     let mut results = vec![Score::default(); prices.len()];
     let workers = thread::available_parallelism()
         .map_or(1, |x| x.get())
@@ -227,7 +257,7 @@ fn evaluate(tab: &Tables, prices: &[Option<Prices>], n: u64, offset: u64) -> Vec
                     let length = [2, 3, 6, 6][band];
                     let mut base = false;
                     for (ix, &w) in prices.iter().enumerate() {
-                        let n = simulate(tab, id, w);
+                        let n = simulate(tab, id, w, if ix == 1 { tree_budget } else { 0 });
                         let ok = n == length;
                         if ix == 0 {
                             base = ok
@@ -266,7 +296,7 @@ fn evaluate(tab: &Tables, prices: &[Option<Prices>], n: u64, offset: u64) -> Vec
     }
     results
 }
-pub fn run(stock: &str, n: u64) -> Result<()> {
+pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64) -> Result<()> {
     if !(1000..=2_000_000).contains(&n) || !n.is_multiple_of(4) {
         return Err("expected 1000..2000000 synthetic trials, multiple of four".into());
     }
@@ -293,6 +323,15 @@ pub fn run(stock: &str, n: u64) -> Result<()> {
             .collect(),
         chart: rom.chart,
     };
+    if tree_budget > 0 {
+        let t = std::time::Instant::now();
+        println!(
+            "paired stress: first=previous policy, second=tree({tree_budget}), offset={offset}"
+        );
+        evaluate(&tab, &[Some(DEPLOY), None], n, offset, tree_budget);
+        println!("elapsed={:?}", t.elapsed());
+        return Ok(());
+    }
     let mut candidates = vec![None];
     for health in [0, 500, 1200] {
         for reserve in [40, 220] {
@@ -307,11 +346,11 @@ pub fn run(stock: &str, n: u64) -> Result<()> {
         }
     }
     println!("training: equal numbers of two early and two six-foe blocks");
-    let train = evaluate(&tab, &candidates, n, 0x37000000);
+    let train = evaluate(&tab, &candidates, n, 0x37000000, 0);
     let best = (1..candidates.len())
         .max_by_key(|&i| (train[i].clears(), train[i].kills))
         .unwrap();
     println!("held-out: previously unseen independent synthetic challenges");
-    evaluate(&tab, &[None, candidates[best]], n * 2, 0xc1000000);
+    evaluate(&tab, &[None, candidates[best]], n * 2, 0xc1000000, 0);
     Ok(())
 }
