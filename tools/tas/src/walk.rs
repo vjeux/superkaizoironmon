@@ -24,7 +24,8 @@ impl Bound {
             *self = Self::default();
         } else if s.contains(" USED ") {
             self.denied = false;
-        } else if s.contains("TRAPPED IN THE VORTEX")
+        } else if (s.contains("CAN'T ESCAPE NOW!") && !s.starts_with("WILD "))
+            || s.contains("TRAPPED IN THE VORTEX")
             || s.contains("WAS WRAPPED BY")
             || s.contains("WAS CLAMPED BY")
             || s.contains("TRAPPED BY SAND TOMB")
@@ -54,6 +55,20 @@ fn ordinary_run_failure_is_not_a_bind() {
     b.observe("CAN'T ESCAPE!");
     assert!(b.denied);
     b.observe("CYNDAQUIL WAS FREED FROM FIRE SPIN!");
+    b.observe("CAN'T ESCAPE!");
+    assert!(!b.denied);
+    for line in [
+        "ROSELIA APPEARED!",
+        "CAN'T ESCAPE!",
+        "WILD ROSELIA USED MEAN LOOK!",
+        "HUNTAIL CAN'T ESCAPE NOW!",
+    ] {
+        b.observe(line);
+        assert!(!b.denied);
+    }
+    b.observe("CAN'T ESCAPE! ");
+    assert!(b.denied);
+    b.observe("WILD X APPEARED!");
     b.observe("CAN'T ESCAPE!");
     assert!(!b.denied);
     for l in [
@@ -397,10 +412,28 @@ impl Play {
                     if self.control() != 0x802e44d {
                         running = false
                     } else if !running {
-                        if bind.denied && self.map() == 3019 && self.blind_mut().route_balls {
-                            bind.denied = false;
-                            self.trap_ball()?;
-                            continue;
+                        if bind.denied {
+                            // A permanent trap and a failed speed check have
+                            // different UI outcomes. Never keep tapping Run
+                            // or assume a missing action is a faint.
+                            let balls = self.ball_types();
+                            if self.map() == 3019
+                                && self.blind_mut().route_balls
+                                && !balls.is_empty()
+                            {
+                                bind.denied = false;
+                                self.trap_ball()?;
+                                continue;
+                            }
+                            crate::coach::event(&format!(
+                                "Checkpoint: trapped after rejected Run. Ball types {balls:?}, bag {:?}, available medicines {:?}.",
+                                self.bag_contents(),
+                                self.medicine_actions()
+                            ));
+                            return Err(
+                                "confirmed wild escape lock: review remaining legal resources"
+                                    .into(),
+                            );
                         }
                         if self.coach_wild()? {
                             continue;

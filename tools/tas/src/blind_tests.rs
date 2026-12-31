@@ -411,7 +411,13 @@ fn only_public_opponent_fields() {
         assert_eq!(permitted(addr, 2, sb), (addr - sb).is_multiple_of(4));
         assert!(!permitted(addr, 4, sb));
     }
-    assert!(!permitted(sb + 0x430, 2, sb));
+    // The public Balls pocket is now read like Key Items. Permit only
+    // aligned, two-byte item IDs, not quantities or any adjoining data.
+    for addr in sb + 0x430..sb + 0x464 {
+        assert_eq!(permitted(addr, 2, sb), (addr - sb).is_multiple_of(4));
+        assert!(!permitted(addr, 1, sb));
+        assert!(!permitted(addr, 4, sb));
+    }
     assert!(!permitted(sb + 0x464, 2, sb));
 }
 #[test]

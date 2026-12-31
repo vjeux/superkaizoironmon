@@ -211,6 +211,7 @@ fn run() -> Result<()> {
             offset.parse()?,
             mode,
         ),
+        ["audit-lock", rom, route] => medicine::audit_lock(rom, route),
         ["audit-bag", rom, route, from] => medicine::audit_bag(rom, route, from.parse()?),
         ["audit-catch", rom, route, from] => field::audit_capture(rom, route, from.parse()?),
         ["menus", rom, route, from, out] => speed::menus(rom, route, from.parse()?, out),

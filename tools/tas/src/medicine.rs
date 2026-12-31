@@ -97,7 +97,46 @@ pub(crate) fn audit_bag(game: &str, route: &str, from: usize) -> Result<()> {
     }
     Ok(())
 }
+// Passive end-of-tape diagnosis only. No action generator or game-state
+// restore. Inventory includes only the three ordinary public bag lists.
+pub(crate) fn audit_lock(game: &str, route: &str) -> Result<()> {
+    let keys = crate::tape::expand(&std::fs::read_to_string(route)?)?;
+    let (mut c, _) = crate::start("./core.so", game)?;
+    c.forward_only();
+    for key in &keys {
+        c.frame(*key);
+    }
+    if c.read(0x30030f4, 4)? != 0x8011115 || c.read(0x2022b4c, 4)? & 8 != 0 {
+        return Err("not a wild battle endpoint".into());
+    }
+    let p = Play {
+        c,
+        inputs: keys,
+        cart: vec![],
+        straight: Some(crate::straight::Policy {
+            blind: Some(Default::default()),
+            ..Default::default()
+        }),
+    };
+    println!(
+        "frame={} map={} party={} HP={}/{} status={:02x} items={:?} medicine={:?} balls={:?}",
+        p.inputs.len(),
+        p.map(),
+        p.r(0x2024029, 1),
+        p.r(M + 40, 2),
+        p.r(M + 44, 2),
+        p.r(M + 76, 4) & 255,
+        p.bag_contents(),
+        p.medicine_actions(),
+        p.ball_types()
+    );
+    Ok(())
+}
 impl Play {
+    pub(crate) fn ball_types(&self) -> Vec<u32> {
+        let ptr = self.sb() + 0x430;
+        compact((0..13).map(|j| self.r(ptr + j * 4, 2)))
+    }
     pub(crate) fn bag_contents(&self) -> Vec<u32> {
         let ptr = self.sb() + 0x310;
         compact((0..42).map(|j| self.r(ptr + j * 4, 2)))

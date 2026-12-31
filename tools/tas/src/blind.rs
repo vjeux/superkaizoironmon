@@ -30,9 +30,9 @@ pub(crate) fn permitted(a: u32, n: usize, sb: u32) -> bool {
         return true;
     }
     if (0x202552c..0x20255ac).contains(&sb) && a >= sb {
-        // Only item identifiers in the public Items and Key Items lists.
-        // Quantity words and the party data of the HM friend stay private.
-        if n == 2 && (0x310..0x430).contains(&(a - sb)) && (a - sb - 0x310).is_multiple_of(4) {
+        // The three pocket lists a player can open directly. Only IDs; no
+        // quantities, encryption key, unopened cases or partner structures.
+        if n == 2 && (0x310..0x464).contains(&(a - sb)) && (a - sb - 0x310).is_multiple_of(4) {
             return true;
         }
         match (a - sb, n) {
@@ -124,6 +124,13 @@ fn denies_hidden_state() {
             assert!(!permitted(a, n, saved), "{a:x}");
         }
     }
+    for i in 0..13 {
+        let slot = saved + 0x430 + 4 * i;
+        assert!(permitted(slot, 2, saved));
+        assert!(!permitted(slot, 4, saved));
+        assert!(!permitted(slot + 2, 2, saved));
+    }
+    assert!(!permitted(saved + 0x464, 2, saved));
     assert!(permitted(MY + 88, 2, saved));
     assert!(permitted(MY + 130, 1, saved));
     assert!(!permitted(MY + 88, 4, saved));
