@@ -382,7 +382,23 @@ impl Notes {
         let pick = (0..4)
             .filter(|&i| available[i])
             .max_by_key(|&i| (scores[i], std::cmp::Reverse(i)))
-            .or(fallback)?;
+            .or(fallback)
+            .or_else(|| {
+                // Don't abandon the lab just because our damage model has no
+                // line. Try a usable attack (including charge/lock moves), or
+                // a non-healing status option to get through Disable/Torment.
+                (0..4)
+                    .filter(|&i| {
+                        let m = &moves[i];
+                        v.lab
+                            && v.pp[i] > 0
+                            && legal(m, v.mine.ability, true)
+                            && !matches!(m.id, 256 | 275 | 287 | 289 | 312 | 138)
+                            && m.id != v.disabled
+                            && m.id != v.last_forbidden
+                    })
+                    .max_by_key(|&i| (moves[i].power, accuracy(&moves[i], v.mine.ability), v.pp[i]))
+            })?;
         self.previous = Some((v.foe.id, v.level, pick, v.pixels, v.hp));
         Some(pick)
     }

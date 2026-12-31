@@ -211,6 +211,7 @@ fn run() -> Result<()> {
             }
             Ok(())
         }
+        ["finish-lab", clean, rom, old, out] => blind::finish_lab(clean, rom, old, out),
         ["blind", clean, rom, order, out] => blind::run(clean, rom, order, out),
         ["drive", rom, from, out, steps @ ..] => play::drive(rom, from, out, steps, false),
         ["straight", rom, from, out, steps @ ..] => play::drive(rom, from, out, steps, true),

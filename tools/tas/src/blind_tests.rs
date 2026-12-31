@@ -27,8 +27,31 @@ fn only_public_opponent_fields() {
 fn disjoint_draws_and_complete_accounting() {
     let first = include_str!("../../../routes/blind/draws-001.tsv");
     let second = include_str!("../../../routes/blind/draws-002.tsv");
+    let third = include_str!("../../../routes/blind/draws-003.tsv");
+    assert_eq!(third.lines().count(), 4800);
+    let batch = include_str!("../../../routes/blind/results-002.tsv");
+    let lab = include_str!("../../../routes/blind/lab-completions-002.tsv");
+    let mut fixes = lab.lines().skip(1);
+    let mut won = 0;
+    assert_eq!(batch.lines().count(), 960);
+    for (draw, row) in second.lines().zip(batch.lines()) {
+        assert!(row.starts_with(&format!("{draw}\tframes=")));
+        if row.ends_with("wins=0 status=no modeled legal move") {
+            let f = fixes.next().unwrap().split('\t').collect::<Vec<_>>();
+            assert_eq!(f[0], draw.split('\t').next().unwrap());
+            assert!(row.contains(&format!("frames={} ", f[1])));
+            assert!(f[2].parse::<usize>().unwrap() > f[1].parse::<usize>().unwrap());
+            won += usize::from(f[3] == "won then retired");
+        } else if row.contains("wins=0 ") {
+            assert!(row.ends_with("lead fainted"))
+        } else {
+            won += 1;
+        }
+    }
+    assert_eq!(won, 257);
+    assert!(fixes.next().is_none());
     let mut used = BTreeSet::new();
-    for data in [first, second] {
+    for data in [first, second, third] {
         for (i, l) in data.lines().enumerate() {
             let row = l.split('\t').collect::<Vec<_>>();
             assert_eq!(row.len(), 3);

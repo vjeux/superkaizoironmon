@@ -325,6 +325,55 @@ impl Play {
         self.r(0x2023c08, 1).min(self.r(0x2023c09, 1)) < 2
     }
 }
+pub fn finish_lab(clean: &str, game: &str, old: &str, out: &str) -> Result<()> {
+    let result = fs::read_to_string(format!("{old}.result"))?;
+    if !result.ends_with("wins=0 status=no modeled legal move") {
+        return Err("only an unfinished lab menu can be continued".into());
+    }
+    let inputs = crate::tape::expand(&fs::read_to_string(format!("{old}.route"))?)?;
+    if !result.starts_with(&format!("frames={} ", inputs.len())) {
+        return Err("wrong prefix length".into());
+    }
+    let cart = fs::read(clean)?;
+    if digest(&cart) != STOCK {
+        return Err("not stock".into());
+    }
+    new_file(format!("{out}.start"), b"finish unfinished lab only")?;
+    let (mut c, _) = start("./core.so", game)?;
+    c.forward_only();
+    for &k in &inputs {
+        c.frame(k)
+    }
+    let mut p = Play {
+        c,
+        inputs,
+        cart,
+        straight: Some(Policy {
+            blind: Some(Blind {
+                lab: true,
+                ..Blind::default()
+            }),
+            ..Policy::default()
+        }),
+    };
+    if p.map() != 4003 || !matches!(p.control(), 0x802ea25 | 0x80e799d) || p.r(MY + 40, 2) == 0 {
+        return Err("not an unfinished, live lab choice".into());
+    }
+    println!(
+        "immutable prefix {} frames; continuing on open Fight menu",
+        p.inputs.len()
+    );
+    let status = match p.battle(0) {
+        Ok(()) => "retire after lab".to_string(),
+        Err(e) => e.to_string(),
+    };
+    new_file(
+        format!("{out}.route"),
+        crate::tape::encode(&p.inputs).as_bytes(),
+    )?;
+    println!("frames={} status={status}", p.inputs.len());
+    Ok(())
+}
 pub fn run(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
     if !matches!(order, "123" | "132" | "213" | "231" | "312" | "321") {
         return Err("expected a precommitted ball order".into());
