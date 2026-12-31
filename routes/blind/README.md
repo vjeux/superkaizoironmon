@@ -17,6 +17,19 @@ The [Super rules](https://github.com/PyroMikeGit/SuperKaizoIronMON/tree/9b547782
 
 The [second batch's raw results](results-002.tsv) have five unfinished lab menus: the policy had no modeled action. For each we reconstructed the open menu by playing the recorded prefix verbatim from blank boot, then [finished that fight](lab-completions-002.tsv) with a broader legal fallback, without changing any prior input. No faint or completed battle was retried. Four lost and one won and retired. After the lab, one field timeout and one unsupported Forest turn count as controller stops, not gameplay wins or deaths. Two runners reached Brock but neither beat him. Including the first pilot, that makes 1,056 lab fights, 289 lab wins, no Boulder Badge. The [next 4,800 draws](draws-003.tsv) were fixed before launch, SHA-256 `7ca5a9a9e066fa44843a82938b2a93d6df9f9daba0a4d8e1febf52274f136fee`.
 
+## First blind Boulder Badges
+
+[Batch 3](results-003.tsv), using the policy at `03b5697`, had 1,320 lab wins from 4,800 draws. [Six exceptions](lab-completions-003.tsv): one had three banned balls, three used up everything except prohibited healing moves and two exceeded the safety cap. The last two continued from the exact recorded inputs and lost. No further input on any dead run. Two later field timeouts and three unsupported non-lab turns are controller stops, not wins.
+
+* [Weezing, draw 1999](weezing.txt) — [controller tape](weezing.route), seed `82570731955767`, ball order `123`. Beat Brock, got through Mt Moon, then lost to the Cerulean rival in 187,609 frames. Dragon Rage dealt fixed damage early but failed to keep pace. Relicanth survived, paralyzed Weezing with Thunder and moved first.
+* [Arcanine, draw 2870](arcanine.txt) — [controller tape](arcanine.route), seed `186713302445071`, ball order `312`. Won 27 trainer battles and reached the fifth trainer on Nugget Bridge. At frame 217,267 the visible text disclosed Levitate. The old policy kept using Ground moves against Magnemite anyway. After 13 such choices it lost to Explosion. This is a **loss**, not a point to branch. Both badge runs were regenerated from the clean cartridge with the original policy; their tapes and decision logs matched byte for byte.
+
+The next policy records battle messages after attacks, distinguishes a miss from an immunity, and applies a revealed immunity to **all** attacks it covers. It follows Color Change and defensive stages, visits the Route 1 clerk for the free Potion and collects early items before seeing their contents. It weighs an in-battle heal against damage just seen. `skim dialogue ROM ROUTE START_FRAME` passively reads displayed text on a completed tape. The [next 3,200 draws](draws-004.tsv) were committed before running that policy, SHA-256 `3fc7310c9b4db32c2efe40a7ab20ccf175fcc80bccf6c3b05704e33d9a74bc12`.
+
+## Replaying old controllers
+
+For the first pilot, check out `3d08183` to regenerate the old decisions, not the current strategy. For the two badge tapes use `03b5697`. Watching any of the old tapes requires no policy at all.
+
 Build as in the [main README](../../README.md). Work outside the checkout; use your own US 1.1 clean game and a `core.so` symlink to the specified mGBA build. Use new output prefixes. `BIN` below denotes the release binaries directory. Reproduce a past tape as a check, never as an opportunity to branch.
 
 ```text

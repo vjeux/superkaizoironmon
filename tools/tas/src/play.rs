@@ -118,6 +118,9 @@ impl Play {
             if t == "fight" {
                 return self.battle(0);
             }
+            if t == "sample" && policy.blind.is_some() {
+                return self.sample();
+            }
             if t == "helper" {
                 return self.helper();
             }

@@ -7,6 +7,76 @@ use crate::{
 };
 use std::collections::BTreeSet;
 #[test]
+fn learn_immunity_only_from_battle_text() {
+    let mut chart = [[10; 18]; 18];
+    chart[4][13] = 20;
+    chart[4][8] = 20;
+    chart[2][13] = 5;
+    chart[2][8] = 5;
+    let mut v = View {
+        mine: Actor {
+            stats: [146, 101, 60, 80, 22, 50],
+            types: [10; 2],
+            ability: 1,
+            level: 31,
+        },
+        hp: 146,
+        moves: [
+            Move {
+                id: 155,
+                power: 50,
+                kind: 4,
+                accuracy: 90,
+                pp: 10,
+                ..Move::default()
+            },
+            Move {
+                id: 198,
+                power: 25,
+                kind: 4,
+                accuracy: 80,
+                pp: 10,
+                ..Move::default()
+            },
+            Move {
+                id: 177,
+                power: 100,
+                kind: 2,
+                accuracy: 95,
+                pp: 5,
+                ..Move::default()
+            },
+            Move::default(),
+        ],
+        pp: [8, 10, 2, 0],
+        foe: Species {
+            id: 81,
+            base: [25, 35, 70, 45, 95, 55],
+            types: [13, 8],
+            ..Species::default()
+        },
+        level: 27,
+        pixels: 48,
+        lab: false,
+        disabled: 0,
+        last_forbidden: 0,
+        long_window: false,
+    };
+    let mut notes = Notes::default();
+    assert_eq!(notes.decide(&v, &chart), Some(0));
+    v.pp[0] -= 1;
+    notes.record("ARCANINE USED BONEMERANG!");
+    notes.record("FOE MAGNEMITE MAKES GROUND MOVES MISS WITH LEVITATE!");
+    notes.record("FOE MAGNEMITE USED CURSE!");
+    notes.record("FOE MAGNEMITE'S DEFENSE ROSE!");
+    assert_eq!(notes.immunity, 26);
+    assert_eq!(notes.decide(&v, &chart), Some(2));
+    notes.record("ARTIST MALLORIE SENT OUT MAGNEMITE!");
+    assert_eq!(notes.immunity, 0);
+    assert_eq!(notes.enemy_def, [0, 0]);
+    assert_eq!(notes.decide(&v, &chart), Some(0));
+}
+#[test]
 fn only_public_opponent_fields() {
     let sb = 0x202552c;
     for addr in 0x2023c3c..0x2023d44 {
@@ -50,8 +120,37 @@ fn disjoint_draws_and_complete_accounting() {
     }
     assert_eq!(won, 257);
     assert!(fixes.next().is_none());
+    let fourth = include_str!("../../../routes/blind/draws-004.tsv");
+    assert_eq!(fourth.lines().count(), 3200);
+    let third_report = include_str!("../../../routes/blind/results-003.tsv");
+    assert_eq!(third_report.lines().count(), 4800);
+    for (draw, result) in third.lines().zip(third_report.lines()) {
+        assert!(result.starts_with(&format!("{draw}\tframes=")));
+    }
+    assert_eq!(
+        third_report
+            .lines()
+            .filter(|l| !l.contains("wins=0 "))
+            .count(),
+        1320
+    );
+    for (src, frames, won) in [
+        (
+            include_str!("../../../routes/blind/weezing.route"),
+            187609,
+            23,
+        ),
+        (
+            include_str!("../../../routes/blind/arcanine.route"),
+            222683,
+            27,
+        ),
+    ] {
+        assert_eq!(tape::expand(src).unwrap().len(), frames);
+        assert!(third_report.contains(&format!("frames={frames} wins={won} ")));
+    }
     let mut used = BTreeSet::new();
-    for data in [first, second, third] {
+    for data in [first, second, third, fourth] {
         for (i, l) in data.lines().enumerate() {
             let row = l.split('\t').collect::<Vec<_>>();
             assert_eq!(row.len(), 3);

@@ -20,10 +20,19 @@ pub(crate) fn permitted(a: u32, n: usize, sb: u32) -> bool {
         return true;
     }
     if (0x202552c..0x20255ac).contains(&sb) && a >= sb {
+        if n == 2 && (0x310..0x3b8).contains(&(a - sb)) && (a - sb - 0x310).is_multiple_of(4) {
+            return true;
+        }
         match (a - sb, n) {
             (0 | 2 | 0x1004, 2) | (4 | 5 | 0xfe4 | 0xee0 | 0xf2c, 1) => return true,
             _ => (),
         }
+    }
+    if matches!(
+        (a, n),
+        (0x203ad02 | 0x203ad04 | 0x203ad0a, 2) | (0x203b0a9, 1)
+    ) {
+        return true;
     }
     if a >= MY && end < MY + 88 {
         return matches!((a-MY,n),(0|2|4|6|8|10|12|14|16|18|40|44,2)|(25..=34|36..=39|42,1)|(76|80,4));
@@ -114,7 +123,7 @@ impl Play {
     pub(crate) fn is_blind(&self) -> bool {
         self.straight.as_ref().is_some_and(|p| p.blind.is_some())
     }
-    fn blind_mut(&mut self) -> &mut Blind {
+    pub(crate) fn blind_mut(&mut self) -> &mut Blind {
         self.straight.as_mut().unwrap().blind.as_mut().unwrap()
     }
     fn fixed(&mut self, path: &str) -> Result<()> {
@@ -177,7 +186,7 @@ impl Play {
     }
     /// The foe bar is 48 colored columns in the singles HUD. Never read the
     /// opponent's HP/max HP, even to round it for presentation.
-    fn bar(&self) -> Result<u32> {
+    pub(crate) fn bar(&self) -> Result<u32> {
         let mut bytes = Vec::new();
         self.c.pixels(&mut bytes)?;
         let fmt = self.c.video_format()?;
@@ -239,11 +248,16 @@ impl Play {
         };
         let chart = r.chart;
         let name = r.species(self.r(MY, 2) as usize)?.name;
-        let pick = self
-            .blind_mut()
-            .notes
-            .decide(&v, &chart)
-            .ok_or("no modeled legal move")?;
+        let pick = self.blind_mut().notes.decide(&v, &chart).ok_or_else(|| {
+            format!(
+                "no permitted modeled move: {:?}",
+                v.moves
+                    .iter()
+                    .zip(v.pp)
+                    .map(|(m, n)| (&m.name, n))
+                    .collect::<Vec<_>>()
+            )
+        })?;
         let m = &v.moves[pick];
         println!(
             "choice\t{}\t{} L{} {}/{} vs {} L{level} bar={pixels}/48 {} pp={}",
@@ -327,7 +341,9 @@ impl Play {
 }
 pub fn finish_lab(clean: &str, game: &str, old: &str, out: &str) -> Result<()> {
     let result = fs::read_to_string(format!("{old}.result"))?;
-    if !result.ends_with("wins=0 status=no modeled legal move") {
+    if !result.ends_with("wins=0 status=no modeled legal move")
+        && !result.ends_with("wins=0 status=too many turns")
+    {
         return Err("only an unfinished lab menu can be continued".into());
     }
     let inputs = crate::tape::expand(&fs::read_to_string(format!("{old}.route"))?)?;

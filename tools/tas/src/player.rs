@@ -24,6 +24,19 @@ pub struct Notes {
     pub ineffective: Vec<usize>,
     pub damage: [u32; 4],
     pub incoming: u32,
+    pub immunity: u8,
+    pub reported_miss: bool,
+    pub used_pp: u32,
+    pub no_progress: [u8; 18],
+    pub transformed_type: Option<u8>,
+    pub disclosed: Vec<String>,
+    pub destiny: bool,
+    pub enemy_def: [i8; 2],
+    pub critical: bool,
+    pub saw_our_attack: bool,
+    pub shielded: bool,
+    pub last_foe_action: bool,
+    pub poison: bool,
 }
 fn legal(m: &Move, ab: u8, lab: bool) -> bool {
     m.id != 0
@@ -224,21 +237,121 @@ fn scenarios(v: &View) -> [Actor; 48] {
     })
 }
 impl Notes {
-    pub fn decide(&mut self, v: &View, chart: &Chart) -> Option<usize> {
-        if let Some((species, level, slot, bar, hp)) = self.previous
-            && (species, level) == (v.foe.id, v.level)
-            && v.pixels <= bar
-        {
-            self.incoming = self.incoming.max(hp.saturating_sub(v.hp));
-            let loss = bar - v.pixels;
-            if loss > 0 {
-                self.damage[slot] = loss
-            } else if v.moves[slot].accuracy >= 95 || v.moves[slot].accuracy == 0 {
-                self.ineffective.push(slot)
-            }
-        } else {
-            *self = Self::default()
+    /// Use lines from completed actions. A named immunity is much stronger
+    /// evidence than a miss. Remember effects across attacks, not switches.
+    pub fn record(&mut self, line: &str) {
+        if line.contains(" SENT OUT ") || line.ends_with(" FAINTED! ") {
+            *self = Self::default();
+            return;
         }
+        let foe = line.starts_with("FOE ");
+        if let Some((_, name)) = line.split_once(" USED ") {
+            self.last_foe_action = foe;
+            if foe {
+                let name = name.trim_end_matches('!');
+                self.destiny = name == "DESTINY BOND";
+                if !self.disclosed.iter().any(|s| s == name) {
+                    self.disclosed.push(name.to_owned())
+                }
+            } else {
+                self.saw_our_attack = true
+            }
+        }
+        if !self.last_foe_action && line.contains("ATTACK MISSED") {
+            self.reported_miss = true
+        }
+        if !self.last_foe_action && line.contains("CRITICAL HIT") {
+            self.critical = true
+        }
+        if !foe {
+            return;
+        }
+        for (name, ab) in [
+            ("LEVITATE", 26),
+            ("WATER ABSORB", 11),
+            ("VOLT ABSORB", 10),
+            ("FLASH FIRE", 18),
+            ("SOUNDPROOF", 43),
+            ("WONDER GUARD", 25),
+            ("ROUGH SKIN", 24),
+            ("LIQUID OOZE", 64),
+        ] {
+            if line.contains(name) {
+                self.immunity = ab;
+                break;
+            }
+        }
+        if line.contains("PROTECTED ITSELF") || line.contains("SUBSTITUTE") {
+            self.shielded = true
+        }
+        if line.contains(" IS POISONED")
+            || line.contains("WAS POISONED")
+            || line.contains("BADLY POISONED")
+        {
+            self.poison = true
+        }
+        if line.contains("COLOR CHANGE MADE IT THE ") {
+            let types = [
+                "NORMAL", "FIGHTING", "FLYING", "POISON", "GROUND", "ROCK", "BUG", "GHOST",
+                "STEEL", "???", "FIRE", "WATER", "GRASS", "ELECTRIC", "PSYCHIC", "ICE", "DRAGON",
+                "DARK",
+            ];
+            self.transformed_type = types
+                .iter()
+                .position(|t| line.ends_with(&format!("THE {t} TYPE!")))
+                .map(|i| i as u8);
+        }
+        for (i, stat) in ["DEFENSE", "SP. DEF"].iter().enumerate() {
+            if line.contains(stat) {
+                let amount = if line.contains("SHARPLY") || line.contains("HARSHLY") {
+                    2
+                } else {
+                    1
+                };
+                if line.contains("ROSE") {
+                    self.enemy_def[i] = (self.enemy_def[i] + amount).min(6);
+                    self.damage = [0; 4]
+                }
+                if line.contains("FELL") {
+                    self.enemy_def[i] = (self.enemy_def[i] - amount).max(-6);
+                    self.damage = [0; 4]
+                }
+            }
+        }
+    }
+    pub fn decide(&mut self, v: &View, chart: &Chart) -> Option<usize> {
+        if let Some((species, level, slot, bar, hp)) = self.previous {
+            if (species, level) == (v.foe.id, v.level) {
+                self.incoming = self.incoming.max(hp.saturating_sub(v.hp));
+                let loss = bar.saturating_sub(v.pixels);
+                let kind = v.moves[slot].kind as usize;
+                if self.saw_our_attack
+                    && self.used_pp > v.pp[slot]
+                    && !self.reported_miss
+                    && !self.shielded
+                {
+                    if loss > 0 {
+                        self.damage[slot] = if self.critical {
+                            loss.div_ceil(2)
+                        } else {
+                            loss
+                        };
+                        self.no_progress[kind] = 0;
+                    } else if v.pixels == bar {
+                        self.no_progress[kind] = self.no_progress[kind].saturating_add(1);
+                        if !self.ineffective.contains(&slot) {
+                            self.ineffective.push(slot);
+                        }
+                    }
+                }
+            } else {
+                *self = Self::default();
+            }
+        }
+        self.critical = false;
+        self.shielded = false;
+        self.reported_miss = false;
+        self.saw_our_attack = false;
         let mut moves = v.moves.clone();
         for m in &mut moves {
             m.power = power(m, v.hp, v.mine.stats[0], v.lab)
@@ -305,7 +418,20 @@ impl Notes {
             }
             available[i] = true;
         }
-        for e in possible {
+        for mut e in possible {
+            e.ability = self.immunity;
+            if let Some(t) = self.transformed_type {
+                e.types = [t, t]
+            }
+            for (j, &stage) in self.enemy_def.iter().enumerate() {
+                let stat = if j == 0 { 2 } else { 5 };
+                let factor = stage.unsigned_abs() as u32;
+                e.stats[stat] = if stage >= 0 {
+                    e.stats[stat] * (2 + factor) / 2
+                } else {
+                    e.stats[stat] * 2 / (2 + factor)
+                }
+            }
             let max = e.stats[0];
             let hp = (max * v.pixels).div_ceil(48).max(1);
             let d: [u32; 4] = std::array::from_fn(|i| {
@@ -368,7 +494,40 @@ impl Notes {
                     utility -= 12500
                 }
                 if self.ineffective.contains(&i) {
-                    utility -= 38000
+                    utility -= 15000
+                }
+                if self.no_progress[m.kind as usize] >= 2 {
+                    utility -= 95000
+                }
+                if self.destiny && faster && ko {
+                    utility -= 300000
+                }
+                if self.poison && d[i] < hp && v.hp * 2 < v.mine.stats[0] {
+                    utility += if matches!(m.id, 71 | 72 | 141 | 202) {
+                        12000
+                    } else {
+                        0
+                    }
+                }
+                if self
+                    .disclosed
+                    .iter()
+                    .any(|s| s == "COUNTER" && m.kind <= 8 || s == "MIRROR COAT" && m.kind > 8)
+                    && !ko
+                {
+                    utility -= 20000
+                }
+                if self
+                    .disclosed
+                    .iter()
+                    .any(|s| s == "EXPLOSION" || s == "SELFDESTRUCT")
+                    && ko
+                    && faster
+                {
+                    utility += 35000
+                }
+                if self.immunity == 24 && m.contact {
+                    utility -= 14000
                 }
                 if v.long_window && v.pp[i] <= 3 {
                     utility -= 4500
@@ -399,6 +558,7 @@ impl Notes {
                     })
                     .max_by_key(|&i| (moves[i].power, accuracy(&moves[i], v.mine.ability), v.pp[i]))
             })?;
+        self.used_pp = v.pp[pick];
         self.previous = Some((v.foe.id, v.level, pick, v.pixels, v.hp));
         Some(pick)
     }

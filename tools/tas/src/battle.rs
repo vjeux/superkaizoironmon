@@ -234,9 +234,31 @@ impl Play {
     pub fn battle(&mut self, limit: usize) -> Result<()> {
         let start = self.inputs.len();
         let mut seen = false;
+        let mut dialogue = crate::dialogue::Dialogue::default();
+        let mut items = 0;
         let mut turns = 0;
-        while self.inputs.len() - start < 40000 {
+        while self.inputs.len() - start < if self.is_blind() { 180000 } else { 40000 } {
             if self.cb() == BATTLE {
+                if self.is_blind()
+                    && let Some(text) = dialogue.line(&self.c)?
+                {
+                    self.straight
+                        .as_mut()
+                        .unwrap()
+                        .blind
+                        .as_mut()
+                        .unwrap()
+                        .notes
+                        .record(text);
+                    if text.starts_with("FOE ")
+                        && (text.contains(" USED ")
+                            || text.contains(" WITH ")
+                            || text.contains(" ABSORB")
+                            || text.contains("COLOR CHANGE"))
+                    {
+                        println!("display\t{}\t{text}", self.inputs.len());
+                    }
+                }
                 seen = true;
                 let ctrl = self.control();
                 if ACTION.contains(&ctrl) {
@@ -247,13 +269,17 @@ impl Play {
                     if self.r(0x2023bce, 2) != 0 || self.r(0x2023bcc, 1) != 2 {
                         return Err("expected solo lead, singles".into());
                     }
+                    if self.is_blind() && items < 8 && self.medicine()? {
+                        items += 1;
+                        continue;
+                    }
                     self.cursor(0x2023ff8, 0)?;
                     self.tap(A);
                     continue;
                 }
                 if MOVE.contains(&ctrl) {
                     turns += 1;
-                    if turns > 50 {
+                    if turns > if self.is_blind() { 320 } else { 50 } {
                         return Err("too many turns".into());
                     }
                     if self.is_blind() {
