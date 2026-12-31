@@ -222,9 +222,9 @@ pub fn client(dir: &str, fields: &[&str]) -> Result<()> {
     Ok(())
 }
 pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
+    let extending = matches!(order, "trap45" | "block120");
     let mut seat = Seat {
-        engine: order == "trap45"
-            || std::env::var_os("SKIM_REVIEW_ENGINE").is_some_and(|s| s == "1"),
+        engine: extending || std::env::var_os("SKIM_REVIEW_ENGINE").is_some_and(|s| s == "1"),
         intel: engine::Intel::default(),
         planned: None,
         socket: UnixListener::bind("turn.sock")?,
@@ -238,29 +238,42 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         previous_turn: None,
         offer: None,
     };
-    if order == "trap45" {
+    if extending {
         if game != "adapter/game.gba" || out != "000001" {
             return Err("only the pinned field interruption can be extended".into());
         }
-        let pre = fs::read_to_string("../coached45-stop/decisions.txt")?;
-        let keys = fs::read("../coached45-stop/committed.keys")?;
-        if crate::digest(pre.as_bytes())
-            != "88972fec797f9bbda3b596eaad39a506cf6be1665b0651ac8463ffde1c9becd4"
-            || crate::digest(&keys)
-                != "14a191bbf58091225b2eda7f03040b957e76a6eab659dc88d9590e4fde27a5b8"
-        {
+        let (prior, log_sha, keys_sha, count, explanation) = if order == "trap45" {
+            (
+                "../coached45-stop",
+                "88972fec797f9bbda3b596eaad39a506cf6be1665b0651ac8463ffde1c9becd4",
+                "14a191bbf58091225b2eda7f03040b957e76a6eab659dc88d9590e4fde27a5b8",
+                5,
+                "Checkpoint: resumed immutable 31356-frame prefix still bound on Route 1. No wild attacks.\n",
+            )
+        } else {
+            (
+                "../coached120-stop",
+                "62083cba0441ca4e325b6f9678e1e063cf77b986a42862e90f360a9b22f13d7a",
+                "f2f98efe1128eda56de842dbebbfe583dbb362837571a58b57e901949fa5af65",
+                418,
+                "Checkpoint: resumed immutable 57261-frame prefix after Block and the fourth failed throw. No wild attacks.\n",
+            )
+        };
+        let pre = fs::read_to_string(format!("{prior}/decisions.txt"))?;
+        let keys = fs::read(format!("{prior}/committed.keys"))?;
+        if crate::digest(pre.as_bytes()) != log_sha || crate::digest(&keys) != keys_sha {
             return Err("unrecognized paused journal".into());
         }
         let (body, _) = pre.rsplit_once("ended: ").ok_or("missing interruption")?;
         seat.log.write_all(body.as_bytes())?;
         seat.log.sync_all()?;
-        seat.number = 5;
+        seat.number = count;
         seat.saved = keys.len() / 2;
         seat.masks.write_all(&keys)?;
         seat.masks.sync_all()?;
-        seat.events="Checkpoint: resumed immutable 31356-frame prefix still bound on Route 1. No wild attacks.\n".into();
+        seat.events = explanation.into();
     }
-    let mirror = if order != "trap45" && seat.engine {
+    let mirror = if !extending && seat.engine {
         std::env::var("SKIM_MIRROR_STOCK").ok()
     } else {
         None
@@ -269,7 +282,9 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
     }
     SEAT.set(Some(seat));
-    let result = if order == "trap45" {
+    let result = if order == "block120" {
+        blind::resume_120(clean)
+    } else if order == "trap45" {
         blind::resume_45(clean)
     } else {
         blind::run(clean, game, order, out)

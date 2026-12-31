@@ -246,6 +246,17 @@ fn play(repo: &str, zx: &str, core: &str, start: usize, count: usize, path: &Pat
 fn main() -> Result<()> {
     let args = env::args().skip(1).collect::<Vec<_>>();
     match args.as_slice(){
+    [mode,repo,num] if mode=="worksheet"=>{
+        let n=num.parse::<usize>()?;let name=format!("coached{n:02}");let d=Path::new(&name);
+        let terminal=fs::read_to_string(d.join("000001.result"))?;
+        let check=fs::read(d.join("reference.check"))?;
+        if check.is_empty()||check!=fs::read(d.join("native.check"))?||!fs::read_to_string(d.join("decisions.txt"))?.ends_with(&format!("ended: {terminal}\n")){return Err("unverified exception".into());}
+        let export=d.join("review-input.txt");
+        if !export.exists(){run("coach-log",&[&name,export.to_str().unwrap()],Path::new(""))?;}
+        let public=fs::read_to_string(export)?;let r=decision::review(&public)?;let count=reflect::validate(&public,&r.rows)?;
+        let mut f=fs::File::create_new(Path::new(repo).join(format!("routes/blind/what-if-{n:02}.tsv")))?;
+        f.write_all(r.rows.as_bytes())?;f.sync_all()?;println!("{count} actions covered. Not signed. No game drawn.");Ok(())
+    },
     [mode,repo,lo,hi] if mode=="dry"=>dry(repo,lo.parse()?,hi.parse()?),
     [mode,path] if mode=="listen"=>{let l=UnixListener::bind(path)?;let mut msg=String::new();l.accept()?.0.take(1024).read_to_string(&mut msg)?;fs::remove_file(path)?;println!("{msg}");Ok(())},
     [mode,repo,zx,fast,start,count,socket] if mode=="play"=>{

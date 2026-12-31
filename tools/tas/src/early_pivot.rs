@@ -122,6 +122,7 @@ impl Play {
                 self.inputs.len(),
                 visible.name
             );
+            self.blind_mut().permanent_block = false;
             let mut caught = false;
             let mut text = crate::dialogue::Dialogue::default();
             let mut before = self.r(0x2023c0c, 2);
@@ -164,23 +165,7 @@ impl Play {
                     }
                 }
                 spent += 1;
-                self.cursor(0x2023ff8, 1)?;
-                self.tap(256);
-                self.frames(0, 96);
-                for _ in 0..2 {
-                    if self.r(0x203ad02, 2) == 2 {
-                        break;
-                    }
-                    self.tap(128);
-                    self.frames(0, 38)
-                }
-                if self.cb() != 0x8107f59 || self.r(0x203ad02, 2) != 2 {
-                    return Err("balls pocket unavailable".into());
-                }
-                self.tap(256);
-                self.frames(0, 31);
-                self.tap(256);
-                self.frames(0, 24);
+                self.throw_only()?;
                 for _ in 0..1700 {
                     self.watch_capture(&mut text)?;
                     if self.control() == 0x802e44d {
@@ -205,47 +190,113 @@ impl Play {
                     return Err("retire: capture unsafe".into());
                 }
             }
+            if !caught
+                && crate::coach::active()
+                && self.blind_mut().permanent_block
+                && spent == 4
+                && self.control() == 0x802e44d
+            {
+                return self.blocked_pivot();
+            }
             if !caught {
                 if crate::coach::active() {
                     return self.settle(false);
                 }
                 return Err("retire: reserve last ball for field partner".into());
             }
-            self.mash(1, 100);
-            self.settle(false)?;
-            if self.r(0x2024029, 1) != 2 {
-                return Err("expected one catch".into());
-            }
-            // Party menu. Switch the new catch to lead immediately, removing
-            // any held item before encountering the first trainer.
-            self.fixed("Start -:65")?;
-            match self.r(0x20370f4, 1) {
-                0 => self.fixed("Down -:8")?,
-                1 => (),
-                _ => return Err("unexpected start menu position".into()),
-            }
-            self.fixed("A -:122 Right -:12 A -:33")?;
-            self.party_row_from_bottom(1, 2)?;
-            self.fixed("A -:24 Left -:12 A -:130 *B:220")?;
-            self.unequip_lead(2, 1)?;
-            if self.r(0x20242d8, 1) != level || self.r(0x20242da, 2) == 0 {
-                return Err("runner switch failed".into());
-            }
-            // Store the old lead in the first box. It cannot be used for
-            // combat or an HM. No more wild catches on this map.
-            self.fixed("v29,62 v7,10 s v26,26 g11,2 Up:6 -:10 A -:55 A -:60 A -:80 *A:13 -:42 Down -:10 A -:125 Right -:16 A -:13 A -:65 A -:120 *B:65 *A:26 *B:190")?;
-            if self.r(0x2024029, 1) != 1 || self.r(0x20242d8, 1) != level {
-                return Err("deposit check failed".into());
-            }
-            self.fixed("heal n v5,51 v7,1")?;
-            self.blind_mut().runners.push(visible.id);
-            self.blind_mut().pivoted = true;
-            return Ok(());
+            return self.install_pivot(level, visible.id);
         }
         if crate::coach::active() {
             return Ok(());
         }
         Err("retire: no suitable encounter".into())
+    }
+    /// Block does not expire. Do not trade a possible escape now for the
+    /// convenience of reserving one ball for a future HM helper. Shops are
+    /// allowed to sell balls. Never attack the wild target to escape.
+    pub(crate) fn blocked_pivot(&mut self) -> Result<()> {
+        if !crate::coach::active()
+            || self.map() != 1000
+            || !self.blind_mut().permanent_block
+            || self.r(0x2024029, 1) != 1
+            || self.r(0x2022b4c, 4) & 8 != 0
+            || self.control() != 0x802e44d
+            || self.blind_mut().pivoted
+        {
+            return Err("expected blocked Forest capture".into());
+        }
+        let level = self.r(0x2023c66, 1);
+        let id = self.r(0x2023c3c, 2) as usize;
+        if level > self.r(0x20242d8, 1) + 4 || !Rom::open(&self.cart)?.species(id)?.eligible() {
+            return Err("not a permitted pivot".into());
+        }
+        let mut prompt = format!(
+            "wild capture: 1 throw left, HP {}/{}; Block confirmed, commit to this runner on catch.",
+            self.r(0x2023c0c, 2),
+            self.r(0x2023c10, 2)
+        );
+        let mut opts = vec!["ball".into()];
+        for (j, item, value) in self.medicine_actions() {
+            prompt.push_str(&format!("\nitem{j}: id={item} heal={value}"));
+            opts.push(format!("item{j}"));
+        }
+        if crate::coach::safari_choice(
+            self,
+            &prompt,
+            &opts,
+            "ball",
+            "Block prevents escape. A heal cannot remove it and gives a free reply. Spend the last ball on the already committed replacement.",
+        )? != "ball"
+        {
+            return Err("blocked capture choice changed".into());
+        }
+        self.blind_mut().rescue_throws = 5;
+        self.throw_only()?;
+        let mut text = crate::dialogue::Dialogue::default();
+        for _ in 0..1800 {
+            self.watch_capture(&mut text)?;
+            if self.control() == 0x802e44d {
+                return Err("Block active with no remaining balls after fifth throw".into());
+            }
+            if self.cb() == 0x80565c9 && self.r(0x2024029, 1) == 2 && self.r(0x2023e8a, 1) == 7 {
+                self.blind_mut().permanent_block = false;
+                return self.install_pivot(level, id);
+            }
+            self.mash(1, 2);
+        }
+        Err("blocked pivot ball did not resolve".into())
+    }
+    fn install_pivot(&mut self, level: u32, id: usize) -> Result<()> {
+        self.mash(1, 100);
+        self.settle(false)?;
+        if self.r(0x2024029, 1) != 2 {
+            return Err("expected one catch".into());
+        }
+        // Party menu. Switch the new catch to lead immediately, removing
+        // any held item before encountering the first trainer.
+        self.fixed("Start -:65")?;
+        match self.r(0x20370f4, 1) {
+            0 => self.fixed("Down -:8")?,
+            1 => (),
+            _ => return Err("unexpected start menu position".into()),
+        }
+        self.fixed("A -:122 Right -:12 A -:33")?;
+        self.party_row_from_bottom(1, 2)?;
+        self.fixed("A -:24 Left -:12 A -:130 *B:220")?;
+        self.unequip_lead(2, 1)?;
+        if self.r(0x20242d8, 1) != level || self.r(0x20242da, 2) == 0 {
+            return Err("runner switch failed".into());
+        }
+        // Store the old lead in the first box. It cannot be used for
+        // combat or an HM. No more wild catches on this map.
+        self.fixed("v29,62 v7,10 s v26,26 g11,2 Up:6 -:10 A -:55 A -:60 A -:80 *A:13 -:42 Down -:10 A -:125 Right -:16 A -:13 A -:65 A -:120 *B:65 *A:26 *B:190")?;
+        if self.r(0x2024029, 1) != 1 || self.r(0x20242d8, 1) != level {
+            return Err("deposit check failed".into());
+        }
+        self.fixed("heal n v5,51 v7,1")?;
+        self.blind_mut().runners.push(id);
+        self.blind_mut().pivoted = true;
+        Ok(())
     }
 }
 #[test]

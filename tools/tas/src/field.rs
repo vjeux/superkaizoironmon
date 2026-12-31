@@ -51,7 +51,7 @@ fn capture_loss_signals() {
     assert!(!lost_capture(6, 8));
 }
 impl Play {
-    pub(crate) fn watch_capture(&self, text: &mut crate::dialogue::Dialogue) -> Result<()> {
+    pub(crate) fn watch_capture(&mut self, text: &mut crate::dialogue::Dialogue) -> Result<()> {
         if lost_capture(self.r(0x2023e8a, 1), self.r(0x20242da, 2)) {
             return Err("lead fainted during capture".into());
         }
@@ -59,9 +59,13 @@ impl Play {
             && self.cb() == 0x8011115
             && let Some(line) = text.line(&self.c)?
             && (line.starts_with("WILD ")
+                || line.contains("CAN'T ESCAPE NOW!")
                 || line.contains("SUPER EFFECTIVE")
                 || line.contains("CRITICAL HIT"))
         {
+            if line.contains("CAN'T ESCAPE NOW!") && !line.starts_with("WILD ") {
+                self.blind_mut().permanent_block = true;
+            }
             crate::coach::event(line);
         }
         Ok(())
@@ -100,23 +104,7 @@ impl Play {
             return Err("invalid bind action".into());
         }
         self.blind_mut().rescue_throws += 1;
-        self.cursor(0x2023ff8, 1)?;
-        self.tap(256);
-        self.frames(0, 96);
-        for _ in 0..2 {
-            if self.r(0x203ad02, 2) == 2 {
-                break;
-            }
-            self.tap(128);
-            self.frames(0, 38);
-        }
-        if self.cb() != 0x8107f59 || self.r(0x203ad02, 2) != 2 {
-            return Err("rescue: wrong bag pocket".into());
-        }
-        self.tap(256);
-        self.frames(0, 31);
-        self.tap(256);
-        self.frames(0, 24);
+        self.throw_only()?;
         let mut text = crate::dialogue::Dialogue::default();
         for _ in 0..1800 {
             self.watch_capture(&mut text)?;
@@ -139,7 +127,33 @@ impl Play {
         }
         Err("escape ball did not settle".into())
     }
+    pub(crate) fn throw_only(&mut self) -> Result<()> {
+        self.cursor(0x2023ff8, 1)?;
+        self.tap(256);
+        self.frames(0, 96);
+        for _ in 0..2 {
+            if self.r(0x203ad02, 2) == 2 {
+                break;
+            }
+            self.tap(128);
+            self.frames(0, 38);
+        }
+        if self.cb() != 0x8107f59 || self.r(0x203ad02, 2) != 2 {
+            return Err("balls pocket unavailable".into());
+        }
+        self.tap(256);
+        self.frames(0, 31);
+        self.tap(256);
+        self.frames(0, 24);
+        Ok(())
+    }
     pub(crate) fn helper(&mut self) -> Result<()> {
+        if crate::coach::active()
+            && self.blind_mut().rescue_throws >= 5
+            && !self.blind_mut().early_friend
+        {
+            return Err("replenish balls before catching a field partner".into());
+        }
         if crate::coach::active() && self.blind_mut().early_friend {
             return self.expect_party(2);
         }

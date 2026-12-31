@@ -148,6 +148,7 @@ pub struct Blind {
     pub route_balls: bool,
     pub rescue_throws: u32,
     pub early_friend: bool,
+    pub permanent_block: bool,
     pub resume_trapped: bool,
 }
 impl Play {
@@ -689,6 +690,107 @@ pub(crate) fn resume_45(clean: &str) -> Result<()> {
     let (identity, _) = prefix
         .split_once("frames=")
         .ok_or("missing interrupted draw identity")?;
+    new_file("results.tsv", format!("{identity}{line}\n").as_bytes())?;
+    println!("{line}");
+    Ok(())
+}
+/// Only this interrupted capture has an extension. Both exits retain all
+/// original commands. No replay of a loss and no way to supply a key or delay.
+pub(crate) fn resume_120(clean: &str) -> Result<()> {
+    let old = "../coached120-stop";
+    let cart = fs::read(clean)?;
+    let tape = fs::read_to_string(format!("{old}/000001.route"))?;
+    let prior = fs::read_to_string(format!("{old}/results.tsv"))?;
+    if digest(&cart) != STOCK
+        || digest(tape.as_bytes())
+            != "495bebfaf748b57181b0ea3837ea6de55e9ea5d8ee4a1e2fcc1c270babc99d2d"
+        || digest(prior.as_bytes())
+            != "f6d2c6c8a5bec7ba86d72fd7cb1e82aad4bece1acf3073c57e28725648799394"
+        || std::env::var_os("SKIM_RUN").is_some()
+    {
+        return Err("not the original Block interruption".into());
+    }
+    let (mut c, h) = start("./core.so", "adapter/game.gba")?;
+    if h != "SKIM1 f173b36adb1474e9b1faeffcc63fe10966b5faac955cc429f25b96d1e2031cb3 a6166491282a490e4a1544544616675208d493ceace4d7cc5fb987203d2280b4"
+    {
+        return Err("Block replay inputs changed".into());
+    }
+    c.forward_only();
+    let inputs = crate::tape::expand(&tape)?;
+    let mut seen = false;
+    let mut dialogue = crate::dialogue::Dialogue::default();
+    for (i, &k) in inputs.iter().enumerate() {
+        c.frame(k);
+        if i >= 47564 {
+            if c.read(0x20242da, 2)? == 0 {
+                return Err("already fainted".into());
+            }
+            if let Some(l) = dialogue.line(&c)? {
+                seen |= l.contains("GYARADOS CAN'T ESCAPE NOW!");
+            }
+        }
+    }
+    let mut p = Play {
+        c,
+        inputs,
+        cart,
+        straight: Some(Policy {
+            blind: Some(Blind {
+                wins: 1,
+                runners: vec![130],
+                route_balls: true,
+                permanent_block: true,
+                ..Default::default()
+            }),
+            ..Default::default()
+        }),
+    };
+    if !seen
+        || p.inputs.len() != 57261
+        || p.cb() != 0x8011115
+        || p.map() != 1000
+        || p.r(MY, 2) != 130
+        || p.r(MY + 40, 2) != 19
+        || p.r(MY + 88, 2) != 103
+        || p.r(MY + 130, 1) != 8
+    {
+        return Err("not the live Exeggutor prompt".into());
+    }
+    new_file("000001.start", b"213")?;
+    let res = (|| -> Result<()> {
+        for _ in 0..60 {
+            if p.control() == 0x802e44d {
+                break;
+            }
+            p.mash(1, 2);
+        }
+        p.blocked_pivot()?;
+        let (_, travel) = ROAD.split_once(" decide-pivot ").ok_or("route split")?;
+        let (before, after) = travel
+            .split_once("w g33,5 done e v26,26 heal")
+            .ok_or("rival split")?;
+        p.fixed(before)?;
+        if p.field_choice("Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym",&["rival","skip"])?=="rival"{p.fixed("w g33,5 done e v26,26 heal")?;}
+        p.fixed(after)?;
+        p.fixed(include_str!("../../../routes/blind/ship.inputs"))?;
+        p.fixed(include_str!("../../../routes/blind/erika.inputs"))?;
+        p.late_game()
+    })();
+    let status = match res {
+        Ok(()) => "Hall of Fame candidate, pending independent verification".to_owned(),
+        Err(e) => e.to_string(),
+    };
+    let wins = p.blind_mut().wins;
+    let line = format!("frames={} wins={wins} status={status}", p.inputs.len());
+    let encoded = crate::tape::encode(&p.inputs);
+    if !crate::tape::expand(&encoded)?.starts_with(&crate::tape::expand(&tape)?) {
+        return Err("changed interruption".into());
+    }
+    new_file("000001.route", encoded.as_bytes())?;
+    new_file("000001.result", line.as_bytes())?;
+    let (identity, _) = prior
+        .split_once("frames=")
+        .ok_or("interrupted draw identity")?;
     new_file("results.tsv", format!("{identity}{line}\n").as_bytes())?;
     println!("{line}");
     Ok(())
