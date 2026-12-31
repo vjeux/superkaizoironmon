@@ -66,7 +66,83 @@ impl Play {
         }
         Ok(())
     }
+    // A denied RUN does not advance the turn while bound. A real ball
+    // can advance it; any catch is the single pre-Safari HM friend. No
+    // moves, ability, item, IVs, wild HP or party data of the friend read.
+    pub(crate) fn trap_ball(&mut self) -> Result<()> {
+        if self.map() != 3019
+            || !self.blind_mut().route_balls
+            || self.blind_mut().early_friend
+            || self.blind_mut().must_pivot
+            || self.r(0x2024029, 1) != 1
+            || self.r(0x2022b4c, 4) & 8 != 0
+            || self.control() != 0x802e44d
+            || self.r(0x2023c66, 1) > self.r(0x20242d8, 1) + 4
+            || self.blind_mut().rescue_throws >= 5
+        {
+            return Err("wild bind: no safe Route 1 ball available".into());
+        }
+        let n = self.blind_mut().rescue_throws;
+        let prompt = format!(
+            "wild capture: {} throws in budget, HP {}/{}; RUN blocked, HM partner only, never attack.",
+            5 - n,
+            self.r(0x2023c0c, 2),
+            self.r(0x2023c10, 2)
+        );
+        if crate::coach::safari_choice(
+            self,
+            &prompt,
+            &["ball".into()],
+            "ball",
+            "Run was repeatedly blocked without a turn. Use one ball to escape binding; any catch becomes the sole field partner.",
+        )? != "ball"
+        {
+            return Err("invalid bind action".into());
+        }
+        self.blind_mut().rescue_throws += 1;
+        self.cursor(0x2023ff8, 1)?;
+        self.tap(256);
+        self.frames(0, 96);
+        for _ in 0..2 {
+            if self.r(0x203ad02, 2) == 2 {
+                break;
+            }
+            self.tap(128);
+            self.frames(0, 38);
+        }
+        if self.cb() != 0x8107f59 || self.r(0x203ad02, 2) != 2 {
+            return Err("rescue: wrong bag pocket".into());
+        }
+        self.tap(256);
+        self.frames(0, 31);
+        self.tap(256);
+        self.frames(0, 24);
+        let mut text = crate::dialogue::Dialogue::default();
+        for _ in 0..1800 {
+            self.watch_capture(&mut text)?;
+            if self.control() == 0x802e44d {
+                return Ok(());
+            }
+            if self.cb() == 0x80565c9 {
+                if self.r(0x2024029, 1) == 2 && self.r(0x2023e8a, 1) == 7 {
+                    self.blind_mut().early_friend = true;
+                    crate::coach::event(
+                        "Checkpoint: Route 1 escape catch is the sole HM friend. No inspection or second catch.",
+                    );
+                } else if self.r(0x2024029, 1) != 1 {
+                    return Err("escape catch party mismatch".into());
+                }
+                self.mash(1, 100);
+                return Ok(());
+            }
+            self.mash(1, 2);
+        }
+        Err("escape ball did not settle".into())
+    }
     pub(crate) fn helper(&mut self) -> Result<()> {
+        if crate::coach::active() && self.blind_mut().early_friend {
+            return self.expect_party(2);
+        }
         if self.map() != 3024 || self.r(0x2024029, 1) != 1 || self.pos() != (14, 29) {
             return Err("expect solo lead at Route 6 grass".into());
         }

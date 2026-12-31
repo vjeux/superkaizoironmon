@@ -300,6 +300,12 @@ impl Play {
     pub fn settle(&mut self, yes: bool) -> Result<()> {
         let mut wild_dialogue = crate::dialogue::Dialogue::default();
         let mut running = false;
+        let mut refusals =
+            if crate::coach::active() && std::mem::take(&mut self.blind_mut().resume_trapped) {
+                2
+            } else {
+                0
+            };
         for i in 0..6000 {
             if self.straight.is_some()
                 && self.r(0x2024029, 1) > 0
@@ -321,11 +327,24 @@ impl Play {
                             || line.contains("APPEARED")
                             || line.contains("GOT AWAY"))
                     {
+                        if line.contains("CAN'T ESCAPE!") {
+                            refusals += 1;
+                        } else if line.contains(" USED ")
+                            || line.contains("APPEARED")
+                            || line.contains("GOT AWAY")
+                        {
+                            refusals = 0;
+                        }
                         crate::coach::event(line)
                     }
                     if self.control() != 0x802e44d {
                         running = false
                     } else if !running {
+                        if refusals >= 2 && self.map() == 3019 && self.blind_mut().route_balls {
+                            refusals = 0;
+                            self.trap_ball()?;
+                            continue;
+                        }
                         if self.coach_wild()? {
                             continue;
                         }

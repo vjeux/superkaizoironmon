@@ -32,7 +32,10 @@ impl Play {
         }
         let lead = self.r(0x20242d8, 1);
         let required = crate::coach::active() && self.blind_mut().must_pivot;
-        let mut spent = 0;
+        let mut spent = self.blind_mut().rescue_throws as usize;
+        if spent >= 4 && !required {
+            return Ok(());
+        }
         let mut trips = 0;
         self.walk("g43,61")?;
         let mut right = true;

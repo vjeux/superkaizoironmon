@@ -106,6 +106,11 @@ impl Play {
         if self.map() != 3019 {
             return Err("sample requires Route 1".into());
         }
+        // Only the post-parcel route invokes this token. Oak has handed
+        // the player the initial balls before the clerk is approached.
+        if crate::coach::active() {
+            self.blind_mut().route_balls = true;
+        }
         self.walk("g7,28")?;
         for _ in 0..4 {
             let npc = (1..16)

@@ -145,6 +145,10 @@ pub struct Blind {
     pub wins: usize,
     pub runners: Vec<usize>,
     pub final_runner: Option<usize>,
+    pub route_balls: bool,
+    pub rescue_throws: u32,
+    pub early_friend: bool,
+    pub resume_trapped: bool,
 }
 impl Play {
     pub(crate) fn is_blind(&self) -> bool {
@@ -161,6 +165,16 @@ impl Play {
                         continue;
                     }
                     if t == "decide-pivot" {
+                        if self.blind_mut().early_friend {
+                            self.expect_party(2)?;
+                            if self.blind_mut().must_pivot {
+                                return Err("restricted starter after early helper".into());
+                            }
+                            crate::coach::event(
+                                "Checkpoint: keep the legal runner; the Route 1 helper is not a candidate.",
+                            );
+                            continue;
+                        }
                         let quality = self.forest_strength()?;
                         crate::coach::evaluate_forest(quality);
                         let required = self.blind_mut().must_pivot;
@@ -587,6 +601,96 @@ pub fn finish_lab(clean: &str, game: &str, old: &str, out: &str) -> Result<()> {
         crate::tape::encode(&p.inputs).as_bytes(),
     )?;
     println!("frames={} status={status}", p.inputs.len());
+    Ok(())
+}
+/// Exact extension of the game-45 Route 1 UI interruption, not a retry.
+/// Reconstruct every frame, including every rejected Run command. No state
+/// loading, prefix replacement, free input stream or caller-controlled delay.
+pub(crate) fn resume_45(clean: &str) -> Result<()> {
+    let old = "../coached45-stop";
+    let cart = fs::read(clean)?;
+    let tape = fs::read_to_string(format!("{old}/000001.route"))?;
+    if digest(&cart) != STOCK
+        || digest(tape.as_bytes())
+            != "90775940a93f402a1e80e0395aac4d0f050d8791b3ea094e058a9c60e187f177"
+        || std::env::var_os("SKIM_RUN").is_some()
+    {
+        return Err("wrong interruption or input mode".into());
+    }
+    let (mut c, h) = start("./core.so", "adapter/game.gba")?;
+    if h != "SKIM1 8e6bb9c78c51c27e520fd94a077d8da803e854fdaa637dd3c98797e1319a4cf0 e509fdf6f4b0e9075bd580487e28086a85740be1c57de4874745334f9908299c"
+    {
+        return Err("wrong interrupted cartridge or core".into());
+    }
+    let inputs = crate::tape::expand(&tape)?;
+    if inputs.len() != 31356 {
+        return Err("wrong interruption length".into());
+    }
+    c.forward_only();
+    for (i, &key) in inputs.iter().enumerate() {
+        c.frame(key);
+        if i > 25390 && c.read(0x20242da, 2)? == 0 {
+            return Err("lead already fainted".into());
+        }
+    }
+    let mut p = Play {
+        c,
+        inputs,
+        cart,
+        straight: Some(Policy {
+            blind: Some(Blind {
+                wins: 1,
+                runners: vec![155],
+                route_balls: true,
+                resume_trapped: true,
+                ..Default::default()
+            }),
+            ..Default::default()
+        }),
+    };
+    if p.map() != 3019
+        || p.cb() != 0x8011115
+        || p.r(0x2022b4c, 4) & 8 != 0
+        || p.r(0x2024029, 1) != 1
+        || p.r(MY, 2) != 155
+        || p.r(MY + 40, 2) == 0
+        || p.r(MY + 88, 2) != 141
+    {
+        return Err("not the unfinished wild bind".into());
+    }
+    new_file("000001.start", b"132")?;
+    let res = (|| -> Result<()> {
+        p.settle(false)?;
+        let (_, travel) = ROAD.split_once(" n sample n ").ok_or("route split")?;
+        let (before, after) = travel
+            .split_once("w g33,5 done e v26,26 heal")
+            .ok_or("rival split")?;
+        p.sample()?;
+        p.fixed(&format!("n {before}"))?;
+        if p.field_choice("Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym",&["rival","skip"])?=="rival"{p.fixed("w g33,5 done e v26,26 heal")?;}
+        p.fixed(after)?;
+        p.fixed(include_str!("../../../routes/blind/ship.inputs"))?;
+        p.fixed(include_str!("../../../routes/blind/erika.inputs"))?;
+        p.late_game()
+    })();
+    let status = match res {
+        Ok(()) => "Hall of Fame candidate, pending independent verification".to_owned(),
+        Err(e) => e.to_string(),
+    };
+    let wins = p.blind_mut().wins;
+    let line = format!("frames={} wins={wins} status={status}", p.inputs.len());
+    let encoded = crate::tape::encode(&p.inputs);
+    if !crate::tape::expand(&encoded)?.starts_with(&crate::tape::expand(&tape)?) {
+        return Err("changed interruption".into());
+    }
+    new_file("000001.route", encoded.as_bytes())?;
+    new_file("000001.result", line.as_bytes())?;
+    let prefix = fs::read_to_string(format!("{old}/results.tsv"))?;
+    let (identity, _) = prefix
+        .split_once("frames=")
+        .ok_or("missing interrupted draw identity")?;
+    new_file("results.tsv", format!("{identity}{line}\n").as_bytes())?;
+    println!("{line}");
     Ok(())
 }
 pub fn run(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {

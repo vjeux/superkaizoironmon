@@ -71,6 +71,24 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 36. **Meganium — equipment violation, not a faint.** [Tape](coach-36.route) · [choices](coach-36.txt) · [review](what-if-36.tsv). Dig won the lab, where Leftovers is permitted. Dig also added a party action, so the old fixed menu row failed to remove Leftovers. Meganium entered the Forest battle with it, and the guard stopped before a trainer action. This is not an eligible continuation. The original terminal record stands. Use the displayed menu length and cursor for Switch and Item, and require an empty held-item slot on Summary before travel. Never rewind this run.
 
+37. **lab loss — Rust review.** [Tape](coach-37.route) · [choices](coach-37.txt) · [review](what-if-37.tsv). 0 trainer wins, 3 decisions, 2 own and 3 opposing move announcements. Last opposing move: PSYBEAM. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 1; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
+
+38. **lab loss — Rust review.** [Tape](coach-38.route) · [choices](coach-38.txt) · [review](what-if-38.tsv). 0 trainer wins, 2 decisions, 2 own and 2 opposing move announcements. Last opposing move: SLUDGE BOMB. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+39. **lab loss — Rust review.** [Tape](coach-39.route) · [choices](coach-39.txt) · [review](what-if-39.tsv). 0 trainer wins, 4 decisions, 4 own and 4 opposing move announcements. Last opposing move: ROLLOUT. Escape failures: 0. Rejected: 0. Revisit weak lines and missing mechanics, not the cartridge. Close: 4; zero sampled clears: 4; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
+
+40. **lab loss — Rust review.** [Tape](coach-40.route) · [choices](coach-40.txt) · [review](what-if-40.tsv). 0 trainer wins, 2 decisions, 1 own and 2 opposing move announcements. Last opposing move: BODY SLAM. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+41. **lab loss — Rust review.** [Tape](coach-41.route) · [choices](coach-41.txt) · [review](what-if-41.tsv). 0 trainer wins, 1 decisions, 0 own and 1 opposing move announcements. Last opposing move: BLIZZARD. Escape failures: 0. Rejected: 0. Check priority and action denial; do not infer attack damage. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+42. **lab loss — Rust review.** [Tape](coach-42.route) · [choices](coach-42.txt) · [review](what-if-42.tsv). 0 trainer wins, 3 decisions, 1 own and 3 opposing move announcements. Last opposing move: HYDRO PUMP. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 2; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
+
+43. **lab loss — Rust review.** [Tape](coach-43.route) · [choices](coach-43.txt) · [review](what-if-43.tsv). 0 trainer wins, 6 decisions, 5 own and 6 opposing move announcements. Last opposing move: CROSS CHOP. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 2; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
+
+44. **lab loss — Rust review.** [Tape](coach-44.route) · [choices](coach-44.txt) · [review](what-if-44.tsv). 0 trainer wins, 2 decisions, 1 own and 2 opposing move announcements. Last opposing move: ROCK THROW. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+45. **Cyndaquil — Route 1 bind resolved, first Forest trainer loss.** [Tape](coach-45.route) · [choices](coach-45.txt) · [review](what-if-45.tsv). Run was refused repeatedly after wild Fire Spin. The continuation replayed all 31356 original frames unchanged, including the refusals. A ball caught Kabutops as the only HM friend, without inspection. Cyndaquil beat Lanturn and entered the Ralts matchup at 10/37. The quarter-health cutoff withheld Potion. Hydro Pump ended the game. Check the cost of reserving medicine against a fresh opponent. Do not count repeated rejected Run selections as hundreds of wild attacks.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.

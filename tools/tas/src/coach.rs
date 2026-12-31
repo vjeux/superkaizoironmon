@@ -222,8 +222,9 @@ pub fn client(dir: &str, fields: &[&str]) -> Result<()> {
     Ok(())
 }
 pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
-    let seat = Seat {
-        engine: std::env::var_os("SKIM_REVIEW_ENGINE").is_some_and(|s| s == "1"),
+    let mut seat = Seat {
+        engine: order == "trap45"
+            || std::env::var_os("SKIM_REVIEW_ENGINE").is_some_and(|s| s == "1"),
         intel: engine::Intel::default(),
         planned: None,
         socket: UnixListener::bind("turn.sock")?,
@@ -237,8 +238,34 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         previous_turn: None,
         offer: None,
     };
+    if order == "trap45" {
+        if game != "adapter/game.gba" || out != "000001" {
+            return Err("only the pinned field interruption can be extended".into());
+        }
+        let pre = fs::read_to_string("../coached45-stop/decisions.txt")?;
+        let keys = fs::read("../coached45-stop/committed.keys")?;
+        if crate::digest(pre.as_bytes())
+            != "88972fec797f9bbda3b596eaad39a506cf6be1665b0651ac8463ffde1c9becd4"
+            || crate::digest(&keys)
+                != "14a191bbf58091225b2eda7f03040b957e76a6eab659dc88d9590e4fde27a5b8"
+        {
+            return Err("unrecognized paused journal".into());
+        }
+        let (body, _) = pre.rsplit_once("ended: ").ok_or("missing interruption")?;
+        seat.log.write_all(body.as_bytes())?;
+        seat.log.sync_all()?;
+        seat.number = 5;
+        seat.saved = keys.len() / 2;
+        seat.masks.write_all(&keys)?;
+        seat.masks.sync_all()?;
+        seat.events="Checkpoint: resumed immutable 31356-frame prefix still bound on Route 1. No wild attacks.\n".into();
+    }
     SEAT.set(Some(seat));
-    let result = blind::run(clean, game, order, out);
+    let result = if order == "trap45" {
+        blind::resume_45(clean)
+    } else {
+        blind::run(clean, game, order, out)
+    };
     let mut s = SEAT.take().unwrap();
     let end =
         fs::read_to_string(format!("{out}.result")).unwrap_or_else(|_| "controller error".into());
