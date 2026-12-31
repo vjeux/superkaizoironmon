@@ -19,6 +19,10 @@ The `Tree:` line records hypothetical transitions and per-action visits, integer
 
 Limitations: the reply is currently a mixture of attack pressure and lost turns, not a complete model of Smart AI v2. The search only knows a subset of moves and effects. It cannot always distinguish speed ties, residual damage, a changed defense or multiple actions between prompts. It approximates screen duration, criticals and variable power. We need to test better priors on observations, not read more game internals.
 
+## Checkpoint tests
+
+The [paired Forest and Pewter study](CHECKPOINTS.md) compares keeping the starter, scouting, reserving a Potion and taking a risky optional XP detour. It follows each line beyond the immediate fight. These are synthetic tests rather than real runs.
+
 ## Four-move challenger: do not promote
 
 Game 15 exposed an interaction the pressure model misses. The [offline challenger](../../tools/tas/src/player/tree/opponent.rs) samples distinct moves from the public stock catalog, retains revealed moves, and selects a likely reply before seeing the pending player action. Its Facade power resolves at impact, so poison on that same turn can double damage. This is a coarse hypothesis generator, not the actual trainer AI or a fitted distribution over randomized sets. It does not look at a candidate game. The old `arena` evaluator has only damaging attacks, so this benchmark tests the general impact of changing the reply model, **not** the particular poison decision. There is a separate conditional-power test.

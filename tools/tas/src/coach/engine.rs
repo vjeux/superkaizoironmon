@@ -1,7 +1,7 @@
 //! Fast review seat. The planner has no core, file, timing or randomizer handle.
 use crate::{
     player::{
-        self, Notes, View,
+        Notes, View,
         tree::{self, Context},
     },
     rom::Rom,
@@ -43,7 +43,6 @@ pub(super) struct Intel {
     last_loss: Option<u32>,
     pub scouts: usize,
     pub seek: bool,
-    pub risk: bool,
     pub pp_low: bool,
     asleep: bool,
     reflect: bool,
@@ -125,6 +124,17 @@ fn sunlight_overrides_drizzle_until_fading() {
     }
     assert_eq!(w, Some(70));
     assert_eq!(read_weather("THE SUNLIGHT FADED."), Some(0));
+}
+#[test]
+fn detour_only_after_recovery() {
+    let mut intel = Intel {
+        pp_low: true,
+        ..Default::default()
+    };
+    let opts = ["rival", "skip"];
+    assert_eq!(intel.field(&opts, 52, 52, 0).unwrap().action, "rival");
+    assert_eq!(intel.field(&opts, 52, 52, 8).unwrap().action, "skip");
+    assert_eq!(intel.field(&opts, 28, 52, 0).unwrap().action, "skip");
 }
 impl Intel {
     pub fn update(&mut self, lines: &str, v: &View, r: &Rom, notes: &mut Notes) {
@@ -263,13 +273,8 @@ impl Intel {
         } else if crit {
             notes.incoming = before.max(notes.incoming.div_ceil(2))
         }
-        if v.lab {
-            self.seek = (!player::has_offense(v)
-                || v.mine.stats[0] < 19
-                || v.mine.stats[1].max(v.mine.stats[4]) < 10)
-                && v.mine.stats[3] >= 10;
-            self.risk = v.mine.stats[3] <= 10 || v.mine.stats[2].min(v.mine.stats[5]) < 10;
-        }
+        // Forest decisions use the current Summary, not stale level-five
+        // stats from before the lab reward and every subsequent move offer.
         self.pp_low = v
             .moves
             .iter()
@@ -391,7 +396,7 @@ impl Intel {
             ),
             ["keep", "scout"] if self.seek => (
                 "scout",
-                "Limited offense or bulk and enough speed to scout: seek a better runner before Forest.",
+                "The starter's current coverage, speed and weaker defense fall below the Forest threshold. Scout before Rick and Doug.",
             ),
             ["keep", "scout"] => (
                 "keep",
@@ -405,9 +410,9 @@ impl Intel {
                 "press",
                 "Preserve high health and avoid extra wild encounters on the return trip.",
             ),
-            ["rival", "skip"] if !self.risk && hp == max && status == 0 && !self.pp_low => (
+            ["rival", "skip"] if hp == max && status == 0 => (
                 "rival",
-                "Take the extra experience before a locked gym when healthy and stocked.",
+                "Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.",
             ),
             ["rival", "skip"] => ("skip", "Avoid a risky optional rival before Pewter."),
             _ => return None,

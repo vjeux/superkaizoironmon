@@ -159,6 +159,8 @@ impl Play {
                         continue;
                     }
                     if t == "decide-pivot" {
+                        let quality = self.forest_strength()?;
+                        crate::coach::evaluate_forest(quality);
                         let required = self.blind_mut().must_pivot;
                         let goal = if required {
                             "Restricted ability: a new runner is required before the next trainer."

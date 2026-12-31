@@ -32,6 +32,7 @@ fn render(journal: &str) {
             "item",
             "wild ",
             "level-up: ",
+            "Checkpoint: ",
             "Safari: ",
             "Tree: ",
             "legal: ",

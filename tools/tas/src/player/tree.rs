@@ -120,6 +120,22 @@ fn charge(id: usize) -> bool {
 fn effective(m: &Move) -> bool {
     m.power > 0 || matches!(m.id, 49 | 69 | 82 | 101 | 162 | 283)
 }
+fn ineffective_status(id: usize, types: [u8; 2]) -> bool {
+    match id {
+        86 => types.contains(&4),
+        77 | 92 => types.contains(&3) || types.contains(&8),
+        261 => types.contains(&10),
+        _ => false,
+    }
+}
+#[test]
+fn status_immunities_are_move_specific() {
+    assert!(ineffective_status(86, [10, 4]));
+    assert!(!ineffective_status(137, [10, 4]));
+    assert!(ineffective_status(92, [8, 2]));
+    assert!(ineffective_status(261, [10, 10]));
+    assert!(!ineffective_status(60, [10, 4]));
+}
 fn supported(m: &Move) -> bool {
     (effective(m) && !matches!(m.id, 117 | 173 | 264 | 283 | 329 | 12 | 32 | 90 | 206 | 353))
         || sleep(m.id)
@@ -649,6 +665,9 @@ impl Tree<'_> {
                         let dealt = d.min(p.enemy);
                         p.enemy -= dealt;
                         if dealt > 0 {
+                            if matches!(m.id, 60 | 93 | 324) && r.at(t, 44) % 100 < 10 {
+                                p.confused = true;
+                            }
                             if matches!(m.id, 71 | 72 | 141 | 202 | 138) {
                                 if self.notes.immunity == 64 {
                                     p.hp = p.hp.saturating_sub(dealt / 2)
@@ -886,6 +905,10 @@ pub fn search_with(
     let mut blocked = 0u8;
     let mut damaging = 0u8;
     for (i, m) in v.moves.iter().enumerate() {
+        let types = notes.transformed_type.map_or(v.foe.types, |t| [t, t]);
+        if ineffective_status(m.id, types) {
+            blocked |= 1 << i;
+        }
         if ctx.mask & (1 << i) == 0 || !effective(m) {
             continue;
         }

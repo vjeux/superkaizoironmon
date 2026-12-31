@@ -1,0 +1,396 @@
+//! Offline paired checkpoint tests. No cartridge draws, real attempts, states
+//! or RNG. The public decision gets the runner but never the synthetic enemies.
+use super::{Dice, Tables, resolve, spread};
+use crate::{
+    Result,
+    player::{
+        self, Notes, View,
+        tree::{Context, search},
+    },
+    rom::{Move, Species},
+    scout::Actor,
+};
+use std::thread;
+const RICK: &[u32] = &[9, 9];
+const DOUG: &[u32] = &[11, 11, 11];
+const RIVAL: &[u32] = &[14, 14];
+const GYM: &[u32] = &[15, 17, 18, 18, 18, 18, 18, 21];
+#[derive(Clone)]
+struct Lead {
+    actor: Actor,
+    moves: [Move; 4],
+    pp: [u32; 4],
+    hp: u32,
+    med: bool,
+}
+impl Lead {
+    fn new(g: &mut Dice, t: &Tables, s: &Species, level: u32) -> Self {
+        let actor = spread(g, s, level);
+        let moves = std::array::from_fn(|_| g.draw(&t.moves).clone());
+        let pp = moves.each_ref().map(|m| u32::from(m.pp));
+        Self {
+            actor,
+            moves,
+            pp,
+            hp: actor.stats[0],
+            med: true,
+        }
+    }
+    fn grow(&mut self, n: u32) {
+        let l = self.actor.level;
+        let old = self.actor.stats[0];
+        for (i, x) in self.actor.stats.iter_mut().enumerate() {
+            let base = if i == 0 { 10 } else { 5 };
+            *x = base + ((*x - base) * (l + n) + l / 2) / l;
+        }
+        self.hp += self.actor.stats[0] - old;
+        self.actor.level += n;
+    }
+    fn center(&mut self) {
+        self.hp = self.actor.stats[0];
+        self.pp = self.moves.each_ref().map(|m| u32::from(m.pp))
+    }
+    fn block(&mut self, t: &Tables, levels: &[u32], id: u64, budget: usize, save: bool) -> bool {
+        let mut recharge = false;
+        let mut side = self.actor;
+        for (j, &level) in levels.iter().enumerate() {
+            if levels == GYM && j == 2 {
+                side = self.actor;
+                recharge = false;
+            }
+            let key = id ^ ((j as u64 + 1) * 0x1526267dec);
+            let mut g = Dice(key);
+            let species = g.draw(&t.species);
+            let other = spread(&mut g, species, level);
+            let mut hp = other.stats[0];
+            let moves: [&Move; 4] = std::array::from_fn(|_| g.draw(&t.moves));
+            let mut notes = Notes::default();
+            let mut observed = None;
+            let mut v = View {
+                mine: side,
+                hp: self.hp,
+                moves: self.moves.clone(),
+                pp: self.pp,
+                foe: species.clone(),
+                level,
+                pixels: 48,
+                disabled: 0,
+                last_forbidden: 0,
+                lab: false,
+                long_window: levels == GYM,
+            };
+            for turn in 0..16 {
+                let mut coin = Dice(key ^ ((turn + 1) * 0x1718223b43));
+                let foe = if coin.get(100) < 19 {
+                    moves[coin.get(4) as usize]
+                } else {
+                    *moves
+                        .iter()
+                        .max_by_key(|m| other.hit(m, &side, &t.chart, false))
+                        .unwrap()
+                };
+                let reply_roll = coin.get(256);
+                let our_roll = coin.get(256);
+                let their_hit = coin.get(100);
+                let our_hit = coin.get(100);
+                let tie = coin.get(2);
+                let idle = coin.get(100) < 20;
+                let loss = if idle || foe.accuracy != 0 && their_hit >= u32::from(foe.accuracy) {
+                    0
+                } else {
+                    resolve(other, foe, side, hp, &t.chart, reply_roll)
+                };
+                if recharge {
+                    recharge = false;
+                    self.hp = self.hp.saturating_sub(loss);
+                    if self.hp == 0 {
+                        return false;
+                    }
+                    continue;
+                }
+                v.hp = self.hp;
+                v.mine = side;
+                v.pp = self.pp;
+                v.pixels = (48 * hp / other.stats[0]).max(1);
+                notes.observe(&v);
+                let med = self.med && (!save || levels == GYM || self.hp * 4 <= side.stats[0]);
+                let ctx = Context {
+                    mask: if med { 31 } else { 15 },
+                    heal: if med { 20 } else { 0 },
+                    seen_faster: observed,
+                    first_turn: turn == 0 && (j == 0 || levels == GYM && j == 2),
+                    ..Default::default()
+                };
+                let Some(plan) = search(&v, &notes, &t.chart, ctx, budget) else {
+                    return false;
+                };
+                if plan.first == 4 {
+                    self.hp = (self.hp + 20).min(side.stats[0]).saturating_sub(loss);
+                    self.med = false;
+                    notes.previous = None;
+                    if self.hp == 0 {
+                        return false;
+                    }
+                    continue;
+                }
+                let i = plan.first;
+                let m = &self.moves[i];
+                let first = m.priority > foe.priority
+                    || m.priority == foe.priority
+                        && (side.stats[3] > other.stats[3]
+                            || side.stats[3] == other.stats[3] && tie == 1);
+                if !first {
+                    self.hp = self.hp.saturating_sub(loss);
+                    if self.hp == 0 {
+                        return false;
+                    }
+                }
+                if !idle && m.priority == foe.priority {
+                    observed = Some(first)
+                }
+                self.pp[i] -= 1;
+                notes.remember(&v, i);
+                notes.saw_our_attack = true;
+                let success = m.accuracy == 0 || our_hit < u32::from(m.accuracy);
+                notes.reported_miss = !success;
+                if success {
+                    let d = resolve(side, m, other, self.hp, &t.chart, our_roll).min(hp);
+                    hp -= d;
+                    match m.id {
+                        71 | 72 | 141 | 202 => self.hp = (self.hp + d / 2).min(side.stats[0]),
+                        36 | 38 | 66 | 344 => self.hp = self.hp.saturating_sub(d / 3),
+                        315 | 354 => side.stats[4] = (side.stats[4] / 2).max(1),
+                        276 => {
+                            side.stats[1] = side.stats[1] * 2 / 3;
+                            side.stats[2] = side.stats[2] * 2 / 3
+                        }
+                        63 | 307 | 308 => recharge = d > 0,
+                        _ => {}
+                    }
+                }
+                if hp > 0 && first && !(success && m.id == 252) {
+                    self.hp = self.hp.saturating_sub(loss)
+                }
+                if self.hp == 0 {
+                    return false;
+                }
+                if hp == 0 {
+                    break;
+                }
+            }
+            if hp > 0 {
+                return false;
+            }
+            // Fixed level increments are a sensitivity model, not actual EXP.
+            let gain = if levels == RICK {
+                if j == 0 { 2 } else { 1 }
+            } else if levels == DOUG || levels == GYM && j % 2 == 1 {
+                1
+            } else {
+                0
+            };
+            if gain > 0 {
+                self.grow(gain);
+                side = self.actor;
+            }
+        }
+        true
+    }
+}
+#[derive(Copy, Clone, Default, Debug)]
+struct ResultRow {
+    survived: bool,
+    med: bool,
+    first: bool,
+}
+#[derive(Copy, Clone, Default)]
+struct Score {
+    total: u32,
+    first: u32,
+    wins: u32,
+    med: u32,
+    better: u32,
+    worse: u32,
+}
+impl Score {
+    fn add(&mut self, r: ResultRow, b: ResultRow) {
+        self.total += 1;
+        self.first += u32::from(r.first);
+        self.wins += u32::from(r.survived);
+        self.med += u32::from(r.survived && r.med);
+        self.better += u32::from(r.survived && !b.survived);
+        self.worse += u32::from(!r.survived && b.survived)
+    }
+    fn merge(&mut self, b: Self) {
+        self.total += b.total;
+        self.first += b.first;
+        self.wins += b.wins;
+        self.med += b.med;
+        self.better += b.better;
+        self.worse += b.worse
+    }
+}
+fn forest(mut p: Lead, t: &Tables, key: u64, budget: usize, save: bool) -> ResultRow {
+    if !p.block(t, RICK, key ^ 0x994a, budget, save) {
+        return ResultRow::default();
+    }
+    if p.hp * 10 < p.actor.stats[0] * 9 {
+        p.center()
+    }
+    let survived = p.block(t, DOUG, key ^ 0x7087, budget, save);
+    ResultRow {
+        first: true,
+        survived,
+        med: p.med,
+    }
+}
+fn pewter(
+    mut p: Lead,
+    t: &Tables,
+    key: u64,
+    budget: usize,
+    gain: Option<u32>,
+    save: bool,
+) -> ResultRow {
+    if let Some(n) = gain {
+        if !p.block(t, RIVAL, key ^ 0xc25f, budget, save) {
+            return ResultRow::default();
+        }
+        p.grow(n);
+        p.center()
+    }
+    let survived = p.block(t, GYM, key ^ 0x5a81, budget, false);
+    ResultRow {
+        first: true,
+        survived,
+        med: p.med,
+    }
+}
+fn bst(s: &Species) -> u32 {
+    s.base.iter().map(|&x| u32::from(x)).sum()
+}
+fn sample(t: &Tables, id: u64, budget: usize, tot: &mut [Score; 15]) {
+    let mut g = Dice(id);
+    let mut s = g.draw(&t.species);
+    while !s.eligible() {
+        s = g.draw(&t.species)
+    }
+    let lvl = 7 + g.get(3);
+    let starter = Lead::new(&mut g, t, s, lvl);
+    let base = forest(starter.clone(), t, id, budget, false);
+    tot[0].add(base, base);
+    let saving = forest(starter.clone(), t, id, budget, true);
+    tot[1].add(saving, base);
+    let mut w = Dice(id ^ 0xa1ee9f7);
+    let mut wild = w.draw(&t.species);
+    while !wild.eligible() || bst(wild) < 470 {
+        wild = w.draw(&t.species)
+    }
+    let newlvl = 8 + w.get(3);
+    let capture_roll = w.get(100);
+    let caught = capture_roll < 55;
+    let exposure = w.get(100);
+    let alt = if exposure < if starter.actor.stats[3] < 13 { 18 } else { 6 } {
+        ResultRow::default()
+    } else if caught {
+        forest(Lead::new(&mut w, t, wild, newlvl), t, id, budget, false)
+    } else {
+        base
+    };
+    tot[2].add(alt, base);
+    let me = starter.actor;
+    let score = player::checkpoint_strength(me, &starter.moves, &t.chart);
+    for (i, limit) in [20000, 45000, 90000, 180000].into_iter().enumerate() {
+        tot[3 + i].add(if score < limit { alt } else { base }, base);
+    }
+    let hostile = if exposure < if me.stats[3] < 13 { 45 } else { 25 } {
+        ResultRow::default()
+    } else if capture_roll < 30 {
+        alt
+    } else {
+        base
+    };
+    tot[11].add(if score < 20000 { hostile } else { base }, base);
+    tot[12].add(if score < 45000 { hostile } else { base }, base);
+    let weak = me.stats[3] >= 10
+        && (me.stats[0] < 19
+            || me.stats[1].max(me.stats[4]) < 10
+            || !starter.moves.iter().any(|m| {
+                player::legal(m, me.ability, false)
+                    && m.power >= 55
+                    && player::accuracy(m, me.ability) >= 75
+            }));
+    tot[13].add(if weak { alt } else { base }, base);
+    tot[14].add(if weak { hostile } else { base }, base);
+    let mut g = Dice(id ^ 0xb5112);
+    let mut s = g.draw(&t.species);
+    while !s.eligible() || bst(s) < 440 {
+        s = g.draw(&t.species)
+    }
+    let mut runner = Lead::new(&mut g, t, s, 18);
+    runner.med = g.get(2) == 1;
+    let skip = pewter(runner.clone(), t, id, budget, None, false);
+    tot[7].add(skip, skip);
+    for (i, (gain, save)) in [(1, false), (2, false), (1, true)].into_iter().enumerate() {
+        let q = pewter(runner.clone(), t, id, budget, Some(gain), save);
+        tot[8 + i].add(q, skip);
+    }
+}
+pub(super) fn evaluate(tab: &Tables, n: u64, budget: usize, offset: u64) -> Result<()> {
+    if !(96..=16384).contains(&budget) {
+        return Err("invalid policy budget".into());
+    }
+    let w = thread::available_parallelism()
+        .map_or(1, |v| v.get())
+        .min(80) as u64;
+    let mut scores = [Score::default(); 15];
+    let t = std::time::Instant::now();
+    thread::scope(|scope| {
+        let mut jobs = vec![];
+        for k in 0..w {
+            jobs.push(scope.spawn(move || {
+                let mut tot = [Score::default(); 15];
+                for i in (k..n).step_by(w as usize) {
+                    sample(tab, offset + i, budget, &mut tot)
+                }
+                tot
+            }));
+        }
+        for j in jobs {
+            for (a, b) in scores.iter_mut().zip(j.join().unwrap()) {
+                a.merge(b)
+            }
+        }
+    });
+    println!(
+        "Synthetic checkpoint pairs, n={n}, budget={budget}, offset={offset}, elapsed={:?}",
+        t.elapsed()
+    );
+    for (name, s) in [
+        "Forest keep",
+        "Forest reserve Potion",
+        "Forest scout",
+        "Scout <20k",
+        "Scout <45k",
+        "Scout <90k",
+        "Scout <180k",
+        "Pewter skip",
+        "Rival +1",
+        "Rival +2",
+        "Rival +1 reserve Potion",
+        "Harsh scout <20k",
+        "Harsh scout <45k",
+        "Approx old scout",
+        "Harsh approx old scout",
+    ]
+    .into_iter()
+    .zip(scores)
+    {
+        assert_eq!(u64::from(s.total), n);
+        println!(
+            "{name}: first={} through={} with-med={} gains={} losses={}",
+            s.first, s.wins, s.med, s.better, s.worse
+        );
+    }
+    Ok(())
+}

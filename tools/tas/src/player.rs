@@ -215,6 +215,11 @@ pub(crate) fn loadout(moves: [&Move; 4], me: Actor, chart: &Chart) -> u64 {
     }
     total * (35 + budget.min(40)) / 60
 }
+pub(crate) fn checkpoint_strength(me: Actor, moves: &[Move; 4], chart: &Chart) -> u64 {
+    loadout(moves.each_ref(), me, chart) / 10000
+        * u64::from(me.stats[3])
+        * u64::from(me.stats[2].min(me.stats[5]))
+}
 pub fn learn(me: Actor, set: &[Move; 4], new: &Move, chart: &Chart) -> Option<usize> {
     if !legal(new, me.ability, false) || !offensive(new) {
         return None;

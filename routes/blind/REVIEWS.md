@@ -29,6 +29,8 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 15. **Seadra — lab loss.** [Tape](coach-15.route) · [choices](coach-15.txt) · [review](what-if-15.tsv). Wigglytuff was poisoned before its previously unknown Facade hit. The status doubled the move's power. Do not hard-code a ban on poison based on a single reveal. A four-move challenger tested on new paired synthetic blocks did not beat the current policy. Keep it offline and focus on the incomplete route.
 
+16. **Phanpy — lab loss.** [Tape](coach-16.route) · [choices](coach-16.txt) · [review](what-if-16.tsv). Two Psybeams took 15 columns in total. The third ViceGrip landed before the last choice could execute. Keep the accurate hit as an option, include secondary confusion, and stop scoring Thunder Wave against Ground when an attack can connect. This game did not reach the new [Forest checkpoint decision](CHECKPOINTS.md).
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.

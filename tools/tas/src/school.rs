@@ -322,7 +322,9 @@ fn evaluate(
     }
     results
 }
-pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, paired: bool) -> Result<()> {
+mod route;
+pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> Result<()> {
+    let paired = mode == "opponents";
     if !(1000..=2_000_000).contains(&n) || !n.is_multiple_of(4) {
         return Err("expected 1000..2000000 synthetic trials, multiple of four".into());
     }
@@ -353,6 +355,9 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, paired: bool) -
             .collect(),
         chart: rom.chart,
     };
+    if mode == "checkpoints" {
+        return route::evaluate(&tab, n, tree_budget, offset);
+    }
     if tree_budget > 0 {
         let t = std::time::Instant::now();
         println!(

@@ -85,7 +85,8 @@ impl Play {
     fn label(&self, slot: u32, off: u32, len: u32) -> Result<String> {
         let mut s = String::new();
         for i in 0..len {
-            let b = self.summary_field(slot, u32::from(slot != 0), off + i, 1)? as u8;
+            let info_page = slot == 0 && (off == 0x3074 || off == 0x3028 && self.map() == 11005);
+            let b = self.summary_field(slot, u32::from(!info_page), off + i, 1)? as u8;
             s.push(match b {
                 255 => break,
                 0 => ' ',
@@ -125,6 +126,57 @@ impl Play {
         if self.cb() != 0x811ec19 || self.r(0x203b0a9, 1) != slot {
             return Err("wrong catch highlighted".into());
         }
+        let (name, actor, moves) = self.skills_and_moves(slot, level)?;
+        let rom = Rom::open(&self.cart)?;
+        let stats = actor.stats;
+        let max = stats[0];
+        let ab = actor.ability;
+        let ability = rom.ability(ab)?;
+        if rom.species(id)?.name.to_uppercase() != name || !rom.species(id)?.eligible() {
+            return Err("wrong Safari candidate".into());
+        }
+        let power = player::loadout(moves.each_ref(), actor, &rom.chart);
+        let score = if matches!(ab, 4 | 53 | 75) || power == 0 {
+            None
+        } else {
+            let durability =
+                u64::from(max) * u64::from(stats[2].min(stats[5]) + stats[2].max(stats[5]) / 3);
+            let speed = u64::from(stats[3].min(180));
+            Some(power / 100 * (50 + speed) * durability.isqrt().max(1))
+        };
+        let summary = format!(
+            "Safari: candidate {slot}: {name} L{level} {ability} {stats:?} {:?} score={score:?}",
+            moves.each_ref().map(|m| m.name.as_str())
+        );
+        println!("{summary}");
+        crate::coach::event(&summary);
+        Ok(score)
+    }
+    pub(crate) fn forest_strength(&mut self) -> Result<u64> {
+        self.fixed("map:1.0 badge:00")?;
+        self.expect_party(1)?;
+        self.start_menu(1)?;
+        self.fixed("A -:125")?;
+        if self.cb() != 0x811ec19 || self.r(0x203b0a9, 1) != 0 {
+            return Err("expected solo starter".into());
+        }
+        let level = self.r(0x20242d8, 1);
+        let (name, actor, moves) = self.skills_and_moves(0, level)?;
+        self.expect_party(1)?;
+        let rom = Rom::open(&self.cart)?;
+        let score = player::checkpoint_strength(actor, &moves, &rom.chart);
+        let summary = format!(
+            "Checkpoint: {name} L{level} {} {:?} {:?} strength={score}",
+            rom.ability(actor.ability)?,
+            actor.stats,
+            moves.each_ref().map(|m| m.name.as_str())
+        );
+        println!("{summary}");
+        crate::coach::event(&summary);
+        self.blind_mut().must_pivot = matches!(actor.ability, 4 | 53 | 75);
+        Ok(score)
+    }
+    fn skills_and_moves(&mut self, slot: u32, level: u32) -> Result<(String, Actor, [Move; 4])> {
         self.fixed("A -:32 A -:120 Right -:75")?;
         let name = self.label(slot, 0x3028, 10)?;
         let ability = self.label(slot, 0x31bc, 13)?;
@@ -146,11 +198,13 @@ impl Play {
         }
         self.fixed("*B:385")?;
         let rom = Rom::open(&self.cart)?;
-        let mon = rom.species(id)?;
-        if mon.name.to_uppercase() != name || !mon.eligible() || stats.contains(&0) {
-            return Err(
-                format!("Safari summary mismatch: {} vs {name} {stats:?}", mon.name).into(),
-            );
+        let mon = (1..=251)
+            .chain(277..=411)
+            .filter_map(|i| rom.species(i).ok())
+            .find(|x| x.name.to_uppercase() == name)
+            .ok_or_else(|| format!("unrecognized Summary name {name}"))?;
+        if stats.contains(&0) {
+            return Err("empty skill on summary".into());
         }
         let ab = (1..=77)
             .find(|&j| rom.ability(j).is_ok_and(|x| x.to_uppercase() == ability))
@@ -170,22 +224,7 @@ impl Play {
             ability: ab,
             level,
         };
-        let power = player::loadout(moves.each_ref(), actor, &rom.chart);
-        let score = if matches!(ab, 4 | 53 | 75) || power == 0 {
-            None
-        } else {
-            let durability =
-                u64::from(max) * u64::from(stats[2].min(stats[5]) + stats[2].max(stats[5]) / 3);
-            let speed = u64::from(stats[3].min(180));
-            Some(power / 100 * (50 + speed) * durability.isqrt().max(1))
-        };
-        let summary = format!(
-            "Safari: candidate {slot}: {name} L{level} {ability} {stats:?} {:?} score={score:?}",
-            moves.each_ref().map(|m| m.name.as_str())
-        );
-        println!("{summary}");
-        crate::coach::event(&summary);
-        Ok(score)
+        Ok((name, actor, moves))
     }
     fn safari_step(&mut self, right: bool) -> Result<()> {
         let pos = self.pos();

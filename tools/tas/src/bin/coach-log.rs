@@ -92,6 +92,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "level-up: ",
             "Bedroom PC ",
             "Tempo prior ",
+            "Checkpoint: ",
             "Safari: ",
             "Tree: ",
             "Alternative: ",

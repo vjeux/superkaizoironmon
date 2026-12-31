@@ -194,13 +194,19 @@ fn run() -> Result<()> {
         ["capture", so, rom, route, checks, out, n] => {
             capture::capture(so, rom, route, checks, out, n.parse()?)
         }
-        ["school", stock, count] => school::run(stock, count.parse()?, 0, 0, false),
-        [mode @ ("arena" | "opponents"), stock, count, budget, offset] => school::run(
+        ["school", stock, count] => school::run(stock, count.parse()?, 0, 0, "school"),
+        [
+            mode @ ("arena" | "opponents" | "checkpoints"),
+            stock,
+            count,
+            budget,
+            offset,
+        ] => school::run(
             stock,
             count.parse()?,
             budget.parse()?,
             offset.parse()?,
-            *mode == "opponents",
+            mode,
         ),
         ["audit-bag", rom, route, from] => medicine::audit_bag(rom, route, from.parse()?),
         ["audit-catch", rom, route, from] => field::audit_capture(rom, route, from.parse()?),

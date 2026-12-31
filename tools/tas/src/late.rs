@@ -194,6 +194,7 @@ pub fn fixture(clean: &str, game: &str, from: &str, case: &str, out: &str) -> Re
         }),
     };
     let result = (|| match case {
+        "forest" => p.forest_strength().map(|_| ()),
         "routes" => p.fixed(SAFFRON),
         "silph" => p.fixed(
             SAFFRON

@@ -45,6 +45,13 @@ fn propose(action: &str, goal: &str) {
         }
     })
 }
+pub(crate) fn evaluate_forest(score: u64) {
+    SEAT.with_borrow_mut(|s| {
+        if let Some(s) = s {
+            s.intel.seek = score < 20_000;
+        }
+    });
+}
 pub fn active() -> bool {
     SEAT.with_borrow(Option::is_some)
 }
@@ -455,8 +462,14 @@ impl Play {
             }
         }
         if automatic() {
-            let meds = if bag { self.medicine_actions() } else { vec![] };
+            let mut meds = if bag { self.medicine_actions() } else { vec![] };
             let status = self.r(MON + 76, 4) & 255;
+            // Only reserve the small Potion on the tested early blocks.
+            // Never withhold it against observed lethal pressure or status.
+            let reserve = matches!(self.map(), 1000 | 3041)
+                && self.r(self.sb() + 0xfe4, 1) == 0
+                && v.hp * 4 > v.mine.stats[0]
+                && status == 0;
             let notes = &mut self
                 .straight
                 .as_mut()
@@ -468,6 +481,9 @@ impl Play {
             SEAT.with_borrow_mut(|s| {
                 let s = s.as_mut().unwrap();
                 s.intel.update(&s.events, &v, &r, notes);
+                if reserve && notes.incoming*6<v.hp*5 && meds.len()==1 && meds[0].1==13{
+                    meds.clear();info.push_str("Exposure: conserve the only Potion above quarter HP without observed lethal pressure.\n");
+                }
                 s.planned = s.intel.plan(&v, notes, &chart, &actions, &meds, status);
             });
         }
@@ -652,8 +668,8 @@ impl Play {
                     s.intel.scouts
                 });
                 let accept = level >= 8 && bst >= 470
-                    || level >= 6 && bst >= 515
-                    || !choices.contains(&"keep") && seen >= 6 && bst >= 430;
+                    || !choices.contains(&"keep")
+                        && (level >= 6 && bst >= 515 || seen >= 6 && bst >= 430);
                 propose(
                     if accept { "catch" } else { "pass" },
                     &format!(
