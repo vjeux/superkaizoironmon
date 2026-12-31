@@ -1,0 +1,514 @@
+stage	map	x	y	action	notes
+01-lab	4.1	1	1	optional	PalletTown_PlayersHouse_2F b1 PC PC item; obey rules
+01-lab	4.1	10	2	warp	PalletTown_PlayersHouse_2F w0 -> 4.0 PalletTown_PlayersHouse_1F warp=2 at 10,2
+01-lab	4.0	5	8	warp	PalletTown_PlayersHouse_1F w0 -> 3.0 PalletTown warp=0 at 6,7 step down
+01-lab	3.0	12	1	walk	PalletTown c0 OakTriggerLeft VAR_MAP_SCENE_PALLET_TOWN_OAK=0 Oak escort to lab; do not path to lab door
+01-lab	4.3	9	4	interact	PalletTown_ProfessorOaksLab o5 SquirtleBall local=6 hide=FLAG_HIDE_SQUIRTLE_BALL MIDDLE only; confirm and nickname
+01-lab	4.3	6	8	walk	PalletTown_ProfessorOaksLab c4 RivalBattleTriggerMid VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB=3 rival battle; continue after win
+01-lab	4.3	6	12	warp	PalletTown_ProfessorOaksLab w0 -> 3.0 PalletTown warp=2 at 16,13 step down
+02-parcel	3.0	11	0	edge	PalletTown e0 up -> 3.19 Route1 axis=0..23 offset=0 use x=12 or 13
+02-parcel	3.19	6	28	optional	Route1 o0 MartClerk local=1 free gift if allowed
+02-parcel	3.19	11	0	edge	Route1 e0 up -> 3.1 ViridianCity axis=0..23 offset=-12
+02-parcel	3.1	36	19	warp	ViridianCity w4 -> 5.3 ViridianCity_Mart warp=1 at 4,7 auto parcel event; verify parcel before exit
+02-parcel	5.3	2	3	conditional	ViridianCity_Mart o0 Clerk local=1 clerk only if parcel not received
+02-parcel	5.3	4	7	warp	ViridianCity_Mart w1 -> 3.1 ViridianCity warp=4 at 36,19 down
+02-parcel	3.1	23	39	edge	ViridianCity e1 down -> 3.19 Route1 axis=12..35 offset=12
+02-parcel	3.19	11	39	edge	Route1 e1 down -> 3.0 PalletTown axis=0..23 offset=0
+02-parcel	3.0	16	13	warp	PalletTown w2 -> 4.3 PalletTown_ProfessorOaksLab warp=0 at 6,12
+02-parcel	4.3	6	3	interact	PalletTown_ProfessorOaksLab o3 ProfOak local=4 hide=FLAG_HIDE_OAK_IN_HIS_LAB deliver parcel; receive Dex and balls
+02-parcel	4.3	6	12	warp	PalletTown_ProfessorOaksLab w0 -> 3.0 PalletTown warp=2 at 16,13 down
+03-forest	3.0	11	0	edge	PalletTown e0 up -> 3.19 Route1 axis=0..23 offset=0 use x=12 or 13
+03-forest	3.19	11	0	edge	Route1 e0 up -> 3.1 ViridianCity axis=0..23 offset=-12
+03-forest	3.1	20	8	walk	ViridianCity c2 TutorialTriggerLeft VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN=1 mandatory catching tutorial after Dex; let script finish
+03-forest	3.1	23	0	edge	ViridianCity e0 up -> 3.20 Route2 axis=12..35 offset=12
+03-forest	3.20	5	51	warp	Route2 w2 -> 15.0 Route2_ViridianForest_SouthEntrance warp=1 at 7,10 southern gate; do not take cut shortcut
+03-forest	15.0	7	1	warp	Route2_ViridianForest_SouthEntrance w3 -> 1.0 ViridianForest warp=0 at 29,62 up
+03-forest	1.0	47	45	xp	ViridianForest o2 Rick local=3
+03-forest	1.0	47	29	xp	ViridianForest o3 Doug local=4
+03-forest	1.0	43	6	xp	ViridianForest o8 Anthony local=9
+03-forest	1.0	16	5	xp	ViridianForest o9 Charlie local=10
+03-forest	1.0	7	22	xp	ViridianForest o4 Sammy local=5 narrow choke on exit path
+03-forest	1.0	5	9	warp	ViridianForest w2 -> 15.3 Route2_ViridianForest_NorthEntrance warp=1 at 7,10 up
+03-forest	15.3	7	1	warp	Route2_ViridianForest_NorthEntrance w3 -> 3.20 Route2 warp=0 at 5,13 up
+03-forest	3.20	11	0	edge	Route2 e0 up -> 3.2 PewterCity axis=0..23 offset=-12 west lane
+04-brock	3.2	15	16	warp	PewterCity w2 -> 6.2 PewterCity_Gym warp=1 at 6,14 commit only when ready; clear gym before leaving
+04-brock	6.2	3	8	trainer	PewterCity_Gym o1 Liam local=2
+04-brock	6.2	6	5	trainer	PewterCity_Gym o0 Brock local=1 Boulder Badge
+04-brock	6.2	6	14	warp	PewterCity_Gym w1 -> 3.2 PewterCity warp=2 at 15,16 down
+04-brock	3.2	46	22	walk	PewterCity c5 RunningShoesAideTriggerMid VAR_MAP_SCENE_PEWTER_CITY=1 aide event; proceed east
+04-brock	3.2	47	19	edge	PewterCity e1 right -> 3.21 Route3 axis=10..29 offset=10
+05-route3	3.21	12	6	xp	Route3 o7 Colton local=8
+05-route3	3.21	17	4	xp	Route3 o8 Ben local=9
+05-route3	3.21	19	9	xp	Route3 o6 Janice local=7
+05-route3	3.21	25	4	xp	Route3 o4 Greg local=5
+05-route3	3.21	29	10	xp	Route3 o5 Calvin local=6
+05-route3	3.21	30	3	xp	Route3 o3 Sally local=4
+05-route3	3.21	32	6	xp	Route3 o2 James local=3
+05-route3	3.21	40	11	xp	Route3 o1 Robin local=2
+05-route3	3.21	71	0	edge	Route3 e0 up -> 3.22 Route4 axis=60..83 offset=60
+05-route3	3.22	19	5	warp	Route4 w0 -> 1.1 MtMoon_1F warp=3 at 18,37 western mouth of Mt Moon
+06-moon	1.1	7	26	xp	MtMoon_1F o4 Kent local=5
+06-moon	1.1	20	26	xp	MtMoon_1F o0 Iris local=1
+06-moon	1.1	30	35	xp	MtMoon_1F o2 Jovan local=3
+06-moon	1.1	36	30	xp	MtMoon_1F o1 Robby local=2
+06-moon	1.1	33	4	xp	MtMoon_1F o3 Miriam local=4
+06-moon	1.1	13	17	xp	MtMoon_1F o5 Josh local=6
+06-moon	1.1	7	10	xp	MtMoon_1F o6 Marcos local=7
+06-moon	1.1	5	6	warp	MtMoon_1F w0 -> 1.2 MtMoon_B1F warp=0 at 3,3 northwest ladder; other two lead to side areas
+06-moon	1.2	22	18	warp	MtMoon_B1F w3 -> 1.3 MtMoon_B2F warp=0 at 25,21 use reachable onward ladder not return tile
+06-moon	1.3	37	21	xp	MtMoon_B2F o3 Grunt4 local=4 hide=FLAG_HIDE_MISC_KANTO_ROCKETS
+06-moon	1.3	12	20	xp	MtMoon_B2F o4 Grunt1 local=5 hide=FLAG_HIDE_MISC_KANTO_ROCKETS
+06-moon	1.3	14	11	walk	MtMoon_B2F c0 MiguelTrigger VAR_MAP_SCENE_MT_MOON_B2F=0 Miguel battle; if already defeated skip
+06-moon	1.3	13	7	interact	MtMoon_B2F o0 DomeFossil local=1 hide=FLAG_HIDE_DOME_FOSSIL take Dome fossil and wait for other fossil to be removed
+06-moon	1.3	5	10	warp	MtMoon_B2F w3 -> 1.2 MtMoon_B1F warp=6 at 39,4
+06-moon	1.2	45	4	warp	MtMoon_B1F w7 -> 3.22 Route4 warp=1 at 32,5
+06-moon	3.22	107	9	edge	Route4 e1 right -> 3.3 CeruleanCity axis=0..19 offset=-10 one-way ledge toward Cerulean
+07-misty	3.3	31	21	warp	CeruleanCity w4 -> 7.5 CeruleanCity_Gym warp=1 at 8,18 ready before gym entry
+07-misty	7.5	10	12	trainer	CeruleanCity_Gym o0 Luis local=1
+07-misty	7.5	4	7	trainer	CeruleanCity_Gym o1 Diana local=2
+07-misty	7.5	8	6	trainer	CeruleanCity_Gym o2 Misty local=3 Cascade Badge enables Cut
+07-misty	7.5	8	18	warp	CeruleanCity_Gym w1 -> 3.3 CeruleanCity warp=4 at 31,21 down
+08-nugget	3.3	23	6	walk	CeruleanCity c1 RivalTriggerMid VAR_MAP_SCENE_CERULEAN_CITY_RIVAL=0 rival battle north exit
+08-nugget	3.3	23	0	edge	CeruleanCity e0 up -> 3.43 Route24 axis=12..35 offset=12
+08-nugget	3.43	12	31	trainer	Route24 o5 Cale local=6 bridge 1
+08-nugget	3.43	10	28	trainer	Route24 o4 Ali local=5 bridge 2
+08-nugget	3.43	12	25	trainer	Route24 o3 Timmy local=4 bridge 3
+08-nugget	3.43	10	22	trainer	Route24 o2 Reli local=3 bridge 4
+08-nugget	3.43	12	19	trainer	Route24 o1 Ethan local=2 bridge 5
+08-nugget	3.43	11	15	walk	Route24 c1 RocketTriggerRight VAR_MAP_SCENE_ROUTE24=0 Rocket encounter; need bag space
+08-nugget	3.43	5	21	xp	Route24 o6 Shane local=7
+08-nugget	3.43	23	9	edge	Route24 e1 right -> 3.44 Route25 axis=0..19 offset=0
+09-bill	3.44	11	4	xp	Route25 o0 Franklin local=1
+09-bill	3.44	18	2	xp	Route25 o1 Joey local=2
+09-bill	3.44	17	7	xp	Route25 o2 Wayne local=3
+09-bill	3.44	22	4	xp	Route25 o3 Dan local=4
+09-bill	3.44	22	8	xp	Route25 o4 Kelsey local=5
+09-bill	3.44	27	9	xp	Route25 o5 Nob local=6
+09-bill	3.44	28	4	xp	Route25 o6 Flint local=7
+09-bill	3.44	36	4	xp	Route25 o7 Chad local=8
+09-bill	3.44	42	5	xp	Route25 o8 Haley local=9
+09-bill	3.44	51	4	warp	Route25 w0 -> 30.0 Route25_SeaCottage warp=1 at 7,9
+09-bill	30.0	10	6	interact	Route25_SeaCottage o1 Bill local=2 hide=FLAG_HIDE_BILL_CLEFAIRY transformed Bill; agree to help
+09-bill	30.0	4	5	interact	Route25_SeaCottage b0 Computer operate computer after Bill enters
+09-bill	30.0	7	5	interact	Route25_SeaCottage o0 Bill local=1 hide=FLAG_HIDE_BILL_HUMAN_SEA_COTTAGE human Bill; require SS Ticket
+09-bill	30.0	7	9	warp	Route25_SeaCottage w1 -> 3.44 Route25 warp=0 at 51,4 down
+09-bill	3.44	0	9	edge	Route25 e0 left -> 3.43 Route24 axis=0..19 offset=0
+09-bill	3.43	11	39	edge	Route24 e0 down -> 3.3 CeruleanCity axis=0..23 offset=-12
+09-bill	3.3	30	11	warp	CeruleanCity w1 -> 7.1 CeruleanCity_House2 warp=1 at 3,7 through burglarized house after Bill
+09-bill	7.1	4	1	warp	CeruleanCity_House2 w3 -> 3.3 CeruleanCity warp=9 at 31,8 step up through rear wall
+09-bill	3.3	33	6	trainer	CeruleanCity o1 Grunt local=2 hide=FLAG_HIDE_CERULEAN_ROCKET Rocket; skip if trigger already defeated
+09-bill	3.3	23	39	edge	CeruleanCity e1 down -> 3.23 Route5 axis=0..47 offset=0 east side bypass toward route 5
+10-vermilion	3.23	31	31	warp	Route5 w0 -> 1.30 UndergroundPath_NorthEntrance warp=1 at 6,8 bypass Saffron gate
+10-vermilion	1.30	7	4	warp	UndergroundPath_NorthEntrance w3 -> 1.31 UndergroundPath_NorthSouthTunnel warp=0 at 4,3
+10-vermilion	1.31	3	60	warp	UndergroundPath_NorthSouthTunnel w1 -> 1.32 UndergroundPath_SouthEntrance warp=3 at 7,4
+10-vermilion	1.32	6	8	warp	UndergroundPath_SouthEntrance w1 -> 3.24 Route6 warp=0 at 19,13 down
+10-vermilion	3.24	3	16	xp	Route6 o0 Keigo local=1
+10-vermilion	3.24	12	21	xp	Route6 o1 Ricky local=2
+10-vermilion	3.24	13	21	xp	Route6 o2 Nancy local=3
+10-vermilion	3.24	20	25	xp	Route6 o3 Elijah local=4
+10-vermilion	3.24	13	32	xp	Route6 o4 Isabelle local=5
+10-vermilion	3.24	13	33	xp	Route6 o5 Jeff local=6
+10-vermilion	3.24	11	39	edge	Route6 e1 down -> 3.5 VermilionCity axis=0..23 offset=-12
+11-anne	3.5	23	33	walk	VermilionCity c1 CheckTicketRight VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER=0 ticket check; let sailor script end
+11-anne	3.5	23	34	warp	VermilionCity w1 -> 1.4 SSAnne_Exterior warp=1 at 32,5 down
+11-anne	1.4	32	14	warp	SSAnne_Exterior w2 -> 1.5 SSAnne_1F_Corridor warp=2 at 19,1 if not reachable use w3 at 33,15
+11-anne	1.5	3	8	warp	SSAnne_1F_Corridor w0 -> 1.6 SSAnne_2F_Corridor warp=0 at 2,2 clear desired cabin fights before leaving ship
+11-anne	1.6	31	6	walk	SSAnne_2F_Corridor c1 RivalTriggerMid VAR_MAP_SCENE_S_S_ANNE_2F_CORRIDOR=0 rival battle
+11-anne	1.6	30	2	warp	SSAnne_2F_Corridor w2 -> 1.11 SSAnne_CaptainsOffice warp=0 at 3,7
+11-anne	1.11	5	4	interact	SSAnne_CaptainsOffice o0 Captain local=1 help captain; require HM01
+11-anne	1.11	3	7	warp	SSAnne_CaptainsOffice w0 -> 1.6 SSAnne_2F_Corridor warp=2 at 30,2
+11-anne	1.6	2	2	warp	SSAnne_2F_Corridor w0 -> 1.5 SSAnne_1F_Corridor warp=0 at 3,8
+11-anne	1.5	19	1	warp	SSAnne_1F_Corridor w2 -> 1.4 SSAnne_Exterior warp=2 at 32,14 departure cutscene; if side blocked try w3 at 20,0
+11-anne	1.4	32	5	warp	SSAnne_Exterior w1 -> 3.5 VermilionCity warp=1 at 23,34 up if still on dock
+12-surge	3.5	19	24	cut	VermilionCity o6 CutTree local=7 hide=FLAG_TEMP_12 need Cascade Badge and legal Cut user
+12-surge	3.5	14	25	warp	VermilionCity w9 -> 9.6 VermilionCity_Gym warp=1 at 5,19
+12-surge	9.6	8	13	trainer	VermilionCity_Gym o2 Dwayne local=3
+12-surge	9.6	2	11	trainer	VermilionCity_Gym o1 Baily local=2
+12-surge	9.6	7	8	trainer	VermilionCity_Gym o4 Tucker local=5
+12-surge	9.6	1	10	trash	VermilionCity_Gym b2 TrashCan1 can 1; first switch then orthogonal neighbor; on failure restart
+12-surge	9.6	3	10	trash	VermilionCity_Gym b3 TrashCan2 can 2
+12-surge	9.6	5	10	trash	VermilionCity_Gym b4 TrashCan3 can 3
+12-surge	9.6	7	10	trash	VermilionCity_Gym b5 TrashCan4 can 4
+12-surge	9.6	9	10	trash	VermilionCity_Gym b6 TrashCan5 can 5
+12-surge	9.6	1	12	trash	VermilionCity_Gym b7 TrashCan6 can 6
+12-surge	9.6	3	12	trash	VermilionCity_Gym b8 TrashCan7 can 7
+12-surge	9.6	5	12	trash	VermilionCity_Gym b9 TrashCan8 can 8
+12-surge	9.6	7	12	trash	VermilionCity_Gym b10 TrashCan9 can 9
+12-surge	9.6	9	12	trash	VermilionCity_Gym b11 TrashCan10 can 10
+12-surge	9.6	1	14	trash	VermilionCity_Gym b12 TrashCan11 can 11
+12-surge	9.6	3	14	trash	VermilionCity_Gym b13 TrashCan12 can 12
+12-surge	9.6	5	14	trash	VermilionCity_Gym b14 TrashCan13 can 13
+12-surge	9.6	7	14	trash	VermilionCity_Gym b15 TrashCan14 can 14
+12-surge	9.6	9	14	trash	VermilionCity_Gym b16 TrashCan15 can 15; leave loop only with both locks open
+12-surge	9.6	5	2	trainer	VermilionCity_Gym o0 LtSurge local=1 Thunder Badge enables Fly
+12-surge	9.6	5	19	warp	VermilionCity_Gym w1 -> 3.5 VermilionCity warp=9 at 14,25 down
+12-surge	3.5	23	0	edge	VermilionCity e0 up -> 3.24 Route6 axis=12..35 offset=12
+12-surge	3.24	19	13	warp	Route6 w0 -> 1.32 UndergroundPath_SouthEntrance warp=1 at 6,8
+12-surge	1.32	7	4	warp	UndergroundPath_SouthEntrance w3 -> 1.31 UndergroundPath_NorthSouthTunnel warp=1 at 3,60
+12-surge	1.31	4	3	warp	UndergroundPath_NorthSouthTunnel w0 -> 1.30 UndergroundPath_NorthEntrance warp=3 at 7,4
+12-surge	1.30	6	8	warp	UndergroundPath_NorthEntrance w1 -> 3.23 Route5 warp=0 at 31,31 down
+12-surge	3.23	23	0	edge	Route5 e0 up -> 3.3 CeruleanCity axis=0..47 offset=0
+12-surge	3.3	26	32	conditional	CeruleanCity o8 CutTree local=9 hide=FLAG_TEMP_13 Cut only if blocking return to east road
+12-surge	3.3	47	19	edge	CeruleanCity e3 right -> 3.27 Route9 axis=10..29 offset=10
+13-rock-tunnel	3.27	2	8	cut	Route9 o9 CutTree local=10 hide=FLAG_TEMP_12 east of Cerulean
+13-rock-tunnel	3.27	14	10	xp	Route9 o0 Alicia local=1
+13-rock-tunnel	3.27	20	17	xp	Route9 o1 Jeremy local=2
+13-rock-tunnel	3.27	26	7	xp	Route9 o3 Chris local=4
+13-rock-tunnel	3.27	26	1	xp	Route9 o4 Brent local=5
+13-rock-tunnel	3.27	36	6	xp	Route9 o8 Drew local=9
+13-rock-tunnel	3.27	49	7	xp	Route9 o5 Conner local=6
+13-rock-tunnel	3.27	53	2	xp	Route9 o6 Brice local=7
+13-rock-tunnel	3.27	60	9	xp	Route9 o7 Caitlin local=8
+13-rock-tunnel	3.27	61	16	xp	Route9 o2 Alan local=3
+13-rock-tunnel	3.27	71	9	edge	Route9 e1 right -> 3.28 Route10 axis=0..19 offset=0
+13-rock-tunnel	3.28	10	20	conditional	Route10 o6 CutTree local=7 hide=FLAG_TEMP_12 Cut if required by chosen approach
+13-rock-tunnel	3.28	8	19	warp	Route10 w0 -> 1.81 RockTunnel_1F warp=0 at 17,2 northern mouth; darkness does not change collision
+13-rock-tunnel	1.81	27	10	xp	RockTunnel_1F o6 Ashton local=7
+13-rock-tunnel	1.81	45	2	warp	RockTunnel_1F w1 -> 1.82 RockTunnel_B1F warp=0 at 38,28 northeast ladder
+13-rock-tunnel	1.82	36	11	xp	RockTunnel_B1F o3 Allen local=4
+13-rock-tunnel	1.82	41	5	xp	RockTunnel_B1F o4 Eric local=5
+13-rock-tunnel	1.82	33	3	warp	RockTunnel_B1F w1 -> 1.81 RockTunnel_1F warp=2 at 4,2 north ladder on east side
+13-rock-tunnel	1.81	7	5	xp	RockTunnel_1F o5 Lenny local=6
+13-rock-tunnel	1.81	5	20	xp	RockTunnel_1F o4 Oliver local=5
+13-rock-tunnel	1.81	20	17	xp	RockTunnel_1F o3 Lucas local=4
+13-rock-tunnel	1.81	20	13	warp	RockTunnel_1F w3 -> 1.82 RockTunnel_B1F warp=2 at 27,12 central ladder
+13-rock-tunnel	1.82	23	23	xp	RockTunnel_B1F o5 Steve local=6
+13-rock-tunnel	1.82	11	15	xp	RockTunnel_B1F o2 Sofia local=3
+13-rock-tunnel	1.82	5	11	xp	RockTunnel_B1F o1 Dudley local=2
+13-rock-tunnel	1.82	2	6	xp	RockTunnel_B1F o0 Cooper local=1
+13-rock-tunnel	1.82	2	3	warp	RockTunnel_B1F w3 -> 1.81 RockTunnel_1F warp=4 at 45,21 northwest ladder
+13-rock-tunnel	1.81	45	24	xp	RockTunnel_1F o2 Leah local=3
+13-rock-tunnel	1.81	39	27	xp	RockTunnel_1F o1 Ariana local=2
+13-rock-tunnel	1.81	26	28	xp	RockTunnel_1F o0 Dana local=1
+13-rock-tunnel	1.81	18	37	warp	RockTunnel_1F w5 -> 3.28 Route10 warp=1 at 8,57 south exit
+13-rock-tunnel	3.28	7	60	xp	Route10 o0 Carol local=1
+13-rock-tunnel	3.28	4	62	xp	Route10 o1 Clark local=2
+13-rock-tunnel	3.28	4	68	xp	Route10 o3 Trent local=4
+13-rock-tunnel	3.28	15	70	xp	Route10 o2 Herman local=3
+13-rock-tunnel	3.28	11	79	edge	Route10 e0 down -> 3.4 LavenderTown axis=0..23 offset=0
+14-celadon	3.4	0	9	edge	LavenderTown e2 left -> 3.26 Route8 axis=0..19 offset=0 defer Tower until Scope
+14-celadon	3.26	62	14	xp	Route8 o0 Julia local=1
+14-celadon	3.26	55	15	xp	Route8 o1 Rich local=2
+14-celadon	3.26	51	6	xp	Route8 o2 Glenn local=3
+14-celadon	3.26	29	3	xp	Route8 o3 Paige local=4
+14-celadon	3.26	29	4	xp	Route8 o4 Leslie local=5
+14-celadon	3.26	29	5	xp	Route8 o5 Andrea local=6
+14-celadon	3.26	29	6	xp	Route8 o6 Megan local=7
+14-celadon	3.26	21	3	xp	Route8 o7 Stan local=8
+14-celadon	3.26	9	6	xp	Route8 o8 Aidan local=9
+14-celadon	3.26	13	4	warp	Route8 w0 -> 1.35 UndergroundPath_EastEntrance warp=1 at 6,8 bypass Saffron gate
+14-celadon	1.35	7	4	warp	UndergroundPath_EastEntrance w3 -> 1.34 UndergroundPath_EastWestTunnel warp=0 at 76,3
+14-celadon	1.34	3	4	warp	UndergroundPath_EastWestTunnel w1 -> 1.33 UndergroundPath_WestEntrance warp=3 at 7,4
+14-celadon	1.33	6	8	warp	UndergroundPath_WestEntrance w1 -> 3.25 Route7 warp=0 at 7,14 down
+14-celadon	3.25	0	9	edge	Route7 e0 left -> 3.6 CeladonCity axis=0..19 offset=-10
+14-celadon	3.6	30	11	warp	CeladonCity w3 -> 10.7 CeladonCity_Condominiums_1F warp=1 at 12,18 front entrance
+14-celadon	10.7	2	9	interact	CeladonCity_Condominiums_1F o3 TeaWoman local=4 Tea; retain for Saffron guard
+14-celadon	10.7	12	18	warp	CeladonCity_Condominiums_1F w1 -> 3.6 CeladonCity warp=3 at 30,11 down
+14-celadon	3.6	0	19	edge	CeladonCity e0 left -> 3.34 Route16 axis=10..29 offset=10
+14-celadon	3.34	41	11	cut	Route16 o6 CutTree local=7 hide=FLAG_TEMP_12 north path to Fly; bypass Snorlax
+14-celadon	3.34	27	6	warp	Route16 w2 -> 25.1 Route16_NorthEntrance_1F warp=1 at 11,3
+14-celadon	25.1	1	3	warp	Route16_NorthEntrance_1F w0 -> 3.34 Route16 warp=1 at 20,6 west upper gate; no bicycle needed
+14-celadon	3.34	10	5	warp	Route16 w0 -> 25.0 Route16_House warp=1 at 4,7
+14-celadon	25.0	4	2	interact	Route16_House o0 Woman local=1 require HM02 and legal Fly user
+14-celadon	25.0	4	7	warp	Route16_House w1 -> 3.34 Route16 warp=0 at 10,5 down
+14-celadon	3.34	20	6	warp	Route16 w1 -> 25.1 Route16_NorthEntrance_1F warp=0 at 1,3
+14-celadon	25.1	11	3	warp	Route16_NorthEntrance_1F w1 -> 3.34 Route16 warp=2 at 27,6
+14-celadon	3.34	41	11	conditional	Route16 o6 CutTree local=7 hide=FLAG_TEMP_12 recut if needed
+14-celadon	3.34	47	9	edge	Route16 e1 right -> 3.6 CeladonCity axis=0..19 offset=-10
+15-erika	3.6	40	35	cut	CeladonCity o10 CutTree local=11 hide=FLAG_TEMP_13 south path
+15-erika	3.6	11	30	warp	CeladonCity w6 -> 10.16 CeladonCity_Gym warp=1 at 6,18
+15-erika	10.16	3	11	trainer	CeladonCity_Gym o0 Kay local=1
+15-erika	10.16	9	10	trainer	CeladonCity_Gym o1 Bridget local=2
+15-erika	10.16	10	7	trainer	CeladonCity_Gym o2 Tina local=3
+15-erika	10.16	2	6	trainer	CeladonCity_Gym o3 Tamia local=4
+15-erika	10.16	6	8	cut	CeladonCity_Gym o8 CutTree local=9 hide=FLAG_TEMP_12 center fence
+15-erika	10.16	8	7	trainer	CeladonCity_Gym o7 Mary local=8
+15-erika	10.16	5	4	trainer	CeladonCity_Gym o4 Lori local=5
+15-erika	10.16	7	4	trainer	CeladonCity_Gym o5 Lisa local=6
+15-erika	10.16	6	4	trainer	CeladonCity_Gym o6 Erika local=7 Rainbow Badge enables Strength
+15-erika	10.16	6	18	warp	CeladonCity_Gym w1 -> 3.6 CeladonCity warp=6 at 11,30 down
+15-erika	3.6	40	35	conditional	CeladonCity o10 CutTree local=11 hide=FLAG_TEMP_13 recut if needed
+16-hideout	3.6	34	21	warp	CeladonCity w0 -> 10.14 CeladonCity_GameCorner warp=0 at 9,13
+16-hideout	10.14	11	2	trainer	CeladonCity_GameCorner o10 RocketGrunt local=11 hide=FLAG_HIDE_GAME_CORNER_ROCKET clear poster
+16-hideout	10.14	11	1	interact	CeladonCity_GameCorner b34 Poster hidden switch
+16-hideout	10.14	15	2	warp	CeladonCity_GameCorner w3 -> 1.42 RocketHideout_B1F warp=0 at 12,2
+16-hideout	1.42	24	12	xp	RocketHideout_B1F o1 Grunt1 local=2 hide=FLAG_HIDE_MISC_KANTO_ROCKETS
+16-hideout	1.42	4	9	xp	RocketHideout_B1F o0 Grunt2 local=1 hide=FLAG_HIDE_MISC_KANTO_ROCKETS
+16-hideout	1.42	17	2	warp	RocketHideout_B1F w1 -> 1.43 RocketHideout_B2F warp=1 at 28,2
+16-hideout	1.43	20	6	xp	RocketHideout_B2F o0 Grunt local=1 hide=FLAG_HIDE_MISC_KANTO_ROCKETS
+16-hideout	1.43	21	2	warp	RocketHideout_B2F w0 -> 1.44 RocketHideout_B3F warp=0 at 18,2 stay north of spinner maze for now
+16-hideout	1.44	19	9	xp	RocketHideout_B3F o0 Grunt2 local=1 hide=FLAG_HIDE_MISC_KANTO_ROCKETS
+16-hideout	1.44	2	20	xp	RocketHideout_B3F o1 Grunt1 local=2 hide=FLAG_HIDE_MISC_KANTO_ROCKETS
+16-hideout	1.44	15	18	warp	RocketHideout_B3F w1 -> 1.45 RocketHideout_B4F warp=0 at 11,15 solve arrow tiles by forced movement to stop tiles
+16-hideout	1.45	4	2	trainer	RocketHideout_B4F o2 Grunt1 local=3 hide=FLAG_HIDE_MISC_KANTO_ROCKETS guard drops Lift Key
+16-hideout	1.45	3	2	interact	RocketHideout_B4F o3 LiftKey local=4 hide=FLAG_HIDE_LIFT_KEY require Lift Key
+16-hideout	1.45	11	15	warp	RocketHideout_B4F w0 -> 1.44 RocketHideout_B3F warp=1 at 15,18
+16-hideout	1.44	18	2	warp	RocketHideout_B3F w0 -> 1.43 RocketHideout_B2F warp=0 at 21,2
+16-hideout	1.43	29	16	warp	RocketHideout_B2F w4 -> 1.46 RocketHideout_Elevator warp=1 at 2,5 navigate spinners to east elevator
+16-hideout	1.46	0	2	interact	RocketHideout_Elevator b0 FloorSelect choose B4F
+16-hideout	1.46	2	5	warp	RocketHideout_Elevator w1 -> DYNAMIC warp=WARP_ID_DYNAMIC dynamic to 1.45 east room
+16-hideout	1.45	16	14	trainer	RocketHideout_B4F o5 Grunt2 local=6 hide=FLAG_HIDE_MISC_KANTO_ROCKETS left door guard
+16-hideout	1.45	19	14	trainer	RocketHideout_B4F o4 Grunt3 local=5 hide=FLAG_HIDE_MISC_KANTO_ROCKETS right door guard
+16-hideout	1.45	19	4	trainer	RocketHideout_B4F o0 Giovanni local=1 hide=FLAG_HIDE_HIDEOUT_GIOVANNI Giovanni
+16-hideout	1.45	20	5	interact	RocketHideout_B4F o1 SilphScope local=2 hide=FLAG_HIDE_SILPH_SCOPE require Silph Scope
+16-hideout	1.45	21	23	warp	RocketHideout_B4F w2 -> 1.46 RocketHideout_Elevator warp=1 at 2,5
+16-hideout	1.46	0	2	interact	RocketHideout_Elevator b0 FloorSelect choose B1F
+16-hideout	1.46	2	5	warp	RocketHideout_Elevator w1 -> DYNAMIC warp=WARP_ID_DYNAMIC dynamic to 1.42
+16-hideout	1.42	21	27	trainer	RocketHideout_B1F o4 Grunt5 local=5 hide=FLAG_HIDE_MISC_KANTO_ROCKETS opens shortcut
+16-hideout	1.42	12	2	warp	RocketHideout_B1F w0 -> 10.14 CeladonCity_GameCorner warp=3 at 15,2
+16-hideout	10.14	10	13	warp	CeladonCity_GameCorner w1 -> 3.6 CeladonCity warp=0 at 34,21 down
+17-saffron-gate	3.6	59	19	edge	CeladonCity e1 right -> 3.25 Route7 axis=10..29 offset=10
+17-saffron-gate	3.25	15	10	warp	Route7 w1 -> 19.0 Route7_EastEntrance warp=0 at 1,5
+17-saffron-gate	19.0	6	5	walk	Route7_EastEntrance c1 GuardTriggerMid VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES=0 give Tea to guard; all four gates unlock
+17-saffron-gate	19.0	11	5	warp	Route7_EastEntrance w2 -> 3.10 SaffronCity warp=8 at 8,27
+17-saffron-gate	3.10	58	27	warp	SaffronCity w10 -> 20.0 Route8_WestEntrance warp=1 at 1,5 defer Silph until Fuji is rescued
+17-saffron-gate	20.0	11	5	warp	Route8_WestEntrance w2 -> 3.26 Route8 warp=1 at 7,10
+17-saffron-gate	3.26	71	9	edge	Route8 e1 right -> 3.4 LavenderTown axis=0..19 offset=0
+18-tower	3.4	18	6	warp	LavenderTown w0 -> 1.88 PokemonTower_1F warp=1 at 11,18 need Scope
+18-tower	1.88	18	9	warp	PokemonTower_1F w3 -> 1.89 PokemonTower_2F warp=1 at 18,10
+18-tower	1.89	17	5	walk	PokemonTower_2F c0 RivalTriggerRight VAR_MAP_SCENE_POKEMON_TOWER_2F=0 rival battle
+18-tower	1.89	4	10	warp	PokemonTower_2F w0 -> 1.90 PokemonTower_3F warp=0 at 4,10
+18-tower	1.90	10	14	xp	PokemonTower_3F o0 Patricia local=1
+18-tower	1.90	9	9	xp	PokemonTower_3F o1 Carly local=2
+18-tower	1.90	12	4	xp	PokemonTower_3F o2 Hope local=3
+18-tower	1.90	18	10	warp	PokemonTower_3F w1 -> 1.91 PokemonTower_4F warp=1 at 18,10
+18-tower	1.91	17	7	xp	PokemonTower_4F o0 Laurel local=1
+18-tower	1.91	15	13	xp	PokemonTower_4F o1 Jody local=2
+18-tower	1.91	4	12	xp	PokemonTower_4F o2 Paula local=3
+18-tower	1.91	4	10	warp	PokemonTower_4F w0 -> 1.92 PokemonTower_5F warp=0 at 4,10
+18-tower	1.92	7	12	xp	PokemonTower_5F o2 Karina local=3 avoid purified zone x10..12 y8..10 if healing disallowed
+18-tower	1.92	11	4	xp	PokemonTower_5F o0 Ruth local=1
+18-tower	1.92	19	7	xp	PokemonTower_5F o1 Tammy local=2
+18-tower	1.92	11	16	xp	PokemonTower_5F o3 Janae local=4
+18-tower	1.92	18	10	warp	PokemonTower_5F w1 -> 1.93 PokemonTower_6F warp=1 at 18,10
+18-tower	1.93	18	6	xp	PokemonTower_6F o1 Jennifer local=2
+18-tower	1.93	9	6	xp	PokemonTower_6F o2 Emilia local=3
+18-tower	1.93	13	10	xp	PokemonTower_6F o0 Angelica local=1
+18-tower	1.93	11	15	walk	PokemonTower_6F c0 MarowakGhost VAR_MAP_SCENE_POKEMON_TOWER_6F=0 ghost fight with Scope; cannot catch
+18-tower	1.93	11	16	warp	PokemonTower_6F w0 -> 1.94 PokemonTower_7F warp=0 at 11,16
+18-tower	1.94	9	10	trainer	PokemonTower_7F o1 Grunt1 local=2 hide=FLAG_HIDE_TOWER_ROCKET_1
+18-tower	1.94	13	8	trainer	PokemonTower_7F o2 Grunt2 local=3 hide=FLAG_HIDE_TOWER_ROCKET_2
+18-tower	1.94	9	6	trainer	PokemonTower_7F o3 Grunt3 local=4 hide=FLAG_HIDE_TOWER_ROCKET_3
+18-tower	1.94	11	4	interact	PokemonTower_7F o0 MrFuji local=1 hide=FLAG_HIDE_TOWER_FUJI script sends player to 8.2
+18-tower	8.2	3	3	interact	LavenderTown_VolunteerPokemonHouse o0 MrFuji local=1 hide=FLAG_HIDE_POKEHOUSE_FUJI receive Poke Flute
+18-tower	8.2	4	7	warp	LavenderTown_VolunteerPokemonHouse w1 -> 3.4 LavenderTown warp=2 at 10,11 down
+19-silph	3.4	0	9	edge	LavenderTown e2 left -> 3.26 Route8 axis=0..19 offset=0
+19-silph	3.26	7	10	warp	Route8 w1 -> 20.0 Route8_WestEntrance warp=2 at 11,5
+19-silph	20.0	1	5	warp	Route8_WestEntrance w1 -> 3.10 SaffronCity warp=10 at 58,27
+19-silph	3.10	33	30	warp	SaffronCity w0 -> 1.47 SilphCo_1F warp=1 at 8,20 require Fuji rescued
+19-silph	1.47	31	2	warp	SilphCo_1F w3 -> 1.48 SilphCo_2F warp=3 at 30,2
+19-silph	1.48	28	2	warp	SilphCo_2F w0 -> 1.49 SilphCo_3F warp=0 at 28,2
+19-silph	1.49	30	2	warp	SilphCo_3F w3 -> 1.50 SilphCo_4F warp=2 at 30,2
+19-silph	1.50	28	2	warp	SilphCo_4F w0 -> 1.51 SilphCo_5F warp=0 at 28,2
+19-silph	1.51	9	21	trainer	SilphCo_5F o4 Grunt1 local=5 hide=FLAG_HIDE_SILPH_ROCKETS west corridor
+19-silph	1.51	10	20	warp	SilphCo_5F w3 -> 1.55 SilphCo_9F warp=1 at 22,18 step onto pad blocking south corridor
+19-silph	1.55	22	18	warp	SilphCo_9F w1 -> 1.51 SilphCo_5F warp=3 at 10,20 step off and back on same pad to return to 5F
+19-silph	1.51	22	21	interact	SilphCo_5F o7 ItemCardKey local=8 hide=FLAG_HIDE_SILPH_CO_5F_CARD_KEY go south off pad then east; require Card Key
+19-silph	1.51	10	20	warp	SilphCo_5F w3 -> 1.55 SilphCo_9F warp=1 at 22,18 repeat round trip to exit corridor if needed
+19-silph	1.55	22	18	warp	SilphCo_9F w1 -> 1.51 SilphCo_5F warp=3 at 10,20
+19-silph	1.51	28	2	warp	SilphCo_5F w0 -> 1.50 SilphCo_4F warp=0 at 28,2
+19-silph	1.50	30	2	warp	SilphCo_4F w2 -> 1.49 SilphCo_3F warp=3 at 30,2
+19-silph	1.49	25	9	trainer	SilphCo_3F o0 Grunt local=1 hide=FLAG_HIDE_SILPH_ROCKETS
+19-silph	1.49	21	12	interact	SilphCo_3F b2 Door2 east face of Door2 with Card Key
+19-silph	1.49	13	14	warp	SilphCo_3F w2 -> 1.53 SilphCo_7F warp=4 at 5,4 west inside unlocked room
+19-silph	1.53	2	4	walk	SilphCo_7F c0 RivalTriggerTop VAR_MAP_SCENE_SILPH_CO_7F=0 rival; ignore Lapras gift
+19-silph	1.53	5	8	warp	SilphCo_7F w1 -> 1.57 SilphCo_11F warp=1 at 2,5
+19-silph	1.57	2	19	trainer	SilphCo_11F o5 Grunt2 local=6 hide=FLAG_HIDE_SILPH_ROCKETS
+19-silph	1.57	5	17	interact	SilphCo_11F b1 Door unlock president room from south
+19-silph	1.57	5	15	walk	SilphCo_11F c0 GiovanniTriggerLeft VAR_MAP_SCENE_SILPH_CO_11F=0 Giovanni battle; wait for Rocket departure
+19-silph	1.57	9	9	conditional	SilphCo_11F o0 President local=1 president if rules permit reward
+19-silph	1.57	2	5	warp	SilphCo_11F w1 -> 1.53 SilphCo_7F warp=1 at 5,8 back to rival room
+19-silph	1.53	5	4	warp	SilphCo_7F w4 -> 1.49 SilphCo_3F warp=2 at 13,14
+19-silph	1.49	28	2	warp	SilphCo_3F w0 -> 1.48 SilphCo_2F warp=0 at 28,2
+19-silph	1.48	30	2	warp	SilphCo_2F w3 -> 1.47 SilphCo_1F warp=3 at 31,2
+19-silph	1.47	8	20	warp	SilphCo_1F w1 -> 3.10 SaffronCity warp=0 at 33,30 down
+20-sabrina	3.10	46	12	warp	SaffronCity w3 -> 14.3 SaffronCity_Gym warp=1 at 14,23 each same-map pad needs a step off before reuse
+20-sabrina	14.3	18	20	warp	SaffronCity_Gym w3 -> 14.3 SaffronCity_Gym warp=32 at 28,23 southeast room
+20-sabrina	14.3	24	18	trainer	SaffronCity_Gym o0 Cameron local=1
+20-sabrina	14.3	20	20	warp	SaffronCity_Gym w25 -> 14.3 SaffronCity_Gym warp=27 at 28,4 northeast room
+20-sabrina	14.3	24	2	trainer	SaffronCity_Gym o1 Johan local=2
+20-sabrina	14.3	20	4	warp	SaffronCity_Gym w21 -> 14.3 SaffronCity_Gym warp=23 at 20,12 east room
+20-sabrina	14.3	24	10	trainer	SaffronCity_Gym o7 Tyron local=8
+20-sabrina	14.3	20	15	warp	SaffronCity_Gym w24 -> 14.3 SaffronCity_Gym warp=16 at 12,4 north room
+20-sabrina	14.3	14	2	trainer	SaffronCity_Gym o3 Amanda local=4
+20-sabrina	14.3	16	4	warp	SaffronCity_Gym w18 -> 14.3 SaffronCity_Gym warp=10 at 8,4 northwest room
+20-sabrina	14.3	4	2	trainer	SaffronCity_Gym o2 Preston local=3
+20-sabrina	14.3	8	7	warp	SaffronCity_Gym w11 -> 14.3 SaffronCity_Gym warp=7 at 0,15 west room
+20-sabrina	14.3	4	10	trainer	SaffronCity_Gym o4 Stacy local=5
+20-sabrina	14.3	8	15	warp	SaffronCity_Gym w13 -> 14.3 SaffronCity_Gym warp=15 at 8,23 southwest room
+20-sabrina	14.3	4	18	trainer	SaffronCity_Gym o5 Tasha local=6
+20-sabrina	14.3	0	23	warp	SaffronCity_Gym w9 -> 14.3 SaffronCity_Gym warp=19 at 16,7 north room
+20-sabrina	14.3	16	4	warp	SaffronCity_Gym w18 -> 14.3 SaffronCity_Gym warp=10 at 8,4 northwest room
+20-sabrina	14.3	0	7	warp	SaffronCity_Gym w5 -> 14.3 SaffronCity_Gym warp=20 at 18,15 center
+20-sabrina	14.3	14	11	trainer	SaffronCity_Gym o6 Sabrina local=7 Marsh Badge
+20-sabrina	14.3	18	15	warp	SaffronCity_Gym w20 -> 14.3 SaffronCity_Gym warp=5 at 0,7
+20-sabrina	14.3	0	4	warp	SaffronCity_Gym w4 -> 14.3 SaffronCity_Gym warp=22 at 20,7
+20-sabrina	14.3	28	4	warp	SaffronCity_Gym w27 -> 14.3 SaffronCity_Gym warp=25 at 20,20
+20-sabrina	14.3	28	23	warp	SaffronCity_Gym w32 -> 14.3 SaffronCity_Gym warp=3 at 18,20
+20-sabrina	14.3	14	23	warp	SaffronCity_Gym w1 -> 3.10 SaffronCity warp=3 at 46,12 down
+20-sabrina	3.10	58	27	warp	SaffronCity w10 -> 20.0 Route8_WestEntrance warp=1 at 1,5
+20-sabrina	20.0	11	5	warp	Route8_WestEntrance w2 -> 3.26 Route8 warp=1 at 7,10
+20-sabrina	3.26	71	9	edge	Route8 e1 right -> 3.4 LavenderTown axis=0..19 offset=0
+21-silence-bridge	3.4	11	19	edge	LavenderTown e1 down -> 3.30 Route12 axis=0..23 offset=0
+21-silence-bridge	3.30	14	15	warp	Route12 w1 -> 23.0 Route12_NorthEntrance_1F warp=0 at 5,1
+21-silence-bridge	23.0	5	11	warp	Route12_NorthEntrance_1F w2 -> 3.30 Route12 warp=3 at 14,21 down
+21-silence-bridge	3.30	17	32	xp	Route12 o0 Ned local=1
+21-silence-bridge	3.30	9	40	xp	Route12 o1 Chip local=2
+21-silence-bridge	3.30	16	47	xp	Route12 o2 Hank local=3
+21-silence-bridge	3.30	13	59	xp	Route12 o3 Elliot local=4
+21-silence-bridge	3.30	14	70	interact	Route12 o4 Snorlax local=5 hide=FLAG_HIDE_ROUTE_12_SNORLAX play Poke Flute and resolve Snorlax per rules
+21-silence-bridge	3.30	13	92	xp	Route12 o5 Luca local=6
+21-silence-bridge	3.30	10	99	xp	Route12 o6 Justin local=7
+21-silence-bridge	3.30	18	108	xp	Route12 o7 Andrew local=8
+21-silence-bridge	3.30	11	119	edge	Route12 e1 down -> 3.31 Route13 axis=0..23 offset=-48
+21-silence-bridge	3.31	62	6	xp	Route13 o0 Alma local=1
+21-silence-bridge	3.31	63	12	xp	Route13 o1 Sebastian local=2
+21-silence-bridge	3.31	54	11	xp	Route13 o2 Susie local=3
+21-silence-bridge	3.31	35	10	xp	Route13 o5 Valerie local=6
+21-silence-bridge	3.31	29	11	xp	Route13 o6 Gwen local=7
+21-silence-bridge	3.31	9	14	xp	Route13 o7 Robert local=8
+21-silence-bridge	3.31	0	9	edge	Route13 e1 left -> 3.32 Route14 axis=0..19 offset=0
+21-silence-bridge	3.32	16	16	xp	Route14 o3 Marlon local=4
+21-silence-bridge	3.32	10	14	xp	Route14 o2 Beck local=3
+21-silence-bridge	3.32	18	35	xp	Route14 o1 Donald local=2
+21-silence-bridge	3.32	18	47	xp	Route14 o9 Benny local=10
+21-silence-bridge	3.32	0	49	edge	Route14 e0 left -> 3.33 Route15 axis=40..59 offset=40
+21-silence-bridge	3.33	63	13	xp	Route15 o6 Ernest local=7
+21-silence-bridge	3.33	59	12	xp	Route15 o5 Alex local=6
+21-silence-bridge	3.33	50	12	xp	Route15 o4 Olivia local=5
+21-silence-bridge	3.33	44	13	xp	Route15 o3 Kindra local=4
+21-silence-bridge	3.33	37	14	xp	Route15 o2 Chester local=3
+21-silence-bridge	3.33	31	12	xp	Route15 o1 Edwin local=2
+21-silence-bridge	3.33	22	13	xp	Route15 o0 Yazmin local=1
+21-silence-bridge	3.33	16	11	warp	Route15 w1 -> 24.0 Route15_WestEntrance_1F warp=2 at 11,6
+21-silence-bridge	24.0	1	6	warp	Route15_WestEntrance_1F w0 -> 3.33 Route15 warp=0 at 9,11
+21-silence-bridge	3.33	0	9	edge	Route15 e0 left -> 3.7 FuchsiaCity axis=0..19 offset=-10
+22-safari	3.7	30	10	conditional	FuchsiaCity o10 CutTree local=11 hide=FLAG_TEMP_12 Cut if needed
+22-safari	3.7	24	5	warp	FuchsiaCity w0 -> 11.0 FuchsiaCity_SafariZone_Entrance warp=2 at 4,7 require entry fee
+22-safari	11.0	4	3	walk	FuchsiaCity_SafariZone_Entrance c0 EntryTriggerMid VAR_TEMP_1=0 accept; check step counter
+22-safari	11.0	4	1	warp	FuchsiaCity_SafariZone_Entrance w0 -> 1.63 SafariZone_Center warp=1 at 26,30 up if not automatic
+22-safari	1.63	43	16	warp	SafariZone_Center w10 -> 1.64 SafariZone_East warp=4 at 8,27 east
+22-safari	1.64	8	10	warp	SafariZone_East w1 -> 1.65 SafariZone_North warp=7 at 48,32 upper west exit
+22-safari	1.65	11	34	warp	SafariZone_North w1 -> 1.66 SafariZone_West warp=1 at 31,5 southwest exit; take far west lane
+22-safari	1.66	28	14	interact	SafariZone_West o0 ItemGoldTeeth local=1 hide=FLAG_HIDE_SAFARI_ZONE_WEST_GOLD_TEETH Gold Teeth
+22-safari	1.66	12	7	warp	SafariZone_West w9 -> 1.71 SafariZone_SecretHouse warp=1 at 4,9
+22-safari	1.71	6	5	interact	SafariZone_SecretHouse o0 Attendant local=1 obtain HM03 Surf
+22-safari	1.71	4	9	warp	SafariZone_SecretHouse w1 -> 1.66 SafariZone_West warp=9 at 12,7 down
+22-safari	1.66	12	7	retire	SafariZone_West w9 -> 1.71 SafariZone_SecretHouse warp=1 at 4,9 menu action after both items; expect 11.0 not another warp
+22-safari	11.0	4	7	warp	FuchsiaCity_SafariZone_Entrance w2 -> 3.7 FuchsiaCity warp=0 at 24,5 down
+22-safari	3.7	24	22	conditional	FuchsiaCity o13 CutTree local=14 hide=FLAG_TEMP_15 Cut if needed
+22-safari	3.7	33	31	warp	FuchsiaCity w1 -> 11.7 FuchsiaCity_WardensHouse warp=1 at 6,9
+22-safari	11.7	3	5	interact	FuchsiaCity_WardensHouse o0 Warden local=1 trade Gold Teeth for HM04 Strength
+22-safari	11.7	6	9	warp	FuchsiaCity_WardensHouse w1 -> 3.7 FuchsiaCity warp=1 at 33,31 down
+23-koga	3.7	9	32	warp	FuchsiaCity w4 -> 11.3 FuchsiaCity_Gym warp=1 at 7,21 invisible walls use collision not graphics
+23-koga	11.3	2	16	trainer	FuchsiaCity_Gym o5 Nate local=6
+23-koga	11.3	12	16	trainer	FuchsiaCity_Gym o0 Kayden local=1
+23-koga	11.3	11	11	trainer	FuchsiaCity_Gym o2 Kirk local=3
+23-koga	11.3	13	4	trainer	FuchsiaCity_Gym o3 Edgar local=4
+23-koga	11.3	4	6	trainer	FuchsiaCity_Gym o4 Phil local=5
+23-koga	11.3	2	9	trainer	FuchsiaCity_Gym o1 Shawn local=2
+23-koga	11.3	7	13	trainer	FuchsiaCity_Gym o6 Koga local=7 Soul Badge enables Surf
+23-koga	11.3	7	21	warp	FuchsiaCity_Gym w1 -> 3.7 FuchsiaCity warp=4 at 9,32 down
+23-koga	3.7	9	32	fly	FuchsiaCity w4 -> 11.3 FuchsiaCity_Gym warp=1 at 7,21 menu action to Pallet 3.0; source landmark only
+24-cinnabar	3.0	11	19	surf	PalletTown e1 down -> 3.39 Route21_North axis=0..23 offset=0 enter water at southern shore then cross south edge
+24-cinnabar	3.39	7	27	xp	Route21_North o0 Ronald local=1
+24-cinnabar	3.39	16	26	xp	Route21_North o1 Wade local=2
+24-cinnabar	3.39	12	44	xp	Route21_North o2 Spencer local=3
+24-cinnabar	3.39	11	49	edge	Route21_North e1 down -> 3.40 Route21_South axis=0..23 offset=0 continue surfing
+24-cinnabar	3.40	11	8	xp	Route21_South o0 Claude local=1
+24-cinnabar	3.40	14	15	xp	Route21_South o1 Nolan local=2
+24-cinnabar	3.40	15	24	xp	Route21_South o2 Jack local=3
+24-cinnabar	3.40	10	29	xp	Route21_South o4 Roland local=5
+24-cinnabar	3.40	15	38	xp	Route21_South o3 Jerome local=4
+24-cinnabar	3.40	11	49	edge	Route21_South e1 down -> 3.8 CinnabarIsland axis=0..23 offset=0 land north of island
+25-mansion	3.8	8	3	warp	CinnabarIsland w0 -> 1.59 PokemonMansion_1F warp=1 at 8,33
+25-mansion	1.59	8	8	xp	PokemonMansion_1F o4 Johnson local=5
+25-mansion	1.59	5	5	conditional	PokemonMansion_1F b0 Statue toggle only if needed for stair; switches share state
+25-mansion	1.59	10	13	warp	PokemonMansion_1F w3 -> 1.60 PokemonMansion_2F warp=2 at 6,14 main stairs
+25-mansion	1.60	2	16	conditional	PokemonMansion_2F b0 Statue open northwest route only if blocked
+25-mansion	1.60	9	3	warp	PokemonMansion_2F w0 -> 1.61 PokemonMansion_3F warp=0 at 8,3 northwest staircase
+25-mansion	1.61	12	5	conditional	PokemonMansion_3F b1 Statue change switch state to open south path to ledge
+25-mansion	1.61	22	13	xp	PokemonMansion_3F o1 Braydon local=2
+25-mansion	1.61	19	18	warp	PokemonMansion_3F w4 -> 1.59 PokemonMansion_1F warp=8 at 20,22 jump south through wide left gap to 1F; not narrow right gap to 2F
+25-mansion	1.59	22	24	xp	PokemonMansion_1F o0 Ted local=1
+25-mansion	1.59	25	27	warp	PokemonMansion_1F w4 -> 1.62 PokemonMansion_B1F warp=0 at 34,29 basement
+25-mansion	1.62	20	25	xp	PokemonMansion_B1F o1 Lewis local=2
+25-mansion	1.62	24	29	conditional	PokemonMansion_B1F b1 Statue toggle to allow east passage north
+25-mansion	1.62	34	13	xp	PokemonMansion_B1F o2 Ivan local=3
+25-mansion	1.62	27	5	conditional	PokemonMansion_B1F b2 Statue toggle to allow west passage to key
+25-mansion	1.62	5	7	interact	PokemonMansion_B1F o5 ItemSecretKey local=6 hide=FLAG_HIDE_POKEMON_MANSION_B1F_SECRET_KEY require Secret Key
+25-mansion	1.62	27	5	conditional	PokemonMansion_B1F b2 Statue reopen route south if needed
+25-mansion	1.62	24	29	conditional	PokemonMansion_B1F b1 Statue restore entrance route if needed
+25-mansion	1.62	34	29	warp	PokemonMansion_B1F w0 -> 1.59 PokemonMansion_1F warp=4 at 25,27
+25-mansion	1.59	34	33	warp	PokemonMansion_1F w5 -> 3.8 CinnabarIsland warp=0 at 8,3 south via alternate east exit
+26-blaine	3.8	20	4	warp	CinnabarIsland w1 -> 12.0 CinnabarIsland_Gym warp=1 at 25,23 require Secret Key
+26-blaine	12.0	25	11	trainer	CinnabarIsland_Gym o0 Quinn local=1 defeat trainers to open doors instead of quiz skips
+26-blaine	12.0	25	4	trainer	CinnabarIsland_Gym o1 Erik local=2
+26-blaine	12.0	17	5	trainer	CinnabarIsland_Gym o2 Avery local=3
+26-blaine	12.0	16	11	trainer	CinnabarIsland_Gym o3 Ramon local=4
+26-blaine	12.0	16	18	trainer	CinnabarIsland_Gym o4 Derek local=5
+26-blaine	12.0	4	19	trainer	CinnabarIsland_Gym o5 Dusty local=6
+26-blaine	12.0	4	11	trainer	CinnabarIsland_Gym o6 Zac local=7
+26-blaine	12.0	5	4	trainer	CinnabarIsland_Gym o7 Blaine local=8 Volcano Badge
+26-blaine	12.0	25	23	warp	CinnabarIsland_Gym w1 -> 3.8 CinnabarIsland warp=1 at 20,4 down; decline Bill's Sevii trip outside
+26-blaine	3.8	20	4	fly	CinnabarIsland w1 -> 12.0 CinnabarIsland_Gym warp=1 at 25,23 menu action to Viridian 3.1 after declining; source landmark only
+27-giovanni	3.1	36	10	warp	ViridianCity w2 -> 5.1 ViridianCity_Gym warp=1 at 17,22 seven badges required
+27-giovanni	5.1	11	14	trainer	ViridianCity_Gym o2 Atsushi local=3 spinner maze; reason about forced motion through stop tiles
+27-giovanni	5.1	12	10	trainer	ViridianCity_Gym o1 Yuji local=2
+27-giovanni	5.1	10	10	trainer	ViridianCity_Gym o3 Jason local=4
+27-giovanni	5.1	2	21	trainer	ViridianCity_Gym o4 Cole local=5
+27-giovanni	5.1	3	11	trainer	ViridianCity_Gym o5 Kiyo local=6
+27-giovanni	5.1	6	8	trainer	ViridianCity_Gym o6 Samuel local=7
+27-giovanni	5.1	13	7	trainer	ViridianCity_Gym o8 Warren local=9
+27-giovanni	5.1	10	2	trainer	ViridianCity_Gym o0 Takashi local=1 approach so trainer moves off return lane
+27-giovanni	5.1	2	2	trainer	ViridianCity_Gym o7 Giovanni local=8 hide=FLAG_HIDE_VIRIDIAN_GIOVANNI Earth Badge; require all eight badges
+27-giovanni	5.1	17	22	warp	ViridianCity_Gym w1 -> 3.1 ViridianCity warp=2 at 36,10 down
+27-giovanni	3.1	0	21	edge	ViridianCity e2 left -> 3.41 Route22 axis=10..33 offset=10 west
+28-badge-checks	3.41	33	5	walk	Route22 c4 LateRivalTriggerMid VAR_MAP_SCENE_ROUTE22=3 late rival battle
+28-badge-checks	3.41	8	5	warp	Route22 w0 -> 28.0 Route22_NorthEntrance warp=2 at 7,10
+28-badge-checks	28.0	7	2	walk	Route22_NorthEntrance c0 BoulderBadgeGuardTrigger VAR_MAP_SCENE_ROUTE23=0 Boulder
+28-badge-checks	28.0	7	1	warp	Route22_NorthEntrance w0 -> 3.42 Route23 warp=2 at 8,153 up
+28-badge-checks	3.42	13	149	walk	Route23 c0 CascadeBadgeGuardTrigger VAR_MAP_SCENE_ROUTE23=1 Cascade
+28-badge-checks	3.42	7	140	walk	Route23 c1 ThunderBadgeGuardTrigger VAR_MAP_SCENE_ROUTE23=2 Thunder
+28-badge-checks	3.42	12	123	walk	Route23 c2 RainbowBadgeGuardTrigger VAR_MAP_SCENE_ROUTE23=3 Rainbow
+28-badge-checks	3.42	11	111	walk	Route23 c3 SoulBadgeGuardTrigger VAR_MAP_SCENE_ROUTE23=4 Soul; start Surf at reachable shoreline
+28-badge-checks	3.42	9	94	walk	Route23 c4 MarshBadgeGuardTrigger VAR_MAP_SCENE_ROUTE23=5 Marsh while surfing
+28-badge-checks	3.42	12	61	walk	Route23 c5 VolcanoBadgeGuardTrigger VAR_MAP_SCENE_ROUTE23=6 Volcano after landing
+28-badge-checks	3.42	5	35	walk	Route23 c12 EarthBadgeGuardTrigger VAR_MAP_SCENE_ROUTE23=7 Earth
+28-badge-checks	3.42	5	28	warp	Route23 w0 -> 1.39 VictoryRoad_1F warp=1 at 11,20 require legal Strength user before entry
+29-victory-road	1.39	7	18	push	VictoryRoad_1F o4 StrengthBoulder local=5 Strength boulder to switch below; solve using live collision
+29-victory-road	1.39	20	16	switch	VictoryRoad_1F c0 FloorSwitch VAR_MAP_SCENE_VICTORY_ROAD_1F=99 boulder target; require VAR_MAP_SCENE_VICTORY_ROAD_1F=100
+29-victory-road	1.39	14	6	xp	VictoryRoad_1F o1 Naomi local=2
+29-victory-road	1.39	5	2	xp	VictoryRoad_1F o0 Rolando local=1
+29-victory-road	1.39	3	2	warp	VictoryRoad_1F w0 -> 1.40 VictoryRoad_2F warp=0 at 1,9
+29-victory-road	1.40	6	17	push	VictoryRoad_2F o10 StrengthBoulder local=11 southwest boulder
+29-victory-road	1.40	2	19	switch	VictoryRoad_2F c0 FloorSwitch1 VAR_MAP_SCENE_VICTORY_ROAD_2F_BOULDER1=99 require VAR_MAP_SCENE_VICTORY_ROAD_2F_BOULDER1=100
+29-victory-road	1.40	20	11	xp	VictoryRoad_2F o1 Daisuke local=2
+29-victory-road	1.40	26	6	xp	VictoryRoad_2F o3 Vincent local=4
+29-victory-road	1.40	36	5	xp	VictoryRoad_2F o4 Gregory local=5
+29-victory-road	1.40	34	9	warp	VictoryRoad_2F w2 -> 1.41 VictoryRoad_3F warp=1 at 34,9 aim for 3F at 34,9; use reachable ladder not optional west dead end
+29-victory-road	1.41	32	5	push	VictoryRoad_3F o9 StrengthBoulder local=10 northern boulder west toward switch; if blocked also consider boulder at 19,15
+29-victory-road	1.41	7	7	switch	VictoryRoad_3F c0 FloorSwitch VAR_MAP_SCENE_VICTORY_ROAD_3F=99 require VAR_MAP_SCENE_VICTORY_ROAD_3F=100
+29-victory-road	1.41	21	5	xp	VictoryRoad_3F o1 Alexa local=2
+29-victory-road	1.41	10	17	xp	VictoryRoad_3F o2 Colby local=3
+29-victory-road	1.41	11	16	xp	VictoryRoad_3F o3 Caroline local=4
+29-victory-road	1.41	33	18	push	VictoryRoad_3F o7 StrengthBoulder local=8 hide=FLAG_HIDE_VICTORY_ROAD_3F_BOULDER right one from standing 32,18 into hole 34,18
+29-victory-road	1.41	34	18	warp	VictoryRoad_3F w4 -> 1.40 VictoryRoad_2F warp=8 at 34,19 follow boulder down hole
+29-victory-road	1.40	33	19	push	VictoryRoad_2F o11 StrengthBoulder local=12 hide=FLAG_HIDE_VICTORY_ROAD_2F_BOULDER dropped boulder left toward switch; watch actual position
+29-victory-road	1.40	14	19	switch	VictoryRoad_2F c1 FloorSwitch2 VAR_MAP_SCENE_VICTORY_ROAD_2F_BOULDER2=99 require VAR_MAP_SCENE_VICTORY_ROAD_2F_BOULDER2=100
+29-victory-road	1.40	36	17	warp	VictoryRoad_2F w4 -> 1.41 VictoryRoad_3F warp=3 at 39,17 southeastern ladder
+29-victory-road	1.41	37	10	warp	VictoryRoad_3F w2 -> 1.40 VictoryRoad_2F warp=3 at 38,9 east descent past pair; avoid optional double battle if solo
+29-victory-road	1.40	48	12	warp	VictoryRoad_2F w6 -> 3.42 Route23 warp=1 at 18,28 east exit
+29-victory-road	3.42	11	0	edge	Route23 e0 up -> 3.9 IndigoPlateau_Exterior axis=0..23 offset=0 approach League
+30-league	3.9	11	6	warp	IndigoPlateau_Exterior w0 -> 13.0 IndigoPlateau_PokemonCenter_1F warp=0 at 11,16
+30-league	13.0	4	1	warp	IndigoPlateau_PokemonCenter_1F w1 -> 1.75 PokemonLeague_LoreleisRoom warp=0 at 6,12 point of no return; check resources before proceeding
+30-league	1.75	6	5	trainer	PokemonLeague_LoreleisRoom o0 Lorelei local=1 Lorelei
+30-league	1.75	6	2	warp	PokemonLeague_LoreleisRoom w1 -> 1.76 PokemonLeague_BrunosRoom warp=0 at 6,12
+30-league	1.76	6	5	trainer	PokemonLeague_BrunosRoom o0 Bruno local=1 Bruno
+30-league	1.76	6	2	warp	PokemonLeague_BrunosRoom w1 -> 1.77 PokemonLeague_AgathasRoom warp=0 at 6,12
+30-league	1.77	6	5	trainer	PokemonLeague_AgathasRoom o0 Agatha local=1 Agatha
+30-league	1.77	6	2	warp	PokemonLeague_AgathasRoom w1 -> 1.78 PokemonLeague_LancesRoom warp=0 at 23,13
+30-league	1.78	6	8	trainer	PokemonLeague_LancesRoom o0 Lance local=1 Lance
+30-league	1.78	6	5	warp	PokemonLeague_LancesRoom w1 -> 1.79 PokemonLeague_ChampionsRoom warp=0 at 6,19 Champion event auto-starts
+30-league	1.79	6	8	auto	PokemonLeague_ChampionsRoom o0 0x0 local=1 wait for rival battle and post-win scenes; require FLAG_DEFEATED_CHAMP
+30-league	1.80	6	4	auto	PokemonLeague_HallOfFame o0 0x0 local=1 Hall of Fame; final stop

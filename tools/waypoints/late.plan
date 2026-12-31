@@ -1,0 +1,109 @@
+>24-cinnabar
+3.0 e1 surf enter water at southern shore then cross south edge
+3.39 o0 xp
+3.39 o1 xp
+3.39 o2 xp
+3.39 e1 edge continue surfing
+3.40 o0 xp
+3.40 o1 xp
+3.40 o2 xp
+3.40 o4 xp
+3.40 o3 xp
+3.40 e1 edge land north of island
+>25-mansion
+3.8 w0 warp
+1.59 o4 xp
+1.59 b0 conditional toggle only if needed for stair; switches share state
+1.59 w3 warp main stairs
+1.60 b0 conditional open northwest route only if blocked
+1.60 w0 warp northwest staircase
+1.61 b1 conditional change switch state to open south path to ledge
+1.61 o1 xp
+1.61 w4 warp jump south through wide left gap to 1F; not narrow right gap to 2F
+1.59 o0 xp
+1.59 w4 warp basement
+1.62 o1 xp
+1.62 b1 conditional toggle to allow east passage north
+1.62 o2 xp
+1.62 b2 conditional toggle to allow west passage to key
+1.62 o5 interact require Secret Key
+1.62 b2 conditional reopen route south if needed
+1.62 b1 conditional restore entrance route if needed
+1.62 w0 warp
+1.59 w5 warp south via alternate east exit
+>26-blaine
+3.8 w1 warp require Secret Key
+12.0 o0 trainer defeat trainers to open doors instead of quiz skips
+12.0 o1 trainer
+12.0 o2 trainer
+12.0 o3 trainer
+12.0 o4 trainer
+12.0 o5 trainer
+12.0 o6 trainer
+12.0 o7 trainer Volcano Badge
+12.0 w1 warp down; decline Bill's Sevii trip outside
+3.8 w1 fly menu action to Viridian 3.1 after declining; source landmark only
+>27-giovanni
+3.1 w2 warp seven badges required
+5.1 o2 trainer spinner maze; reason about forced motion through stop tiles
+5.1 o1 trainer
+5.1 o3 trainer
+5.1 o4 trainer
+5.1 o5 trainer
+5.1 o6 trainer
+5.1 o8 trainer
+5.1 o0 trainer approach so trainer moves off return lane
+5.1 o7 trainer Earth Badge; require all eight badges
+5.1 w1 warp down
+3.1 e2 edge west
+>28-badge-checks
+3.41 c4 walk late rival battle
+3.41 w0 warp
+28.0 c0 walk Boulder
+28.0 w0 warp up
+3.42 c0 walk Cascade
+3.42 c1 walk Thunder
+3.42 c2 walk Rainbow
+3.42 c3 walk Soul; start Surf at reachable shoreline
+3.42 c4 walk Marsh while surfing
+3.42 c5 walk Volcano after landing
+3.42 c12 walk Earth
+3.42 w0 warp require legal Strength user before entry
+>29-victory-road
+1.39 o4 push Strength boulder to switch below; solve using live collision
+1.39 c0 switch boulder target; require VAR_MAP_SCENE_VICTORY_ROAD_1F=100
+1.39 o1 xp
+1.39 o0 xp
+1.39 w0 warp
+1.40 o10 push southwest boulder
+1.40 c0 switch require VAR_MAP_SCENE_VICTORY_ROAD_2F_BOULDER1=100
+1.40 o1 xp
+1.40 o3 xp
+1.40 o4 xp
+1.40 w2 warp aim for 3F at 34,9; use reachable ladder not optional west dead end
+1.41 o9 push northern boulder west toward switch; if blocked also consider boulder at 19,15
+1.41 c0 switch require VAR_MAP_SCENE_VICTORY_ROAD_3F=100
+1.41 o1 xp
+1.41 o2 xp
+1.41 o3 xp
+1.41 o7 push right one from standing 32,18 into hole 34,18
+1.41 w4 warp follow boulder down hole
+1.40 o11 push dropped boulder left toward switch; watch actual position
+1.40 c1 switch require VAR_MAP_SCENE_VICTORY_ROAD_2F_BOULDER2=100
+1.40 w4 warp southeastern ladder
+1.41 w2 warp east descent past pair; avoid optional double battle if solo
+1.40 w6 warp east exit
+3.42 e0 edge approach League
+>30-league
+3.9 w0 warp
+13.0 w1 warp point of no return; check resources before proceeding
+1.75 o0 trainer Lorelei
+1.75 w1 warp
+1.76 o0 trainer Bruno
+1.76 w1 warp
+1.77 o0 trainer Agatha
+1.77 w1 warp
+1.78 o0 trainer Lance
+1.78 w1 warp Champion event auto-starts
+1.79 o0 auto wait for rival battle and post-win scenes; require FLAG_DEFEATED_CHAMP
+1.80 o0 auto Hall of Fame; final stop
