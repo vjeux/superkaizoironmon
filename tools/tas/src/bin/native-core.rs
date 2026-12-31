@@ -71,7 +71,13 @@ fn prepare(p: &Path, mode: &str) -> Result<()> {
     } else if fs::read_to_string(marker)? != REV {
         return Err("unexpected worktree marker".into());
     }
-    dma::prepare(p, matches!(mode, "dma" | "stream" | "pipeline" | "phase"))?;
+    dma::prepare(
+        p,
+        matches!(
+            mode,
+            "dma" | "stream" | "pipeline" | "phase" | "loops" | "wide" | "thread" | "turbo"
+        ),
+    )?;
     if matches!(mode, "headless" | "profile") {
         for file in ["src/arm/isa-thumb.c", "src/arm/isa-arm.c"] {
             save(p, file, &source(p, file)?)?;
@@ -162,16 +168,17 @@ fn compile(p: &Path, limit: usize, files: &[String], mode: &str) -> Result<()> {
         } else {
             translate::SLOW_ARM
         });
+        if thumb && matches!(mode, "thread" | "turbo") {
+            s.push_str(&translate::thread::threaded(&source(
+                p,
+                "include/mgba/internal/arm/emitter-thumb.h",
+            )?)?);
+        }
         let budget = if thumb { limit } else { limit.min(420) };
         if fast {
             s.push_str("\n#include <mgba/internal/gba/gba.h>\n");
             s.push_str(&translate::generate_mode(
-                &rows,
-                thumb,
-                budget,
-                true,
-                true,
-                mode == "phase",
+                &rows, thumb, budget, true, true, mode,
             )?);
         } else {
             s.push_str(&translate::generate(&rows, thumb, budget, true)?);
@@ -192,8 +199,9 @@ fn compile(p: &Path, limit: usize, files: &[String], mode: &str) -> Result<()> {
 fn main() -> Result<()> {
     let args = env::args().skip(1).collect::<Vec<_>>();
     match args.first().map(String::as_str) {
-        Some("aot" | "burst" | "bus" | "dma" | "stream" | "pipeline" | "phase") if args.len()>=4 => compile(Path::new(&args[1]), args[2].parse()?, &args[3..],&args[0]),
+        Some("aot" | "burst" | "bus" | "dma" | "stream" | "pipeline" | "phase" | "loops" | "wide" | "thread" | "turbo") if args.len()>=4 => compile(Path::new(&args[1]), args[2].parse()?, &args[3..],&args[0]),
         Some("headless" | "profile") if args.len()==2 => prepare(Path::new(&args[1]), &args[0]),
+        Some("coverage") if args.len()>1 => translate::coverage(&load(&args[1..])?),
         Some("top") if args.len()>1 => {
             let rows = load(&args[1..])?;
             let total: u64 = rows.iter().map(|x| x.0).sum();
@@ -212,6 +220,6 @@ fn main() -> Result<()> {
             }
             Ok(())
         }
-        _ => Err("native-core profile|headless MGBA_WORKTREE; aot|burst|bus|dma|stream|pipeline|phase MGBA_WORKTREE LIMIT PROFILE...; top PROFILE...".into()),
+        _ => Err("native-core profile|headless MGBA_WORKTREE; aot|burst|bus|dma|stream|pipeline|phase|loops|wide|thread|turbo MGBA_WORKTREE LIMIT PROFILE...; coverage|top PROFILE...".into()),
     }
 }

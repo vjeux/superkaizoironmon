@@ -84,10 +84,21 @@ fn fuse(out: &mut String, b: &BTreeMap<u32, u32>, pc: u32) -> Result<()> {
 }
 #[path = "burst.rs"]
 mod burst;
+#[path = "coverage.rs"]
+mod coverage;
+pub(super) fn coverage(rows: &[(u64, u32, u32)]) -> Result<()> {
+    coverage::report(rows)
+}
+#[path = "arm-loop.rs"]
+mod arm_loop;
 #[path = "phase.rs"]
 mod phase;
+#[path = "thread.rs"]
+pub(super) mod thread;
+#[path = "thumb-loop.rs"]
+mod thumb_loop;
 pub fn generate(rows: &[(u64, u32, u32)], thumb: bool, limit: usize, fold: bool) -> Result<String> {
-    generate_mode(rows, thumb, limit, fold, false, false)
+    generate_mode(rows, thumb, limit, fold, false, "aot")
 }
 pub fn generate_mode(
     rows: &[(u64, u32, u32)],
@@ -95,8 +106,17 @@ pub fn generate_mode(
     limit: usize,
     fold: bool,
     fast: bool,
-    phased: bool,
+    variant: &str,
 ) -> Result<String> {
+    let lower_thumb = thumb && variant == "turbo";
+    let variant = if variant == "turbo" {
+        "thread"
+    } else {
+        variant
+    };
+    let threaded = thumb && variant == "thread";
+    let variant = if variant == "thread" { "wide" } else { variant };
+    let phased = matches!(variant, "phase" | "loops" | "wide");
     let (stride, mode, table, load) = if thumb {
         (2, "Thumb", "_thumbTable", "LOAD_16")
     } else {
@@ -111,6 +131,11 @@ pub fn generate_mode(
     }
     let mut out = String::from("\n/* Local generated translation; not portable source. */\n");
     let mut pages_by_key = BTreeMap::new();
+    let loop_heads = if !thumb && matches!(variant, "loops" | "wide") {
+        arm_loop::emit(&mut out, &pages, variant == "wide")?
+    } else {
+        Default::default()
+    };
     for (page, block) in &pages {
         if block.len() < 3 {
             continue;
@@ -135,8 +160,13 @@ pub fn generate_mode(
                 out,
                 "p{pc:x}: if(cpu->cycles>=cpu->nextEvent)return; if(cpu->prefetch[0]!=0x{op:x}u)goto fallback;"
             )?;
+            if loop_heads.contains(&pc) {
+                writeln!(out, "if(loop_{pc:x}(cpu))return;")?;
+            }
             if fast && thumb {
-                burst::thumb(&mut out, block, pc)?;
+                if !lower_thumb || !thumb_loop::thumb(&mut out, block, pc)? {
+                    burst::thumb(&mut out, block, pc)?;
+                }
             } else if fast {
                 burst::arm(&mut out, block, pc)?;
             } else if !thumb {
@@ -179,7 +209,11 @@ pub fn generate_mode(
                 writeln!(out, "return;")?;
             }
         }
-        writeln!(out, "fallback: slow{mode}(cpu);}}")?;
+        if threaded {
+            thread::fallback(&mut out, block)?;
+        } else {
+            writeln!(out, "fallback: slow{mode}(cpu);}}")?;
+        }
         if fold && thumb {
             for (&pc, &op) in block {
                 if let Some(t) = next_pc(pc, op, true)
@@ -205,7 +239,13 @@ pub fn generate_mode(
         if let Some(helper) = wait.as_ref() {
             out.push_str(helper);
         }
-        burst::dispatch(&mut out, thumb, pages_by_key.into_keys(), wait.is_some())?;
+        burst::dispatch(
+            &mut out,
+            thumb,
+            pages_by_key.into_keys(),
+            wait.is_some(),
+            threaded,
+        )?;
         return Ok(out);
     }
     writeln!(

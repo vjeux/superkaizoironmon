@@ -5,7 +5,7 @@ use std::{collections::BTreeMap, fmt::Write};
 
 /// Specialize linear Thumb arithmetic, but keep the original ISA operations
 /// (including flags). No load/store, PC, mode, multiply, or callback here.
-fn thumb_cost(op: u32) -> Option<u32> {
+pub(super) fn thumb_cost(op: u32) -> Option<u32> {
     match op {
         0..=0x3fff => Some(1),
         0x4000..=0x43ff => match (op >> 6) & 15 {
@@ -78,6 +78,7 @@ pub(super) fn dispatch(
     thumb: bool,
     pages: impl Iterator<Item = u32>,
     phase: bool,
+    threaded: bool,
 ) -> Result<()> {
     let entry = if phase {
         "if(skimWaitPhase(cpu))return;"
@@ -92,6 +93,10 @@ pub(super) fn dispatch(
     for page in pages {
         writeln!(out, "case {page}: jit_{mode}_{page:x}(cpu);break;")?;
     }
+    if threaded {
+        out.push_str("default: threadThumb(cpu,NULL);break;}}}\n");
+        return Ok(());
+    }
     writeln!(
         out,
         "default: do{{slow{mode}(cpu);}}while(cpu->cycles<cpu->nextEvent && (((uint32_t)cpu->gprs[ARM_PC]-{len}u)>>9)==page); break;}}}}}}"
@@ -101,7 +106,7 @@ pub(super) fn dispatch(
 
 /// IWRAM arithmetic is independent of the cartridge prefetch. Specialize
 /// conditional operations too, retaining the ISA's exact S-bit definitions.
-fn arm_cost(op: u32) -> Option<u32> {
+pub(super) fn arm_cost(op: u32) -> Option<u32> {
     if op >> 28 == 15 || op & 0x0c000000 != 0 {
         return None;
     }

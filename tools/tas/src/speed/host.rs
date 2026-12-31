@@ -15,6 +15,9 @@ pub struct Samples {
 }
 
 fn family(name: &str) -> &str {
+    if name.starts_with("loop_") {
+        return "ARM whole loops";
+    }
     if name.starts_with("jit_Arm_") {
         return "ARM hot pages";
     }
