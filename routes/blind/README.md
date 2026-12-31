@@ -45,6 +45,19 @@ The next policy records battle messages after attacks, distinguishes a miss from
 
 Across the first six ledgers: **19,296 draws, 5,087 lab wins, 22 Boulder Badges, two Cascade Badges**, no blind win. All timeouts, unmodeled turns and other controller stops remain in the raw ledgers. Performance tests of historical runs are never new attempts.
 
+## First native batch
+
+[Batch 7](draws-007.tsv), SHA-256 `011521881a5782e778b1e6791255c1ed72a1209c6fb2958a7f9665b08bc8cbf1`, ran at `493f4fd` on the [headless engine](../../FAST.md). All [4,800 results](results-007.tsv) are in draw order. The 160-worker pool took 555.9 seconds including ZX generation after the first cartridge. Four draws had no legal starter and two lab menus had only Heal Bell or Slack Off left; neither move was used. 1,273 lab wins and four Boulder Badges. All four badge runs regenerated on **unmodified stock mGBA** with identical decisions and inputs: draws 57 (Mt Moon), 792 (lost in Misty's gym), 2979 and 4452 (Cerulean rival). The first seven ledgers total 24,096 draws, 6,360 lab wins, 26 Boulder and three Cascade Badges.
+
+[Draw 2979](snorlax.txt), order 213, seed `142304718709331`: Snorlax beat Misty after taking two Dragon Rages from Blastoise. The route cleared the S.S. Anne and caught a field partner. At the tree outside the Vermilion gym the route stopped: the bag macro had opened Teachy TV instead of the TM Case. The [original 305,221 frames](snorlax.route) are frozen. `skim menus` can show the visible bag selections during a passive stock replay. The repaired route locates the TM Case in the player's own Key Items, checks the selected disc and selects the second party slot without inspecting the partner.
+
+## The first Thunder Badge
+
+`finish-field` accepted only the two specific unfinished field stops above, checking the exact tape, cartridge digest, status, location, live lead, badge mask and party size. It replayed every existing button from boot before adding any input. No loss or completed fight was retried and neither continuation counts as a new draw.
+
+* [Snorlax continuation](snorlax-surge.txt) and [complete tape](snorlax-surge.route): the TM Case was first, not second. Snorlax stayed in the gym through all three trainers and Surge. Jirachi showed Counter; Bonemerang finished it. The team beat all six, checked badge mask `07` and left the gym. On the way to Rock Tunnel a Clefable hit hard with Take Down. At 30/158 HP against a newly sent Latios the controller spent a small heal; Brick Break ended the run at frame 340,025 after 48 trainer wins. This was a **loss**, not a checkpoint to improve.
+* [Milotic continuation](milotic-balls.txt) and [complete tape](milotic-balls.route): resumed the Route 6 walk after Teleport with only three balls remaining. All failed. The five-ball budget ended the attempt, not a faint.
+
 ## Replaying old controllers
 
 For the first pilot, check out `3d08183` to regenerate the old decisions, not the current strategy. For the two badge tapes use `03b5697`. Watching any of the old tapes requires no policy at all.

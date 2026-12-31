@@ -65,6 +65,8 @@ fn probe() -> Vec<u8> {
 
 const USAGE: &str = "skim commands:
   capture CORE ROM ROUTE REFERENCE_CHECKS OUTPUT_DIR [FRAMES]
+  menus ROM ROUTE FROM NEW_DIR       (passive stock-core UI diagnosis)
+  finish-field STOCK ROM OLD_PREFIX OUT_PREFIX (only the two pinned field stops)
   speed CORE ROM ROUTE OUT FRAMES_OR_all STRIDE  (0 = timing only)
   watch CORE ROM ROUTE [FIRST_FRAME SPEED]
   prove CORE ROM ROUTE OUT_PREFIX [REFERENCE_CHECKS]
@@ -184,6 +186,7 @@ fn run() -> Result<()> {
         ["capture", so, rom, route, checks, out, n] => {
             capture::capture(so, rom, route, checks, out, n.parse()?)
         }
+        ["menus", rom, route, from, out] => speed::menus(rom, route, from.parse()?, out),
         ["speed", so, rom, route, out, frames, stride] => {
             speed::run(so, rom, route, out, frames, stride)
         }
@@ -219,6 +222,7 @@ fn run() -> Result<()> {
             }
             Ok(())
         }
+        ["finish-field", clean, rom, old, out] => blind::finish_field(clean, rom, old, out),
         ["finish-lab", clean, rom, old, out] => blind::finish_lab(clean, rom, old, out),
         ["dialogue", rom, route, after] => dialogue::replay(rom, route, after.parse()?),
         ["blind", clean, rom, order, out] => blind::run(clean, rom, order, out),

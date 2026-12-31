@@ -2,6 +2,57 @@
 //! No decisions, future peeks or emulator restores in this path.
 use crate::{Result, new_file, start, tape};
 use std::{fmt::Write, fs, time::Instant};
+/// Inspect only public bag/menu cursor transitions and the requested final
+/// screen of a fixed tape. No game input generation or state restoration.
+pub fn menus(game: &str, route: &str, from: usize, out: &str) -> Result<()> {
+    let keys = tape::expand(&fs::read_to_string(route)?)?;
+    if from >= keys.len() {
+        return Err("past end".into());
+    }
+    let (mut c, _) = start("./core.so", game)?;
+    c.forward_only();
+    if std::path::Path::new(out).exists() {
+        return Err("need a fresh private diagnostic directory".into());
+    }
+    use std::os::unix::fs::DirBuilderExt;
+    fs::DirBuilder::new().mode(0o700).create(out)?;
+    let mut last = None;
+    let mut key = 0;
+    for (i, &k) in keys.iter().enumerate() {
+        c.frame(k);
+        if i + 1 < from {
+            continue;
+        }
+        let cb = c.read(0x30030f4, 4)?;
+        let start = c.read(0x20370f4, 1)?;
+        let bag = if cb == 0x8107f59 {
+            let pocket = c.read(0x203ad02, 2)?;
+            if pocket > 2 {
+                return Err("unknown bag pocket".into());
+            }
+            Some((
+                pocket,
+                c.read(0x203ad04 + 2 * pocket, 2)?,
+                c.read(0x203ad0a + 2 * pocket, 2)?,
+            ))
+        } else {
+            None
+        };
+        let prompt = (cb, start, bag);
+        if last != Some(prompt) {
+            println!("{} callback={cb:08x} start={start} bag={bag:?}", i + 1);
+            last = Some(prompt);
+        }
+        if k == 256 && key != k && bag.is_some() {
+            c.screenshot(std::path::Path::new(&format!("{out}/{}.png", i + 1)))?;
+        }
+        key = k;
+    }
+    if c.read(0x30030f4, 4)? == 0x80565c9 {
+        c.screenshot(std::path::Path::new(&format!("{out}/end.png")))?;
+    }
+    Ok(())
+}
 pub fn run(so: &str, game: &str, route: &str, out: &str, n: &str, stride: &str) -> Result<()> {
     let keys = tape::expand(&fs::read_to_string(route)?)?;
     let limit = if n == "all" { keys.len() } else { n.parse()? };

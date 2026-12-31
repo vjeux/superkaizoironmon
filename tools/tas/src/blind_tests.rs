@@ -88,6 +88,25 @@ fn visible_locks() {
     assert!(std::mem::size_of::<Notes>() <= 128);
 }
 #[test]
+fn field_tapes_are_append_only() {
+    for (before, after, n) in [
+        (
+            include_str!("../../../routes/blind/snorlax.route"),
+            include_str!("../../../routes/blind/snorlax-surge.route"),
+            340025,
+        ),
+        (
+            include_str!("../../../routes/blind/milotic-teleport.route"),
+            include_str!("../../../routes/blind/milotic-balls.route"),
+            326485,
+        ),
+    ] {
+        let keys = tape::expand(after).unwrap();
+        assert_eq!(keys.len(), n);
+        assert!(keys.starts_with(&tape::expand(before).unwrap()));
+    }
+}
+#[test]
 fn fourth_accounting() {
     let draws = include_str!("../../../routes/blind/draws-004.tsv");
     let out = include_str!("../../../routes/blind/results-004.tsv");
@@ -149,6 +168,18 @@ fn only_public_opponent_fields() {
             assert!(!permitted(addr, n, sb));
         }
     }
+    // The entire HM friend's record is forbidden, even during teaching.
+    for addr in 0x20242e8..0x202434c {
+        for n in [1, 2, 4] {
+            assert!(!permitted(addr, n, sb));
+        }
+    }
+    for addr in sb + 0x3b8..sb + 0x430 {
+        assert_eq!(permitted(addr, 2, sb), (addr - sb).is_multiple_of(4));
+        assert!(!permitted(addr, 4, sb));
+    }
+    assert!(!permitted(sb + 0x430, 2, sb));
+    assert!(!permitted(sb + 0x464, 2, sb));
 }
 #[test]
 fn disjoint_draws_and_complete_accounting() {
@@ -211,13 +242,16 @@ fn disjoint_draws_and_complete_accounting() {
     assert_eq!(fifth.lines().count(), 9600);
     let sixth = include_str!("../../../routes/blind/draws-006.tsv");
     assert_eq!(sixth.lines().count(), 640);
-    for (draws, results, badges, no_balls, stops) in [
+    let seventh = include_str!("../../../routes/blind/draws-007.tsv");
+    assert_eq!(seventh.lines().count(), 4800);
+    for (draws, results, badges, no_balls, stops, lab_wins) in [
         (
             fifth,
             include_str!("../../../routes/blind/results-005.tsv"),
             12,
             4,
             2,
+            2457,
         ),
         (
             sixth,
@@ -225,6 +259,15 @@ fn disjoint_draws_and_complete_accounting() {
             1,
             1,
             0,
+            178,
+        ),
+        (
+            seventh,
+            include_str!("../../../routes/blind/results-007.tsv"),
+            4,
+            4,
+            2,
+            1273,
         ),
     ] {
         assert_eq!(draws.lines().count(), results.lines().count());
@@ -255,16 +298,10 @@ fn disjoint_draws_and_complete_accounting() {
                 .count(),
             stops
         );
-        assert_eq!(
-            wins.iter().filter(|&&n| n != 0).count(),
-            if results.lines().count() == 9600 {
-                2457
-            } else {
-                178
-            }
-        );
+        assert_eq!(wins.iter().filter(|&&n| n != 0).count(), lab_wins);
     }
     for (src, frames) in [
+        (include_str!("../../../routes/blind/snorlax.route"), 305221),
         (include_str!("../../../routes/blind/milotic.route"), 290761),
         (
             include_str!("../../../routes/blind/milotic-teleport.route"),
@@ -273,7 +310,7 @@ fn disjoint_draws_and_complete_accounting() {
     ] {
         assert_eq!(tape::expand(src).unwrap().len(), frames);
     }
-    for data in [first, second, third, fourth, fifth, sixth] {
+    for data in [first, second, third, fourth, fifth, sixth, seventh] {
         for (i, l) in data.lines().enumerate() {
             let row = l.split('\t').collect::<Vec<_>>();
             assert_eq!(row.len(), 3);

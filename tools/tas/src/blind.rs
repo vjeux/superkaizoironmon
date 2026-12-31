@@ -23,7 +23,9 @@ pub(crate) fn permitted(a: u32, n: usize, sb: u32) -> bool {
         return true;
     }
     if (0x202552c..0x20255ac).contains(&sb) && a >= sb {
-        if n == 2 && (0x310..0x3b8).contains(&(a - sb)) && (a - sb - 0x310).is_multiple_of(4) {
+        // Only item identifiers in the public Items and Key Items lists.
+        // Quantity words and the party data of the HM friend stay private.
+        if n == 2 && (0x310..0x430).contains(&(a - sb)) && (a - sb - 0x310).is_multiple_of(4) {
             return true;
         }
         match (a - sb, n) {
@@ -33,7 +35,17 @@ pub(crate) fn permitted(a: u32, n: usize, sb: u32) -> bool {
     }
     if matches!(
         (a, n),
-        (0x203ad02 | 0x203ad04 | 0x203ad0a, 2) | (0x203b0a9, 1)
+        (
+            0x203ad02
+                | 0x203ad04
+                | 0x203ad0a
+                | 0x203ad06
+                | 0x203ad0c
+                | 0x203ad30
+                | 0x203b114
+                | 0x203b116,
+            2
+        ) | (0x203b0a9, 1)
     ) {
         return true;
     }
@@ -134,6 +146,10 @@ impl Play {
     pub(crate) fn fixed(&mut self, path: &str) -> Result<()> {
         for line in path.lines() {
             for t in line.split('#').next().unwrap().split_whitespace() {
+                if t == "teach-cut" {
+                    self.teach_cut()?;
+                    continue;
+                }
                 if t == "decide-pivot" {
                     if self.blind_mut().look_for_runner {
                         if self.blind_mut().pivoted {
@@ -331,6 +347,96 @@ impl Play {
         }
         self.r(0x2023c08, 1).min(self.r(0x2023c09, 1)) < 2
     }
+}
+/// Two observed field stops (not losses). Replay the unmodified controller
+/// tape, not a savestate. No user-provided continuation, seed ranking, alternate
+/// inputs or access to party data from the field partner.
+pub fn finish_field(clean: &str, game: &str, old: &str, out: &str) -> Result<()> {
+    let cart = fs::read(clean)?;
+    if digest(&cart) != STOCK {
+        return Err("not stock".into());
+    }
+    let tape = fs::read_to_string(format!("{old}.route"))?;
+    let status = fs::read_to_string(format!("{old}.result"))?;
+    let (tree, rom, n) = match (digest(tape.as_bytes()).as_str(), status.as_str()) {
+        (
+            "2bdff248e37bc513431bf0d6015d3061a043b993bb3a192cab21d16bacf360c3",
+            "frames=305221 wins=42 status=v14,25: no path from (19, 23) to g(14, 26), tile (0, 3, 0)",
+        ) => (
+            true,
+            "4cc6d128a6b1f4b8ac7e43267b347785b64247533847107665ff672eb1c7d1ce",
+            305221,
+        ),
+        (
+            "ff88572ec725711e4be58b0fb7c5823d98df812210baa8e4274d3015df2171de",
+            "frames=323764 wins=42 status=helper: not an eligible wild encounter",
+        ) => (
+            false,
+            "83b904cdd765674043a2e460b823c04ed478703f6b80f49d32f3ebe2a750eaad",
+            323764,
+        ),
+        _ => return Err("not an unfinished field tape".into()),
+    };
+    let inputs = crate::tape::expand(&tape)?;
+    let (mut c, header) = start("./core.so", game)?;
+    if inputs.len() != n || header.split_whitespace().nth(1) != Some(rom) {
+        return Err("field prefix mismatch".into());
+    }
+    c.forward_only();
+    new_file(format!("{out}.start"), digest(tape.as_bytes()).as_bytes())?;
+    for &key in &inputs {
+        c.frame(key)
+    }
+    let mut p = Play {
+        c,
+        inputs,
+        cart,
+        straight: Some(Policy {
+            blind: Some(Blind {
+                wins: 42,
+                ..Blind::default()
+            }),
+            ..Policy::default()
+        }),
+    };
+    if p.locked()
+        || p.r(0x20242da, 2) == 0
+        || p.r(p.sb() + 0xfe4, 1) != 3
+        || p.r(0x2024029, 1) != 1 + u32::from(tree)
+        || if tree {
+            p.map() != 3005 || p.pos() != (19, 23)
+        } else {
+            p.map() != 3024
+        }
+    {
+        return Err("not a live two-badge field stop".into());
+    }
+    let (_, route) = include_str!("../../../routes/blind/erika.inputs")
+        .split_once("teach-cut\n")
+        .ok_or("missing Cut segment")?;
+    println!("immutable prefix {n} frames; continuing in the field");
+    let result = (|| -> Result<()> {
+        if !tree {
+            p.helper_remaining(2)?;
+            p.fixed("s v15,6 heal")?;
+        }
+        p.teach_cut()?;
+        p.fixed(route)
+    })();
+    let status = match result {
+        Ok(()) => "stage complete".to_owned(),
+        Err(e) => e.to_string(),
+    };
+    let wins = p.blind_mut().wins;
+    let line = format!("frames={} wins={wins} status={status}", p.inputs.len());
+    let encoded = crate::tape::encode(&p.inputs);
+    if !crate::tape::expand(&encoded)?.starts_with(&crate::tape::expand(&tape)?) {
+        return Err("changed prefix".into());
+    }
+    new_file(format!("{out}.route"), encoded.as_bytes())?;
+    new_file(format!("{out}.result"), line.as_bytes())?;
+    println!("{line}");
+    Ok(())
 }
 pub fn finish_lab(clean: &str, game: &str, old: &str, out: &str) -> Result<()> {
     let result = fs::read_to_string(format!("{old}.result"))?;

@@ -6,30 +6,30 @@ impl Play {
         if self.map() != 3024 || self.r(0x2024029, 1) != 1 || self.pos() != (14, 29) {
             return Err("expect solo lead at Route 6 grass".into());
         }
-        for _ in 0..1600 {
-            if self.control() == 0x802e44d && self.r(0x2022b4c, 4) & 8 == 0 {
-                break;
-            }
-            let (_, y) = self.pos();
-            if self.cb() == 0x80565c9 && self.r(0x3000f9c, 1) == 0 {
-                self.frames(
-                    if y >= 33 {
-                        16
-                    } else if y <= 29 {
-                        32
-                    } else {
-                        match self.r(0x2036e50, 1) & 15 {
-                            2 => 16,
-                            _ => 32,
-                        }
-                    },
-                    1,
-                )
-            } else {
-                self.mash(1, 2)
-            }
+        self.helper_remaining(0)
+    }
+    pub(crate) fn helper_remaining(&mut self, spent: u32) -> Result<()> {
+        if self.map() != 3024 || self.r(0x2024029, 1) != 1 || spent >= 5 {
+            return Err("bad Route 6 party or ball budget".into());
         }
-        for i in 0..5 {
+        for i in spent..5 {
+            // A fleeing wild Pokemon isn't a catch. Resume the same walk,
+            // without refunding any balls or checking another route.
+            for _ in 0..1600 {
+                if self.control() == 0x802e44d {
+                    break;
+                }
+                if self.r(0x20242da, 2) == 0 {
+                    return Err("lead fainted in capture".into());
+                }
+                let (_, y) = self.pos();
+                if self.cb() == 0x80565c9 && self.r(0x3000f9c, 1) == 0 {
+                    let up = y >= 33 || y > 29 && self.r(0x2036e50, 1) & 15 == 2;
+                    self.frames(if up { 16 } else { 32 }, 1);
+                } else {
+                    self.mash(1, 2)
+                }
+            }
             if self.control() != 0x802e44d
                 || self.r(0x2022b4c, 4) & 8 != 0
                 || self.r(0x2023c66, 1) > self.r(0x20242d8, 1) + 4
@@ -40,7 +40,21 @@ impl Play {
             self.cursor(0x2023ff8, 1)?;
             self.tap(256);
             self.frames(0, 89);
-            if i == 0 {
+            if self.is_blind() {
+                for _ in 0..2 {
+                    if self.cb() != 0x8107f59 {
+                        return Err("expected battle bag for capture".into());
+                    }
+                    if self.r(0x203ad02, 2) == 2 {
+                        break;
+                    }
+                    self.tap(128);
+                    self.frames(0, 35);
+                }
+                if self.r(0x203ad02, 2) != 2 {
+                    return Err("capture pocket not open".into());
+                }
+            } else if i == 0 {
                 self.tap(128);
                 self.frames(0, 35);
                 self.tap(128);
@@ -65,6 +79,82 @@ impl Play {
             }
         }
         Err("five starter balls spent".into())
+    }
+    pub(crate) fn teach_cut(&mut self) -> Result<()> {
+        // The key-item order depends on what was picked up. Never blindly
+        // confirm an item, and never send the runner to the forget screen.
+        if !self.is_blind() || self.map() != 3005 || self.r(0x2024029, 1) != 2 || self.locked() {
+            return Err("Cut requires partner in Vermilion".into());
+        }
+        self.fixed("Start -:55")?;
+        for _ in 0..7 {
+            let row = self.r(0x20370f4, 1);
+            if row == 2 {
+                break;
+            }
+            self.fixed(if row < 2 { "Down -:6" } else { "Up -:6" })?;
+        }
+        if self.r(0x20370f4, 1) != 2 {
+            return Err("bag cursor".into());
+        }
+        self.fixed("A -:120")?;
+        if self.cb() != 0x8107f59 {
+            return Err("bag did not open".into());
+        }
+        match self.r(0x203ad02, 2) {
+            2 => self.fixed("Left -:38")?,
+            0 => self.fixed("Right -:38")?,
+            1 => (),
+            _ => return Err("unexpected bag pocket".into()),
+        }
+        if self.r(0x203ad02, 2) != 1 {
+            return Err("key items not open".into());
+        }
+        let index = (0..30)
+            .find(|&i| self.r(self.sb() + 0x3b8 + i * 4, 2) == 364)
+            .ok_or("missing TM case")?;
+        for _ in 0..30 {
+            let current = self.r(0x203ad06, 2) + self.r(0x203ad0c, 2);
+            if current == index {
+                break;
+            }
+            self.fixed(if current < index {
+                "Down -:6"
+            } else {
+                "Up -:6"
+            })?;
+        }
+        if self.r(0x203ad06, 2) + self.r(0x203ad0c, 2) != index {
+            return Err("TM case cursor".into());
+        }
+        self.fixed("A -:30")?;
+        if self.r(0x203ad30, 2) != 364 {
+            return Err("wrong key item selected".into());
+        }
+        self.fixed("A -:125")?;
+        if self.cb() != 0x81318dd || self.r(0x203b114, 2) + self.r(0x203b116, 2) != 0 {
+            return Err("expected first disc in TM case".into());
+        }
+        self.fixed("A -:38")?;
+        if self.r(0x203ad30, 2) != 339 {
+            return Err("first disc is not HM01".into());
+        }
+        self.fixed("A -:155")?;
+        if self.cb() != 0x811ec19 {
+            return Err("no HM party selection".into());
+        }
+        if self.r(0x203b0a9, 1) == 0 {
+            self.fixed("Right -:15")?;
+        }
+        if self.r(0x203b0a9, 1) != 1 {
+            return Err("field partner not selected".into());
+        }
+        println!("cut\t{}\tHM01 to field partner", self.inputs.len());
+        self.fixed("A -:35 *A:390 *B:310")?;
+        if self.cb() != 0x80565c9 {
+            return Err("did not return from teaching Cut".into());
+        }
+        Ok(())
     }
     pub(crate) fn switches(&mut self) -> Result<()> {
         if self.map() != 9006 {
