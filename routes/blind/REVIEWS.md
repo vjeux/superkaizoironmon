@@ -53,6 +53,12 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 27. **Nincada — lab loss.** [Tape](coach-27.route) · [choices](coach-27.txt) · [review](what-if-27.tsv). Suicune used Magical Leaf before Nincada could attack. There was no priority or protective move. Neither top line produced a modeled clear in the limited search. Price Smog poison and Speed Boost for longer races. Neither can prevent a knockout before acting on turn one.
 
+28. **Kirlia — lab loss.** [Tape](coach-28.route) · [choices](coach-28.txt) · [review](what-if-28.tsv). Sunflora used Crunch before Kirlia could execute Karate Chop. No positive-priority attack was offered. Retain the immediate neutral attack. SolarBeam would charge into resistance, and Horn Drill cannot hit a higher-level target.
+
+29. **Sneasel — lab loss.** [Tape](coach-29.route) · [choices](coach-29.txt) · [review](what-if-29.tsv). Sky Uppercut connected super effectively and failed to finish Pupitar. Flame Wheel knocked out Sneasel. Sturdy in this generation is not a full-HP survival effect. Keep the immediate hit. Fissure fails on a higher-level foe, and neither status alternative stops a reply.
+
+30. **Dunsparce — lab loss.** [Tape](coach-30.route) · [choices](coach-30.txt) · [review](what-if-30.tsv). Sandslash moved first and took 18 of 19 HP. Swift dealt eight columns. Gust landed before the second attack. Keep Swift as a reliable hit but price the chance Rock Tomb gives to move first next turn. Apply known stage caps and recompute speed in hypothetical replies.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.

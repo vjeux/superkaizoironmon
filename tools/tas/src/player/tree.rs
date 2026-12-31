@@ -91,6 +91,7 @@ struct Position {
     frozen: bool,
     weak: u8,
     smoke: u8,
+    slower: u8,
     drop: [u8; 2],
     def_drop: [u8; 2],
     poison: bool,
@@ -193,6 +194,7 @@ fn supported(m: &Move) -> bool {
             117 | 173 | 255 | 264 | 283 | 329 | 12 | 32 | 90 | 206 | 353
         ))
         || sleep(m.id)
+        || matches!(m.id, 81 | 178 | 184)
         || matches!(
             m.id,
             28 | 108
@@ -309,6 +311,34 @@ fn stomp_needs_tempo_water_pulse_does_not() {
     assert_eq!(secondary_odds(352, 0, 0, false), (0, 20));
     assert_eq!(secondary_odds(352, 0, 20, false), (0, 0));
     assert_eq!(secondary_odds(352, 0, 19, true), (0, 0));
+}
+fn slow_after_hit(id: usize, ability: u8, bonus: bool, coin: u32) -> u8 {
+    if matches!(ability, 29 | 73) {
+        return 0;
+    }
+    match id {
+        81 => 1,
+        178 | 184 => 2,
+        196 | 317 | 341 if ability != 19 => 1,
+        61 | 132 | 145 if ability != 19 && coin < if bonus { 20 } else { 10 } => 1,
+        _ => 0,
+    }
+}
+fn slowed(speed: u32, base: i8, drops: u8) -> u32 {
+    let mut root = Stages::default();
+    root.0[2] = base;
+    let mut next = root;
+    next.0[2] = (base - drops as i8).max(-6);
+    next.scale(root, 2, speed)
+}
+#[test]
+fn slower_replies_after_rock_tomb() {
+    assert_eq!(slow_after_hit(317, 0, false, 99), 1);
+    assert_eq!(slow_after_hit(317, 19, false, 0), 0);
+    assert_eq!(slow_after_hit(178, 0, false, 0), 2);
+    assert_eq!(slowed(18, 0, 1), 12);
+    assert_eq!(slowed(24, 2, 2), 12);
+    assert_eq!(slowed(3, -6, 1), 3);
 }
 fn poison_chance(id: usize, ability: u8) -> u32 {
     let n = match id {
@@ -486,6 +516,8 @@ fn observation(p: Position, w: World, max: u32) -> u64 {
     ] {
         key = key * 8 + u64::from(x)
     }
+    // 109 HP combinations × 2^8 × 8^9 × 13^6 fits a u64.
+    key = key * 13 + u64::from(p.slower);
     for stage in p.stages.0 {
         key = key * 13 + (stage + 6) as u64;
     }
@@ -656,6 +688,17 @@ impl Tree<'_> {
         p.hp = p.hp.saturating_sub(hit.max(1));
     }
     fn apply(&self, p: &mut Position, mut w: World, r: Draw, t: usize, a: usize) {
+        let changed = p.slower != 0
+            || p.stages.0[2] != self.ctx.stages.0[2]
+            || p.cured && self.ctx.paralyzed
+            || p.paralyzed != self.ctx.foe_paralyzed;
+        if changed || p.paralyzed && self.ctx.seen_faster.is_none() {
+            let speed = p.stages.scale(self.ctx.stages, 2, self.v.mine.stats[3])
+                * if p.cured && self.ctx.paralyzed { 4 } else { 1 };
+            let theirs = slowed(w.foe.stats[3], self.ctx.speed_stage, p.slower)
+                / if p.paralyzed { 4 } else { 1 };
+            w.faster = speed > theirs || speed == theirs && r.at(t, 47).is_multiple_of(2);
+        }
         if let Some(set) = w.moves {
             let at = if self.ctx.smart {
                 let turn = smart::Turn {
@@ -692,21 +735,7 @@ impl Tree<'_> {
             self.reply(p, w, r, t)
         } else {
             let m = &self.v.moves[a];
-            let changed = p.stages.0[2] != self.ctx.stages.0[2]
-                || p.cured && self.ctx.paralyzed
-                || p.paralyzed != self.ctx.foe_paralyzed;
-            let faster = if changed || p.paralyzed && self.ctx.seen_faster.is_none() {
-                let speed = p.stages.scale(self.ctx.stages, 2, self.v.mine.stats[3])
-                    * if p.cured && self.ctx.paralyzed { 4 } else { 1 };
-                let theirs = if p.paralyzed {
-                    w.foe.stats[3] / 4
-                } else {
-                    w.foe.stats[3]
-                };
-                speed > theirs || speed == theirs && r.at(t, 47).is_multiple_of(2)
-            } else {
-                w.faster
-            };
+            let faster = w.faster;
             let first =
                 m.priority > w.selected.priority || m.priority == w.selected.priority && faster;
             let release = p.charged > 0;
@@ -751,6 +780,10 @@ impl Tree<'_> {
                             lost,
                             w.foe.types,
                         ));
+                    }
+                    81 | 178 | 184 => {
+                        p.slower = (p.slower + slow_after_hit(m.id, w.foe.ability, false, 0))
+                            .min((6 + self.ctx.speed_stage) as u8);
                     }
                     28 | 108 | 134 | 148 => p.smoke = (p.smoke + 1).min(6),
                     48 | 109 => p.confused = true,
@@ -890,6 +923,14 @@ impl Tree<'_> {
                         let dealt = d.min(p.enemy);
                         p.enemy -= dealt;
                         if dealt > 0 {
+                            p.slower = (p.slower
+                                + slow_after_hit(
+                                    m.id,
+                                    target.ability,
+                                    me.ability == 32,
+                                    r.at(t, 54) % 100,
+                                ))
+                            .min((6 + self.ctx.speed_stage) as u8);
                             if matches!(m.id, 123 | 124 | 188)
                                 && !p.poison
                                 && !p.asleep
