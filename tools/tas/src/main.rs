@@ -1,3 +1,4 @@
+mod audit;
 mod battle;
 mod core;
 mod movie;
@@ -60,10 +61,16 @@ fn run() -> Result<()> {
             if !child.wait()?.success(){return Err("fresh-process replay failed".into())}
             new_file(out,text.as_bytes())?;
         },
+        ["audit",so,rom,movie,out]=>{
+            let (mut c,h)=start(so,rom)?;
+            let mut audit=audit::Audit::default();let n=movie::replay(&mut c,&h,&fs::read_to_string(movie)?,Some(&mut audit))?;
+            let report=audit.finish()?;new_file(out,report.as_bytes())?;
+            println!("{n} frames {}",report.lines().last().unwrap());
+        },
         ["replay",so,rom,movie]=>{
             let (mut c,h)=start(so,rom)?;
             let src=if *movie=="-"{std::io::read_to_string(std::io::stdin())?}else{fs::read_to_string(movie)?};
-            let n=movie::replay(&mut c,&h,&src)?;
+            let n=movie::replay(&mut c,&h,&src,None)?;
             println!("verified inputs: {n} frames from power-on, WRAM {}",c.fingerprint());
         },
         _=>return Err("usage: skim probe OUT.gba | build CORE.so ROM.gba ROUTE OUT.movie | replay CORE.so ROM.gba MOVIE".into())

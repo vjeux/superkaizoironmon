@@ -89,6 +89,67 @@ impl Play {
         Ok(())
     }
     fn token(&mut self, t: &str) -> Result<()> {
+        if t == "heal" {
+            for op in ["t7,3", "yes", "g7,8", "Down:12", "-:120", "done"] {
+                self.token(op)?;
+            }
+            if self.r(0x20242da, 2) != self.r(0x20242dc, 2) || self.r(0x20242d4, 4) != 0 {
+                return Err("center did not heal".into());
+            }
+            return Ok(());
+        }
+        if t == "items" {
+            for (name, offset, count) in [
+                ("items", 0x310, 42),
+                ("key", 0x3b8, 30),
+                ("balls", 0x430, 13),
+                ("machines", 0x464, 58),
+                ("berries", 0x54c, 43),
+            ] {
+                print!("{name}:");
+                for i in 0..count {
+                    let id = self.r(self.sb() + offset + i * 4, 2);
+                    if id != 0 {
+                        print!(" {id}")
+                    }
+                }
+                println!();
+            }
+            return Ok(());
+        }
+        if let Some(id) = t.strip_prefix("flag:") {
+            let id = u32::from_str_radix(id, 16)?;
+            let val = self.r(self.sb() + 0xee0 + id / 8, 1) >> (id % 8) & 1;
+            println!("flag {id:x}={val}");
+            return Ok(());
+        }
+        if let Some(id) = t.strip_prefix("var:") {
+            let id = u32::from_str_radix(id, 16)?;
+            let val = self.r(self.sb() + 0x1000 + (id - 0x4000) * 2, 2);
+            println!("var {id:x}={val}");
+            return Ok(());
+        }
+        if let Some(map) = t.strip_prefix("map:") {
+            let (g, n) = map.split_once('.').ok_or("bad map id")?;
+            if self.map() != g.parse::<u32>()? * 1000 + n.parse::<u32>()? {
+                return Err(format!("expected map {map}").into());
+            }
+            return Ok(());
+        }
+        if let Some(id) = t.strip_prefix("badge:") {
+            let b = u32::from_str_radix(id, 16)?;
+            if self.r(self.sb() + 0xfe4, 1) != b {
+                return Err("badge mask mismatch".into());
+            }
+            return Ok(());
+        }
+        if let Some(id) = t.strip_prefix("need:") {
+            let f = u32::from_str_radix(id, 16)?;
+            if self.r(self.sb() + 0xee0 + f / 8, 1) >> (f % 8) & 1 == 0 {
+                return Err(format!("missing flag {id}").into());
+            }
+            return Ok(());
+        }
         if let Some(n) = t.strip_prefix("starter:") {
             return self.starter(n.parse()?);
         }
@@ -138,8 +199,16 @@ pub fn drive(rom: &str, from: &str, out: &str, steps: &[&str]) -> Result<()> {
         cart: fs::read(rom)?,
     };
     if let Some(prefix) = from.strip_prefix('+') {
+        let (prefix, limit) = if let Some((file, n)) = prefix.split_once(':') {
+            (file, n.parse::<usize>()?)
+        } else {
+            (prefix, usize::MAX)
+        };
         let raw = fs::read(format!("{prefix}.keys"))?;
-        for x in raw.chunks_exact(2) {
+        if limit != usize::MAX && limit > raw.len() / 2 {
+            return Err("prefix is too short".into());
+        }
+        for x in raw.chunks_exact(2).take(limit) {
             p.frames(u16::from_le_bytes([x[0], x[1]]), 1)
         }
     } else if from != "-" {
@@ -159,7 +228,23 @@ pub fn drive(rom: &str, from: &str, out: &str, steps: &[&str]) -> Result<()> {
     }
     let prev = p.inputs.len();
     let mut failure = None;
-    for t in steps {
+    let mut expanded = Vec::new();
+    for &step in steps {
+        if let Some(file) = step.strip_prefix("path:") {
+            for line in fs::read_to_string(file)?.lines() {
+                expanded.extend(
+                    line.split('#')
+                        .next()
+                        .unwrap()
+                        .split_whitespace()
+                        .map(str::to_string),
+                );
+            }
+        } else {
+            expanded.push(step.to_string())
+        }
+    }
+    for t in &expanded {
         if let Err(e) = p.token(t) {
             failure = Some(format!("stopped at {t}: {e}"));
             break;

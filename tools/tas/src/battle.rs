@@ -92,7 +92,7 @@ impl Play {
             if dmg == 0 {
                 continue;
             }
-            let score = dmg.min(self.hp(true) * 2) * 100 + pp * 2 + u32::from(!m.contact) * 10;
+            let score = dmg.min(self.hp(true)) * 100 + pp * 2 + u32::from(!m.contact) * 10;
             ranking.push((std::cmp::Reverse(score), j, m.name));
         }
         ranking.sort();
@@ -107,8 +107,8 @@ impl Play {
         let mut best = None;
         let mut tries = 0;
         let foe_id = self.r(MON + 88, 2);
-        // Stop a trial at damage resolution rather than simulating the entire faint / level-up.
-        // The outer loop finishes every committed turn and catches delayed losses.
+        // Follow counterattacks through to the next decision. Against a KO, stop
+        // immediately to avoid re-running the opponent change and level-up text.
         'moves: for (_, slot, label) in &ranking {
             self.c.restore(&start)?;
             self.inputs.truncate(n);
@@ -123,8 +123,8 @@ impl Play {
                 self.frames(0, delay);
                 self.tap(A);
                 tries += 1;
-                for _ in 0..850 {
-                    if self.hp(true) < opp
+                for _ in 0..1250 {
+                    if self.hp(true) == 0
                         || self.hp(false) == 0
                         || self.cb() != BATTLE
                         || ACTION.contains(&self.control())
@@ -139,8 +139,10 @@ impl Play {
                 }
                 let dealt = opp - self.hp(true);
                 let lost = h.saturating_sub(self.hp(false));
-                let status = self.r(MON + 76, 4) != old_status;
-                let quality = dealt * 1000 / opp + 500 * u32::from(dealt == opp);
+                let status = self.r(MON + 76, 4) != old_status || self.r(MON + 80, 4) & 7 != 0;
+                let quality = dealt * 1000 / opp
+                    + 800 * u32::from(dealt == opp)
+                    + 200 * u32::from(self.r(MON + 88 + 76, 4) & 32 != 0);
                 let score =
                     quality as i32 - (lost * 1250 / h.max(1)) as i32 - 500 * i32::from(status);
                 if best.as_ref().is_none_or(|(s, _, _, _, _, _)| score > *s) {
@@ -171,10 +173,12 @@ impl Play {
         if self.hp(true) != opp - dealt {
             return Err("turn replay diverged".into());
         }
-        println!(
-            "{n} vs #{foe_id} L{} {label} wait={delay} damage={dealt}/{opp} lost={lost}/{h} trials={tries}",
-            enemy.level
-        );
+        if std::env::var_os("SKIM_TRACE").is_some() {
+            println!(
+                "{n} vs #{foe_id} L{} {label} wait={delay} damage={dealt}/{opp} lost={lost}/{h} trials={tries}",
+                enemy.level
+            );
+        }
         Ok(())
     }
     pub fn battle(&mut self, limit: usize) -> Result<()> {

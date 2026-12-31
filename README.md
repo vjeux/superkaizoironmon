@@ -2,9 +2,18 @@
 
 **In progress. This is not a completed run.** The target is a single uninterrupted US FireRed 1.1 replay from blank save through the Champion and Hall of Fame, with the [Super Kaizo](https://github.com/PyroMikeGit/SuperKaizoIronMON/tree/9b547782744e7b8bde5cf7051ae07caa41c95667) gameplay restrictions, including [inherited rules](https://gist.github.com/valiant-code/adb18d248fa0fae7da6b639e2ee8f9c1). This is intentionally **not** a blind competitive attempt. We select the seed, inspect data, branch from emulator states while authoring and manipulate luck by delaying inputs. The published movie format contains only buttons, durations, identities and read-only desync checks. No save files, cheats or memory writes during playback. A replay matching its checkpoints does not by itself certify the rules or prove a win.
 
-## Replay the first segment
+## Replay progress
 
-`routes/parcel.route` is the first 21,084 frames, from power-on through talking to Mom, setting Fast/Off/Set, picking the middle ball, beating the lab rival, learning Crabhammer, collecting Oak's Parcel and returning to Pallet. It ends outside the lab after speaking with Oak. `routes/parcel.movie` was replayed in a separate process. Rebuild on your system with `target/release/skim build BUILD/mgba_libretro.so PRIVATE/run/game.gba routes/parcel.route PRIVATE/parcel.movie`. The expected final work-RAM SHA-256 is `d0c27c94a67ad93ca12d97e611950eb13cd225aaa1d741f8c6d41a8eb8379579`. This checks state agreement, not completion. `opening.route` is an earlier cross-seed timing experiment and is not the selected run.
+`routes/parcel.route` is the first 21,684 frames. It sets Fast/Off/Set, talks to Mom, picks the middle ball, wins the lab battle, learns Crabhammer and delivers the parcel. Lapras's Poké Doll is removed in the lab before leaving. The older exploratory opening at a0e5f72 left this inert item attached and is superseded. Expected final work-RAM SHA-256: `54fd517a2208420dce238bedc4a76e3793050801c3fce24f111b9cdd10cf3652`. `opening.route` is a cross-seed timing experiment, not the selected run.
+
+`routes/brock.route` continues from power-on to Route 3, **65,914 frames**, eight trainer wins including all six of Brock's Pokémon in six turns. The replay log is [brock.tsv](routes/brock.tsv). Final WRAM `5798a00d36506822287cc8deb784c5b84078cdf0dee6f0d10b3ed5309bcb926f`.
+
+```text
+target/release/skim build BUILD/mgba_libretro.so PRIVATE/run/game.gba routes/brock.route PRIVATE/brock.movie
+target/release/skim audit BUILD/mgba_libretro.so PRIVATE/run/game.gba PRIVATE/brock.movie PRIVATE/brock.tsv
+```
+
+The separate `audit` pass checks the checkpoint stream and samples RAM at action boundaries, recording map changes, trainer IDs, choices and badges. It rejects a repeated trainer, a loss, an unexpected held item in a trainer battle after the lab, and moves outside this route's attack list. It is a partial check, not an adjudicator.
 
 ## Seed 26281796
 

@@ -353,7 +353,12 @@ pub fn search(c: &mut Core, header: &str, src: &str) -> Result<String> {
     Ok(t.encode(header))
 }
 /// No serialization, branching, script engine, initial save or arbitrary memory writes here.
-pub fn replay(c: &mut Core, header: &str, text: &str) -> Result<usize> {
+pub fn replay(
+    c: &mut Core,
+    header: &str,
+    text: &str,
+    mut audit: Option<&mut crate::audit::Audit>,
+) -> Result<usize> {
     let mut lines = text.lines();
     if lines.next() != Some(header) {
         return Err("wrong movie version, cartridge or emulator SHA-256".into());
@@ -374,7 +379,10 @@ pub fn replay(c: &mut Core, header: &str, text: &str) -> Result<usize> {
                 if frame + n > 10_000_000 || frame + n > last.unwrap_or(0) + 600 {
                     return Err("frame limit or missing checkpoint".into());
                 }
-                for _ in 0..n {
+                for i in 0..n {
+                    if let Some(checker) = audit.as_deref_mut() {
+                        checker.tick(c, frame + i, k)?;
+                    }
                     c.frame(k)
                 }
                 frame += n
