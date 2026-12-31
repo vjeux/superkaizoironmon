@@ -11,6 +11,8 @@ use std::{
     thread,
 };
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
+#[path = "coach-log/reflect.rs"]
+mod reflect;
 const ORDERS: [&str; 6] = ["123", "132", "213", "231", "312", "321"];
 fn deal(n: usize, manifest: &str, prior: &[String]) -> Result<()> {
     let mut used = HashSet::new();
@@ -64,6 +66,10 @@ fn main() -> Result<()> {
                     let review = fs::read_to_string(dir.join("review.txt")).map_err(
                         |_| "review the last game with coach-log before drawing another",
                     )?;
+                    let reflection=fs::read_to_string(dir.join("reflection.tsv")).map_err(|_|"run coach-log what-if and complete the per-decision reflection before drawing again")?;
+                    let journal = fs::read_to_string(dir.join("decisions.txt"))?;
+                    reflect::validate(&journal, &reflection)
+                        .map_err(|e| format!("invalid prior what-if review: {e}"))?;
                     if !review.starts_with(&format!("{prior}\n")) || !review.contains("\nCheck: ") {
                         return Err("review does not match the previous result".into());
                     }

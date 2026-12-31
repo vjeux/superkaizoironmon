@@ -28,6 +28,7 @@ mod tape;
 mod think;
 mod turns;
 mod walk;
+mod what_if;
 use std::{env, fs, io::Write, path::Path, process::Command};
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 #[link(name = "crypto")]

@@ -271,6 +271,9 @@ fn enabled(m: &Move, ability: u8, lab: bool) -> bool {
 impl Play {
     fn coach_turn(&mut self, bag: bool) -> Result<String> {
         let (v, _) = self.visible()?;
+        if v.lab && matches!(v.mine.ability, 4 | 75) {
+            self.blind_mut().must_pivot = true;
+        }
         let r = Rom::open(&self.cart)?;
         let species = r.species(self.r(MON, 2) as usize)?;
         let ability = r.ability(v.mine.ability)?;
@@ -347,13 +350,25 @@ impl Play {
         }
         ask(self, info.trim_end(), &actions)
     }
-    pub(crate) fn coach_capture(&self, remaining: usize) -> Result<String> {
-        let (prompt, choices) = capture_menu(
-            remaining,
-            self.r(MON + 40, 2),
-            self.r(MON + 44, 2),
-            &self.medicine_actions(),
-        );
+    pub(crate) fn coach_capture(&self, remaining: usize, hit: u32) -> Result<String> {
+        let hp = self.r(MON + 40, 2);
+        let max = self.r(MON + 44, 2);
+        let meds = self.medicine_actions();
+        let (mut prompt, choices) = capture_menu(remaining, hp, max, &meds);
+        if hit > 0 {
+            for &(slot, _, heal) in &meds {
+                if heal > 0 {
+                    write!(
+                        prompt,
+                        "\nExposure: item{slot}: {}",
+                        crate::what_if::explain(hp, max, heal, hit)
+                    )?
+                }
+            }
+            if hit >= hp {
+                prompt.push_str("\nExposure: another hit of that size is lethal. Reconsider the catch before spending a ball.");
+            }
+        }
         ask(self, &prompt, &choices)
     }
     pub(crate) fn coach_wild(&mut self) -> Result<bool> {

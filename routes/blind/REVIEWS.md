@@ -1,5 +1,15 @@
 # After each game
 
+## What if we had played differently?
+
+All 28 decisions in the first five games have a review: [Hypno](what-if-01.tsv), [Gulpin](what-if-02.tsv), [Azumarill](what-if-03.tsv), [Bagon](what-if-04.tsv), [Miltank](what-if-05.tsv). Every row records the choice, another action, the conditional consequence and what to do next time. A menu entry can be a driver bug rather than an acceptable alternative. No alternate history is executed on the actual game.
+
+The biggest change was **before** the last throw. A starter with Battle Armor or Shell Armor cannot simply continue to a trainer under this policy. Remove `keep` in that situation. Keep the ball budget across encounters and, after a successful escape at low HP, offer a trip back to the Center instead of walking into a trainer fight with the restricted starter. This is not a promise that fleeing or the return journey is safe.
+
+At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Only a six-point loss had been seen so far. Decision 17 was different: 8/31 and a 17-point loss had now been seen. A Potion could take HP to 28, leaving 11 against another identical hit, but two such hits would still be lethal. The live catch prompt now shows the one- and two-reply scenarios before a throw, without guessing the opponent's next action or inspecting the RNG. Repeated damage is a stress test, not a probability forecast.
+
+## Game reviews
+
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.
 
 1. **Hypno — lab loss.** [Record](coach-01.txt) · [tape](coach-01.route). The first reply took 24/25 HP while the opposing bar moved five columns. The audit now records the first drop in HP between menus; a fixture checks that 25 → 1 is attached to action one.

@@ -133,6 +133,7 @@ pub struct Blind {
     pub retired: bool,
     pub look_for_runner: bool,
     pub pivoted: bool,
+    pub must_pivot: bool,
     pub pp_low: bool,
     pub wins: usize,
 }
@@ -151,7 +152,20 @@ impl Play {
                         continue;
                     }
                     if t == "decide-pivot" {
-                        if self.field_choice("First Forest trainer has two level 9 opponents. Keep starter or look for a replacement?",&["keep","scout"])?=="scout" {self.early_pivot()?;}
+                        let required = self.blind_mut().must_pivot;
+                        let goal = if required {
+                            "Restricted ability: a new runner is required before the next trainer."
+                        } else {
+                            "First Forest trainer has two level 9 opponents. Keep starter or look for a replacement?"
+                        };
+                        if self.field_choice(goal, crate::early_pivot::choices(required, false))?
+                            == "scout"
+                        {
+                            self.early_pivot()?;
+                        }
+                        if required && !self.blind_mut().pivoted {
+                            return Err("restricted starter: replacement still required before entering a trainer battle".into());
+                        }
                         continue;
                     }
                     if matches!(t, "relieve" | "rest3") {

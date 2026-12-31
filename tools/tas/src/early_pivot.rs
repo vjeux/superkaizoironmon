@@ -6,6 +6,21 @@ use crate::{
     play::Play,
     rom::{Rom, Species},
 };
+pub(crate) fn choices(required: bool, wild: bool) -> &'static [&'static str] {
+    match (required, wild) {
+        (true, false) => &["scout"],
+        (false, false) => &["keep", "scout"],
+        (true, true) => &["catch", "pass"],
+        (false, true) => &["catch", "pass", "keep"],
+    }
+}
+#[test]
+fn banned_starter_cannot_continue() {
+    for wild in [false, true] {
+        assert!(!choices(true, wild).contains(&"keep"));
+        assert!(choices(false, wild).contains(&"keep"));
+    }
+}
 fn target(s: &Species, l: u32, lead: u32) -> bool {
     let total = s.base.iter().map(|&x| u32::from(x)).sum::<u32>();
     s.eligible() && l <= lead + 4 && ((l >= 8 && total >= 470) || (l >= 6 && total >= 515))
@@ -16,9 +31,24 @@ impl Play {
             return Err("early pivot expects solo starter in Viridian Forest".into());
         }
         let lead = self.r(0x20242d8, 1);
+        let required = crate::coach::active() && self.blind_mut().must_pivot;
+        let mut spent = 0;
+        let mut trips = 0;
         self.walk("g43,61")?;
         let mut right = true;
-        for _ in 0..160 {
+        let mut recovery_offered = false;
+        'walk: for _ in 0..160 {
+            if required && !recovery_offered && self.r(0x20242da, 2) * 2 < self.r(0x20242dc, 2) {
+                recovery_offered = true;
+                if trips >= 3 {
+                    return Err("Forest recovery budget reached; replacement still required".into());
+                }
+                if self.field_choice("Replacement still needed. Low health before the next catch; consider returning to the Center.",&["center","scout"])?=="center"{
+                    trips+=1;
+                    self.fixed("v29,62 v7,10 s v26,26 heal n v5,51 v7,1 g43,61")?;
+                    right=true;
+                }
+            }
             let (x, y) = self.pos();
             if y != 61 || self.map() != 1000 {
                 return Err("off scouting row".into());
@@ -54,6 +84,7 @@ impl Play {
             if self.r(0x2022b4c, 4) & 8 != 0 {
                 return Err("unexpected trainer in grass".into());
             }
+            recovery_offered = false;
             let visible = Rom::open(&self.cart)?.species(self.r(0x2023c3c, 2) as usize)?;
             let level = self.r(0x2023c66, 1);
             let consider = !target(&visible, level, lead);
@@ -63,7 +94,7 @@ impl Play {
                         "Forest: {} L{}; commit on capture, without checking its stats",
                         visible.name, level
                     ),
-                    &["catch", "pass", "keep"],
+                    choices(required, true),
                 )?;
                 if action == "keep" {
                     self.settle(false)?;
@@ -75,7 +106,7 @@ impl Play {
             };
             if pass {
                 self.settle(false)?;
-                if self.r(0x20242da, 2) * 2 < self.r(0x20242dc, 2) {
+                if !required && self.r(0x20242da, 2) * 2 < self.r(0x20242dc, 2) {
                     if crate::coach::active() {
                         return Ok(());
                     }
@@ -90,20 +121,32 @@ impl Play {
             );
             let mut caught = false;
             let mut text = crate::dialogue::Dialogue::default();
-            let mut spent = 0;
+            let mut before = self.r(0x2023c0c, 2);
+            let mut hit = 0;
             while spent < 4 {
                 self.watch_capture(&mut text)?;
                 if self.control() != 0x802e44d {
                     if crate::coach::active() && self.cb() == 0x80565c9 && self.r(0x2024029, 1) == 1
                     {
-                        return self.settle(false);
+                        self.settle(false)?;
+                        if required {
+                            continue 'walk;
+                        }
+                        return Ok(());
                     }
                     return Err("not at wild prompt".into());
                 }
                 if crate::coach::active() {
-                    let choice = self.coach_capture(4 - spent)?;
+                    let hp = self.r(0x2023c0c, 2);
+                    hit = hit.max(before.saturating_sub(hp));
+                    before = hp;
+                    let choice = self.coach_capture(4 - spent, hit)?;
                     if choice == "flee" {
-                        return self.settle(false);
+                        self.settle(false)?;
+                        if required {
+                            continue 'walk;
+                        }
+                        return Ok(());
                     }
                     if let Some(j) = choice.strip_prefix("item") {
                         self.spend_medicine(j.parse()?)?;

@@ -35,9 +35,13 @@ coach-log run01 public.txt
 For a completed run, `coach-log run01` checks the committed input prefix and reports what the screen actually announced, separately from what was selected. Displayed move lines are evidence, not a full turn counter: e.g. Nature Power can announce a second move, and some early journals did not include wild moves. A missing message isn't proof on its own. Review the first decision at risk, compare it to what was known then, implement and test a correction if indicated, then write the local receipt:
 
 ```text
+coach-log run01 what-if
+coach-log run01 reflect run01-review.tsv
 coach-log run01 review 'What was visible and what happened' 'Specific corrective action or why no tactical change' 'How the correction was checked'
 blind-deal coach ZX_DIR STOCK.gba run02 REPO/routes/blind/draws-*.tsv REPO/routes/blind/coached.tsv run01.tsv
 ```
+
+`what-if` lists alternatives using only the journal prefix through each prompt. `reflect` checks a headerless TSV with six columns: decision number, action taken, alternative, verdict (`keep`, `change`, `uncertain`, or `forced`), conditional consequence, and next-time check or adjustment. One row per commitment in order. `forced` is for a singleton menu. A `missing:Potion` alternative is allowed only when the old capture prompt showed a Potion in the bag and missing HP but no item command. It flags a controller gap, not an input already available. See the [worked example](what-if-05.tsv). The writer checks coverage and menu membership, not the quality of an assessment. Human or agent judgment is still needed; there is no automatic rewriting of the policy. Compare proposed changes on separate scenarios. Never branch the original cartridge.
 
 Always include earlier local ledgers. For each supplied local coach ledger the launcher checks the sibling directory for a matching review **before drawing**. This is a process check, not proof of the judgment in the review. A new game may test a change, but it never rewrites an old result. The earliest reviews were backfilled. The [review notes](REVIEWS.md) distinguish tested fixes from hypotheses.
 

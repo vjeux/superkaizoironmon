@@ -3,15 +3,19 @@
 use std::{env, fs, io::Write, path::Path};
 #[path = "coach-log/audit.rs"]
 mod audit;
+#[path = "coach-log/reflect.rs"]
+mod reflect;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = env::args().skip(1).collect::<Vec<_>>();
     let (dir, out, review) = match args.as_slice() {
+        [dir, mode] if mode=="what-if"=>(dir,None,None),
+        [dir, mode,_] if mode=="reflect"=>(dir,None,None),
         [dir, out] => (dir, Some(out), None),
         [dir] => (dir, None, None),
         [dir, mode, lesson, change, test] if mode == "review" => {
             (dir, None, Some([lesson, change, test]))
         }
-        _ => return Err("coach-log FINISHED_DIR [NEW_FILE | review EVIDENCE CHANGE CHECK]".into()),
+        _ => return Err("coach-log FINISHED_DIR [NEW_FILE | what-if | reflect FILE.tsv | review EVIDENCE CHANGE CHECK]".into()),
     };
     let d = Path::new(&dir);
     let end = fs::read_to_string(d.join("000001.result"))?;
@@ -114,7 +118,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let mut f = fs::File::create_new(out)?;
         f.write_all(summary.as_bytes())?;
     }
+    if args.get(1).is_some_and(|x| x == "what-if") {
+        print!("{}", reflect::worksheet(&summary)?);
+    }
+    if let [_, mode, path] = args.as_slice()
+        && mode == "reflect"
+    {
+        let rows = fs::read_to_string(path)?;
+        let checked = reflect::validate(&summary, &rows)?;
+        let mut report = fs::File::create_new(d.join("reflection.tsv"))?;
+        report.write_all(rows.as_bytes())?;
+        report.sync_all()?;
+        println!("{checked} decisions covered by what-if review");
+    }
     if let Some(fields) = review {
+        reflect::validate(
+            &summary,
+            &fs::read_to_string(d.join("reflection.tsv"))
+                .map_err(|_| "complete the what-if step before signing the review")?,
+        )?;
         if !fs::read_to_string(d.join("results.tsv"))?
             .trim_end()
             .ends_with(&end)
