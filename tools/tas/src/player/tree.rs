@@ -49,6 +49,7 @@ pub struct Context {
     pub can_setup: bool,
     pub ohko_risk: bool,
     pub last_physical: Option<bool>,
+    pub repeat_accuracy: Option<u32>,
     pub full_restore: bool,
     pub immobilized: bool,
     pub asleep: bool,
@@ -1256,7 +1257,9 @@ pub fn search_with(
             hit: hit.max(1),
             physical,
             faster: fast,
-            reply_acc: if notes.explosive {
+            reply_acc: if let (true, Some(base)) = (repeats, ctx.repeat_accuracy) {
+                base
+            } else if notes.explosive {
                 95
             } else {
                 72 + (r.at(0, 3) % 20)

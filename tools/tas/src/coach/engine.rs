@@ -449,6 +449,16 @@ impl Intel {
         }
         let ctx = Context {
             last_physical: self.strongest_physical,
+            repeat_accuracy: self
+                .tells
+                .last
+                .filter(|(_, loss)| *loss == notes.incoming)
+                .and_then(|(id, _)| self.public_moves.get(id - 1))
+                .map(|m| match (m.id, self.weather) {
+                    (87, Some(2)) => 100,
+                    (87, Some(70)) => 50,
+                    _ => crate::player::accuracy(m, 0),
+                }),
             weather: self.weather,
             mask,
             full_restore: status != 0 && med.is_some_and(|m| m.1 == 19),

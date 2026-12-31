@@ -63,6 +63,8 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 32. **Fearow — lab loss.** [Tape](coach-32.route) · [choices](coach-32.txt) · [review](what-if-32.tsv). Mega Punch led Headbutt by only three modeled clears on 2592 visits each. Fearow moved first, hit, and triggered Color Change. Shiftry then received a same-type bonus on the fatal Crush Claw. Preserve uncertainty: Headbutt might have flinched but is also Normal and would trigger the same type change. No evidence that this opening warranted a guaranteed switch.
 
+33. **Magnemite — lab loss.** [Tape](coach-33.route) · [choices](coach-33.txt) · [review](what-if-33.tsv). Two super-effective Silver Winds left Wobbuffet at eleven columns. The faster Bite had already taken ten HP twice; the third landed before the finisher. Keep the reliable Bug attack. Use the displayed attack’s public accuracy in repeat-hit scenarios when the recorded loss matches instead of inventing miss chances for Bite.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.
