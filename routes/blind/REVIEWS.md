@@ -61,6 +61,8 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 31. **Armaldo — lab loss.** [Tape](coach-31.route) · [choices](coach-31.txt) · [review](what-if-31.tsv). Flatter left Armaldo confused. Lick did not paralyze. At 17 HP, Max Potion could restore 15 before the next reply but not cure confusion. Mist Ball knocked it out before the next Steel Wing. Include displayed confusion on our side, with uncertain recovery and a possible self-hit that costs the action but not attack PP. Do not use a private countdown.
 
+32. **Fearow — lab loss.** [Tape](coach-32.route) · [choices](coach-32.txt) · [review](what-if-32.tsv). Mega Punch led Headbutt by only three modeled clears on 2592 visits each. Fearow moved first, hit, and triggered Color Change. Shiftry then received a same-type bonus on the fatal Crush Claw. Preserve uncertainty: Headbutt might have flinched but is also Normal and would trigger the same type change. No evidence that this opening warranted a guaranteed switch.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.
