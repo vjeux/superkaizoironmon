@@ -14,7 +14,7 @@ fn thumb_cost(op: u32) -> Option<u32> {
             _ => Some(1),
         },
         0x4400..=0x46ff if ((op >> 3) & 15) != 15 && (op & 7 | ((op >> 4) & 8)) != 15 => Some(1),
-        0xa800..=0xafff | 0xb000..=0xb0ff => Some(1),
+        0xa800..=0xb0ff => Some(1),
         _ => None,
     }
 }
