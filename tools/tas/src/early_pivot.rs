@@ -230,41 +230,52 @@ impl Play {
         if level > self.r(0x20242d8, 1) + 4 || !Rom::open(&self.cart)?.species(id)?.eligible() {
             return Err("not a permitted pivot".into());
         }
-        let mut prompt = format!(
-            "wild capture: 1 throw left, HP {}/{}; Block confirmed, commit to this runner on catch.",
-            self.r(0x2023c0c, 2),
-            self.r(0x2023c10, 2)
-        );
-        let mut opts = vec!["ball".into()];
-        for (j, item, value) in self.medicine_actions() {
-            prompt.push_str(&format!("\nitem{j}: id={item} heal={value}"));
-            opts.push(format!("item{j}"));
-        }
-        if crate::coach::safari_choice(
-            self,
-            &prompt,
-            &opts,
-            "ball",
-            "Block prevents escape. A heal cannot remove it and gives a free reply. Spend the last ball on the already committed replacement.",
-        )? != "ball"
-        {
-            return Err("blocked capture choice changed".into());
-        }
-        self.blind_mut().rescue_throws = 5;
-        self.throw_only()?;
-        let mut text = crate::dialogue::Dialogue::default();
-        for _ in 0..1800 {
-            self.watch_capture(&mut text)?;
-            if self.control() == 0x802e44d {
-                return self.blocked_items();
+        let total = 5 + self.blind_mut().bought_balls;
+        for used in 4..total {
+            if self.ball_types() != [4] {
+                return Err("missing or unexpected emergency ball pocket".into());
             }
-            if self.cb() == 0x80565c9 && self.r(0x2024029, 1) == 2 && self.r(0x2023e8a, 1) == 7 {
-                self.blind_mut().permanent_block = false;
-                return self.install_pivot(level, id);
+            let left = total - used;
+            let mut prompt = format!(
+                "wild capture: {left} throws left, HP {}/{}; Block confirmed, commit to this runner on catch.",
+                self.r(0x2023c0c, 2),
+                self.r(0x2023c10, 2)
+            );
+            let mut opts = vec!["ball".into()];
+            for (j, item, value) in self.medicine_actions() {
+                prompt.push_str(&format!("\nitem{j}: id={item} heal={value}"));
+                opts.push(format!("item{j}"));
             }
-            self.mash(1, 2);
+            if crate::coach::safari_choice(
+                self,
+                &prompt,
+                &opts,
+                "ball",
+                "Block prevents escape. A heal cannot remove it and gives a free reply. Spend an emergency ball on the already committed replacement.",
+            )? != "ball"
+            {
+                return Err("blocked capture choice changed".into());
+            }
+            self.blind_mut().rescue_throws = used + 1;
+            self.throw_only()?;
+            let mut text = crate::dialogue::Dialogue::default();
+            for _ in 0..1800 {
+                self.watch_capture(&mut text)?;
+                if self.control() == 0x802e44d {
+                    break;
+                }
+                if self.cb() == 0x80565c9 && self.r(0x2024029, 1) == 2 && self.r(0x2023e8a, 1) == 7
+                {
+                    self.blind_mut().permanent_block = false;
+                    return self.install_pivot(level, id);
+                }
+                self.mash(1, 2);
+            }
+            if self.control() != 0x802e44d {
+                return Err("blocked pivot ball did not resolve".into());
+            }
         }
-        Err("blocked pivot ball did not resolve".into())
+        self.blocked_items()
     }
     fn install_pivot(&mut self, level: u32, id: usize) -> Result<()> {
         self.mash(1, 100);

@@ -167,8 +167,8 @@ pub(crate) fn audit_lock(game: &str, route: &str) -> Result<()> {
     for key in &keys {
         c.frame(*key);
     }
-    if c.read(0x30030f4, 4)? != 0x8011115 || c.read(0x2022b4c, 4)? & 8 != 0 {
-        return Err("not a wild battle endpoint".into());
+    if c.read(0x30030f4, 4)? != 0x8011115 {
+        return Err("not a battle endpoint".into());
     }
     let p = Play {
         c,
@@ -179,6 +179,12 @@ pub(crate) fn audit_lock(game: &str, route: &str) -> Result<()> {
             ..Default::default()
         }),
     };
+    if p.r(0x2022b4c, 4) & 8 != 0 {
+        if p.control() != 0x802e44d || p.r(0x2024029, 1) != 1 || p.r(0x2023bce, 2) != 0 {
+            return Err("not a solo lead trainer prompt".into());
+        }
+        println!("own lead ability ID {}", p.r(M + 32, 1));
+    }
     println!(
         "frame={} map={} party={} HP={}/{} status={:02x} items={:?} medicine={:?} balls={:?}",
         p.inputs.len(),
@@ -408,7 +414,8 @@ impl Play {
     pub(crate) fn blocked_items(&mut self) -> Result<()> {
         if !crate::coach::active()
             || !self.blind_mut().permanent_block
-            || self.blind_mut().rescue_throws != 5
+            || self.blind_mut().rescue_throws != 5 + self.blind_mut().bought_balls
+            || !self.ball_types().is_empty()
             || self.map() != 1000
             || self.r(0x2024029, 1) != 1
             || self.r(0x2022b4c, 4) & 8 != 0

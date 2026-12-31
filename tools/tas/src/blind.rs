@@ -153,6 +153,7 @@ pub struct Blind {
     pub runners: Vec<usize>,
     pub final_runner: Option<usize>,
     pub route_balls: bool,
+    pub bought_balls: u32,
     pub rescue_throws: u32,
     pub early_friend: bool,
     pub permanent_block: bool,
@@ -858,7 +859,14 @@ pub fn run(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
                 .ok_or("missing post-lab route")?;
             p.fixed("*B:200")?;
             p.unequip_lead(1, 0)?;
-            p.fixed(&format!("v6,12 n n v36,19{travel}"))?;
+            let (before_mart, after_mart) = travel
+                .split_once("sample n v26,26 heal g20,8 done")
+                .ok_or("missing post-parcel Center leg")?;
+            p.fixed(&format!(
+                "v6,12 n n v36,19{before_mart}sample n v26,26 heal"
+            ))?;
+            p.buy_reserve()?;
+            p.fixed(&format!("g20,8 done{after_mart}"))?;
             let next=p.field_choice("Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym",&["rival","skip"])?;
             if next == "rival" {
                 p.fixed("w g33,5 done e v26,26 heal")?;

@@ -194,6 +194,15 @@ pub fn fixture(clean: &str, game: &str, from: &str, case: &str, out: &str) -> Re
         }),
     };
     let result = (|| match case {
+        "reserve-balls" => {
+            p.blind_mut().route_balls = true;
+            p.buy_reserve()?;
+            p.fixed("g20,8 done")
+        }
+        "ball-quote" => {
+            p.frames(0, 1);
+            p.ball_quote(1)
+        }
         "equipment-lab" => p.unequip_lead(1, 0),
         "equipment-solo" => p.unequip_lead(1, 1),
         "equipment-switch" => {

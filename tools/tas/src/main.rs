@@ -24,6 +24,7 @@ mod rom;
 mod safari;
 mod school;
 mod scout;
+mod shop;
 mod speed;
 mod straight;
 mod tape;

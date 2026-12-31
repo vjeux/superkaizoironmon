@@ -151,7 +151,7 @@ impl Play {
     }
     pub(crate) fn helper(&mut self) -> Result<()> {
         if crate::coach::active()
-            && self.blind_mut().rescue_throws >= 5
+            && self.blind_mut().rescue_throws >= 5 + self.blind_mut().bought_balls
             && !self.blind_mut().early_friend
         {
             return Err("replenish balls before catching a field partner".into());
