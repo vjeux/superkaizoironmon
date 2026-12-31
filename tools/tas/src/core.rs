@@ -234,11 +234,7 @@ impl Core {
         b[..n].copy_from_slice(self.bank(i).get(a..a + n).ok_or("outside RAM")?);
         Ok(u32::from_le_bytes(b))
     }
-    pub fn screenshot(&self, path: &std::path::Path) -> Result<()> {
-        use std::{
-            io::Write,
-            process::{Command, Stdio},
-        };
+    fn screen(&self) -> Result<(&'static str, usize, *const u8, usize)> {
         let (p, pitch) = SCREEN.get();
         let (format, width) = match FORMAT.get() {
             0 => ("rgb555le", 480),
@@ -249,6 +245,84 @@ impl Core {
         if p.is_null() || pitch < width {
             return Err("no screen".into());
         }
+        Ok((format, width, p, pitch))
+    }
+    fn pixels(&self, out: &mut impl std::io::Write) -> Result<()> {
+        let (_, width, p, pitch) = self.screen()?;
+        for y in 0..160 {
+            // Read visible pixels only, between calls to the pinned core.
+            out.write_all(unsafe { slice::from_raw_parts(p.add(y * pitch), width) })?;
+        }
+        Ok(())
+    }
+    /// Run every input, optionally dropping displayed frames for faster viewing.
+    /// The seek is a headless boot and replay, never a savestate load.
+    pub fn watch(&mut self, keys: &[u16], from: usize, speed: usize) -> Result<()> {
+        use std::{
+            io::BufWriter,
+            process::{Command, Stdio},
+        };
+        if !(1..=256).contains(&speed) || from >= keys.len() {
+            return Err("expected a valid starting frame and speed 1..256".into());
+        }
+        for &k in &keys[..=from] {
+            self.frame(k)
+        }
+        let format = self.screen()?.0;
+        let mut player = Command::new("ffplay")
+            .args([
+                "-v",
+                "error",
+                "-autoexit",
+                "-f",
+                "rawvideo",
+                "-pixel_format",
+                format,
+                "-video_size",
+                "240x160",
+                "-framerate",
+                "262144/4389",
+                "-vf",
+                "scale=720:480:flags=neighbor",
+                "-window_title",
+                "Super Kaizo IronMON | controller replay",
+                "-i",
+                "pipe:0",
+            ])
+            .stdin(Stdio::piped())
+            .spawn()?;
+        let mut input =
+            BufWriter::with_capacity(240 * 160 * 4, player.stdin.take().ok_or("no player stdin")?);
+        let show = (|| -> Result<()> {
+            self.pixels(&mut input)?;
+            for chunk in keys[from + 1..].chunks(speed) {
+                for &k in chunk {
+                    self.frame(k)
+                }
+                self.pixels(&mut input)?;
+            }
+            // Hold the last image, without advancing the cartridge any further.
+            for _ in 0..120 {
+                self.pixels(&mut input)?;
+            }
+            std::io::Write::flush(&mut input)?;
+            Ok(())
+        })();
+        drop(input);
+        if !player.wait()?.success() {
+            return Err("ffplay failed".into());
+        }
+        show?;
+        println!(
+            "{} frames from power-on, WRAM {}",
+            keys.len(),
+            self.fingerprint()
+        );
+        Ok(())
+    }
+    pub fn screenshot(&self, path: &std::path::Path) -> Result<()> {
+        use std::process::{Command, Stdio};
+        let format = self.screen()?.0;
         let mut enc = Command::new("ffmpeg")
             .args([
                 "-v",
@@ -274,9 +348,7 @@ impl Core {
             .spawn()?;
         {
             let mut input = enc.stdin.take().ok_or("ffmpeg stdin")?;
-            for y in 0..160 {
-                input.write_all(unsafe { slice::from_raw_parts(p.add(y * pitch), width) })?
-            }
+            self.pixels(&mut input)?;
         }
         if !enc.wait()?.success() {
             return Err("screenshot failed".into());

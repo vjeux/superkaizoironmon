@@ -1,11 +1,15 @@
 mod audit;
 mod battle;
 mod core;
+#[cfg(test)]
+mod fixtures;
 mod movie;
 mod play;
 mod randomize;
 mod rom;
 mod scout;
+mod tape;
+mod turns;
 mod walk;
 use std::{env, fs, io::Write, path::Path, process::Command};
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
@@ -43,39 +47,216 @@ fn probe() -> Vec<u8> {
     }
     b
 }
+
+const USAGE: &str = "skim commands:
+  watch CORE ROM ROUTE [FIRST_FRAME SPEED]
+  prove CORE ROM ROUTE OUT_PREFIX [REFERENCE_CHECKS]
+  build CORE ROM ROUTE OUT.movie
+  replay CORE ROM MOVIE
+  audit CORE ROM MOVIE OUT.tsv
+  audit-route CORE ROM ROUTE OUT.tsv
+  list ROUTE FROM TO                (print non-neutral input intervals)
+  join OUT.route FILE:FROM:TO ...   (TO may be 'end')
+  drive ROM FROM TO STEPS...       (use ./core.so)
+  roll TOOLS CLEAN SEED OUT_DIR
+  doctor TOOLS OUT_DIR
+  scout LEAD_LEVEL GOAL_LEVEL ROM ...
+  bosses ROM | supplies ROM | probe OUT.gba";
+const CART: &str = "4fa64471ce4c0a367abef1b5da19df893bd0ee1ee9b17304cfd867b24a5afff5";
+const BUTTONS: &str = "54a3d261966c24510635bea66ddd9749b514a2f4f1bbb229856d1ec7f6d1897b";
+const END: usize = 882_221;
+
+/// No warm start, script language or emulator state loads. Cross-check the
+/// actual controller masks, independent of how the text file was compressed.
+fn prove(so: &str, cart: &str, route: &str, out: &str, reference: Option<&str>) -> Result<()> {
+    use std::fmt::Write;
+    let keys = tape::expand(&fs::read_to_string(route)?)?;
+    if keys.len() != END || tape::hash(&keys) != BUTTONS {
+        return Err("not the selected button stream".into());
+    }
+    let rom_bytes = fs::read(cart)?;
+    if digest(&rom_bytes) != CART {
+        return Err("not the pinned randomization of seed 26281796".into());
+    }
+    let cart = rom::Rom::open(&rom_bytes)?;
+    for id in rom::GYMS.into_iter().chain(rom::LEAGUE) {
+        cart.team(id)?;
+    }
+    let mut c = core::Core::open(so, &rom_bytes)?;
+    let mut audit = audit::Audit::default();
+    let mut checks = String::new();
+    let mut turns = turns::Turns::new();
+    let expected = reference.map(fs::read_to_string).transpose()?;
+    let mut lines = expected.as_deref().map(str::lines);
+    for (i, mask) in keys.into_iter().enumerate() {
+        audit.tick(&c, i, mask)?;
+        turns.tick(&c, &cart, i, mask)?;
+        c.frame(mask);
+        let frame = i + 1;
+        if frame.is_multiple_of(600) || frame == END {
+            let mark = format!("@ {frame} {}", c.fingerprint());
+            if let Some(ref mut reference) = lines
+                && reference.next() != Some(&mark)
+            {
+                return Err(format!("desync at frame {frame}").into());
+            }
+            writeln!(checks, "{mark}")?;
+        }
+    }
+    if lines.is_some_and(|mut r| r.next().is_some()) {
+        return Err("trailing reference checkpoints".into());
+    }
+    audit.victory(&c)?;
+    let report = audit.finish()?;
+    if turns.count != report.lines().filter(|s| s.contains("\tmove\t")).count() {
+        return Err("turn trace disagrees with audit".into());
+    }
+    println!(
+        "{} attack choices; {} with observed critical damage",
+        turns.count, turns.crits
+    );
+    new_file(format!("{out}.turns.tsv"), turns.text.as_bytes())?;
+    new_file(format!("{out}.tsv"), report.as_bytes())?;
+    new_file(format!("{out}.checks"), checks.as_bytes())?;
+    c.screenshot(Path::new(&format!("{out}.png")))?;
+    println!(
+        "{END} frames, {} checks, {:.3} seconds at GBA cadence; {}",
+        checks.lines().count(),
+        END as f64 * 280896.0 / 16777216.0,
+        report.lines().last().unwrap()
+    );
+    println!("Hall of Fame; final WRAM {}", c.fingerprint());
+    Ok(())
+}
+
+fn bosses(path: &str) -> Result<()> {
+    let bytes = fs::read(path)?;
+    let r = rom::Rom::open(&bytes)?;
+    for t in rom::LEAGUE {
+        for f in r.team(t)? {
+            let moves = f
+                .moves
+                .iter()
+                .map(|m| m.name.as_str())
+                .collect::<Vec<_>>()
+                .join("/");
+            println!(
+                "{} {} {} L{} {:?} slot-1-ability={} {}",
+                t,
+                f.species.id,
+                f.species.name,
+                f.level,
+                f.species.base,
+                r.ability(f.species.abilities[0])?,
+                moves
+            );
+        }
+    }
+    Ok(())
+}
+
 fn run() -> Result<()> {
     let args: Vec<_> = env::args().skip(1).collect();
     let a: Vec<_> = args.iter().map(String::as_str).collect();
-    match &a[..]{
-        ["scout",lead,goal,roms @ ..] if !roms.is_empty()=> {for rom in roms {scout::scout(rom,lead.parse()?,goal.parse()?,roms.len()==1)?;}},
-        ["drive",rom,from,out,steps @ ..]=>return play::drive(rom,from,out,steps),
-        ["doctor",tools,dir] => return randomize::doctor(tools,dir),
-        ["roll",tools,clean,seed,dir] => return randomize::roll(tools,clean,seed,dir),
-        ["probe",file]=>return new_file(file,&probe()),
-        ["build",so,rom,route,out]=>{
-            let (mut c,h)=start(so,rom)?;
-            let text=movie::search(&mut c,&h,&fs::read_to_string(route)?)?;
+    match &a[..] {
+        ["watch", so, rom, route, opts @ ..] => {
+            let (from, speed) = match *opts {
+                [] => (0, 1),
+                [first, rate] => (first.parse()?, rate.parse()?),
+                _ => return Err(USAGE.into()),
+            };
+            let keys = tape::expand(&fs::read_to_string(route)?)?;
+            let (mut c, _) = start(so, rom)?;
+            c.watch(&keys, from, speed)
+        }
+        ["list", route, from, to] => {
+            let keys = tape::expand(&fs::read_to_string(route)?)?;
+            let mut at = from.parse::<usize>()?;
+            let until = to.parse::<usize>()?;
+            for line in tape::encode(keys.get(at..until).ok_or("invalid frame range")?).lines() {
+                let n = line.split_whitespace().nth(1).unwrap().parse::<usize>()?;
+                if !line.ends_with(" -") {
+                    println!("{at}..{} {line}", at + n);
+                }
+                at += n;
+            }
+            Ok(())
+        }
+        ["join", out, parts @ ..] => tape::join(out, parts),
+        ["supplies", path] => rom::Rom::open(&fs::read(path)?)?.supplies(),
+        ["bosses", path] => bosses(path),
+        ["scout", lead, goal, roms @ ..] if !roms.is_empty() => {
+            for rom in roms {
+                scout::scout(rom, lead.parse()?, goal.parse()?, roms.len() == 1)?;
+            }
+            Ok(())
+        }
+        ["drive", rom, from, out, steps @ ..] => play::drive(rom, from, out, steps),
+        ["doctor", tools, dir] => randomize::doctor(tools, dir),
+        ["roll", tools, clean, seed, dir] => randomize::roll(tools, clean, seed, dir),
+        ["probe", file] => new_file(file, &probe()),
+        ["build", so, rom, route, out] => {
+            let (mut c, h) = start(so, rom)?;
+            let text = movie::search(&mut c, &h, &fs::read_to_string(route)?)?;
             // Reboot in a fresh process. Do not leave a movie behind if replay fails.
-            let mut child=Command::new(env::current_exe()?).args(["replay",so,rom,"-"]).stdin(std::process::Stdio::piped()).spawn()?;
-            child.stdin.take().ok_or("no verifier stdin")?.write_all(text.as_bytes())?;
-            if !child.wait()?.success(){return Err("fresh-process replay failed".into())}
-            new_file(out,text.as_bytes())?;
-        },
-        ["audit",so,rom,movie,out]=>{
-            let (mut c,h)=start(so,rom)?;
-            let mut audit=audit::Audit::default();let n=movie::replay(&mut c,&h,&fs::read_to_string(movie)?,Some(&mut audit))?;
-            let report=audit.finish()?;new_file(out,report.as_bytes())?;
-            println!("{n} frames {}",report.lines().last().unwrap());
-        },
-        ["replay",so,rom,movie]=>{
-            let (mut c,h)=start(so,rom)?;
-            let src=if *movie=="-"{std::io::read_to_string(std::io::stdin())?}else{fs::read_to_string(movie)?};
-            let n=movie::replay(&mut c,&h,&src,None)?;
-            println!("verified inputs: {n} frames from power-on, WRAM {}",c.fingerprint());
-        },
-        _=>return Err("usage: skim probe OUT.gba | build CORE.so ROM.gba ROUTE OUT.movie | replay CORE.so ROM.gba MOVIE".into())
+            let mut child = Command::new(env::current_exe()?)
+                .args(["replay", so, rom, "-"])
+                .stdin(std::process::Stdio::piped())
+                .spawn()?;
+            child
+                .stdin
+                .take()
+                .ok_or("no verifier stdin")?
+                .write_all(text.as_bytes())?;
+            if !child.wait()?.success() {
+                return Err("fresh-process replay failed".into());
+            }
+            new_file(out, text.as_bytes())
+        }
+        ["prove", so, rom, route, out] => prove(so, rom, route, out, None),
+        ["prove", so, rom, route, out, reference] => prove(so, rom, route, out, Some(reference)),
+        [mode @ ("audit" | "audit-route"), so, rom, movie, out] => {
+            let (mut c, h) = start(so, rom)?;
+            let mut audit = audit::Audit::default();
+            let src = fs::read_to_string(movie)?;
+            let n = if *mode == "audit" {
+                movie::replay(&mut c, &h, &src, Some(&mut audit))?
+            } else {
+                let buttons = tape::expand(&src)?;
+                for (i, &k) in buttons.iter().enumerate() {
+                    audit.tick(&c, i, k)?;
+                    c.frame(k);
+                }
+                buttons.len()
+            };
+            if n == END {
+                audit.victory(&c)?;
+            }
+            let report = audit.finish()?;
+            new_file(out, report.as_bytes())?;
+            println!("{n} frames {}", report.lines().last().unwrap());
+            Ok(())
+        }
+        ["replay", so, rom, movie] => {
+            let (mut c, h) = start(so, rom)?;
+            let src = if *movie == "-" {
+                std::io::read_to_string(std::io::stdin())?
+            } else {
+                fs::read_to_string(movie)?
+            };
+            let n = movie::replay(&mut c, &h, &src, None)?;
+            println!(
+                "verified inputs: {n} frames from power-on, WRAM {}",
+                c.fingerprint()
+            );
+            Ok(())
+        }
+        ["--help" | "-h"] => {
+            println!("{USAGE}");
+            Ok(())
+        }
+        _ => Err(USAGE.into()),
     }
-    Ok(())
 }
 fn start(so: &str, rom: &str) -> Result<(core::Core, String)> {
     let b = fs::read(rom)?;

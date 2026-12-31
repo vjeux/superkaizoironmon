@@ -6,7 +6,7 @@ use crate::{
     movie::{key, name, observe},
     new_file, start,
 };
-use std::{fmt::Write, fs, path::Path};
+use std::fs;
 pub struct Play {
     pub c: Core,
     pub inputs: Vec<u16>,
@@ -25,29 +25,7 @@ impl Play {
         }
     }
     fn route(&self) -> String {
-        let mut text = String::new();
-        let mut i = 0;
-        while i < self.inputs.len() {
-            let k = self.inputs[i];
-            let rest = &self.inputs[i..];
-            let reps = rest.iter().take_while(|&&x| x == k).count();
-            let taps = if k == 0 || reps > 1 {
-                0
-            } else {
-                rest.iter()
-                    .enumerate()
-                    .take_while(|&(j, &x)| x == if j % 2 == 0 { k } else { 0 })
-                    .count()
-            };
-            let (op, n) = if taps >= 4 {
-                ("mash", taps)
-            } else {
-                ("hold", reps)
-            };
-            writeln!(text, "{op} {n} {}", name(k)).unwrap();
-            i += n;
-        }
-        text
+        crate::tape::encode(&self.inputs)
     }
     fn starter(&mut self, max: usize) -> Result<()> {
         let before = self.c.snapshot()?;
@@ -117,6 +95,209 @@ impl Play {
         Err("no catch in timing window".into())
     }
     fn token(&mut self, t: &str) -> Result<()> {
+        if let Some(args) = t.strip_prefix("retime:") {
+            // Move a block of menu inputs into neighboring idle frames. No
+            // additional emulated frames, and never load the older game state.
+            let fields = args.split(':').collect::<Vec<_>>();
+            let [file, from, to, target, lo, hi, window] = fields[..] else {
+                return Err("retime:prefix:from:to:target:first:last:window".into());
+            };
+            let (from, to, lo, hi, window) = (
+                from.parse::<usize>()?,
+                to.parse::<usize>()?,
+                lo.parse::<usize>()?,
+                hi.parse::<usize>()?,
+                window.parse::<usize>()?.min(1000),
+            );
+            let keys = crate::tape::expand(&fs::read_to_string(format!("{file}.route"))?)?;
+            let target = u32::from_str_radix(target, 16)?;
+            if !(from <= lo && lo < hi && hi <= to && to <= keys.len()) {
+                return Err("bad input span".into());
+            }
+            let left = lo.saturating_sub(window).max(from);
+            for &k in &keys[from..left] {
+                self.frames(k, 1)
+            }
+            let state = self.c.snapshot()?;
+            let begin = self.inputs.len();
+            for d in 0..=window * 2 {
+                let delta = if d % 2 == 1 {
+                    -((d as isize + 1) / 2)
+                } else {
+                    d as isize / 2
+                };
+                let first = lo.saturating_add_signed(delta);
+                let last = hi.saturating_add_signed(delta);
+                if first < left
+                    || last > to
+                    || keys[first.min(lo)..lo]
+                        .iter()
+                        .chain(&keys[hi..last.max(hi)])
+                        .any(|k| *k != 0)
+                {
+                    continue;
+                }
+                self.c.restore(&state)?;
+                self.inputs.truncate(begin);
+                for i in left..to {
+                    let k = if (first..last).contains(&i) {
+                        keys[lo + (i - first)]
+                    } else if (lo..hi).contains(&i) {
+                        0
+                    } else {
+                        keys[i]
+                    };
+                    self.frames(k, 1);
+                }
+                if self.r(0x3005000, 4) == target {
+                    println!("input {lo}..{hi} shifted {delta} frames");
+                    return Ok(());
+                }
+            }
+            self.c.restore(&state)?;
+            self.inputs.truncate(begin);
+            return Err("no matching timing".into());
+        }
+        // Search timing before an input segment and then idle up to a target
+        // gameplay draw. Match audio DMA / mixer phase too: a single missed
+        // VBlank during a later send-out can change every subsequent roll.
+        if let Some(args) = t.strip_prefix("tune:") {
+            let fields = args.split(':').collect::<Vec<_>>();
+            let [file, from, to, target, audio, sub, first, count, step] = fields[..] else {
+                return Err("tune:prefix:from:to:rng:dma:mixer:first:count:step".into());
+            };
+            let (from, to) = (from.parse::<usize>()?, to.parse::<usize>()?);
+            let inputs = crate::tape::expand(&fs::read_to_string(format!("{file}.route"))?)?;
+            let chunk = inputs.get(from..to).ok_or("bad replay interval")?;
+            let target = u32::from_str_radix(target, 16)?;
+            let dma = audio.parse::<u32>()?;
+            let mixer = sub.parse::<u32>()?;
+            let first = first.parse::<usize>()?;
+            let step = step.parse::<usize>()?;
+            let state = self.c.snapshot()?;
+            let begin = self.inputs.len();
+            let mut seen = std::collections::BTreeSet::new();
+            for i in 0..count.parse::<usize>()?.min(1000) {
+                let d = i
+                    .checked_mul(step)
+                    .and_then(|n| first.checked_add(n))
+                    .filter(|n| *n <= 100_000)
+                    .ok_or("delay out of range")?;
+                self.c.restore(&state)?;
+                self.inputs.truncate(begin);
+                self.frames(0, d);
+                for k in chunk {
+                    self.frames(*k, 1)
+                }
+                if self.map() != 24000 || self.pos() != (11, 6) {
+                    continue;
+                }
+                let mut x = self.r(0x3005000, 4);
+                let Some(gap) = (0..=10000).find(|_| {
+                    let same = x == target;
+                    x = x.wrapping_mul(1103515245).wrapping_add(24691);
+                    same
+                }) else {
+                    continue;
+                };
+                if gap % 2 != 0 || gap < 34 {
+                    continue;
+                }
+                self.frames(0, gap / 2);
+                if self.r(0x3005000, 4) != target {
+                    continue;
+                }
+                let a = self.r(0x3005f54, 1);
+                let b = self.r(0x3005f5a, 1);
+                if seen.insert((a, b)) {
+                    println!(
+                        "delay={d} frame={} wait={} sound={a},{b}",
+                        self.inputs.len(),
+                        gap / 2
+                    );
+                }
+                if (dma == 0 || a == dma) && (mixer == 99 || b == mixer) {
+                    return Ok(());
+                }
+            }
+            self.c.restore(&state)?;
+            self.inputs.truncate(begin);
+            return Err("no matching gate timing".into());
+        }
+        if let Some(arg) = t.strip_prefix("gap:") {
+            // Compare positions within a short window of FireRed's gameplay PRNG.
+            // The next output is only a scheduling hint: VBlank, NPCs and other
+            // game systems can all consume draws. Never write an RNG value.
+            let target = u32::from_str_radix(arg, 16)?;
+            let here = self.r(0x3005000, 4);
+            let next = |s: u32| s.wrapping_mul(1103515245).wrapping_add(24691);
+            let (mut a, mut b) = (here, target);
+            for gap in 0..=100_000 {
+                if a == target || b == here {
+                    println!(
+                        "{} gameplay draws to {target:08x}: {}",
+                        self.inputs.len(),
+                        if a == target { gap } else { -gap }
+                    );
+                    return Ok(());
+                }
+                a = next(a);
+                b = next(b);
+            }
+            return Err("outside comparison window".into());
+        }
+        if let Some(target) = t.strip_prefix("align:") {
+            // Only wait at the controller. Stop if the desired timing was missed.
+            let target = u32::from_str_radix(target, 16)?;
+            for delay in 0..=20000 {
+                if self.r(0x3005000, 4) == target {
+                    println!(
+                        "{}: waited {delay} frames for {target:08x}",
+                        self.inputs.len()
+                    );
+                    return Ok(());
+                }
+                self.frames(0, 1);
+            }
+            return Err("did not reach requested timing within 20000 frames".into());
+        }
+        if let Some(s) = t.strip_prefix("clip:") {
+            let fields: Vec<_> = s.rsplitn(3, ':').collect();
+            let [to, from, file] = fields[..] else {
+                return Err("clip:FILE.route:start:end".into());
+            };
+            let keys = crate::tape::expand(&fs::read_to_string(file)?)?;
+            for &k in keys
+                .get(from.parse::<usize>()?..to.parse::<usize>()?)
+                .ok_or("bad frame interval")?
+            {
+                self.frames(k, 1)
+            }
+            return Ok(());
+        }
+        if let Some(s) = t.strip_prefix("segment:") {
+            let fields: Vec<_> = s.split(':').collect();
+            let [file, from, to] = fields[..] else {
+                return Err("segment:prefix:start:end".into());
+            };
+            let data = fs::read(format!("{file}.keys"))?;
+            let from = from.parse::<usize>()?;
+            let to = to.parse::<usize>()?;
+            if from >= to || to > data.len() / 2 {
+                return Err("bad controller interval".into());
+            }
+            for bytes in data[2 * from..2 * to].chunks_exact(2) {
+                let k = u16::from_le_bytes([bytes[0], bytes[1]]);
+                if key(&name(k))? != k {
+                    return Err("bad input mask".into());
+                }
+                self.frames(k, 1);
+            }
+            return Ok(());
+        }
+        if let Some(push) = t.strip_prefix("push:") {
+            return self.push(push);
+        }
         if let Some(n) = t.strip_prefix("hunt:") {
             let (off, count) = n.split_once(':').ok_or("hunt:offset:count")?;
             return self.hunt(off.parse()?, count.parse()?);
@@ -292,7 +473,11 @@ pub fn drive(rom: &str, from: &str, out: &str, steps: &[&str]) -> Result<()> {
         observe(&p.c)?
     );
     if p.inputs.len() > prev {
-        p.c.screenshot(Path::new("view.png"))?
+        p.c.screenshot(&std::path::PathBuf::from(if out == "-" {
+            "view.png".to_owned()
+        } else {
+            format!("{out}.png")
+        }))?
     }
     if out != "-" {
         let state = p.c.snapshot()?.0;

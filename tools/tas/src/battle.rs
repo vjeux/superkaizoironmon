@@ -97,7 +97,22 @@ impl Play {
             if dmg == 0 {
                 continue;
             }
-            let score = dmg.min(self.hp(true)) * 100 + pp * 2 + u32::from(!m.contact) * 10;
+            // On the League gauntlet conserve scarce Water attacks, unless a
+            // low-HP Water Spout or a risky opponent dictates otherwise.
+            let mut score = dmg.min(self.hp(true)) * 100 + pp * 2 + u32::from(!m.contact) * 10;
+            if (1075..=1079).contains(&self.map()) {
+                let foe = self.r(MON + 88, 2);
+                let want = match foe {
+                    300 | 49 | 369 | 279 | 168 | 214 | 336 | 294 => 53,
+                    121 | 28 | 196 | 368 | 378 | 411 | 146 | 230 | 232 | 184 | 99 | 80 => 242,
+                    305 | 217 | 31 | 213 | 164 | 250 => 323,
+                    219 | 384 => 56,
+                    _ => 0,
+                };
+                if id == want {
+                    score += 100_000;
+                }
+            }
             ranking.push((std::cmp::Reverse(score), j, m.name));
         }
         ranking.sort();
@@ -142,21 +157,36 @@ impl Play {
                 // A mandatory flinch (e.g. first-turn Fake Out), sleep or a Protect turn
                 // can be survivable even though no action damages the opponent yet.
                 if self.hp(false) == 0
-                    || self.hp(true) > opp
                     || self.cb() != BATTLE
-                    || (self.hp(true) == opp && !ACTION.contains(&self.control()))
+                    || (self.hp(true) >= opp && !ACTION.contains(&self.control()))
                 {
                     continue;
                 }
-                let dealt = opp - self.hp(true);
+                // Static and Rough Skin can resolve after the HP bar reaches zero.
+                // Score their actual cost before picking a winning timing.
+                if self.hp(true) == 0 && matches!(enemy.ability, 9 | 24 | 27 | 38 | 49 | 56) {
+                    for _ in 0..75 {
+                        if self.cb() != BATTLE || self.hp(true) > 0 || self.hp(false) == 0 {
+                            break;
+                        }
+                        self.skip();
+                    }
+                }
+                if self.hp(false) == 0 || self.hp(true) > enemy.stats[0] {
+                    continue;
+                }
+                let remaining = self.hp(true);
+                let dealt = opp.saturating_sub(remaining);
                 let lost = h.saturating_sub(self.hp(false));
                 let status = self.r(MON + 76, 4) != old_status || self.r(MON + 80, 4) & 7 != 0;
                 let quality = dealt * 1000 / opp
                     + 800 * u32::from(dealt == opp)
                     + 200 * u32::from(self.r(MON + 88 + 76, 4) & 32 != 0);
-                let score =
-                    quality as i32 - (lost * 1250 / h.max(1)) as i32 - 500 * i32::from(status);
-                if best.as_ref().is_none_or(|(s, _, _, _, _, _)| score > *s) {
+                let score = quality as i32
+                    - (lost * 1250 / h.max(1)) as i32
+                    - 1500 * i32::from(status)
+                    - remaining.saturating_sub(opp) as i32;
+                if best.as_ref().is_none_or(|(s, _, _, _, _, _, _)| score > *s) {
                     best = Some((
                         score,
                         self.inputs[n..].to_vec(),
@@ -164,6 +194,7 @@ impl Play {
                         delay,
                         dealt,
                         lost,
+                        remaining,
                     ));
                 }
                 if dealt == opp && lost == 0 && !status
@@ -175,13 +206,13 @@ impl Play {
         }
         self.c.restore(&start)?;
         self.inputs.truncate(n);
-        let Some((_, inputs, label, delay, dealt, lost)) = best else {
+        let Some((_, inputs, label, delay, dealt, lost, remaining)) = best else {
             return Err(format!("no safe hit in {tries} trials").into());
         };
         for k in inputs {
             self.frames(k, 1)
         }
-        if self.hp(true) != opp - dealt {
+        if self.hp(true) != remaining {
             return Err("turn replay diverged".into());
         }
         if std::env::var_os("SKIM_TRACE").is_some() {

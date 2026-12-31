@@ -1,8 +1,27 @@
 # Super Kaizo IronMON — a seeded, controller-only TAS
 
-**In progress. This is not a completed run.** The target is a single uninterrupted US FireRed 1.1 replay from blank save through the Champion and Hall of Fame, with the [Super Kaizo](https://github.com/PyroMikeGit/SuperKaizoIronMON/tree/9b547782744e7b8bde5cf7051ae07caa41c95667) gameplay restrictions, including [inherited rules](https://gist.github.com/valiant-code/adb18d248fa0fae7da6b639e2ee8f9c1). This is intentionally **not** a blind competitive attempt. We select the seed, inspect data, branch from emulator states while authoring and manipulate luck by delaying inputs. The published movie format contains only buttons, durations, identities and read-only desync checks. No save files, cheats or memory writes during playback. A replay matching its checkpoints does not by itself certify the rules or prove a win.
+**Seed 26281796: from power-on to the Hall of Fame in 882,221 controller frames** (about 4 h 6 min 11 s at GBA speed). Lapras wins the first four badges. One Safari Ball catches a level 41 Crawdaunt, which takes over and defeats the Champion at level 73 with **30/139 HP and one Crunch PP left**. The other party member on the final screen is Seviper, the field-only HM helper.
 
-## Replay progress
+[Controller tape](routes/26281796.route) · [Strategy and timing experiments](STRATEGY.md) · [Event log](routes/26281796.tsv) · [Turn by turn](routes/26281796.turns.tsv) · [Reproduce](#reproduce)
+
+The [power-on audit](routes/26281796.tsv#L1148-L1162) records **172 trainer wins**, the Champion victory at frame **880,121**, and the game-clear flag at **881,476**. Of the [34 League attacks](routes/26281796.turns.tsv#L499-L532), **12** show critical damage, including the last hit. A different timing also knocks out Noctowl, but triggers Static and lets the next opponent kill Crawdaunt. [Try both inputs](STRATEGY.md#two-counterfactuals-you-can-reproduce).
+
+This is a **fixed-seed TAS**, not a blind competition entry, a first-clear claim or a speed record. We used the [Super Kaizo rules](https://github.com/PyroMikeGit/SuperKaizoIronMON/tree/9b547782744e7b8bde5cf7051ae07caa41c95667), the [inherited gameplay rules](https://gist.github.com/valiant-code/adb18d248fa0fae7da6b639e2ee8f9c1) and the [FireRed settings](https://gist.github.com/UTDZac/a147c497424dfbd537d8c4b0c22b5621#fire-red--leaf-green). The authoring process is deliberately different from a human attempt: fix the middle ball before searching, inspect seeds, read RAM, retry from private checkpoints and manipulate luck with controller timing. The final tape is **only** `hold` and `mash` commands, no branches, no starting save and no memory patches during play. The game itself runs in mGBA, not the planning model. No cartridge, game art, savestate or BIOS is included.
+
+## Watch or check the run
+
+After [building the tools, core and randomized cartridge](#reproduce), run these from the checkout. `PRIVATE` is an existing scratch directory outside the repository. Use a new output prefix. `watch` uses `ffplay` for local, silent playback. An optional starting frame fast-forwards from boot without displaying the prefix; the speed factor drops **display** frames only. For example, start at the Champion's room at 2×:
+
+```text
+target/release/skim watch BUILD/mgba_libretro.so PRIVATE/run/game.gba routes/26281796.route 872857 2
+target/release/skim prove BUILD/mgba_libretro.so PRIVATE/run/game.gba routes/26281796.route PRIVATE/check routes/26281796.checks
+```
+
+Omit `872857 2` to watch from the start at 1×. `prove` verifies the randomized cartridge and the expanded controller masks, boots the core, samples game state every frame and compares all **1,471** [work-RAM checks](routes/26281796.checks). It requires the eight badges, gym and dojo clears, a solo Safari entry and capture, wins against trainers 410–413 and 439 in order, the Champion and game-clear events, and the actual Hall of Fame screen callback. It writes a private final PNG plus `.checks`, `.tsv` and `.turns.tsv`. Compare the latter three to the published files. The [SKIM1 movie](routes/26281796.movie) is an alternative for the exact same core binary. A new build may have a different binary hash; use `prove` on the portable tape rather than disabling the movie's identity checks.
+
+See [verification notes](VERIFICATION.md) for what is and is not checked, the frame convention, how to inspect a turn without running the whole tape, and how to generate a shorter prefix.
+
+## From the lab to the League
 
 `routes/parcel.route` is the first 21,684 frames. It sets Fast/Off/Set, talks to Mom, picks the middle ball, wins the lab battle, learns Crabhammer and delivers the parcel. Lapras's Poké Doll is removed in the lab before leaving. The older exploratory opening at a0e5f72 left this inert item attached and is superseded. Expected final work-RAM SHA-256: `54fd517a2208420dce238bedc4a76e3793050801c3fce24f111b9cdd10cf3652`. `opening.route` is a cross-seed timing experiment, not the selected run.
 
@@ -23,7 +42,9 @@ Subsequent independently replayed prefixes, each with a matching TSV trace in `r
 * `lavender.route`: 308,465 frames; 68 trainers. Rock Tunnel without Flash. Defeat the Tower rival on arrival, then leave to get the Scope.
 * `erika.route`: 360,154 frames; 78 trainers. Collect Tea and HM02, clear the gym before Rocket Hideout.
 * `flute.route`: 443,463 frames; 98 trainers. Route the spinner maze, collect the Silph Scope, teach Fly to the helper, revisit the Tower for the story, avoid the purified healing area, win the mandatory unveiled ghost fight, get the Flute, and **run** from the Route 12 static encounter. The story ghost is a separate event in the audit, not an optional wild kill or a trainer.
-* `safari.route`: 477,961 frames; 103 trainers. Reach Safari West with four badges; collect the Gold Teeth and Surf before going after the pivot. Don't clear Silph Co. or the dojo yet: that experience will be worth much more to the new lead. Final WRAM `c871165c58ff31723a85bb33bcefe884538ac62d3c88f54fee3addd1f08a6c30`.
+* `safari.route`: 482,614 frames; 103 trainers. Save Silph and the dojo for later. Box Seviper first, then enter Safari with Lapras alone. Collect the Gold Teeth and Surf and reach the western grass. This replaces the earlier access experiment with the helper still in the party.
+* `pivot.route`: 496,910 frames; the one-ball catch, Strength, boxing Lapras, retrieving Seviper and teaching Crawdaunt TM34. The second half starts with Route 15, then the dojo and Silph, Sabrina, Koga, Cinnabar, Viridian, the Route 22 rival and Victory Road.
+* `26281796.route`: the full run. The League takes **34 attack choices against 30 opponents**, without a player heal or PP refill between the fights. See [the finish](STRATEGY.md#the-league-40-pp-for-30-enemies) for why even knocking out Noctowl at no HP cost can be a losing move.
 
 ### What one frame buys
 
@@ -44,7 +65,7 @@ The middle ball was fixed *before* searching. In FireRed this is Squirtle's slot
 
 ## Reproduce
 
-Linux, Rust 1.91+, OpenSSL development library (`libcrypto`), JDK 11, CMake, C compiler, FFmpeg for private inspection. The workspace has no third-party Cargo dependencies. Keep your own cartridge and all derived files in a private directory **outside** this checkout. Do not upload them.
+Linux, Rust 1.91+, OpenSSL development library (`libcrypto`), JDK 11, CMake, a C compiler, FFmpeg (`ffmpeg` for the proof screenshot, `ffplay` for watching). The workspace has no third-party Cargo dependencies. Keep your own cartridge and all derived files in a private directory **outside** this checkout. Do not upload them. Replace `CLEAN.gba` with your own FireRed (U) revision 1.1 dump (SHA-1 `dd5945db9b930750cb39d00c84da8571feebf417`); `TOOLS`, `MGBA`, `BUILD`, and `PRIVATE` are paths, not shell variables. Run from the repository root. If you're only checking the source and input consistency, `cargo test --workspace` needs no game or emulator.
 
 ```text
 cargo test --workspace
@@ -71,7 +92,10 @@ The two `scout` numbers are lead level at Safari and projected League level. `sw
 ```text
 target/release/sweep TOOLS CLEAN.gba PRIVATE/batch1 0 250000 16 20
 target/release/sweep TOOLS CLEAN.gba PRIVATE/batch2 4000000 1000000 24 60
+target/release/sweep rank PRIVATE/shortlist.tsv PRIVATE/batch1/ranking.tsv PRIVATE/batch2/ranking.tsv
 ```
+
+Compare the result to [shortlist.tsv](routes/shortlist.tsv). **Skip the sweep to play the TAS**: a single `roll` with the selected seed is sufficient.
 
 ## Emulator and movies
 
@@ -93,6 +117,6 @@ For interactive authoring in a **private** scratch directory, copy or link the c
 
 ## References and scope
 
-* [Seed search and validation against ZX methods](tools/seed/README.md); [waypoint compiler and route hints](tools/waypoints/README.md). These targets are not proof of traversal.
+* [TAS authoring tools](tools/tas/README.md) · [Seed search and validation against ZX methods](tools/seed/README.md) · [Waypoint compiler and route hints](tools/waypoints/README.md). The hints are planning aids; where they differ from the recorded route, the replay is authoritative.
 * [Ironmon Tracker](https://github.com/besteon/Ironmon-Tracker/tree/41e671124fbc1e944480adfe62fc62dac26fd5b8), [Gen III symbols](https://github.com/40Cakes/pokebot-gen3/tree/ff8602f225c95ae268bc7951aae89d83c11e7fd0/modules/data/symbols), [FireRed structures](https://github.com/pret/pokefirered), [ZX ROM layouts](https://github.com/Ajarmar/universal-pokemon-randomizer-zx/blob/v4.6.0/src/com/dabomstew/pkrandom/config/gen3_offsets.ini).
 * [Player strategy notes](https://pastebin.com/36B03n7C) highlight Perish Song, Destiny Bond, Counter and Mirror Coat. [Reimi's reported clear](https://www.gamesradar.com/games/pokemon/pokemons-hardest-challenge-has-finally-been-completed-after-15-months-and-easily-over-100k-collective-attempts-and-it-took-an-absolute-monster-crobat-to-do-it/) is prior art. This project makes no first-clear claim.

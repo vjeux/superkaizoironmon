@@ -290,6 +290,47 @@ impl<'a> Rom<'a> {
         }
         Ok(out)
     }
+    pub fn supplies(&self) -> Result<()> {
+        if self.delta == 0 {
+            return Err("supply locator needs US 1.1".into());
+        }
+        for row in include_str!("../../waypoints/maps.tsv").lines() {
+            let (pair, name) = row.split_once('\t').ok_or("bad map manifest")?;
+            let (bank, id) = pair.split_once('.').ok_or("bad map id")?;
+            let offset = self
+                .ptr(self.ptr(0x352718 + bank.parse::<usize>()? * 4)? + id.parse::<usize>()? * 4)?;
+            if self.word(offset + 6)? == 0 {
+                continue;
+            }
+            let events = self.ptr(offset + 4)?;
+            let count = self.bytes[events] as usize;
+            if count == 0 {
+                continue;
+            }
+            let list = self.ptr(events + 4)?;
+            for i in 0..count {
+                let a = list + i * 24;
+                if self.data(a, 24)?[1] != 92 {
+                    continue;
+                }
+                let s = self.ptr(a + 16)?;
+                let data = self.data(s, 12)?;
+                if data[..3] != [0x1a, 0, 0x80] || data[5..8] != [0x1a, 1, 0x80] || data[10] != 9 {
+                    continue;
+                }
+                let item = self.word(s + 3)?;
+                if matches!(item,19..=21|34..=37|69|71|138|141) {
+                    println!(
+                        "{pair} {name} {},{} item={item} flag={:x}",
+                        self.word(a + 4)?,
+                        self.word(a + 6)?,
+                        self.word(a + 20)?
+                    )
+                }
+            }
+        }
+        Ok(())
+    }
     pub fn team(&self, id: usize) -> Result<Vec<Foe>> {
         if !(1..=742).contains(&id) {
             return Err("invalid trainer".into());

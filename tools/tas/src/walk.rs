@@ -270,6 +270,11 @@ impl Play {
         Err(format!("field timeout, callback {:x}", self.cb()).into())
     }
     fn one_step(&mut self, k: u16) -> Result<bool> {
+        let k = if std::env::var_os("SKIM_RUN").is_some() {
+            k | 1
+        } else {
+            k
+        };
         let before = self.pos();
         let map = self.map();
         let at = self.inputs.len();
@@ -305,11 +310,11 @@ impl Play {
         self.settle(false)?;
         Ok(true)
     }
-    // Enter with Lapras and the field-only helper. Drive individual steps to keep
-    // the pre-encounter input boundary; branch on timing, never edit the encounter.
+    // Solo Lapras for the strict route; also supports the exploratory branch
+    // with a field-only helper. Search timing without changing the encounter.
     pub fn hunt(&mut self, first: usize, attempts: usize) -> Result<()> {
-        if self.map() != 1066 || self.r(0x2024029, 1) != 2 || self.pos().1 != 27 {
-            return Err("start on West grass row 27 with two party members".into());
+        if self.map() != 1066 || !(1..=2).contains(&self.r(0x2024029, 1)) || self.pos().1 != 27 {
+            return Err("start on West grass row 27 with the pre-pivot lead".into());
         }
         let origin = self.c.snapshot()?;
         let base = self.inputs.len();
@@ -388,6 +393,81 @@ impl Play {
         }
         println!("{slots}/{total} matching encounters; using delay {i}");
         Ok(())
+    }
+    pub fn push(&mut self, token: &str) -> Result<()> {
+        let coords = token
+            .split(',')
+            .map(str::parse::<i32>)
+            .collect::<std::result::Result<Vec<_>, _>>()?;
+        let [x, y, gx, gy] = coords[..] else {
+            return Err("push:x,y,gx,gy".into());
+        };
+        let mut rock = (x, y);
+        let goal = (gx, gy);
+        let mut banned = HashSet::new();
+        for _ in 0..80 {
+            if rock == goal {
+                return Ok(());
+            }
+            let mut grid = self.grid(false)?;
+            if !grid.objects.remove(&rock) {
+                return Err(format!("no active boulder at {rock:?}; move closer").into());
+            }
+            let mut nodes = std::collections::VecDeque::from([(rock, self.pos(), None)]);
+            let mut seen = HashSet::new();
+            let mut answer = None;
+            while let Some((b, p, first)) = nodes.pop_front() {
+                if b == goal {
+                    answer = first;
+                    break;
+                }
+                if !seen.insert((b, p)) {
+                    continue;
+                }
+                grid.objects.insert(b);
+                for (dx, dy, dir) in DIR {
+                    let from = (b.0 - dx, b.1 - dy);
+                    let dest = (b.0 + dx, b.1 + dy);
+                    if banned.contains(&(b, dir)) || grid.objects.contains(&dest) {
+                        continue;
+                    }
+                    let (blocked, e, behavior) = grid.get(dest);
+                    if blocked != 0
+                        || e != grid.get(b).1
+                        || matches!(behavior, 0x60..=0x71) && dest != goal
+                    {
+                        continue;
+                    }
+                    if grid.get(from).0 != 0 || grid.objects.contains(&from) {
+                        continue;
+                    }
+                    if from != p && grid.path(p, from, 'g', &HashSet::new()).is_err() {
+                        continue;
+                    }
+                    nodes.push_back((dest, b, first.or(Some((from, dest, dir)))));
+                }
+                grid.objects.remove(&b);
+            }
+            let (from, dest, dir) =
+                answer.ok_or_else(|| format!("no push path {rock:?}->{goal:?}"))?;
+            if self.pos() != from {
+                self.walk(&format!("g{},{}", from.0, from.1))?;
+            }
+            self.one_step(dir)?;
+            self.frames(0, 18);
+            self.settle(false)?;
+            // FireRed pushes the boulder while the player stays on the adjacent tile.
+            let live = self.grid(false)?;
+            if live.objects.contains(&rock) {
+                banned.insert((rock, dir));
+                continue;
+            }
+            rock = dest;
+            if rock != goal && !live.objects.contains(&rock) {
+                return Err(format!("lost boulder {rock:?}").into());
+            }
+        }
+        Err("boulder push limit".into())
     }
     pub fn walk(&mut self, t: &str) -> Result<()> {
         if t == "grid" {
