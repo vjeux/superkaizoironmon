@@ -55,6 +55,8 @@ fn render(journal: &str) {
                 " ROSE!",
                 "FELL ASLEEP",
                 "FLINCHED",
+                "TOOK IN SUNLIGHT",
+                "HURT ITSELF",
                 " CONFUSED",
                 "SNAPPED OUT",
                 "MUST RECHARGE",

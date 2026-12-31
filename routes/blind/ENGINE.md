@@ -1,5 +1,7 @@
 # Search decisions, not worlds
 
+**Game 36 onward:** [Rust reviews and serial rounds](ROUNDS.md) replace the per-game assistant gate. Older single-game instructions below describe the components, which remain available. Each game is still individually sealed, replayed and reviewed.
+
 The first seven individually logged attempts had an AI assistant choose one action per prompt. Starting with [game 8](coach-08.txt), Rust answers modeled prompts. A review is still required before another game. One forward-only emulator, no timing controls, one draw, no peeking and no bulk runs. The engine is experimental; no blind clear yet.
 
 ## Why this design

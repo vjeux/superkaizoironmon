@@ -1,0 +1,274 @@
+//! Frozen-policy, serial, forward-only play. A completed game must have a
+//! validated reflection and matching independent replays before another draw.
+//! No seed selection. An exception, new milestone or unclassified result ends
+//! the round for external review, never causing a replacement draw.
+#[path = "coach-log/audit.rs"]
+mod audit;
+#[path = "review-round/decision.rs"]
+mod decision;
+#[path = "coach-log/reflect.rs"]
+mod reflect;
+use std::{
+    env, fs,
+    io::{Read, Write},
+    os::unix::net::{UnixListener, UnixStream},
+    path::{Path, PathBuf},
+    process::Command,
+    time::Instant,
+};
+type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
+fn exe(x: &str) -> Result<PathBuf> {
+    Ok(env::current_exe()?.with_file_name(x))
+}
+fn run(bin: &str, args: &[&str], alert: &Path) -> Result<()> {
+    let out = Command::new(exe(bin)?)
+        .args(args)
+        .env("SKIM_PROMPT_ALERT", alert)
+        .output()?;
+    if !out.status.success() {
+        return Err(format!(
+            "{bin} failed: {}. Inspect original run; do not redraw.",
+            String::from_utf8_lossy(&out.stderr)
+        )
+        .into());
+    }
+    Ok(())
+}
+fn classify(end: &str) -> Result<usize> {
+    let (receipt, status) = end.trim_end().split_once(" status=").ok_or("bad result")?;
+    let wins = receipt
+        .split_once(" wins=")
+        .ok_or("missing victories")?
+        .1
+        .parse()?;
+    if ![
+        "lead fainted",
+        "lead fainted during pivot",
+        "lead fainted in field or wild encounter",
+        "lead fainted during capture",
+        "lead fainted while catching",
+    ]
+    .iter()
+    .any(|e| status == *e || status.ends_with(&format!(": {e}")))
+    {
+        return Err(
+            format!("unclassified terminal or possible win: {end}; stop for inspection").into(),
+        );
+    }
+    Ok(wins)
+}
+fn dry(repo: &str, from: usize, to: usize) -> Result<()> {
+    let mut decisions = 0;
+    let mut matched = 0;
+    let root = Path::new(repo).join("routes/blind");
+    for n in from..=to {
+        let log = fs::read_to_string(root.join(format!("coach-{n:02}.txt")))?;
+        let r = decision::review(&log).map_err(|e| format!("game {n}: {e}"))?;
+        decisions += reflect::validate(&log, &r.rows)?;
+        matched += 1;
+    }
+    println!(
+        "dry audit only: {matched} terminal journals, {decisions} decisions; complete, legal, ordered. No games run or changed."
+    );
+    Ok(())
+}
+fn play(repo: &str, zx: &str, core: &str, start: usize, count: usize, path: &Path) -> Result<()> {
+    if !(1..=120).contains(&count) || start < 36 {
+        return Err("need 1..120 games starting after game 35".into());
+    }
+    let root = Path::new(repo).join("routes/blind");
+    let ledger = root.join("coached.tsv");
+    if start != fs::read_to_string(&ledger)?.lines().count() + 1 {
+        return Err("not the next round".into());
+    }
+    let mut report = fs::File::create_new(root.join(format!("round-{start:04}.tsv")))?;
+    writeln!(
+        report,
+        "game\twins\tdecisions\tbattle\tfirst_forest\tsecond_forest\tpewter\tclose\tno_clear\tunscored_alt\theal_risk\titems\trejected\tescape_failures\tfirst_risk\tlast_enemy_move\tframes"
+    )?;
+    let frozen = ["skim", "blind-deal", "one-game", "coach-log"]
+        .map(|x| -> Result<_> { Ok((x, fs::read(exe(x)?)?)) })
+        .into_iter()
+        .collect::<Result<Vec<_>>>()?;
+    let mut totals = [0usize; 10];
+    let begin = Instant::now();
+    for n in start..start + count {
+        for (bin, bytes) in &frozen {
+            if fs::read(exe(bin)?)? != *bytes {
+                return Err("engine changed during round; no new draw".into());
+            }
+        }
+        let d = PathBuf::from(format!("coached{n:02}"));
+        let num = n.to_string();
+        let name = d.to_str().unwrap();
+        if d.exists() || d.with_extension("tsv").exists() {
+            return Err("game already started; do not replace".into());
+        }
+        run("one-game", &["play", repo, zx, core, &num], path)?;
+        let end = fs::read_to_string(d.join("000001.result"))?;
+        let wins = classify(&end).map_err(|e| format!("game {n}: {e}"))?;
+        let export = d.join("review-input.txt");
+        run("coach-log", &[name, export.to_str().unwrap()], path)?;
+        let public = fs::read_to_string(export)?;
+        let r = decision::review(&public).map_err(|e| format!("game {n}: {e}"))?;
+        let choices = reflect::validate(&public, &r.rows)?;
+        let journal = fs::read_to_string(d.join("decisions.txt"))?;
+        let a = audit::audit(&journal);
+        if a.denied > 0 || r.gym {
+            println!("game {n}: {}", a.report());
+        }
+        if choices != a.choices || choices != r.choices {
+            return Err("review coverage mismatch".into());
+        }
+        let frames = end
+            .strip_prefix("frames=")
+            .and_then(|l| l.split_whitespace().next())
+            .ok_or("no frames")?
+            .parse::<usize>()?;
+        let key = |s: &str| {
+            s.bytes()
+                .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || b" -.'".contains(&c))
+        };
+        let last = a
+            .last_reply
+            .as_deref()
+            .filter(|v| key(v) && v.len() <= 18)
+            .unwrap_or("-");
+        let prefix = if r.gym {
+            "Pewter"
+        } else if r.first_forest {
+            "Forest"
+        } else if wins > 0 {
+            "travel"
+        } else {
+            "lab"
+        };
+        let risk = r
+            .first_risk
+            .map_or_else(|| "-".to_owned(), |v| v.to_string());
+        let heading = format!("{prefix} loss — Rust review.");
+        let evidence = format!(
+            "{wins} trainer wins, {choices} decisions, {} own and {} opposing move announcements. Last opposing move: {last}. Escape failures: {}. Rejected: {}.",
+            a.our_actions, a.foe_actions, a.escape_failures, a.denied
+        );
+        let focus = if a.denied != 0 {
+            "Inspect UI rejection before resuming"
+        } else if a.our_actions == 0 {
+            "Check priority and action denial; do not infer attack damage"
+        } else if r.heal > 0 {
+            "Compare spending medicine against repeat pressure"
+        } else if r.zero > 0 {
+            "Revisit weak lines and missing mechanics, not the cartridge"
+        } else if a.escape_failures > 0 {
+            "Assess escape and travel cost"
+        } else {
+            "Compare alternate actions across the round"
+        };
+        let lesson = format!(
+            "{focus}. Close: {}; zero sampled clears: {}; alternatives without scores: {}; first flagged choice: {risk}. Policy held fixed.",
+            r.close, r.zero, r.unscored
+        );
+        let check = format!(
+            "Rust audit: {choices} commitments validated; native and stock replay checks matched through {frames} frames."
+        );
+        let mut f = fs::File::create_new(root.join(format!("what-if-{n:02}.tsv")))?;
+        f.write_all(r.rows.as_bytes())?;
+        f.sync_all()?;
+        run(
+            "one-game",
+            &["sign", repo, &num, &heading, &evidence, &lesson, &check],
+            path,
+        )?;
+        if fs::read_to_string(&ledger)?.lines().count() != n {
+            return Err("filing mismatch".into());
+        }
+        writeln!(
+            report,
+            "{n}\t{wins}\t{choices}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{risk}\t{last}\t{frames}",
+            r.battle,
+            r.first_forest,
+            r.second_forest,
+            r.gym,
+            r.close,
+            r.zero,
+            r.unscored,
+            r.heal,
+            r.spend,
+            a.denied,
+            a.escape_failures
+        )?;
+        report.sync_all()?;
+        for (x, y) in totals.iter_mut().zip([
+            1,
+            usize::from(wins > 0),
+            usize::from(r.second_forest),
+            usize::from(r.gym),
+            usize::from(wins >= 9),
+            r.choices,
+            r.close,
+            r.zero,
+            usize::from(a.our_actions == 0),
+            r.heal,
+        ]) {
+            *x += y;
+        }
+        println!(
+            "through {n} elapsed={:.1}s games={} lab-wins={} reached-second={} pewter={} badge-candidates={} choices={} close={} zero-clear={} no-use={} heal-risk={}",
+            begin.elapsed().as_secs_f32(),
+            totals[0],
+            totals[1],
+            totals[2],
+            totals[3],
+            totals[4],
+            totals[5],
+            totals[6],
+            totals[7],
+            totals[8],
+            totals[9]
+        );
+        if wins >= 8
+            || a.denied > 0
+            || journal
+                .lines()
+                .filter(|l| l.starts_with("Alternative: "))
+                .count()
+                != choices
+        {
+            println!(
+                "Review checkpoint at game {n}: wins={wins}, rejected={}, no further draw.",
+                a.denied
+            );
+            break;
+        }
+    }
+    Ok(())
+}
+fn main() -> Result<()> {
+    let args = env::args().skip(1).collect::<Vec<_>>();
+    match args.as_slice(){
+    [mode,repo,lo,hi] if mode=="dry"=>dry(repo,lo.parse()?,hi.parse()?),
+    [mode,path] if mode=="listen"=>{let l=UnixListener::bind(path)?;let mut msg=String::new();l.accept()?.0.take(1024).read_to_string(&mut msg)?;fs::remove_file(path)?;println!("{msg}");Ok(())},
+    [mode,repo,zx,fast,start,count,socket] if mode=="play"=>{
+        let p=Path::new(socket).canonicalize()?;
+        use std::os::unix::fs::FileTypeExt;
+        if !p.metadata()?.file_type().is_socket(){return Err("start the exception listener first".into());}
+        let result=play(repo,zx,fast,start.parse()?,count.parse()?,&p);
+        if let Ok(mut s)=UnixStream::connect(&p){let _=writeln!(s,"round ended; use the round result");}result
+    },_=>Err("review-round dry REPO FIRST LAST | listen SOCKET | play REPO ZX CORE START COUNT SOCKET".into())}
+}
+#[test]
+fn no_automatic_redraw_after_a_stop() {
+    assert_eq!(
+        classify("frames=777 wins=1 status=done: lead fainted").unwrap(),
+        1
+    );
+    for s in [
+        "no path",
+        "Hall of Fame candidate, pending independent verification",
+        "all starters banned",
+        "timeout",
+        "controller error",
+    ] {
+        assert!(classify(&format!("frames=1 wins=0 status={s}")).is_err());
+    }
+}

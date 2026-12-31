@@ -97,6 +97,60 @@ fn learn_immunity_only_from_battle_text() {
     assert_eq!(notes.decide(&v, &chart), Some(0));
 }
 #[test]
+fn account_for_a_faster_announced_solar_release() {
+    use crate::player::tree::{Context, search};
+    let mut chart = [[10; 18]; 18];
+    chart[12][11] = 20;
+    let mut v = View {
+        mine: Actor {
+            stats: [70, 31, 31, 15, 48, 8],
+            types: [11, 15],
+            ability: 72,
+            level: 18,
+        },
+        hp: 70,
+        moves: std::array::from_fn(|_| Move::default()),
+        pp: [5, 5, 0, 0],
+        foe: Species {
+            id: 45,
+            base: [75, 80, 85, 50, 110, 90],
+            types: [12, 3],
+            ..Default::default()
+        },
+        level: 18,
+        pixels: 1,
+        lab: false,
+        disabled: 0,
+        last_forbidden: 0,
+        long_window: true,
+    };
+    v.moves[0] = Move {
+        id: 82,
+        kind: 16,
+        power: 1,
+        accuracy: 100,
+        pp: 10,
+        ..Default::default()
+    };
+    v.moves[1] = Move {
+        id: 98,
+        kind: 0,
+        power: 40,
+        accuracy: 100,
+        pp: 30,
+        priority: 1,
+        ..Default::default()
+    };
+    let ctx = Context {
+        mask: 3,
+        solar_release: true,
+        seen_faster: Some(false),
+        ..Default::default()
+    };
+    let s = search(&v, &Notes::default(), &chart, ctx, 3072).unwrap();
+    assert_eq!(s.first, 1, "{s:?}");
+}
+#[test]
 fn public_planner_races_heals_against_knockouts() {
     use crate::player::race::{Act, DEPLOY};
     let chart = [[10; 18]; 18];

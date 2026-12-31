@@ -57,6 +57,7 @@ pub struct Context {
     pub roots: bool,
     pub weather: Option<u8>,
     pub recharge: bool,
+    pub solar_release: bool,
     pub evasion: i8,
     pub speed_stage: i8,
     pub accuracy_drop: u8,
@@ -696,10 +697,16 @@ impl Tree<'_> {
         }
         // Stress a *revealed* OHKO move on some replies. The frequency is
         // a sensitivity assumption; do not treat defense as protection.
-        if self.ctx.ohko_risk && r.at(t, 62).is_multiple_of(3) {
+        if self.ctx.ohko_risk
+            && !(t == 0 && self.ctx.solar_release)
+            && r.at(t, 62).is_multiple_of(3)
+        {
             if r.at(t, 63) % 100 < 30 + self.v.level.saturating_sub(self.v.mine.level) {
                 p.hp = 0;
             }
+            return;
+        }
+        if t == 0 && self.ctx.solar_release && w.hit == 0 {
             return;
         }
         let adjusted = reply_accuracy(w.reply_acc, self.ctx.accuracy_drop.saturating_add(p.smoke));
@@ -742,7 +749,23 @@ impl Tree<'_> {
                 / if p.paralyzed { 4 } else { 1 };
             w.faster = speed > theirs || speed == theirs && r.at(t, 47).is_multiple_of(2);
         }
-        if let Some(set) = w.moves {
+        if t == 0 && self.ctx.solar_release {
+            let beam = Move {
+                id: 76,
+                kind: 12,
+                power: 120,
+                accuracy: 100,
+                ..Default::default()
+            };
+            w.moves = None;
+            w.physical = false;
+            w.selected = Attack::default();
+            w.reply_acc = 100;
+            w.hit = w.foe.full_hit(&beam, &self.v.mine, self.chart);
+            if self.ctx.weather == Some(2) {
+                w.hit /= 2;
+            }
+        } else if let Some(set) = w.moves {
             let at = if self.ctx.smart {
                 let turn = smart::Turn {
                     current: *p,
@@ -908,7 +931,10 @@ impl Tree<'_> {
                         if self.notes.damage[a] > 0
                             && count == 1
                             && d > 0
-                            && !matches!(m.id, 284 | 323 | 315 | 354 | 276)
+                            && !matches!(
+                                m.id,
+                                49 | 69 | 82 | 101 | 162 | 283 | 284 | 323 | 315 | 354 | 276
+                            )
                             && !(self.ctx.roots || self.ctx.reflect && side == 0)
                             && p.stages.0[atk - 1] == self.ctx.stages.0[atk - 1]
                             && p.drop[side] == 0

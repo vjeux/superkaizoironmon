@@ -164,6 +164,15 @@ impl Seat {
             return Ok(act.to_owned());
         }
         if self.engine {
+            if let Ok(path) = std::env::var("SKIM_PROMPT_ALERT")
+                && let Ok(mut s) = UnixStream::connect(path)
+            {
+                let _ = writeln!(
+                    s,
+                    "pending decision {n}: {}",
+                    std::env::current_dir()?.display()
+                );
+            }
             eprintln!("manual intervention needed: {prompt}");
         }
         self.answer(&prompt);

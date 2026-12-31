@@ -65,6 +65,10 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 33. **Magnemite — lab loss.** [Tape](coach-33.route) · [choices](coach-33.txt) · [review](what-if-33.tsv). Two super-effective Silver Winds left Wobbuffet at eleven columns. The faster Bite had already taken ten HP twice; the third landed before the finisher. Keep the reliable Bug attack. Use the displayed attack’s public accuracy in repeat-hit scenarios when the recorded loss matches instead of inventing miss chances for Bite.
 
+34. **Illumise — lab loss.** [Tape](coach-34.route) · [choices](coach-34.txt) · [review](what-if-34.tsv). Meteor Mash took 22 columns, three Comet Punch hits took 13, and the faster Kakuna finished with Spark. The second decision needed a high roll to finish from 26. The engine updates a tried move but not the other attacks against the same defense. Test sharing that evidence on independent lab scenarios before changing the chosen line.
+
+35. **Qwilfish → Walrein — first reviewed Brock fight.** [Tape](coach-35.route) · [choices](coach-35.txt) · [review](what-if-35.tsv). After a first-ball level-eight Forest pivot, Walrein cleared all five Forest trainers, the optional Route 22 rival and the camper. Mega Drain restored full HP against Brock’s Drowzee. Flame Wheel left Vileplume at 25 columns. It used Agility, then took in sunlight before Dragon Rage left two columns. SolarBeam knocked out Walrein from 82/82 before it could finish. Model the visible charge and order and keep fixed damage independent of prior bar estimates. A different second hit might have finished but is not a demonstrated win. First live use of partial Smart AI in the Forest; not a badge.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.

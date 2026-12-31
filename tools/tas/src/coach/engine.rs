@@ -71,6 +71,7 @@ pub(super) struct Intel {
     foe_aim: i8,
     psywave: bool,
     recharge: bool,
+    solar_release: bool,
     paralyzed: bool,
     frozen: bool,
     confused: bool,
@@ -111,6 +112,32 @@ fn update_stage(stage: i8, l: &str) -> i8 {
             0
         })
     .clamp(-6, 6)
+}
+fn charged_solar(lines: &str) -> bool {
+    for l in lines.lines().rev() {
+        if l.contains(" SENT OUT ") {
+            break;
+        }
+        if l.starts_with("FOE ") {
+            if l.contains(" USED ") {
+                return false;
+            }
+            if l.contains("TOOK IN SUNLIGHT") {
+                return true;
+            }
+        }
+    }
+    false
+}
+#[test]
+fn sunlight_is_not_a_free_turn() {
+    let charge = "FOE VILEPLUME TOOK IN SUNLIGHT!\nWALREIN USED DRAGON RAGE!";
+    assert!(charged_solar(charge));
+    assert!(!charged_solar(&format!(
+        "{charge}\nFOE VILEPLUME USED SOLARBEAM!"
+    )));
+    assert!(!charged_solar(&format!("{charge}\nLEADER SENT OUT GLOOM!")));
+    assert!(!charged_solar("WALREIN TOOK IN SUNLIGHT!"));
 }
 fn read_weather(l: &str) -> Option<u8> {
     if l.contains("SUNLIGHT GOT BRIGHT")
@@ -222,6 +249,7 @@ impl Intel {
             self.last_speed = v.mine.stats[3]
         }
         self.recharge = false;
+        self.solar_release = charged_solar(lines);
         let mut recharging_move = false;
         let mut foe_missed = false;
         for l in lines.lines() {
@@ -334,6 +362,11 @@ impl Intel {
             if l.contains("FOE'S REFLECT WORE OFF") {
                 self.reflect = false;
                 notes.enemy_changed()
+            }
+            if l.starts_with("FOE ") && l.contains("TOOK IN SUNLIGHT") {
+                their = Some(0);
+                first.get_or_insert(false);
+                self.tells.record(76);
             }
             if let Some((who, name)) = l.split_once(" USED ") {
                 foe = who.starts_with("FOE ");
@@ -472,6 +505,7 @@ impl Intel {
             own_confused: self.own_confused,
             smart: self.use_smart,
             recharge: self.recharge,
+            solar_release: self.solar_release,
             stages: self.stages,
             reserves: self.reserves,
             ohko_risk: self.ohko_risk,

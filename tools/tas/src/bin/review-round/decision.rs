@@ -1,0 +1,302 @@
+//! Machine review of a single public commitment at a time. The reviewer gets
+//! only the prompt through commit, never subsequent events or any cartridge.
+//! Scores are logged model rollouts, not probabilities or alternate histories.
+use std::fmt::Write;
+type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
+#[derive(Debug, Default)]
+pub struct Review {
+    pub rows: String,
+    pub choices: usize,
+    pub battle: usize,
+    pub close: usize,
+    pub zero: usize,
+    pub unscored: usize,
+    pub heal: usize,
+    pub spend: usize,
+    pub first_risk: Option<usize>,
+    pub first_forest: bool,
+    pub second_forest: bool,
+    pub gym: bool,
+}
+#[derive(Clone, Copy, Debug)]
+struct Eval {
+    n: i32,
+    value: i32,
+    clear: i32,
+    ko: i32,
+}
+fn field<'a>(s: &'a str, key: &str) -> Option<&'a str> {
+    s.split_ascii_whitespace().find_map(|x| x.strip_prefix(key))
+}
+fn score(tree: &str, a: &str) -> Option<Eval> {
+    let slot = if let Some(num) = a.strip_prefix("move") {
+        num.parse::<usize>().ok()?
+    } else if let Some(item) = a.strip_prefix("item") {
+        let arg = format!("Some({item})");
+        if field(tree, "heal=") == Some(&arg) {
+            5
+        } else if field(tree, "cure=") == Some(&arg) {
+            6
+        } else {
+            return None;
+        }
+    } else {
+        return None;
+    };
+    let line = field(tree, &format!("{slot}:n="))?;
+    let mut f = line.split(',');
+    let n = f.next()?.parse().ok()?;
+    let value = f.next()?.strip_prefix("value=")?.parse().ok()?;
+    let clear = f.next()?.strip_prefix("clear=")?.parse().ok()?;
+    let ko = f.next()?.strip_prefix("ko=")?.parse().ok()?;
+    (n > 0 && clear >= 0 && ko >= 0 && clear + ko <= n).then_some(Eval {
+        n,
+        value,
+        clear,
+        ko,
+    })
+}
+fn name(prompt: &str, a: &str) -> String {
+    if let Some(n) = a.strip_prefix("move").or_else(|| a.strip_prefix("replace"))
+        && let Some(line) = prompt
+            .lines()
+            .find_map(|l| l.strip_prefix(&format!("{n}: ")))
+    {
+        return line.split_once(" power=").map_or(a, |x| x.0).to_string();
+    }
+    if a.starts_with("item")
+        && let Some(l) = prompt.lines().find(|l| l.starts_with(&format!("{a}:")))
+    {
+        return l.to_owned();
+    }
+    a.into()
+}
+fn text<'a>(s: &'a str, key: &str) -> Option<&'a str> {
+    s.lines().find_map(|l| l.strip_prefix(key))
+}
+fn line_hp(line: &str) -> Option<(u32, u32)> {
+    let (x, y) = line
+        .split_once(" HP ")?
+        .1
+        .split_ascii_whitespace()
+        .next()?
+        .trim_end_matches([',', ';'])
+        .split_once('/')?;
+    Some((x.parse().ok()?, y.parse().ok()?))
+}
+fn issue(r: &mut Review) {
+    r.first_risk.get_or_insert(r.choices);
+}
+fn entry(r: &mut Review, prompt: &str, n: usize, a: &str) -> Result<()> {
+    if r.choices + 1 != n {
+        return Err("nonsequential decision".into());
+    }
+    r.choices = n;
+    let menu = text(prompt, "legal: ")
+        .ok_or("missing choices")?
+        .split_ascii_whitespace()
+        .collect::<Vec<_>>();
+    if !menu.contains(&a) {
+        return Err("action outside offered menu".into());
+    }
+    let tree = text(prompt, "Tree: ").unwrap_or("");
+    let offered = menu.iter().copied().filter(|&m| m != a).collect::<Vec<_>>();
+    let suggested = text(prompt, "Alternative: ").filter(|m| offered.contains(m));
+    let alt = offered
+        .iter()
+        .copied()
+        .filter_map(|m| score(tree, m).map(|s| (m, s.value)))
+        .max_by_key(|x| x.1)
+        .map(|x| x.0)
+        .or(suggested)
+        .or_else(|| offered.first().copied())
+        .unwrap_or("forced");
+    let selected = name(prompt, a);
+    let other = name(prompt, alt);
+    let mut verdict = "uncertain";
+    let mut effect = String::new();
+    let mut check = String::new();
+    if a.starts_with("item") {
+        r.spend += 1;
+    }
+    if let Some(ob) = text(prompt, "battle ") {
+        r.battle += 1;
+        r.gym |= ob.contains("map=6002 ");
+        if ob.contains("map=1000 ") {
+            r.first_forest |= ob.contains("wins=1 ");
+            r.second_forest |= ob.contains("wins=2 ");
+        }
+        let (hp, max) = line_hp(ob).ok_or("missing own HP")?;
+        let enemy = text(prompt, "vs ")
+            .and_then(|x| x.split_once(" public types="))
+            .map_or("unknown foe", |x| x.0);
+        write!(effect, "At {hp}/{max} vs {enemy}: ")?;
+        let danger = field(tree, "reply-window-loss=Some(")
+            .and_then(|x| x.trim_end_matches(')').parse::<u32>().ok());
+        let lethal = danger.is_some_and(|d| d >= hp);
+        let meds = menu.iter().filter(|m| m.starts_with("item")).count();
+        if lethal && meds > 0 && !a.starts_with("item") {
+            r.heal += 1;
+            issue(r);
+        }
+        if let Some(s) = score(tree, a) {
+            if s.clear == 0 {
+                r.zero += 1;
+                issue(r);
+            }
+            write!(
+                effect,
+                "{selected} modeled {}/{} clears, {} KOs against us",
+                s.clear, s.n, s.ko
+            )?;
+            if let Some(b) = score(tree, alt) {
+                let delta = s.value - b.value;
+                write!(
+                    effect,
+                    "; {other} modeled {}/{} clears, {} KOs against us. Value gap {delta:+}.",
+                    b.clear, b.n, b.ko
+                )?;
+                if delta.abs() <= 150 {
+                    r.close += 1;
+                    issue(r);
+                }
+                if delta < 0 {
+                    verdict = "change";
+                    issue(r);
+                } else if delta > 150 && s.clear > 0 && s.clear * b.n >= b.clear * s.n && !lethal {
+                    verdict = "keep";
+                }
+                if s.clear * b.n < b.clear * s.n {
+                    check="Inspect the HP, medicine and PP trade against lower immediate modeled survival.".into();
+                    issue(r);
+                }
+            } else if alt != "forced" {
+                r.unscored += 1;
+                issue(r);
+                write!(
+                    effect,
+                    "; offered {other} has no comparable search estimate."
+                )?;
+                check="Check whether a legality guard, missing mechanic or resource reservation excluded the alternative.".into();
+            }
+        } else {
+            return Err(format!("missing selected battle estimate at {n}").into());
+        }
+        if lethal {
+            write!(
+                effect,
+                " A repeat of the observed {} HP loss is lethal.",
+                danger.unwrap()
+            )?;
+            check = format!(
+                "Check move order and a finish before the reply; {meds} item choices offered. Net losses can include other effects."
+            );
+        }
+        if check.is_empty() {
+            check=if s_zero(tree,a){"No clear in sampled lines. Test disruption, priority and model omissions; do not infer impossibility."}else if verdict=="uncertain"{"Re-evaluate this close or resource-sensitive race on independent synthetic cases, not this cartridge."}else if a.starts_with("item"){"Compare effective healing with the cost of a free reply and the remaining block."}else if tree.contains("next-order-hint=Some(false)"){"Check whether a slower attack can survive first; selection is not execution."}else{"Retain the modeled edge only if it carries health, PP and recovery into the next forced fight."}.into();
+        }
+    } else if let Some(m) = text(prompt, "level-up: ") {
+        let new = m.split(" power=").next().unwrap();
+        effect = format!(
+            "For {new}, {a} ({selected}) versus {alt} ({other}): accepting consumes a slot and declining retains the old coverage."
+        );
+        check="Check usable move types, PP, attack class and loss of support before the next trainer.".into();
+    } else if let Some(c) = text(prompt, "wild capture: ") {
+        effect = format!(
+            "{}: {a} versus {alt}. A failed throw or failed escape can cost another reply.",
+            c.split(';').next().unwrap()
+        );
+        check = "Check known damage, safe exit and the ball reserved for the field partner.".into();
+    } else if let Some(c) = text(prompt, "wild ") {
+        effect = format!(
+            "{c}: {a} versus {other}. Using a medicine can expose the lead to another attack; escape can fail."
+        );
+        check =
+            "Compare the observed HP and status with the value of avoiding an extra turn in grass."
+                .into();
+    } else if let Some(c) = prompt.lines().find(|l| l.contains(" | map ")) {
+        let state = c.split_once(" | map ").unwrap().1;
+        let trade = if menu.contains(&"catch") {
+            "Catching commits before stats; passing spends more time in grass"
+        } else if menu.contains(&"rival") {
+            "The detour can buy XP before Pewter but exposes the lead to two opponents"
+        } else if menu.contains(&"center") {
+            "A Center can repair health and PP but adds return travel and possible wilds"
+        } else if menu.contains(&"scout") {
+            "Scouting trades a known set for uncertain catch quality and escape risk"
+        } else {
+            return Err(format!("unsupported field choice {n}").into());
+        };
+        effect = format!("Map {state}: {a} versus {alt}. {trade}.");
+        check="Compare paired checkpoint clears and remaining medicine using only information visible before commitment.".into();
+    } else {
+        return Err(format!("unrecognized decision {n}").into());
+    }
+    if alt == "forced" {
+        verdict = "forced";
+        effect.push_str(" Only one action was offered by the controller.");
+        check =
+            "Inspect the menu for omitted legal choices before calling the situation unavoidable."
+                .into();
+    }
+    if effect.contains(['\n', '\t']) || check.contains(['\n', '\t']) {
+        return Err("multiline decision".into());
+    }
+    writeln!(r.rows, "{n}\t{a}\t{alt}\t{verdict}\t{effect}\t{check}")?;
+    Ok(())
+}
+fn s_zero(tree: &str, a: &str) -> bool {
+    score(tree, a).is_some_and(|s| s.clear == 0)
+}
+pub fn review(s: &str) -> Result<Review> {
+    let mut r = Review::default();
+    let mut p = String::new();
+    let mut active = false;
+    for l in s.lines() {
+        if l.starts_with('#') {
+            if active {
+                return Err("prompt overlap".into());
+            }
+            active = true;
+            p.clear();
+        } else if let Some(c) = l.strip_prefix("commit\t") {
+            if !active {
+                return Err("orphan commitment".into());
+            }
+            let mut f = c.split('\t');
+            let n = f.next().ok_or("step")?.parse()?;
+            let a = f.next().ok_or("action")?;
+            entry(&mut r, &p, n, a)?;
+            active = false;
+        } else if active {
+            writeln!(p, "{l}")?;
+        }
+    }
+    if active || r.choices == 0 {
+        return Err("incomplete or empty game".into());
+    }
+    Ok(r)
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn no_hindsight() {
+        let journal = include_str!("../../../../../routes/blind/coach-21.txt");
+        let p = journal.split_once("#2 frame").unwrap().0;
+        let first = review(p).unwrap();
+        assert_eq!(first.choices, 1);
+        assert!(review(journal).unwrap().rows.starts_with(&first.rows));
+        assert!(review(&p.replace("legal: move2", "legal: move1")).is_err());
+    }
+    #[test]
+    fn reject_fabricated_scores() {
+        assert!(score("2:n=8,value=5,clear=5,ko=6", "move2").is_none());
+        assert_eq!(
+            score("heal=Some(3) 5:n=8,value=5,clear=5,ko=2", "item3")
+                .unwrap()
+                .clear,
+            5
+        );
+    }
+}
