@@ -77,6 +77,59 @@ fn learn_immunity_only_from_battle_text() {
     assert_eq!(notes.decide(&v, &chart), Some(0));
 }
 #[test]
+fn public_planner_races_heals_against_knockouts() {
+    use crate::player::race::{Act, DEPLOY};
+    let chart = [[10; 18]; 18];
+    let mut v = View {
+        mine: Actor {
+            stats: [90, 90, 55, 140, 60, 60],
+            types: [0, 0],
+            level: 25,
+            ability: 0,
+        },
+        hp: 15,
+        moves: [
+            Move {
+                id: 33,
+                kind: 0,
+                power: 80,
+                accuracy: 100,
+                pp: 20,
+                ..Move::default()
+            },
+            Move::default(),
+            Move::default(),
+            Move::default(),
+        ],
+        pp: [20, 0, 0, 0],
+        foe: Species {
+            id: 10,
+            base: [50; 6],
+            types: [3; 2],
+            ..Species::default()
+        },
+        level: 20,
+        pixels: 1,
+        lab: false,
+        disabled: 0,
+        last_forbidden: 0,
+        long_window: true,
+    };
+    let mut notes = Notes::default();
+    notes.incoming = 32;
+    assert_eq!(notes.race(&v, &chart, 20, DEPLOY), Some(Act::Attack(0)));
+    let mut notes = Notes::default();
+    notes.incoming = 32;
+    v.mine.stats[3] = 1;
+    assert_eq!(notes.race(&v, &chart, 75, DEPLOY), Some(Act::Heal));
+    assert!(notes.previous.is_none());
+    v.disabled = 33;
+    assert_eq!(notes.race(&v, &chart, 0, DEPLOY), None);
+    v.moves[0].id = 15;
+    v.disabled = 0;
+    assert_eq!(notes.race(&v, &chart, 0, DEPLOY), None);
+}
+#[test]
 fn visible_locks() {
     let mut n = Notes::default();
     n.record("CHOICE BAND'S EFFECT ALLOWS ONLY ICE PUNCH TO BE USED! ");
@@ -310,7 +363,9 @@ fn disjoint_draws_and_complete_accounting() {
     ] {
         assert_eq!(tape::expand(src).unwrap().len(), frames);
     }
-    for data in [first, second, third, fourth, fifth, sixth, seventh] {
+    let eighth = include_str!("../../../routes/blind/draws-008.tsv");
+    assert_eq!(eighth.lines().count(), 4800);
+    for data in [first, second, third, fourth, fifth, sixth, seventh, eighth] {
         for (i, l) in data.lines().enumerate() {
             let row = l.split('\t').collect::<Vec<_>>();
             assert_eq!(row.len(), 3);

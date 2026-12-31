@@ -219,8 +219,13 @@ impl Play {
     pub(crate) fn bar(&self) -> Result<u32> {
         self.c.hud()
     }
-    pub(crate) fn play_visible(&mut self) -> Result<()> {
-        let lab = self.blind_mut().lab;
+    pub(crate) fn visible(&self) -> Result<(View, crate::rom::Chart)> {
+        let lab = self
+            .straight
+            .as_ref()
+            .and_then(|p| p.blind.as_ref())
+            .ok_or("expected blind policy")?
+            .lab;
         let r = Rom::open(&self.cart)?;
         let mine = self.observed(0);
         if !lab && self.r(MY + 46, 2) != 0 {
@@ -252,9 +257,23 @@ impl Play {
             },
             long_window: matches!(self.map(), 1001..=1199 | 6002 | 7005 | 9006 | 10016),
         };
-        let chart = r.chart;
-        let name = r.species(self.r(MY, 2) as usize)?.name;
-        let pick = self.blind_mut().notes.decide(&v, &chart).ok_or_else(|| {
+        Ok((v, r.chart))
+    }
+    pub(crate) fn play_visible(&mut self) -> Result<()> {
+        use player::race::{Act, DEPLOY};
+        let (v, chart) = self.visible()?;
+        let (lab, mine, hp, level, pixels, pp) = (v.lab, v.mine, v.hp, v.level, v.pixels, v.pp);
+        let name = Rom::open(&self.cart)?.species(self.r(MY, 2) as usize)?.name;
+        let notes = &mut self.blind_mut().notes;
+        let pick = if lab || mine.level < 15 {
+            notes.decide(&v, &chart)
+        } else {
+            match notes.race(&v, &chart, 0, DEPLOY) {
+                Some(Act::Attack(i)) => Some(i),
+                _ => None,
+            }
+        }
+        .ok_or_else(|| {
             format!(
                 "no permitted modeled move: {:?}",
                 v.moves
@@ -279,17 +298,15 @@ impl Play {
         let b = self.blind_mut();
         b.pp_low |= pp[pick] <= 3;
         if lab {
-            let has_runner = mine.stats[1].max(mine.stats[4]) >= 13
-                && mine.stats[3] >= 10
-                && mine.stats[0] >= 19
-                && v.moves
-                    .iter()
-                    .any(|m| m.usable() && m.power >= 55 && m.accuracy >= 75);
-            // A fast but weak starter can still escape while scouting. Slow
-            // runners with no reliable attacks are too risky for this route.
-            b.retired = matches!(mine.ability, 4 | 25 | 37 | 53 | 54 | 74 | 75)
-                || (!has_runner && (mine.stats[3] < 13 || mine.stats[0] < 20));
-            b.look_for_runner = !has_runner && !b.retired;
+            // Never discard a runner on a minimum-stat rule. A weak or
+            // disabled opening in the lab can still leave a great loadout.
+            // Try a pivot only if there is no reliable offense and the lead
+            // has the speed to scout. A slow attacker gets to play.
+            b.retired = matches!(mine.ability, 4 | 25 | 37 | 53 | 54 | 74 | 75);
+            b.look_for_runner = !b.retired
+                && mine.stats[3] >= 13
+                && mine.stats[0] >= 20
+                && !player::has_offense(&v);
         }
         self.cursor(0x2023ffc, pick as u32)?;
         self.tap(256);

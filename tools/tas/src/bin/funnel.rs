@@ -1,9 +1,54 @@
 //! Post-mortem counts, never reads ROMs, seeds, battle memory or live draws.
 use std::{env, fs, path::Path};
+fn classify(status: &str) -> &'static str {
+    if status == "all three starters banned" {
+        return "invalid/starter";
+    }
+    if status.contains("lead fainted") || status.ends_with("battle outcome 2") {
+        return "fainted";
+    }
+    if status == "retired after lab" {
+        return "voluntary/post-lab";
+    }
+    if status.contains("retire:") || status.ends_with("five starter balls spent") {
+        return "voluntary/capture";
+    }
+    if status.contains("retired:") {
+        return "equipment-or-ability guard";
+    }
+    if status.contains("no permitted modeled move") || status.contains("no modeled legal move") {
+        return "unresolved move menu";
+    }
+    if status == "stage complete" {
+        return "route limit";
+    }
+    "other controller stop"
+}
+#[test]
+fn never_count_stops_as_losses() {
+    assert_eq!(classify("retired after lab"), "voluntary/post-lab");
+    assert_eq!(
+        classify("retire: unsafe to keep looking"),
+        "voluntary/capture"
+    );
+    assert_eq!(
+        classify("t47,45: retired: held item after lab or catch"),
+        "equipment-or-ability guard"
+    );
+    assert_eq!(classify("done: lead fainted"), "fainted");
+    assert_eq!(classify("unrecognized state"), "other controller stop");
+}
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     for d in env::args().skip(1) {
         let root = Path::new(&d);
         let rows = fs::read_to_string(root.join("results.tsv"))?;
+        let mut reasons = std::collections::BTreeMap::new();
+        for row in rows.lines() {
+            let (_, status) = row.split_once("status=").ok_or("missing outcome")?;
+            *reasons.entry(classify(status)).or_insert(0usize) += 1;
+        }
+        assert_eq!(rows.lines().count(), reasons.values().sum::<usize>());
+        println!("{d}: raw endpoints (before any append-only continuations): {reasons:?}");
         let mut n = [0usize; 12];
         let mut pivot = [0usize; 5];
         let mut raw = [0usize; 20];

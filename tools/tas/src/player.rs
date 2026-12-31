@@ -1,5 +1,6 @@
 //! Pure strategy. This module receives a player view and fixed Gen III
 //! mechanics. It has no link to a game instance, world, game file or seed.
+pub mod race;
 use crate::{
     rom::{Chart, Move, Species},
     scout::Actor,
@@ -93,6 +94,15 @@ fn legal(m: &Move, ab: u8, lab: bool) -> bool {
                 | 73
         )
         && (lab || !(matches!(ab, 37 | 74) && m.kind <= 8))
+}
+pub fn has_offense(v: &View) -> bool {
+    v.moves.iter().any(|m| {
+        legal(m, v.mine.ability, false)
+            && offensive(m)
+            && (matches!(m.id, 49 | 82 | 69 | 101)
+                || power(m, v.mine.stats[0], v.mine.stats[0], false) >= 55
+                    && accuracy(m, v.mine.ability) >= 75)
+    })
 }
 fn offensive(m: &Move) -> bool {
     offensive_at(m, m.power)
@@ -239,8 +249,8 @@ fn damage(m: &Move, power: u8, me: Actor, foe: Actor, chart: &Chart) -> u32 {
 /// constrain it; a hit observed on the HP bar updates our next estimate.
 fn scenarios(v: &View) -> impl Iterator<Item = Actor> + '_ {
     // Fixed quadrature points are unrelated to the cartridge RNG. Bake the
-    // six weights and their normalizer at compile time, stream one foe at a
-    // time and materialize only stats used by the outgoing damage calculation.
+    // six weights and their normalizer at compile time. Stream one foe at a
+    // time including hypothetical attacks for racing versus healing.
     const GRID: [[u32; 7]; 48] = {
         let mut grid = [[0; 7]; 48];
         let mut k = 0;
@@ -260,7 +270,7 @@ fn scenarios(v: &View) -> impl Iterator<Item = Actor> + '_ {
     let bst = v.foe.base.iter().map(|&x| u32::from(x)).sum::<u32>();
     GRID.iter().map(move |w| {
         let mut stats = [0; 6];
-        for i in [0, 2, 3, 5] {
+        for i in 0..6 {
             let b = 10 + u32::from(i == 0) * 10 + (bst - 70) * w[i] / w[6];
             stats[i] = (b * 2 + 12) * v.level / 100 + if i == 0 { v.level + 10 } else { 5 };
         }
@@ -374,7 +384,27 @@ impl Notes {
             }
         }
     }
+    pub fn race(
+        &mut self,
+        v: &View,
+        chart: &Chart,
+        heal: u32,
+        prices: race::Prices,
+    ) -> Option<race::Act> {
+        self.observe(v);
+        let action = race::plan(v, self, chart, heal, prices)
+            .or_else(|| self.baseline(v, chart).map(race::Act::Attack))?;
+        match action {
+            race::Act::Attack(pick) => self.remember(v, pick),
+            race::Act::Heal => self.previous = None,
+        }
+        Some(action)
+    }
     pub fn decide(&mut self, v: &View, chart: &Chart) -> Option<usize> {
+        self.observe(v);
+        self.baseline(v, chart)
+    }
+    fn observe(&mut self, v: &View) {
         if let Some((species, level, slot, bar, hp)) = self.previous {
             let slot = slot as usize;
             if (species as usize, level as u32) == (v.foe.id, v.level) {
@@ -406,6 +436,8 @@ impl Notes {
         self.shielded = false;
         self.reported_miss = false;
         self.saw_our_attack = false;
+    }
+    fn baseline(&mut self, v: &View, chart: &Chart) -> Option<usize> {
         if self.blocked {
             return None;
         }
@@ -618,6 +650,10 @@ impl Notes {
                     })
                     .max_by_key(|&i| (powers[i], hits[i], v.pp[i]))
             })?;
+        self.remember(v, pick);
+        Some(pick)
+    }
+    fn remember(&mut self, v: &View, pick: usize) {
         self.used_pp = v.pp[pick];
         self.previous = Some((
             v.foe.id as u16,
@@ -626,6 +662,5 @@ impl Notes {
             v.pixels as u8,
             v.hp as u16,
         ));
-        Some(pick)
     }
 }

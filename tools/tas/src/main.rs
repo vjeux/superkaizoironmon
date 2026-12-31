@@ -19,6 +19,7 @@ mod play;
 mod player;
 mod randomize;
 mod rom;
+mod school;
 mod scout;
 mod speed;
 mod straight;
@@ -65,6 +66,7 @@ fn probe() -> Vec<u8> {
 
 const USAGE: &str = "skim commands:
   capture CORE ROM ROUTE REFERENCE_CHECKS OUTPUT_DIR [FRAMES]
+  school STOCK SYNTHETIC_BLOCKS     (offline policy training and holdout)
   menus ROM ROUTE FROM NEW_DIR       (passive stock-core UI diagnosis)
   finish-field STOCK ROM OLD_PREFIX OUT_PREFIX (only the two pinned field stops)
   speed CORE ROM ROUTE OUT FRAMES_OR_all STRIDE  (0 = timing only)
@@ -186,6 +188,7 @@ fn run() -> Result<()> {
         ["capture", so, rom, route, checks, out, n] => {
             capture::capture(so, rom, route, checks, out, n.parse()?)
         }
+        ["school", stock, count] => school::run(stock, count.parse()?),
         ["menus", rom, route, from, out] => speed::menus(rom, route, from.parse()?, out),
         ["speed", so, rom, route, out, frames, stride] => {
             speed::run(so, rom, route, out, frames, stride)

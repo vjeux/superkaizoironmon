@@ -107,7 +107,38 @@ impl Play {
             .map_or(0, |x| u32::from(x.4).saturating_sub(hp).max(prior));
         let items = self.bag_contents();
         let bar = self.bar()?;
-        let Some(j) = choose(&items, max, hp, status, last, bar) else {
+        let basic = choose(&items, max, hp, status, last, bar);
+        let j = if self.r(M + 42, 1) >= 15 && !basic.is_some_and(|j| cures(items[j], status)) {
+            use crate::player::race::{Act, DEPLOY};
+            if hp >= max {
+                return Ok(false);
+            }
+            let Some((j, size)) = items
+                .iter()
+                .enumerate()
+                .map(|(i, &item)| (i, heal_value(item)))
+                .filter(|&(_, size)| size != 0)
+                .max_by_key(|&(i, size)| {
+                    (
+                        size.min(max - hp),
+                        std::cmp::Reverse(size),
+                        std::cmp::Reverse(i),
+                    )
+                })
+            else {
+                return Ok(false);
+            };
+            let (view, chart) = self.visible()?;
+            // Score on a copy. The actual observation advances only once.
+            let mut notes = self.blind_mut().notes;
+            if notes.race(&view, &chart, size, DEPLOY) != Some(Act::Heal) {
+                return Ok(false);
+            }
+            self.blind_mut().notes = notes;
+            j
+        } else if let Some(j) = basic {
+            j
+        } else {
             return Ok(false);
         };
         println!(
