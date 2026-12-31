@@ -19,7 +19,7 @@ pub fn audit(text: &str) -> Audit {
         if l.contains(" USED ")
             || l.contains("APPEARED!")
             || l.contains("GOT AWAY")
-            || l.starts_with("commit\t")
+            || (l.starts_with("commit\t") && l.split('\t').nth(2) != Some("flee"))
         {
             refused = false;
         }

@@ -697,15 +697,15 @@ pub(crate) fn resume_45(clean: &str) -> Result<()> {
 /// Only this interrupted capture has an extension. Both exits retain all
 /// original commands. No replay of a loss and no way to supply a key or delay.
 pub(crate) fn resume_120(clean: &str) -> Result<()> {
-    let old = "../coached120-stop";
+    let old = "../coached120-ball";
     let cart = fs::read(clean)?;
     let tape = fs::read_to_string(format!("{old}/000001.route"))?;
     let prior = fs::read_to_string(format!("{old}/results.tsv"))?;
     if digest(&cart) != STOCK
         || digest(tape.as_bytes())
-            != "495bebfaf748b57181b0ea3837ea6de55e9ea5d8ee4a1e2fcc1c270babc99d2d"
+            != "665e2b5d046e766386d56fe7aba32dbf6bbc3b8e40fa9653594c6553c1ec98be"
         || digest(prior.as_bytes())
-            != "f6d2c6c8a5bec7ba86d72fd7cb1e82aad4bece1acf3073c57e28725648799394"
+            != "b17ba9d1fa4a2118edae93de39fe160a66c829db2f564ec23168c8dfaf21b46e"
         || std::env::var_os("SKIM_RUN").is_some()
     {
         return Err("not the original Block interruption".into());
@@ -746,11 +746,11 @@ pub(crate) fn resume_120(clean: &str) -> Result<()> {
         }),
     };
     if !seen
-        || p.inputs.len() != 57261
+        || p.inputs.len() != 58354
         || p.cb() != 0x8011115
         || p.map() != 1000
         || p.r(MY, 2) != 130
-        || p.r(MY + 40, 2) != 19
+        || p.r(MY + 40, 2) == 0
         || p.r(MY + 88, 2) != 103
         || p.r(MY + 130, 1) != 8
     {
@@ -764,7 +764,8 @@ pub(crate) fn resume_120(clean: &str) -> Result<()> {
             }
             p.mash(1, 2);
         }
-        p.blocked_pivot()?;
+        p.blind_mut().rescue_throws = 5;
+        p.blocked_items()?;
         let (_, travel) = ROAD.split_once(" decide-pivot ").ok_or("route split")?;
         let (before, after) = travel
             .split_once("w g33,5 done e v26,26 heal")

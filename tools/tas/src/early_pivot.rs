@@ -256,7 +256,7 @@ impl Play {
         for _ in 0..1800 {
             self.watch_capture(&mut text)?;
             if self.control() == 0x802e44d {
-                return Err("Block active with no remaining balls after fifth throw".into());
+                return self.blocked_items();
             }
             if self.cb() == 0x80565c9 && self.r(0x2024029, 1) == 2 && self.r(0x2023e8a, 1) == 7 {
                 self.blind_mut().permanent_block = false;

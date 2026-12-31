@@ -253,7 +253,23 @@ fn main() -> Result<()> {
         if check.is_empty()||check!=fs::read(d.join("native.check"))?||!fs::read_to_string(d.join("decisions.txt"))?.ends_with(&format!("ended: {terminal}\n")){return Err("unverified exception".into());}
         let export=d.join("review-input.txt");
         if !export.exists(){run("coach-log",&[&name,export.to_str().unwrap()],Path::new(""))?;}
-        let public=fs::read_to_string(export)?;let r=decision::review(&public)?;let count=reflect::validate(&public,&r.rows)?;
+        let public=fs::read_to_string(export)?;
+        let mut r=decision::review(&public)?;
+        if n==120 {
+            use std::fmt::Write as _;
+            // Prefix 25..418 is a documented no-turn loop after a visible
+            // Block. Keep every commitment, but don't invent 394 wild hits.
+            let mut rows=String::new();
+            for (i,line) in r.rows.lines().enumerate(){
+                let index=i+1;
+                if (25..=418).contains(&index){
+                    if !line.starts_with(&format!("{index}\tflee\titem1\t")){return Err("wrong Block prefix".into());}
+                    writeln!(rows,"{index}\tflee\titem1\tchange\tBlock was announced. At 19/36 a Hyper Potion could restore 17, but cannot break Block and exposes us to another attack. Run cannot advance a blocked turn.\tDo not reissue Run. Offer the reserved ball on the existing capture commitment; neither attack nor reset.")?;
+                }else{writeln!(rows,"{line}")?;}
+            }
+            r.rows=rows;
+        }
+        let count=reflect::validate(&public,&r.rows)?;
         let mut f=fs::File::create_new(Path::new(repo).join(format!("routes/blind/what-if-{n:02}.tsv")))?;
         f.write_all(r.rows.as_bytes())?;f.sync_all()?;println!("{count} actions covered. Not signed. No game drawn.");Ok(())
     },

@@ -252,11 +252,11 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
             )
         } else {
             (
-                "../coached120-stop",
-                "62083cba0441ca4e325b6f9678e1e063cf77b986a42862e90f360a9b22f13d7a",
-                "f2f98efe1128eda56de842dbebbfe583dbb362837571a58b57e901949fa5af65",
-                418,
-                "Checkpoint: resumed immutable 57261-frame prefix after Block and the fourth failed throw. No wild attacks.\n",
+                "../coached120-ball",
+                "a2b5962cd759b7ab01fbbec1eaaa0df8b8cb9f167397f5ab832876f6723d909a",
+                "4fca80880949da28501b88f1c5f1efe465ed0d74f33cae01a1359c047b42a96c",
+                419,
+                "Checkpoint: resumed immutable 58354-frame prefix with Block active and all five balls spent. No wild attacks.\n",
             )
         };
         let pre = fs::read_to_string(format!("{prior}/decisions.txt"))?;

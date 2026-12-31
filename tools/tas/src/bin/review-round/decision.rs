@@ -207,6 +207,11 @@ fn entry(r: &mut Review, prompt: &str, n: usize, a: &str) -> Result<()> {
             c.split(';').next().unwrap()
         );
         check = "Check known damage, safe exit and the ball reserved for the field partner.".into();
+    } else if let Some(c) = text(prompt, "wild blocked: ") {
+        effect = format!(
+            "{c} {selected} versus {other}. A healing item can buy a reply but neither recovery nor Speed removes Block."
+        );
+        check="Use only legal items. Seek an opponent-initiated exit, not extra XP. Protect an emergency ball in future attempts.".into();
     } else if let Some(c) = text(prompt, "wild ") {
         effect = format!(
             "{c}: {a} versus {other}. Using a medicine can expose the lead to another attack; escape can fail."

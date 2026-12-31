@@ -215,6 +215,23 @@ impl Play {
             self.inputs.len(),
             items[j]
         );
+        // This command cannot cause an attack or select a party member other
+        // than the active lead. An X Speed is a separate no-target action.
+        self.use_bag_row(j, items[j])?;
+        self.frames(0, 135);
+        if self.cb() != 0x811ec19 || self.r(0x203b0a9, 1) != 0 {
+            return Err("expected party lead for medicine".into());
+        }
+        self.tap(256);
+        self.frames(0, 99);
+        self.mash(1, 200);
+        if self.cb() != 0x8011115 {
+            return Err("could not return to battle after medicine".into());
+        }
+        self.blind_mut().notes.previous = None;
+        Ok(true)
+    }
+    fn use_bag_row(&mut self, j: usize, id: u32) -> Result<()> {
         self.cursor(0x2023ff8, 1)?;
         self.tap(256);
         self.frames(0, 100);
@@ -249,25 +266,89 @@ impl Play {
             self.frames(0, 9)
         }
         if self.r(0x203ad04, 2) + self.r(0x203ad0a, 2) != j as u32
-            || self.r(self.sb() + 0x310 + 4 * j as u32, 2) != items[j]
+            || self.r(self.sb() + 0x310 + 4 * j as u32, 2) != id
         {
-            return Err("bag row changed before medicine".into());
+            return Err("bag row changed before item use".into());
         }
         self.tap(256);
         self.frames(0, 34);
         self.tap(256);
-        self.frames(0, 135);
-        if self.cb() != 0x811ec19 || self.r(0x203b0a9, 1) != 0 {
-            return Err("expected party lead for medicine".into());
+        Ok(())
+    }
+    // An opponent can still end its own encounter (e.g. Teleport). When
+    // Block prevents escape and all balls failed, advance only with legal
+    // in-battle items. No attacks, no PP-stalling against wilds, no retries.
+    pub(crate) fn blocked_items(&mut self) -> Result<()> {
+        if !crate::coach::active()
+            || !self.blind_mut().permanent_block
+            || self.blind_mut().rescue_throws != 5
+            || self.map() != 1000
+            || self.r(0x2024029, 1) != 1
+            || self.r(0x2022b4c, 4) & 8 != 0
+            || self.r(self.sb() + 0xfe4, 1) != 0
+        {
+            return Err("not the locked pre-badge Forest encounter".into());
         }
-        self.tap(256);
-        self.frames(0, 99);
-        self.mash(1, 200);
-        if self.cb() != 0x8011115 {
-            return Err("could not return to battle after medicine".into());
+        let mut text = crate::dialogue::Dialogue::default();
+        for _ in 0..16 {
+            if self.cb() != 0x8011115 || self.control() != 0x802e44d {
+                return Err("blocked capture lost prompt".into());
+            }
+            self.watch_capture(&mut text)?;
+            let hp = self.r(M + 40, 2);
+            let max = self.r(M + 44, 2);
+            let bag = self.bag_contents();
+            let mut choices = self
+                .medicine_actions()
+                .into_iter()
+                .filter(|x| x.2 > 0)
+                .collect::<Vec<_>>();
+            if let Some(j) = bag.iter().position(|&i| i == 77) {
+                choices.push((j, 77, 0));
+            }
+            choices.sort_by_key(|&(_, _, h)| (std::cmp::Reverse(h.min(max - hp)), h));
+            let Some(&(j, id, _)) = choices.first() else {
+                return Err("technical lock: Block, no balls or usable recovery or X Speed, no wild fighting".into());
+            };
+            let mut prompt = format!(
+                "wild blocked: HP {hp}/{max}; zero balls; only non-attacking items can advance a turn."
+            );
+            let mut opts = vec![];
+            for &(k, item, h) in &choices {
+                opts.push(format!("item{k}"));
+                prompt.push_str(&format!("\nitem{k}: id={item} heal={h}"));
+            }
+            let action = crate::coach::safari_choice(
+                self,
+                &prompt,
+                &opts,
+                &format!("item{j}"),
+                "No balls or escape. Use legal items to survive for a possible self-ending wild reply; X Speed itself cannot remove Block.",
+            )?;
+            if action != format!("item{j}") {
+                return Err("unexpected item decision in Block".into());
+            }
+            if id == 77 {
+                self.use_bag_row(j, id)?;
+                self.frames(0, 38);
+            } else {
+                self.spend_medicine(j)?;
+            }
+            for _ in 0..2100 {
+                self.watch_capture(&mut text)?;
+                if self.cb() == 0x80565c9 {
+                    return Err("inspect wild exit after Block before continuing".into());
+                }
+                if self.cb() == 0x8011115 && self.control() == 0x802e44d {
+                    break;
+                }
+                self.mash(1, 2);
+            }
+            if self.bag_contents() == bag {
+                return Err("no item consumed under Block".into());
+            }
         }
-        self.blind_mut().notes.previous = None;
-        Ok(true)
+        Err("blocked item budget".into())
     }
 }
 #[test]
