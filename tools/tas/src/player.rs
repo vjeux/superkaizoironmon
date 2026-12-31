@@ -54,7 +54,9 @@ pub struct Notes {
     pub enemy_def: [i8; 2],
     pub critical: bool,
     pub saw_our_attack: bool,
-    pub shielded: bool,
+    // A net bar change can combine our attack with another event. Keep
+    // the last uncontaminated hit instead of learning the combined delta.
+    bar_changed_elsewhere: bool,
     pub last_foe_action: bool,
     pub poison: bool,
     pub choice_band: Option<Name>,
@@ -123,6 +125,58 @@ fn conversion_two_replaces_the_last_revealed_type() {
     assert_eq!(n.no_progress[2], 0);
     n.record("TRAINER SENT OUT SPINDA!");
     assert_eq!(n.transformed_type, None);
+}
+#[test]
+fn learn_from_clean_hits_not_berry_or_residual_turns() {
+    let mut v = View {
+        mine: Actor {
+            stats: [34, 12, 21, 24, 34, 12],
+            level: 9,
+            types: [0; 2],
+            ability: 53,
+        },
+        hp: 28,
+        moves: Default::default(),
+        pp: [15; 4],
+        foe: Species {
+            id: 95,
+            ..Default::default()
+        },
+        level: 9,
+        pixels: 48,
+        lab: false,
+        disabled: 0,
+        last_forbidden: 0,
+        long_window: false,
+    };
+    v.moves[2] = Move {
+        id: 185,
+        kind: 17,
+        power: 60,
+        ..Default::default()
+    };
+    let mut n = Notes::default();
+    let mut hit = |n: &mut Notes, pixels: u32, extra: &str| {
+        n.remember(&v, 2);
+        n.record("EXPLOUD USED FAINT ATTACK!");
+        n.record("FOE ONIX USED MUD SHOT!");
+        n.record(extra);
+        v.pixels = pixels;
+        v.pp[2] -= 1;
+        n.observe(&v);
+    };
+    hit(&mut n, 29, "FOE ONIX'S ATTACK MISSED!");
+    assert_eq!(n.damage[2], 19);
+    hit(&mut n, 24, "FOE ONIX'S ORAN BERRY RESTORED HEALTH!");
+    assert_eq!(n.damage[2], 19);
+    hit(&mut n, 24, "FOE ONIX REGAINED HEALTH!");
+    assert_eq!(n.no_progress[17], 0);
+    hit(&mut n, 4, "FOE ONIX IS HURT BY POISON!");
+    assert_eq!(n.damage[2], 19);
+    hit(&mut n, 1, "EXPLOUD'S ORAN BERRY RESTORED HEALTH!");
+    assert_eq!(n.damage[2], 3);
+    n.record("TRAINER SENT OUT DRATINI!");
+    assert_eq!(n.damage, [0; 4]);
 }
 fn offensive(m: &Move) -> bool {
     offensive_at(m, m.power)
@@ -387,8 +441,23 @@ impl Notes {
                 break;
             }
         }
-        if line.contains("PROTECTED ITSELF") || line.contains("SUBSTITUTE") {
-            self.shielded = true
+        if [
+            "PROTECTED ITSELF",
+            "SUBSTITUTE",
+            "RESTORED HEALTH",
+            "REGAINED HEALTH",
+            "ABSORBED NUTRIENTS",
+            "IS HURT BY",
+            "IS BUFFETED",
+            "HURT ITSELF",
+            "HIT WITH RECOIL",
+            "WAS HURT BY",
+            "SAPPED BY LEECH SEED",
+        ]
+        .iter()
+        .any(|msg| line.contains(msg))
+        {
+            self.bar_changed_elsewhere = true;
         }
         if line.contains(" IS POISONED")
             || line.contains("WAS POISONED")
@@ -462,7 +531,7 @@ impl Notes {
                 if self.saw_our_attack
                     && self.used_pp > v.pp[slot]
                     && !self.reported_miss
-                    && !self.shielded
+                    && !self.bar_changed_elsewhere
                 {
                     if loss > 0 {
                         self.damage[slot] = if self.critical {
@@ -484,7 +553,7 @@ impl Notes {
             }
         }
         self.critical = false;
-        self.shielded = false;
+        self.bar_changed_elsewhere = false;
         self.reported_miss = false;
         self.saw_our_attack = false;
     }
