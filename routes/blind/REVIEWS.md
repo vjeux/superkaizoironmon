@@ -47,6 +47,8 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 24. **Cascoon — lab loss.** [Tape](coach-24.route) · [choices](coach-24.txt) · [review](what-if-24.tsv). Togepi attacked first. Four Rock Blast strikes took 22 columns. Sludge Bomb ended it before the second Rock Blast. The opening attack had a credible high roll but the search underpriced Spark and Ice Punch. Include their ability to deny future replies; compare quartered Speed, not automatic precedence, after paralysis.
 
+25. **Azumarill — lab loss.** [Tape](coach-25.route) · [choices](coach-25.txt) · [review](what-if-25.tsv). The level-eight Omastar used Thunder before Hydro Cannon could execute. ExtremeSpeed had priority, but Rock resists it and Omastar was still at full health. Keep the neutral same-type attack as the stronger opening; guaranteed chip is not the objective.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.

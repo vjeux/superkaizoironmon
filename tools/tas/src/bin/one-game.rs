@@ -119,9 +119,78 @@ fn verify(dir: &Path, fast: &Path) -> Result<()> {
     println!("stock and native checks identical in {:?}", now.elapsed());
     Ok(())
 }
+// Batch the bookkeeping, not the review. All prose and the per-action TSV
+// must be supplied by the reviewer. Each old gate still runs, in order, and
+// this command has no path to the randomizer or emulator.
+fn sign(
+    repo: &str,
+    num: &str,
+    heading: &str,
+    evidence: &str,
+    change: &str,
+    check: &str,
+) -> Result<()> {
+    let n = num.parse::<usize>()?;
+    if n == 0
+        || [heading, evidence, change, check]
+            .iter()
+            .any(|s| s.trim().len() < 10 || s.len() > 500 || s.chars().any(char::is_control))
+    {
+        return Err("need number, title, evidence, change and check".into());
+    }
+    let dir = env::current_dir()?.join(format!("coached{n:02}"));
+    let root = Path::new(repo).join("routes/blind").canonicalize()?;
+    let source = root.join(format!("what-if-{n:02}.tsv"));
+    let ledger = fs::read_to_string(root.join("coached.tsv"))?;
+    if ledger.lines().count() + 1 != n || !dir.join("results.tsv").exists() {
+        return Err("need the next completed game".into());
+    }
+    let verified = fs::read_to_string(dir.join("reference.check"))?;
+    if verified.is_empty() || verified != fs::read_to_string(dir.join("native.check"))? {
+        return Err("review needs matched checks".into());
+    }
+    let path = root.join("REVIEWS.md");
+    let current = fs::read_to_string(&path)?;
+    let marker = "## How to interpret these records";
+    if current.matches(marker).count() != 1 || current.contains(&format!("(coach-{n:02}.route)")) {
+        return Err("check review index before filing".into());
+    }
+    let entry = format!(
+        "{n}. **{heading}** [Tape](coach-{n:02}.route) · [choices](coach-{n:02}.txt) · [review](what-if-{n:02}.tsv). {evidence} {change}\n\n{marker}"
+    );
+    let gate = |args: &[&str]| -> Result<()> {
+        if !Command::new(bin("coach-log")?)
+            .arg(&dir)
+            .args(args)
+            .status()?
+            .success()
+        {
+            return Err(format!("{} failed: do not redraw", args[0]).into());
+        }
+        Ok(())
+    };
+    gate(&["reflect", source.to_str().ok_or("invalid review path")?])?;
+    gate(&["review", evidence, change, check])?;
+    gate(&["file", root.to_str().ok_or("invalid output path")?, num])?;
+    let tmp = path.with_extension("md.new");
+    {
+        use std::io::Write;
+        let mut f = fs::File::create_new(&tmp)?;
+        f.write_all(current.replacen(marker, &entry, 1).as_bytes())?;
+        f.sync_all()?;
+    }
+    fs::rename(tmp, path)?;
+    println!("Filed game {n}; no draw queued.");
+    Ok(())
+}
 fn main() -> Result<()> {
     let start = Instant::now();
     let args = env::args().skip(1).collect::<Vec<_>>();
+    if let [mode, repo, num, heading, evidence, change, check] = args.as_slice()
+        && mode == "sign"
+    {
+        return sign(repo, num, heading, evidence, change, check);
+    }
     let [mode, repo, zx, fast, num] = args.as_slice() else {
         return Err("one-game play|verify REPO ZX_DIR NATIVE_CORE NUMBER".into());
     };
