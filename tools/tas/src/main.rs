@@ -196,7 +196,7 @@ fn run() -> Result<()> {
         }
         ["school", stock, count] => school::run(stock, count.parse()?, 0, 0, "school"),
         [
-            mode @ ("arena" | "opponents" | "checkpoints"),
+            mode @ ("arena" | "opponents" | "checkpoints" | "opening"),
             stock,
             count,
             budget,

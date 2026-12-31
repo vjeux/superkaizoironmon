@@ -20,6 +20,11 @@ impl Reply {
             self.end = Some(hp);
         }
     }
+    pub fn residual(&mut self, hp: u32) {
+        if self.start.is_some() {
+            self.end.get_or_insert(hp);
+        }
+    }
     fn loss(&mut self, hp: u32) -> Option<u32> {
         let last = std::mem::take(self);
         last.start.map(|n| n.saturating_sub(last.end.unwrap_or(hp)))
@@ -32,6 +37,9 @@ fn recoil_is_not_part_of_the_enemy_hit() {
     h.move_start(false, 12);
     assert_eq!(h.loss(10), Some(8));
     assert_eq!(h.loss(9), None);
+    h.move_start(true, 22);
+    h.residual(8);
+    assert_eq!(h.loss(6), Some(14));
     h.move_start(false, 20);
     h.move_start(true, 18);
     assert_eq!(h.loss(10), Some(8));
@@ -39,8 +47,14 @@ fn recoil_is_not_part_of_the_enemy_hit() {
 #[derive(Default)]
 pub(super) struct Intel {
     pub observed: Reply,
+    pub stages: crate::player::setup::Stages,
+    pub aim: i8,
+    pub setup_allowed: bool,
+    pub reserves: u8,
+    pub sent: u8,
     weather: Option<u8>,
     last_loss: Option<u32>,
+    strongest_physical: Option<bool>,
     pub scouts: usize,
     pub seek: bool,
     pub pp_low: bool,
@@ -143,6 +157,7 @@ impl Intel {
         let mut their = None;
         let mut foe = false;
         let mut crit = false;
+        let mut physical = None;
         if self.last_speed != v.mine.stats[3] {
             self.tempo = None;
             self.last_speed = v.mine.stats[3]
@@ -159,14 +174,18 @@ impl Intel {
                 self.weather = Some(w);
             }
             if l.contains(" WOULD LIKE TO BATTLE!") {
+                self.sent = 0;
                 self.weather = None;
                 self.reflect = false;
                 self.turns = 0;
             }
             if l.contains(" SENT OUT ") {
+                self.sent = self.sent.saturating_add(1);
                 self.evasion = 0;
                 self.foe_aim = 0;
                 self.psywave = false;
+                self.strongest_physical = None;
+                physical = None;
                 self.speed_stage = 0;
                 recharging_move = false;
                 self.asleep = false;
@@ -226,11 +245,14 @@ impl Intel {
             if let Some((who, name)) = l.split_once(" USED ") {
                 foe = who.starts_with("FOE ");
                 let name = name.trim_end_matches('!');
-                let prio = (1..=354)
+                let announced = (1..=354)
                     .filter_map(|i| r.attack(i).ok())
-                    .find(|m| m.name == name)
-                    .map(|m| m.priority);
+                    .find(|m| m.name == name);
+                let prio = announced.as_ref().map(|m| m.priority);
                 if foe {
+                    physical = announced
+                        .filter(|m| m.power > 0 && !matches!(m.id, 237 | 311))
+                        .map(|m| m.kind <= 8);
                     self.psywave = name == "PSYWAVE";
                     recharging_move = matches!(
                         name,
@@ -269,7 +291,11 @@ impl Intel {
             .loss(v.hp)
             .filter(|_| !lines.contains(" SENT OUT "));
         if let Some(loss) = self.last_loss {
-            notes.incoming = before.max(if crit { loss.div_ceil(2) } else { loss })
+            let estimated = if crit { loss.div_ceil(2) } else { loss };
+            if estimated > 0 && estimated >= before {
+                self.strongest_physical = physical;
+            }
+            notes.incoming = before.max(estimated);
         } else if crit {
             notes.incoming = before.max(notes.incoming.div_ceil(2))
         }
@@ -314,6 +340,7 @@ impl Intel {
             return None;
         }
         let ctx = Context {
+            last_physical: self.strongest_physical,
             weather: self.weather,
             mask,
             full_restore: status != 0 && med.is_some_and(|m| m.1 == 19),
@@ -323,7 +350,10 @@ impl Intel {
             asleep: self.asleep,
             foe_paralyzed: self.paralyzed,
             recharge: self.recharge,
-            evasion: self.evasion,
+            stages: self.stages,
+            reserves: self.reserves,
+            can_setup: self.setup_allowed,
+            evasion: (self.evasion - self.aim).clamp(-6, 6),
             accuracy_drop: self.foe_aim.min(0).unsigned_abs(),
             psywave: self.psywave,
             speed_stage: self.speed_stage,

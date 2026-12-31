@@ -22,6 +22,7 @@ struct Lead {
     pp: [u32; 4],
     hp: u32,
     med: bool,
+    setup: bool,
 }
 impl Lead {
     fn new(g: &mut Dice, t: &Tables, s: &Species, level: u32) -> Self {
@@ -34,6 +35,7 @@ impl Lead {
             pp,
             hp: actor.stats[0],
             med: true,
+            setup: false,
         }
     }
     fn grow(&mut self, n: u32) {
@@ -53,6 +55,7 @@ impl Lead {
     fn block(&mut self, t: &Tables, levels: &[u32], id: u64, budget: usize, save: bool) -> bool {
         let mut recharge = false;
         let mut side = self.actor;
+        let mut stages = player::setup::Stages::default();
         for (j, &level) in levels.iter().enumerate() {
             if levels == GYM && j == 2 {
                 side = self.actor;
@@ -76,7 +79,7 @@ impl Lead {
                 pixels: 48,
                 disabled: 0,
                 last_forbidden: 0,
-                lab: false,
+                lab: levels == [8],
                 long_window: levels == GYM,
             };
             for turn in 0..16 {
@@ -115,6 +118,9 @@ impl Lead {
                 notes.observe(&v);
                 let med = self.med && (!save || levels == GYM || self.hp * 4 <= side.stats[0]);
                 let ctx = Context {
+                    stages,
+                    can_setup: self.setup && levels != GYM,
+                    reserves: (levels.len() - 1 - j) as u8,
                     mask: if med { 31 } else { 15 },
                     heal: if med { 20 } else { 0 },
                     seen_faster: observed,
@@ -151,6 +157,27 @@ impl Lead {
                 self.pp[i] -= 1;
                 notes.remember(&v, i);
                 notes.saw_our_attack = true;
+                if let Some(boost) = stages.apply(m.id) {
+                    assert!(self.setup);
+                    if first && loss > 0 {
+                        let def = if foe.kind <= 8 { 1 } else { 4 };
+                        self.hp = self
+                            .hp
+                            .saturating_sub((loss * 1000 / boost.scale(stages, def, 1000)).max(1));
+                    }
+                    if self.hp == 0 {
+                        return false;
+                    }
+                    if stages.0[2] != boost.0[2] {
+                        observed = None;
+                    }
+                    for index in 0..5 {
+                        side.stats[index + 1] = boost.scale(stages, index, side.stats[index + 1]);
+                    }
+                    stages = boost;
+                    notes.enemy_changed();
+                    continue;
+                }
                 let success = m.accuracy == 0 || our_hit < u32::from(m.accuracy);
                 notes.reported_miss = !success;
                 if success {
@@ -192,6 +219,9 @@ impl Lead {
             if gain > 0 {
                 self.grow(gain);
                 side = self.actor;
+                for i in 0..5 {
+                    side.stats[i + 1] = stages.scale(Default::default(), i, side.stats[i + 1]);
+                }
             }
         }
         true
@@ -335,6 +365,78 @@ fn sample(t: &Tables, id: u64, budget: usize, tot: &mut [Score; 15]) {
         let q = pewter(runner.clone(), t, id, budget, Some(gain), save);
         tot[8 + i].add(q, skip);
     }
+}
+pub(super) fn opening(t: &Tables, n: u64, budget: usize, offset: u64) -> Result<()> {
+    if !(96..=16384).contains(&budget) {
+        return Err("invalid opening budget".into());
+    }
+    let workers = thread::available_parallelism()
+        .map_or(1, |n| n.get())
+        .min(80) as u64;
+    let mut totals = [Score::default(); 4];
+    let start = std::time::Instant::now();
+    thread::scope(|scope| {
+        let mut jobs = vec![];
+        for k in 0..workers {
+            jobs.push(scope.spawn(move || {
+                let mut tally = [Score::default(); 4];
+                for j in (k..n).step_by(workers as usize) {
+                    let key = offset + j;
+                    let mut g = Dice(key);
+                    let mut s = g.draw(&t.species);
+                    while !s.eligible() {
+                        s = g.draw(&t.species)
+                    }
+                    let skill = *g.draw(&[14, 74, 97, 111, 133, 294, 339, 347, 349]);
+                    for band in 0..2 {
+                        let lvl = if band == 0 { 5 } else { 7 + g.get(3) };
+                        let mut runner = Lead::new(&mut g, t, s, lvl);
+                        runner.moves[3] = t.public[skill - 1].clone();
+                        runner.pp[3] = u32::from(runner.moves[3].pp);
+                        runner.med = band == 1;
+                        let eval = |mut p: Lead| {
+                            if band == 0 {
+                                let survived = p.block(t, &[8], key ^ 0xaf43, budget, false);
+                                ResultRow {
+                                    survived,
+                                    med: false,
+                                    first: survived,
+                                }
+                            } else {
+                                forest(p, t, key ^ 0xa751, budget, false)
+                            }
+                        };
+                        let base = eval(runner.clone());
+                        runner.setup = true;
+                        let setup = eval(runner);
+                        tally[band * 2].add(base, base);
+                        tally[band * 2 + 1].add(setup, base);
+                    }
+                }
+                tally
+            }));
+        }
+        for job in jobs {
+            for (a, b) in totals.iter_mut().zip(job.join().unwrap()) {
+                a.merge(b)
+            }
+        }
+    });
+    println!(
+        "Paired lab + Forest: 3 attacks and one public boost; n={n} each, budget={budget}, offset={offset}, elapsed={:?}",
+        start.elapsed()
+    );
+    for (name, s) in ["lab attacks", "lab setup", "Forest attacks", "Forest setup"]
+        .into_iter()
+        .zip(totals)
+    {
+        assert_eq!(u64::from(s.total), n);
+        println!(
+            "{name} first={} through={} with-potion={} gains={} losses={}",
+            s.first, s.wins, s.med, s.better, s.worse
+        )
+    }
+    Ok(())
 }
 pub(super) fn evaluate(tab: &Tables, n: u64, budget: usize, offset: u64) -> Result<()> {
     if !(96..=16384).contains(&budget) {

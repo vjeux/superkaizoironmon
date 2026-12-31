@@ -2,6 +2,7 @@
 //! The tree is keyed by action/observation history, never by a sampled world.
 //! Root sequential halving shares synthetic draws across candidates. Deeper
 //! nodes use UCB with a public heuristic prior. No save/load or emulation.
+use super::setup::Stages;
 use super::{Name, Notes, View, accuracy, damage, legal, power, scenarios};
 use crate::{
     rom::{Chart, Move},
@@ -41,6 +42,10 @@ struct Node {
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Context {
     pub heal: u32,
+    pub stages: Stages,
+    pub reserves: u8,
+    pub can_setup: bool,
+    pub last_physical: Option<bool>,
     pub full_restore: bool,
     pub immobilized: bool,
     pub asleep: bool,
@@ -88,6 +93,7 @@ struct Position {
     guard: u8,
     screen: u8,
     elapsed: u8,
+    stages: Stages,
 }
 #[derive(Clone, Copy)]
 struct World {
@@ -119,6 +125,22 @@ fn charge(id: usize) -> bool {
 }
 fn effective(m: &Move) -> bool {
     m.power > 0 || matches!(m.id, 49 | 69 | 82 | 101 | 162 | 283)
+}
+fn return_damage(id: usize, physical: bool, hit: u32, types: [u8; 2]) -> u32 {
+    match id {
+        68 if physical && !types.contains(&7) => hit * 2,
+        243 if !physical && !types.contains(&17) => hit * 2,
+        _ => 0,
+    }
+}
+#[test]
+fn only_return_damage_from_the_matching_class() {
+    assert_eq!(return_damage(243, true, 14, [13, 13]), 0);
+    assert_eq!(return_damage(68, true, 14, [13, 13]), 28);
+    assert_eq!(return_damage(243, false, 9, [13, 13]), 18);
+    assert_eq!(return_damage(243, false, 9, [17, 3]), 0);
+    assert_eq!(return_damage(68, true, 9, [7, 3]), 0);
+    assert_eq!(return_damage(68, true, 0, [13, 13]), 0);
 }
 fn ineffective_status(id: usize, types: [u8; 2]) -> bool {
     match id {
@@ -223,6 +245,7 @@ fn smoke_stacks_but_caps() {
 }
 fn aim(m: &Move, ability: u8, evasion: i8) -> u32 {
     if evasion == 0
+        || Stages::default().apply(m.id).is_some()
         || m.accuracy == 0
         || matches!(m.id, 113 | 115 | 233 | 332 | 185 | 129 | 325 | 351)
     {
@@ -349,6 +372,9 @@ fn observation(p: Position, w: World, max: u32) -> u64 {
     ] {
         key = key * 8 + u64::from(x)
     }
+    for stage in p.stages.0 {
+        key = key * 13 + (stage + 6) as u64;
+    }
     key
 }
 struct Tree<'a> {
@@ -384,6 +410,7 @@ impl Tree<'_> {
         }
         for (i, m) in self.v.moves.iter().enumerate() {
             if p.pp[i] == 0
+                || p.stages.apply(m.id).is_some_and(|s| s == p.stages)
                 || (m.id == 252 && (p.elapsed != 0 || !self.ctx.first_turn))
                 || (m.id == 138 && !p.asleep)
                 || (sleep(m.id) && (p.asleep || p.paralyzed || p.poison))
@@ -486,6 +513,8 @@ impl Tree<'_> {
         if crit {
             hit *= 2
         } else {
+            let defense = if w.physical { 1 } else { 4 };
+            hit = hit * 1000 / p.stages.scale(self.ctx.stages, defense, 1000);
             if w.physical {
                 hit = stage(hit, p.weak)
             }
@@ -518,8 +547,9 @@ impl Tree<'_> {
             self.reply(p, w, r, t)
         } else {
             let m = &self.v.moves[a];
-            let faster = if p.cured && self.ctx.paralyzed {
-                self.v.mine.stats[3] * 4 > w.foe.stats[3]
+            let faster = if p.stages.0[2] != self.ctx.stages.0[2] || p.cured && self.ctx.paralyzed {
+                let speed = p.stages.scale(self.ctx.stages, 2, self.v.mine.stats[3]);
+                speed * if p.cured && self.ctx.paralyzed { 4 } else { 1 } > w.foe.stats[3]
             } else {
                 w.faster
             };
@@ -527,6 +557,7 @@ impl Tree<'_> {
                 || m.priority == w.selected.priority && (faster || p.paralyzed);
             let release = p.charged > 0;
             let hiding = matches!(m.id, 91 | 340);
+            let hp_before_reply = p.hp;
             if !(first || release && hiding) {
                 self.reply(p, w, r, t)
             }
@@ -551,11 +582,21 @@ impl Tree<'_> {
                 avoid = hiding;
             } else if r.at(t, 11) % 100 < aim(m, self.v.mine.ability, self.ctx.evasion) {
                 match m.id {
+                    id if p.stages.apply(id).is_some() => p.stages = p.stages.apply(id).unwrap(),
                     x if sleep(x) => {
                         if !matches!(self.notes.immunity, 15 | 72) {
                             p.asleep = true;
                             avoid = true;
                         }
+                    }
+                    68 | 243 => {
+                        let lost = hp_before_reply.saturating_sub(p.hp);
+                        p.enemy = p.enemy.saturating_sub(return_damage(
+                            m.id,
+                            w.physical,
+                            lost,
+                            w.foe.types,
+                        ));
                     }
                     28 | 108 | 134 | 148 => p.smoke = (p.smoke + 1).min(6),
                     48 | 109 => p.confused = true,
@@ -608,7 +649,10 @@ impl Tree<'_> {
                         if self.ctx.burn && p.cured && me.ability != 62 {
                             me.stats[1] *= 2;
                         }
-                        me.stats[atk] = stage(me.stats[atk], p.drop[side]);
+                        me.stats[atk] = stage(
+                            p.stages.scale(self.ctx.stages, atk - 1, me.stats[atk]),
+                            p.drop[side],
+                        );
                         target.stats[def] = stage(target.stats[def], p.def_drop[side]);
                         let count = strikes(m.id, r.at(t, 21));
                         let mut pow = if count > 1 {
@@ -635,6 +679,7 @@ impl Tree<'_> {
                             && d > 0
                             && !matches!(m.id, 284 | 323 | 315 | 354 | 276)
                             && !(self.ctx.roots || self.ctx.reflect && side == 0)
+                            && p.stages.0[atk - 1] == self.ctx.stages.0[atk - 1]
                             && p.drop[side] == 0
                             && p.def_drop[side] == 0
                         {
@@ -776,7 +821,29 @@ impl Tree<'_> {
             let taxes = if p.recover { 900 } else { 0 }
                 + if p.used { 380 } else { 0 }
                 + 250 * i32::from(p.drop[0] + p.drop[1]);
-            hp as i32 + pressure * (pp as i32 * 28 - taxes)
+            let carry = if self.ctx.reserves == 0 || p.stages == self.ctx.stages {
+                0
+            } else {
+                let mut gain = 0;
+                for (i, stage) in p.stages.0.iter().enumerate() {
+                    let matches_offense = matches!(i, 0 | 3)
+                        && self.v.moves.iter().enumerate().any(|(j, m)| {
+                            p.pp[j] != 0 && effective(m) && (m.kind <= 8) == (i == 0)
+                        });
+                    let weight = if matches_offense {
+                        260
+                    } else if i == 2 {
+                        200
+                    } else if i == 1 || i == 4 {
+                        90
+                    } else {
+                        0
+                    };
+                    gain += weight * i32::from(*stage - self.ctx.stages.0[i]);
+                }
+                gain.clamp(-600, 850) * i32::from(self.ctx.reserves.min(2))
+            };
+            hp as i32 + pressure * (pp as i32 * 28 - taxes) + carry
         };
         if p.enemy == 0 {
             return 12500 + reserve - 50 * i32::from(p.elapsed);
@@ -789,6 +856,7 @@ impl Tree<'_> {
         let v = self.v;
         let mut p = Position {
             hp: v.hp,
+            stages: self.ctx.stages,
             enemy: (w.foe.stats[0] * v.pixels).div_ceil(48).max(1),
             pp: v.pp.map(|x| x as u8),
             asleep: self.ctx.asleep,
@@ -856,7 +924,10 @@ pub fn search_with(
     for (i, m) in v.moves.iter().enumerate() {
         let key = Name::from_display(&m.name);
         if !legal(m, v.mine.ability, v.lab)
-            || !supported(m)
+            || !(supported(m)
+                || ctx.can_setup
+                    && ctx.stages.apply(m.id).is_some()
+                    && !(m.id == 174 && v.mine.types.contains(&7)))
             || v.pp[i] == 0
             || m.id == v.disabled
             || m.id == v.last_forbidden
@@ -896,11 +967,16 @@ pub fn search_with(
                     (x.min(foe.stats[0]) * accuracy(m, v.mine.ability) / foe.stats[0]) as i32;
             }
         }
-        let physical = r.at(0, 1).is_multiple_of(2);
+        let repeats = notes.incoming > 0 && !ctx.psywave && k % 4 != 0;
+        let physical = if repeats {
+            ctx.last_physical.unwrap_or(r.at(0, 1).is_multiple_of(2))
+        } else {
+            r.at(0, 1).is_multiple_of(2)
+        };
         let (a, d) = if physical { (1, 2) } else { (4, 5) };
         let power = [45, 60, 70, 80, 90, 100, 120, 135][(r.at(0, 2) % 8) as usize];
         let raw = (v.level * 2 / 5 + 2) * power * foe.stats[a] / v.mine.stats[d].max(1) / 50 + 2;
-        let hit = if notes.incoming > 0 && !ctx.psywave && k % 4 != 0 {
+        let hit = if repeats {
             notes.incoming * 100 / 92
         } else {
             raw * [75, 100, 100, 100, 125, 150, 200, 100][k % 8] / 100
@@ -964,6 +1040,7 @@ pub fn search_with(
         steps: 0,
     };
     let initial = Position {
+        stages: ctx.stages,
         hp: v.hp,
         pp: v.pp.map(|x| x as u8),
         asleep: ctx.asleep,

@@ -72,6 +72,15 @@ pub(crate) fn safari_choice(
     ask(p, view, choices)
 }
 pub fn battle_event(text: &str, hp: u32) {
+    if !text.starts_with("FOE ")
+        && (text.contains("IS HURT BY POISON") || text.contains("IS HURT BY ITS BURN"))
+    {
+        SEAT.with_borrow_mut(|s| {
+            if let Some(s) = s {
+                s.intel.observed.residual(hp);
+            }
+        });
+    }
     if let Some((actor, _)) = text.split_once(" USED ") {
         SEAT.with_borrow_mut(|s| {
             if let Some(s) = s {
@@ -260,6 +269,27 @@ fn miltank_can_heal_without_attacking() {
     assert!(parse("17\tmove1\tattack", 17, &choices).is_none());
     assert_eq!(capture_menu(2, 31, 31, &[]).1, ["ball", "flee"]);
 }
+#[test]
+fn slowking_menu_has_setup_only_where_permitted() {
+    let m = Move {
+        id: 294,
+        kind: 6,
+        ..Move::default()
+    };
+    assert!(enabled(&m, 56, false, 1000, [11, 14]));
+    assert!(!enabled(&m, 56, false, 6002, [11, 14]));
+    assert!(!enabled(&m, 56, false, 1079, [11, 14]));
+    assert!(!enabled(
+        &Move {
+            id: 105,
+            ..Move::default()
+        },
+        56,
+        false,
+        1000,
+        [11, 14]
+    ));
+}
 fn describe(m: &Move) -> String {
     format!(
         "{} power={} acc={} type={} prio={}{}",
@@ -271,7 +301,11 @@ fn describe(m: &Move) -> String {
         if m.contact { " contact" } else { "" }
     )
 }
-fn enabled(m: &Move, ability: u8, lab: bool) -> bool {
+fn enabled(m: &Move, ability: u8, lab: bool, map: u32, types: [u8; 2]) -> bool {
+    if player::setup::Stages::default().apply(m.id).is_some() {
+        return player::legal(m, ability, lab)
+            && player::setup::Stages::permits(m.id, lab, map, types);
+    }
     // Additional conservative exclusions: healing, forced self-KO, indirect
     // calls and permanent setup. Choosing a move never relaxes the rules.
     player::legal(m, ability, lab)
@@ -413,7 +447,7 @@ impl Play {
                 && (m.id != 173 || asleep)
                 && m.id != v.disabled
                 && m.id != v.last_forbidden
-                && enabled(m, v.mine.ability, v.lab);
+                && enabled(m, v.mine.ability, v.lab, self.map(), v.mine.types);
             writeln!(
                 info,
                 "{}: {} PP {} {} ability-adjusted acc={}{}",
@@ -470,6 +504,12 @@ impl Play {
                 && self.r(self.sb() + 0xfe4, 1) == 0
                 && v.hp * 4 > v.mine.stats[0]
                 && status == 0;
+            let stages = player::setup::Stages(std::array::from_fn(|i| {
+                self.r(MON + 25 + i as u32, 1).min(12) as i8 - 6
+            }));
+            let aim = self.r(MON + 30, 1).min(12) as i8 - 6;
+            let map = self.map();
+            let wins = self.straight.as_ref().unwrap().blind.as_ref().unwrap().wins;
             let notes = &mut self
                 .straight
                 .as_mut()
@@ -481,6 +521,12 @@ impl Play {
             SEAT.with_borrow_mut(|s| {
                 let s = s.as_mut().unwrap();
                 s.intel.update(&s.events, &v, &r, notes);
+                if s.intel.stages.0[0]!=stages.0[0] || s.intel.stages.0[3]!=stages.0[3]{notes.enemy_changed();}
+                s.intel.stages=stages;s.intel.aim=aim;
+                s.intel.setup_allowed=(v.lab&&map==4003)||map==1000;
+                let count:u8=if map==1000{match wins{1|3=>2,2|4=>3,_=>1}}else{1};
+                s.intel.reserves=count.saturating_sub(s.intel.sent.max(1));
+                if s.intel.setup_allowed{info.push_str(&format!("Exposure: own stages {:?} accuracy {aim}, estimated remaining after this foe {}.\n",stages.0,s.intel.reserves));}
                 if reserve && notes.incoming*6<v.hp*5 && meds.len()==1 && meds[0].1==13{
                     meds.clear();info.push_str("Exposure: conserve the only Potion above quarter HP without observed lethal pressure.\n");
                 }
@@ -600,7 +646,7 @@ impl Play {
         };
         let (v, _) = self.visible()?;
         let m = &v.moves[i];
-        if !enabled(m, v.mine.ability, v.lab) || v.pp[i] == 0 {
+        if !enabled(m, v.mine.ability, v.lab, self.map(), v.mine.types) || v.pp[i] == 0 {
             return Err("move unavailable at confirmation".into());
         }
         println!("decision\t{}\t{}\t{}", self.inputs.len(), i + 1, m.name);
