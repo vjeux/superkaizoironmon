@@ -3,6 +3,9 @@
 //! Each must contain an unstripped mgba_libretro.so from FAST.md.
 use std::{env, process::Command};
 const TEST: &str = r#"
+#define _GNU_SOURCE
+#include <dlfcn.h>
+#include <sys/stat.h>
 #include <mgba/internal/gba/gba.h>
 #include <mgba/core/timing.h>
 #include <stdio.h>
@@ -23,7 +26,16 @@ static void checkpoint(struct mTiming *t,void *ctx,uint32_t late){
     fwrite(vram,1024,1,stdout);fwrite(g.video.oam.raw,1024,1,stdout);fwrite(g.video.palette,1024,1,stdout);
 }
 int main(int argc,char **argv){
-    (void)argv;timed=argc>1;
+    // Check the resolved object, not the loader's search path. A stale
+    // RPATH can otherwise make both trials use the very same shared object.
+    Dl_info info;struct stat wanted,actual;
+    void *symbol=dlsym(RTLD_DEFAULT,"GBADMAInit");
+    if(argc<2 || !symbol || !dladdr(symbol,&info) || stat(info.dli_fname,&actual) ||
+       stat(argv[1],&wanted) || actual.st_dev!=wanted.st_dev || actual.st_ino!=wanted.st_ino){
+        fprintf(stderr,"wrong DMA library resolved\n");return 2;
+    }
+    timed=argc>2;
+    unsigned long ticks=0;
     cpu.master=(struct mCPUComponent*)&g; g.cpu=&cpu;
     GBAMemoryInit(&g);
     g.memory.wram=ram;g.memory.iwram=iram;g.memory.rom=cart;g.memory.romSize=sizeof(cart);g.video.vram=(uint16_t*)vram;
@@ -50,17 +62,26 @@ int main(int argc,char **argv){
         struct mTimingEvent marker={.callback=checkpoint,.priority=(i%2)?0x30:0x50};
         mTimingSchedule(t,&marker,timed?1024:1+varied()%1000);
         GBADMAUpdate(&g);
-        while(t->root){int delta=mTimingNextEvent(t);cpu.nextEvent=INT_MAX;mTimingTick(t,delta);}
+        while(t->root){int delta=mTimingNextEvent(t);cpu.nextEvent=INT_MAX;mTimingTick(t,delta);++ticks;}
         checkpoint(t,NULL,0);
     }
     if(ferror(stdout))return 1;
     if(timed)fprintf(stderr,"100k synthetic transfers: %.4fs\n",(double)(clock()-now)/CLOCKS_PER_SEC);
+    else fprintf(stderr,"%lu\n",ticks);
     return 0;
 }
 "#;
 fn main() {
-    let dirs = env::args().skip(1).collect::<Vec<_>>();
+    let dirs = env::args()
+        .skip(1)
+        .map(|d| std::fs::canonicalize(d).unwrap())
+        .collect::<Vec<_>>();
     assert_eq!(dirs.len(), 2);
+    let libraries = dirs
+        .iter()
+        .map(|dir| std::fs::canonicalize(dir.join("mgba_libretro.so")).unwrap())
+        .collect::<Vec<_>>();
+    assert_ne!(libraries[0], libraries[1], "same library requested twice");
     std::fs::write("dma-test.c", TEST).unwrap();
     assert!(
         Command::new("cc")
@@ -79,6 +100,7 @@ fn main() {
                 "-Imgba/src",
                 "dma-test.c",
                 "./build/mgba_libretro.so",
+                "-ldl",
                 "-o",
                 "dma-test"
             ])
@@ -86,16 +108,25 @@ fn main() {
             .unwrap()
             .success()
     );
-    let run = |d: &str| {
+    let run = |i: usize| {
         let mut c = Command::new("./dma-test");
-        c.env("LD_LIBRARY_PATH", d);
+        c.env("LD_LIBRARY_PATH", &dirs[i]).arg(&libraries[i]);
         c
     };
-    let snapshots = dirs
-        .iter()
-        .map(|d| {
-            let output = run(d).output().unwrap();
-            assert!(output.status.success());
+    let mut ticks = [0u64; 2];
+    let snapshots = (0..2)
+        .map(|i| {
+            let output = run(i).output().unwrap();
+            assert!(
+                output.status.success(),
+                "{}",
+                String::from_utf8_lossy(&output.stderr)
+            );
+            ticks[i] = std::str::from_utf8(&output.stderr)
+                .unwrap()
+                .trim()
+                .parse()
+                .unwrap();
             assert_eq!(output.stdout.len(), 10000 * (44 + 3 * 1024));
             output.stdout
         })
@@ -107,9 +138,12 @@ fn main() {
     {
         panic!("mismatch in case {} byte {}", index / 6232, index % 6232);
     }
-    println!("5000 DMA cases matched, including interfering event and completion");
+    assert!(ticks[1] < ticks[0], "no DMA coalescing observed: {ticks:?}");
+    println!(
+        "5000 DMA cases matched, including interfering event and completion; scheduler ticks {ticks:?}"
+    );
     for i in [0, 1, 1, 0, 0, 1] {
-        eprint!("{}: ", dirs[i]);
-        assert!(run(&dirs[i]).arg("time").status().unwrap().success());
+        eprint!("core {i}: ");
+        assert!(run(i).arg("time").status().unwrap().success());
     }
 }
