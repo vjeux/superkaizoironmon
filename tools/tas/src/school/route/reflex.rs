@@ -11,6 +11,9 @@ struct Row {
     scout: [ResultRow; 2],
 }
 fn features(lead: &Lead, t: &Tables) -> X {
+    available(lead, t, false)
+}
+fn available(lead: &Lead, t: &Tables, corrected: bool) -> X {
     let a = lead.actor;
     let [h, atk, def, speed, spa, spd] = a.stats.map(f64::from);
     let s = player::checkpoint_strength(a, &lead.moves, &t.chart) as f64;
@@ -23,7 +26,11 @@ fn features(lead: &Lead, t: &Tables) -> X {
             f64::from(m.power)
                 * if m.kind <= 8 { atk } else { spa }
                 * if a.types.contains(&m.kind) { 1.5 } else { 1. }
-                * f64::from(m.accuracy.max(1))
+                * f64::from(if m.accuracy == 0 && corrected {
+                    100
+                } else {
+                    m.accuracy.max(1)
+                })
                 / 100.
         })
         .fold(0., f64::max)
@@ -152,7 +159,9 @@ fn fit(rows: &[Row], i: usize) -> X {
     assert!(b.iter().all(|v| v.is_finite()));
     b
 }
-fn collect(t: &Tables, n: u64, budget: usize, start: u64, shift: bool) -> Vec<Row> {
+mod crossing;
+type Sample = fn(&Tables, u64, usize, bool) -> Row;
+fn collect(t: &Tables, n: u64, budget: usize, start: u64, shift: bool, row: Sample) -> Vec<Row> {
     let workers = thread::available_parallelism()
         .map_or(1, |k| k.get())
         .min(128) as u64;
@@ -211,7 +220,50 @@ fn evaluate(name: &str, rows: &[Row], w: [X; 2], j: usize) -> f64 {
     }
     worst
 }
-pub(in crate::school) fn run(t: &Tables, n: u64, budget: usize, offset: u64) -> Result<()> {
+pub(in crate::school) fn check(t: &Tables, n: u64, budget: usize, offset: u64) -> Result<()> {
+    if !(192..=12288).contains(&budget) || offset.checked_add(2 * n).is_none() {
+        return Err("bad holdout range".into());
+    }
+    let w = player::crossing::FIT;
+    for shift in [false, true] {
+        let rows = collect(
+            t,
+            n,
+            budget,
+            offset + u64::from(shift) * n,
+            shift,
+            crossing::linked,
+        );
+        for r in &rows {
+            assert_eq!(player::crossing::value(r.x) > 0., choose(r, w, 3));
+        }
+        let name = if shift { "holdout-shift" } else { "holdout" };
+        evaluate(name, &rows, w, 0);
+        evaluate(name, &rows, w, 3);
+        for i in 0..2 {
+            let mut score = Score::default();
+            for r in &rows {
+                let policy = |yes| if yes { r.scout[i] } else { r.stay };
+                score.add(policy(choose(r, w, 3)), policy(r.strength < 15120));
+            }
+            println!(
+                "{name} harsh={i} vs matched 15120: gained={} lost={}",
+                score.better, score.worse
+            );
+        }
+    }
+    Ok(())
+}
+pub(in crate::school) fn run(
+    t: &Tables,
+    n: u64,
+    budget: usize,
+    offset: u64,
+    travel: bool,
+) -> Result<()> {
+    let collect =
+        |t, n, b, s, shift| collect(t, n, b, s, shift, if travel { crossing::row } else { row });
+    println!("explicit scouting simulation={travel}");
     if !(192..=12288).contains(&budget) || offset.checked_add(4 * n).is_none() {
         return Err("bad reflex range".into());
     }

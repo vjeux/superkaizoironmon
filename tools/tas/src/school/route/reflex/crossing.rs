@@ -1,0 +1,218 @@
+//! Travel stress test. Models only synthetic, hypothetical encounters; no
+//! adapter, ROM encounter table, live party, actual enemy move set or tape.
+use super::*;
+const SLOTS: [(u32, usize, u32); 12] = [
+    (20, 0, 6),
+    (20, 1, 6),
+    (10, 0, 8),
+    (10, 1, 8),
+    (10, 0, 5),
+    (10, 1, 5),
+    (5, 2, 8),
+    (5, 3, 8),
+    (4, 3, 6),
+    (4, 4, 5),
+    (1, 3, 9),
+    (1, 4, 8),
+];
+fn land(mut roll: u32) -> (usize, u32) {
+    for (weight, group, level) in SLOTS {
+        if roll < weight {
+            return (group, level);
+        }
+        roll -= weight;
+    }
+    unreachable!()
+}
+// Duplicated species share an area mapping. Level modification is +50%,
+// minimum catch rate tier 4 (255), no attacking wilds, at most four balls.
+fn species<'a>(t: &'a Tables, g: &mut Dice) -> &'a Species {
+    loop {
+        let s = g.draw(&t.species);
+        if s.eligible() {
+            return s;
+        }
+    }
+}
+fn make(t: &Tables, s: &Species, l: u32, g: &mut Dice, shift: bool) -> Lead {
+    let mut p = Lead::new(g, t, s, l);
+    // One guaranteed damaging attack. Mix ordinary attacks and utility;
+    // unsupported utility remains unavailable to the search, not a free hit.
+    for i in 1..4 {
+        if g.get(100) < if shift { 42 } else { 32 } {
+            let m = loop {
+                let m = g.draw(&t.public);
+                if m.power == 0 && m.pp > 0 && player::legal(m, 0, false) {
+                    break m;
+                }
+            };
+            p.moves[i] = m.clone();
+            p.pp[i] = u32::from(m.pp);
+        }
+    }
+    p.setup = true;
+    p.smart_plan = true;
+    p.smart_bench = true;
+    p.shift = shift;
+    p
+}
+fn run_chance(speed: u32, wild: u32, attempt: u32) -> u32 {
+    if speed >= wild {
+        256
+    } else {
+        (speed * 128 / wild + attempt * 30).min(256)
+    }
+}
+fn reply(
+    t: &Tables,
+    g: &mut Dice,
+    player: &mut Lead,
+    wild: Actor,
+    moves: [&Move; 4],
+    harsh: bool,
+) -> u32 {
+    let m = moves[g.get(4) as usize];
+    let idle = g.get(100);
+    let roll = g.get(256);
+    let accuracy = g.get(100);
+    let d = if (!harsh && idle < 25) || accuracy >= player::accuracy(m, 0) {
+        0
+    } else {
+        resolve(wild, m, player.actor, wild.stats[0], &t.chart, roll)
+    };
+    player.hp = player.hp.saturating_sub(d);
+    d
+}
+fn travel(t: &Tables, mut p: Lead, key: u64, harsh: bool, linked: bool) -> Option<Lead> {
+    let mut g = Dice(key ^ 0xd1709);
+    let mut area = Vec::with_capacity(5);
+    while area.len() < 5 {
+        let s = species(t, &mut g);
+        if !area.iter().any(|&u: &&Species| u.id == s.id) {
+            area.push(s);
+        }
+    }
+    let mut gap = 0;
+    let mut buff = 0;
+    for step in 0..160 {
+        if gap < 7 {
+            gap += 1;
+            if g.get(100) >= 5 {
+                continue;
+            }
+        }
+        if g.get(1600) >= 224 + buff * 16 / 200 {
+            buff += 14;
+            continue;
+        }
+        gap = 0;
+        buff = 0;
+        let (group, level) = land(g.get(100));
+        let s = area[group];
+        let mut encounter = Dice((key ^ 0xcd15) + step);
+        let wild = spread(&mut encounter, s, level);
+        let mut mv = Dice(key ^ ((group as u64 + 1) * 0x159342));
+        let moves = std::array::from_fn(|_| mv.draw(&t.moves));
+        let seek = level >= 8 && level <= p.actor.level + 4 && bst(s) >= 470;
+        let max = p.actor.stats[0];
+        let mut last = 0;
+        if seek {
+            for left in (1..=4).rev() {
+                if last >= p.hp && p.med && max.min(p.hp + 20) > last {
+                    p.med = false;
+                    p.hp = (p.hp + 20).min(max);
+                    last = last.max(reply(t, &mut encounter, &mut p, wild, moves, harsh));
+                    if p.hp == 0 {
+                        return None;
+                    }
+                }
+                if last >= p.hp && left > 1 {
+                    break;
+                }
+                // Approximate Gen III full-HP, no status, ordinary ball.
+                if encounter.get(255) < 85 {
+                    let mut new = make(t, s, level, &mut Dice(key ^ 0x578b02), p.shift);
+                    // On the extra holdout the stats and attacks that made
+                    // the catch hard are exactly the ones the runner gets.
+                    // The keep/scout decision gets none of them.
+                    if linked {
+                        new.actor = wild;
+                        new.hp = wild.stats[0];
+                        new.moves = moves.map(Clone::clone);
+                        new.pp = moves.map(|m| u32::from(m.pp));
+                    }
+                    new.med = p.med;
+                    return Some(new);
+                }
+                last = last.max(reply(t, &mut encounter, &mut p, wild, moves, harsh));
+                if p.hp == 0 {
+                    return None;
+                }
+            }
+        }
+        let mut n = 0;
+        loop {
+            if p.hp * 3 < max && p.med {
+                p.med = false;
+                p.hp = (p.hp + 20).min(max);
+            } else if encounter.get(256) < run_chance(p.actor.stats[3], wild.stats[3], n) {
+                break;
+            } else {
+                n += 1;
+            }
+            reply(t, &mut encounter, &mut p, wild, moves, harsh);
+            if p.hp == 0 {
+                return None;
+            }
+        }
+        if seek || p.hp * 2 < max {
+            break;
+        }
+    }
+    Some(p)
+}
+pub(super) fn row(t: &Tables, key: u64, budget: usize, shift: bool) -> Row {
+    pair(t, key, budget, shift, false)
+}
+pub(super) fn linked(t: &Tables, key: u64, budget: usize, shift: bool) -> Row {
+    pair(t, key, budget, shift, true)
+}
+fn pair(t: &Tables, key: u64, budget: usize, shift: bool, linked: bool) -> Row {
+    let mut g = Dice(key);
+    let s = species(t, &mut g);
+    let l = 7 + g.get(3);
+    let lead = make(t, s, l, &mut g, shift);
+    let x = player::crossing::features(lead.actor, &lead.moves, &t.chart);
+    debug_assert_eq!(x, available(&lead, t, true));
+    let strength = player::checkpoint_strength(lead.actor, &lead.moves, &t.chart);
+    let test = |p| forest(p, t, key ^ 0xabc11, budget, true);
+    let stay = test(lead.clone());
+    let scout = std::array::from_fn(|i| match travel(t, lead.clone(), key, i != 0, linked) {
+        None => ResultRow::default(),
+        Some(p)
+            if p.med == lead.med
+                && p.hp == lead.hp
+                && p.actor.stats == lead.actor.stats
+                && p.actor.types == lead.actor.types
+                && p.moves.each_ref().map(|m| m.id) == lead.moves.each_ref().map(|m| m.id) =>
+        {
+            stay
+        }
+        Some(p) => test(p),
+    });
+    Row {
+        x,
+        strength,
+        stay,
+        scout,
+    }
+}
+#[test]
+fn chance_bounds() {
+    assert_eq!(run_chance(10, 10, 0), 256);
+    assert_eq!(run_chance(10, 20, 0), 64);
+    assert_eq!(run_chance(10, 20, 1), 94);
+    assert_eq!(run_chance(10, 20, 7), 256);
+    assert_eq!((0..100).filter(|&i| land(i).1 >= 8).count(), 32);
+    assert_eq!(land(98), (3, 9));
+}
