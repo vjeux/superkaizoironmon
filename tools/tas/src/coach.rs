@@ -260,6 +260,14 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         seat.masks.sync_all()?;
         seat.events="Checkpoint: resumed immutable 31356-frame prefix still bound on Route 1. No wild attacks.\n".into();
     }
+    let mirror = if order != "trap45" && seat.engine {
+        std::env::var("SKIM_MIRROR_STOCK").ok()
+    } else {
+        None
+    };
+    if let Some(ref stock) = mirror {
+        crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
+    }
     SEAT.set(Some(seat));
     let result = if order == "trap45" {
         blind::resume_45(clean)
@@ -274,6 +282,9 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
     s.log.write_all(msg.as_bytes())?;
     s.log.sync_all()?;
     fs::remove_file("turn.sock")?;
+    if mirror.is_some() {
+        crate::speed::mirror::finish()?;
+    }
     result
 }
 fn ask(p: &Play, view: &str, actions: &[String]) -> Result<String> {

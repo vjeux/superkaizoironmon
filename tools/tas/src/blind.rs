@@ -782,5 +782,6 @@ pub fn run(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::tape::encode(&p.inputs).as_bytes(),
     )?;
     new_file(format!("{out}.result"), line.as_bytes())?;
+    crate::speed::mirror::send(&p.inputs);
     Ok(())
 }

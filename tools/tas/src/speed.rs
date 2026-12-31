@@ -62,6 +62,25 @@ pub fn run(so: &str, game: &str, route: &str, out: &str, n: &str, stride: &str) 
     if limit == 0 || limit > keys.len() {
         return Err("invalid frame count".into());
     }
+    replay(
+        so,
+        game,
+        out,
+        keys[..limit].iter().copied().map(Ok),
+        stride,
+        None,
+    )
+}
+
+pub mod mirror;
+fn replay(
+    so: &str,
+    game: &str,
+    out: &str,
+    keys: impl Iterator<Item = Result<u16>>,
+    stride: usize,
+    compare: Option<&str>,
+) -> Result<()> {
     let (mut c, _) = start(so, game)?;
     c.forward_only();
     let mut log = String::new();
@@ -70,7 +89,17 @@ pub fn run(so: &str, game: &str, route: &str, out: &str, n: &str, stride: &str) 
     #[cfg(all(target_os = "linux", target_env = "gnu"))]
     let samples = host::Samples::start(so)?;
     let t = Instant::now();
-    for (i, &k) in keys[..limit].iter().enumerate() {
+    let mut received = Vec::new();
+    let mut limit = 0;
+    for (i, key) in keys.enumerate() {
+        let k = key?;
+        if compare.is_some() {
+            if i >= 10_000_000 {
+                return Err("mirror too long".into());
+            }
+            received.push(k);
+        }
+        limit = i + 1;
         c.frame(k);
         if stride != 0 {
             if (i + 1) % stride == 0 {
@@ -91,6 +120,12 @@ pub fn run(so: &str, game: &str, route: &str, out: &str, n: &str, stride: &str) 
         }
     }
     let elapsed = t.elapsed().as_secs_f64();
+    if let Some(path) = compare {
+        let canonical = tape::expand(&fs::read_to_string(path)?)?;
+        if received != canonical {
+            return Err("stream disagrees with sealed controller tape".into());
+        }
+    }
     #[cfg(all(target_os = "linux", target_env = "gnu"))]
     if let Some(s) = samples {
         s.report()?;

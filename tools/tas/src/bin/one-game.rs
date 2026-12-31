@@ -219,6 +219,7 @@ fn main() -> Result<()> {
         }
         let mut c = Command::new(bin("blind-deal")?);
         c.current_dir(core)
+            .env("SKIM_MIRROR_STOCK", fs::canonicalize("./core.so")?)
             .arg("engine")
             .arg(Path::new(zx).canonicalize()?)
             .arg(wd.join("stock.gba"))
@@ -252,7 +253,15 @@ fn main() -> Result<()> {
         return Err("incomplete journal".into());
     }
     render(&fs::read_to_string(dir.join("decisions.txt"))?);
-    verify(&dir, &fast)?;
+    if mode == "play" {
+        let log = fs::read(dir.join("reference.check"))?;
+        if log.is_empty() || log != fs::read(dir.join("native.check"))? {
+            return Err("mirrored replays missing or disagree; do not redraw".into());
+        }
+        println!("stock and native streamed checks identical");
+    } else {
+        verify(&dir, &fast)?;
+    }
     println!("round {n} awaiting review. No draw queued.");
     Ok(())
 }

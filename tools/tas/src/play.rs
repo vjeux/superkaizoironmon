@@ -17,7 +17,10 @@ impl Play {
     pub fn frames(&mut self, k: u16, n: usize) {
         for _ in 0..n {
             self.c.frame(k);
-            self.inputs.push(k)
+            self.inputs.push(k);
+            if self.inputs.len().is_multiple_of(128) {
+                crate::speed::mirror::send(&self.inputs);
+            }
         }
     }
     pub fn mash(&mut self, k: u16, n: usize) {

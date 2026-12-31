@@ -214,6 +214,10 @@ fn run() -> Result<()> {
         ["audit-bag", rom, route, from] => medicine::audit_bag(rom, route, from.parse()?),
         ["audit-catch", rom, route, from] => field::audit_capture(rom, route, from.parse()?),
         ["menus", rom, route, from, out] => speed::menus(rom, route, from.parse()?, out),
+        ["mirror", so, rom, route, out] => speed::mirror::consume(so, rom, route, out),
+        ["mirror-test", stock, native, game, route] => {
+            speed::mirror::fixture(stock, native, game, route)
+        }
         ["speed", so, rom, route, out, frames, stride] => {
             speed::run(so, rom, route, out, frames, stride)
         }
