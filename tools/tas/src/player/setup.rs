@@ -25,6 +25,11 @@ impl Stages {
             (self.0[i] + delta[i]).clamp(-6, 6)
         })))
     }
+    pub fn speed_boost(&mut self, ability: u8) {
+        if ability == 3 {
+            self.0[2] = (self.0[2] + 1).min(6);
+        }
+    }
     pub fn scale(self, base: Self, index: usize, x: u32) -> u32 {
         let (a, b) = ratio(self.0[index]);
         let (c, d) = ratio(base.0[index]);
@@ -46,6 +51,15 @@ fn ratio(stage: i8) -> (u32, u32) {
 #[test]
 fn slowking_and_boss_guards() {
     let z = Stages::default();
+    let mut boosted = z;
+    boosted.speed_boost(1);
+    assert_eq!(boosted, z);
+    boosted.speed_boost(3);
+    assert_eq!(boosted.scale(z, 2, 10), 15);
+    for _ in 0..6 {
+        boosted.speed_boost(3);
+    }
+    assert_eq!(boosted.0[2], 6);
     let a = z.apply(294).unwrap();
     assert_eq!(a.scale(z, 3, 35), 70);
     assert_eq!(a.scale(z, 0, 12), 12);

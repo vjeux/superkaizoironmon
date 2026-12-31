@@ -23,6 +23,8 @@ Limitations: the reply is usually a mixture of attack pressure and lost turns. F
 
 The [paired Forest and Pewter study](CHECKPOINTS.md) compares keeping the starter, scouting, reserving a Potion and taking a risky optional XP detour. It follows each line beyond the immediate fight. These are synthetic tests rather than real runs.
 
+See also the [learned keep-or-scout experiment](REFLEX.md) for a small offline model fitted to the advantage of one strategy over the other.
+
 ## Public Smart AI rules
 
 See the [patch audit and early-game Smart AI comparison](SMART.md). This tests the trainer's scoring rules on hypothesized moves, separately from the older damage-based four-move heuristic below.

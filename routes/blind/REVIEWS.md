@@ -51,6 +51,8 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 26. **Nidoking — lab loss.** [Tape](coach-26.route) · [choices](coach-26.txt) · [review](what-if-26.tsv). Stomp flinched Kecleon on the first turn. Secret Power left Nidoking paralyzed at 4/24 and AncientPower landed before a third Stomp. Model flinch only if acting first, add the missing Water Pulse confusion chance and track displayed confusion. A flinch alone does not reveal the priority of the denied move.
 
+27. **Nincada — lab loss.** [Tape](coach-27.route) · [choices](coach-27.txt) · [review](what-if-27.tsv). Suicune used Magical Leaf before Nincada could attack. There was no priority or protective move. Neither top line produced a modeled clear in the limited search. Price Smog poison and Speed Boost for longer races. Neither can prevent a knockout before acting on turn one.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.

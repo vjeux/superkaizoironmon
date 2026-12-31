@@ -8,6 +8,7 @@ use crate::{
     scout::Actor,
 };
 use std::thread;
+pub(super) mod reflex;
 const RICK: &[u32] = &[9, 9];
 const DOUG: &[u32] = &[11, 11, 11];
 const RIVAL: &[u32] = &[14, 14];

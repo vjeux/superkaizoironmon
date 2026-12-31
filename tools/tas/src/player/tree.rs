@@ -310,6 +310,20 @@ fn stomp_needs_tempo_water_pulse_does_not() {
     assert_eq!(secondary_odds(352, 0, 20, false), (0, 0));
     assert_eq!(secondary_odds(352, 0, 19, true), (0, 0));
 }
+fn poison_chance(id: usize, ability: u8) -> u32 {
+    let n = match id {
+        123 => 40,
+        124 | 188 => 30,
+        _ => 0,
+    };
+    if ability == 32 { 2 * n } else { n }
+}
+#[test]
+fn smog_has_its_own_secondary_chance() {
+    assert_eq!(poison_chance(123, 3), 40);
+    assert_eq!(poison_chance(123, 32), 80);
+    assert_eq!(poison_chance(188, 0), 30);
+}
 fn strikes(id: usize, roll: u32) -> u32 {
     match id {
         24 | 41 | 155 => 2,
@@ -876,14 +890,14 @@ impl Tree<'_> {
                         let dealt = d.min(p.enemy);
                         p.enemy -= dealt;
                         if dealt > 0 {
-                            if matches!(m.id, 124 | 188)
+                            if matches!(m.id, 123 | 124 | 188)
                                 && !p.poison
                                 && !p.asleep
                                 && !p.paralyzed
                                 && !p.frozen
                                 && !matches!(target.ability, 17 | 19)
                                 && !ineffective_status(92, target.types)
-                                && r.at(t, 50) % 100 < 30
+                                && r.at(t, 50) % 100 < poison_chance(m.id, me.ability)
                             {
                                 p.poison = true;
                             }
@@ -944,6 +958,7 @@ impl Tree<'_> {
                 self.reply(p, w, r, t)
             }
         }
+        p.stages.speed_boost(self.v.mine.ability);
         p.screen = p.screen.saturating_sub(1);
         if self.ctx.roots {
             p.enemy = roots(p.enemy, w.foe.stats[0]);

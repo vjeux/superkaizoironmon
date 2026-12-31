@@ -361,6 +361,9 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> 
     ) {
         return route::opening(&tab, n, tree_budget, offset, mode);
     }
+    if mode == "reflex" {
+        return route::reflex::run(&tab, n, tree_budget, offset);
+    }
     if mode == "checkpoints" {
         return route::evaluate(&tab, n, tree_budget, offset);
     }
