@@ -16,7 +16,10 @@ pub(crate) fn permitted(a: u32, n: usize, sb: u32) -> bool {
         return false;
     }
     let end = a.saturating_add(n as u32 - 1);
-    if matches!((a, n), (0x2023c3c, 2) | (0x2023c66, 1)) {
+    if matches!(
+        (a, n),
+        (0x2023c3c, 2) | (0x2023c66, 1) | (0x20370f4, 1) | (0x2023c12, 2)
+    ) {
         return true;
     }
     if (0x202552c..0x20255ac).contains(&sb) && a >= sb {
@@ -116,6 +119,8 @@ pub struct Blind {
     pub lab: bool,
     pub slot: Option<usize>,
     pub retired: bool,
+    pub look_for_runner: bool,
+    pub pivoted: bool,
     pub pp_low: bool,
     pub wins: usize,
 }
@@ -126,9 +131,18 @@ impl Play {
     pub(crate) fn blind_mut(&mut self) -> &mut Blind {
         self.straight.as_mut().unwrap().blind.as_mut().unwrap()
     }
-    fn fixed(&mut self, path: &str) -> Result<()> {
+    pub(crate) fn fixed(&mut self, path: &str) -> Result<()> {
         for line in path.lines() {
             for t in line.split('#').next().unwrap().split_whitespace() {
+                if t == "decide-pivot" {
+                    if self.blind_mut().look_for_runner {
+                        if self.blind_mut().pivoted {
+                            return Err("only one Forest catch".into());
+                        }
+                        self.early_pivot()?;
+                    }
+                    continue;
+                }
                 if t == "retire" {
                     if self.blind_mut().retired {
                         return Err("retired after lab".into());
@@ -187,39 +201,15 @@ impl Play {
     /// The foe bar is 48 colored columns in the singles HUD. Never read the
     /// opponent's HP/max HP, even to round it for presentation.
     pub(crate) fn bar(&self) -> Result<u32> {
-        let mut bytes = Vec::new();
-        self.c.pixels(&mut bytes)?;
-        let fmt = self.c.video_format()?;
-        let mut count = 0;
-        for x in 52..100 {
-            let k = 34 * 240 + x;
-            let (red, green, blue) = if fmt == "bgr0" {
-                (
-                    bytes[4 * k + 2] as i32,
-                    bytes[4 * k + 1] as i32,
-                    bytes[4 * k] as i32,
-                )
-            } else {
-                let col = u16::from_le_bytes([bytes[2 * k], bytes[2 * k + 1]]) as i32;
-                let bits = if fmt == "rgb565le" { 6 } else { 5 };
-                (
-                    ((col >> (bits + 5)) & 31) * 8,
-                    ((col >> 5) & ((1 << bits) - 1)) << (8 - bits),
-                    (col & 31) * 8,
-                )
-            };
-            if green - red > 30 || red - blue > 55 || red - green > 45 {
-                count += 1
-            } else {
-                break;
-            }
-        }
-        Ok(if count == 0 { 48 } else { count })
+        self.c.hud()
     }
     pub(crate) fn play_visible(&mut self) -> Result<()> {
         let lab = self.blind_mut().lab;
         let r = Rom::open(&self.cart)?;
         let mine = self.observed(0);
+        if !lab && self.r(MY + 46, 2) != 0 {
+            return Err("retired: held item after lab or catch".into());
+        }
         if !lab && matches!(mine.ability, 4 | 53 | 75) {
             return Err("retired: restricted ability or Pickup".into());
         }
@@ -273,14 +263,17 @@ impl Play {
         let b = self.blind_mut();
         b.pp_low |= pp[pick] <= 3;
         if lab {
-            b.retired = matches!(mine.ability, 4 | 25 | 37 | 54 | 74 | 75)
-                || mine.stats[1].max(mine.stats[4]) < 13
-                || mine.stats[3] < 10
-                || mine.stats[0] < 19
-                || !v
-                    .moves
+            let has_runner = mine.stats[1].max(mine.stats[4]) >= 13
+                && mine.stats[3] >= 10
+                && mine.stats[0] >= 19
+                && v.moves
                     .iter()
-                    .any(|m| m.usable() && m.power >= 55 && m.accuracy >= 75)
+                    .any(|m| m.usable() && m.power >= 55 && m.accuracy >= 75);
+            // A fast but weak starter can still escape while scouting. Slow
+            // runners with no reliable attacks are too risky for this route.
+            b.retired = matches!(mine.ability, 4 | 25 | 37 | 53 | 54 | 74 | 75)
+                || (!has_runner && (mine.stats[3] < 13 || mine.stats[0] < 20));
+            b.look_for_runner = !has_runner && !b.retired;
         }
         self.cursor(0x2023ffc, pick as u32)?;
         self.tap(256);

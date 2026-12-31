@@ -48,7 +48,10 @@ impl Move {
     pub fn usable(&self) -> bool {
         // Only model ordinary, immediately damaging attacks. No HMs, self-KOs, charge,
         // recharge, sleep gates, counters, multi-turn locks or hard-to-model variable power.
-        self.power > 1
+        self.usable_at(self.power)
+    }
+    pub fn usable_at(&self, power: u8) -> bool {
+        power > 1
             && self.pp > 0
             && !matches!(
                 self.id,

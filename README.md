@@ -10,6 +10,8 @@ This is a **fixed-seed TAS**, not a blind competition entry, a first-clear claim
 
 **Current experiment:** [Blind Super Kaizo](routes/blind/README.md) starts on fresh, unscreened worlds with a random ball order. No hidden opponent information or gameplay RNG search. The [open-book experiment](routes/natural/README.md) is retired and the completed movie above uses timing manipulation. Neither counts as a blind win.
 
+[Headless native search](FAST.md) compiles hot ARM and Thumb blocks locally, preserving the emulated clock. Stock mGBA remains the verifier and playback core.
+
 ## Watch or check the run
 
 After [building the tools, core and randomized cartridge](#reproduce), run these from the checkout. `PRIVATE` is an existing scratch directory outside the repository. Use a new output prefix. `watch` uses `ffplay` for local, silent playback. An optional starting frame fast-forwards from boot without displaying the prefix; the speed factor drops **display** frames only. For example, start at the Champion's room at 2×:

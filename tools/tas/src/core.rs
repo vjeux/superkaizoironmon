@@ -47,6 +47,7 @@ thread_local! {
     static SOUND: std::cell::RefCell<Option<Vec<i16>>> = const {std::cell::RefCell::new(None)};
     static KEYS: Cell<u16> = const { Cell::new(0) };
     static RAM: Cell<[*const u8;2]> = const {Cell::new([ptr::null();2])};
+    static OBJECTS: Cell<[*const u8;3]> = const {Cell::new([ptr::null();3])};
 }
 const SIZES: [usize; 2] = [0x40000, 0x8000];
 extern "C" fn environment(cmd: u32, data: *mut c_void) -> bool {
@@ -64,7 +65,16 @@ extern "C" fn environment(cmd: u32, data: *mut c_void) -> bool {
             return false;
         }
         let mut ram = [ptr::null(); 2];
+        let mut objects = [ptr::null(); 3];
         for d in slice::from_raw_parts(map.descriptors, map.count as usize) {
+            if d.offset == 0 && d.disconnect == 0 {
+                match (d.start, d.len) {
+                    (0x06000000, 0x18000) => objects[0] = d.ptr,
+                    (0x07000000, 0x400) => objects[1] = d.ptr,
+                    (0x05000000, 0x400) => objects[2] = d.ptr,
+                    _ => {}
+                }
+            }
             let i = match d.start {
                 0x02000000 => 0,
                 0x03000000 => 1,
@@ -74,6 +84,7 @@ extern "C" fn environment(cmd: u32, data: *mut c_void) -> bool {
                 ram[i] = d.ptr;
             }
         }
+        OBJECTS.set(objects);
         RAM.set(ram);
     }
     true
@@ -133,6 +144,7 @@ impl Drop for Core {
         SCREEN.set((ptr::null(), 0));
         SOUND.set(None);
         RAM.set([ptr::null(); 2]);
+        OBJECTS.set([ptr::null(); 3]);
     }
 }
 // The type is private outside the crate; movie parsing can never construct a savestate.
@@ -196,6 +208,7 @@ impl Core {
             KEYS.set(0);
             SCREEN.set((ptr::null(), 0));
             RAM.set([ptr::null(); 2]);
+            OBJECTS.set([ptr::null(); 3]);
             init();
             // mGBA 0.10.5 copies this buffer, fills save RAM with FF, and uses HLE BIOS.
             if !load_game(&Info {
@@ -257,6 +270,99 @@ impl Core {
             return Err("no screen".into());
         }
         Ok((format, width, p, pitch))
+    }
+    /// Only the 48 public HP pixels. A rendering core is the independent
+    /// reference. With no renderer, extract that row from GBA sprite tiles.
+    pub fn hud(&self) -> Result<u32> {
+        let rgb = |red: i32, green: i32, blue: i32| {
+            green - red > 30 || red - blue > 55 || red - green > 45
+        };
+        let mut count = 0;
+        if !SCREEN.get().0.is_null() {
+            let (fmt, _, p, pitch) = self.screen()?;
+            let bpp = if fmt == "bgr0" { 4 } else { 2 };
+            // The callback guarantees a 240x160 buffer with this row pitch.
+            let row = unsafe { slice::from_raw_parts(p.add(34 * pitch + 52 * bpp), 48 * bpp) };
+            for px in row.chunks_exact(bpp) {
+                let filled = if bpp == 4 {
+                    rgb(px[2] as i32, px[1] as i32, px[0] as i32)
+                } else {
+                    let col = u16::from_le_bytes([px[0], px[1]]) as i32;
+                    let bits = if fmt == "rgb565le" { 6 } else { 5 };
+                    rgb(
+                        ((col >> (bits + 5)) & 31) * 8,
+                        ((col >> 5) & ((1 << bits) - 1)) << (8 - bits),
+                        (col & 31) * 8,
+                    )
+                };
+                if !filled {
+                    break;
+                }
+                count += 1
+            }
+        } else {
+            let [v, o, p] = OBJECTS.get();
+            if v.is_null() || o.is_null() || p.is_null() {
+                return Err("no mapped HUD".into());
+            }
+            // The libretro environment callback verified all three sizes.
+            let (vram, oam, pal) = unsafe {
+                (
+                    slice::from_raw_parts(v, 0x18000),
+                    slice::from_raw_parts(o, 1024),
+                    slice::from_raw_parts(p, 1024),
+                )
+            };
+            let mut used = 0u64;
+            let mut lit = 0u64;
+            for obj in oam.chunks_exact(8) {
+                let attr = obj[1];
+                if attr & 0x23 != 0 {
+                    continue;
+                }
+                let y = obj[0] as usize;
+                let row = 34usize.wrapping_sub(y) & 255;
+                let x = (u16::from_le_bytes([obj[2], obj[3]]) & 511) as i32;
+                let x = if x >= 256 { x - 512 } else { x };
+                let size = obj[3] >> 6;
+                let (w, h) = match attr >> 6 {
+                    0 => (8 << size, 8 << size),
+                    1 => [(16, 8), (32, 8), (32, 16), (64, 32)][size as usize],
+                    2 => [(8, 16), (8, 32), (16, 32), (32, 64)][size as usize],
+                    _ => continue,
+                };
+                if row >= h || x >= 100 || x + w <= 52 {
+                    continue;
+                }
+                let tile = (u16::from_le_bytes([obj[4], obj[5]]) & 1023) as usize;
+                let bank = (obj[5] >> 4) as usize;
+                let row = if obj[3] & 32 != 0 { h - 1 - row } else { row };
+                for screen_x in 52.max(x)..100.min(x + w) {
+                    let bit = 1u64 << (screen_x - 52);
+                    if used & bit != 0 {
+                        continue;
+                    }
+                    let mut dx = (screen_x - x) as usize;
+                    if obj[3] & 16 != 0 {
+                        dx = w as usize - 1 - dx
+                    }
+                    let t = (tile + row / 8 * (w as usize / 8) + dx / 8) & 1023;
+                    let b = vram[0x10000 + t * 32 + row % 8 * 4 + dx % 8 / 2];
+                    let index = (b >> (4 * (dx % 2))) & 15;
+                    if index == 0 {
+                        continue;
+                    }
+                    let off = 512 + bank * 32 + index as usize * 2;
+                    let c = u16::from_le_bytes([pal[off], pal[off + 1]]) as i32;
+                    used |= bit;
+                    if rgb((c & 31) * 8, ((c >> 5) & 31) * 8, ((c >> 10) & 31) * 8) {
+                        lit |= bit;
+                    }
+                }
+            }
+            count = lit.trailing_ones();
+        }
+        Ok(if count == 0 { 48 } else { count })
     }
     pub fn record_audio(&mut self) {
         SOUND.set(Some(Vec::with_capacity(2048)));

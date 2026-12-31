@@ -7,6 +7,7 @@ mod campaign;
 mod capture;
 mod core;
 mod dialogue;
+mod early_pivot;
 mod field;
 #[cfg(test)]
 mod fixtures;
@@ -19,6 +20,7 @@ mod player;
 mod randomize;
 mod rom;
 mod scout;
+mod speed;
 mod straight;
 mod tape;
 mod think;
@@ -63,6 +65,7 @@ fn probe() -> Vec<u8> {
 
 const USAGE: &str = "skim commands:
   capture CORE ROM ROUTE REFERENCE_CHECKS OUTPUT_DIR [FRAMES]
+  speed CORE ROM ROUTE OUT FRAMES_OR_all STRIDE  (0 = timing only)
   watch CORE ROM ROUTE [FIRST_FRAME SPEED]
   prove CORE ROM ROUTE OUT_PREFIX [REFERENCE_CHECKS]
   build CORE ROM ROUTE OUT.movie
@@ -180,6 +183,9 @@ fn run() -> Result<()> {
         }
         ["capture", so, rom, route, checks, out, n] => {
             capture::capture(so, rom, route, checks, out, n.parse()?)
+        }
+        ["speed", so, rom, route, out, frames, stride] => {
+            speed::run(so, rom, route, out, frames, stride)
         }
         ["watch", so, rom, route, opts @ ..] => {
             let (from, speed) = match *opts {

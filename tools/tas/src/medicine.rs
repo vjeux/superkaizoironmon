@@ -102,9 +102,9 @@ impl Play {
         let prior = self.blind_mut().notes.incoming;
         let last = seen
             .filter(|(who, l, _, _, _)| {
-                *who == self.r(M + 88, 2) as usize && *l == self.r(M + 130, 1)
+                u32::from(*who) == self.r(M + 88, 2) && u32::from(*l) == self.r(M + 130, 1)
             })
-            .map_or(0, |x| x.4.saturating_sub(hp).max(prior));
+            .map_or(0, |x| u32::from(x.4).saturating_sub(hp).max(prior));
         let items = self.bag_contents();
         let bar = self.bar()?;
         let Some(j) = choose(&items, max, hp, status, last, bar) else {

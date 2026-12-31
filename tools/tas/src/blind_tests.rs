@@ -80,9 +80,12 @@ fn learn_immunity_only_from_battle_text() {
 fn visible_locks() {
     let mut n = Notes::default();
     n.record("CHOICE BAND'S EFFECT ALLOWS ONLY ICE PUNCH TO BE USED! ");
-    assert_eq!(n.choice_band.as_deref(), Some("ICE PUNCH"));
+    use crate::player::Name;
+    assert_eq!(n.choice_band, Name::from_display("ICE PUNCH"));
     n.record("TAUROS CAN'T USE THE SEALED IRON TAIL! ");
-    assert_eq!(n.sealed, ["IRON TAIL"]);
+    assert_eq!(n.sealed[0], Name::from_display("IRON TAIL").unwrap());
+    assert!(!std::mem::needs_drop::<Notes>());
+    assert!(std::mem::size_of::<Notes>() <= 128);
 }
 #[test]
 fn fourth_accounting() {
@@ -206,7 +209,71 @@ fn disjoint_draws_and_complete_accounting() {
     let mut used = BTreeSet::new();
     let fifth = include_str!("../../../routes/blind/draws-005.tsv");
     assert_eq!(fifth.lines().count(), 9600);
-    for data in [first, second, third, fourth, fifth] {
+    let sixth = include_str!("../../../routes/blind/draws-006.tsv");
+    assert_eq!(sixth.lines().count(), 640);
+    for (draws, results, badges, no_balls, stops) in [
+        (
+            fifth,
+            include_str!("../../../routes/blind/results-005.tsv"),
+            12,
+            4,
+            2,
+        ),
+        (
+            sixth,
+            include_str!("../../../routes/blind/results-006.tsv"),
+            1,
+            1,
+            0,
+        ),
+    ] {
+        assert_eq!(draws.lines().count(), results.lines().count());
+        for (d, r) in draws.lines().zip(results.lines()) {
+            assert!(r.starts_with(&format!("{d}\tframes=")));
+        }
+        let wins = results
+            .lines()
+            .map(|l| {
+                l.split_once("wins=")
+                    .unwrap()
+                    .1
+                    .split_whitespace()
+                    .next()
+                    .unwrap()
+                    .parse::<usize>()
+                    .unwrap()
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(wins.iter().filter(|&&n| n >= 9).count(), badges);
+        assert_eq!(
+            results.matches("all three starters banned").count(),
+            no_balls
+        );
+        assert_eq!(
+            results
+                .matches("wins=0 status=no permitted modeled move")
+                .count(),
+            stops
+        );
+        assert_eq!(
+            wins.iter().filter(|&&n| n != 0).count(),
+            if results.lines().count() == 9600 {
+                2457
+            } else {
+                178
+            }
+        );
+    }
+    for (src, frames) in [
+        (include_str!("../../../routes/blind/milotic.route"), 290761),
+        (
+            include_str!("../../../routes/blind/milotic-teleport.route"),
+            323764,
+        ),
+    ] {
+        assert_eq!(tape::expand(src).unwrap().len(), frames);
+    }
+    for data in [first, second, third, fourth, fifth, sixth] {
         for (i, l) in data.lines().enumerate() {
             let row = l.split('\t').collect::<Vec<_>>();
             assert_eq!(row.len(), 3);

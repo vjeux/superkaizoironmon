@@ -75,7 +75,10 @@ fn main() -> Result<()> {
     let dir = fs::canonicalize(&dest)?;
     let clean = fs::canonicalize(&clean)?;
     let bin = dir.join("controller");
+    // Freeze the controller and matching libretro library as a pair: an
+    // unrelated rebuild or symlink change must not split a sealed batch.
     fs::copy(env::current_exe()?.with_file_name("skim"), &bin)?;
+    fs::copy("./core.so", dir.join("core.so"))?;
     fs::copy(&manifest, dir.join("draws.tsv"))?;
     let adapter = dir.join("adapter");
     let o = Command::new(&bin)
@@ -144,6 +147,7 @@ fn main() -> Result<()> {
                     let game = work.join("game.gba");
                     let log = fs::File::create_new(prefix.with_extension("log"))?;
                     let o = Command::new(&bin)
+                        .current_dir(&dir)
                         .env_remove("SKIM_RUN")
                         .arg("blind")
                         .arg(&clean)

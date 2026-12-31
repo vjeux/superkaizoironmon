@@ -34,6 +34,17 @@ The next policy records battle messages after attacks, distinguishes a miss from
 
 [Batch 5](draws-005.tsv) was drawn independently before launching, SHA-256 `69b3b5ec50b4b5728e793666635b88f82398b0cdfe12e40e0cf28f600e25dd32`. The route adds nonrenewable pickups before entering Moon and goes directly for the ladder instead of seeking each optional first-floor fight. That's a tradeoff: less XP against the rival but more HP and PP for the fossil stretch. The controller also has an experimental route through the next two gyms. These are plans, not claimed wins.
 
+## First two blind Cascade Badges
+
+[Batch 5 results](results-005.tsv) at `e5f3fb8`: 9,600 unscreened draws, 2,457 lab wins, 12 Brock wins. Four draws had three banned starters. Two lab fights halted with no modeled move (7758 and 8487); these are **not** wins or deaths. Two different blind starts, both Milotic, beat Misty, the Anne rival and finished the ship segment with 42 trainer wins. The route checks the badge mask before leaving Cerulean. No Surge win yet.
+
+* [Draw 5647, order 123](milotic.txt), seed `25431264225738`: [290,761 frames](milotic.route). Sharpedo survived ThunderPunch with one column on its bar; Giga Drain finished the Misty fight. After getting Cut and catching the field partner, Milotic entered the Vermilion gym. Granbull used Leech Seed, Magical Leaf and Milk Drink. The controller rotated attacks but could not overcome the healing. This run is dead.
+* [Draw 9544, order 321](milotic-teleport.txt), seed `126668409446416`: [323,764 frames](milotic-teleport.route). Milotic had 26/162 HP before its last Earthquake against Misty's Magmar. On Route 6, both balls failed and the wild Bellossom used Teleport. The helper routine expected another battle prompt; this is a **controller stop**, not a death. Both Milotic decision logs and input files reproduced exactly with the [native search core](../../FAST.md).
+
+[Batch 6](draws-006.tsv), fixed before launch, SHA-256 `8691132fe9fb55b7ca6a488a20bc0c619bcf360b22070f1d7e32b61ca41ffeb3`: [640 outcomes](results-006.tsv), 178 lab wins, one three-banned draw, one more Brock win. A fast but weak starter can now look for a new runner on a fixed Forest walk. The first eligible candidate meeting the level and species thresholds is committed to **before** seeing its stats. Nine such commitments; none of those attempts earned a badge. No checking multiple candidates after capture. The old starter goes to storage. This is distinct from the mandatory later Safari pivot.
+
+Across the first six ledgers: **19,296 draws, 5,087 lab wins, 22 Boulder Badges, two Cascade Badges**, no blind win. All timeouts, unmodeled turns and other controller stops remain in the raw ledgers. Performance tests of historical runs are never new attempts.
+
 ## Replaying old controllers
 
 For the first pilot, check out `3d08183` to regenerate the old decisions, not the current strategy. For the two badge tapes use `03b5697`. Watching any of the old tapes requires no policy at all.
@@ -50,7 +61,7 @@ cmp reproduction.route REPO/routes/blind/pilot-006.route
 To start independent new attempts:
 
 ```text
-BIN/blind-deal deal 100 draws.tsv REPO/routes/blind/draws-001.tsv REPO/routes/blind/draws-002.tsv
+BIN/blind-deal deal 100 draws.tsv REPO/routes/blind/draws-*.tsv
 BIN/blind-deal ZX_DIR STOCK.gba draws.tsv attempts 8
 ```
 

@@ -1,0 +1,160 @@
+//! Optional early pivot. Only tackle this on runs that won the lab but do
+//! not have a viable runner. Do not check any wild stats, moves, items or
+//! abilities before committing. 1 catch in the Forest, then box the starter.
+use crate::{
+    Result,
+    play::Play,
+    rom::{Rom, Species},
+};
+fn target(s: &Species, l: u32, lead: u32) -> bool {
+    let total = s.base.iter().map(|&x| u32::from(x)).sum::<u32>();
+    s.eligible() && l <= lead + 4 && ((l >= 8 && total >= 470) || (l >= 6 && total >= 515))
+}
+impl Play {
+    pub(crate) fn early_pivot(&mut self) -> Result<()> {
+        if self.map() != 1000 || self.r(0x2024029, 1) != 1 {
+            return Err("early pivot expects solo starter in Viridian Forest".into());
+        }
+        let lead = self.r(0x20242d8, 1);
+        self.walk("g43,61")?;
+        let mut right = true;
+        for _ in 0..160 {
+            let (x, y) = self.pos();
+            if y != 61 || self.map() != 1000 {
+                return Err("off scouting row".into());
+            }
+            if x >= 50 {
+                right = false
+            } else if x <= 44 {
+                right = true
+            }
+            for _ in 0..32 {
+                self.frames(if right { 128 } else { 64 }, 1);
+                if self.pos() != (x, y) || self.locked() {
+                    break;
+                }
+            }
+            self.frames(0, 3);
+            for _ in 0..1500 {
+                if self.control() == 0x802e44d {
+                    break;
+                }
+                if !self.locked()
+                    && self.r(0x203707b, 1) == 0
+                    && !self.active_task(0x807f635)
+                    && !self.active_task(0x80d098d)
+                {
+                    break;
+                }
+                self.mash(1, 2);
+            }
+            if self.control() != 0x802e44d {
+                continue;
+            }
+            if self.r(0x2022b4c, 4) & 8 != 0 {
+                return Err("unexpected trainer in grass".into());
+            }
+            let visible = Rom::open(&self.cart)?.species(self.r(0x2023c3c, 2) as usize)?;
+            let level = self.r(0x2023c66, 1);
+            if !target(&visible, level, lead) {
+                self.settle(false)?;
+                if self.r(0x20242da, 2) * 2 < self.r(0x20242dc, 2) {
+                    return Err("retire: unsafe to keep looking".into());
+                }
+                continue;
+            }
+            println!(
+                "commit\t{}\t{} L{level} from Forest, before any stats",
+                self.inputs.len(),
+                visible.name
+            );
+            let mut caught = false;
+            for _ in 0..4 {
+                if self.control() != 0x802e44d {
+                    return Err("not at wild prompt".into());
+                }
+                self.cursor(0x2023ff8, 1)?;
+                self.tap(256);
+                self.frames(0, 96);
+                for _ in 0..2 {
+                    if self.r(0x203ad02, 2) == 2 {
+                        break;
+                    }
+                    self.tap(128);
+                    self.frames(0, 38)
+                }
+                if self.cb() != 0x8107f59 || self.r(0x203ad02, 2) != 2 {
+                    return Err("balls pocket unavailable".into());
+                }
+                self.tap(256);
+                self.frames(0, 31);
+                self.tap(256);
+                self.frames(0, 24);
+                for _ in 0..1700 {
+                    if self.control() == 0x802e44d {
+                        break;
+                    }
+                    if self.cb() == 0x80565c9
+                        && self.r(0x2024029, 1) == 2
+                        && self.r(0x2023e8a, 1) == 7
+                    {
+                        caught = true;
+                        break;
+                    }
+                    self.mash(1, 2)
+                }
+                if self.r(0x20242da, 2) == 0 {
+                    return Err("lead fainted during pivot".into());
+                }
+                if caught {
+                    break;
+                }
+                if self.r(0x20242da, 2) * 2 < self.r(0x20242dc, 2) {
+                    return Err("retire: capture unsafe".into());
+                }
+            }
+            if !caught {
+                return Err("retire: reserve last ball for field partner".into());
+            }
+            self.mash(1, 100);
+            self.settle(false)?;
+            if self.r(0x2024029, 1) != 2 {
+                return Err("expected one catch".into());
+            }
+            // Party menu. Switch the new catch to lead immediately, removing
+            // any held item before encountering the first trainer.
+            self.fixed("Start -:65")?;
+            match self.r(0x20370f4, 1) {
+                0 => self.fixed("Down -:8")?,
+                1 => (),
+                _ => return Err("unexpected start menu position".into()),
+            }
+            self.fixed("A -:122 Right -:12 A -:33 Down -:8 A -:24 Left -:12 A -:130 *B:220 Start -:75 A -:122 A -:33 Down -:8 Down -:8 A -:25 Down -:8 A -:90 *B:200")?;
+            if self.r(0x20242d8, 1) != level || self.r(0x20242da, 2) == 0 {
+                return Err("runner switch failed".into());
+            }
+            // Store the old lead in the first box. It cannot be used for
+            // combat or an HM. No more wild catches on this map.
+            self.fixed("v29,62 v7,10 s v26,26 g11,2 Up:6 -:10 A -:55 A -:60 A -:80 *A:13 -:42 Down -:10 A -:125 Right -:16 A -:13 A -:65 A -:120 *B:65 *A:26 *B:190")?;
+            if self.r(0x2024029, 1) != 1 || self.r(0x20242d8, 1) != level {
+                return Err("deposit check failed".into());
+            }
+            self.fixed("heal n v5,51 v7,1")?;
+            self.blind_mut().pivoted = true;
+            return Ok(());
+        }
+        Err("retire: no suitable encounter".into())
+    }
+}
+#[test]
+fn respects_catch_limit() {
+    let mut s = Species {
+        id: 59,
+        base: [90; 6],
+        ..Default::default()
+    };
+    assert!(target(&s, 9, 5));
+    assert!(!target(&s, 10, 5));
+    s.id = 145;
+    assert!(!target(&s, 9, 5));
+}

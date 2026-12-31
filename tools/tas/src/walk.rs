@@ -25,11 +25,25 @@ impl Grid {
         goal: Pt,
         mode: char,
         banned: &HashSet<(Pt, u16)>,
-    ) -> Result<Vec<(Pt, u16)>> {
-        let mut costs = HashMap::from([(start, 0)]);
-        let mut parent = HashMap::new();
-        let mut queue = BinaryHeap::from([Reverse((0, start))]);
-        while let Some(Reverse((cost, p))) = queue.pop() {
+    ) -> Result<Option<(Pt, u16)>> {
+        // Costs and the first edge share one u32. We never consume the rest
+        // of a path: moving can change NPC collisions before the next step.
+        // The heap sorts by cost, then x, then y, as in the original solver.
+        let index = |(x, y): Pt| (y * self.w + x) as usize;
+        let mut cells = vec![u32::MAX; self.tiles.len()];
+        if start.0 < 0 || start.1 < 0 || start.0 >= self.w || start.1 >= self.h {
+            return Err("walker outside map".into());
+        }
+        cells[index(start)] = 0;
+        let mut queue = BinaryHeap::with_capacity(128);
+        queue.push(Reverse(((start.0 as u64) << 9) | start.1 as u64));
+        while let Some(Reverse(packed)) = queue.pop() {
+            let p = (((packed >> 9) & 511) as i32, (packed & 511) as i32);
+            let cost = (packed >> 18) as u32;
+            let record = cells[index(p)];
+            if record >> 16 != cost {
+                continue;
+            }
             let dist = (p.0 - goal.0).abs() + (p.1 - goal.1).abs();
             let hit = match mode {
                 't' | 'f' => dist == 1,
@@ -40,21 +54,17 @@ impl Grid {
                 _ => p == goal,
             };
             if hit {
-                let mut route = Vec::new();
-                let mut cur = p;
-                while cur != start {
-                    let &(prev, dir) = parent.get(&cur).ok_or("no predecessor")?;
-                    route.push((cur, dir));
-                    cur = prev
+                if p == start {
+                    return Ok(None);
                 }
-                route.reverse();
-                return Ok(route);
-            }
-            if costs.get(&p) != Some(&cost) {
-                continue;
+                let first = (record & 0x3fff) as i32;
+                return Ok(Some((
+                    (first % self.w, first / self.w),
+                    DIR[((record >> 14) & 3) as usize].2,
+                )));
             }
             let (_, e0, _) = self.get(p);
-            for (dx, dy, dir) in DIR {
+            for (k, (dx, dy, dir)) in DIR.into_iter().enumerate() {
                 if banned.contains(&(p, dir)) {
                     continue;
                 }
@@ -113,10 +123,20 @@ impl Grid {
                     } else {
                         10
                     };
-                if costs.get(&q).is_none_or(|&old| old > next) {
-                    costs.insert(q, next);
-                    parent.insert(q, (p, dir));
-                    queue.push(Reverse((next, q)))
+                if next >= u16::MAX as u32 {
+                    return Err("path cost exceeds packed map budget".into());
+                }
+                let at = index(q);
+                if next < cells[at] >> 16 {
+                    let edge = if p == start {
+                        ((k as u32) << 14) | at as u32
+                    } else {
+                        record & 65535
+                    };
+                    cells[at] = (next << 16) | edge;
+                    queue.push(Reverse(
+                        ((next as u64) << 18) | ((q.0 as u64) << 9) | q.1 as u64,
+                    ));
                 }
             }
         }
@@ -126,6 +146,45 @@ impl Grid {
         )
         .into())
     }
+}
+#[test]
+fn first_edge_honors_ties_jumps_slides_and_blockers() {
+    let mut g = Grid {
+        w: 6,
+        h: 3,
+        tiles: vec![(0, 0, 0); 18],
+        objects: HashSet::new(),
+        surf: false,
+    };
+    let none = HashSet::new();
+    assert_eq!(g.path((0, 0), (0, 0), 'g', &none).unwrap(), None);
+    assert_eq!(
+        g.path((0, 0), (2, 2), 'g', &none).unwrap(),
+        Some(((0, 1), 32))
+    );
+    assert_eq!(
+        g.path((0, 0), (2, 2), 'g', &HashSet::from([((0, 0), 32)]))
+            .unwrap(),
+        Some(((1, 0), 128))
+    );
+    g.tiles[1] = (1, 0, 0x38);
+    assert_eq!(
+        g.path((0, 0), (2, 0), 'g', &none).unwrap(),
+        Some(((2, 0), 128))
+    );
+    g.tiles[1] = (0, 0, 0x54);
+    g.tiles[4] = (0, 0, 0x58);
+    assert_eq!(
+        g.path((0, 0), (5, 0), 'g', &none).unwrap(),
+        Some(((4, 0), 128))
+    );
+    g.objects.insert((3, 0));
+    assert_eq!(
+        g.path((0, 0), (2, 0), 'g', &none).unwrap(),
+        Some(((2, 0), 128))
+    );
+    assert!(g.path((0, 0), (3, 0), 'g', &none).is_err());
+    assert!(g.path((-1, 0), (3, 0), 'g', &none).is_err());
 }
 impl Play {
     pub fn sb(&self) -> u32 {
@@ -143,7 +202,7 @@ impl Play {
         let p = self.sb();
         (self.r(p, 2) as i16 as i32, self.r(p + 2, 2) as i16 as i32)
     }
-    fn locked(&self) -> bool {
+    pub(crate) fn locked(&self) -> bool {
         self.r(0x3000f9c, 1) != 0 || self.cb() != FIELD || self.r(0x2037ab8 + 7, 1) & 0x80 != 0
     }
     fn grid(&self, show: bool) -> Result<Grid> {
@@ -162,7 +221,7 @@ impl Play {
         let mut g = Grid {
             w,
             h,
-            tiles: Vec::new(),
+            tiles: Vec::with_capacity((w * h) as usize),
             objects: HashSet::new(),
             surf: self.r(0x2037078, 1) & 8 != 0,
         };
@@ -231,7 +290,7 @@ impl Play {
         }
         Ok(g)
     }
-    fn active_task(&self, f: u32) -> bool {
+    pub(crate) fn active_task(&self, f: u32) -> bool {
         (0..16).any(|i| {
             let a = 0x3005090 + i * 40;
             self.r(a + 4, 1) != 0 && self.r(a, 4) == f
@@ -542,7 +601,7 @@ impl Play {
                 mode = 'g'
             }
             let path = grid.path(pos, goal, mode, &banned)?;
-            if let Some(&(next, dir)) = path.first() {
+            if let Some((next, dir)) = path {
                 last_step = Some(next);
                 if !self.one_step(dir)? {
                     last_step = None;
