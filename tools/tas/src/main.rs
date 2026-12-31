@@ -263,6 +263,9 @@ fn run() -> Result<()> {
         ["resume-block-120", clean] => {
             coach::serve(clean, "adapter/game.gba", "block120", "000001")
         }
+        ["resume-pickup-151", clean] => {
+            coach::serve(clean, "adapter/game.gba", "pickup151", "000001")
+        }
         ["resume-trapped-45", clean] => coach::serve(clean, "adapter/game.gba", "trap45", "000001"),
         ["coach", clean, rom, order, out] => coach::serve(clean, rom, order, out),
         ["turn", dir, fields @ ..] => coach::client(dir, fields),

@@ -222,7 +222,7 @@ pub fn client(dir: &str, fields: &[&str]) -> Result<()> {
     Ok(())
 }
 pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
-    let extending = matches!(order, "trap45" | "block120");
+    let extending = matches!(order, "trap45" | "block120" | "pickup151");
     let mut seat = Seat {
         engine: extending || std::env::var_os("SKIM_REVIEW_ENGINE").is_some_and(|s| s == "1"),
         intel: engine::Intel::default(),
@@ -242,7 +242,15 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         if game != "adapter/game.gba" || out != "000001" {
             return Err("only the pinned field interruption can be extended".into());
         }
-        let (prior, log_sha, keys_sha, count, explanation) = if order == "trap45" {
+        let (prior, log_sha, keys_sha, count, explanation) = if order == "pickup151" {
+            (
+                "../coached151-stop",
+                "2c990fe6805af9c97c31a67fad313bc5d887d9262c4decbc0c5c350fe5091cfd",
+                "d63b0a414accfec4418cf5d9b53b3769f445c8dae8cfc1f3a29a04be2947053d",
+                23,
+                "Checkpoint: resumed the unchanged 56489-frame prefix on the very first trainer prompt after the pivot. Pickup allowed without using any acquired item.\n",
+            )
+        } else if order == "trap45" {
             (
                 "../coached45-stop",
                 "88972fec797f9bbda3b596eaad39a506cf6be1665b0651ac8463ffde1c9becd4",
@@ -282,7 +290,9 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
     }
     SEAT.set(Some(seat));
-    let result = if order == "block120" {
+    let result = if order == "pickup151" {
+        blind::resume_151(clean)
+    } else if order == "block120" {
         blind::resume_120(clean)
     } else if order == "trap45" {
         blind::resume_45(clean)
@@ -467,6 +477,9 @@ impl Play {
         let state = self.blind_mut();
         if state.final_runner.is_none() && !state.runners.contains(&current) {
             state.runners.push(current);
+        }
+        if !v.lab && v.mine.ability == 53 {
+            state.inspect_pickup = true;
         }
         if v.lab && matches!(v.mine.ability, 4 | 53 | 75) {
             self.blind_mut().must_pivot = true;

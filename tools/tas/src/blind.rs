@@ -158,6 +158,7 @@ pub struct Blind {
     pub early_friend: bool,
     pub permanent_block: bool,
     pub resume_trapped: bool,
+    pub inspect_pickup: bool,
 }
 impl Play {
     pub(crate) fn is_blind(&self) -> bool {
@@ -320,8 +321,10 @@ impl Play {
         if !lab && self.r(MY + 46, 2) != 0 {
             return Err("retired: held item after lab or catch".into());
         }
-        if !lab && matches!(mine.ability, 4 | 53 | 75) {
-            return Err("retired: restricted ability or Pickup".into());
+        if !lab
+            && (matches!(mine.ability, 4 | 75) || (mine.ability == 53 && !crate::coach::active()))
+        {
+            return Err("restricted ability after lab".into());
         }
         let hp = self.r(MY + 40, 2);
         let moves = self.my_set(&r)?;
@@ -793,6 +796,104 @@ pub(crate) fn resume_120(clean: &str) -> Result<()> {
     let line = format!("frames={} wins={wins} status={status}", p.inputs.len());
     let encoded = crate::tape::encode(&p.inputs);
     if !crate::tape::expand(&encoded)?.starts_with(&crate::tape::expand(&tape)?) {
+        return Err("changed interruption".into());
+    }
+    new_file("000001.route", encoded.as_bytes())?;
+    new_file("000001.result", line.as_bytes())?;
+    let (identity, _) = prior
+        .split_once("frames=")
+        .ok_or("interrupted draw identity")?;
+    new_file("results.tsv", format!("{identity}{line}\n").as_bytes())?;
+    println!("{line}");
+    Ok(())
+}
+/// The ability stop occurred on the very first menu of a newly committed
+/// runner. Pickup is permitted but its products are not. The prior tape is
+/// exact, including the post-catch Summary and the solo deposit check.
+pub(crate) fn resume_151(clean: &str) -> Result<()> {
+    let old = "../coached151-stop";
+    let cart = fs::read(clean)?;
+    let source = fs::read_to_string(format!("{old}/000001.route"))?;
+    let prior = fs::read_to_string(format!("{old}/results.tsv"))?;
+    if digest(&cart) != STOCK
+        || digest(source.as_bytes())
+            != "6a4803e08914c50512e4e3a2545758ce103253ea60b80f44ddf25e6d713aa1d2"
+        || digest(prior.as_bytes())
+            != "f5ae17c89e7c99700610b966a49baabab48685236cf7439db99eb6b7ab8ad043"
+        || std::env::var_os("SKIM_RUN").is_some()
+    {
+        return Err("not the interrupted post-pivot prompt".into());
+    }
+    let (mut c, h) = start("./core.so", "adapter/game.gba")?;
+    if h != "SKIM1 937e2490e441847769d7645defdef5013a69b48be97f42b89dbb4d9ff31587b7 a6166491282a490e4a1544544616675208d493ceace4d7cc5fb987203d2280b4"
+    {
+        return Err("post-pivot replay identity".into());
+    }
+    let inputs = crate::tape::expand(&source)?;
+    c.forward_only();
+    for (i, &key) in inputs.iter().enumerate() {
+        c.frame(key);
+        if i >= 41980 && c.read(0x20242da, 2)? == 0 {
+            return Err("lead already fainted".into());
+        }
+    }
+    let mut p = Play {
+        c,
+        inputs,
+        cart,
+        straight: Some(Policy {
+            blind: Some(Blind {
+                wins: 1,
+                pivoted: true,
+                route_balls: true,
+                ..Default::default()
+            }),
+            ..Default::default()
+        }),
+    };
+    if p.inputs.len() != 56489
+        || p.control() != 0x802e44d
+        || p.map() != 1000
+        || p.r(0x2024029, 1) != 1
+        || p.r(0x2022b4c, 4) & 8 == 0
+        || p.r(MY + 32, 1) != 53
+        || p.r(MY + 46, 2) != 0
+        || p.r(MY + 40, 2) != 32
+        || p.r(MY + 42, 1) != 8
+    {
+        return Err("not the original empty-handed trainer menu".into());
+    }
+    let r = Rom::open(&p.cart)?;
+    let id = p.r(MY, 2) as usize;
+    if r.species(id)?.name.to_uppercase() != "EXPLOUD" {
+        return Err("wrong lead".into());
+    }
+    p.blind_mut().runners = vec![59, id];
+    new_file("000001.start", b"123")?;
+    let res = (|| -> Result<()> {
+        // The next command resolves the current encounter, not a new battle.
+        p.settle(false)?;
+        let (_, travel) = ROAD
+            .split_once("t47,45 done ")
+            .ok_or("missing first trainer")?;
+        let (before, after) = travel
+            .split_once("w g33,5 done e v26,26 heal")
+            .ok_or("rival split")?;
+        p.fixed(before)?;
+        if p.field_choice("Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym",&["rival","skip"])?=="rival"{p.fixed("w g33,5 done e v26,26 heal")?;}
+        p.fixed(after)?;
+        p.fixed(include_str!("../../../routes/blind/ship.inputs"))?;
+        p.fixed(include_str!("../../../routes/blind/erika.inputs"))?;
+        p.late_game()
+    })();
+    let status = match res {
+        Ok(()) => "Hall of Fame candidate, pending independent verification".to_owned(),
+        Err(e) => e.to_string(),
+    };
+    let wins = p.blind_mut().wins;
+    let line = format!("frames={} wins={wins} status={status}", p.inputs.len());
+    let encoded = crate::tape::encode(&p.inputs);
+    if !crate::tape::expand(&encoded)?.starts_with(&crate::tape::expand(&source)?) {
         return Err("changed interruption".into());
     }
     new_file("000001.route", encoded.as_bytes())?;

@@ -192,6 +192,9 @@ impl Play {
             {
                 return Err("not an eligible wild encounter".into());
             }
+            if crate::coach::active() && self.ball_types().is_empty() {
+                return Err("out of balls for field partner".into());
+            }
             println!("helper\t{}\tball {}", self.inputs.len(), i + 1);
             self.cursor(0x2023ff8, 1)?;
             self.tap(256);

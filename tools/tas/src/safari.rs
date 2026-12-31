@@ -190,6 +190,23 @@ impl Play {
         crate::coach::event("Checkpoint: Summary confirmed empty held item slot before travel.");
         Ok(())
     }
+    // Super Kaizo permits Pickup only with no benefit. Inspect the lead
+    // after a victory, before moving or spending any items. Never take an
+    // unidentified Pickup item into the usable bag or another battle.
+    pub(crate) fn check_pickup(&mut self) -> Result<()> {
+        let party = self.r(0x2024029, 1);
+        self.expect_party(party)?;
+        self.start_menu(1)?;
+        self.fixed("A -:125 A -:34 A -:135")?;
+        let item = self.label(0, 0x3074, 14)?;
+        self.fixed("*B:385")?;
+        self.expect_party(party)?;
+        if item != "NONE" {
+            return Err("Pickup item on lead: discard before any further movement or use".into());
+        }
+        crate::coach::event("Checkpoint: lead Summary confirmed no Pickup item after the trainer.");
+        Ok(())
+    }
     pub(crate) fn forest_strength(&mut self) -> Result<bool> {
         self.fixed("map:1.0 badge:00")?;
         self.expect_party(1)?;

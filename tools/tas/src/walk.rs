@@ -452,6 +452,9 @@ impl Play {
                 }
             }
             if i > 1 && !self.locked() && self.r(0x203707b, 1) == 0 {
+                if crate::coach::active() && std::mem::take(&mut self.blind_mut().inspect_pickup) {
+                    self.check_pickup()?;
+                }
                 return Ok(());
             }
             self.frames(

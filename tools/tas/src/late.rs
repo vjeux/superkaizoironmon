@@ -203,6 +203,7 @@ pub fn fixture(clean: &str, game: &str, from: &str, case: &str, out: &str) -> Re
             p.frames(0, 1);
             p.ball_quote(1)
         }
+        "pickup-check" => p.check_pickup(),
         "equipment-lab" => p.unequip_lead(1, 0),
         "equipment-solo" => p.unequip_lead(1, 1),
         "equipment-switch" => {
