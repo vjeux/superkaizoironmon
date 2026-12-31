@@ -14,7 +14,15 @@ pub struct Audit {
 pub fn audit(text: &str) -> Audit {
     let mut a = Audit::default();
     let mut last_hp = None;
+    let mut refused = false;
     for l in text.lines() {
+        if l.contains(" USED ")
+            || l.contains("APPEARED!")
+            || l.contains("GOT AWAY")
+            || l.starts_with("commit\t")
+        {
+            refused = false;
+        }
         if l.starts_with("commit\t") {
             a.choices += 1;
             continue;
@@ -35,7 +43,10 @@ pub fn audit(text: &str) -> Audit {
             }
             continue;
         }
-        if l.contains("CAN'T ESCAPE") {
+        if l.contains("CAN'T ESCAPE") && !refused {
+            // UI rejections can return straight to the prompt without
+            // consuming a turn. Count episodes, not repeated taps.
+            refused = true;
             a.escape_failures += 1;
         }
         if l.contains("CAN'T USE")
@@ -50,7 +61,8 @@ pub fn audit(text: &str) -> Audit {
                 a.foe_actions += 1;
                 a.first_reply.get_or_insert_with(|| m.to_owned());
                 a.last_reply = Some(m.to_owned());
-            } else if !who.is_empty()
+            } else if who != "THE OLD MAN"
+                && !who.is_empty()
                 && who
                     .bytes()
                     .all(|c| c.is_ascii_uppercase() || b" .-'".contains(&c))
@@ -84,6 +96,13 @@ impl Audit {
             self.escape_failures
         )
     }
+}
+#[test]
+fn tutorial_and_bind_are_not_own_attacks_or_new_turns() {
+    let a = audit(
+        "THE OLD MAN USED POK BALL!\nCAN'T ESCAPE!\nWILD KABUTOPS USED FIRE SPIN!\nCAN'T ESCAPE!\nCAN'T ESCAPE!\nCAN'T ESCAPE!",
+    );
+    assert_eq!((a.our_actions, a.foe_actions, a.escape_failures), (0, 1, 2));
 }
 #[test]
 fn chosen_does_not_mean_executed() {

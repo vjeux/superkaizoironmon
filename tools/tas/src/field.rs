@@ -94,7 +94,7 @@ impl Play {
             &prompt,
             &["ball".into()],
             "ball",
-            "Run was repeatedly blocked without a turn. Use one ball to escape binding; any catch becomes the sole field partner.",
+            "Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.",
         )? != "ball"
         {
             return Err("invalid bind action".into());

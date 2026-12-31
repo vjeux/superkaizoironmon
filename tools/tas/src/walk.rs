@@ -5,6 +5,67 @@ use std::collections::{BinaryHeap, HashMap, HashSet};
 type Pt = (i32, i32);
 const DIR: [(i32, i32, u16); 4] = [(0, 1, 32), (0, -1, 16), (-1, 0, 64), (1, 0, 128)];
 const FIELD: u32 = 0x80565c9;
+// "Can't escape" by itself does not identify a trap: failing a slower
+// speed check advances a turn. Require a displayed trapping effect *and*
+// a subsequent refusal before using an emergency capture. Never consult
+// binding counters or future wild actions.
+#[derive(Default)]
+struct Bound {
+    trapped: bool,
+    denied: bool,
+}
+impl Bound {
+    fn observe(&mut self, s: &str) {
+        if s.contains("APPEARED")
+            || s.contains("GOT AWAY")
+            || s.contains("WAS FREED FROM")
+            || s.contains("WAS RELEASED FROM")
+        {
+            *self = Self::default();
+        } else if s.contains(" USED ") {
+            self.denied = false;
+        } else if s.contains("TRAPPED IN THE VORTEX")
+            || s.contains("WAS WRAPPED BY")
+            || s.contains("WAS CLAMPED BY")
+            || s.contains("TRAPPED BY SAND TOMB")
+            || s.contains("SQUEEZED BY")
+            || s.contains("IS HURT BY FIRE SPIN")
+            || s.contains("IS HURT BY WHIRLPOOL")
+        {
+            self.trapped = true;
+        } else if s.contains("CAN'T ESCAPE!") {
+            self.denied = self.trapped;
+        }
+    }
+}
+#[test]
+fn ordinary_run_failure_is_not_a_bind() {
+    let mut b = Bound::default();
+    for l in [
+        "WILD KABUTOPS APPEARED!",
+        "CAN'T ESCAPE!",
+        "WILD KABUTOPS USED FIRE SPIN!",
+        "CYNDAQUIL WAS TRAPPED IN THE VORTEX!",
+        "CYNDAQUIL IS HURT BY FIRE SPIN!",
+    ] {
+        b.observe(l);
+        assert!(!b.denied);
+    }
+    b.observe("CAN'T ESCAPE!");
+    assert!(b.denied);
+    b.observe("CYNDAQUIL WAS FREED FROM FIRE SPIN!");
+    b.observe("CAN'T ESCAPE!");
+    assert!(!b.denied);
+    for l in [
+        "WILD X USED WRAP!",
+        "WILD X'S ATTACK MISSED!",
+        "CAN'T ESCAPE!",
+        "CAN'T ESCAPE!",
+    ] {
+        b.observe(l);
+        assert!(!b.denied);
+    }
+}
 struct Grid {
     w: i32,
     h: i32,
@@ -300,12 +361,12 @@ impl Play {
     pub fn settle(&mut self, yes: bool) -> Result<()> {
         let mut wild_dialogue = crate::dialogue::Dialogue::default();
         let mut running = false;
-        let mut refusals =
-            if crate::coach::active() && std::mem::take(&mut self.blind_mut().resume_trapped) {
-                2
-            } else {
-                0
-            };
+        let resumed =
+            crate::coach::active() && std::mem::take(&mut self.blind_mut().resume_trapped);
+        let mut bind = Bound {
+            trapped: resumed,
+            denied: resumed,
+        };
         for i in 0..6000 {
             if self.straight.is_some()
                 && self.r(0x2024029, 1) > 0
@@ -321,27 +382,23 @@ impl Play {
                     continue;
                 }
                 if crate::coach::active() {
-                    if let Some(line) = wild_dialogue.line(&self.c)?
-                        && (line.contains(" USED ")
+                    if let Some(line) = wild_dialogue.line(&self.c)? {
+                        let trapped = bind.trapped;
+                        bind.observe(line);
+                        if line.contains(" USED ")
                             || line.contains("ESCAPE")
                             || line.contains("APPEARED")
-                            || line.contains("GOT AWAY"))
-                    {
-                        if line.contains("CAN'T ESCAPE!") {
-                            refusals += 1;
-                        } else if line.contains(" USED ")
-                            || line.contains("APPEARED")
                             || line.contains("GOT AWAY")
+                            || trapped != bind.trapped
                         {
-                            refusals = 0;
+                            crate::coach::event(line);
                         }
-                        crate::coach::event(line)
                     }
                     if self.control() != 0x802e44d {
                         running = false
                     } else if !running {
-                        if refusals >= 2 && self.map() == 3019 && self.blind_mut().route_balls {
-                            refusals = 0;
+                        if bind.denied && self.map() == 3019 && self.blind_mut().route_balls {
+                            bind.denied = false;
                             self.trap_ball()?;
                             continue;
                         }
