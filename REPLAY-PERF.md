@@ -1,0 +1,35 @@
+# Single-replay experiments
+
+These are opt-in experiments on the same private, pinned, headless mGBA checkout as [FAST.md](FAST.md). Stock remains the independent verifier. The software display is **already off**: no 240×160 framebuffer is attached. The blind policy decodes a 48-pixel bar only at menu edges. Display timing is not optional: it drives scanline interrupts, transfers and the guest's frame loop. The guest program still runs its own graphics preparation and sound mixer.
+
+## Reproduce
+
+Follow FAST.md with the same profiles and compiler flags. For each variant substitute the mode for `aot` in `native-core aot scratch-mgba 1200 lab.bin game.bin`, rebuild and copy the resulting shared object to a separate private path. Use an isolated disposable worktree; the generator resets seven files from the pinned commit. Use a fresh compiler-profile directory per PGO variant. Keep the exact same inputs for each comparison, including held-out finished runs. Never train on a live game.
+
+| Mode | CPU | DMA | Extra |
+|---|---|---|---|
+| `aot` | original | stock | baseline |
+| `burst` | guarded blocks | stock | stay on cold page until exit or event |
+| `bus` | burst | stock | guarded work RAM and ROM access (negative control) |
+| `dma` | original | coalesced | DMA isolation |
+| `stream` | burst | coalesced | no bus specialization |
+| `pipeline` | burst | coalesced | with bus specialization |
+| `phase` | burst | coalesced | event-aligned wait-loop translation |
+
+Use `skim speed ./stock.so GAME.gba TAPE.route stock.check 20000 120` and a separate file for every other core, then `cmp` the files. Repeat with stride 1 for frame-level testing. Time fresh processes with `- 20000 0` in alternating order. No restores, input generation, alternative inputs, or changes to the normal verification path. The sample checks below do **not** establish equivalence on arbitrary cartridges.
+
+On Linux/glibc, `SKIM_HOST_SAMPLE=1 skim speed ./native.so GAME.gba TAPE.route - 20000 0` gives an approximate host profile without kernel perf events. Requires a trusted unstripped build, `nm`, a conventional ELF shared object mapping and a single-threaded replay. It temporarily uses the process-wide profiling timer; do not combine with another profiler or use the run as a timing sample. Percentages are of samples inside the core, not total wall time. Hot page names are grouped without disclosing guest programs.
+
+## Guards
+
+* The block compiler accepts only register operations whose cycle upper bound is known, stops before hardware events, verifies both prefetched instructions and the remaining backing bytes, and leaves CPU flags and shifter effects to the pinned ISA except for non-flag-setting internal-RAM multiply and accumulate. Cold pages still test the next event every instruction.
+* The DMA path recognizes one uncontended channel already blocking the CPU. It batches only aligned sequential work RAM or in-bounds ROM copies and fixed work RAM fills to distinct video memory, with the no-cache dummy renderer. It retains the nonsequential first beat, stops strictly before the next competing event and executes the final beat through the original service routine so that bus, transfer register, completion, IRQ, repeat and reload handling stay intact. No FIFO, I/O, mirrored access, competing DMA or overlap shortcut.
+* The phase translator recognizes the same five-stage loop as `aot`. It checks the live code, prefetch, register predicate, RAM bit, idle detection and wait states on each entry. With at least two periods left it calculates the first instruction boundary meeting the event deadline, including the partial last iteration's registers, status, PC and cartridge prefetch. Otherwise it takes the normal path. It never advances to a different hardware event or assumes RAM remains stable across one.
+
+## What was measured
+
+For a 20,000-frame prefix of completed game 20, the existing PGO core produced 1,073 in-core host samples. Thumb hot pages, ISA and dispatch accounted for 15.2%, 12.8% and 8.2%; ARM equivalents 9.0%, 1.6% and 6.0%. Other costs included active-region changes (4.7%), DMA events (4.7%), 8/16/32-bit reads (4.6/3.0/3.3%), audio sample and PSG execution (4.0/3.3%). Removing any one of these cannot explain a 100× speedup. At the earlier 850 fps stock rate, 100× stock means 85,000 fps (11.8 µs/frame); 100× the handheld's wall clock is a different target, about 5,973 fps.
+
+Early paired non-PGO results on this shared host: `aot` 13.722 s vs `burst` 13.142 s (1.044×); in another pair `aot` 12.834 s vs `bus` 13.156 s (0.976×). Do **not** infer a win over the existing PGO core from those results. The 120-frame-stride output including 15 menu checks matched stock for those trials.
+
+The standalone `tools/tas/src/bin/native-core/dma-test.rs` is a source-only synthetic test. In a fresh private directory containing the pinned checkout named `mgba`, a build directory named `build` and an earlier reference `baseline/mgba_libretro.so`, compile with `rustc --edition=2024 PATH_TO_TEST -o dma-driver` and run `./dma-driver baseline build`. It writes a temporary host-ABI probe and executable there. The test compares 5,000 synthetic transfers both at a competing hardware event and after completion (including timestamps wrapping) before timing six interleaved runs. With 100,000 256-beat synthetic transfers per run, median CPU time fell from 0.7253 to 0.1997 s. This is a **subsystem microbenchmark**, not game throughput.

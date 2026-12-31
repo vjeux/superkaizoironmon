@@ -82,7 +82,21 @@ fn fuse(out: &mut String, b: &BTreeMap<u32, u32>, pc: u32) -> Result<()> {
     )?;
     Ok(())
 }
+#[path = "burst.rs"]
+mod burst;
+#[path = "phase.rs"]
+mod phase;
 pub fn generate(rows: &[(u64, u32, u32)], thumb: bool, limit: usize, fold: bool) -> Result<String> {
+    generate_mode(rows, thumb, limit, fold, false, false)
+}
+pub fn generate_mode(
+    rows: &[(u64, u32, u32)],
+    thumb: bool,
+    limit: usize,
+    fold: bool,
+    fast: bool,
+    phased: bool,
+) -> Result<String> {
     let (stride, mode, table, load) = if thumb {
         (2, "Thumb", "_thumbTable", "LOAD_16")
     } else {
@@ -121,7 +135,11 @@ pub fn generate(rows: &[(u64, u32, u32)], thumb: bool, limit: usize, fold: bool)
                 out,
                 "p{pc:x}: if(cpu->cycles>=cpu->nextEvent)return; if(cpu->prefetch[0]!=0x{op:x}u)goto fallback;"
             )?;
-            if !thumb {
+            if fast && thumb {
+                burst::thumb(&mut out, block, pc)?;
+            } else if fast {
+                burst::arm(&mut out, block, pc)?;
+            } else if !thumb {
                 fuse(&mut out, block, pc)?;
             }
             writeln!(
@@ -177,6 +195,18 @@ pub fn generate(rows: &[(u64, u32, u32)], thumb: bool, limit: usize, fold: bool)
                 }
             }
         }
+    }
+    if fast {
+        let wait = if thumb && fold && phased {
+            phase::generate(&pages)?
+        } else {
+            None
+        };
+        if let Some(helper) = wait.as_ref() {
+            out.push_str(helper);
+        }
+        burst::dispatch(&mut out, thumb, pages_by_key.into_keys(), wait.is_some())?;
+        return Ok(out);
     }
     writeln!(
         out,

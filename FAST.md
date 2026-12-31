@@ -12,7 +12,7 @@ The search core is a **local, headless, profile-guided native build**. It does n
 
 ## Reproduce on Linux x86-64
 
-Build the Rust workspace in release mode as in the [README](README.md); put the release executables on `PATH`. Use a **dedicated disposable checkout** of [mGBA](https://github.com/mgba-emu/mgba) and a private working directory outside this repository. `REPO` below means the absolute path to this repository. The first preparation requires a clean tree; subsequent calls overwrite the same five files from Git, not from the previous generated version. mGBA remains subject to its [MPL 2.0 license](https://github.com/mgba-emu/mgba/blob/26b7884bc25a5933960f3cdcd98bac1ae14d42e2/LICENSE). Do not use this directory for ordinary mGBA development.
+Build the Rust workspace in release mode as in the [README](README.md); put the release executables on `PATH`. Use a **dedicated disposable checkout** of [mGBA](https://github.com/mgba-emu/mgba) and a private working directory outside this repository. `REPO` below means the absolute path to this repository. The first preparation requires a clean tree; subsequent calls overwrite the same seven files (including `src/gba/dma.c` and `src/gba/video.c`) from Git, not from the previous generated version. mGBA remains subject to its [MPL 2.0 license](https://github.com/mgba-emu/mgba/blob/26b7884bc25a5933960f3cdcd98bac1ae14d42e2/LICENSE). Do not use this directory for ordinary mGBA development.
 
 ```text
 git clone https://github.com/mgba-emu/mgba.git scratch-mgba
@@ -43,6 +43,8 @@ cmake -S scratch-mgba -B build '-DCMAKE_C_FLAGS_RELEASE=-O3 -DNDEBUG -march=nati
 ninja -C build mgba_libretro
 cp build/mgba_libretro.so native.so
 ```
+
+See [single-replay experiments](REPLAY-PERF.md) for optional event-bounded CPU and DMA translations, host sampling, and negative results.
 
 ## Acceptance checks and measurements
 

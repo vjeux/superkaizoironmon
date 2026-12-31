@@ -71,7 +71,8 @@ fn prepare(p: &Path, mode: &str) -> Result<()> {
     } else if fs::read_to_string(marker)? != REV {
         return Err("unexpected worktree marker".into());
     }
-    if mode != "aot" {
+    dma::prepare(p, matches!(mode, "dma" | "stream" | "pipeline" | "phase"))?;
+    if matches!(mode, "headless" | "profile") {
         for file in ["src/arm/isa-thumb.c", "src/arm/isa-arm.c"] {
             save(p, file, &source(p, file)?)?;
         }
@@ -138,27 +139,43 @@ fn load(files: &[String]) -> Result<Vec<(u64, u32, u32)>> {
     rows.sort_unstable_by(|a, b| b.cmp(a));
     Ok(rows)
 }
+#[path = "native-core/bus.rs"]
+mod bus;
+#[path = "native-core/dma.rs"]
+mod dma;
 #[path = "native-core/translate.rs"]
 mod translate;
-fn compile(p: &Path, limit: usize, files: &[String]) -> Result<()> {
+fn compile(p: &Path, limit: usize, files: &[String], mode: &str) -> Result<()> {
+    let fast = !matches!(mode, "aot" | "dma");
     if files.is_empty() || !(8..=16384).contains(&limit) {
         return Err("need one or more local profiles, budget 8..16384".into());
     }
     let rows = load(files)?;
-    prepare(p, "aot")?;
+    prepare(p, mode)?;
     for (name, thumb) in [("src/arm/isa-thumb.c", true), ("src/arm/isa-arm.c", false)] {
         let mut s = source(p, name)?;
+        if matches!(mode, "bus" | "pipeline") {
+            s = bus::specialize(&s)?;
+        }
         s.push_str(if thumb {
             translate::SLOW_THUMB
         } else {
             translate::SLOW_ARM
         });
-        s.push_str(&translate::generate(
-            &rows,
-            thumb,
-            if thumb { limit } else { limit.min(420) },
-            true,
-        )?);
+        let budget = if thumb { limit } else { limit.min(420) };
+        if fast {
+            s.push_str("\n#include <mgba/internal/gba/gba.h>\n");
+            s.push_str(&translate::generate_mode(
+                &rows,
+                thumb,
+                budget,
+                true,
+                true,
+                mode == "phase",
+            )?);
+        } else {
+            s.push_str(&translate::generate(&rows, thumb, budget, true)?);
+        }
         save(p, name, &s)?;
     }
     let name = "src/arm/arm.c";
@@ -175,7 +192,7 @@ fn compile(p: &Path, limit: usize, files: &[String]) -> Result<()> {
 fn main() -> Result<()> {
     let args = env::args().skip(1).collect::<Vec<_>>();
     match args.first().map(String::as_str) {
-        Some("aot") if args.len()>=4 => compile(Path::new(&args[1]), args[2].parse()?, &args[3..]),
+        Some("aot" | "burst" | "bus" | "dma" | "stream" | "pipeline" | "phase") if args.len()>=4 => compile(Path::new(&args[1]), args[2].parse()?, &args[3..],&args[0]),
         Some("headless" | "profile") if args.len()==2 => prepare(Path::new(&args[1]), &args[0]),
         Some("top") if args.len()>1 => {
             let rows = load(&args[1..])?;
@@ -195,6 +212,6 @@ fn main() -> Result<()> {
             }
             Ok(())
         }
-        _ => Err("native-core profile|headless MGBA_WORKTREE; aot MGBA_WORKTREE LIMIT PROFILE...; top PROFILE...".into()),
+        _ => Err("native-core profile|headless MGBA_WORKTREE; aot|burst|bus|dma|stream|pipeline|phase MGBA_WORKTREE LIMIT PROFILE...; top PROFILE...".into()),
     }
 }

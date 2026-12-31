@@ -1,5 +1,7 @@
 //! Timing and equivalence for the exact same controller tape from power-on.
 //! No decisions, future peeks or emulator restores in this path.
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+mod host;
 use crate::{Result, new_file, start, tape};
 use std::{fmt::Write, fs, time::Instant};
 /// Inspect only public bag/menu cursor transitions and the requested final
@@ -65,6 +67,8 @@ pub fn run(so: &str, game: &str, route: &str, out: &str, n: &str, stride: &str) 
     let mut log = String::new();
     let mut buttons = 0;
     let mut menu = false;
+    #[cfg(all(target_os = "linux", target_env = "gnu"))]
+    let samples = host::Samples::start(so)?;
     let t = Instant::now();
     for (i, &k) in keys[..limit].iter().enumerate() {
         c.frame(k);
@@ -87,6 +91,10 @@ pub fn run(so: &str, game: &str, route: &str, out: &str, n: &str, stride: &str) 
         }
     }
     let elapsed = t.elapsed().as_secs_f64();
+    #[cfg(all(target_os = "linux", target_env = "gnu"))]
+    if let Some(s) = samples {
+        s.report()?;
+    }
     let end = c.fingerprint();
     writeln!(log, "end {limit} {end}")?;
     if out != "-" {
