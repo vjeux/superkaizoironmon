@@ -47,6 +47,10 @@ fn recoil_is_not_part_of_the_enemy_hit() {
 #[derive(Default)]
 pub(super) struct Intel {
     pub observed: Reply,
+    // Built from the hash-checked stock reference and already displayed moves.
+    public_moves: Vec<crate::rom::Move>,
+    tells: Tells,
+    pub use_smart: bool,
     pub stages: crate::player::setup::Stages,
     pub aim: i8,
     pub setup_allowed: bool,
@@ -69,6 +73,7 @@ pub(super) struct Intel {
     recharge: bool,
     paralyzed: bool,
     frozen: bool,
+    confused: bool,
     tempo: Option<bool>,
     turns: u32,
     last_speed: u32,
@@ -152,8 +157,59 @@ fn detour_only_after_recovery() {
     assert_eq!(intel.field(&opts, 52, 52, 8).unwrap().action, "skip");
     assert_eq!(intel.field(&opts, 28, 52, 0).unwrap().action, "skip");
 }
+pub(super) fn smart_segment(lab: bool, map: u32, wins: usize) -> bool {
+    !lab && map == 1000 && matches!(wins, 1 | 2)
+}
+#[derive(Default)]
+struct Tells {
+    seen: [usize; 4],
+    last: Option<(usize, u32)>,
+}
+impl Tells {
+    fn record(&mut self, id: usize) {
+        if (1..=354).contains(&id)
+            && !self.seen.contains(&id)
+            && let Some(x) = self.seen.iter_mut().find(|x| **x == 0)
+        {
+            *x = id;
+        }
+    }
+    fn loss(&mut self, announced: Option<usize>, loss: u32) {
+        if let Some(id) = announced
+            && self.seen.contains(&id)
+            && loss > 0
+        {
+            self.last = Some((id, loss))
+        }
+    }
+}
+#[test]
+fn only_first_two_forest_trainers_and_displayed_moves() {
+    assert!(smart_segment(false, 1000, 1));
+    assert!(smart_segment(false, 1000, 2));
+    assert!(!smart_segment(false, 1000, 3));
+    assert!(!smart_segment(true, 4003, 0));
+    assert!(!smart_segment(false, 6002, 2));
+    let mut tells = Tells::default();
+    tells.loss(Some(87), 10);
+    assert_eq!(tells.last, None);
+    for id in [0, 87, 87, 66, 355] {
+        tells.record(id)
+    }
+    tells.loss(Some(87), 10);
+    tells.loss(None, 20);
+    assert_eq!(tells.last, Some((87, 10)));
+    assert_eq!(tells.seen, [87, 66, 0, 0]);
+}
 impl Intel {
     pub fn update(&mut self, lines: &str, v: &View, r: &Rom, notes: &mut Notes) {
+        if self.public_moves.is_empty() {
+            self.public_moves = (1..=354)
+                .map(|i| r.attack(i))
+                .collect::<crate::Result<Vec<_>>>()
+                .expect("checked stock move catalog");
+        }
+        let mut announced_id = None;
         let mut first = None;
         let mut our = None;
         let mut their = None;
@@ -182,6 +238,8 @@ impl Intel {
                 self.turns = 0;
             }
             if l.contains(" SENT OUT ") {
+                self.tells = Tells::default();
+                announced_id = None;
                 self.sent = self.sent.saturating_add(1);
                 self.evasion = 0;
                 self.foe_aim = 0;
@@ -195,6 +253,7 @@ impl Intel {
                 self.roots = false;
                 self.paralyzed = false;
                 self.frozen = false;
+                self.confused = false;
                 self.tempo = None;
                 self.turns = 0;
                 self.rejected.clear();
@@ -221,6 +280,15 @@ impl Intel {
                 }
                 if l.contains("WOKE UP") || l.contains(" USED ") && !l.contains("SLEEP TALK") {
                     self.asleep = false
+                }
+                if l.contains(" IS CONFUSED")
+                    || l.contains(" BECAME CONFUSED")
+                    || l.contains(" WAS CONFUSED")
+                {
+                    self.confused = true;
+                }
+                if l.contains("SNAPPED OUT") || l.contains("CURED ITS CONFUSION") {
+                    self.confused = false;
                 }
                 if l.contains("FROZEN SOLID") || l.contains("WAS FROZEN") {
                     self.frozen = true;
@@ -255,11 +323,13 @@ impl Intel {
             if let Some((who, name)) = l.split_once(" USED ") {
                 foe = who.starts_with("FOE ");
                 let name = name.trim_end_matches('!');
-                let announced = (1..=354)
-                    .filter_map(|i| r.attack(i).ok())
-                    .find(|m| m.name == name);
-                let prio = announced.as_ref().map(|m| m.priority);
+                let announced = self.public_moves.iter().find(|m| m.name == name);
+                let prio = announced.map(|m| m.priority);
                 if foe {
+                    announced_id = announced.map(|m| m.id);
+                    if let Some(id) = announced_id {
+                        self.tells.record(id);
+                    }
                     self.ohko_risk |= announced.as_ref().is_some_and(|m| {
                         matches!(m.id, 12 | 32 | 90 | 329)
                             && v.mine.ability != 5
@@ -314,6 +384,9 @@ impl Intel {
             let estimated = if crit { loss.div_ceil(2) } else { loss };
             if estimated > 0 && estimated >= before {
                 self.strongest_physical = physical;
+            }
+            if !foe_missed && physical.is_some() {
+                self.tells.loss(announced_id, estimated);
             }
             notes.incoming = before.max(estimated);
         } else if crit {
@@ -370,6 +443,8 @@ impl Intel {
             asleep: self.asleep,
             foe_paralyzed: self.paralyzed,
             foe_frozen: self.frozen,
+            foe_confused: self.confused,
+            smart: self.use_smart,
             recharge: self.recharge,
             stages: self.stages,
             reserves: self.reserves,
@@ -386,7 +461,21 @@ impl Intel {
             paralyzed: status & 64 != 0,
             first_turn: self.turns == 0,
         };
-        let result = tree::search(v, notes, chart, ctx, if v.lab { 6144 } else { 12288 })?;
+        let result = if ctx.smart {
+            let pool = tree::Pool {
+                all: &self.public_moves,
+                seen: self.tells.seen,
+                last: self.tells.last,
+            };
+            tree::search_with(v, notes, chart, ctx, 12288, Some(pool))?
+        } else {
+            tree::search(v, notes, chart, ctx, if v.lab { 6144 } else { 12288 })?
+        };
+        let predictor = if ctx.smart {
+            "smart-partial"
+        } else {
+            "pressure"
+        };
         let action = |i: usize| {
             if i < 4 {
                 format!("move{}", i + 1)
@@ -415,7 +504,7 @@ impl Intel {
                 }
             ),
             analysis: format!(
-                "Tree: nodes={} transitions={} reply-window-loss={:?} next-order-hint={:?} asleep={} reflect={} heal={:?} cure={:?} weather={:?} {}",
+                "Tree: nodes={} transitions={} predictor={predictor} reply-window-loss={:?} next-order-hint={:?} asleep={} reflect={} heal={:?} cure={:?} weather={:?} {}",
                 result.nodes,
                 result.transitions,
                 self.last_loss,

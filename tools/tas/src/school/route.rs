@@ -3,10 +3,7 @@
 use super::{Dice, Tables, resolve, spread};
 use crate::{
     Result,
-    player::{
-        self, Notes, View,
-        tree::{Context, search},
-    },
+    player::{self, Notes, View, tree::Context},
     rom::{Move, Species},
     scout::Actor,
 };
@@ -23,6 +20,9 @@ struct Lead {
     hp: u32,
     med: bool,
     setup: bool,
+    smart_bench: bool,
+    smart_plan: bool,
+    shift: bool,
 }
 impl Lead {
     fn new(g: &mut Dice, t: &Tables, s: &Species, level: u32) -> Self {
@@ -36,6 +36,9 @@ impl Lead {
             hp: actor.stats[0],
             med: true,
             setup: false,
+            smart_bench: false,
+            smart_plan: false,
+            shift: false,
         }
     }
     fn grow(&mut self, n: u32) {
@@ -69,6 +72,8 @@ impl Lead {
             let moves: [&Move; 4] = std::array::from_fn(|_| g.draw(&t.moves));
             let mut notes = Notes::default();
             let mut observed = None;
+            let mut seen = [0usize; 4];
+            let mut last = None;
             let mut v = View {
                 mine: side,
                 hp: self.hp,
@@ -83,8 +88,20 @@ impl Lead {
                 long_window: levels == GYM,
             };
             for turn in 0..16 {
+                let previous_seen = seen;
+                let previous_last = last;
                 let mut coin = Dice(key ^ ((turn + 1) * 0x1718223b43));
-                let foe = if coin.get(100) < 19 {
+                let foe = if self.smart_bench && !self.shift {
+                    moves[player::tree::smart::fixture_index(
+                        moves,
+                        other,
+                        side,
+                        [self.hp, hp],
+                        &t.chart,
+                        key ^ 0xcadfa0,
+                        turn as usize,
+                    )]
+                } else if coin.get(100) < 19 {
                     moves[coin.get(4) as usize]
                 } else {
                     *moves
@@ -119,6 +136,7 @@ impl Lead {
                 let med = self.med && (!save || levels == GYM || self.hp * 4 <= side.stats[0]);
                 let ctx = Context {
                     stages,
+                    smart: self.smart_plan,
                     can_setup: self.setup && levels != GYM,
                     reserves: (levels.len() - 1 - j) as u8,
                     mask: if med { 31 } else { 15 },
@@ -127,9 +145,36 @@ impl Lead {
                     first_turn: turn == 0 && (j == 0 || levels == GYM && j == 2),
                     ..Default::default()
                 };
-                let Some(plan) = search(&v, &notes, &t.chart, ctx, budget) else {
+                // Only already revealed actions, never the held-out set, current
+                // selection, hidden stats or fixture random stream, enter search.
+                let pool = self.smart_plan.then_some(player::tree::Pool {
+                    all: &t.public,
+                    seen,
+                    last,
+                });
+                let Some(plan) = player::tree::search_with(&v, &notes, &t.chart, ctx, budget, pool)
+                else {
                     return false;
                 };
+                if !idle {
+                    // This update can only reach a future prompt against the
+                    // same foe, i.e. one surviving and executing this turn.
+                    if !seen.contains(&foe.id)
+                        && let Some(slot) = seen.iter_mut().find(|x| **x == 0)
+                    {
+                        *slot = foe.id;
+                    }
+                    if loss > 0 {
+                        last = Some((
+                            foe.id,
+                            if reply_roll / 16 == 0 && !matches!(foe.id, 49 | 69 | 82 | 101) {
+                                loss.div_ceil(2)
+                            } else {
+                                loss
+                            },
+                        ));
+                    }
+                }
                 if plan.first == 4 {
                     self.hp = (self.hp + 20).min(side.stats[0]).saturating_sub(loss);
                     self.med = false;
@@ -151,6 +196,7 @@ impl Lead {
                         return false;
                     }
                 }
+                let prior_order = observed;
                 if !idle && m.priority == foe.priority {
                     observed = Some(first)
                 }
@@ -161,9 +207,16 @@ impl Lead {
                     assert!(self.setup);
                     if first && loss > 0 {
                         let def = if foe.kind <= 8 { 1 } else { 4 };
-                        self.hp = self
-                            .hp
-                            .saturating_sub((loss * 1000 / boost.scale(stages, def, 1000)).max(1));
+                        let actual = (loss * 1000 / boost.scale(stages, def, 1000)).max(1);
+                        self.hp = self.hp.saturating_sub(actual);
+                        last = Some((
+                            foe.id,
+                            if reply_roll / 16 == 0 && !matches!(foe.id, 49 | 69 | 82 | 101) {
+                                actual.div_ceil(2)
+                            } else {
+                                actual
+                            },
+                        ));
                     }
                     if self.hp == 0 {
                         return false;
@@ -194,6 +247,11 @@ impl Lead {
                         63 | 307 | 308 => recharge = d > 0,
                         _ => {}
                     }
+                }
+                if first && success && m.id == 252 {
+                    seen = previous_seen;
+                    last = previous_last;
+                    observed = prior_order;
                 }
                 if hp > 0 && first && !(success && m.id == 252) {
                     self.hp = self.hp.saturating_sub(loss)
@@ -366,7 +424,8 @@ fn sample(t: &Tables, id: u64, budget: usize, tot: &mut [Score; 15]) {
         tot[8 + i].add(q, skip);
     }
 }
-pub(super) fn opening(t: &Tables, n: u64, budget: usize, offset: u64) -> Result<()> {
+pub(super) fn opening(t: &Tables, n: u64, budget: usize, offset: u64, mode: &str) -> Result<()> {
+    let smart = mode != "opening";
     if !(96..=16384).contains(&budget) {
         return Err("invalid opening budget".into());
     }
@@ -403,11 +462,15 @@ pub(super) fn opening(t: &Tables, n: u64, budget: usize, offset: u64) -> Result<
                                     first: survived,
                                 }
                             } else {
-                                forest(p, t, key ^ 0xa751, budget, false)
+                                forest(p, t, key ^ 0xa751, budget, mode.ends_with("-save"))
                             }
                         };
+                        runner.setup = smart;
+                        runner.smart_bench = smart;
+                        runner.shift = matches!(mode, "smart-shift" | "shift-save");
                         let base = eval(runner.clone());
                         runner.setup = true;
+                        runner.smart_plan = smart;
                         let setup = eval(runner);
                         tally[band * 2].add(base, base);
                         tally[band * 2 + 1].add(setup, base);
@@ -426,10 +489,18 @@ pub(super) fn opening(t: &Tables, n: u64, budget: usize, offset: u64) -> Result<
         "Paired lab + Forest: 3 attacks and one public boost; n={n} each, budget={budget}, offset={offset}, elapsed={:?}",
         start.elapsed()
     );
-    for (name, s) in ["lab attacks", "lab setup", "Forest attacks", "Forest setup"]
-        .into_iter()
-        .zip(totals)
-    {
+    let names = if smart {
+        [
+            "lab pressure",
+            "lab Smart",
+            "Forest pressure",
+            "Forest Smart",
+        ]
+    } else {
+        ["lab attacks", "lab setup", "Forest attacks", "Forest setup"]
+    };
+    println!("model={mode}");
+    for (name, s) in names.into_iter().zip(totals) {
         assert_eq!(u64::from(s.total), n);
         println!(
             "{name} first={} through={} with-potion={} gains={} losses={}",

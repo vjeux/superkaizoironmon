@@ -17,11 +17,15 @@ At each battle prompt, build 48 hypothetical spreads using the public base-stat 
 
 The `Tree:` line records hypothetical transitions and per-action visits, integer value and outcome buckets. Action numbers 1–4 denote moves, 5 the selected HP medicine and (after game 14) 6 an available status cure. Postgame work has also added weather changes, changes to speed and evasion, a reply window to help untangle recoil, and multiple strikes. The following arena results refer to the initial implementation, not a claim about every later revision. These are model scores, **not** calibrated win probabilities. `Alternative:` is the second finalist when available, otherwise another option from the menu (or `forced`). An unmodeled choice pauses for the coach instead of changing cartridges. Level-up coverage, recovery trips and catching are separate heuristics; these do not yet have their own search trees. Scout before committing only on species and level. The [post-Erika route](LATE.md) is under test on ineligible fixtures. No complete blind run has validated it.
 
-Limitations: the reply is currently a mixture of attack pressure and lost turns, not a complete model of Smart AI v2. The search only knows a subset of moves and effects. It cannot always distinguish speed ties, residual damage, a changed defense or multiple actions between prompts. It approximates screen duration, criticals and variable power. We need to test better priors on observations, not read more game internals.
+Limitations: the reply is usually a mixture of attack pressure and lost turns. From game 27 the first two Forest trainers use a [partial Smart AI reply model](SMART.md) instead. Neither is a complete model of Smart AI v2. The search only knows a subset of moves and effects. It cannot always distinguish speed ties, residual damage, a changed defense or multiple actions between prompts. It approximates screen duration, criticals and variable power. We need to test better priors on observations, not read more game internals.
 
 ## Checkpoint tests
 
 The [paired Forest and Pewter study](CHECKPOINTS.md) compares keeping the starter, scouting, reserving a Potion and taking a risky optional XP detour. It follows each line beyond the immediate fight. These are synthetic tests rather than real runs.
+
+## Public Smart AI rules
+
+See the [patch audit and early-game Smart AI comparison](SMART.md). This tests the trainer's scoring rules on hypothesized moves, separately from the older damage-based four-move heuristic below.
 
 ## Four-move challenger: do not promote
 

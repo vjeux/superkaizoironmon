@@ -194,9 +194,11 @@ fn run() -> Result<()> {
         ["capture", so, rom, route, checks, out, n] => {
             capture::capture(so, rom, route, checks, out, n.parse()?)
         }
+        ["smart-flags", stock, tools] => randomize::smart_flags(stock, tools),
         ["school", stock, count] => school::run(stock, count.parse()?, 0, 0, "school"),
         [
-            mode @ ("arena" | "opponents" | "checkpoints" | "opening"),
+            mode @ ("arena" | "opponents" | "checkpoints" | "opening" | "smart-opening"
+            | "smart-shift" | "smart-save" | "shift-save"),
             stock,
             count,
             budget,

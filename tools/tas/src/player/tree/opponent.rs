@@ -5,6 +5,8 @@ use super::{Actor, Chart, Draw, Move, Position, View, field_damage, power, strik
 #[derive(Clone, Copy, Default, Debug)]
 pub(super) struct Attack {
     pub id: usize,
+    pub power: u8,
+    pub effectiveness: u16,
     pub hit: u32,
     pub physical: bool,
     pub acc: u32,
@@ -125,6 +127,8 @@ impl Pool<'_> {
             };
             Attack {
                 id,
+                power: m.power,
+                effectiveness: super::smart::multiplier(m, defender, chart),
                 hit: dmg,
                 acc,
                 physical: m.kind <= 8,
@@ -141,6 +145,8 @@ fn simultaneous_facade() {
     };
     let at = Attack {
         id: 263,
+        power: 70,
+        effectiveness: 100,
         hit: 13,
         physical: true,
         acc: 100,

@@ -355,8 +355,11 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> 
             .collect(),
         chart: rom.chart,
     };
-    if mode == "opening" {
-        return route::opening(&tab, n, tree_budget, offset);
+    if matches!(
+        mode,
+        "opening" | "smart-opening" | "smart-shift" | "smart-save" | "shift-save"
+    ) {
+        return route::opening(&tab, n, tree_budget, offset, mode);
     }
     if mode == "checkpoints" {
         return route::evaluate(&tab, n, tree_budget, offset);

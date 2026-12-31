@@ -548,6 +548,7 @@ impl Play {
                 if s.intel.stages.0[0]!=stages.0[0] || s.intel.stages.0[3]!=stages.0[3]{notes.enemy_changed();}
                 s.intel.stages=stages;s.intel.aim=aim;
                 s.intel.setup_allowed=(v.lab&&map==4003)||map==1000;
+                s.intel.use_smart=engine::smart_segment(v.lab,map,wins);
                 let count:u8=if map==1000{match wins{1|3=>2,2|4=>3,_=>1}}else{1};
                 s.intel.reserves=count.saturating_sub(s.intel.sent.max(1));
                 if s.intel.setup_allowed{info.push_str(&format!("Exposure: own stages {:?} accuracy {aim}, estimated remaining after this foe {}.\n",stages.0,s.intel.reserves));}

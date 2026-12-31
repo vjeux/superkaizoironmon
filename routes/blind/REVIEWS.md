@@ -49,6 +49,8 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 25. **Azumarill — lab loss.** [Tape](coach-25.route) · [choices](coach-25.txt) · [review](what-if-25.tsv). The level-eight Omastar used Thunder before Hydro Cannon could execute. ExtremeSpeed had priority, but Rock resists it and Omastar was still at full health. Keep the neutral same-type attack as the stronger opening; guaranteed chip is not the objective.
 
+26. **Nidoking — lab loss.** [Tape](coach-26.route) · [choices](coach-26.txt) · [review](what-if-26.tsv). Stomp flinched Kecleon on the first turn. Secret Power left Nidoking paralyzed at 4/24 and AncientPower landed before a third Stomp. Model flinch only if acting first, add the missing Water Pulse confusion chance and track displayed confusion. A flinch alone does not reveal the priority of the denied move.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.

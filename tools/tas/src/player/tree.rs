@@ -9,6 +9,8 @@ use crate::{
     scout::Actor,
 };
 mod opponent;
+pub(crate) mod smart;
+use super::setup;
 use opponent::Attack;
 pub use opponent::Pool;
 use std::collections::HashMap;
@@ -65,6 +67,8 @@ pub struct Context {
     pub paralyzed: bool,
     pub foe_paralyzed: bool,
     pub foe_frozen: bool,
+    pub foe_confused: bool,
+    pub smart: bool,
     pub seen_faster: Option<bool>,
 }
 #[derive(Debug)]
@@ -267,6 +271,44 @@ fn denied_turns_are_conditional() {
     foe.ability = 0;
     spark_and_ice(&mut p, 8, 0, foe, true, 0);
     assert!(!p.frozen);
+}
+fn secondary_odds(id: usize, user: u8, foe: u8, first: bool) -> (u32, u32) {
+    if foe == 19 {
+        return (0, 0);
+    }
+    let flinch = if !first || foe == 39 {
+        0
+    } else {
+        match id {
+            23 | 27 | 29 | 44 | 143 | 157 | 302 | 310 => 30,
+            239 => 20,
+            125 | 158 | 326 => 10,
+            252 => 100,
+            _ => 0,
+        }
+    };
+    let confuse = if foe == 20 {
+        0
+    } else {
+        match id {
+            60 | 93 | 324 => 10,
+            146 | 352 => 20,
+            223 => 100,
+            _ => 0,
+        }
+    };
+    let grace = if user == 32 { 2 } else { 1 };
+    ((flinch * grace).min(100), (confuse * grace).min(100))
+}
+#[test]
+fn stomp_needs_tempo_water_pulse_does_not() {
+    assert_eq!(secondary_odds(23, 0, 0, true), (30, 0));
+    assert_eq!(secondary_odds(23, 0, 0, false), (0, 0));
+    assert_eq!(secondary_odds(23, 32, 0, true), (60, 0));
+    assert_eq!(secondary_odds(23, 0, 39, true), (0, 0));
+    assert_eq!(secondary_odds(352, 0, 0, false), (0, 20));
+    assert_eq!(secondary_odds(352, 0, 20, false), (0, 0));
+    assert_eq!(secondary_odds(352, 0, 19, true), (0, 0));
 }
 fn strikes(id: usize, roll: u32) -> u32 {
     match id {
@@ -601,7 +643,21 @@ impl Tree<'_> {
     }
     fn apply(&self, p: &mut Position, mut w: World, r: Draw, t: usize, a: usize) {
         if let Some(set) = w.moves {
-            let at = Attack::pick(set, *p, r, t);
+            let at = if self.ctx.smart {
+                let turn = smart::Turn {
+                    current: *p,
+                    max: w.foe.stats[0],
+                    target_max: self.v.mine.stats[0],
+                    target_faster: w.faster,
+                    first: t == 0 && self.ctx.first_turn,
+                    target_status: !p.cured
+                        && (self.ctx.poisoned || self.ctx.paralyzed || self.ctx.burn),
+                    stages: self.ctx.stages,
+                };
+                set[smart::select(set, turn, r, t)]
+            } else {
+                Attack::pick(set, *p, r, t)
+            };
             w.hit = at.hit;
             w.reply_acc = at.acc;
             w.physical = at.physical;
@@ -842,7 +898,9 @@ impl Tree<'_> {
                                 self.ctx.weather.unwrap_or(me.ability) == 70,
                                 r.at(t, 45) % 100,
                             );
-                            if matches!(m.id, 60 | 93 | 324) && r.at(t, 44) % 100 < 10 {
+                            let (flinch, confuse) =
+                                secondary_odds(m.id, me.ability, target.ability, first);
+                            if r.at(t, 44) % 100 < confuse {
                                 p.confused = true;
                             }
                             if matches!(m.id, 71 | 72 | 141 | 202 | 138) {
@@ -865,11 +923,7 @@ impl Tree<'_> {
                             if matches!(m.id, 63 | 307 | 308) {
                                 p.recover = true
                             }
-                            if first
-                                && (m.id == 252
-                                    || matches!(m.id, 44 | 157 | 252 | 302 | 310)
-                                        && r.at(t, 15) % 10 < 3)
-                            {
+                            if r.at(t, 15) % 100 < flinch {
                                 avoid = true;
                             }
                             if first && t == 0 && self.notes.destiny && p.enemy == 0 {
@@ -966,6 +1020,7 @@ impl Tree<'_> {
             poison: self.notes.poison,
             paralyzed: self.ctx.foe_paralyzed,
             frozen: self.ctx.foe_frozen,
+            confused: self.ctx.foe_confused,
             ..Position::default()
         };
         let mut path = [(0u32, 0u8); HORIZON];

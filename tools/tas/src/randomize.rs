@@ -78,6 +78,39 @@ fn private_dir(path: &Path) -> Result<PathBuf> {
     fs::DirBuilder::new().mode(0o700).create(path)?;
     Ok(path.canonicalize()?)
 }
+// Offline only. Audit the upstream patch before ZX and outside any live game.
+pub fn smart_flags(stock: &str, tools: &str) -> Result<()> {
+    let mut b = checked(
+        Path::new(stock),
+        "729041b940afe031302d630fdbe57c0c145f3f7b6d9b8eca5e98678d0ca4d059",
+    )?;
+    let fields = |b: &[u8]| {
+        (1..=742)
+            .map(|id| {
+                let off = 0x23eb38 + 40 * id + 28;
+                u32::from_le_bytes(b[off..off + 4].try_into().unwrap())
+            })
+            .collect::<Vec<_>>()
+    };
+    let old = fields(&b);
+    patch(Path::new(tools), 1, &mut b)?;
+    if digest(&b) != "0089346a03fdb807560257352d38cb7e99951180e83977aa7226e4126ababbaf" {
+        return Err("unexpected patched ROM".into());
+    }
+    let new = fields(&b);
+    for id in [102, 103, 326, 327, 328, 414] {
+        println!("trainer {id} AI flags {} -> {}", old[id - 1], new[id - 1]);
+    }
+    let all = new.iter().filter(|&&x| x & 7 == 7).count();
+    let changed = old.iter().zip(&new).filter(|(x, y)| x != y).count();
+    println!(
+        "{all}/742 have CheckBadMove, CheckViability and TryToFaint; {changed} flag words changed."
+    );
+    if all != 742 {
+        return Err("not all trainer flags pass".into());
+    }
+    Ok(())
+}
 fn patch(tools: &Path, rev: usize, b: &mut [u8]) -> Result<usize> {
     let ips = checked(&tools.join(format!("smart-1.{rev}.ips")), PATCHES[rev])?;
     apply(&ips, b)
