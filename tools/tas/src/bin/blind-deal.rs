@@ -46,7 +46,23 @@ fn deal(n: usize, manifest: &str, prior: &[String]) -> Result<()> {
     Ok(())
 }
 fn main() -> Result<()> {
-    let a = env::args().skip(1).collect::<Vec<_>>();
+    let mut a = env::args().skip(1).collect::<Vec<_>>();
+    // One sealed draw. Only the launcher sees seed + log, never the coach.
+    let coach = a.first().is_some_and(|s| s == "coach");
+    if coach {
+        if a.len() < 5 {
+            return Err("blind-deal coach ZX_DIR STOCK NEW_DIR PRIOR_LEDGER...".into());
+        }
+        let ledger = format!("{}.tsv", a[3]);
+        deal(1, &ledger, &a[4..])?;
+        a = vec![
+            a[1].clone(),
+            a[2].clone(),
+            ledger,
+            a[3].clone(),
+            "1".to_string(),
+        ];
+    }
     if a.first().is_some_and(|x| x == "deal") && a.len() >= 3 {
         return deal(a[1].parse()?, &a[2], &a[3..]);
     }
@@ -149,7 +165,7 @@ fn main() -> Result<()> {
                     let o = Command::new(&bin)
                         .current_dir(&dir)
                         .env_remove("SKIM_RUN")
-                        .arg("blind")
+                        .arg(if coach { "coach" } else { "blind" })
                         .arg(&clean)
                         .arg(&game)
                         .arg(order)

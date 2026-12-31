@@ -146,6 +146,32 @@ impl Play {
     pub(crate) fn fixed(&mut self, path: &str) -> Result<()> {
         for line in path.lines() {
             for t in line.split('#').next().unwrap().split_whitespace() {
+                if crate::coach::active() {
+                    if t == "retire" {
+                        continue;
+                    }
+                    if t == "decide-pivot" {
+                        if self.field_choice("First Forest trainer has two level 9 opponents. Keep starter or look for a replacement?",&["keep","scout"])?=="scout" {self.early_pivot()?;}
+                        continue;
+                    }
+                    if matches!(t, "relieve" | "rest3") {
+                        let back = match self.map() {
+                            1000 => "v29,62 v7,10 s v26,26 heal n v5,51 v7,1",
+                            3021 => "g0,12 w v17,25 heal g46,22 e",
+                            3043 => "s v22,19 heal n",
+                            3044 => "w s v22,19 heal n e",
+                            _ => return Err("no legal recovery path here".into()),
+                        };
+                        if self.field_choice(
+                            "Between trainers: free Center vs travel and wild encounter risk",
+                            &["press", "center"],
+                        )? == "center"
+                        {
+                            self.fixed(back)?;
+                        }
+                        continue;
+                    }
+                }
                 if t == "teach-cut" {
                     self.teach_cut()?;
                     continue;
@@ -339,7 +365,11 @@ impl Play {
         let r = Rom::open(&self.cart)?;
         let set = self.my_set(&r)?;
         let new = r.attack(id)?;
-        let choice = player::learn(self.actor(0), &set, &new, &r.chart);
+        let choice = if crate::coach::active() {
+            self.coach_learn(&set, &new)?
+        } else {
+            player::learn(self.actor(0), &set, &new, &r.chart)
+        };
         if choice.is_some() && self.blind_mut().slot.is_none() {
             println!("offer\t{}\t{} slot={choice:?}", self.inputs.len(), new.name)
         }
@@ -348,6 +378,8 @@ impl Play {
         Ok(true)
     }
     pub(crate) fn note_victory(&mut self) {
+        crate::coach::clear_offer();
+        crate::coach::event("Trainer defeated.");
         let b = self.blind_mut();
         b.wins += 1;
         b.notes = Notes::default();
@@ -541,9 +573,38 @@ pub fn run(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         }),
     };
     let res = (|| -> Result<()> {
-        p.fixed(INTRO)?;
+        if crate::coach::active() {
+            // Take the bedroom PC item without knowing its randomized value.
+            // Restore the normal position facing the console before the stairs.
+            let (options, stairs) = INTRO
+                .split_once("Right:59")
+                .ok_or("missing bedroom checkpoint")?;
+            p.fixed(options)?;
+            p.fixed("t1,1 -:75 *A:290 -:30 *B:270 g6,6 f6,5")?;
+            crate::coach::event(&format!(
+                "Bedroom PC withdrawn; bag IDs {:?}",
+                p.bag_contents()
+            ));
+            p.fixed(&format!("Right:59{stairs}"))?;
+        } else {
+            p.fixed(INTRO)?;
+        }
         p.starter_blind(order)?;
-        p.fixed(ROAD)?;
+        if crate::coach::active() {
+            // Collect our guaranteed Route 1 potion and reach the Forest
+            // before any optional risky fight. No lab stat-based retirement.
+            let (to_rival, after) = ROAD
+                .split_once("w g33,5 done e v26,26 heal")
+                .ok_or("missing Route 22 branch")?;
+            p.fixed(to_rival)?;
+            let next=p.field_choice("Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym",&["rival","skip"])?;
+            if next == "rival" {
+                p.fixed("w g33,5 done e v26,26 heal")?;
+            }
+            p.fixed(after)?;
+        } else {
+            p.fixed(ROAD)?;
+        }
         println!("badge\tBrock\t{}", p.inputs.len());
         p.fixed(include_str!("../../../routes/blind/ship.inputs"))?;
         println!("stage\tAnne\t{}", p.inputs.len());

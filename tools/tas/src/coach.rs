@@ -1,0 +1,412 @@
+//! One world, one live emulator, one irreversible action per decision. The
+//! field/battle driver stops on a blocking local socket: wall time costs no
+//! emulated frames. This interface accepts no key masks, delays or ROM queries.
+use crate::{
+    Result, blind,
+    play::Play,
+    player,
+    rom::{Move, Rom},
+};
+use std::{
+    cell::RefCell,
+    fmt::Write as _,
+    fs::{self, File},
+    io::{Read, Write},
+    net::Shutdown,
+    os::unix::net::{UnixListener, UnixStream},
+    path::Path,
+};
+const MON: u32 = 0x2023be4;
+struct Seat {
+    socket: UnixListener,
+    waiting: Option<UnixStream>,
+    number: usize,
+    log: File,
+    masks: File,
+    saved: usize,
+    events: String,
+    pending: Option<usize>,
+    offer: Option<(usize, Option<usize>)>,
+}
+thread_local! {static SEAT:RefCell<Option<Seat>>=const{RefCell::new(None)};}
+pub fn active() -> bool {
+    SEAT.with_borrow(Option::is_some)
+}
+pub fn event(text: &str) {
+    SEAT.with_borrow_mut(|x| {
+        if let Some(s) = x {
+            let t = text.trim();
+            if !t.is_empty() {
+                s.events.push_str(t);
+                s.events.push('\n');
+            }
+        }
+    })
+}
+fn parse<'a>(msg: &'a str, n: usize, actions: &[String]) -> Option<(&'a str, &'a str)> {
+    let mut fields = msg.split('\t');
+    let id = fields.next()?.parse::<usize>().ok()?;
+    let action = fields.next()?;
+    let objective = fields.next()?;
+    (id == n
+        && fields.next().is_none()
+        && !objective.trim().is_empty()
+        && objective.len() <= 320
+        && !objective.chars().any(char::is_control)
+        && actions.iter().any(|x| x == action))
+    .then_some((action, objective))
+}
+impl Seat {
+    fn answer(&mut self, msg: &str) {
+        if let Some(mut stream) = self.waiting.take() {
+            let _ = stream.write_all(msg.as_bytes());
+        }
+    }
+    fn decide(&mut self, keys: &[u16], view: &str, actions: &[String]) -> Result<String> {
+        if actions.is_empty() {
+            return Err(format!("no permitted actions: {view}").into());
+        }
+        self.number += 1;
+        let n = self.number;
+        for k in &keys[self.saved..] {
+            self.masks.write_all(&k.to_le_bytes())?;
+        }
+        self.saved = keys.len();
+        self.masks.sync_data()?;
+        let prompt = format!(
+            "#{n} frame {}\n{}{view}\nlegal: {}\n",
+            keys.len(),
+            std::mem::take(&mut self.events),
+            actions.join(" ")
+        );
+        self.log.write_all(prompt.as_bytes())?;
+        self.log.sync_data()?;
+        self.answer(&prompt);
+        loop {
+            let (mut stream, _) = self.socket.accept()?;
+            let mut msg = String::new();
+            stream.set_read_timeout(Some(std::time::Duration::from_secs(20)))?;
+            if (&mut stream).take(1024).read_to_string(&mut msg).is_err() {
+                continue;
+            }
+            if msg == "show" {
+                let _ = stream.write_all(prompt.as_bytes());
+                continue;
+            }
+            let Some((action, objective)) = parse(&msg, n, actions).filter(|_| msg.len() < 1024)
+            else {
+                let _ = stream.write_all(b"rejected; no frame advanced\n");
+                continue;
+            };
+            writeln!(self.log, "commit\t{n}\t{action}\t{objective}")?;
+            self.log.sync_data()?;
+            self.waiting = Some(stream);
+            return Ok(action.to_owned());
+        }
+    }
+}
+pub fn client(dir: &str, fields: &[&str]) -> Result<()> {
+    let msg = match fields {
+        [] => "show".to_owned(),
+        [_, _, _] => fields.join("\t"),
+        _ => return Err("turn DIR [NUMBER ACTION OBJECTIVE]".into()),
+    };
+    let path = Path::new(dir);
+    if path.join("000001.result").exists() {
+        println!("ended: {}", fs::read_to_string(path.join("000001.result"))?);
+        return Ok(());
+    }
+    let mut s = UnixStream::connect(path.join("turn.sock"))?;
+    s.write_all(msg.as_bytes())?;
+    s.shutdown(Shutdown::Write)?;
+    let mut out = String::new();
+    s.read_to_string(&mut out)?;
+    if out.is_empty() {
+        return Err("check journal; no reply".into());
+    }
+    print!("{out}");
+    Ok(())
+}
+pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
+    let seat = Seat {
+        socket: UnixListener::bind("turn.sock")?,
+        waiting: None,
+        number: 0,
+        log: File::create_new("decisions.txt")?,
+        masks: File::create_new("committed.keys")?,
+        saved: 0,
+        events: String::new(),
+        pending: None,
+        offer: None,
+    };
+    SEAT.set(Some(seat));
+    let result = blind::run(clean, game, order, out);
+    let mut s = SEAT.take().unwrap();
+    let end =
+        fs::read_to_string(format!("{out}.result")).unwrap_or_else(|_| "controller error".into());
+    let msg = format!("{}ended: {end}\n", s.events);
+    s.answer(&msg);
+    s.log.write_all(msg.as_bytes())?;
+    s.log.sync_all()?;
+    fs::remove_file("turn.sock")?;
+    result
+}
+fn ask(p: &Play, view: &str, actions: &[String]) -> Result<String> {
+    SEAT.with_borrow_mut(|s| {
+        s.as_mut()
+            .ok_or("no active seat")?
+            .decide(&p.inputs, view, actions)
+    })
+}
+fn options(a: &[&str]) -> Vec<String> {
+    a.iter().map(|x| x.to_string()).collect()
+}
+fn describe(m: &Move) -> String {
+    format!(
+        "{} power={} acc={} type={} prio={}{}",
+        m.name,
+        m.power,
+        m.accuracy,
+        m.kind,
+        m.priority,
+        if m.contact { " contact" } else { "" }
+    )
+}
+fn enabled(m: &Move, ability: u8, lab: bool) -> bool {
+    // Additional conservative exclusions: healing, forced self-KO, indirect
+    // calls and permanent setup. Choosing a move never relaxes the rules.
+    player::legal(m, ability, lab)
+        && !matches!(m.id, 256 | 275 | 287 | 289 | 303 | 312)
+        && (lab
+            || m.power > 0
+            || matches!(
+                m.id,
+                18 | 28
+                    | 39
+                    | 43
+                    | 45
+                    | 46
+                    | 47
+                    | 48
+                    | 50
+                    | 77
+                    | 78
+                    | 79
+                    | 81
+                    | 86
+                    | 92
+                    | 95
+                    | 103
+                    | 108
+                    | 109
+                    | 113
+                    | 115
+                    | 137
+                    | 139
+                    | 142
+                    | 148
+                    | 169
+                    | 178
+                    | 180
+                    | 182
+                    | 184
+                    | 186
+                    | 193
+                    | 197
+                    | 201
+                    | 204
+                    | 207
+                    | 212
+                    | 213
+                    | 217
+                    | 219
+                    | 227
+                    | 230
+                    | 240
+                    | 241
+                    | 244
+                    | 259
+                    | 260
+                    | 261
+                    | 262
+                    | 269
+                    | 281
+                    | 282
+                    | 297
+                    | 298
+                    | 313
+                    | 316
+                    | 319
+                    | 320
+                    | 321
+                    | 335
+            ))
+}
+impl Play {
+    fn coach_turn(&mut self, bag: bool) -> Result<String> {
+        let (v, _) = self.visible()?;
+        let r = Rom::open(&self.cart)?;
+        let species = r.species(self.r(MON, 2) as usize)?;
+        let ability = r.ability(v.mine.ability)?;
+        let mut info = format!(
+            "battle {} wins={} map={} | {} L{} HP {}/{} {} effective [hp,atk,def,spe,spa,spd]={:?} status={:02x}\nvs {} L{} bar {}/48 public types={:?} BST={}\n",
+            if v.lab { "lab" } else { "trainer" },
+            self.straight.as_ref().unwrap().blind.as_ref().unwrap().wins,
+            self.map(),
+            species.name,
+            v.mine.level,
+            v.hp,
+            v.mine.stats[0],
+            ability,
+            v.mine.stats,
+            self.r(MON + 76, 4) & 255,
+            v.foe.name,
+            v.level,
+            v.pixels,
+            v.foe.types,
+            v.foe.base.iter().map(|&x| x as u32).sum::<u32>()
+        );
+        let mut actions = vec![];
+        for (i, m) in v.moves.iter().enumerate() {
+            if m.id == 0 {
+                continue;
+            }
+            let ok = v.pp[i] > 0
+                && m.id != v.disabled
+                && m.id != v.last_forbidden
+                && enabled(m, v.mine.ability, v.lab);
+            writeln!(
+                info,
+                "{}: {} PP {}{}",
+                i + 1,
+                describe(m),
+                v.pp[i],
+                if ok { "" } else { " unavailable" }
+            )?;
+            if ok {
+                actions.push(format!("move{}", i + 1))
+            }
+        }
+        if bag {
+            for (j, id, value) in self.medicine_actions() {
+                writeln!(info, "item{j}: bag id={id} heal={value}")?;
+                actions.push(format!("item{j}"));
+            }
+        }
+        ask(self, info.trim_end(), &actions)
+    }
+    pub(crate) fn coach_wild(&mut self) -> Result<bool> {
+        // No attack is ever offered. If escape is the only outcome we can
+        // choose, do it; otherwise let the player conserve or use a heal.
+        let medicine = self.medicine_actions();
+        if medicine.is_empty() {
+            return Ok(false);
+        }
+        let r = Rom::open(&self.cart)?;
+        let foe = r.species(self.r(MON + 88, 2) as usize)?;
+        let mut info = format!(
+            "wild {} L{}: flee or spend medicine; HP {}/{} status={:02x}",
+            foe.name,
+            self.r(MON + 130, 1),
+            self.r(MON + 40, 2),
+            self.r(MON + 44, 2),
+            self.r(MON + 76, 4) & 255
+        );
+        let mut possible = options(&["flee"]);
+        for (j, id, h) in medicine {
+            write!(info, "\nitem{j}: id={id} heal={h}")?;
+            possible.push(format!("item{j}"))
+        }
+        let action = ask(self, &info, &possible)?;
+        if let Some(j) = action.strip_prefix("item") {
+            self.spend_medicine(j.parse()?)
+        } else {
+            Ok(false)
+        }
+    }
+    pub(crate) fn coach_action(&mut self) -> Result<bool> {
+        if SEAT.with_borrow(|s| s.as_ref().unwrap().pending.is_some()) {
+            return Ok(false);
+        }
+        let a = self.coach_turn(true)?;
+        if let Some(j) = a.strip_prefix("item") {
+            return self.spend_medicine(j.parse()?);
+        }
+        let i = a[4..].parse::<usize>()? - 1;
+        SEAT.with_borrow_mut(|s| s.as_mut().unwrap().pending = Some(i));
+        Ok(false)
+    }
+    pub(crate) fn coach_move(&mut self) -> Result<()> {
+        let i = match SEAT.with_borrow_mut(|s| s.as_mut().unwrap().pending.take()) {
+            Some(i) => i,
+            None => self.coach_turn(false)?[4..].parse::<usize>()? - 1,
+        };
+        let (v, _) = self.visible()?;
+        let m = &v.moves[i];
+        if !enabled(m, v.mine.ability, v.lab) || v.pp[i] == 0 {
+            return Err("move unavailable at confirmation".into());
+        }
+        println!("decision\t{}\t{}\t{}", self.inputs.len(), i + 1, m.name);
+        self.cursor(0x2023ffc, i as u32)?;
+        self.tap(256);
+        Ok(())
+    }
+    pub(crate) fn coach_learn(&self, set: &[Move; 4], new: &Move) -> Result<Option<usize>> {
+        if let Some((id, answer)) = SEAT.with_borrow(|s| s.as_ref().unwrap().offer)
+            && id == new.id
+        {
+            return Ok(answer);
+        }
+        let mut prompt = format!("level-up: {}", describe(new));
+        let mut choices = options(&["decline"]);
+        for (i, m) in set.iter().enumerate() {
+            write!(prompt, "\n{}: {}", i + 1, describe(m))?;
+            if !matches!(m.id, 15 | 19 | 57 | 70 | 127 | 148 | 249 | 291) {
+                choices.push(format!("replace{}", i + 1))
+            }
+        }
+        let action = ask(self, &prompt, &choices)?;
+        let answer = action
+            .strip_prefix("replace")
+            .map(str::parse::<usize>)
+            .transpose()?
+            .map(|i| i - 1);
+        SEAT.with_borrow_mut(|s| s.as_mut().unwrap().offer = Some((new.id, answer)));
+        Ok(answer)
+    }
+    pub(crate) fn field_choice(&self, goal: &str, choices: &[&str]) -> Result<String> {
+        let info = format!(
+            "{} | map {} level {} HP {}/{} status {:02x} bag {:?}",
+            goal,
+            self.map(),
+            self.r(0x20242d8, 1),
+            self.r(0x20242da, 2),
+            self.r(0x20242dc, 2),
+            self.r(0x20242d4, 4) & 255,
+            self.bag_contents()
+        );
+        ask(self, &info, &options(choices))
+    }
+}
+pub fn clear_offer() {
+    SEAT.with_borrow_mut(|s| {
+        if let Some(s) = s {
+            s.offer = None
+        }
+    })
+}
+#[test]
+fn commands_are_single_use_and_semantic() {
+    let a = options(&["move1", "move3"]);
+    assert!(parse("1\tmove1\tfinish", 1, &a).is_some());
+    for bad in [
+        "2\tmove1\tstale",
+        "1\tmove2\tempty",
+        "1\twait:5\tdelay",
+        "1\tmove1\t",
+        "1\tmove1\tbad\nline",
+        "1\tmove1\tbad\tmove3",
+    ] {
+        assert!(parse(bad, 1, &a).is_none())
+    }
+}

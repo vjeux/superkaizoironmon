@@ -141,6 +141,68 @@ fn visible_locks() {
     assert!(std::mem::size_of::<Notes>() <= 128);
 }
 #[test]
+fn coached_witnesses_are_complete_and_distinct() {
+    let rows = include_str!("../../../routes/blind/coached.tsv");
+    let mut seeds = BTreeSet::new();
+    for src in [
+        include_str!("../../../routes/blind/draws-001.tsv"),
+        include_str!("../../../routes/blind/draws-002.tsv"),
+        include_str!("../../../routes/blind/draws-003.tsv"),
+        include_str!("../../../routes/blind/draws-004.tsv"),
+        include_str!("../../../routes/blind/draws-005.tsv"),
+        include_str!("../../../routes/blind/draws-006.tsv"),
+        include_str!("../../../routes/blind/draws-007.tsv"),
+        include_str!("../../../routes/blind/draws-008.tsv"),
+    ] {
+        for row in src.lines() {
+            seeds.insert(row.split('\t').nth(1).unwrap());
+        }
+    }
+    let games = [
+        (
+            include_str!("../../../routes/blind/coach-01.route"),
+            include_str!("../../../routes/blind/coach-01.txt"),
+            4,
+        ),
+        (
+            include_str!("../../../routes/blind/coach-02.route"),
+            include_str!("../../../routes/blind/coach-02.txt"),
+            4,
+        ),
+        (
+            include_str!("../../../routes/blind/coach-03.route"),
+            include_str!("../../../routes/blind/coach-03.txt"),
+            2,
+        ),
+    ];
+    assert_eq!(games.len(), rows.lines().count());
+    for ((tape, log, count), row) in games.into_iter().zip(rows.lines()) {
+        let frames = tape::expand(tape).unwrap().len();
+        let mut fields = row.split('\t');
+        fields.next();
+        assert!(seeds.insert(fields.next().unwrap()));
+        let result = fields.nth(1).unwrap();
+        assert!(result.starts_with(&format!("frames={frames} ")));
+        assert!(log.trim_end().ends_with(result));
+        let mut n = 0;
+        let mut actions = vec![];
+        for l in log.lines() {
+            if let Some(a) = l.strip_prefix("legal: ") {
+                actions = a.split_ascii_whitespace().collect()
+            }
+            if let Some(c) = l.strip_prefix("commit\t") {
+                n += 1;
+                let mut entry = c.split('\t');
+                assert_eq!(entry.next().unwrap().parse::<usize>().unwrap(), n);
+                assert!(actions.contains(&entry.next().unwrap()));
+                assert!(!entry.next().unwrap().is_empty());
+                actions.clear();
+            }
+        }
+        assert_eq!(n, count);
+    }
+}
+#[test]
 fn field_tapes_are_append_only() {
     for (before, after, n) in [
         (
@@ -297,7 +359,16 @@ fn disjoint_draws_and_complete_accounting() {
     assert_eq!(sixth.lines().count(), 640);
     let seventh = include_str!("../../../routes/blind/draws-007.tsv");
     assert_eq!(seventh.lines().count(), 4800);
+    let eighth = include_str!("../../../routes/blind/draws-008.tsv");
     for (draws, results, badges, no_balls, stops, lab_wins) in [
+        (
+            eighth,
+            include_str!("../../../routes/blind/results-008.tsv"),
+            11,
+            2,
+            1,
+            1245,
+        ),
         (
             fifth,
             include_str!("../../../routes/blind/results-005.tsv"),
@@ -363,7 +434,6 @@ fn disjoint_draws_and_complete_accounting() {
     ] {
         assert_eq!(tape::expand(src).unwrap().len(), frames);
     }
-    let eighth = include_str!("../../../routes/blind/draws-008.tsv");
     assert_eq!(eighth.lines().count(), 4800);
     for data in [first, second, third, fourth, fifth, sixth, seventh, eighth] {
         for (i, l) in data.lines().enumerate() {

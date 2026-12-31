@@ -5,6 +5,7 @@ mod blind;
 mod blind_tests;
 mod campaign;
 mod capture;
+mod coach;
 mod core;
 mod dialogue;
 mod early_pivot;
@@ -79,6 +80,7 @@ const USAGE: &str = "skim commands:
   list ROUTE FROM TO                (print non-neutral input intervals)
   join OUT.route FILE:FROM:TO ...   (TO may be 'end')
   drive ROM FROM TO STEPS...       (use ./core.so)
+  turn DIR [NUMBER ACTION OBJECTIVE] (inspect or commit one coach action)
   blind STOCK ROM BALL_ORDER OUT   (from boot; player information only)
   straight ROM FROM TO STEPS...    (retired open-book research; not blind)
   roll TOOLS CLEAN SEED OUT_DIR
@@ -228,6 +230,8 @@ fn run() -> Result<()> {
         ["finish-field", clean, rom, old, out] => blind::finish_field(clean, rom, old, out),
         ["finish-lab", clean, rom, old, out] => blind::finish_lab(clean, rom, old, out),
         ["dialogue", rom, route, after] => dialogue::replay(rom, route, after.parse()?),
+        ["coach", clean, rom, order, out] => coach::serve(clean, rom, order, out),
+        ["turn", dir, fields @ ..] => coach::client(dir, fields),
         ["blind", clean, rom, order, out] => blind::run(clean, rom, order, out),
         ["drive", rom, from, out, steps @ ..] => play::drive(rom, from, out, steps, false),
         ["straight", rom, from, out, steps @ ..] => play::drive(rom, from, out, steps, true),

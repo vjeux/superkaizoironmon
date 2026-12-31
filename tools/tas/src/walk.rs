@@ -37,6 +37,7 @@ impl Grid {
         cells[index(start)] = 0;
         let mut queue = BinaryHeap::with_capacity(128);
         queue.push(Reverse(((start.0 as u64) << 9) | start.1 as u64));
+        let grass_cost = if crate::coach::active() { 90 } else { 14 };
         while let Some(Reverse(packed)) = queue.pop() {
             let p = (((packed >> 9) & 511) as i32, (packed & 511) as i32);
             let cost = (packed >> 18) as u32;
@@ -119,7 +120,7 @@ impl Grid {
                     + if jump {
                         21
                     } else if b == 2 {
-                        14
+                        grass_cost
                     } else {
                         10
                     };
@@ -297,6 +298,8 @@ impl Play {
         })
     }
     pub fn settle(&mut self, yes: bool) -> Result<()> {
+        let mut wild_dialogue = crate::dialogue::Dialogue::default();
+        let mut running = false;
         for i in 0..6000 {
             if self.straight.is_some()
                 && self.r(0x2024029, 1) > 0
@@ -310,6 +313,24 @@ impl Play {
                 if flags & 8 != 0 || (self.map() == 1093 && flags & 0xa000 == 0xa000) {
                     self.battle(16)?;
                     continue;
+                }
+                if crate::coach::active() {
+                    if let Some(line) = wild_dialogue.line(&self.c)?
+                        && (line.contains(" USED ")
+                            || line.contains("ESCAPE")
+                            || line.contains("APPEARED")
+                            || line.contains("GOT AWAY"))
+                    {
+                        crate::coach::event(line)
+                    }
+                    if self.control() != 0x802e44d {
+                        running = false
+                    } else if !running {
+                        if self.coach_wild()? {
+                            continue;
+                        }
+                        running = true;
+                    }
                 }
                 if self.control() == 0x802e44d || self.control() == 0x80dd5b9 {
                     let cursor = self.r(0x2023ff8, 1);

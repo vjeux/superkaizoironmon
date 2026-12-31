@@ -56,9 +56,29 @@ impl Play {
             }
             let visible = Rom::open(&self.cart)?.species(self.r(0x2023c3c, 2) as usize)?;
             let level = self.r(0x2023c66, 1);
-            if !target(&visible, level, lead) {
+            let consider = !target(&visible, level, lead);
+            let pass = if crate::coach::active() && visible.eligible() && level <= lead + 4 {
+                let action = self.field_choice(
+                    &format!(
+                        "Forest: {} L{}; commit on capture, without checking its stats",
+                        visible.name, level
+                    ),
+                    &["catch", "pass", "keep"],
+                )?;
+                if action == "keep" {
+                    self.settle(false)?;
+                    return Ok(());
+                }
+                action == "pass"
+            } else {
+                consider
+            };
+            if pass {
                 self.settle(false)?;
                 if self.r(0x20242da, 2) * 2 < self.r(0x20242dc, 2) {
+                    if crate::coach::active() {
+                        return Ok(());
+                    }
                     return Err("retire: unsafe to keep looking".into());
                 }
                 continue;
@@ -71,7 +91,19 @@ impl Play {
             let mut caught = false;
             for _ in 0..4 {
                 if self.control() != 0x802e44d {
+                    if crate::coach::active() && self.cb() == 0x80565c9 && self.r(0x2024029, 1) == 1
+                    {
+                        return self.settle(false);
+                    }
                     return Err("not at wild prompt".into());
+                }
+                if crate::coach::active()
+                    && self.field_choice(
+                        "Wild capture: another real ball and a free reply, or flee?",
+                        &["ball", "flee"],
+                    )? == "flee"
+                {
+                    return self.settle(false);
                 }
                 self.cursor(0x2023ff8, 1)?;
                 self.tap(256);
@@ -109,11 +141,14 @@ impl Play {
                 if caught {
                     break;
                 }
-                if self.r(0x20242da, 2) * 2 < self.r(0x20242dc, 2) {
+                if !crate::coach::active() && self.r(0x20242da, 2) * 2 < self.r(0x20242dc, 2) {
                     return Err("retire: capture unsafe".into());
                 }
             }
             if !caught {
+                if crate::coach::active() {
+                    return self.settle(false);
+                }
                 return Err("retire: reserve last ball for field partner".into());
             }
             self.mash(1, 100);
@@ -141,6 +176,9 @@ impl Play {
             }
             self.fixed("heal n v5,51 v7,1")?;
             self.blind_mut().pivoted = true;
+            return Ok(());
+        }
+        if crate::coach::active() {
             return Ok(());
         }
         Err("retire: no suitable encounter".into())

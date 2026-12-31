@@ -58,7 +58,7 @@ pub struct Notes {
     pub sealed: [Name; 4],
     blocked: bool,
 }
-fn legal(m: &Move, ab: u8, lab: bool) -> bool {
+pub(crate) fn legal(m: &Move, ab: u8, lab: bool) -> bool {
     m.id != 0
         && !matches!(
             m.id,

@@ -72,6 +72,12 @@ The [simulator](../../tools/tas/src/school.rs) is deliberately approximate: offe
 
 [Batch 8](draws-008.tsv) has 4,800 fresh unscreened draws, SHA-256 `37a25ecafa85c32123dc443bed96c0b37b124fb6cce71f64b6af8c8dbeea3c23`. Compare early trainer wins and badge progress per draw as well as per hour. This is a new cohort, not a replay of the baseline's seeds. The two frozen field continuations above were verified on stock at `76dfbc5` with identical logs and tapes; use that revision to reproduce them.
 
+## Last automatic cohort and switch to individual play
+
+[Batch 8 results](results-008.tsv): 4,800 draws in 705.9 seconds. There were 1,245 lab wins, 95 immediate retirements, 895 attempts that made a first Forest move choice, 320 first Forest trainer wins, 128 second trainer wins, 73 through the Forest, 56 with eight wins and 11 Boulder Badges. No one beat Misty. The 4,800 endpoints were 4,596 faints, 95 post-lab and five capture retirements, 47 equipment/ability safeguards, 13 unresolved move menus, 42 other controller stops and two invalid starters. The controller hit its input cap on draw 191 after repeatedly offering Helping Hand under Taunt. These are **not** 320 real turns. Different worlds, different decisions and a modest sample of deep runs prevent attributing the change in badge counts to a specific intervention.
+
+**Next: [one game, one live decision at a time](COACH.md).** No new bulk search. The first three individual games, including losses, have separate input and decision records.
+
 ## Replaying old controllers
 
 For the first pilot, check out `3d08183` to regenerate the old decisions, not the current strategy. For the two badge tapes use `03b5697`. Watching any of the old tapes requires no policy at all.

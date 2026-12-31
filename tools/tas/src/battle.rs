@@ -242,6 +242,7 @@ impl Play {
                 if self.is_blind()
                     && let Some(text) = dialogue.line(&self.c)?
                 {
+                    crate::coach::event(text);
                     self.straight
                         .as_mut()
                         .unwrap()
@@ -269,7 +270,12 @@ impl Play {
                     if self.r(0x2023bce, 2) != 0 || self.r(0x2023bcc, 1) != 2 {
                         return Err("expected solo lead, singles".into());
                     }
-                    if self.is_blind() && items < 8 && self.medicine()? {
+                    if crate::coach::active() {
+                        if self.coach_action()? {
+                            items += 1;
+                            continue;
+                        }
+                    } else if self.is_blind() && items < 8 && self.medicine()? {
                         items += 1;
                         continue;
                     }
@@ -282,7 +288,9 @@ impl Play {
                     if turns > if self.is_blind() { 320 } else { 50 } {
                         return Err("too many turns".into());
                     }
-                    if self.is_blind() {
+                    if crate::coach::active() {
+                        self.coach_move()?
+                    } else if self.is_blind() {
                         self.play_visible()?
                     } else if self.straight.as_ref().is_some_and(|p| p.planning) {
                         self.deliberate()?

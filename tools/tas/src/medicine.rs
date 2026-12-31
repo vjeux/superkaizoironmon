@@ -55,7 +55,7 @@ fn choose(items: &[u32], max: u32, hp: u32, status: u32, expected: u32, bar: u32
     best.map(|(_, _, j)| j.0)
 }
 impl Play {
-    fn bag_contents(&self) -> Vec<u32> {
+    pub(crate) fn bag_contents(&self) -> Vec<u32> {
         let ptr = self.sb() + 0x310;
         (0..42)
             .map(|j| self.r(ptr + j * 4, 2))
@@ -141,8 +141,32 @@ impl Play {
         } else {
             return Ok(false);
         };
+        self.spend_medicine(j)
+    }
+    pub(crate) fn medicine_actions(&self) -> Vec<(usize, u32, u32)> {
+        let status = self.r(M + 76, 4) & 255;
+        self.bag_contents()
+            .iter()
+            .enumerate()
+            .filter_map(|(j, &id)| {
+                let value = heal_value(id);
+                ((value > 0 && self.r(M + 40, 2) < self.r(M + 44, 2)) || cures(id, status))
+                    .then_some((j, id, value))
+            })
+            .collect()
+    }
+    pub(crate) fn spend_medicine(&mut self, j: usize) -> Result<bool> {
+        let hp = self.r(M + 40, 2);
+        let max = self.r(M + 44, 2);
+        let status = self.r(M + 76, 4) & 255;
+        let items = self.bag_contents();
+        if !self.medicine_actions().iter().any(|x| x.0 == j)
+            || (self.blind_mut().lab && !crate::coach::active())
+        {
+            return Err("not usable battle medicine".into());
+        }
         println!(
-            "medicine\t{}\titem={} hp={hp}/{max} last={last} status={status}",
+            "medicine\t{}\titem={} hp={hp}/{max} status={status}",
             self.inputs.len(),
             items[j]
         );
