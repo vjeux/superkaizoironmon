@@ -89,7 +89,10 @@ impl Play {
                 visible.name
             );
             let mut caught = false;
-            for _ in 0..4 {
+            let mut text = crate::dialogue::Dialogue::default();
+            let mut spent = 0;
+            while spent < 4 {
+                self.watch_capture(&mut text)?;
                 if self.control() != 0x802e44d {
                     if crate::coach::active() && self.cb() == 0x80565c9 && self.r(0x2024029, 1) == 1
                     {
@@ -97,14 +100,24 @@ impl Play {
                     }
                     return Err("not at wild prompt".into());
                 }
-                if crate::coach::active()
-                    && self.field_choice(
-                        "Wild capture: another real ball and a free reply, or flee?",
-                        &["ball", "flee"],
-                    )? == "flee"
-                {
-                    return self.settle(false);
+                if crate::coach::active() {
+                    let choice = self.coach_capture(4 - spent)?;
+                    if choice == "flee" {
+                        return self.settle(false);
+                    }
+                    if let Some(j) = choice.strip_prefix("item") {
+                        self.spend_medicine(j.parse()?)?;
+                        for _ in 0..1700 {
+                            self.watch_capture(&mut text)?;
+                            if self.control() == 0x802e44d || self.cb() == 0x80565c9 {
+                                break;
+                            }
+                            self.mash(1, 2);
+                        }
+                        continue;
+                    }
                 }
+                spent += 1;
                 self.cursor(0x2023ff8, 1)?;
                 self.tap(256);
                 self.frames(0, 96);
@@ -123,6 +136,7 @@ impl Play {
                 self.tap(256);
                 self.frames(0, 24);
                 for _ in 0..1700 {
+                    self.watch_capture(&mut text)?;
                     if self.control() == 0x802e44d {
                         break;
                     }

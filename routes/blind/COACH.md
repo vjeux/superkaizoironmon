@@ -30,6 +30,17 @@ coach-log run01 public.txt
 
 `coach-log` is for a finished game. It checks that the input stream recorded through the last prompt is an exact prefix of the final route and that every prompt has one numbered commitment. It exports the menu summaries, actions and objectives without raw game dialogue. Keep the game, socket directory and other private files out of Git. An input movie is the witness; code evolves between attempts and rerunning today's policy is not how to reproduce a historical tape.
 
+## Review before another draw
+
+For a completed run, `coach-log run01` checks the committed input prefix and reports what the screen actually announced, separately from what was selected. Displayed move lines are evidence, not a full turn counter: e.g. Nature Power can announce a second move, and some early journals did not include wild moves. A missing message isn't proof on its own. Review the first decision at risk, compare it to what was known then, implement and test a correction if indicated, then write the local receipt:
+
+```text
+coach-log run01 review 'What was visible and what happened' 'Specific corrective action or why no tactical change' 'How the correction was checked'
+blind-deal coach ZX_DIR STOCK.gba run02 REPO/routes/blind/draws-*.tsv REPO/routes/blind/coached.tsv run01.tsv
+```
+
+Always include earlier local ledgers. For each supplied local coach ledger the launcher checks the sibling directory for a matching review **before drawing**. This is a process check, not proof of the judgment in the review. A new game may test a change, but it never rewrites an old result. The earliest reviews were backfilled. The [review notes](REVIEWS.md) distinguish tested fixes from hypotheses.
+
 ## First three coached attempts
 
 [All draws and outcomes](coached.tsv). These were separate games, not a parallel batch, selected worlds or replays of previous losses. All three ended in actual faints. No claim that this tiny sample outperforms the prior policy.

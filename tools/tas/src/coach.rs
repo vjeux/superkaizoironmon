@@ -161,6 +161,32 @@ fn ask(p: &Play, view: &str, actions: &[String]) -> Result<String> {
 fn options(a: &[&str]) -> Vec<String> {
     a.iter().map(|x| x.to_string()).collect()
 }
+fn capture_menu(
+    remaining: usize,
+    hp: u32,
+    max: u32,
+    medicine: &[(usize, u32, u32)],
+) -> (String, Vec<String>) {
+    let mut prompt = format!(
+        "wild capture: {remaining} throws in budget, HP {hp}/{max}; a failed throw gives the opponent a turn."
+    );
+    let mut choices = options(&["ball", "flee"]);
+    for &(slot, id, amount) in medicine {
+        write!(prompt, "\nitem{slot}: id={id} heal={amount}").unwrap();
+        choices.push(format!("item{slot}"));
+    }
+    (prompt, choices)
+}
+#[test]
+fn miltank_can_heal_without_attacking() {
+    let (prompt, choices) = capture_menu(2, 8, 31, &[(1, 13, 20)]);
+    assert!(prompt.contains("8/31"));
+    assert!(prompt.contains("heal=20"));
+    assert_eq!(choices, ["ball", "flee", "item1"]);
+    assert!(parse("17\titem1\trecover", 17, &choices).is_some());
+    assert!(parse("17\tmove1\tattack", 17, &choices).is_none());
+    assert_eq!(capture_menu(2, 31, 31, &[]).1, ["ball", "flee"]);
+}
 fn describe(m: &Move) -> String {
     format!(
         "{} power={} acc={} type={} prio={}{}",
@@ -266,7 +292,14 @@ impl Play {
             v.foe.types,
             v.foe.base.iter().map(|&x| x as u32).sum::<u32>()
         );
+        let (faster, tied) = player::tempo(&v);
+        writeln!(
+            info,
+            "Tempo prior (equal priority, 48 hypothetical spreads): faster={faster} tied={tied} slower={}. Not observed enemy speed.",
+            48 - faster - tied
+        )?;
         let mut actions = vec![];
+        let mut priority = false;
         for (i, m) in v.moves.iter().enumerate() {
             if m.id == 0 {
                 continue;
@@ -284,8 +317,27 @@ impl Play {
                 if ok { "" } else { " unavailable" }
             )?;
             if ok {
+                priority |= m.priority > 0;
+                if matches!(m.id, 13 | 76 | 91 | 130 | 143 | 340) {
+                    writeln!(
+                        info,
+                        "Exposure: {} requires a charging turn under ordinary conditions.",
+                        m.name
+                    )?;
+                }
                 actions.push(format!("move{}", i + 1))
             }
+        }
+        if faster + tied < 24 {
+            writeln!(
+                info,
+                "Exposure: {}",
+                if priority {
+                    "check whether priority can prevent a lethal reply."
+                } else {
+                    "no positive-priority move offered; account for a hit before acting."
+                }
+            )?;
         }
         if bag {
             for (j, id, value) in self.medicine_actions() {
@@ -294,6 +346,15 @@ impl Play {
             }
         }
         ask(self, info.trim_end(), &actions)
+    }
+    pub(crate) fn coach_capture(&self, remaining: usize) -> Result<String> {
+        let (prompt, choices) = capture_menu(
+            remaining,
+            self.r(MON + 40, 2),
+            self.r(MON + 44, 2),
+            &self.medicine_actions(),
+        );
+        ask(self, &prompt, &choices)
     }
     pub(crate) fn coach_wild(&mut self) -> Result<bool> {
         // No attack is ever offered. If escape is the only outcome we can

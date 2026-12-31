@@ -1,7 +1,71 @@
 //! Deterministic field tasks. These routines advance one live game; every failed
 //! capture consumes a real ball and every incorrect can is left in the tape.
 use crate::{Result, play::Play};
+// Check throughout resolution, not just when control comes back. The game
+// heals a wiped party before handing control back at the Pokemon Center.
+pub(crate) fn lost_capture(outcome: u32, hp: u32) -> bool {
+    outcome == 2 || hp == 0
+}
+pub(crate) fn audit_capture(game: &str, route: &str, from: usize) -> Result<()> {
+    let keys = crate::tape::expand(&std::fs::read_to_string(route)?)?;
+    let (mut c, _) = crate::start("./core.so", game)?;
+    c.forward_only();
+    let mut active = false;
+    let mut lost = None;
+    for (i, k) in keys.into_iter().enumerate() {
+        c.frame(k);
+        if i + 1 < from {
+            continue;
+        }
+        if !active {
+            if c.read(0x30030f4, 4)? != 0x8011115
+                || c.read(0x2022b4c, 4)? & 8 != 0
+                || c.read(0x3004fe0, 4)? != 0x802e44d
+            {
+                return Err("not at a wild decision".into());
+            }
+            active = true;
+        }
+        let hp = c.read(0x20242da, 2)?;
+        let outcome = c.read(0x2023e8a, 1)?;
+        if lost.is_none() && lost_capture(outcome, hp) {
+            lost = Some(i + 1);
+            println!("loss latched at {} hp={hp} outcome={outcome}", i + 1);
+        }
+        if c.read(0x30030f4, 4)? == 0x80565c9 && lost.is_none() {
+            return Err("encounter ended without observed loss".into());
+        }
+    }
+    println!(
+        "first loss={} end party HP={}",
+        lost.ok_or("no loss on tape")?,
+        c.read(0x20242da, 2)?
+    );
+    Ok(())
+}
+#[test]
+fn capture_loss_signals() {
+    assert!(lost_capture(2, 31));
+    assert!(lost_capture(0, 0));
+    assert!(!lost_capture(7, 8));
+    assert!(!lost_capture(6, 8));
+}
 impl Play {
+    pub(crate) fn watch_capture(&self, text: &mut crate::dialogue::Dialogue) -> Result<()> {
+        if lost_capture(self.r(0x2023e8a, 1), self.r(0x20242da, 2)) {
+            return Err("lead fainted during capture".into());
+        }
+        if crate::coach::active()
+            && self.cb() == 0x8011115
+            && let Some(line) = text.line(&self.c)?
+            && (line.starts_with("WILD ")
+                || line.contains("SUPER EFFECTIVE")
+                || line.contains("CRITICAL HIT"))
+        {
+            crate::coach::event(line);
+        }
+        Ok(())
+    }
     pub(crate) fn helper(&mut self) -> Result<()> {
         if self.map() != 3024 || self.r(0x2024029, 1) != 1 || self.pos() != (14, 29) {
             return Err("expect solo lead at Route 6 grass".into());
@@ -63,7 +127,9 @@ impl Play {
             self.tap(256);
             self.frames(0, 29);
             self.tap(256);
+            let mut text = crate::dialogue::Dialogue::default();
             for _ in 0..1800 {
+                self.watch_capture(&mut text)?;
                 if self.control() == 0x802e44d {
                     break;
                 }

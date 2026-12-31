@@ -53,6 +53,23 @@ fn main() -> Result<()> {
         if a.len() < 5 {
             return Err("blind-deal coach ZX_DIR STOCK NEW_DIR PRIOR_LEDGER...".into());
         }
+        for path in &a[4..] {
+            // Local single-game manifests sit next to their private run.
+            // Historical aggregate ledgers have no local coach socket/journal.
+            if let Some(base) = path.strip_suffix(".tsv") {
+                let dir = Path::new(base);
+                if dir.join("decisions.txt").exists() {
+                    let prior = fs::read_to_string(dir.join("000001.result"))
+                        .map_err(|_| "prior coach game is not finished")?;
+                    let review = fs::read_to_string(dir.join("review.txt")).map_err(
+                        |_| "review the last game with coach-log before drawing another",
+                    )?;
+                    if !review.starts_with(&format!("{prior}\n")) || !review.contains("\nCheck: ") {
+                        return Err("review does not match the previous result".into());
+                    }
+                }
+            }
+        }
         let ledger = format!("{}.tsv", a[3]);
         deal(1, &ledger, &a[4..])?;
         a = vec![

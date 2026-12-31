@@ -282,6 +282,17 @@ fn scenarios(v: &View) -> impl Iterator<Item = Actor> + '_ {
         }
     })
 }
+/// Tempo is a prior, not a peek. Only ordinary equal-priority attacks are
+/// compared. Ties and moves that can delay the first hit are shown separately.
+pub(crate) fn tempo(v: &View) -> (usize, usize) {
+    let mut before = 0;
+    let mut equal = 0;
+    for e in scenarios(v) {
+        before += usize::from(v.mine.stats[3] > e.stats[3]);
+        equal += usize::from(v.mine.stats[3] == e.stats[3]);
+    }
+    (before, equal)
+}
 impl Notes {
     /// Use lines from completed actions. A named immunity is much stronger
     /// evidence than a miss. Remember effects across attacks, not switches.

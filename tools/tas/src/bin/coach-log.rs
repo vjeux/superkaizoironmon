@@ -1,12 +1,18 @@
 //! Export only the public decision points, not raw game dialogue or files.
 //! Check saved key prefixes against the final movie before publishing logs.
 use std::{env, fs, io::Write, path::Path};
+#[path = "coach-log/audit.rs"]
+mod audit;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let [dir, out]: [String; 2] = env::args()
-        .skip(1)
-        .collect::<Vec<_>>()
-        .try_into()
-        .map_err(|_| "coach-log FINISHED_DIR NEW_FILE")?;
+    let args = env::args().skip(1).collect::<Vec<_>>();
+    let (dir, out, review) = match args.as_slice() {
+        [dir, out] => (dir, Some(out), None),
+        [dir] => (dir, None, None),
+        [dir, mode, lesson, change, test] if mode == "review" => {
+            (dir, None, Some([lesson, change, test]))
+        }
+        _ => return Err("coach-log FINISHED_DIR [NEW_FILE | review EVIDENCE CHANGE CHECK]".into()),
+    };
     let d = Path::new(&dir);
     let end = fs::read_to_string(d.join("000001.result"))?;
     let key = fs::read(d.join("committed.keys"))?;
@@ -59,7 +65,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         if let Some(pair) = line.strip_prefix('#').and_then(|l| l.split_once(" frame ")) {
             num += 1;
             let now = pair.1.parse::<usize>()?;
-            if open || pair.0.parse::<usize>()? != num || now <= last {
+            if open || pair.0.parse::<usize>()? != num || now < last {
                 return Err("prompt sequence".into());
             }
             last = now;
@@ -80,6 +86,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "4: ",
             "level-up: ",
             "Bedroom PC ",
+            "Tempo prior ",
+            "Exposure: ",
             "item",
             "wild ",
         ]
@@ -100,8 +108,32 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     {
         return Err("incomplete tape or journal".into());
     }
-    let mut f = fs::File::create_new(out)?;
-    f.write_all(summary.as_bytes())?;
-    println!("{num} decisions, {last} prefix masks checked, {frames} total frames");
+    let report = audit::audit(&text).report();
+    println!("{num} decisions, {last} prefix masks checked, {frames} total frames\n{report}");
+    if let Some(out) = out {
+        let mut f = fs::File::create_new(out)?;
+        f.write_all(summary.as_bytes())?;
+    }
+    if let Some(fields) = review {
+        if !fs::read_to_string(d.join("results.tsv"))?
+            .trim_end()
+            .ends_with(&end)
+        {
+            return Err("batch not finalized".into());
+        }
+        if fields
+            .iter()
+            .any(|s| s.trim().len() < 10 || s.len() > 500 || s.chars().any(char::is_control))
+        {
+            return Err("expected three substantive one-line entries".into());
+        }
+        let mut notes = format!("{end}\n{report}\n");
+        for (field, value) in ["Evidence", "Change", "Check"].into_iter().zip(fields) {
+            notes.push_str(&format!("{field}: {value}\n"));
+        }
+        let mut f = fs::File::create_new(d.join("review.txt"))?;
+        f.write_all(notes.as_bytes())?;
+        f.sync_all()?;
+    }
     Ok(())
 }

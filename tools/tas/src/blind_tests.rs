@@ -63,6 +63,12 @@ fn learn_immunity_only_from_battle_text() {
         long_window: false,
     };
     let mut notes = Notes::default();
+    let mut fast = v.clone();
+    fast.mine.stats[3] = 1000;
+    let mut slow = v.clone();
+    slow.mine.stats[3] = 1;
+    assert_eq!(crate::player::tempo(&fast), (48, 0));
+    assert_eq!(crate::player::tempo(&slow), (0, 0));
     assert_eq!(notes.decide(&v, &chart), Some(0));
     v.pp[0] -= 1;
     notes.record("ARCANINE USED BONEMERANG!");
@@ -173,6 +179,16 @@ fn coached_witnesses_are_complete_and_distinct() {
             include_str!("../../../routes/blind/coach-03.route"),
             include_str!("../../../routes/blind/coach-03.txt"),
             2,
+        ),
+        (
+            include_str!("../../../routes/blind/coach-04.route"),
+            include_str!("../../../routes/blind/coach-04.txt"),
+            1,
+        ),
+        (
+            include_str!("../../../routes/blind/coach-05.route"),
+            include_str!("../../../routes/blind/coach-05.txt"),
+            17,
         ),
     ];
     assert_eq!(games.len(), rows.lines().count());
