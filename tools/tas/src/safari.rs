@@ -190,7 +190,7 @@ impl Play {
         crate::coach::event("Checkpoint: Summary confirmed empty held item slot before travel.");
         Ok(())
     }
-    pub(crate) fn forest_strength(&mut self) -> Result<u64> {
+    pub(crate) fn forest_strength(&mut self) -> Result<bool> {
         self.fixed("map:1.0 badge:00")?;
         self.expect_party(1)?;
         self.start_menu(1)?;
@@ -211,8 +211,29 @@ impl Play {
         );
         println!("{summary}");
         crate::coach::event(&summary);
-        self.blind_mut().must_pivot = matches!(actor.ability, 4 | 53 | 75);
-        Ok(score)
+        let restricted = matches!(actor.ability, 4 | 53 | 75);
+        let eligible = (7..=9).contains(&level)
+            && !restricted
+            && self.r(0x20242da, 2) == actor.stats[0]
+            && self.r(0x20242d4, 4) & 255 == 0
+            && self.bag_contents().contains(&13);
+        let seek = if eligible {
+            let x = player::crossing::features(actor, &moves, &rom.chart);
+            let gain = player::crossing::value(x);
+            crate::coach::event(&format!(
+                "Checkpoint: crossing-v1 estimated scout minus keep value {gain:+.6}; synthetic estimate, before any Forest scouting."
+            ));
+            gain > 0.
+        } else {
+            crate::coach::event(if restricted {
+                "Checkpoint: replacement required; no voluntary comparison."
+            } else {
+                "Checkpoint: outside crossing-v1 band; use the original 20000 strength rule."
+            });
+            restricted || score < 20_000
+        };
+        self.blind_mut().must_pivot = restricted;
+        Ok(seek)
     }
     fn skills_and_moves(&mut self, slot: u32, level: u32) -> Result<(String, Actor, [Move; 4])> {
         self.fixed("A -:32 A -:120 Right -:75")?;

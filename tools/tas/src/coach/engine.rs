@@ -597,7 +597,7 @@ impl Intel {
             ),
             ["keep", "scout"] if self.seek => (
                 "scout",
-                "The starter's current coverage, speed and weaker defense fall below the Forest threshold. Scout before Rick and Doug.",
+                "The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.",
             ),
             ["keep", "scout"] => (
                 "keep",

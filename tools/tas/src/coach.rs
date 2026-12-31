@@ -45,10 +45,10 @@ fn propose(action: &str, goal: &str) {
         }
     })
 }
-pub(crate) fn evaluate_forest(score: u64) {
+pub(crate) fn evaluate_forest(seek: bool) {
     SEAT.with_borrow_mut(|s| {
         if let Some(s) = s {
-            s.intel.seek = score < 20_000;
+            s.intel.seek = seek;
         }
     });
 }

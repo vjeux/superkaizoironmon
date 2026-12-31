@@ -175,8 +175,8 @@ impl Play {
                             );
                             continue;
                         }
-                        let quality = self.forest_strength()?;
-                        crate::coach::evaluate_forest(quality);
+                        let seek = self.forest_strength()?;
+                        crate::coach::evaluate_forest(seek);
                         let required = self.blind_mut().must_pivot;
                         let goal = if required {
                             "Restricted ability: a new runner is required before the next trainer."
