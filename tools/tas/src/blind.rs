@@ -11,6 +11,7 @@ use crate::{
 pub(crate) mod altaria;
 pub(crate) mod goldeen;
 pub(crate) mod hypno;
+pub(crate) mod lapras;
 pub(crate) mod porygon;
 pub(crate) mod umbreon;
 use std::fs;
@@ -156,6 +157,7 @@ pub struct Blind {
     pub pp_low: bool,
     pub wins: usize,
     pub pewter_wins: u8,
+    pub route3_wins: u8,
     pub cerulean_wins: u8,
     pub vermilion_wins: u8,
     pub celadon_wins: u8,
@@ -553,6 +555,7 @@ impl Play {
         let map = self.map();
         let b = self.blind_mut();
         match map {
+            3021 => b.route3_wins = b.route3_wins.saturating_add(1),
             6002 => b.pewter_wins = b.pewter_wins.saturating_add(1),
             7005 => b.cerulean_wins = b.cerulean_wins.saturating_add(1),
             9006 => b.vermilion_wins = b.vermilion_wins.saturating_add(1),

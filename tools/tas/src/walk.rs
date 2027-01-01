@@ -263,6 +263,29 @@ fn first_edge_honors_ties_jumps_slides_and_blockers() {
     assert!(g.path((0, 0), (3, 0), 'g', &none).is_err());
     assert!(g.path((-1, 0), (3, 0), 'g', &none).is_err());
 }
+// The last Route 3 trainer walks one tile vertically from (40,11).
+// Use only visible positions; never read movement intent or a trainer ID.
+fn route3_target(pos: Pt, objects: &HashSet<Pt>) -> Result<Pt> {
+    if (pos.0 - 40).abs() > 6 || (pos.1 - 11).abs() > 3 {
+        return Ok((40, 11));
+    }
+    let mut near = (10..=12).map(|y| (40, y)).filter(|p| objects.contains(p));
+    let npc = near.next().ok_or("missing wandering Route 3 trainer")?;
+    if near.next().is_some() {
+        return Err("ambiguous Route 3 trainer".into());
+    }
+    Ok(npc)
+}
+#[test]
+fn follow_route3_only_when_the_whole_lane_is_visible() {
+    for y in 10..=12 {
+        let objects = HashSet::from([(40, y), (42, 10)]);
+        assert_eq!(route3_target((40, 11), &objects).unwrap(), (40, y));
+        assert_eq!(route3_target((30, 11), &objects).unwrap(), (40, 11));
+    }
+    assert!(route3_target((39, 11), &HashSet::new()).is_err());
+    assert!(route3_target((39, 11), &HashSet::from([(40, 10), (40, 11)])).is_err());
+}
 fn celadon_cleared_target(map: u32, target: &str, wins: u8) -> bool {
     map == 10016 && wins == 7 && matches!(target, "t5,4" | "t7,4")
 }
@@ -833,6 +856,10 @@ impl Play {
         let mut visits = HashMap::new();
         let mut last_step = None;
         let mut trail = Vec::new();
+        let follow = crate::coach::active()
+            && entry == 3021
+            && t == "t40,11"
+            && self.blind_mut().route3_wins == 7;
         let mut wins = if bill { self.blind_mut().wins } else { 0 };
         for _ in 0..if bill { 1200 } else { 400 } {
             self.settle(false)?;
@@ -890,6 +917,12 @@ impl Play {
                 return Err(format!("repeated position {pos:?} towards {t}").into());
             }
             let grid = self.grid(false)?;
+            if follow {
+                if self.blind_mut().route3_wins == 8 {
+                    return Ok(());
+                }
+                goal = route3_target(pos, &grid.objects)?;
+            }
             if mode == 'v' {
                 let (_, _, b) = grid.get(goal);
                 let k = match b {
@@ -924,6 +957,15 @@ impl Play {
                 if self.r(0x2036e50, 1) & 15 != i as u32 + 1 {
                     self.frames(*dir, 1);
                     self.frames(0, 10)
+                }
+                if follow
+                    && (self.locked()
+                        || self.pos() != pos
+                        || !self.grid(false)?.objects.contains(&goal))
+                {
+                    // Sight or movement interrupted the turn. Settle the
+                    // actual event and update the target from the new view.
+                    continue;
                 }
                 if self.pos() != pos || self.r(0x2036e50, 1) & 15 != i as u32 + 1 {
                     return Err("failed to face target".into());

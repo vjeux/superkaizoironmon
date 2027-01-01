@@ -182,6 +182,50 @@ pub fn doctor(dir: &str, out: &str) -> Result<()> {
     println!("ZX negative control: {why}");
     Ok(())
 }
+/// Reconstruct only the cartridge for a banked Route 3 hold. The original
+/// worker is gone. No launcher, gameplay command, or new draw is involved;
+/// the single committed draw stays in the adapter process. The output is
+/// not usable for an extension until both old replay streams match again.
+pub(crate) fn rebuild_route3(tools: &str, clean: &str) -> Result<()> {
+    let draw = checked(
+        Path::new("../coached254897/draws.tsv"),
+        "a053c7a3153d99b362293610a1b07376d3877313f710434fa41a0da5a8e4d983",
+    )?;
+    if draw != fs::read("../coached254897.tsv")?
+        || draw != fs::read("draws.tsv")?
+        || fs::read_to_string("../coached254897/000001.result")?
+            != "frames=149451 wins=16 status=t40,11: failed to face target"
+    {
+        return Err("not the banked Route 3 interruption".into());
+    }
+    checked(
+        Path::new("../coached254897/000001.route"),
+        "8d3e059a7fc86c582454055f452f085a89c8b93b6efcedf369e4ac0190ee12b8",
+    )?;
+    for name in ["native.check", "reference.check"] {
+        checked(
+            &Path::new("../coached254897").join(name),
+            "21a147654e71dfdb644dd48930bb147cd8f057c514ffd8cbdb72ba82e2a5ba98",
+        )?;
+    }
+    let seed = std::str::from_utf8(&draw)?
+        .split_whitespace()
+        .nth(1)
+        .ok_or("no draw")?;
+    let o = Command::new(std::env::current_exe()?)
+        .args(["roll", tools, clean, seed, "adapter"])
+        .output()?;
+    if !o.status.success() {
+        return Err("Route 3 adapter failed".into());
+    }
+    fs::remove_file("adapter/game.gba.log")?;
+    println!(
+        "Rebuilt one committed cartridge for passive verification: {}",
+        digest(&fs::read("adapter/game.gba")?)
+    );
+    Ok(())
+}
+
 pub fn roll(dir: &str, clean: &str, seed: &str, out: &str) -> Result<()> {
     let seed = seed.parse::<u64>()?;
     let mut b = fs::read(clean)?;

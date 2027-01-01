@@ -270,6 +270,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
             | "restock100286"
             | "celadon141709"
             | "power161241"
+            | "route3254897"
             | "block120"
             | "pickup151"
             | "thief192"
@@ -296,7 +297,15 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         if game != "adapter/game.gba" || out != "000001" {
             return Err("only the pinned field interruption can be extended".into());
         }
-        let (prior, log_sha, keys_sha, count, explanation) = if order == "power161241" {
+        let (prior, log_sha, keys_sha, count, explanation) = if order == "route3254897" {
+            (
+                "../coached254897",
+                "6d10fe1692a748e9c0b66de776016bd88975fc304d5cade7925536d979216a74",
+                "f42476d5701eec615c85ec1d9d20c3446651cfaafbbc48a493cd9338fd54ed07",
+                80,
+                "Checkpoint: preserved all 149451 frames and seven Route 3 victories. Continue toward the wandering trainer's visible position, not a fixed spawn tile.\n",
+            )
+        } else if order == "power161241" {
             (
                 "../coached161241",
                 "464434ea5063bfc5fa9e6b88f29d53bbd4c694ab3554778611db718b37116657",
@@ -407,6 +416,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
             | "restock100286"
             | "celadon141709"
             | "power161241"
+            | "route3254897"
     ) {
         let stock = "../core.so";
         if crate::digest(&fs::read(stock)?)
@@ -424,7 +434,9 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
     }
     SEAT.set(Some(seat));
-    let result = if order == "power161241" {
+    let result = if order == "route3254897" {
+        blind::lapras::resume(clean)
+    } else if order == "power161241" {
         SEAT.with_borrow_mut(|s| s.as_mut().unwrap().intel.carry_goldeen());
         blind::goldeen::resume(clean)
     } else if order == "celadon141709" {
