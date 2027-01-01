@@ -886,6 +886,26 @@ impl Play {
                 actions.push(format!("item{j}"));
             }
         }
+        // A Taunt rejection at the move picker cannot consume PP or
+        // advance the turn. Preserve that exact endpoint instead of
+        // offering another copy of the already refused status selection.
+        if !bag
+            && actions.len() == 1
+            && let Some(action) = actions[0].strip_prefix("move")
+        {
+            let i = action.parse::<usize>()? - 1;
+            let m = &v.moves[i];
+            if m.power == 0
+                && SEAT.with_borrow(|seat| {
+                    seat.as_ref().unwrap().events.lines().any(|l| {
+                        !l.starts_with("FOE ")
+                            && l.ends_with(&format!(" CAN'T USE {} AFTER THE TAUNT!", m.name))
+                    })
+                })
+            {
+                return Err("sole offered status move rejected by Taunt at confirmation".into());
+            }
+        }
         let locked = temporary_lock(
             v.pp,
             v.moves.each_ref().map(|m| m.id),

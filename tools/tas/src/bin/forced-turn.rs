@@ -53,10 +53,85 @@ fn forced(s: &str) -> Option<(usize, &str, u32)> {
     }
     Some((n, act, pp))
 }
+fn locked_rejection(s: &str) -> Option<(usize, &str)> {
+    // Historical frozen workers have no explicit hold op. Two observed
+    // move pickers have exactly one listed action, refused by the game.
+    // Never drive any battle turn or branch on the frame counter here.
+    let (header, refusal) = if s
+        .contains("battle lab wins=0 map=4003 | BULBASAUR L5 HP 13/23 INTIMIDATE ")
+        && s.contains("vs NOSEPASS L8 bar 4/48 ")
+        && s.contains("2: EXPLOSION power=")
+        && s.contains("3: SACRED FIRE power=")
+        && s.contains("4: SWALLOW power=")
+    {
+        (
+            "1: DESTINY BOND power=0 ",
+            "BULBASAUR CAN'T USE DESTINY BOND AFTER THE TAUNT!",
+        )
+    } else if s.contains("battle trainer wins=1 map=1000 | GOLDEEN L8 HP 14/30 HUGE POWER ")
+        && s.contains("vs BULBASAUR L9 bar 37/48 ")
+        && s.contains("2: DOUBLESLAP power=")
+        && s.contains("3: LICK power=")
+        && s.contains("4: BONEMERANG power=")
+    {
+        (
+            "1: TAUNT power=0 ",
+            "GOLDEEN CAN'T USE TAUNT AFTER THE TAUNT!",
+        )
+    } else {
+        return None;
+    };
+    if !s.lines().any(|l| l == refusal)
+        || !s
+            .lines()
+            .any(|l| l.starts_with(header) && !l.ends_with(" unavailable"))
+        || !s.ends_with("legal: move1\n")
+        || s.contains(" USED ")
+        || s.contains("WHAT WILL ")
+        || s.contains("FAINTED!")
+    {
+        return None;
+    }
+    let id = s
+        .split_whitespace()
+        .next()?
+        .strip_prefix('#')?
+        .parse()
+        .ok()?;
+    Some((id, s.split_once("battle ")?.1))
+}
+fn close_refused(path: &Path, mut s: String) -> Result<()> {
+    let (mut n, body) = locked_rejection(&s).ok_or("not a recognized blocked move picker")?;
+    let body = body.to_string();
+    for _ in 0..320 {
+        if locked_rejection(&s) != Some((n, body.as_str())) {
+            println!("{s}");
+            return Ok(());
+        }
+        s = exchange(
+            path,
+            &format!(
+                "{n}\tmove1\tThe sole listed move is refused by Taunt. Confirm only this rejected slot up to the frozen input guard. No legal turn advances; preserve the hold for correction."
+            ),
+        )?;
+        n += 1;
+    }
+    println!("{s}");
+    Ok(())
+}
 fn main() -> Result<()> {
     let path = std::path::PathBuf::from(env::args().nth(1).ok_or("need prompt directory")?)
         .join("turn.sock");
     let mut s = exchange(&path, "show")?;
+    if env::args().nth(2).as_deref() == Some("--refused-hold") {
+        if !matches!(
+            env::args().nth(1).as_deref(),
+            Some("coached161241" | "coached176972")
+        ) {
+            return Err("only the two pinned frozen menus".into());
+        }
+        return close_refused(&path, s);
+    }
     let mut previous = None;
     for _ in 0..80 {
         if s.contains("battle trainer wins=1 map=1000 | NIDOKING ")
@@ -194,6 +269,20 @@ fn main() -> Result<()> {
     }
     println!("{s}");
     Ok(())
+}
+#[test]
+fn blocked_hold_never_replies_after_a_turn_or_a_menu_change() {
+    let p = "#37 frame 60408\nGOLDEEN CAN'T USE TAUNT AFTER THE TAUNT!\nbattle trainer wins=1 map=1000 | GOLDEEN L8 HP 14/30 HUGE POWER effective\nvs BULBASAUR L9 bar 37/48 public types\n1: TAUNT power=0 acc=100 PP 11 status\n2: DOUBLESLAP power=15 unavailable\n3: LICK power=20 unavailable\n4: BONEMERANG power=50 unavailable\nlegal: move1\n";
+    assert_eq!(locked_rejection(p).unwrap().0, 37);
+    for s in [
+        p.replace("legal: move1", "legal: move1 move3"),
+        p.replace("14/30", "13/30"),
+        p.replace("GOLDEEN CAN'T", "FOE GOLDEEN CAN'T"),
+        p.replace("1: TAUNT power=0", "1: TAUNT power=10"),
+        format!("FOE BULBASAUR USED TAUNT!\n{p}"),
+    ] {
+        assert!(locked_rejection(&s).is_none());
+    }
 }
 #[test]
 fn singleton_only() {
