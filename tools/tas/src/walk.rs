@@ -552,9 +552,8 @@ impl Play {
                             // different UI outcomes. Never keep tapping Run
                             // or assume a missing action is a faint.
                             let balls = self.ball_types();
-                            if matches!(self.map(), 3019 | 1000)
+                            if crate::field::rescue_map(self.map(), self.blind_mut().pivoted)
                                 && !self.blind_mut().early_friend
-                                && !(self.map() == 1000 && self.blind_mut().pivoted)
                                 && self.blind_mut().route_balls
                                 && !balls.is_empty()
                             {

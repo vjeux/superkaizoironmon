@@ -66,6 +66,23 @@ fn avoid_repeated_residual_damage_before_a_throw() {
     assert!(helper_detour(20, 151, 0, 1));
     assert!(!helper_detour(20, 151, 0, 3));
 }
+// The only ordinary early pivot in this route is in the Forest. Mt Moon
+// 1F has no scripted catch. A successful emergency throw anywhere consumes
+// the sole helper slot and blocks any second catch, even on another floor.
+pub(crate) fn rescue_map(map: u32, forest_used: bool) -> bool {
+    matches!(map, 3019 | 1001) || map == 1000 && !forest_used
+}
+#[test]
+fn first_floor_bind_never_reopens_the_forest_or_other_maps() {
+    for caught in [true, false] {
+        assert!(rescue_map(1001, caught));
+        assert_eq!(rescue_map(1000, caught), !caught);
+        assert!(rescue_map(3019, caught));
+        for other in [1002, 1003, 1081, 3024, 4003] {
+            assert!(!rescue_map(other, caught));
+        }
+    }
+}
 fn helper_budget(bought: u32, earlier: u32) -> Result<u32> {
     if !matches!(bought, 0 | 6 | 12) {
         return Err("unknown ball purchase".into());
@@ -111,10 +128,8 @@ impl Play {
     // can advance it; any catch is the single pre-Safari HM friend. No
     // moves, ability, item, IVs, wild HP or party data of the friend read.
     pub(crate) fn trap_ball(&mut self) -> Result<()> {
-        let forest = self.map() == 1000;
         let total = 5 + self.blind_mut().bought_balls;
-        if !matches!(self.map(), 3019 | 1000)
-            || (forest && self.blind_mut().pivoted)
+        if !rescue_map(self.map(), self.blind_mut().pivoted)
             || !self.blind_mut().route_balls
             || self.blind_mut().early_friend
             || self.blind_mut().must_pivot

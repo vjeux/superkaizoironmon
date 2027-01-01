@@ -271,6 +271,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
             | "celadon141709"
             | "power161241"
             | "route3254897"
+            | "moon424916"
             | "block120"
             | "pickup151"
             | "thief192"
@@ -297,7 +298,15 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         if game != "adapter/game.gba" || out != "000001" {
             return Err("only the pinned field interruption can be extended".into());
         }
-        let (prior, log_sha, keys_sha, count, explanation) = if order == "route3254897" {
+        let (prior, log_sha, keys_sha, count, explanation) = if order == "moon424916" {
+            (
+                "../coached424916",
+                "8e95f4abab0c23a5644197aa4e43aa3f69a2c0946698524e4198e1f5c4868dc8",
+                "08579cf296e070887b7ee5227c6e1474dbd3fa9bc4d29a3bec99ffebb014e3de",
+                85,
+                "Checkpoint: continued the unchanged 178679-frame prefix. Alakazam's Bind and the following refused Run permit an emergency ball on Mt Moon 1F. No earlier catches, sole field partner only.\n",
+            )
+        } else if order == "route3254897" {
             (
                 "../coached254897",
                 "6d10fe1692a748e9c0b66de776016bd88975fc304d5cade7925536d979216a74",
@@ -417,6 +426,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
             | "celadon141709"
             | "power161241"
             | "route3254897"
+            | "moon424916"
     ) {
         let stock = "../core.so";
         if crate::digest(&fs::read(stock)?)
@@ -434,7 +444,9 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
     }
     SEAT.set(Some(seat));
-    let result = if order == "route3254897" {
+    let result = if order == "moon424916" {
+        blind::charizard::resume(clean)
+    } else if order == "route3254897" {
         blind::lapras::resume(clean)
     } else if order == "power161241" {
         SEAT.with_borrow_mut(|s| s.as_mut().unwrap().intel.carry_goldeen());
