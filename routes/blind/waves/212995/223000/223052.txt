@@ -1,0 +1,178 @@
+#1 frame 9871
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | SKITTY L5 HP 22/22 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[22, 10, 11, 6, 6, 11] status=00
+vs SHEDINJA L8 bar 48/48 public types=[6, 7] BST=236
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+3: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3507 transitions=22858 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=3072,value=-985,clear=0,ko=3026 3:n=3072,value=-985,clear=0,ko=3026
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10985
+level-up: SPLASH power=0 acc=0 type=0 prio=0
+1: MINIMIZE power=0 acc=0 type=0 prio=0
+2: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact
+3: TRI ATTACK power=80 acc=100 type=0 prio=0
+4: BELLY DRUM power=0 acc=0 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 28662
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SHARPEDO L5: flee or spend medicine; HP 17/27 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 29187
+wild SHARPEDO L5: flee or spend medicine; HP 16/27 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 30115
+wild SEAKING L5: flee or spend medicine; HP 16/27 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 30638
+wild SEAKING L5: flee or spend medicine; HP 15/27 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 31159
+wild SEAKING L5: flee or spend medicine; HP 5/27 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	7	item1	Treat urgent damage or status in battle before attempting another escape.
+#8 frame 42229
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SKITTY L7 SAND STREAM [27, 12, 14, 7, 7, 14] ["MINIMIZE", "SKY UPPERCUT", "TRI ATTACK", "BELLY DRUM"] strength=5292
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 27/27 status 00 bag [68]
+legal: keep scout
+Alternative: keep
+commit	8	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#9 frame 43228
+Forest: TORKOAL L8; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [68]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 470, encounter 1. Compare potential to capture exposure without seeing stats.
+#10 frame 43228
+wild capture: 4 throws in budget, HP 27/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 56048
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | TORKOAL L8 HP 38/38 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[38, 14, 26, 12, 24, 7] status=00
+vs CASCOON L9 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=10 slower=13. Not observed enemy speed.
+1: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 15 special ability-adjusted acc=100
+3: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=385 transitions=24750 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=14485,clear=5997,ko=147 4:n=6144,value=14252,clear=5926,ko=218
+Alternative: move4
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 56642
+battle trainer wins=1 map=1000 | TORKOAL L8 HP 36/38 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[38, 14, 26, 12, 24, 7] status=80
+vs CASCOON L9 bar 48/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 38 -> 36, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=10 slower=13. Not observed enemy speed.
+1: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 14 special ability-adjusted acc=100
+3: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+item1: bag id=19 heal=999
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item1
+Tree: nodes=600 transitions=29433 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=5136,value=14231,clear=5085,ko=51 4:n=2064,value=14003,clear=2023,ko=41 5:n=5136,value=14037,clear=5005,ko=131
+Alternative: item1
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 57058
+battle trainer wins=1 map=1000 | TORKOAL L8 HP 28/38 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[38, 14, 26, 12, 24, 7] status=80
+vs CASCOON L9 bar 21/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 36 -> 28, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=10 slower=13. Not observed enemy speed.
+1: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 13 special ability-adjusted acc=100
+3: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+item1: bag id=19 heal=999
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item1
+Tree: nodes=66 transitions=18808 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=5136,value=14301,clear=5136,ko=0 4:n=2064,value=13721,clear=2004,ko=60 5:n=5136,value=14454,clear=5120,ko=16
+Alternative: move2
+commit	13	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 57722
+battle trainer wins=1 map=1000 | TORKOAL L8 HP 34/38 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[38, 14, 26, 12, 24, 7] status=00
+vs CASCOON L9 bar 21/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 28 -> 34, opposing bar 21 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=10 slower=13. Not observed enemy speed.
+1: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 13 special ability-adjusted acc=100
+3: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=31 transitions=14506 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=14933,clear=6144,ko=0 4:n=6144,value=14749,clear=6100,ko=44
+Alternative: move4
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 58464
+battle trainer wins=1 map=1000 | TORKOAL L9 HP 37/41 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[41, 15, 28, 13, 26, 7] status=00
+vs LATIAS L9 bar 48/48 public types=[16, 14] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 12 special ability-adjusted acc=100
+3: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=22262 transitions=62310 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=4104,clear=1704,ko=3484 4:n=6144,value=4017,clear=1681,ko=3539
+Alternative: move4
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 58879
+battle trainer wins=1 map=1000 | TORKOAL L9 HP 37/41 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[41, 15, 28, 13, 26, 3] status=00
+vs LATIAS L9 bar 39/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 39. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 11 special ability-adjusted acc=100
+3: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=4218 transitions=39765 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=5492,clear=2591,ko=3553 4:n=6144,value=5291,clear=2516,ko=3628
+Alternative: move4
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 59205
+battle trainer wins=1 map=1000 | TORKOAL L9 HP 37/41 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[41, 15, 28, 13, 26, 3] status=00
+vs LATIAS L9 bar 31/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 37 -> 37, opposing bar 39 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 10 special ability-adjusted acc=100
+3: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=613 transitions=18220 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-661,clear=143,ko=6001 4:n=6144,value=-742,clear=109,ko=6035
+Alternative: move4
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=59356 wins=1 status=t47,45: lead fainted

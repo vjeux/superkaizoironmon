@@ -168,6 +168,12 @@ Tauros used Spore. Snore knocked it out, flinched Delcatty twice, then finished 
 - [Snorlax, 205,442](200707/205400/205442.txt), reached the leader with 49 wins but only 5/187 HP, paralyzed after Lapras's Stun Spore. It selected Tri Attack over Spark. Wigglytuff moved first with Sludge at frame 398,272. No priority move or medicine was offered.
 - [Shuckle, 203,001](200707/203000/203001.txt), had 11/161 HP after knocking out Seaking. Thunderbolt and Blizzard scored almost identically against Umbreon. The more accurate Thunderbolt connected but didn't finish it; Needle Arm ended the run with 47 trainer victories at frame 353,692. This is not evidence that Blizzard would have won.
 
+## Wave 212,995: judge the strategy, not the record
+
+[Games 212,995–225,282](212995/README.md) added 12,288 draws, 104,776 reviews, 23 Boulder Badges, two Route 25 arrivals and one third badge. Of 181 flagged records, 139 were holds and four had no legal starter. The [automatic strategy review](212995/STRATEGY.md) compares two complete windows. More arrivals at Pewter have not translated into a clear increase in Boulder Badges. The next experiment scores the elective keep/scout policy all the way through Brock instead of optimizing just the first two trainers.
+
+[Gengar, 216,534](212995/216500/216534.txt), made it to Rock Tunnel. Registeel had ten bar columns left. Hi Jump Kick missed, Gengar crashed and Metal Claw followed. At 30/105 HP the runner chose Hi Jump Kick again. It missed again and the crash ended the run, despite Rock Head. The search gave this line 5,112 clears in 5,136 samples and missed the danger. [Tape](212995/216500/216534.route) · [197 reviews](212995/216500/216534.tsv) · [third badge at 299,625](212995/216500/216534.badges.tsv). Extra stock replay matched at frame 325,925, 52 victories; expanded little-endian u16 masks SHA-256 `6a920b1c1980514fcb9930d364e14234d41b2d1856b22f2a79a7d67df96bf6a0`.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

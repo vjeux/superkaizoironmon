@@ -1,0 +1,88 @@
+#1 frame 9799
+Bedroom PC withdrawn; bag IDs [214]
+battle lab wins=0 map=4003 | JOLTEON L5 HP 31/31 TORRENT effective [hp,atk,def,spe,spa,spd]=[31, 11, 11, 10, 7, 23] status=00
+vs DUNSPARCE L8 bar 48/48 public types=[0, 0] BST=415
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+2: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=6255 transitions=23493 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=4351,clear=425,ko=628 3:n=2592,value=5505,clear=1268,ko=1322 4:n=2592,value=5029,clear=1175,ko=1412
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10283
+battle lab wins=0 map=4003 | JOLTEON L5 HP 22/31 TORRENT effective [hp,atk,def,spe,spa,spd]=[31, 11, 11, 10, 7, 23] status=00
+vs DUNSPARCE L8 bar 19/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 31 -> 22, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+2: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 9 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=128 transitions=9875 predictor=pressure reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=11625,clear=995,ko=61 3:n=2592,value=12450,clear=2592,ko=0 4:n=2592,value=11703,clear=2457,ko=135
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26900
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MACHOKE L5: flee or spend medicine; HP 31/39 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27760
+wild MEGANIUM L5: flee or spend medicine; HP 31/39 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27960
+wild MEGANIUM L5: flee or spend medicine; HP 29/39 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37498
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: JOLTEON L7 TORRENT [39, 14, 14, 13, 7, 30] ["ROCK TOMB", "REFRESH", "REVENGE", "BONEMERANG"] strength=11466
+Checkpoint: crossing-v1 estimated scout minus keep value +0.029062; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 39/39 status 00 bag [214, 205, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 38407
+Forest: GENGAR L6; commit on capture, without checking its stats | map 1000 level 7 HP 39/39 status 00 bag [214, 205, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 38610
+wild GENGAR L6: flee or spend medicine; HP 35/39 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 39487
+Forest: URSARING L8; commit on capture, without checking its stats | map 1000 level 7 HP 35/39 status 00 bag [214, 205, 13]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 500, encounter 2. Compare potential to capture exposure without seeing stats.
+#10 frame 39487
+wild capture: 4 throws in budget, HP 35/39; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+legal: ball flee item2
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 40448
+wild capture: 3 throws in budget, HP 8/39; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 27 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 1 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	11	item2	Survive another observed hit before risking a throw.
+ended: frames=41136 wins=1 status=lead fainted during capture

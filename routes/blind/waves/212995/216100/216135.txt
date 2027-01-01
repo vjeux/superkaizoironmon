@@ -1,0 +1,301 @@
+#1 frame 9858
+Bedroom PC withdrawn; bag IDs [104]
+battle lab wins=0 map=4003 | NUMEL L5 HP 20/20 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[20, 6, 11, 14, 9, 12] status=00
+vs GASTLY L8 bar 48/48 public types=[7, 3] BST=310
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=5 slower=18. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5285 transitions=21088 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=3072,value=923,clear=443,ko=2621 4:n=3072,value=1065,clear=471,ko=2581
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10621
+battle lab wins=0 map=4003 | NUMEL L5 HP 20/20 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[20, 6, 11, 21, 9, 12] status=00
+vs GASTLY L8 bar 18/48 public types=[0, 0] BST=310
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=536 transitions=14167 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=768,value=8990,clear=574,ko=194 2:n=2304,value=10122,clear=1915,ko=389 3:n=2304,value=9798,clear=1860,ko=444 4:n=768,value=9100,clear=580,ko=188
+Alternative: move3
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36242
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: NUMEL L7 SPEED BOOST [25, 7, 14, 18, 11, 15] ["UPROAR", "DRAGON CLAW", "BODY SLAM", "ZAP CANNON"] strength=10332
+Checkpoint: crossing-v1 estimated scout minus keep value +0.053042; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 25/25 status 00 bag [104, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37239
+Forest: RHYDON L8; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [104, 13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 8, public BST 485, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37239
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 38336
+wild capture: 3 throws in budget, HP 4/25; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 21 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 3 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	6	item1	Survive another observed hit before risking a throw.
+#7 frame 39325
+wild capture: 3 throws in budget, HP 15/25; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	7	flee	Break off a catch when another observed hit would knock out the lead.
+#8 frame 39476
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 15/25 status 00 bag [104]
+legal: press center
+Alternative: press
+commit	8	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#9 frame 47795
+battle trainer wins=1 map=1000 | NUMEL L7 HP 25/25 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[25, 7, 14, 18, 11, 15] status=00
+vs SEADRA L9 bar 48/48 public types=[11, 11] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=20498 transitions=54773 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=4980,clear=518,ko=888 2:n=4608,value=5665,clear=1760,ko=2496 3:n=1536,value=5482,clear=564,ko=844 4:n=4608,value=6113,clear=1867,ko=2342
+Alternative: move2
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 49209
+battle trainer wins=1 map=1000 | NUMEL L9 HP 21/29 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[29, 7, 16, 33, 13, 18] status=00
+vs POLIWAG L9 bar 48/48 public types=[11, 11] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7753 transitions=40968 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=8834,clear=990,ko=525 2:n=1536,value=9310,clear=1039,ko=488 3:n=4608,value=9307,clear=3113,ko=1450 4:n=4608,value=10076,clear=3326,ko=1250
+Alternative: move3
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 49712
+battle trainer wins=1 map=1000 | NUMEL L9 HP 21/29 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[29, 7, 16, 44, 13, 18] status=00
+vs POLIWAG L9 bar 48/48 public types=[11, 11] BST=300
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 3 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7374 transitions=43169 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9542,clear=1054,ko=452 2:n=4608,value=9930,clear=3291,ko=1293 3:n=1536,value=9959,clear=1099,ko=418 4:n=4608,value=10842,clear=3553,ko=1035
+Alternative: move2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 50176
+battle trainer wins=1 map=1000 | NUMEL L9 HP 18/29 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[29, 7, 16, 55, 13, 18] status=00
+vs POLIWAG L9 bar 48/48 public types=[11, 11] BST=300
+Exposure: since previous prompt HP 21 -> 18, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 2 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 3, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=8204 transitions=44783 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9716,clear=1098,ko=425 2:n=4608,value=10028,clear=3379,ko=1208 3:n=1536,value=10078,clear=1134,ko=394 4:n=4608,value=10525,clear=3520,ko=1070
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 50992
+battle trainer wins=1 map=1000 | NUMEL L9 HP 18/29 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[29, 7, 16, 66, 13, 18] status=00
+vs POLIWAG L9 bar 48/48 public types=[11, 11] BST=300
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 1 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 4, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7829 transitions=48522 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10103,clear=1138,ko=388 2:n=4608,value=10359,clear=3484,ko=1119 3:n=1536,value=9995,clear=1127,ko=399 4:n=4608,value=10658,clear=3572,ko=1035
+Alternative: move2
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 51361
+battle trainer wins=1 map=1000 | NUMEL L9 HP 18/29 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[29, 7, 16, 77, 13, 18] status=00
+vs POLIWAG L9 bar 48/48 public types=[11, 11] BST=300
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: own stages [0, 0, 5, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=7291 transitions=54554 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=9894,clear=1509,ko=555 2:n=5136,value=10203,clear=3843,ko=1293 3:n=5136,value=9861,clear=3748,ko=1387
+Alternative: move3
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 51791
+battle trainer wins=1 map=1000 | NUMEL L9 HP 18/29 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[29, 7, 16, 22, 13, 18] status=40
+vs POLIWAG L9 bar 31/48 public types=[11, 11] BST=300
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 14 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=2642 transitions=39899 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12666,clear=1865,ko=196 2:n=5136,value=13028,clear=4731,ko=403 3:n=5136,value=12589,clear=4626,ko=503
+Alternative: move3
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 52011
+battle trainer wins=1 map=1000 | NUMEL L9 HP 18/29 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[29, 7, 16, 22, 13, 18] status=40
+vs POLIWAG L9 bar 14/48 public types=[11, 11] BST=300
+Exposure: since previous prompt HP 18 -> 18, opposing bar 31 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 13 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=481 transitions=24445 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13242,clear=4797,ko=339 2:n=5136,value=14186,clear=5064,ko=72 3:n=2064,value=13241,clear=1927,ko=137
+Alternative: move1
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 52893
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 20/31 status 40 bag [104, 69, 37]
+legal: press center
+Alternative: press
+commit	17	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#18 frame 60890
+battle trainer wins=2 map=1000 | NUMEL L10 HP 31/31 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[31, 8, 18, 24, 14, 20] status=00
+vs LUNATONE L11 bar 48/48 public types=[5, 14] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=3 slower=16. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=21407 transitions=60757 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=5404,clear=512,ko=864 2:n=4608,value=6487,clear=1894,ko=2403 3:n=1536,value=5820,clear=553,ko=841 4:n=4608,value=6561,clear=1860,ko=2302
+Alternative: move2
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 61373
+battle trainer wins=2 map=1000 | NUMEL L10 HP 31/31 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[31, 8, 18, 36, 14, 20] status=00
+vs LUNATONE L11 bar 39/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 39. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 1, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=11496 transitions=62669 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10516,clear=1020,ko=511 2:n=4608,value=11151,clear=3217,ko=1388 3:n=1536,value=10652,clear=1032,ko=501 4:n=4608,value=10975,clear=3180,ko=1423
+Alternative: move4
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 61737
+battle trainer wins=2 map=1000 | NUMEL L10 HP 31/31 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[31, 8, 18, 48, 14, 20] status=00
+vs LUNATONE L11 bar 32/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 31 -> 31, opposing bar 39 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 14 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 2, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=7637 transitions=58741 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10738,clear=1044,ko=492 2:n=4608,value=11710,clear=3369,ko=1239 3:n=1536,value=10829,clear=1051,ko=485 4:n=4608,value=11172,clear=3247,ko=1361
+Alternative: move4
+commit	20	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 62415
+battle trainer wins=2 map=1000 | NUMEL L10 HP 25/31 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[31, 8, 18, 60, 14, 20] status=00
+vs LUNATONE L11 bar 25/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 31 -> 25, opposing bar 32 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 13 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 3, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=3058 transitions=47679 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10715,clear=1091,ko=445 2:n=4608,value=11630,clear=3502,ko=1106 3:n=1536,value=10861,clear=1103,ko=433 4:n=4608,value=11213,clear=3402,ko=1206
+Alternative: move4
+commit	21	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 63094
+battle trainer wins=2 map=1000 | NUMEL L10 HP 19/31 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[31, 8, 18, 72, 14, 20] status=00
+vs LUNATONE L11 bar 17/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 25 -> 19, opposing bar 25 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 12 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 4, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=856 transitions=33965 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10117,clear=1074,ko=462 2:n=4608,value=10931,clear=3439,ko=1169 3:n=1536,value=10217,clear=1083,ko=453 4:n=4608,value=10361,clear=3294,ko=1314
+Alternative: move4
+commit	22	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 63881
+battle trainer wins=2 map=1000 | NUMEL L10 HP 13/31 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[31, 8, 18, 84, 14, 20] status=00
+vs LUNATONE L11 bar 10/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 19 -> 13, opposing bar 17 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 11 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 5, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=232 transitions=25367 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9056,clear=1019,ko=517 2:n=4608,value=11119,clear=3649,ko=959 3:n=1536,value=9471,clear=1060,ko=476 4:n=4608,value=10072,clear=3354,ko=1254
+Alternative: move4
+commit	23	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 64697
+battle trainer wins=2 map=1000 | NUMEL L10 HP 1/31 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[31, 8, 18, 96, 14, 20] status=00
+vs LUNATONE L11 bar 3/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 13 -> 1, opposing bar 10 -> 3. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 10 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=6 transitions=13643 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=3406,clear=480,ko=1056 2:n=4608,value=12922,clear=4536,ko=72 3:n=1536,value=5738,clear=733,ko=803 4:n=4608,value=7812,clear=2879,ko=1729
+Alternative: move4
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 65150
+level-up: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact
+1: UPROAR power=50 acc=100 type=0 prio=0
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact
+4: ZAP CANNON power=100 acc=50 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	25	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#26 frame 66104
+battle trainer wins=2 map=1000 | NUMEL L12 HP 6/36 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[36, 8, 20, 108, 16, 23] status=00
+vs DODUO L11 bar 48/48 public types=[0, 2] BST=310
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 9 special ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1148 transitions=19262 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=645,clear=178,ko=1357 2:n=1536,value=820,clear=196,ko=1338 3:n=4608,value=1002,clear=649,ko=3957 4:n=4608,value=2787,clear=1220,ko=3387
+Alternative: move3
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=66337 wins=2 status=done: lead fainted

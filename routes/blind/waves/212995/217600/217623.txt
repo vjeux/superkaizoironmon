@@ -1,0 +1,53 @@
+#1 frame 9843
+Bedroom PC withdrawn; bag IDs [44]
+battle lab wins=0 map=4003 | SHELGON L5 HP 27/27 OVERGROW effective [hp,atk,def,spe,spa,spd]=[27, 16, 9, 7, 15, 10] status=00
+vs TOTODILE L8 bar 48/48 public types=[11, 11] BST=314
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 30 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2279 transitions=16712 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=2325,clear=192,ko=576 2:n=2304,value=5027,clear=1043,ko=1261 3:n=2304,value=6138,clear=1229,ko=1075 4:n=768,value=4912,clear=340,ko=428
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10250
+battle lab wins=0 map=4003 | SHELGON L5 HP 17/27 OVERGROW effective [hp,atk,def,spe,spa,spd]=[27, 16, 9, 7, 15, 10] status=00
+vs TOTODILE L8 bar 25/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 27 -> 17, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+4: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 30 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=513 transitions=17434 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=432,value=2144,clear=102,ko=330 2:n=1152,value=9599,clear=917,ko=235 3:n=2208,value=10979,clear=1977,ko=231 4:n=2208,value=10767,clear=1944,ko=264 5:n=432,value=6915,clear=256,ko=176
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 24484
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild TANGELA L6: flee or spend medicine; HP 23/31 status=00
+item0: id=44 heal=20
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 24682
+wild TANGELA L6: flee or spend medicine; HP 18/31 status=00
+item0: id=44 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 25076
+wild TANGELA L6: flee or spend medicine; HP 10/31 status=00
+item0: id=44 heal=20
+legal: flee item0
+Alternative: flee
+commit	5	item0	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=30542 wins=1 status=sample: field timeout, callback 8011115

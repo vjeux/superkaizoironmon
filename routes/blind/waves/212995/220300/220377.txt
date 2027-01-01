@@ -1,0 +1,99 @@
+#1 frame 9923
+Bedroom PC withdrawn; bag IDs [212]
+battle lab wins=0 map=4003 | SLUGMA L5 HP 21/21 DROUGHT effective [hp,atk,def,spe,spa,spd]=[21, 12, 9, 8, 8, 8] status=00
+vs PARASECT L8 bar 48/48 public types=[6, 12] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+2: REST power=0 acc=0 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=144 transitions=10126 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2592,value=8221,clear=1784,ko=808 3:n=1056,value=3414,clear=348,ko=708 4:n=2592,value=7983,clear=1732,ko=860
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10244
+battle lab wins=0 map=4003 | SLUGMA L5 HP 16/21 DROUGHT effective [hp,atk,def,spe,spa,spd]=[21, 12, 9, 8, 8, 8] status=00
+vs PARASECT L8 bar 48/48 public types=[6, 12] BST=405
+Exposure: since previous prompt HP 21 -> 16, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+2: REST power=0 acc=0 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=97 transitions=9746 predictor=pressure reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 3:n=3072,value=10447,clear=2625,ko=447 4:n=3072,value=11578,clear=2874,ko=198
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11401
+level-up: WEATHER BALL power=50 acc=100 type=0 prio=0
+1: FAKE OUT power=40 acc=100 type=0 prio=1
+2: REST power=0 acc=0 type=14 prio=0
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact
+4: SACRED FIRE power=100 acc=95 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27226
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild capture: 5 throws in budget, HP 28/28; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	4	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#5 frame 37733
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+Checkpoint: keep the legal runner; the Route 1 helper is not a candidate.
+wild WHISCASH L6: flee or spend medicine; HP 22/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 38142
+wild WHISCASH L6: flee or spend medicine; HP 22/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 38454
+wild WHISCASH L6: flee or spend medicine; HP 22/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 39843
+battle trainer wins=1 map=1000 | SLUGMA L8 HP 22/28 DROUGHT effective [hp,atk,def,spe,spa,spd]=[28, 15, 11, 10, 10, 11] status=00
+vs RAIKOU L9 bar 48/48 public types=[13, 13] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=6700 transitions=42060 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=5183,clear=1880,ko=2720 2:n=1536,value=3777,clear=487,ko=1049 3:n=1536,value=3777,clear=487,ko=1049 4:n=4608,value=4641,clear=1715,ko=2890
+Alternative: move4
+commit	8	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 40167
+battle trainer wins=1 map=1000 | SLUGMA L8 HP 22/28 DROUGHT effective [hp,atk,def,spe,spa,spd]=[28, 15, 11, 10, 10, 11] status=00
+vs RAIKOU L9 bar 39/48 public types=[13, 13] BST=580
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 39. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=4311 transitions=36211 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 2:n=5136,value=4564,clear=1880,ko=3256 3:n=2064,value=4559,clear=755,ko=1309 4:n=5136,value=5672,clear=2248,ko=2888
+Alternative: move2
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40316 wins=1 status=t47,45: lead fainted

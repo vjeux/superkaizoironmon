@@ -1,0 +1,281 @@
+#1 frame 9756
+Bedroom PC withdrawn; bag IDs [13]
+battle lab wins=0 map=4003 | BLAZIKEN L5 HP 23/23 DAMP effective [hp,atk,def,spe,spa,spd]=[23, 12, 18, 9, 8, 25] status=00
+vs SUDOWOODO L8 bar 48/48 public types=[5, 5] BST=410
+Tempo prior (equal priority, 48 hypothetical spreads): faster=3 tied=4 slower=41. Not observed enemy speed.
+1: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1060 transitions=17088 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=8727,clear=2242,ko=830 4:n=3072,value=9476,clear=2405,ko=667
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10442
+battle lab wins=0 map=4003 | BLAZIKEN L5 HP 23/23 DAMP effective [hp,atk,def,spe,spa,spd]=[23, 12, 18, 9, 8, 25] status=00
+vs SUDOWOODO L8 bar 14/48 public types=[5, 5] BST=410
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=3 tied=4 slower=41. Not observed enemy speed.
+1: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=51 transitions=9528 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=11059,clear=2766,ko=306 4:n=3072,value=11866,clear=2939,ko=133
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11392
+level-up: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact
+1: DISABLE power=0 acc=55 type=0 prio=0
+2: BARRIER power=0 acc=0 type=14 prio=0
+3: MEMENTO power=0 acc=100 type=17 prio=0
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 38870
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BLAZIKEN L8 DAMP [32, 17, 26, 12, 10, 37] ["HI JUMP KICK", "BARRIER", "MEMENTO", "DOUBLE KICK"] strength=31512
+Checkpoint: crossing-v1 estimated scout minus keep value -0.127449; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 32/32 status 00 bag [13, 190]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 41455
+wild BEEDRILL L5: flee or spend medicine; HP 24/32 status=01
+item0: id=13 heal=20
+item2: id=20 heal=999
+legal: flee item0 item2
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 42748
+battle trainer wins=1 map=1000 | BLAZIKEN L8 HP 24/32 DAMP effective [hp,atk,def,spe,spa,spd]=[32, 17, 26, 12, 10, 37] status=01
+vs SEAKING L9 bar 48/48 public types=[11, 11] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+item2: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=22980 transitions=70317 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=9576,clear=3129,ko=854 2:n=1536,value=9426,clear=1025,ko=301 4:n=4608,value=9505,clear=3108,ko=875 5:n=1536,value=8451,clear=917,ko=389
+Alternative: move4
+commit	6	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 42958
+battle trainer wins=1 map=1000 | BLAZIKEN L8 HP 20/32 DAMP effective [hp,atk,def,spe,spa,spd]=[32, 17, 26, 12, 10, 37] status=01
+vs SEAKING L9 bar 48/48 public types=[11, 11] BST=450
+Exposure: since previous prompt HP 24 -> 20, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+item2: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=24139 transitions=68940 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=8874,clear=2960,ko=1010 2:n=4608,value=8891,clear=2953,ko=1012 4:n=1536,value=8672,clear=962,ko=350 5:n=1536,value=8531,clear=930,ko=367
+Alternative: move1
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 43169
+battle trainer wins=1 map=1000 | BLAZIKEN L8 HP 17/32 DAMP effective [hp,atk,def,spe,spa,spd]=[32, 17, 26, 12, 10, 37] status=01
+vs SEAKING L9 bar 48/48 public types=[11, 11] BST=450
+Exposure: since previous prompt HP 20 -> 17, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+item2: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=23363 transitions=70366 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1536,value=8232,clear=922,ko=405 2:n=4608,value=8500,clear=2840,ko=1139 4:n=1536,value=8236,clear=923,ko=404 5:n=4608,value=8676,clear=2827,ko=1093
+Alternative: move2
+commit	8	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 43749
+battle trainer wins=1 map=1000 | BLAZIKEN L8 HP 29/32 DAMP effective [hp,atk,def,spe,spa,spd]=[32, 17, 26, 12, 10, 37] status=01
+vs SEAKING L9 bar 48/48 public types=[11, 11] BST=450
+Exposure: since previous prompt HP 17 -> 29, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+item2: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=24936 transitions=71698 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=10211,clear=3264,ko=726 2:n=4608,value=10219,clear=3259,ko=730 4:n=1536,value=10040,clear=1071,ko=254 5:n=1536,value=8664,clear=936,ko=359
+Alternative: move1
+commit	9	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 43957
+battle trainer wins=1 map=1000 | BLAZIKEN L8 HP 26/32 DAMP effective [hp,atk,def,spe,spa,spd]=[32, 17, 26, 12, 10, 37] status=01
+vs SEAKING L9 bar 48/48 public types=[11, 11] BST=450
+Exposure: since previous prompt HP 29 -> 26, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+item2: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=24833 transitions=71378 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=9945,clear=3215,ko=756 2:n=4608,value=9959,clear=3211,ko=757 4:n=1536,value=9811,clear=1056,ko=263 5:n=1536,value=8664,clear=936,ko=359
+Alternative: move1
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 44165
+battle trainer wins=1 map=1000 | BLAZIKEN L8 HP 23/32 DAMP effective [hp,atk,def,spe,spa,spd]=[32, 17, 26, 12, 10, 37] status=01
+vs SEAKING L9 bar 48/48 public types=[11, 11] BST=450
+Exposure: since previous prompt HP 26 -> 23, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+item2: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=23836 transitions=71142 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=9459,clear=3111,ko=893 2:n=4608,value=9437,clear=3094,ko=907 4:n=1536,value=9202,clear=1008,ko=316 5:n=1536,value=8664,clear=936,ko=359
+Alternative: move2
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 44483
+battle trainer wins=1 map=1000 | BLAZIKEN L8 HP 20/32 DAMP effective [hp,atk,def,spe,spa,spd]=[32, 17, 26, 12, 10, 37] status=00
+vs SEAKING L9 bar 34/48 public types=[11, 11] BST=450
+Exposure: since previous prompt HP 23 -> 20, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 19 physical ability-adjusted acc=90
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+item2: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=4293 transitions=46569 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1536,value=11686,clear=1317,ko=219 2:n=4608,value=12113,clear=4042,ko=566 4:n=1536,value=11811,clear=1327,ko=209 5:n=4608,value=12241,clear=4042,ko=565
+Alternative: move2
+commit	12	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 45066
+battle trainer wins=1 map=1000 | BLAZIKEN L8 HP 32/32 DAMP effective [hp,atk,def,spe,spa,spd]=[32, 17, 26, 12, 10, 37] status=00
+vs SEAKING L9 bar 34/48 public types=[11, 11] BST=450
+Exposure: since previous prompt HP 20 -> 32, opposing bar 34 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 19 physical ability-adjusted acc=90
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3203 transitions=37912 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8263,clear=3178,ko=1958 2:n=2064,value=7821,clear=1198,ko=866 4:n=5136,value=8214,clear=3132,ko=2004
+Alternative: move4
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 45332
+battle trainer wins=1 map=1000 | BLAZIKEN L8 HP 12/32 DAMP effective [hp,atk,def,spe,spa,spd]=[32, 17, 26, 12, 10, 37] status=00
+vs SEAKING L9 bar 21/48 public types=[11, 11] BST=450
+Exposure: since previous prompt HP 32 -> 12, opposing bar 34 -> 21. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 18 physical ability-adjusted acc=90
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=2127 transitions=35652 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=3392,clear=461,ko=1075 2:n=4608,value=8909,clear=3077,ko=1531 4:n=1536,value=4112,clear=540,ko=996 5:n=4608,value=6036,clear=2234,ko=2374
+Alternative: item1
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 45685
+battle trainer wins=1 map=1000 | BLAZIKEN L8 HP 12/32 DAMP effective [hp,atk,def,spe,spa,spd]=[32, 17, 52, 12, 10, 37] status=00
+vs SEAKING L9 bar 21/48 public types=[11, 11] BST=450
+Exposure: since previous prompt HP 12 -> 12, opposing bar 21 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 18 physical ability-adjusted acc=90
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=20 heal=999
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1623 transitions=31739 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=3608,clear=485,ko=1051 2:n=4608,value=5932,clear=2140,ko=2468 4:n=1536,value=4893,clear=621,ko=915 5:n=4608,value=7323,clear=2633,ko=1975
+Alternative: move2
+commit	15	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 46278
+battle trainer wins=1 map=1000 | BLAZIKEN L8 HP 30/32 DAMP effective [hp,atk,def,spe,spa,spd]=[32, 17, 52, 12, 10, 37] status=00
+vs SEAKING L9 bar 21/48 public types=[11, 11] BST=450
+Exposure: since previous prompt HP 12 -> 30, opposing bar 21 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 18 physical ability-adjusted acc=90
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=730 transitions=31289 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13064,clear=4771,ko=365 2:n=5136,value=12917,clear=4694,ko=442 4:n=2064,value=12342,clear=1804,ko=260
+Alternative: move2
+commit	16	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 46681
+battle trainer wins=1 map=1000 | BLAZIKEN L8 HP 24/32 DAMP effective [hp,atk,def,spe,spa,spd]=[32, 17, 52, 12, 10, 37] status=08
+vs SEAKING L9 bar 7/48 public types=[11, 11] BST=450
+Exposure: since previous prompt HP 30 -> 24, opposing bar 21 -> 7. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 17 physical ability-adjusted acc=90
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=56 transitions=15305 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14025,clear=5090,ko=46 2:n=2064,value=13159,clear=1955,ko=109 4:n=5136,value=14133,clear=5124,ko=12
+Alternative: move1
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 48031
+battle trainer wins=1 map=1000 | BLAZIKEN L10 HP 22/37 DAMP effective [hp,atk,def,spe,spa,spd]=[37, 20, 62, 15, 12, 45] status=08
+vs HARIYAMA L9 bar 48/48 public types=[1, 1] BST=474
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 17 physical ability-adjusted acc=90
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1466 transitions=35709 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11122,clear=4285,ko=851 2:n=2064,value=8980,clear=1447,ko=617 4:n=5136,value=11029,clear=4262,ko=874
+Alternative: move4
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 48509
+battle trainer wins=1 map=1000 | BLAZIKEN L10 HP 13/37 DAMP effective [hp,atk,def,spe,spa,spd]=[37, 20, 62, 15, 12, 45] status=08
+vs HARIYAMA L9 bar 33/48 public types=[1, 1] BST=474
+Exposure: since previous prompt HP 22 -> 13, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 16 physical ability-adjusted acc=90
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=528 transitions=27908 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=3497,clear=1641,ko=3495 2:n=2064,value=1574,clear=380,ko=1684 4:n=5136,value=4543,clear=2009,ko=3127
+Alternative: move1
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=48636 wins=1 status=t47,45: lead fainted
