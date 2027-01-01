@@ -71,7 +71,50 @@ pub(crate) fn safari_choice(
     propose(suggestion, why);
     ask(p, view, choices)
 }
+fn validate_queued_slot(pending: &mut Option<usize>, text: &str) {
+    // Fight can resolve immediately with Struggle even if the policy had
+    // nominated a slot. That nomination does not belong to a later menu.
+    if text.contains(" WOULD LIKE TO BATTLE!")
+        || (!text.starts_with("FOE ")
+            && !text.starts_with("WILD ")
+            && (text.ends_with(" HAS NO MOVES LEFT!")
+                || text.ends_with(" USED STRUGGLE!")
+                || text.ends_with("'S ENCORE ENDED!")))
+    {
+        *pending = None;
+    }
+}
+#[test]
+fn a_forced_struggle_cannot_queue_hail_against_the_next_trainer() {
+    let mut slot = Some(0);
+    for line in [
+        "FOE FLYGON USED STRUGGLE!",
+        "FOE FLYGON HAS NO MOVES LEFT!",
+        "WHAT WILL METANG DO",
+        "METANG FELL FOR THE TAUNT!",
+    ] {
+        validate_queued_slot(&mut slot, line);
+        assert_eq!(slot, Some(0));
+    }
+    for end in [
+        "TYPHLOSION'S ENCORE ENDED!",
+        "METANG HAS NO MOVES LEFT!",
+        "METANG USED STRUGGLE!",
+        "LADY WEBSTER WOULD LIKE TO BATTLE!",
+    ] {
+        slot = Some(0);
+        validate_queued_slot(&mut slot, end);
+        assert_eq!(slot, None);
+    }
+}
 pub fn battle_event(text: &str, hp: u32) {
+    SEAT.with_borrow_mut(|seat| {
+        if let Some(s) = seat
+            && s.pending.is_some()
+        {
+            validate_queued_slot(&mut s.pending, text);
+        }
+    });
     if !text.starts_with("FOE ")
         && (text.contains("IS HURT BY POISON")
             || text.contains("IS HURT BY ITS BURN")
