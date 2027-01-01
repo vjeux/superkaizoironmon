@@ -1,0 +1,41 @@
+#1 frame 10019
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | PARASECT L5 HP 22/22 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[22, 19, 9, 7, 9, 14] status=00
+vs VOLTORB L8 bar 48/48 public types=[13, 13] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+2: PSYBEAM power=65 acc=100 type=14 prio=0 PP 20 special ability-adjusted acc=100
+3: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=763 transitions=12170 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=6290,clear=1255,ko=1049 2:n=768,value=4500,clear=316,ko=452 3:n=768,value=4940,clear=341,ko=427 4:n=2304,value=8561,clear=1642,ko=662
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10941
+level-up: FAINT ATTACK power=60 acc=0 type=17 prio=0
+1: BULK UP power=0 acc=0 type=1 prio=0
+2: PSYBEAM power=65 acc=100 type=14 prio=0
+3: SLAM power=80 acc=75 type=0 prio=0 contact
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 39637
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PARASECT L7 INTIMIDATE [28, 25, 11, 8, 11, 18] ["FAINT ATTACK", "PSYBEAM", "SLAM", "EARTHQUAKE"] strength=12232
+Checkpoint: crossing-v1 estimated scout minus keep value -0.015897; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 control gain=-0.015897143009010448 margin=true seek=false
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 28/28 status 00 bag [13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 41541
+wild NUMEL L8: flee or spend medicine; HP 13/28 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=41736 wins=1 status=t47,45: lead fainted in field or wild encounter

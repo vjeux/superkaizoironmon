@@ -1,0 +1,85 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [200]
+battle lab wins=0 map=4003 | SQUIRTLE L5 HP 25/25 BLAZE effective [hp,atk,def,spe,spa,spd]=[25, 11, 7, 8, 11, 12] status=00
+vs PELIPPER L8 bar 48/48 public types=[11, 2] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=2 slower=45. Not observed enemy speed.
+1: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+2: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: TOXIC power=0 acc=85 type=3 prio=0 PP 10 status ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1373 transitions=12837 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=6115,clear=1376,ko=1216 3:n=1056,value=3447,clear=351,ko=704 4:n=2592,value=3776,clear=926,ko=1666
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10168
+battle lab wins=0 map=4003 | SQUIRTLE L5 HP 25/25 BLAZE effective [hp,atk,def,spe,spa,spd]=[25, 11, 7, 8, 11, 12] status=00
+vs PELIPPER L8 bar 9/48 public types=[11, 2] BST=430
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=2 slower=45. Not observed enemy speed.
+1: THUNDER power=120 acc=70 type=13 prio=0 PP 8 special ability-adjusted acc=70
+2: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: TOXIC power=0 acc=85 type=3 prio=0 PP 10 status ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=199 transitions=9364 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=7720,clear=1682,ko=910 3:n=2592,value=7003,clear=1546,ko=1046 4:n=1056,value=5584,clear=519,ko=537
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11057
+level-up: PRESENT power=1 acc=90 type=0 prio=0
+1: THUNDER power=120 acc=70 type=13 prio=0
+2: MOONLIGHT power=0 acc=0 type=0 prio=0
+3: HYPER VOICE power=90 acc=100 type=0 prio=0
+4: TOXIC power=0 acc=85 type=3 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26425
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild NUZLEAF L5: flee or spend medicine; HP 33/35 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26644
+wild NUZLEAF L5: flee or spend medicine; HP 33/35 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 26855
+wild NUZLEAF L5: flee or spend medicine; HP 24/35 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 27707
+wild SHUPPET L5: flee or spend medicine; HP 24/35 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 28196
+wild SHUPPET L5: flee or spend medicine; HP 18/35 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 37711
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SQUIRTLE L8 BLAZE [35, 15, 9, 10, 15, 16] ["THUNDER", "MOONLIGHT", "HYPER VOICE", "TOXIC"] strength=4140
+Checkpoint: crossing-v1 estimated scout minus keep value +0.022139; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 scout gain=0.02213934468867229 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 35/35 status 00 bag [200, 13]
+legal: keep scout
+Alternative: keep
+commit	9	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#10 frame 38631
+Forest: SLUGMA L8; commit on capture, without checking its stats | map 1000 level 8 HP 35/35 status 00 bag [200, 13]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 8, public BST 250, encounter 1. Compare potential to capture exposure without seeing stats.
+ended: frames=38853 wins=1 status=lead fainted in field or wild encounter

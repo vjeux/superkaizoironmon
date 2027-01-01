@@ -1,0 +1,73 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [179]
+battle lab wins=0 map=4003 | SQUIRTLE L5 HP 27/27 PICKUP effective [hp,atk,def,spe,spa,spd]=[27, 7, 10, 6, 14, 8] status=00
+vs WHISMUR L8 bar 48/48 public types=[0, 0] BST=240
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+2: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3145 transitions=19034 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=2061,clear=243,ko=813 3:n=2592,value=3456,clear=866,ko=1726 4:n=2592,value=2864,clear=752,ko=1840
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10344
+battle lab wins=0 map=4003 | SQUIRTLE L5 HP 27/27 PICKUP effective [hp,atk,def,spe,spa,spd]=[27, 7, 10, 6, 14, 8] status=00
+vs WHISMUR L8 bar 14/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 27 -> 27, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+2: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=297 transitions=9921 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=7905,clear=702,ko=354 3:n=2592,value=11377,clear=2386,ko=206 4:n=2592,value=9076,clear=1948,ko=644
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11116
+level-up: MIRROR MOVE power=0 acc=0 type=2 prio=0
+1: AIR CUTTER power=55 acc=95 type=2 prio=0
+2: SAFEGUARD power=0 acc=0 type=0 prio=0
+3: BLAST BURN power=150 acc=90 type=10 prio=0
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27720
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild TANGELA L5: flee or spend medicine; HP 28/34 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28253
+wild TANGELA L5: flee or spend medicine; HP 26/34 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 28806
+wild TANGELA L5: flee or spend medicine; HP 24/34 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 29683
+wild TANGELA L5: flee or spend medicine; HP 24/34 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 30046
+wild TANGELA L5: flee or spend medicine; HP 9/34 status=40
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	8	item2	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=31636 wins=1 status=n: lead fainted in field or wild encounter

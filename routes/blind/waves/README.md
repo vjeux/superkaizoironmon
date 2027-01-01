@@ -220,6 +220,14 @@ The [observed counts](262147/STRATEGY.md) were 6 and 12 badges respectively for 
 
 [Gengar 282,352](274435/282300/282352.txt) was paralyzed at 27/138 HP on Route 9. The controller had tracked Doom Desire from the previous opponent. Armaldo missed Blizzard twice; Gengar got past paralysis and knocked it out with Rock Slide. Tauros came in and Doom Desire landed before another menu. The planner printed the right countdown but its post-KO damage logic did not expect another opponent on that road. [Stock badges](274435/282300/282352.badges.tsv), 366,411 masks, LE16 SHA-256 `4bd416be1caff6ec11cdf01657a13e6637a8f3f220df263a6a077393cbe1e8fb`.
 
+## Wave 286,723: interrupted experiment, third wave
+
+[Games 286,723–299,010](286723/README.md) added 12,288 verified games, 106,610 decision reviews, 147 holds and one no-starter record. Thirty-one beat Brock, five reached Route 25 and one beat Surge. The [experiment so far](286723/STRATEGY.md) has 16,384 observed games per arm. Additional scouting leads on total badges (42 versus 35), but among the **only runners for whom the treatment could differ**, the control has nine badges in 697 games and the challenger three in 700. Neither result warrants a change. This is an interim observation with a lost partition; no redraws or changes to either policy.
+
+[Pidgeot 292,647](286723/292600/292647.txt) was kept on a score of −0.10764; the other arm would also have kept it. [Stock verification](286723/292600/292647.badges.tsv) confirmed three badges, 358,623 masks and LE16 SHA-256 `5a2ebb42e2f2c2f93b3cfeac72a933bccd2b7d31a00ecbea8cfa7b6d6d9c3551`. Azumarill had used Stun Spore. At 13/141 HP on Route 9, paralysis left it with just 36 effective Speed even after Speed Boost. It beat Minun with Earthquake but Charizard used ThunderShock before Drill Peck could land. There was no priority move or medicine offered. [Tape](286723/292600/292647.route) · [what-if review](286723/292600/292647.tsv).
+
+[Haunter 288,086](286723/288000/288086.txt) reached the Vermilion leader on 27/144. Ice Punch took only 11 columns off Kingdra. After seeing a missed Heat Wave, the controller chose to charge SolarBeam rather than repeat Ice Punch. The second Heat Wave connected. A missed attack reveals a move, not evidence of zero damage. Test how dangerous the newly observed attack is before volunteering a free reply.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

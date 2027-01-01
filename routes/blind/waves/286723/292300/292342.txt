@@ -1,0 +1,52 @@
+#1 frame 9954
+Bedroom PC withdrawn; bag IDs [26]
+battle lab wins=0 map=4003 | WHISMUR L5 HP 21/21 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[21, 12, 9, 8, 9, 8] status=00
+vs SLUGMA L8 bar 48/48 public types=[10, 10] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: SUBSTITUTE power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1204 transitions=15243 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=4079,clear=1171,ko=1901 3:n=3072,value=6072,clear=1626,ko=1446
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10302
+battle lab wins=0 map=4003 | WHISMUR L5 HP 11/21 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[21, 12, 9, 8, 9, 8] status=00
+vs SLUGMA L8 bar 22/48 public types=[10, 10] BST=250
+Exposure: since previous prompt HP 21 -> 11, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: SUBSTITUTE power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+4: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=95 transitions=10475 predictor=pressure reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1056,value=11020,clear=949,ko=107 3:n=2592,value=12450,clear=2592,ko=0 5:n=2592,value=12271,clear=2568,ko=24
+Alternative: item0
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 15005
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild POLITOED L6: flee or spend medicine; HP 22/25 status=00
+item0: id=26 heal=50
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 15217
+wild POLITOED L6: flee or spend medicine; HP 22/25 status=00
+item0: id=26 heal=50
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 15601
+wild POLITOED L6: flee or spend medicine; HP 19/25 status=00
+item0: id=26 heal=50
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+Checkpoint: trapped after rejected Run. Ball types [], bag [26, 220], available medicines [(0, 26, 50)].
+ended: frames=15617 wins=1 status=n: confirmed wild escape lock: review remaining legal resources

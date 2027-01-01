@@ -1,0 +1,69 @@
+#1 frame 9789
+Bedroom PC withdrawn; bag IDs [32]
+battle lab wins=0 map=4003 | KABUTO L5 HP 22/22 STATIC effective [hp,atk,def,spe,spa,spd]=[22, 9, 7, 9, 13, 15] status=00
+vs HOUNDOUR L8 bar 48/48 public types=[17, 10] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: REST power=0 acc=0 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+4: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1180 transitions=13397 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=3585,clear=363,ko=693 3:n=2592,value=5876,clear=1331,ko=1261 4:n=2592,value=4475,clear=1062,ko=1530
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10235
+battle lab wins=0 map=4003 | KABUTO L5 HP 22/22 STATIC effective [hp,atk,def,spe,spa,spd]=[22, 9, 7, 9, 13, 15] status=00
+vs HOUNDOUR L8 bar 14/48 public types=[17, 10] BST=330
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: REST power=0 acc=0 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+4: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=223 transitions=9155 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=6091,clear=559,ko=497 3:n=2592,value=9074,clear=1942,ko=650 4:n=2592,value=7075,clear=1561,ko=1031
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26276
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MAREEP L6: flee or spend medicine; HP 27/28 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27146
+wild MAREEP L5: flee or spend medicine; HP 27/28 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 36662
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: KABUTO L7 STATIC [28, 11, 8, 10, 17, 18] ["REST", "BARRAGE", "SONICBOOM", "SLUDGE BOMB"] strength=3360
+Checkpoint: crossing-v1 estimated scout minus keep value +0.038539; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 control gain=0.038538614581867456 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 28/28 status 00 bag [32, 107, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 37577
+Forest: STARMIE L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [32, 107, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 520, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 37577
+wild capture: 4 throws in budget, HP 28/28; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 38302
+wild capture: 3 throws in budget, HP 28/28; a failed throw gives the opponent a turn.
+item0: id=32 heal=0
+legal: ball flee item0
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=39003 wins=1 status=lead fainted during capture
