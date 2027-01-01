@@ -1,0 +1,444 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [37]
+battle lab wins=0 map=4003 | GRIMER L5 HP 24/24 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[24, 11, 13, 11, 8, 8] status=00
+vs POLIWAG L8 bar 48/48 public types=[11, 11] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=6 slower=29. Not observed enemy speed.
+1: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+3: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+4: PRESENT power=1 acc=90 type=0 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5650 transitions=19982 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=909,clear=332,ko=1972 2:n=2304,value=735,clear=302,ko=2002 3:n=768,value=549,clear=90,ko=678 4:n=768,value=82,clear=63,ko=705
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10144
+battle lab wins=0 map=4003 | GRIMER L5 HP 24/24 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[24, 11, 13, 11, 8, 8] status=00
+vs POLIWAG L8 bar 34/48 public types=[0, 0] BST=300
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=6 slower=29. Not observed enemy speed.
+1: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 19 physical ability-adjusted acc=85
+2: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+3: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+4: PRESENT power=1 acc=90 type=0 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=673 transitions=12454 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=9340,clear=1780,ko=524 2:n=2304,value=11682,clear=2178,ko=126 3:n=768,value=9247,clear=588,ko=180 4:n=768,value=7978,clear=516,ko=252
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36421
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GRIMER L7 SHIELD DUST [30, 14, 17, 13, 9, 10] ["MEGA PUNCH", "SUPERPOWER", "LUSTER PURGE", "PRESENT"] strength=10140
+Checkpoint: crossing-v1 estimated scout minus keep value +0.031899; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [37, 103, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37318
+Forest: FEEBAS L6; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [37, 103, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 200, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38100
+Forest: BLASTOISE L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [37, 103, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 530, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38100
+wild capture: 4 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38921
+wild capture: 3 throws in budget, HP 26/30; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 4 HP loss repeats: failed throw or failed escape -> 22 HP; heal 20 then take a hit -> 26 HP; heal then two hits -> 22 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39696
+wild capture: 2 throws in budget, HP 25/30; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 4 HP loss repeats: failed throw or failed escape -> 21 HP; heal 20 then take a hit -> 26 HP; heal then two hits -> 22 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 51455
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild BLASTOISE L8: flee or spend medicine; HP 35/36 status=00
+item2: id=13 heal=20
+item4: id=20 heal=999
+legal: flee item2 item4
+Alternative: item2
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 52709
+battle trainer wins=1 map=1000 | BLASTOISE L8 HP 35/36 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[36, 12, 21, 23, 18, 22] status=00
+vs MEDITITE L9 bar 48/48 public types=[1, 14] BST=280
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SKETCH power=0 acc=0 type=0 prio=0 PP 1 status ability-adjusted acc=100 unavailable
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+item2: bag id=13 heal=20
+item4: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2 item4
+Tree: nodes=19490 transitions=75001 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=4608,value=12952,clear=4141,ko=364 3:n=1536,value=12559,clear=1343,ko=156 4:n=4608,value=13041,clear=4162,ko=346 5:n=1536,value=11452,clear=1260,ko=238
+Alternative: move2
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53042
+battle trainer wins=1 map=1000 | BLASTOISE L8 HP 27/36 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[36, 12, 21, 23, 18, 22] status=00
+vs MEDITITE L9 bar 22/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 35 -> 27, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SKETCH power=0 acc=0 type=0 prio=0 PP 1 status ability-adjusted acc=100 unavailable
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 24 physical ability-adjusted acc=100
+item2: bag id=13 heal=20
+item4: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2 item4
+Tree: nodes=457 transitions=29008 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=4608,value=14317,clear=4584,ko=24 3:n=1536,value=13793,clear=1489,ko=47 4:n=4608,value=14403,clear=4593,ko=15 5:n=1536,value=14188,clear=1513,ko=23
+Alternative: move2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53294
+battle trainer wins=1 map=1000 | BLASTOISE L8 HP 18/36 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[36, 12, 21, 23, 18, 22] status=00
+vs MEDITITE L9 bar 12/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 27 -> 18, opposing bar 22 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SKETCH power=0 acc=0 type=0 prio=0 PP 1 status ability-adjusted acc=100 unavailable
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 23 physical ability-adjusted acc=100
+item2: bag id=13 heal=20
+item4: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2 item4
+Tree: nodes=584 transitions=30647 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=1536,value=13443,clear=1476,ko=60 3:n=1536,value=13125,clear=1452,ko=84 4:n=4608,value=13490,clear=4440,ko=168 5:n=4608,value=13901,clear=4464,ko=144
+Alternative: move4
+commit	12	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53982
+battle trainer wins=1 map=1000 | BLASTOISE L8 HP 28/36 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[36, 12, 21, 23, 18, 22] status=00
+vs MEDITITE L9 bar 12/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 18 -> 28, opposing bar 12 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SKETCH power=0 acc=0 type=0 prio=0 PP 1 status ability-adjusted acc=100 unavailable
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 23 physical ability-adjusted acc=100
+item3: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item3
+Tree: nodes=376 transitions=26803 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=Some(3) cure=None weather=None 2:n=4608,value=14464,clear=4592,ko=16 3:n=1536,value=14423,clear=1532,ko=4 4:n=4608,value=14516,clear=4597,ko=11 5:n=1536,value=14120,clear=1506,ko=30
+Alternative: move2
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54739
+battle trainer wins=1 map=1000 | BLASTOISE L9 HP 32/40 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[40, 13, 23, 25, 19, 24] status=00
+vs GOLEM L9 bar 48/48 public types=[5, 4] BST=485
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=1 slower=9. Not observed enemy speed.
+1: SKETCH power=0 acc=0 type=0 prio=0 PP 1 status ability-adjusted acc=100 unavailable
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 22 physical ability-adjusted acc=100
+item3: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4 item3
+Tree: nodes=17220 transitions=65749 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=None 2:n=4608,value=12813,clear=4142,ko=361 3:n=1536,value=12033,clear=1305,ko=187 4:n=4608,value=12085,clear=3926,ko=525 5:n=1536,value=11090,clear=1215,ko=272
+Alternative: move4
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55483
+level-up: BARRAGE power=15 acc=85 type=0 prio=0
+1: SKETCH power=0 acc=0 type=0 prio=0
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact
+3: BEAT UP power=10 acc=100 type=17 prio=0
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	15	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#16 frame 56601
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 35/46 status 00 bag [37, 103, 69, 20]
+legal: press center
+Alternative: press
+commit	16	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#17 frame 64598
+battle trainer wins=2 map=1000 | BLASTOISE L11 HP 46/46 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[46, 15, 27, 30, 22, 29] status=00
+vs TEDDIURSA L11 bar 48/48 public types=[0, 0] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=23918 transitions=74300 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12522,clear=3917,ko=485 2:n=1536,value=12472,clear=1301,ko=167 3:n=1536,value=11911,clear=1246,ko=208 4:n=4608,value=12562,clear=3930,ko=481
+Alternative: move1
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 64923
+battle trainer wins=2 map=1000 | BLASTOISE L11 HP 34/46 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[46, 15, 27, 30, 22, 29] status=00
+vs TEDDIURSA L11 bar 37/48 public types=[0, 0] BST=330
+Exposure: since previous prompt HP 46 -> 34, opposing bar 48 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 24 physical ability-adjusted acc=100
+item3: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item3
+Tree: nodes=5703 transitions=51315 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=4320,value=13122,clear=3987,ko=333 2:n=2256,value=13021,clear=2067,ko=189 3:n=864,value=12620,clear=775,ko=89 4:n=4320,value=13165,clear=3998,ko=322 5:n=864,value=11480,clear=716,ko=148
+Alternative: move1
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 65320
+battle trainer wins=2 map=1000 | BLASTOISE L11 HP 22/46 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[46, 15, 27, 7, 22, 29] status=40
+vs TEDDIURSA L11 bar 27/48 public types=[0, 0] BST=330
+Exposure: since previous prompt HP 34 -> 22, opposing bar 37 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 23 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item3: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item3
+Tree: nodes=10653 transitions=55696 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=2256,value=9646,clear=1620,ko=629 2:n=4320,value=9745,clear=3135,ko=1172 3:n=864,value=8310,clear=543,ko=316 4:n=4320,value=9910,clear=3179,ko=1130 5:n=864,value=8809,clear=566,ko=295
+Alternative: move2
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 65797
+battle trainer wins=2 map=1000 | BLASTOISE L11 HP 10/46 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[46, 15, 27, 7, 22, 29] status=40
+vs TEDDIURSA L11 bar 13/48 public types=[0, 0] BST=330
+Exposure: since previous prompt HP 22 -> 10, opposing bar 27 -> 13. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 22 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item3: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item3
+Tree: nodes=102 transitions=18360 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(false) asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=864,value=-862,clear=8,ko=856 2:n=2256,value=-843,clear=24,ko=2232 3:n=4320,value=-844,clear=44,ko=4276 4:n=864,value=-864,clear=8,ko=856 5:n=4320,value=13321,clear=4109,ko=211
+Alternative: move3
+commit	20	item3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 66547
+battle trainer wins=2 map=1000 | BLASTOISE L11 HP 32/46 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[46, 15, 27, 7, 22, 29] status=40
+vs TEDDIURSA L11 bar 8/48 public types=[0, 0] BST=330
+Exposure: since previous prompt HP 10 -> 32, opposing bar 13 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 22 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=29 transitions=16014 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13638,clear=1468,ko=68 2:n=4608,value=13776,clear=4439,ko=169 3:n=1536,value=13546,clear=1462,ko=74 4:n=4608,value=13823,clear=4449,ko=159
+Alternative: move2
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 67471
+battle trainer wins=2 map=1000 | BLASTOISE L12 HP 24/50 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[50, 16, 30, 8, 24, 31] status=40
+vs SILCOON L11 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 21 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=20473 transitions=67686 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10150,clear=3408,ko=987 2:n=4608,value=10255,clear=3449,ko=965 3:n=1536,value=9596,clear=1071,ko=370 4:n=1536,value=10308,clear=1157,ko=319
+Alternative: move1
+commit	22	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 67807
+battle trainer wins=2 map=1000 | BLASTOISE L12 HP 24/50 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[50, 16, 30, 8, 24, 31] status=40
+vs SILCOON L11 bar 36/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 34 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 21 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=13305 transitions=67134 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12089,clear=1328,ko=142 2:n=4608,value=12494,clear=4143,ko=349 3:n=1536,value=11925,clear=1315,ko=156 4:n=4608,value=12356,clear=4094,ko=379
+Alternative: move4
+commit	23	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 68017
+battle trainer wins=2 map=1000 | BLASTOISE L12 HP 22/50 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[50, 16, 30, 8, 24, 31] status=40
+vs SILCOON L11 bar 36/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 24 -> 22, opposing bar 36 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 34 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 21 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=16544 transitions=68387 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12407,clear=1368,ko=97 2:n=4608,value=12747,clear=4234,ko=232 3:n=1536,value=12175,clear=1344,ko=109 4:n=4608,value=12681,clear=4212,ko=240
+Alternative: move4
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 68348
+battle trainer wins=2 map=1000 | BLASTOISE L12 HP 22/50 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[50, 16, 30, 8, 24, 31] status=40
+vs SILCOON L11 bar 28/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 22 -> 22, opposing bar 36 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 33 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 21 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=14268 transitions=68503 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12412,clear=1368,ko=99 2:n=4608,value=12603,clear=4187,ko=266 3:n=1536,value=12288,clear=1361,ko=112 4:n=4608,value=12619,clear=4186,ko=257
+Alternative: move2
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 68584
+battle trainer wins=2 map=1000 | BLASTOISE L12 HP 20/50 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[50, 16, 30, 8, 24, 31] status=40
+vs SILCOON L11 bar 22/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 22 -> 20, opposing bar 28 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 33 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=10454 transitions=63947 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12571,clear=4212,ko=286 2:n=4608,value=12653,clear=4251,ko=280 3:n=1536,value=12331,clear=1384,ko=119 4:n=1536,value=12447,clear=1395,ko=111
+Alternative: move1
+commit	26	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 68822
+battle trainer wins=2 map=1000 | BLASTOISE L12 HP 18/50 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[50, 16, 30, 8, 24, 31] status=40
+vs SILCOON L11 bar 16/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 20 -> 18, opposing bar 22 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 32 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4907 transitions=50927 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12962,clear=4372,ko=214 2:n=1536,value=12734,clear=1434,ko=93 3:n=1536,value=12648,clear=1427,ko=101 4:n=4608,value=12873,clear=4351,ko=242
+Alternative: move4
+commit	27	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 69032
+battle trainer wins=2 map=1000 | BLASTOISE L12 HP 16/50 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[50, 16, 30, 8, 24, 31] status=40
+vs SILCOON L11 bar 16/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 18 -> 16, opposing bar 16 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 32 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5041 transitions=50031 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12574,clear=4275,ko=315 2:n=4608,value=12495,clear=4255,ko=332 3:n=1536,value=12422,clear=1412,ko=117 4:n=1536,value=12490,clear=1419,ko=113
+Alternative: move2
+commit	28	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 69455
+battle trainer wins=2 map=1000 | BLASTOISE L12 HP 13/50 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[50, 16, 30, 8, 24, 31] status=40
+vs SILCOON L11 bar 8/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 16 -> 13, opposing bar 16 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 19 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 32 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1060 transitions=30327 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13089,clear=4451,ko=157 2:n=1536,value=12809,clear=1457,ko=79 3:n=1536,value=12819,clear=1459,ko=77 4:n=4608,value=12975,clear=4419,ko=189
+Alternative: move4
+commit	29	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 70230
+level-up: METAL SOUND power=0 acc=85 type=8 prio=0
+1: BARRAGE power=15 acc=85 type=0 prio=0
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact
+3: BEAT UP power=10 acc=100 type=17 prio=0
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	30	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#31 frame 70572
+battle trainer wins=2 map=1000 | BLASTOISE L13 HP 16/53 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[53, 17, 32, 8, 26, 33] status=40
+vs ALAKAZAM L11 bar 48/48 public types=[14, 14] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 18 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 32 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=26321 transitions=61615 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=2135,clear=241,ko=1036 2:n=4608,value=2144,clear=729,ko=3107 3:n=1536,value=2095,clear=240,ko=1047 4:n=4608,value=2247,clear=767,ko=3087
+Alternative: move2
+commit	31	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 70883
+battle trainer wins=2 map=1000 | BLASTOISE L13 HP 11/53 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[53, 17, 32, 8, 26, 33] status=40
+vs ALAKAZAM L11 bar 40/48 public types=[14, 14] BST=490
+Exposure: since previous prompt HP 16 -> 11, opposing bar 48 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 18 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 32 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=12926 transitions=46545 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=1151,clear=684,ko=3887 2:n=1536,value=1115,clear=224,ko=1299 3:n=1536,value=1184,clear=232,ko=1292 4:n=4608,value=1173,clear=689,ko=3878
+Alternative: move1
+commit	32	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 71189
+battle trainer wins=2 map=1000 | BLASTOISE L13 HP 6/53 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[53, 17, 32, 8, 26, 33] status=40
+vs ALAKAZAM L11 bar 33/48 public types=[14, 14] BST=490
+Exposure: since previous prompt HP 11 -> 6, opposing bar 40 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 18 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 32 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 18 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4236 transitions=27861 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-386,clear=65,ko=1467 2:n=1536,value=-391,clear=65,ko=1468 3:n=4608,value=-370,clear=200,ko=4396 4:n=4608,value=-390,clear=196,ko=4405
+Alternative: move4
+commit	33	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 71486
+battle trainer wins=2 map=1000 | BLASTOISE L13 HP 6/53 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[53, 17, 32, 8, 26, 33] status=40
+vs ALAKAZAM L11 bar 33/48 public types=[14, 14] BST=490
+Exposure: since previous prompt HP 6 -> 6, opposing bar 33 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 18 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 32 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 9 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 18 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4272 transitions=27851 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-354,clear=206,ko=4391 2:n=1536,value=-391,clear=65,ko=1468 3:n=4608,value=-371,clear=200,ko=4396 4:n=1536,value=-404,clear=64,ko=1470
+Alternative: move3
+commit	34	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 72079
+battle trainer wins=2 map=1000 | BLASTOISE L13 HP 1/53 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[53, 17, 32, 8, 26, 33] status=40
+vs ALAKAZAM L11 bar 26/48 public types=[14, 14] BST=490
+Exposure: since previous prompt HP 6 -> 1, opposing bar 33 -> 26. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 17 physical ability-adjusted acc=85
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 32 physical ability-adjusted acc=95
+3: BEAT UP power=10 acc=100 type=17 prio=0 PP 9 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 18 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=99 transitions=13418 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-990,clear=1,ko=1535 2:n=1536,value=-990,clear=1,ko=1535 3:n=4608,value=-990,clear=3,ko=4605 4:n=4608,value=-993,clear=2,ko=4606
+Alternative: move4
+commit	35	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=72189 wins=2 status=done: lead fainted

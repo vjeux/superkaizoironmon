@@ -1,0 +1,64 @@
+#1 frame 10003
+Bedroom PC withdrawn; bag IDs [86]
+battle lab wins=0 map=4003 | SEEL L5 HP 18/18 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[18, 11, 8, 13, 9, 13] status=00
+vs SILCOON L8 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=4 slower=4. Not observed enemy speed.
+1: EXPLOSION power=250 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: DIZZY PUNCH power=70 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=3069 transitions=17575 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=1056,value=1614,clear=208,ko=848 3:n=2592,value=2920,clear=764,ko=1828 4:n=2592,value=3330,clear=844,ko=1748
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10714
+battle lab wins=0 map=4003 | SEEL L5 HP 12/18 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[18, 11, 8, 13, 9, 13] status=00
+vs SILCOON L8 bar 32/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 18 -> 12, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=4 slower=4. Not observed enemy speed.
+1: EXPLOSION power=250 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: DIZZY PUNCH power=70 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=387 transitions=15767 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=1056,value=6248,clear=573,ko=483 3:n=2592,value=9096,clear=1957,ko=635 4:n=2592,value=9155,clear=1969,ko=623
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11433
+battle lab wins=0 map=4003 | SEEL L5 HP 11/18 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[18, 11, 8, 13, 9, 13] status=00
+vs SILCOON L8 bar 12/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 12 -> 11, opposing bar 32 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=4 slower=4. Not observed enemy speed.
+1: EXPLOSION power=250 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: DIZZY PUNCH power=70 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=47 transitions=7595 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=1056,value=11996,clear=1023,ko=33 3:n=2592,value=12252,clear=2555,ko=37 4:n=2592,value=12141,clear=2534,ko=58
+Alternative: move4
+commit	3	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 37751
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SEEL L7 DRIZZLE [21, 14, 9, 17, 10, 17] ["EXPLOSION", "CROSS CHOP", "EXTREMESPEED", "DIZZY PUNCH"] strength=7038
+Checkpoint: crossing-v1 estimated scout minus keep value +0.083993; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 21/21 status 00 bag [86, 33, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38849
+Forest: GENGAR L8; commit on capture, without checking its stats | map 1000 level 7 HP 21/21 status 00 bag [86, 33, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38849
+wild capture: 4 throws in budget, HP 21/21; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=39630 wins=1 status=lead fainted during capture

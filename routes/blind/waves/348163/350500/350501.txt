@@ -1,0 +1,625 @@
+#1 frame 9933
+Bedroom PC withdrawn; bag IDs [32]
+battle lab wins=0 map=4003 | LAPRAS L5 HP 25/25 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[25, 11, 14, 9, 15, 20] status=00
+vs FLAAFFY L8 bar 48/48 public types=[13, 13] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1832 transitions=16131 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=8727,clear=1885,ko=707 3:n=1056,value=6140,clear=566,ko=490 4:n=2592,value=8715,clear=1884,ko=708
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11042
+level-up: HYDRO CANNON power=150 acc=90 type=11 prio=0
+1: REFRESH power=0 acc=100 type=0 prio=0
+2: BONEMERANG power=50 acc=90 type=4 prio=0
+3: WRAP power=15 acc=85 type=0 prio=0 contact
+4: ICE BEAM power=95 acc=100 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 37349
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LAPRAS L7 TRACE [32, 13, 18, 12, 19, 26] ["HYDRO CANNON", "BONEMERANG", "WRAP", "ICE BEAM"] strength=33048
+Checkpoint: crossing-v1 estimated scout minus keep value -0.170539; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 32/32 status 00 bag [32, 23, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 40226
+battle trainer wins=1 map=1000 | LAPRAS L7 HP 32/32 PICKUP effective [hp,atk,def,spe,spa,spd]=[32, 13, 18, 12, 19, 26] status=00
+vs HOUNDOOM L9 bar 48/48 public types=[17, 10] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2494 transitions=30344 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12678,clear=4185,ko=423 2:n=4608,value=12327,clear=4090,ko=518 3:n=1536,value=11211,clear=1265,ko=271 4:n=1536,value=11771,clear=1316,ko=220
+Alternative: move2
+commit	4	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 40849
+battle trainer wins=1 map=1000 | LAPRAS L7 HP 25/32 PICKUP effective [hp,atk,def,spe,spa,spd]=[32, 13, 18, 12, 19, 26] status=00
+vs HOUNDOOM L9 bar 12/48 public types=[17, 10] BST=500
+Exposure: since previous prompt HP 32 -> 25, opposing bar 48 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=293 transitions=16649 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12926,clear=4357,ko=251 2:n=4608,value=13671,clear=4353,ko=255 3:n=1536,value=11141,clear=1230,ko=306 4:n=1536,value=11763,clear=1295,ko=241
+Alternative: move1
+commit	5	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 42466
+battle trainer wins=1 map=1000 | LAPRAS L10 HP 28/41 PICKUP effective [hp,atk,def,spe,spa,spd]=[41, 16, 23, 15, 26, 35] status=00
+vs SOLROCK L9 bar 48/48 public types=[5, 14] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=565 transitions=22458 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13236,clear=1494,ko=42 2:n=4608,value=13501,clear=4417,ko=191 3:n=1536,value=12175,clear=1392,ko=144 4:n=4608,value=13528,clear=4410,ko=198
+Alternative: move2
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 42754
+battle trainer wins=1 map=1000 | LAPRAS L10 HP 28/41 PICKUP effective [hp,atk,def,spe,spa,spd]=[41, 16, 23, 15, 26, 35] status=00
+vs SOLROCK L9 bar 5/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=72 transitions=14495 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12826,clear=1464,ko=72 2:n=4608,value=13657,clear=4396,ko=212 3:n=1536,value=11122,clear=1229,ko=307 4:n=4608,value=13890,clear=4456,ko=152
+Alternative: move2
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 43298
+battle trainer wins=1 map=1000 | LAPRAS L10 HP 28/41 PICKUP effective [hp,atk,def,spe,spa,spd]=[41, 16, 23, 15, 26, 35] status=00
+vs SOLROCK L9 bar 7/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 28 -> 28, opposing bar 5 -> 7. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=97 transitions=14517 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13015,clear=1477,ko=59 2:n=4608,value=13851,clear=4437,ko=171 3:n=1536,value=11888,clear=1306,ko=230 4:n=4608,value=14040,clear=4481,ko=127
+Alternative: move2
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 43733
+battle trainer wins=1 map=1000 | LAPRAS L10 HP 28/41 PICKUP effective [hp,atk,def,spe,spa,spd]=[41, 16, 23, 15, 26, 35] status=00
+vs SOLROCK L9 bar 6/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 28 -> 28, opposing bar 7 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 7 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=96 transitions=14483 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13006,clear=1478,ko=58 2:n=4608,value=13851,clear=4437,ko=171 3:n=1536,value=11919,clear=1310,ko=226 4:n=4608,value=14040,clear=4481,ko=127
+Alternative: move2
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 45460
+Checkpoint: lead Summary confirmed no Pickup item after the trainer.
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 31/44 status 00 bag [32, 23, 13, 15, 182]
+legal: press center
+Alternative: press
+commit	10	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#11 frame 53534
+battle trainer wins=2 map=1000 | LAPRAS L11 HP 44/44 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[44, 17, 25, 17, 28, 38] status=00
+vs ABSOL L11 bar 48/48 public types=[17, 17] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=4 slower=31. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=3657 transitions=34080 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13548,clear=1484,ko=52 2:n=4608,value=13586,clear=4456,ko=152 3:n=1536,value=13111,clear=1451,ko=85 4:n=4608,value=13916,clear=4479,ko=129
+Alternative: move2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 54160
+battle trainer wins=2 map=1000 | LAPRAS L11 HP 37/44 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[44, 17, 25, 17, 28, 38] status=00
+vs ABSOL L11 bar 41/48 public types=[17, 17] BST=465
+Exposure: since previous prompt HP 44 -> 37, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=4 slower=31. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1970 transitions=28718 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12839,clear=4297,ko=311 2:n=1536,value=12347,clear=1396,ko=140 3:n=1536,value=12034,clear=1367,ko=169 4:n=4608,value=13201,clear=4304,ko=304
+Alternative: move1
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54453
+battle trainer wins=2 map=1000 | LAPRAS L11 HP 37/44 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[44, 17, 25, 17, 28, 38] status=00
+vs ABSOL L11 bar 22/48 public types=[17, 17] BST=465
+Exposure: since previous prompt HP 37 -> 37, opposing bar 41 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=4 slower=31. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=323 transitions=24398 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14042,clear=1525,ko=11 2:n=4608,value=14552,clear=4567,ko=41 3:n=1536,value=14093,clear=1510,ko=26 4:n=4608,value=14640,clear=4546,ko=62
+Alternative: move2
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54678
+battle trainer wins=2 map=1000 | LAPRAS L11 HP 37/44 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[44, 17, 25, 17, 28, 38] status=00
+vs ABSOL L11 bar 3/48 public types=[17, 17] BST=465
+Exposure: since previous prompt HP 37 -> 37, opposing bar 22 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=4 slower=31. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 7 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=65 transitions=14106 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14151,clear=1533,ko=3 2:n=4608,value=14989,clear=4596,ko=12 3:n=1536,value=14738,clear=1527,ko=9 4:n=4608,value=15034,clear=4601,ko=7
+Alternative: move2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55376
+level-up: SPARK power=65 acc=100 type=13 prio=0 contact
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0
+2: BONEMERANG power=50 acc=90 type=4 prio=0
+3: WRAP power=15 acc=85 type=0 prio=0 contact
+4: ICE BEAM power=95 acc=100 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	15	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#16 frame 56092
+battle trainer wins=2 map=1000 | LAPRAS L13 HP 44/51 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[51, 20, 29, 18, 32, 44] status=00
+vs WHISMUR L11 bar 48/48 public types=[0, 0] BST=240
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 6 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=192 transitions=18838 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14266,clear=1536,ko=0 2:n=1536,value=14818,clear=1531,ko=5 3:n=4608,value=14831,clear=4597,ko=11 4:n=4608,value=15053,clear=4603,ko=5
+Alternative: move3
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 56748
+battle trainer wins=2 map=1000 | LAPRAS L13 HP 36/51 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[51, 20, 29, 18, 32, 44] status=00
+vs WHISMUR L11 bar 1/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 44 -> 36, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=19 transitions=12586 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13886,clear=1536,ko=0 2:n=1536,value=14728,clear=1536,ko=0 3:n=4608,value=14760,clear=4608,ko=0 4:n=4608,value=14732,clear=4608,ko=0
+Alternative: move4
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 57239
+battle trainer wins=2 map=1000 | LAPRAS L13 HP 36/51 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[51, 20, 29, 18, 32, 44] status=00
+vs FLAREON L11 bar 48/48 public types=[10, 10] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=809 transitions=21189 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13433,clear=4533,ko=75 2:n=4608,value=13670,clear=4531,ko=77 3:n=1536,value=12917,clear=1464,ko=72 4:n=1536,value=12756,clear=1449,ko=87
+Alternative: move1
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 57502
+battle trainer wins=2 map=1000 | LAPRAS L13 HP 36/51 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[51, 20, 29, 18, 32, 44] status=00
+vs FLAREON L11 bar 48/48 public types=[10, 10] BST=525
+Exposure: since previous prompt HP 36 -> 36, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=764 transitions=21348 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13477,clear=4538,ko=70 2:n=4608,value=13826,clear=4556,ko=52 3:n=1536,value=13141,clear=1481,ko=55 4:n=1536,value=13023,clear=1470,ko=66
+Alternative: move1
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 57981
+battle trainer wins=2 map=1000 | LAPRAS L13 HP 11/51 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[51, 20, 29, 18, 32, 44] status=00
+vs FLAREON L11 bar 48/48 public types=[10, 10] BST=525
+Exposure: since previous prompt HP 36 -> 11, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1509 transitions=24542 predictor=smart-partial reply-window-loss=Some(21) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4320,value=5132,clear=1943,ko=2377 2:n=2256,value=3064,clear=658,ko=1598 3:n=864,value=2294,clear=209,ko=655 4:n=864,value=2144,clear=199,ko=665 5:n=4320,value=7016,clear=2533,ko=1787
+Alternative: move1
+commit	20	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 58591
+battle trainer wins=2 map=1000 | LAPRAS L13 HP 31/51 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[51, 20, 29, 18, 32, 44] status=00
+vs FLAREON L11 bar 48/48 public types=[10, 10] BST=525
+Exposure: since previous prompt HP 11 -> 31, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2044 transitions=26189 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11289,clear=3952,ko=656 2:n=4608,value=10642,clear=3705,ko=903 3:n=1536,value=10142,clear=1203,ko=333 4:n=1536,value=9916,clear=1178,ko=358
+Alternative: move2
+commit	21	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 58924
+battle trainer wins=2 map=1000 | LAPRAS L13 HP 31/51 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[51, 20, 29, 18, 32, 44] status=00
+vs FLAREON L11 bar 48/48 public types=[10, 10] BST=525
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2127 transitions=26378 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11202,clear=3932,ko=676 2:n=4608,value=10610,clear=3700,ko=908 3:n=1536,value=10120,clear=1203,ko=333 4:n=1536,value=9896,clear=1178,ko=358
+Alternative: move2
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 59261
+battle trainer wins=2 map=1000 | LAPRAS L13 HP 27/51 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[51, 20, 29, 18, 32, 44] status=00
+vs FLAREON L11 bar 48/48 public types=[10, 10] BST=525
+Exposure: since previous prompt HP 31 -> 27, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1845 transitions=25896 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10577,clear=3772,ko=836 2:n=4608,value=9713,clear=3454,ko=1154 3:n=1536,value=9038,clear=1097,ko=439 4:n=1536,value=8706,clear=1062,ko=474
+Alternative: move2
+commit	23	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 60493
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 25/57 status 00 bag [32, 23, 15, 182]
+legal: press center
+Alternative: press
+commit	24	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#25 frame 70106
+battle trainer wins=3 map=1000 | LAPRAS L15 HP 57/57 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[57, 23, 33, 21, 37, 50] status=00
+vs BLISSEY L11 bar 48/48 public types=[0, 0] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=524 transitions=22505 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14224,clear=4591,ko=17 2:n=1536,value=14121,clear=1533,ko=3 3:n=1536,value=14023,clear=1531,ko=5 4:n=4608,value=14644,clear=4605,ko=3
+Alternative: move1
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 70465
+battle trainer wins=3 map=1000 | LAPRAS L15 HP 57/57 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[57, 23, 22, 21, 37, 50] status=00
+vs BLISSEY L11 bar 21/48 public types=[0, 0] BST=540
+Exposure: since previous prompt HP 57 -> 57, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=88 transitions=16213 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14566,clear=1536,ko=0 2:n=4608,value=15184,clear=4608,ko=0 3:n=1536,value=14858,clear=1534,ko=2 4:n=4608,value=15494,clear=4608,ko=0
+Alternative: move2
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 71226
+battle trainer wins=3 map=1000 | LAPRAS L16 HP 60/60 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[60, 24, 23, 22, 39, 53] status=00
+vs EXEGGCUTE L12 bar 48/48 public types=[12, 14] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: own stages [0, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=359 transitions=20678 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14610,clear=1532,ko=4 2:n=1536,value=15023,clear=1532,ko=4 3:n=4608,value=15049,clear=4601,ko=7 4:n=4608,value=15429,clear=4608,ko=0
+Alternative: move3
+commit	27	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 71930
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 60/60 status 00 bag [32, 23, 15, 182]
+legal: press center
+Alternative: center
+commit	28	press	Preserve high health and avoid extra wild encounters on the return trip.
+#29 frame 74965
+battle trainer wins=4 map=1000 | LAPRAS L16 HP 60/60 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[60, 24, 35, 22, 39, 53] status=00
+vs DUSTOX L11 bar 48/48 public types=[6, 3] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 7 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=256 transitions=19899 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14556,clear=1536,ko=0 2:n=1536,value=15120,clear=1536,ko=0 3:n=4608,value=15120,clear=4608,ko=0 4:n=4608,value=15307,clear=4608,ko=0
+Alternative: move3
+commit	29	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 75716
+battle trainer wins=4 map=1000 | LAPRAS L17 HP 63/63 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[63, 25, 36, 23, 41, 56] status=00
+vs SLUGMA L11 bar 48/48 public types=[10, 10] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 6 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=256 transitions=17399 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14559,clear=1536,ko=0 2:n=4608,value=15391,clear=4608,ko=0 3:n=1536,value=14966,clear=1536,ko=0 4:n=4608,value=15194,clear=4608,ko=0
+Alternative: move4
+commit	30	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 76533
+battle trainer wins=4 map=1000 | LAPRAS L17 HP 63/63 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[63, 25, 36, 23, 41, 56] status=00
+vs METAGROSS L11 bar 48/48 public types=[8, 14] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=1 slower=28. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 6 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1358 transitions=24407 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14166,clear=4593,ko=15 2:n=4608,value=14630,clear=4600,ko=8 3:n=1536,value=14039,clear=1531,ko=5 4:n=1536,value=13983,clear=1529,ko=7
+Alternative: move1
+commit	31	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 77668
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 18 HP 55/67 status 00 bag [32, 23, 15, 182]
+legal: press center
+Alternative: press
+commit	32	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#33 frame 91582
+battle trainer wins=5 map=1000 | LAPRAS L18 HP 67/67 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[67, 26, 39, 25, 43, 59] status=00
+vs HITMONTOP L14 bar 48/48 public types=[1, 1] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=904 transitions=22577 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14309,clear=4601,ko=7 2:n=1536,value=14189,clear=1536,ko=0 3:n=1536,value=14113,clear=1533,ko=3 4:n=4608,value=14808,clear=4608,ko=0
+Alternative: move1
+commit	33	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 102091
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 18 HP 67/67 status 00 bag [32, 23, 209, 15, 182]
+legal: rival skip
+Alternative: skip
+commit	34	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#35 frame 104533
+battle trainer wins=6 map=3041 | LAPRAS L18 HP 67/67 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[67, 26, 39, 25, 43, 59] status=00
+vs SCEPTILE L14 bar 48/48 public types=[12, 12] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=0 slower=29. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=488 transitions=23036 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14237,clear=1498,ko=38 2:n=1536,value=14873,clear=1530,ko=6 3:n=4608,value=14947,clear=4595,ko=13 4:n=4608,value=15234,clear=4608,ko=0
+Alternative: move3
+commit	35	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 105219
+level-up: TORMENT power=0 acc=100 type=17 prio=0
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0
+2: BONEMERANG power=50 acc=90 type=4 prio=0
+3: SPARK power=65 acc=100 type=13 prio=0 contact
+4: ICE BEAM power=95 acc=100 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	36	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#37 frame 105532
+battle trainer wins=6 map=3041 | LAPRAS L19 HP 61/70 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[70, 27, 40, 26, 45, 62] status=00
+vs FLAAFFY L14 bar 48/48 public types=[13, 13] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=5 slower=13. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=380 transitions=18841 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14196,clear=1536,ko=0 2:n=4608,value=14878,clear=4607,ko=1 3:n=1536,value=14304,clear=1534,ko=2 4:n=4608,value=14943,clear=4608,ko=0
+Alternative: move2
+commit	37	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 105995
+battle trainer wins=6 map=3041 | LAPRAS L19 HP 51/70 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[70, 27, 40, 26, 45, 62] status=00
+vs FLAAFFY L14 bar 9/48 public types=[13, 13] BST=365
+Exposure: since previous prompt HP 61 -> 51, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=5 slower=13. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=51 transitions=13478 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13961,clear=1536,ko=0 2:n=4608,value=14802,clear=4608,ko=0 3:n=1536,value=14734,clear=1536,ko=0 4:n=4608,value=14842,clear=4608,ko=0
+Alternative: move2
+commit	38	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 123734
+battle trainer wins=7 map=6002 | LAPRAS L19 HP 70/70 DROUGHT effective [hp,atk,def,spe,spa,spd]=[70, 27, 40, 26, 45, 62] status=00
+vs COMBUSKEN L15 bar 48/48 public types=[10, 1] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=982 transitions=23690 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1536,value=14014,clear=1534,ko=2 2:n=4608,value=15164,clear=4606,ko=2 3:n=1536,value=13972,clear=1533,ko=3 4:n=4608,value=14662,clear=4593,ko=15
+Alternative: move4
+commit	39	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#40 frame 125021
+battle trainer wins=7 map=6002 | LAPRAS L20 HP 51/73 DROUGHT effective [hp,atk,def,spe,spa,spd]=[73, 28, 42, 27, 48, 65] status=00
+vs TOTODILE L17 bar 48/48 public types=[11, 11] BST=314
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=4 slower=14. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=365 transitions=23711 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1536,value=14247,clear=1489,ko=47 2:n=1536,value=15017,clear=1529,ko=7 3:n=4608,value=15221,clear=4606,ko=2 4:n=4608,value=15015,clear=4594,ko=14
+Alternative: move4
+commit	40	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#41 frame 127255
+battle trainer wins=8 map=6002 | LAPRAS L20 HP 33/73 TRACE effective [hp,atk,def,spe,spa,spd]=[73, 28, 42, 27, 48, 65] status=00
+vs SHELLDER L18 bar 48/48 public types=[11, 11] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=502 transitions=23462 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12736,clear=1426,ko=110 2:n=4608,value=14035,clear=4499,ko=109 3:n=4608,value=14469,clear=4576,ko=32 4:n=1536,value=13926,clear=1484,ko=52
+Alternative: move2
+commit	41	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#42 frame 127847
+battle trainer wins=8 map=6002 | LAPRAS L20 HP 33/73 TRACE effective [hp,atk,def,spe,spa,spd]=[73, 28, 42, 27, 48, 65] status=00
+vs BANETTE L18 bar 48/48 public types=[7, 7] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 18 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=1476 transitions=25555 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10637,clear=3846,ko=762 2:n=1536,value=9952,clear=1205,ko=331 3:n=1536,value=10305,clear=1267,ko=269 4:n=4608,value=11833,clear=4007,ko=601
+Alternative: move1
+commit	42	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#43 frame 128192
+battle trainer wins=8 map=6002 | LAPRAS L20 HP 18/73 TRACE effective [hp,atk,def,spe,spa,spd]=[73, 28, 42, 27, 48, 65] status=00
+vs BANETTE L18 bar 21/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 33 -> 18, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 18 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=88 transitions=14995 predictor=pressure reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10465,clear=4028,ko=580 2:n=1536,value=5687,clear=699,ko=837 3:n=1536,value=7519,clear=896,ko=640 4:n=4608,value=13231,clear=4389,ko=219
+Alternative: move1
+commit	43	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#44 frame 129122
+battle trainer wins=8 map=6002 | LAPRAS L21 HP 6/76 TRACE effective [hp,atk,def,spe,spa,spd]=[76, 30, 44, 28, 50, 68] status=00
+vs CAMERUPT L18 bar 48/48 public types=[10, 4] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=1 slower=28. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 18 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=73 transitions=15202 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=6525,clear=2963,ko=2173 2:n=5136,value=3758,clear=1692,ko=3444 4:n=2064,value=3551,clear=656,ko=1408
+Alternative: move2
+commit	44	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#45 frame 129393
+battle trainer wins=8 map=6002 | LAPRAS L21 HP 6/76 TRACE effective [hp,atk,def,spe,spa,spd]=[76, 30, 44, 28, 50, 68] status=00
+vs CAMERUPT L18 bar 48/48 public types=[10, 4] BST=460
+Exposure: since previous prompt HP 6 -> 6, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=1 slower=28. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: SPARK power=65 acc=100 type=13 prio=0 contact PP 18 special ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=74 transitions=15209 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=6492,clear=2963,ko=2173 2:n=5136,value=3730,clear=1685,ko=3451 4:n=2064,value=3554,clear=657,ko=1407
+Alternative: move2
+commit	45	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=129505 wins=8 status=done: lead fainted

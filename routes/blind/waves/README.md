@@ -264,6 +264,16 @@ There are 94,926 reviewed decisions, 118 holds and five no-starter records among
 
 [Swampert 347,353](335875/347300/347353.txt) made it into Rock Tunnel with three badges. Against Houndoom, Hydro Pump missed on the turn Houndoom charged SolarBeam. The observed move order overturned the initial speed estimate. No priority or medicine was offered at the next prompt. Houndoom released SolarBeam before Swampert could use its final Hydro Pump. A loss at that point does not show that choosing a different attack on the second turn could have saved the run. [Independent stock badge audit](335875/347300/347353.badges.tsv): 382,895 input masks, LE16 SHA-256 `ef5a341827d523213b34fdb4b326f6d1c462b9f614a61d0efcf32d3b4213f090`.
 
+## Wave 348,163: carry-over health is not enough
+
+[Games 348,163–360,450](348163/README.md) added 12,288 verified originals and 105,553 reviewed decisions. There were 139 holds and one no-starter record. Of 230 runners reaching Pewter Gym, 26 beat Brock. Two reached Route 25 and one beat Surge. The [rolling windows](348163/STRATEGY.md) still contain missing assignments. The 47 badges in the previous wave did not repeat.
+
+[Crobat 358,773](348163/358700/358773.txt) beat Machamp after taking a critical Fire Blast and faced Torkoal with 12/156 HP. It moved first and hit with ThunderPunch, but Torkoal survived and used Clamp. Residual damage finished Crobat. [Stock replay](348163/358700/358773.badges.tsv): 411,956 masks, LE16 SHA-256 `a2d15f9d859a10afad32fde559626803b8f30dbb6bd08b0735122ce528c90794`.
+
+[Wailord 352,828](348163/352800/352828.txt) ran out of Rock Slide in Vermilion Gym. Weather Ball missed, Golduck's Body Slam paralyzed Wailord and a repeat hit first. The display showed no priority move or medicine. Neither loss establishes that choosing a different last move would have changed the outcome.
+
+A [paired experiment](../FOREST-CARRY.md) tested putting a higher value on remaining HP before the next forced send-out. It changed thousands of opening lines without increasing Boulder Badge totals in either evaluation. Keep the live evaluation unchanged.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

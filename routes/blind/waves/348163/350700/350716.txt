@@ -1,0 +1,55 @@
+#1 frame 9866
+Bedroom PC withdrawn; bag IDs [27]
+battle lab wins=0 map=4003 | GLIGAR L5 HP 21/21 PRESSURE effective [hp,atk,def,spe,spa,spd]=[21, 19, 9, 9, 18, 10] status=00
+vs HITMONCHAN L8 bar 48/48 public types=[1, 1] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: COTTON SPORE power=0 acc=85 type=12 prio=0 PP 40 status ability-adjusted acc=85
+3: EXPLOSION power=250 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1917 transitions=14247 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=1793,clear=542,ko=2050 2:n=1056,value=258,clear=100,ko=956 4:n=2592,value=418,clear=276,ko=2316
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10357
+battle lab wins=0 map=4003 | GLIGAR L5 HP 21/21 PRESSURE effective [hp,atk,def,spe,spa,spd]=[21, 19, 9, 9, 18, 10] status=00
+vs GLIGAR L8 bar 15/48 public types=[4, 2] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=3 tied=4 slower=41. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 3 special ability-adjusted acc=100
+2: COTTON SPORE power=0 acc=85 type=12 prio=0 PP 40 status ability-adjusted acc=85
+3: EXPLOSION power=250 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: successful Transform. Override the species speed prior with our copied stats; our empty slots can still be used against us. HP and level do not copy.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=20 transitions=6452 predictor=observed-transform reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=4245,clear=1011,ko=1581 2:n=1056,value=91,clear=86,ko=970 4:n=2592,value=5766,clear=1304,ko=1288
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10820
+level-up: DIZZY PUNCH power=70 acc=100 type=0 prio=0 contact
+1: MIST BALL power=70 acc=100 type=14 prio=0
+2: COTTON SPORE power=0 acc=85 type=12 prio=0
+3: EXPLOSION power=250 acc=100 type=0 prio=0
+4: BLAST BURN power=150 acc=90 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 15252
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild CHARMANDER L5: flee or spend medicine; HP 11/26 status=10
+item0: id=27 heal=60
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 15642
+wild CHARMANDER L5: flee or spend medicine; HP 8/26 status=10
+item0: id=27 heal=60
+legal: flee item0
+Alternative: flee
+commit	5	item0	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=26703 wins=1 status=sample: lead fainted in field or wild encounter

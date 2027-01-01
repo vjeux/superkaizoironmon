@@ -1,0 +1,258 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [19]
+battle lab wins=0 map=4003 | CASCOON L5 HP 19/19 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[19, 8, 6, 8, 12, 7] status=00
+vs NINCADA L8 bar 48/48 public types=[6, 4] BST=266
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=6 slower=41. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: HAZE power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=340 transitions=10894 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=2407,clear=1563,ko=4581
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10321
+battle lab wins=0 map=4003 | CASCOON L5 HP 19/19 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[19, 8, 6, 8, 12, 7] status=00
+vs NINCADA L8 bar 16/48 public types=[6, 4] BST=266
+Exposure: since previous prompt HP 19 -> 19, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=6 slower=41. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: HAZE power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=18 transitions=6604 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=7190,clear=3742,ko=2402
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 27002
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild LOUDRED L5: flee or spend medicine; HP 21/21 status=01
+item0: id=19 heal=999
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 36566
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CASCOON L6 EFFECT SPORE [21, 8, 7, 9, 13, 8] ["PERISH SONG", "SHEER COLD", "HAZE", "BLAZE KICK"] strength=1575
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 21/21 status 00 bag [19, 196, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37465
+Forest: VAPOREON L5; commit on capture, without checking its stats | map 1000 level 6 HP 21/21 status 00 bag [19, 196, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 525, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38251
+Forest: NINETALES L8; commit on capture, without checking its stats | map 1000 level 6 HP 21/21 status 00 bag [19, 196, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 505, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38251
+wild capture: 4 throws in budget, HP 21/21; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39080
+wild capture: 3 throws in budget, HP 21/21; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39795
+wild capture: 2 throws in budget, HP 7/21; a failed throw gives the opponent a turn.
+item0: id=19 heal=999
+item2: id=13 heal=20
+Exposure: item0: If the observed 14 HP loss repeats: failed throw or failed escape -> 0 HP; heal 999 then take a hit -> 7 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: item2: If the observed 14 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 7 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0 item2
+Alternative: ball
+commit	9	item2	Survive another observed hit before risking a throw.
+#10 frame 40477
+wild capture: 2 throws in budget, HP 21/21; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 53300
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | NINETALES L8 HP 33/33 TORRENT effective [hp,atk,def,spe,spa,spd]=[33, 17, 25, 15, 17, 16] status=00
+vs CORPHISH L9 bar 48/48 public types=[11, 11] BST=308
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=4 slower=19. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=888 transitions=25287 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13594,clear=4987,ko=149 3:n=5136,value=13926,clear=5055,ko=81 4:n=2064,value=13513,clear=1994,ko=70
+Alternative: move1
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 54116
+battle trainer wins=1 map=1000 | NINETALES L8 HP 25/33 TORRENT effective [hp,atk,def,spe,spa,spd]=[33, 17, 25, 15, 17, 16] status=00
+vs CORPHISH L9 bar 7/48 public types=[11, 11] BST=308
+Exposure: since previous prompt HP 33 -> 25, opposing bar 48 -> 7. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=4 slower=19. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=19 heal=999
+item3: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item3
+Tree: nodes=89 transitions=14347 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=4608,value=14101,clear=4503,ko=105 3:n=1536,value=13199,clear=1499,ko=37 4:n=4608,value=14112,clear=4503,ko=105 5:n=1536,value=13558,clear=1471,ko=65
+Alternative: move1
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 55148
+battle trainer wins=1 map=1000 | NINETALES L9 HP 10/36 TORRENT effective [hp,atk,def,spe,spa,spd]=[36, 19, 27, 16, 19, 18] status=00
+vs LARVITAR L9 bar 48/48 public types=[5, 4] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=6 slower=12. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+item0: bag id=19 heal=999
+item3: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0 item3
+Tree: nodes=654 transitions=24495 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=1536,value=10980,clear=1266,ko=270 3:n=4608,value=11412,clear=4182,ko=426 4:n=1536,value=10722,clear=1254,ko=282 5:n=4608,value=13117,clear=4463,ko=145
+Alternative: move3
+commit	13	item3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 55843
+battle trainer wins=1 map=1000 | NINETALES L9 HP 16/36 TORRENT effective [hp,atk,def,spe,spa,spd]=[36, 19, 27, 16, 19, 18] status=00
+vs LARVITAR L9 bar 48/48 public types=[5, 4] BST=300
+Exposure: since previous prompt HP 10 -> 16, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=6 slower=12. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+item0: bag id=19 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=461 transitions=20710 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1536,value=8448,clear=1038,ko=498 3:n=4608,value=11177,clear=4012,ko=596 4:n=1536,value=8800,clear=1034,ko=502 5:n=4608,value=12230,clear=4253,ko=355
+Alternative: move3
+commit	14	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 56717
+battle trainer wins=1 map=1000 | NINETALES L9 HP 29/36 TORRENT effective [hp,atk,def,spe,spa,spd]=[36, 19, 27, 16, 12, 18] status=00
+vs LARVITAR L9 bar 48/48 public types=[5, 4] BST=300
+Exposure: since previous prompt HP 16 -> 29, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=6 slower=12. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, -1, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=483 transitions=20368 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11244,clear=1768,ko=296 3:n=5136,value=13268,clear=5007,ko=129 4:n=5136,value=12300,clear=4607,ko=529
+Alternative: move4
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 57693
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 32/39 status 00 bag [196, 73]
+legal: press center
+Alternative: press
+commit	16	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#17 frame 65690
+battle trainer wins=2 map=1000 | NINETALES L10 HP 39/39 TORRENT effective [hp,atk,def,spe,spa,spd]=[39, 20, 30, 18, 20, 19] status=00
+vs RATICATE L11 bar 48/48 public types=[0, 0] BST=413
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=2688 transitions=36480 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13326,clear=4694,ko=442 3:n=2064,value=12854,clear=1836,ko=228 4:n=5136,value=13803,clear=4820,ko=316
+Alternative: move1
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 65928
+battle trainer wins=2 map=1000 | NINETALES L10 HP 39/39 TORRENT effective [hp,atk,def,spe,spa,spd]=[39, 20, 30, 18, 20, 19] status=01
+vs RATICATE L11 bar 48/48 public types=[0, 0] BST=413
+Exposure: since previous prompt HP 39 -> 39, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=16037 transitions=61656 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11108,clear=3893,ko=826 3:n=2064,value=10919,clear=1548,ko=360 4:n=5136,value=11200,clear=3918,ko=801
+Alternative: move1
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 66151
+battle trainer wins=2 map=1000 | NINETALES L10 HP 39/39 TORRENT effective [hp,atk,def,spe,spa,spd]=[39, 20, 30, 18, 20, 19] status=01
+vs RATICATE L11 bar 48/48 public types=[0, 0] BST=413
+Exposure: since previous prompt HP 39 -> 39, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=15423 transitions=62834 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11622,clear=4041,ko=645 3:n=2064,value=11496,clear=1616,ko=279 4:n=5136,value=11713,clear=4066,ko=620
+Alternative: move1
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 67463
+battle trainer wins=2 map=1000 | NINETALES L11 HP 33/42 TORRENT effective [hp,atk,def,spe,spa,spd]=[42, 23, 33, 19, 22, 21] status=00
+vs CRAWDAUNT L11 bar 48/48 public types=[11, 17] BST=468
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1475 transitions=29716 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11959,clear=1843,ko=221 3:n=5136,value=12176,clear=4615,ko=521 4:n=5136,value=12609,clear=4735,ko=401
+Alternative: move3
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 68155
+battle trainer wins=2 map=1000 | NINETALES L11 HP 6/42 TORRENT effective [hp,atk,def,spe,spa,spd]=[42, 23, 33, 19, 22, 21] status=08
+vs CRAWDAUNT L11 bar 22/48 public types=[11, 17] BST=468
+Exposure: since previous prompt HP 33 -> 6, opposing bar 48 -> 22. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 28 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=8 transitions=13408 predictor=smart-partial reply-window-loss=Some(22) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=-488,clear=188,ko=4948 3:n=2064,value=-1000,clear=0,ko=2064 4:n=5136,value=3097,clear=1505,ko=3631
+Alternative: move1
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 69658
+battle trainer wins=2 map=1000 | NINETALES L13 HP 2/48 TORRENT effective [hp,atk,def,spe,spa,spd]=[48, 26, 37, 22, 25, 24] status=08
+vs SKARMORY L11 bar 48/48 public types=[8, 2] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 27 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1 transitions=12336 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=-1000,clear=0,ko=5136 3:n=2064,value=-1000,clear=0,ko=2064 4:n=5136,value=-1000,clear=0,ko=5136
+Alternative: move1
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=69763 wins=2 status=done: lead fainted

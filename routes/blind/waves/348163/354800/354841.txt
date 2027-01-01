@@ -1,0 +1,458 @@
+#1 frame 9789
+Bedroom PC withdrawn; bag IDs [83]
+battle lab wins=0 map=4003 | NOSEPASS L5 HP 23/23 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[23, 14, 12, 11, 8, 11] status=00
+vs OMANYTE L8 bar 48/48 public types=[5, 11] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=3 slower=35. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1621 transitions=15767 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3512,clear=260,ko=508 2:n=2304,value=4018,clear=867,ko=1437 3:n=2304,value=6612,clear=1311,ko=993 4:n=768,value=3564,clear=263,ko=505
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10300
+battle lab wins=0 map=4003 | NOSEPASS L5 HP 23/23 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[23, 14, 12, 11, 8, 11] status=00
+vs OMANYTE L8 bar 13/48 public types=[5, 11] BST=355
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=3 slower=35. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=237 transitions=10028 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=7604,clear=1480,ko=824 2:n=768,value=7182,clear=469,ko=299 3:n=2304,value=11580,clear=2155,ko=149 4:n=768,value=7143,clear=467,ko=301
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10988
+level-up: TEETER DANCE power=0 acc=100 type=0 prio=0
+1: BIND power=15 acc=75 type=0 prio=0 contact
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 16771
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MAGNEMITE L5: flee or spend medicine; HP 26/28 status=00
+item1: id=20 heal=999
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 24488
+wild FEAROW L5: flee or spend medicine; HP 26/28 status=00
+item1: id=20 heal=999
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 26036
+wild FEAROW L5: flee or spend medicine; HP 26/28 status=00
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 26890
+wild MAGNEMITE L5: flee or spend medicine; HP 26/28 status=00
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 27158
+wild MAGNEMITE L5: flee or spend medicine; HP 25/28 status=00
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 36675
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: NOSEPASS L7 SHED SKIN [28, 18, 14, 14, 9, 13] ["BIND", "TAKE DOWN", "NEEDLE ARM", "FLAME WHEEL"] strength=9828
+Checkpoint: crossing-v1 estimated scout minus keep value +0.023650; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 28/28 status 00 bag [83, 20, 13]
+legal: keep scout
+Alternative: keep
+commit	9	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#10 frame 37580
+Forest: VENONAT L5; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [83, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 5, public BST 305, encounter 1. Compare potential to capture exposure without seeing stats.
+#11 frame 38336
+Forest: ARIADOS L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [83, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 6, public BST 390, encounter 2. Compare potential to capture exposure without seeing stats.
+#12 frame 39115
+Forest: CYNDAQUIL L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [83, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 8, public BST 309, encounter 3. Compare potential to capture exposure without seeing stats.
+#13 frame 39909
+Forest: CYNDAQUIL L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [83, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 8, public BST 309, encounter 4. Compare potential to capture exposure without seeing stats.
+#14 frame 40993
+Forest: CYNDAQUIL L5; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [83, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 5, public BST 309, encounter 5. Compare potential to capture exposure without seeing stats.
+#15 frame 41694
+Forest: ARIADOS L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [83, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 6, public BST 390, encounter 6. Compare potential to capture exposure without seeing stats.
+#16 frame 42509
+Forest: CYNDAQUIL L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [83, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	16	pass	Forest candidate: level 8, public BST 309, encounter 7. Compare potential to capture exposure without seeing stats.
+#17 frame 43289
+Forest: VENONAT L5; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [83, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	17	pass	Forest candidate: level 5, public BST 305, encounter 8. Compare potential to capture exposure without seeing stats.
+#18 frame 43892
+Forest: CYNDAQUIL L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [83, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	18	pass	Forest candidate: level 6, public BST 309, encounter 9. Compare potential to capture exposure without seeing stats.
+#19 frame 44586
+Forest: CYNDAQUIL L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [83, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	19	pass	Forest candidate: level 6, public BST 309, encounter 10. Compare potential to capture exposure without seeing stats.
+#20 frame 45172
+Forest: VENONAT L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [83, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	20	pass	Forest candidate: level 6, public BST 305, encounter 11. Compare potential to capture exposure without seeing stats.
+#21 frame 45874
+Forest: ARIADOS L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [83, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	21	pass	Forest candidate: level 6, public BST 390, encounter 12. Compare potential to capture exposure without seeing stats.
+#22 frame 46654
+Forest: CHANSEY L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [83, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	22	pass	Forest candidate: level 8, public BST 450, encounter 13. Compare potential to capture exposure without seeing stats.
+#23 frame 47113
+wild CHANSEY L8: flee or spend medicine; HP 22/28 status=00
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	23	flee	Avoid exposure and preserve medicine on a wild encounter.
+#24 frame 47128
+wild capture: 11 throws in budget, HP 22/28; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	24	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#25 frame 48211
+wild NOSEPASS L8: flee or spend medicine; HP 21/28 status=00
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	25	flee	Avoid exposure and preserve medicine on a wild encounter.
+#26 frame 48229
+wild capture: 10 throws in budget, HP 21/28; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	26	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#27 frame 49146
+wild NOSEPASS L8: flee or spend medicine; HP 19/28 status=00
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	27	flee	Avoid exposure and preserve medicine on a wild encounter.
+#28 frame 49165
+wild capture: 9 throws in budget, HP 19/28; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	28	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#29 frame 50010
+wild NOSEPASS L8: flee or spend medicine; HP 13/28 status=00
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	29	flee	Avoid exposure and preserve medicine on a wild encounter.
+#30 frame 50160
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 13/28 status 00 bag [83, 20, 13]
+legal: press center
+Alternative: press
+commit	30	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#31 frame 57802
+battle trainer wins=1 map=1000 | NOSEPASS L7 HP 28/28 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[28, 18, 14, 14, 9, 13] status=00
+vs PLUSLE L9 bar 48/48 public types=[13, 13] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=16788 transitions=52419 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=3534,clear=441,ko=1042 2:n=4608,value=4255,clear=1563,ko=2942 3:n=1536,value=3907,clear=484,ko=1016 4:n=4608,value=4021,clear=1497,ko=3022
+Alternative: move4
+commit	31	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 58233
+battle trainer wins=1 map=1000 | NOSEPASS L7 HP 26/28 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[28, 18, 14, 14, 9, 13] status=00
+vs PLUSLE L9 bar 35/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 28 -> 26, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 19 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=20 heal=999
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=8866 transitions=49513 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=7323,clear=473,ko=390 2:n=4320,value=7843,clear=2512,ko=1808 3:n=2256,value=7652,clear=1281,ko=973 4:n=4320,value=7524,clear=2414,ko=1904 5:n=864,value=6767,clear=450,ko=414
+Alternative: move4
+commit	32	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 58513
+battle trainer wins=1 map=1000 | NOSEPASS L7 HP 26/28 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[28, 18, 14, 3, 9, 13] status=40
+vs PLUSLE L9 bar 35/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 26 -> 26, opposing bar 35 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=20 heal=999
+item2: bag id=13 heal=20
+item3: bag id=18 heal=0
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item2 item3
+Tree: nodes=12957 transitions=52910 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=Some(3) weather=None 1:n=4176,value=5810,clear=1879,ko=2271 2:n=2112,value=5840,clear=949,ko=1136 3:n=720,value=5437,clear=302,ko=402 4:n=720,value=5437,clear=302,ko=402 5:n=720,value=5119,clear=297,ko=421 6:n=4176,value=6796,clear=2153,ko=2021
+Alternative: move1
+commit	33	item3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 59281
+battle trainer wins=1 map=1000 | NOSEPASS L7 HP 15/28 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[28, 18, 14, 14, 9, 13] status=00
+vs PLUSLE L9 bar 35/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 26 -> 15, opposing bar 35 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=20 heal=999
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=7059 transitions=44985 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=2600,clear=212,ko=650 2:n=4320,value=3757,clear=1392,ko=2928 3:n=2256,value=3258,clear=657,ko=1599 4:n=864,value=2185,clear=189,ko=674 5:n=4320,value=4177,clear=1521,ko=2799
+Alternative: move2
+commit	34	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 59996
+battle trainer wins=1 map=1000 | NOSEPASS L7 HP 28/28 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[28, 18, 14, 3, 9, 13] status=40
+vs PLUSLE L9 bar 35/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 15 -> 28, opposing bar 35 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=8810 transitions=42665 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=1091,clear=215,ko=1318 2:n=4608,value=1879,clear=885,ko=3719 3:n=4608,value=1199,clear=675,ko=3925 4:n=1536,value=1378,clear=245,ko=1290
+Alternative: move3
+commit	35	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 60222
+battle trainer wins=1 map=1000 | NOSEPASS L7 HP 28/28 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[28, 18, 14, 3, 9, 13] status=40
+vs PLUSLE L9 bar 35/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 28 -> 28, opposing bar 35 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=11757 transitions=53702 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=3203,clear=430,ko=1099 2:n=4608,value=4507,clear=1688,ko=2911 3:n=4608,value=3328,clear=1327,ko=3265 4:n=1536,value=3558,clear=467,ko=1065
+Alternative: move3
+commit	36	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 60699
+battle trainer wins=1 map=1000 | NOSEPASS L7 HP 15/28 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[28, 18, 14, 14, 9, 13] status=00
+vs PLUSLE L9 bar 22/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 28 -> 15, opposing bar 35 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 17 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=2871 transitions=43447 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=8892,clear=580,ko=284 2:n=4320,value=10032,clear=3218,ko=1102 3:n=2256,value=9111,clear=1541,ko=715 4:n=864,value=9140,clear=591,ko=273 5:n=4320,value=10455,clear=3298,ko=1022
+Alternative: move2
+commit	37	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 61430
+battle trainer wins=1 map=1000 | NOSEPASS L7 HP 28/28 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[28, 18, 14, 14, 9, 13] status=00
+vs PLUSLE L9 bar 48/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 15 -> 28, opposing bar 22 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 17 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=13064 transitions=64167 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=6404,clear=757,ko=774 2:n=4608,value=7018,clear=2449,ko=2153 3:n=4608,value=6789,clear=2383,ko=2220 4:n=1536,value=7053,clear=821,ko=712
+Alternative: move3
+commit	38	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 61726
+battle trainer wins=1 map=1000 | NOSEPASS L7 HP 26/28 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[28, 18, 14, 14, 9, 13] status=00
+vs PLUSLE L9 bar 36/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 28 -> 26, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 16 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=8483 transitions=56528 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=true reflect=false heal=None cure=None weather=None 1:n=1536,value=10793,clear=1189,ko=347 2:n=1536,value=11389,clear=1242,ko=293 3:n=4608,value=11235,clear=3680,ko=928 4:n=4608,value=11235,clear=3680,ko=928
+Alternative: move4
+commit	39	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 62008
+battle trainer wins=1 map=1000 | NOSEPASS L7 HP 26/28 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[28, 18, 14, 14, 9, 13] status=00
+vs PLUSLE L9 bar 32/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 26 -> 26, opposing bar 36 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 16 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5786 transitions=51414 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=true reflect=false heal=None cure=None weather=None 1:n=1536,value=11583,clear=1260,ko=275 2:n=4608,value=12265,clear=3968,ko=639 3:n=1536,value=11964,clear=1297,ko=239 4:n=4608,value=11904,clear=3865,ko=743
+Alternative: move4
+commit	40	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 62513
+battle trainer wins=1 map=1000 | NOSEPASS L7 HP 24/28 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[28, 18, 14, 14, 9, 13] status=00
+vs PLUSLE L9 bar 19/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 26 -> 24, opposing bar 32 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 15 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1449 transitions=37015 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11707,clear=1279,ko=257 2:n=4608,value=12753,clear=4123,ko=485 3:n=1536,value=12156,clear=1322,ko=214 4:n=4608,value=12379,clear=4020,ko=588
+Alternative: move4
+commit	41	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 62941
+battle trainer wins=1 map=1000 | NOSEPASS L7 HP 22/28 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[28, 18, 14, 14, 9, 13] status=00
+vs PLUSLE L9 bar 7/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 24 -> 22, opposing bar 19 -> 7. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 14 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=263 transitions=22388 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13650,clear=1457,ko=79 2:n=4608,value=14397,clear=4539,ko=69 3:n=1536,value=13852,clear=1474,ko=62 4:n=4608,value=14013,clear=4454,ko=154
+Alternative: move4
+commit	42	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 63991
+battle trainer wins=1 map=1000 | NOSEPASS L9 HP 26/33 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[33, 22, 16, 16, 11, 15] status=00
+vs EXEGGCUTE L9 bar 48/48 public types=[12, 14] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 13 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3742 transitions=35299 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=7746,clear=888,ko=648 2:n=4608,value=8811,clear=2996,ko=1612 3:n=1536,value=7769,clear=892,ko=644 4:n=4608,value=9434,clear=3169,ko=1439
+Alternative: move2
+commit	43	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 64333
+battle trainer wins=1 map=1000 | NOSEPASS L9 HP 9/33 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[33, 22, 16, 16, 11, 15] status=00
+vs EXEGGCUTE L9 bar 30/48 public types=[12, 14] BST=325
+Exposure: since previous prompt HP 26 -> 9, opposing bar 48 -> 30. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 13 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 24 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=37 transitions=13887 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-953,clear=5,ko=1531 2:n=4608,value=1885,clear=926,ko=3682 3:n=4608,value=121,clear=360,ko=4248 4:n=1536,value=65,clear=111,ko=1425
+Alternative: move3
+commit	44	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 65321
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 9/36 status 00 bag [83, 64]
+legal: press center
+Alternative: press
+commit	45	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#46 frame 73307
+battle trainer wins=2 map=1000 | NOSEPASS L10 HP 36/36 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[36, 24, 18, 18, 12, 17] status=00
+vs PERSIAN L11 bar 48/48 public types=[0, 0] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=12528 transitions=48033 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=5887,clear=701,ko=832 2:n=4608,value=6684,clear=2336,ko=2257 3:n=4608,value=6460,clear=2269,ko=2325 4:n=1536,value=6068,clear=718,ko=818
+Alternative: move3
+commit	46	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 73638
+battle trainer wins=2 map=1000 | NOSEPASS L10 HP 23/36 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[36, 24, 18, 18, 12, 17] status=00
+vs PERSIAN L11 bar 48/48 public types=[0, 0] BST=440
+Exposure: since previous prompt HP 36 -> 23, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 19 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=4323 transitions=32391 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=160,clear=121,ko=1415 2:n=4608,value=403,clear=439,ko=4169 3:n=4608,value=309,clear=409,ko=4199 4:n=1536,value=302,clear=136,ko=1400
+Alternative: move3
+commit	47	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#48 frame 74045
+battle trainer wins=2 map=1000 | NOSEPASS L10 HP 5/36 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[36, 24, 18, 18, 12, 17] status=00
+vs PERSIAN L11 bar 37/48 public types=[0, 0] BST=440
+Exposure: since previous prompt HP 23 -> 5, opposing bar 48 -> 37. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=49 transitions=12620 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-1000,clear=0,ko=1536 2:n=4608,value=-1000,clear=0,ko=4608 3:n=4608,value=-1000,clear=0,ko=4608 4:n=1536,value=-1000,clear=0,ko=1536
+Alternative: move3
+commit	48	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=74155 wins=2 status=done: lead fainted

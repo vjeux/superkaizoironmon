@@ -1,0 +1,101 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [84]
+battle lab wins=0 map=4003 | LUDICOLO L5 HP 24/24 TRUANT effective [hp,atk,def,spe,spa,spd]=[24, 16, 14, 12, 10, 13] status=00
+vs TRAPINCH L8 bar 48/48 public types=[4, 4] BST=290
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+2: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: IRON DEFENSE power=0 acc=0 type=8 prio=0 PP 15 status ability-adjusted acc=100
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4195 transitions=21084 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=5184,clear=1071,ko=1233 2:n=768,value=4625,clear=325,ko=442 3:n=768,value=4917,clear=343,ko=425 4:n=2304,value=5898,clear=1192,ko=1112
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10339
+battle lab wins=0 map=4003 | LUDICOLO L5 HP 24/24 TRUANT effective [hp,atk,def,spe,spa,spd]=[24, 16, 14, 12, 10, 13] status=00
+vs TRAPINCH L8 bar 18/48 public types=[4, 4] BST=290
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+2: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: IRON DEFENSE power=0 acc=0 type=8 prio=0 PP 15 status ability-adjusted acc=100
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=343 transitions=10788 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=9447,clear=599,ko=169 2:n=2304,value=11756,clear=2195,ko=109 3:n=768,value=10333,clear=650,ko=118 4:n=2304,value=12025,clear=2232,ko=72
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36365
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LUDICOLO L7 TRUANT [30, 20, 18, 16, 12, 16] ["FLAMETHROWER", "AGILITY", "IRON DEFENSE", "HYPER BEAM"] strength=12544
+Checkpoint: crossing-v1 estimated scout minus keep value -0.033736; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [84, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 38457
+wild SLAKING L8: flee or spend medicine; HP 13/30 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 39792
+battle trainer wins=1 map=1000 | LUDICOLO L7 HP 13/30 TRUANT effective [hp,atk,def,spe,spa,spd]=[30, 20, 18, 16, 12, 16] status=00
+vs SALAMENCE L9 bar 48/48 public types=[16, 2] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+2: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: IRON DEFENSE power=0 acc=0 type=8 prio=0 PP 15 status ability-adjusted acc=100
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=11945 transitions=44882 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=820,clear=144,ko=1221 2:n=1536,value=682,clear=131,ko=1240 3:n=4608,value=1445,clear=607,ko=3382 4:n=4608,value=1169,clear=599,ko=3602
+Alternative: move4
+commit	5	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40149
+battle trainer wins=1 map=1000 | LUDICOLO L7 HP 13/30 TRUANT effective [hp,atk,def,spe,spa,spd]=[30, 20, 36, 16, 12, 16] status=00
+vs SALAMENCE L9 bar 48/48 public types=[16, 2] BST=600
+Exposure: since previous prompt HP 13 -> 13, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+2: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: IRON DEFENSE power=0 acc=0 type=8 prio=0 PP 14 status ability-adjusted acc=100
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=17592 transitions=65421 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=3764,clear=407,ko=778 2:n=1536,value=3553,clear=363,ko=797 3:n=4608,value=3951,clear=1211,ko=2175 4:n=4608,value=4169,clear=1425,ko=2288
+Alternative: move3
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40369
+battle trainer wins=1 map=1000 | LUDICOLO L7 HP 13/30 TRUANT effective [hp,atk,def,spe,spa,spd]=[30, 20, 36, 16, 12, 16] status=00
+vs SALAMENCE L9 bar 48/48 public types=[16, 2] BST=600
+Exposure: since previous prompt HP 13 -> 13, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+2: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: IRON DEFENSE power=0 acc=0 type=8 prio=0 PP 14 status ability-adjusted acc=100
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=17592 transitions=65421 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=3764,clear=407,ko=778 2:n=1536,value=3553,clear=363,ko=797 3:n=4608,value=3951,clear=1211,ko=2175 4:n=4608,value=4169,clear=1425,ko=2288
+Alternative: move3
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40725 wins=1 status=t47,45: lead fainted

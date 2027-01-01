@@ -1,0 +1,108 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [181]
+battle lab wins=0 map=4003 | BULBASAUR L5 HP 22/22 PRESSURE effective [hp,atk,def,spe,spa,spd]=[22, 6, 12, 13, 8, 8] status=00
+vs GLOOM L8 bar 48/48 public types=[12, 3] BST=395
+Tempo prior (equal priority, 48 hypothetical spreads): faster=15 tied=4 slower=29. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+3: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+4: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=298 transitions=9537 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=6100,clear=407,ko=361 2:n=768,value=6030,clear=403,ko=365 3:n=2304,value=7117,clear=1396,ko=908 4:n=2304,value=10458,clear=1963,ko=341
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10560
+level-up: SKY ATTACK power=140 acc=90 type=2 prio=0
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0
+2: AEROBLAST power=100 acc=95 type=2 prio=0
+3: THUNDER power=120 acc=70 type=13 prio=0
+4: DRAGON RAGE power=1 acc=100 type=16 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 35861
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BULBASAUR L8 PRESSURE [30, 7, 17, 19, 11, 11] ["PSYCHO BOOST", "AEROBLAST", "THUNDER", "DRAGON RAGE"] strength=9196
+Checkpoint: crossing-v1 estimated scout minus keep value +0.052758; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 30/30 status 00 bag [181, 193, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36832
+Forest: PHANPY L6; commit on capture, without checking its stats | map 1000 level 8 HP 30/30 status 00 bag [181, 193, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 330, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37672
+Forest: PHANPY L6; commit on capture, without checking its stats | map 1000 level 8 HP 30/30 status 00 bag [181, 193, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 330, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38461
+Forest: STARMIE L8; commit on capture, without checking its stats | map 1000 level 8 HP 30/30 status 00 bag [181, 193, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 520, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 38461
+wild capture: 4 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39298
+wild capture: 3 throws in budget, HP 21/30; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 9 HP loss repeats: failed throw or failed escape -> 12 HP; heal 20 then take a hit -> 21 HP; heal then two hits -> 12 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 52029
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | STARMIE L8 HP 30/30 HUSTLE effective [hp,atk,def,spe,spa,spd]=[30, 24, 12, 15, 29, 20] status=00
+vs NIDORAN♂ L9 bar 48/48 public types=[3, 3] BST=273
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=7 slower=11. Not observed enemy speed.
+1: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=80
+2: COTTON SPORE power=0 acc=85 type=12 prio=0 PP 40 status ability-adjusted acc=85
+3: BUBBLE power=20 acc=100 type=11 prio=0 PP 30 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2055 transitions=32873 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13590,clear=4261,ko=347 2:n=1536,value=12952,clear=1362,ko=174 3:n=1536,value=13351,clear=1395,ko=141 4:n=4608,value=14072,clear=4369,ko=239
+Alternative: move1
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52770
+battle trainer wins=1 map=1000 | STARMIE L8 HP 17/30 HUSTLE effective [hp,atk,def,spe,spa,spd]=[30, 24, 12, 15, 29, 20] status=00
+vs ROSELIA L9 bar 48/48 public types=[12, 3] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=4 slower=26. Not observed enemy speed.
+1: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=80
+2: COTTON SPORE power=0 acc=85 type=12 prio=0 PP 40 status ability-adjusted acc=85
+3: BUBBLE power=20 acc=100 type=11 prio=0 PP 30 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=12069 transitions=46285 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=4226,clear=1590,ko=2899 2:n=1536,value=3470,clear=448,ko=1032 3:n=1536,value=4001,clear=511,ko=995 4:n=4608,value=4467,clear=1691,ko=2866
+Alternative: move1
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53091
+battle trainer wins=1 map=1000 | STARMIE L8 HP 17/30 HUSTLE effective [hp,atk,def,spe,spa,spd]=[30, 24, 12, 15, 29, 20] status=00
+vs ROSELIA L9 bar 42/48 public types=[12, 3] BST=400
+Exposure: since previous prompt HP 17 -> 17, opposing bar 48 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=4 slower=26. Not observed enemy speed.
+1: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=80
+2: COTTON SPORE power=0 acc=85 type=12 prio=0 PP 40 status ability-adjusted acc=85
+3: BUBBLE power=20 acc=100 type=11 prio=0 PP 30 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=13033 transitions=47443 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=4312,clear=1616,ko=2883 2:n=1536,value=3677,clear=469,ko=1015 3:n=1536,value=3742,clear=478,ko=1012 4:n=4608,value=3832,clear=1461,ko=3018
+Alternative: move4
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=53230 wins=1 status=t47,45: lead fainted

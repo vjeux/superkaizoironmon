@@ -1,0 +1,48 @@
+#1 frame 9920
+Bedroom PC withdrawn; bag IDs [45]
+battle lab wins=0 map=4003 | KAKUNA L5 HP 18/18 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[18, 11, 9, 8, 8, 9] status=00
+vs TYROGUE L8 bar 48/48 public types=[1, 1] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=6 slower=40. Not observed enemy speed.
+1: MIRROR COAT power=1 acc=100 type=14 prio=-5 PP 20 special ability-adjusted acc=100
+2: SCRATCH power=40 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1612 transitions=14405 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2304,value=2633,clear=626,ko=1678 2:n=768,value=977,clear=114,ko=654 3:n=768,value=1379,clear=137,ko=631 4:n=2304,value=2742,clear=645,ko=1659
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10647
+battle lab wins=0 map=4003 | KAKUNA L5 HP 9/18 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[18, 11, 9, 8, 8, 9] status=00
+vs TYROGUE L8 bar 18/48 public types=[1, 1] BST=210
+Exposure: since previous prompt HP 18 -> 9, opposing bar 48 -> 18. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=6 slower=40. Not observed enemy speed.
+1: MIRROR COAT power=1 acc=100 type=14 prio=-5 PP 20 special ability-adjusted acc=100
+2: SCRATCH power=40 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=38 transitions=9164 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=768,value=398,clear=80,ko=688 2:n=768,value=117,clear=64,ko=704 3:n=2304,value=1267,clear=389,ko=1915 4:n=2304,value=10750,clear=2013,ko=291
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11495
+level-up: SECRET POWER power=70 acc=100 type=0 prio=0
+1: MIRROR COAT power=1 acc=100 type=14 prio=-5
+2: SCRATCH power=40 acc=100 type=0 prio=0 contact
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact
+4: AERIAL ACE power=60 acc=0 type=2 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27743
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild ARBOK L5: flee or spend medicine; HP 17/21 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=28156 wins=1 status=n: lead fainted in field or wild encounter
