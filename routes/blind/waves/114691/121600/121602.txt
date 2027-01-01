@@ -1,0 +1,77 @@
+#1 frame 9760
+Bedroom PC withdrawn; bag IDs [79]
+battle lab wins=0 map=4003 | HITMONCHAN L5 HP 21/21 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[21, 20, 8, 13, 16, 9] status=00
+vs SEEL L8 bar 48/48 public types=[11, 11] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=5 slower=23. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 10 special ability-adjusted acc=85
+2: SAND TOMB power=15 acc=70 type=4 prio=0 PP 15 physical ability-adjusted acc=70
+3: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 5 physical ability-adjusted acc=75
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=75
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2453 transitions=14166 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=750,clear=101,ko=667 2:n=768,value=750,clear=101,ko=667 3:n=2304,value=2429,clear=591,ko=1713 4:n=2304,value=1018,clear=349,ko=1955
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10209
+battle lab wins=0 map=4003 | HITMONCHAN L5 HP 21/21 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[21, 20, 8, 13, 16, 9] status=00
+vs SEEL L8 bar 10/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=5 slower=23. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 10 special ability-adjusted acc=85
+2: SAND TOMB power=15 acc=70 type=4 prio=0 PP 15 physical ability-adjusted acc=70
+3: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 4 physical ability-adjusted acc=75
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=75
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=275 transitions=8580 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=8318,clear=534,ko=234 2:n=768,value=7754,clear=502,ko=266 3:n=2304,value=11319,clear=2112,ko=192 4:n=2304,value=11141,clear=2082,ko=222
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10859
+level-up: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact
+2: SAND TOMB power=15 acc=70 type=4 prio=0
+3: MEGA KICK power=120 acc=75 type=0 prio=0 contact
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36487
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HITMONCHAN L7 MAGMA ARMOR [25, 26, 10, 15, 20, 11] ["ANCIENTPOWER", "SAND TOMB", "MEGA KICK", "IRON TAIL"] strength=15750
+Checkpoint: crossing-v1 estimated scout minus keep value +0.000780; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 25/25 status 00 bag [79, 16, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37421
+Forest: SLOWBRO L8; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [79, 16, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 490, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37421
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38334
+wild capture: 3 throws in budget, HP 16/25; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 9 HP loss repeats: failed throw or failed escape -> 7 HP; heal 20 then take a hit -> 16 HP; heal then two hits -> 7 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39113
+wild capture: 2 throws in budget, HP 4/25; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 12 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 12 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	8	item2	Survive another observed hit before risking a throw.
+#9 frame 39887
+wild capture: 2 throws in budget, HP 14/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=40644 wins=1 status=lead fainted during capture

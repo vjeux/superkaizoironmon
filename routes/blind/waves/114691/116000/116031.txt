@@ -1,0 +1,299 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [71]
+battle lab wins=0 map=4003 | PONYTA L5 HP 24/24 LIMBER effective [hp,atk,def,spe,spa,spd]=[24, 12, 8, 15, 14, 9] status=00
+vs HOOTHOOT L8 bar 48/48 public types=[0, 2] BST=262
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1817 transitions=14874 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=6338,clear=1424,ko=1168 3:n=1056,value=5361,clear=503,ko=553 4:n=2592,value=8199,clear=1781,ko=811
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10469
+battle lab wins=0 map=4003 | PONYTA L5 HP 8/24 LIMBER effective [hp,atk,def,spe,spa,spd]=[24, 12, 5, 15, 7, 9] status=00
+vs HOOTHOOT L8 bar 11/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 24 -> 8, opposing bar 48 -> 11. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, -1, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=36 transitions=6686 predictor=pressure reply-window-loss=Some(16) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=4428,clear=1047,ko=1545 3:n=1056,value=2038,clear=239,ko=817 4:n=2592,value=11058,clear=2324,ko=268
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 35516
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PONYTA L6 LIMBER [26, 14, 8, 17, 16, 9] ["FURY ATTACK", "PSYCH UP", "MEGAHORN", "OVERHEAT"] strength=13056
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 26/26 status 00 bag [71, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36427
+Forest: VIBRAVA L6; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [71, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 340, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37139
+Forest: PRIMEAPE L8; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [71, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 8, public BST 455, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 37910
+Forest: VIBRAVA L8; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [71, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 340, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 38688
+Forest: FLAREON L8; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [71, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 525, encounter 4. Compare potential to capture exposure without seeing stats.
+#8 frame 38688
+wild capture: 4 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39837
+wild capture: 3 throws in budget, HP 3/26; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 23 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 0 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	9	flee	Break off a catch when another observed hit would knock out the lead.
+#10 frame 39837
+wild FLAREON L8: flee or spend medicine; HP 3/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	10	item1	Treat urgent damage or status in battle before attempting another escape.
+#11 frame 40796
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 20/26 status 00 bag [71]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 49108
+battle trainer wins=1 map=1000 | PONYTA L6 HP 26/26 LIMBER effective [hp,atk,def,spe,spa,spd]=[26, 14, 8, 17, 16, 9] status=00
+vs EEVEE L9 bar 48/48 public types=[0, 0] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=6 slower=12. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3776 transitions=30653 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=6608,clear=1041,ko=1022 3:n=5136,value=7075,clear=2744,ko=2392 4:n=5136,value=7430,clear=2868,ko=2267
+Alternative: move3
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 49729
+battle trainer wins=1 map=1000 | PONYTA L6 HP 9/26 LIMBER effective [hp,atk,def,spe,spa,spd]=[26, 14, 8, 17, 8, 9] status=00
+vs EEVEE L9 bar 21/48 public types=[0, 0] BST=325
+Exposure: since previous prompt HP 26 -> 9, opposing bar 48 -> 21. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=6 slower=12. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=57 transitions=13368 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10,clear=145,ko=1919 3:n=5136,value=2117,clear=1095,ko=4041 4:n=5136,value=1964,clear=1078,ko=4058
+Alternative: move4
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 50721
+battle trainer wins=1 map=1000 | PONYTA L8 HP 15/32 LIMBER effective [hp,atk,def,spe,spa,spd]=[32, 16, 9, 21, 10, 11] status=00
+vs WIGGLYTUFF L9 bar 48/48 public types=[0, 0] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2997 transitions=25074 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=2114,clear=459,ko=1603 3:n=5136,value=2747,clear=1366,ko=3768 4:n=5136,value=2679,clear=1354,ko=3780
+Alternative: move4
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 51131
+battle trainer wins=1 map=1000 | PONYTA L8 HP 15/32 LIMBER effective [hp,atk,def,spe,spa,spd]=[32, 16, 9, 21, 10, 11] status=00
+vs WIGGLYTUFF L9 bar 48/48 public types=[0, 0] BST=425
+Exposure: since previous prompt HP 15 -> 15, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3713 transitions=28367 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=2455,clear=508,ko=1556 3:n=5136,value=2765,clear=1367,ko=3769 4:n=5136,value=2712,clear=1373,ko=3763
+Alternative: move4
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 51462
+battle trainer wins=1 map=1000 | PONYTA L8 HP 8/32 LIMBER effective [hp,atk,def,spe,spa,spd]=[32, 16, 9, 21, 10, 11] status=00
+vs WIGGLYTUFF L9 bar 22/48 public types=[0, 0] BST=425
+Exposure: since previous prompt HP 15 -> 8, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 7 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=133 transitions=15383 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=2030,clear=444,ko=1620 3:n=5136,value=4238,clear=1877,ko=3259 4:n=5136,value=2437,clear=1281,ko=3855
+Alternative: move4
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 52116
+level-up: PECK power=35 acc=100 type=2 prio=0 contact
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact
+2: PSYCH UP power=0 acc=0 type=0 prio=0
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	17	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#18 frame 53239
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 8/38 status 00 bag [71, 200, 64]
+legal: press center
+Alternative: press
+commit	18	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#19 frame 61297
+battle trainer wins=2 map=1000 | PONYTA L10 HP 38/38 LIMBER effective [hp,atk,def,spe,spa,spd]=[38, 19, 11, 26, 24, 13] status=00
+vs NINCADA L11 bar 48/48 public types=[6, 4] BST=266
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=552 transitions=20609 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1536,value=13543,clear=1431,ko=105 2:n=1536,value=13594,clear=1435,ko=101 3:n=4608,value=13647,clear=4309,ko=299 4:n=4608,value=14769,clear=4564,ko=44
+Alternative: move3
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 62202
+battle trainer wins=2 map=1000 | PONYTA L10 HP 38/38 LIMBER effective [hp,atk,def,spe,spa,spd]=[38, 19, 11, 26, 12, 13] status=00
+vs CLAYDOL L11 bar 48/48 public types=[4, 14] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4088 transitions=30332 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1536,value=9761,clear=1056,ko=480 2:n=1536,value=9749,clear=1060,ko=476 3:n=4608,value=11777,clear=3728,ko=876 4:n=4608,value=10946,clear=3587,ko=1020
+Alternative: move4
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 62716
+battle trainer wins=2 map=1000 | PONYTA L10 HP 38/38 LIMBER effective [hp,atk,def,spe,spa,spd]=[38, 19, 11, 26, 12, 13] status=00
+vs CLAYDOL L11 bar 22/48 public types=[4, 14] BST=500
+Exposure: since previous prompt HP 38 -> 38, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=597 transitions=18916 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1536,value=11577,clear=1243,ko=293 2:n=1536,value=11831,clear=1259,ko=277 3:n=4608,value=14088,clear=4277,ko=331 4:n=4608,value=12820,clear=4074,ko=534
+Alternative: move4
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 64198
+battle trainer wins=2 map=1000 | PONYTA L12 HP 44/44 LIMBER effective [hp,atk,def,spe,spa,spd]=[44, 15, 12, 30, 14, 14] status=00
+vs GRAVELER L11 bar 48/48 public types=[5, 4] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [-1, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=11608 transitions=46744 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1536,value=10240,clear=1143,ko=376 2:n=1536,value=9889,clear=1106,ko=409 3:n=4608,value=11225,clear=3708,ko=862 4:n=4608,value=11180,clear=3695,ko=875
+Alternative: move4
+commit	22	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 64560
+battle trainer wins=2 map=1000 | PONYTA L12 HP 44/44 LIMBER effective [hp,atk,def,spe,spa,spd]=[44, 15, 12, 30, 14, 14] status=00
+vs GRAVELER L11 bar 48/48 public types=[5, 4] BST=390
+Exposure: since previous prompt HP 44 -> 44, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 7 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [-1, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=14928 transitions=49584 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=8137,clear=2880,ko=1704 2:n=1536,value=7631,clear=903,ko=621 3:n=1536,value=7884,clear=924,ko=608 4:n=4608,value=8952,clear=3128,ko=1458
+Alternative: move1
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 65632
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 13 HP 46/46 status 00 bag [71, 200, 64]
+legal: press center
+Alternative: center
+commit	24	press	Preserve high health and avoid extra wild encounters on the return trip.
+#25 frame 67454
+battle trainer wins=3 map=1000 | PONYTA L13 HP 46/46 LIMBER effective [hp,atk,def,spe,spa,spd]=[46, 24, 12, 32, 30, 15] status=00
+vs DUNSPARCE L11 bar 48/48 public types=[0, 0] BST=415
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 7 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 3 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1208 transitions=23596 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12404,clear=1373,ko=163 2:n=1536,value=12383,clear=1370,ko=166 3:n=4608,value=13028,clear=4237,ko=371 4:n=4608,value=13691,clear=4362,ko=246
+Alternative: move3
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 67716
+battle trainer wins=3 map=1000 | PONYTA L13 HP 33/46 LIMBER effective [hp,atk,def,spe,spa,spd]=[46, 24, 12, 32, 30, 15] status=00
+vs DUNSPARCE L11 bar 48/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 46 -> 33, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 7 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 2 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=839 transitions=24556 predictor=pressure reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12007,clear=1394,ko=142 2:n=1536,value=12364,clear=1426,ko=110 3:n=4608,value=12895,clear=4376,ko=232 4:n=4608,value=13340,clear=4466,ko=142
+Alternative: move3
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 68169
+battle trainer wins=3 map=1000 | PONYTA L13 HP 18/46 LIMBER effective [hp,atk,def,spe,spa,spd]=[46, 24, 12, 32, 15, 15] status=00
+vs DUNSPARCE L11 bar 1/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 33 -> 18, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 7 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 1 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=34 transitions=13343 predictor=pressure reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13651,clear=4557,ko=51 2:n=4608,value=13921,clear=4608,ko=0 3:n=1536,value=13583,clear=1512,ko=24 4:n=1536,value=13279,clear=1526,ko=10
+Alternative: move1
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 68631
+level-up: ROLLOUT power=30 acc=90 type=5 prio=0 contact
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact
+2: PECK power=35 acc=100 type=2 prio=0 contact
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	28	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#29 frame 68926
+battle trainer wins=3 map=1000 | PONYTA L14 HP 21/49 LIMBER effective [hp,atk,def,spe,spa,spd]=[49, 25, 13, 35, 16, 16] status=00
+vs CUBONE L12 bar 48/48 public types=[4, 4] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: PECK power=35 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 7 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 1 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1381 transitions=24294 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=6864,clear=866,ko=670 2:n=1536,value=6998,clear=877,ko=659 3:n=4608,value=9683,clear=3450,ko=1158 4:n=4608,value=9298,clear=3371,ko=1237
+Alternative: move4
+commit	29	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=69299 wins=3 status=t43,6: lead fainted

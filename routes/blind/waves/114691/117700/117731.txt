@@ -1,0 +1,87 @@
+#1 frame 9783
+Bedroom PC withdrawn; bag IDs [103]
+battle lab wins=0 map=4003 | SANDSLASH L5 HP 19/19 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[19, 13, 13, 10, 17, 12] status=00
+vs RATTATA L8 bar 48/48 public types=[0, 0] BST=253
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=7 slower=30. Not observed enemy speed.
+1: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100
+2: SCARY FACE power=0 acc=90 type=0 prio=0 PP 10 status ability-adjusted acc=90
+3: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1962 transitions=18284 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=2658,clear=846,ko=2226 4:n=3072,value=3773,clear=1100,ko=1972
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10298
+battle lab wins=0 map=4003 | SANDSLASH L5 HP 9/19 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[19, 6, 13, 10, 17, 12] status=10
+vs RATTATA L8 bar 22/48 public types=[0, 0] BST=253
+Exposure: since previous prompt HP 19 -> 9, opposing bar 48 -> 22. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=7 slower=30. Not observed enemy speed.
+1: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100
+2: SCARY FACE power=0 acc=90 type=0 prio=0 PP 10 status ability-adjusted acc=90
+3: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=9 transitions=7144 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=3357,clear=999,ko=2073 4:n=3072,value=12450,clear=3072,ko=0
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10834
+level-up: PURSUIT power=40 acc=100 type=17 prio=0 contact
+1: MAGIC COAT power=0 acc=100 type=14 prio=4
+2: SCARY FACE power=0 acc=90 type=0 prio=0
+3: CAMOUFLAGE power=0 acc=100 type=0 prio=0
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37142
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SANDSLASH L6 OWN TEMPO [20, 15, 15, 12, 19, 13] ["PURSUIT", "SCARY FACE", "CAMOUFLAGE", "FIRE PUNCH"] strength=11076
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 20/20 status 00 bag [103, 29, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38051
+Forest: FORRETRESS L8; commit on capture, without checking its stats | map 1000 level 6 HP 20/20 status 00 bag [103, 29, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 8, public BST 465, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38491
+wild FORRETRESS L8: flee or spend medicine; HP 7/20 status=00
+item1: id=29 heal=100
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 38704
+wild FORRETRESS L8: flee or spend medicine; HP 7/20 status=00
+item1: id=29 heal=100
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 38854
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 7/20 status 00 bag [103, 29, 13]
+legal: press center
+Alternative: press
+commit	8	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#9 frame 47449
+battle trainer wins=1 map=1000 | SANDSLASH L6 HP 20/20 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[20, 15, 15, 12, 19, 13] status=00
+vs SLOWKING L9 bar 48/48 public types=[11, 14] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SCARY FACE power=0 acc=90 type=0 prio=0 PP 10 status ability-adjusted acc=90
+3: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=8178 transitions=40668 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=3856,clear=1645,ko=3490 2:n=5136,value=3091,clear=1381,ko=3724 4:n=2064,value=2998,clear=546,ko=1514
+Alternative: move2
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=47604 wins=1 status=t47,45: lead fainted

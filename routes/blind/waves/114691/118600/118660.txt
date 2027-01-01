@@ -1,0 +1,78 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [14]
+battle lab wins=0 map=4003 | AGGRON L5 HP 24/24 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[24, 11, 16, 13, 14, 16] status=00
+vs KRABBY L8 bar 48/48 public types=[11, 11] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=5 slower=23. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=3141 transitions=19828 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=5631,clear=526,ko=530 3:n=2592,value=7957,clear=1738,ko=854 4:n=2592,value=7301,clear=1616,ko=976
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10390
+battle lab wins=0 map=4003 | AGGRON L5 HP 6/24 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[24, 11, 16, 13, 14, 16] status=00
+vs KRABBY L8 bar 12/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 24 -> 6, opposing bar 48 -> 12. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=5 slower=23. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=47 transitions=7245 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=2688,clear=713,ko=1879 3:n=2592,value=11416,clear=2393,ko=199 4:n=1056,value=1651,clear=209,ko=847
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11010
+level-up: SANDSTORM power=0 acc=0 type=5 prio=0
+1: HEAT WAVE power=100 acc=90 type=10 prio=0
+2: PAIN SPLIT power=0 acc=100 type=0 prio=0
+3: HYPER BEAM power=150 acc=90 type=0 prio=0
+4: ICY WIND power=55 acc=95 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36315
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: AGGRON L7 HUGE POWER [29, 13, 21, 18, 17, 20] ["HEAT WAVE", "PAIN SPLIT", "HYPER BEAM", "ICY WIND"] strength=22680
+Checkpoint: crossing-v1 estimated scout minus keep value -0.035498; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 29/29 status 00 bag [14, 41, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 39057
+battle trainer wins=1 map=1000 | AGGRON L7 HP 29/29 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[29, 13, 21, 18, 17, 20] status=00
+vs MAGNETON L9 bar 48/48 public types=[13, 8] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90 unavailable
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move4
+Tree: nodes=5022 transitions=41712 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=12863,clear=5405,ko=738 4:n=6144,value=12250,clear=5190,ko=954
+Alternative: move4
+commit	5	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 39485
+battle trainer wins=1 map=1000 | AGGRON L7 HP 29/29 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[29, 13, 21, 18, 17, 10] status=00
+vs MAGNETON L9 bar 30/48 public types=[13, 8] BST=465
+Exposure: since previous prompt HP 29 -> 29, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+2: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90 unavailable
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move4
+Tree: nodes=909 transitions=30353 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=13166,clear=5444,ko=700 4:n=6144,value=11194,clear=4722,ko=1422
+Alternative: move4
+commit	6	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=39825 wins=1 status=t47,45: lead fainted

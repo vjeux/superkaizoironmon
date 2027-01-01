@@ -1,0 +1,62 @@
+#1 frame 9797
+Bedroom PC withdrawn; bag IDs [190]
+battle lab wins=0 map=4003 | SEEL L5 HP 24/24 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[24, 8, 10, 7, 13, 12] status=00
+vs PIDGEOTTO L8 bar 48/48 public types=[0, 2] BST=349
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SWEET SCENT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2077 transitions=17268 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=3021,clear=925,ko=2147 4:n=3072,value=1997,clear=691,ko=2381
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10660
+battle lab wins=0 map=4003 | SEEL L5 HP 16/24 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[24, 8, 10, 7, 13, 12] status=00
+vs PIDGEOTTO L8 bar 27/48 public types=[0, 2] BST=349
+Exposure: since previous prompt HP 24 -> 16, opposing bar 48 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SWEET SCENT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=359 transitions=15688 predictor=pressure reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=2933,clear=904,ko=2168 4:n=3072,value=7719,clear=2000,ko=1072
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11138
+battle lab wins=0 map=4003 | SEEL L5 HP 7/24 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[24, 8, 10, 7, 13, 12] status=00
+vs PIDGEOTTO L8 bar 20/48 public types=[0, 2] BST=349
+Exposure: since previous prompt HP 16 -> 7, opposing bar 27 -> 20. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SWEET SCENT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 24 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=33 transitions=10244 predictor=pressure reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=9457,clear=2389,ko=683 4:n=3072,value=1691,clear=617,ko=2455
+Alternative: move4
+commit	3	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 27078
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild TAUROS L5: flee or spend medicine; HP 26/29 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27370
+wild TAUROS L5: flee or spend medicine; HP 9/29 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	5	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=27980 wins=1 status=n: lead fainted in field or wild encounter

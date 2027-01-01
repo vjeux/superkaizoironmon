@@ -1,0 +1,134 @@
+#1 frame 10035
+Bedroom PC withdrawn; bag IDs [64]
+battle lab wins=0 map=4003 | CLAYDOL L5 HP 26/26 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[26, 5, 7, 10, 17, 22] status=00
+vs MACHAMP L8 bar 48/48 public types=[1, 1] BST=505
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+3: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1127 transitions=13245 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=5045,clear=478,ko=578 2:n=2592,value=5245,clear=1212,ko=1380 4:n=2592,value=6908,clear=1530,ko=1062
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10654
+battle lab wins=0 map=4003 | CLAYDOL L5 HP 7/26 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[26, 5, 7, 10, 17, 22] status=00
+vs MACHAMP L8 bar 11/48 public types=[1, 1] BST=505
+Exposure: since previous prompt HP 26 -> 7, opposing bar 48 -> 11. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+3: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=24 transitions=6931 predictor=pressure reply-window-loss=Some(20) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=3,clear=79,ko=977 2:n=2592,value=1016,clear=389,ko=2203 4:n=2592,value=2518,clear=678,ko=1914
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11442
+level-up: JUMP KICK power=70 acc=95 type=1 prio=0 contact
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0
+2: HEAT WAVE power=100 acc=90 type=10 prio=0
+3: FOLLOW ME power=0 acc=100 type=0 prio=3
+4: PSYCHIC power=90 acc=100 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36733
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CLAYDOL L9 EFFECT SPORE [39, 12, 10, 15, 27, 35] ["JUMP KICK", "HEAT WAVE", "FOLLOW ME", "PSYCHIC"] strength=29250
+Checkpoint: crossing-v1 estimated scout minus keep value -0.070913; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 39/39 status 00 bag [64, 200, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 39091
+wild STARMIE L6: flee or spend medicine; HP 36/39 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 40347
+battle trainer wins=1 map=1000 | CLAYDOL L9 HP 36/39 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[39, 12, 10, 15, 27, 35] status=00
+vs POOCHYENA L9 bar 48/48 public types=[17, 17] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=3 slower=4. Not observed enemy speed.
+1: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+2: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+3: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=702 transitions=24971 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=14708,clear=6087,ko=57 2:n=6144,value=14738,clear=6083,ko=61
+Alternative: move1
+commit	6	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40786
+battle trainer wins=1 map=1000 | CLAYDOL L9 HP 25/39 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[39, 12, 10, 15, 27, 35] status=00
+vs POOCHYENA L9 bar 48/48 public types=[17, 17] BST=220
+Exposure: since previous prompt HP 36 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=3 slower=4. Not observed enemy speed.
+1: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+2: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+3: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=572 transitions=24940 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=13489,clear=5933,ko=211 2:n=6144,value=13613,clear=5949,ko=195
+Alternative: move1
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41041
+battle trainer wins=1 map=1000 | CLAYDOL L9 HP 14/39 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[39, 12, 10, 15, 27, 35] status=00
+vs POOCHYENA L9 bar 48/48 public types=[17, 17] BST=220
+Exposure: since previous prompt HP 25 -> 14, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=3 slower=4. Not observed enemy speed.
+1: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+2: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 8 special ability-adjusted acc=90
+3: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=214 transitions=22890 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=10898,clear=5075,ko=1069 2:n=6144,value=11163,clear=5155,ko=989
+Alternative: move1
+commit	8	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41259
+battle trainer wins=1 map=1000 | CLAYDOL L9 HP 14/39 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[39, 12, 10, 15, 27, 35] status=00
+vs POOCHYENA L9 bar 3/48 public types=[17, 17] BST=220
+Exposure: since previous prompt HP 14 -> 14, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=3 slower=4. Not observed enemy speed.
+1: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+2: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+3: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=21 transitions=13240 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=13719,clear=6112,ko=32 2:n=6144,value=13641,clear=6086,ko=58
+Alternative: move2
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 42049
+battle trainer wins=1 map=1000 | CLAYDOL L9 HP 14/39 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[39, 12, 10, 15, 27, 35] status=00
+vs URSARING L9 bar 48/48 public types=[0, 0] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 24 physical ability-adjusted acc=95
+2: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+3: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=1140 transitions=24895 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=5007,clear=2134,ko=3002 2:n=2064,value=5064,clear=866,ko=1198 4:n=5136,value=5763,clear=2394,ko=2742
+Alternative: move1
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=42174 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,696 @@
+#1 frame 9783
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | CORSOLA L5 HP 23/23 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[23, 12, 13, 9, 9, 12] status=00
+vs WOOPER L8 bar 48/48 public types=[11, 4] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=10 slower=30. Not observed enemy speed.
+1: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2480 transitions=20848 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=6766,clear=1792,ko=1280 4:n=3072,value=5239,clear=1442,ko=1630
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10124
+battle lab wins=0 map=4003 | CORSOLA L5 HP 16/23 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[23, 12, 13, 9, 9, 12] status=00
+vs WOOPER L8 bar 25/48 public types=[11, 4] BST=210
+Exposure: since previous prompt HP 23 -> 16, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=10 slower=30. Not observed enemy speed.
+1: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+3: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=38 transitions=11962 predictor=pressure reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=12292,clear=3046,ko=26 4:n=3072,value=12311,clear=3052,ko=20
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10388
+battle lab wins=0 map=4003 | CORSOLA L5 HP 9/23 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[23, 12, 13, 9, 9, 12] status=00
+vs WOOPER L8 bar 6/48 public types=[11, 4] BST=210
+Exposure: since previous prompt HP 16 -> 9, opposing bar 25 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=10 slower=30. Not observed enemy speed.
+1: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+3: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1 transitions=6144 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=12450,clear=3072,ko=0 4:n=3072,value=12450,clear=3072,ko=0
+Alternative: move4
+commit	3	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 10837
+level-up: ICE BALL power=30 acc=90 type=15 prio=0 contact
+1: SWAGGER power=0 acc=90 type=0 prio=0
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+3: PAIN SPLIT power=0 acc=100 type=0 prio=0
+4: WEATHER BALL power=50 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	4	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 27062
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MEDICHAM L5: flee or spend medicine; HP 5/25 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	5	item1	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 38074
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CORSOLA L6 SWIFT SWIM [25, 13, 15, 10, 10, 13] ["SWAGGER", "EXTREMESPEED", "PAIN SPLIT", "WEATHER BALL"] strength=3900
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 25/25 status 00 bag [185]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 38976
+Forest: DUGTRIO L5; commit on capture, without checking its stats | map 1000 level 6 HP 25/25 status 00 bag [185]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 405, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 39745
+Forest: DITTO L5; commit on capture, without checking its stats | map 1000 level 6 HP 25/25 status 00 bag [185]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 288, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 40606
+Forest: DUGTRIO L6; commit on capture, without checking its stats | map 1000 level 6 HP 25/25 status 00 bag [185]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 405, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 41401
+Forest: DUGTRIO L8; commit on capture, without checking its stats | map 1000 level 6 HP 25/25 status 00 bag [185]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 8, public BST 405, encounter 4. Compare potential to capture exposure without seeing stats.
+#11 frame 42478
+Forest: GENGAR L8; commit on capture, without checking its stats | map 1000 level 6 HP 25/25 status 00 bag [185]
+legal: catch pass keep
+Alternative: pass
+commit	11	catch	Forest candidate: level 8, public BST 500, encounter 5. Compare potential to capture exposure without seeing stats.
+#12 frame 42478
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 43299
+wild capture: 3 throws in budget, HP 24/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 56586
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | GENGAR L8 HP 49/49 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[49, 9, 11, 13, 29, 13] status=00
+vs ARTICUNO L9 bar 48/48 public types=[15, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=32159 transitions=81271 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=5192,clear=1385,ko=1946 3:n=5136,value=5396,clear=1473,ko=1932 4:n=2064,value=5028,clear=522,ko=799
+Alternative: move1
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 57598
+battle trainer wins=1 map=1000 | GENGAR L8 HP 49/49 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[49, 9, 11, 13, 29, 13] status=00
+vs ARTICUNO L9 bar 28/48 public types=[15, 2] BST=580
+Exposure: since previous prompt HP 49 -> 49, opposing bar 48 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3333 transitions=35785 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12738,clear=4461,ko=673 3:n=5136,value=12882,clear=4508,ko=626 4:n=2064,value=12122,clear=1723,ko=340
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 57937
+battle trainer wins=1 map=1000 | GENGAR L8 HP 45/49 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[49, 9, 11, 13, 29, 13] status=00
+vs ARTICUNO L9 bar 28/48 public types=[15, 2] BST=580
+Exposure: since previous prompt HP 49 -> 45, opposing bar 28 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=4049 transitions=36607 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=12490,clear=3947,ko=653 3:n=4608,value=12383,clear=3942,ko=659 4:n=1536,value=11798,clear=1265,ko=265 5:n=1536,value=11543,clear=1259,ko=275
+Alternative: move3
+commit	16	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 58278
+battle trainer wins=1 map=1000 | GENGAR L8 HP 41/49 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[49, 9, 11, 13, 29, 13] status=00
+vs ARTICUNO L9 bar 28/48 public types=[15, 2] BST=580
+Exposure: since previous prompt HP 45 -> 41, opposing bar 28 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=3778 transitions=36049 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=12183,clear=3890,ko=711 3:n=4608,value=11948,clear=3854,ko=748 4:n=1536,value=11365,clear=1236,ko=294 5:n=1536,value=11378,clear=1243,ko=290
+Alternative: move3
+commit	17	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 58759
+battle trainer wins=1 map=1000 | GENGAR L8 HP 43/49 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[49, 9, 11, 13, 29, 13] status=00
+vs ARTICUNO L9 bar 21/48 public types=[15, 2] BST=580
+Exposure: since previous prompt HP 41 -> 43, opposing bar 28 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=174 transitions=23892 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=13588,clear=4239,ko=369 3:n=4608,value=13764,clear=4301,ko=307 4:n=1536,value=13509,clear=1413,ko=123 5:n=1536,value=13196,clear=1395,ko=141
+Alternative: move1
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 60427
+battle trainer wins=1 map=1000 | GENGAR L10 HP 53/59 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[59, 10, 13, 15, 36, 16] status=00
+vs LUNATONE L9 bar 48/48 public types=[5, 14] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 18 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=3414 transitions=31357 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=13960,clear=4360,ko=247 3:n=4608,value=13809,clear=4354,ko=253 4:n=1536,value=13142,clear=1390,ko=144 5:n=1536,value=12927,clear=1391,ko=143
+Alternative: move3
+commit	19	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 60756
+battle trainer wins=1 map=1000 | GENGAR L10 HP 42/59 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[59, 10, 13, 15, 36, 16] status=00
+vs LUNATONE L9 bar 48/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 53 -> 42, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 18 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=4107 transitions=34346 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=13387,clear=4258,ko=348 3:n=1536,value=12907,clear=1401,ko=135 4:n=1536,value=12505,clear=1363,ko=173 5:n=4608,value=13020,clear=4210,ko=396
+Alternative: item2
+commit	20	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 61158
+battle trainer wins=1 map=1000 | GENGAR L10 HP 25/59 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[59, 10, 13, 15, 36, 16] status=00
+vs LUNATONE L9 bar 48/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 42 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 18 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=4546 transitions=35639 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=12077,clear=3972,ko=634 3:n=1536,value=11466,clear=1289,ko=246 4:n=1536,value=11528,clear=1278,ko=257 5:n=4608,value=12450,clear=4056,ko=550
+Alternative: move1
+commit	21	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 61909
+battle trainer wins=1 map=1000 | GENGAR L10 HP 52/59 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[59, 10, 13, 3, 36, 16] status=40
+vs LUNATONE L9 bar 48/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 25 -> 52, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 18 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7004 transitions=37395 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12955,clear=4580,ko=548 3:n=5136,value=12795,clear=4570,ko=558 4:n=2064,value=12317,clear=1782,ko=277
+Alternative: move3
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 62556
+battle trainer wins=1 map=1000 | GENGAR L10 HP 59/59 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[59, 10, 13, 3, 36, 16] status=40
+vs LUNATONE L9 bar 32/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 52 -> 59, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 3 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 18 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3696 transitions=29357 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13881,clear=4831,ko=302 3:n=5136,value=13865,clear=4836,ko=297 4:n=2064,value=13243,clear=1886,ko=178
+Alternative: move3
+commit	23	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 62884
+battle trainer wins=1 map=1000 | GENGAR L10 HP 48/59 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[59, 10, 13, 3, 36, 16] status=40
+vs LUNATONE L9 bar 32/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 59 -> 48, opposing bar 32 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 3 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 18 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3147 transitions=28834 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13302,clear=4715,ko=420 3:n=5136,value=13118,clear=4709,ko=426 4:n=2064,value=12432,clear=1819,ko=245
+Alternative: move3
+commit	24	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 64356
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 12 HP 62/68 status 40 bag [185, 24]
+legal: press center
+Alternative: press
+commit	25	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#26 frame 72335
+battle trainer wins=2 map=1000 | GENGAR L12 HP 68/68 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[68, 11, 15, 17, 41, 18] status=00
+vs MARSHTOMP L11 bar 48/48 public types=[11, 4] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=53 transitions=15002 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15250,clear=5133,ko=3 3:n=5136,value=15220,clear=5134,ko=2 4:n=2064,value=14817,clear=2032,ko=32
+Alternative: move3
+commit	26	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 73147
+level-up: ACID ARMOR power=0 acc=0 type=3 prio=0
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0
+2: FORESIGHT power=0 acc=100 type=0 prio=0
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact
+4: AIR CUTTER power=55 acc=95 type=2 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	27	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#28 frame 73454
+battle trainer wins=2 map=1000 | GENGAR L13 HP 73/73 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[73, 12, 16, 18, 45, 19] status=00
+vs MILTANK L11 bar 48/48 public types=[0, 0] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=15 tied=3 slower=30. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1870 transitions=36395 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14402,clear=4975,ko=161 3:n=5136,value=14398,clear=4972,ko=164 4:n=2064,value=14002,clear=1959,ko=105
+Alternative: move3
+commit	28	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 74433
+battle trainer wins=2 map=1000 | GENGAR L14 HP 47/78 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[78, 12, 16, 19, 48, 21] status=00
+vs LARVITAR L11 bar 48/48 public types=[5, 4] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=4 slower=11. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 3 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=39 transitions=17805 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14785,clear=5136,ko=0 3:n=2064,value=14292,clear=2064,ko=0 4:n=5136,value=14374,clear=5101,ko=35
+Alternative: move4
+commit	29	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 75141
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 68/78 status 00 bag [185, 24]
+legal: press center
+Alternative: press
+commit	30	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#31 frame 84589
+battle trainer wins=3 map=1000 | GENGAR L14 HP 78/78 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[78, 12, 16, 19, 48, 21] status=00
+vs SPHEAL L11 bar 48/48 public types=[15, 11] BST=290
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=3 slower=9. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=52 transitions=14926 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15268,clear=5136,ko=0 3:n=5136,value=15259,clear=5136,ko=0 4:n=2064,value=14990,clear=2060,ko=4
+Alternative: move3
+commit	31	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 85520
+battle trainer wins=3 map=1000 | GENGAR L15 HP 83/83 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[83, 13, 17, 21, 51, 22] status=00
+vs GIRAFARIG L12 bar 48/48 public types=[0, 14] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1230 transitions=30988 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14315,clear=5031,ko=105 3:n=5136,value=14319,clear=5043,ko=93 4:n=2064,value=13574,clear=1954,ko=110
+Alternative: move1
+commit	32	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 86722
+level-up: LOW KICK power=1 acc=100 type=1 prio=0 contact
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0
+2: FORESIGHT power=0 acc=100 type=0 prio=0
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact
+4: AIR CUTTER power=55 acc=95 type=2 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	33	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#34 frame 87031
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 35/88 status 00 bag [185, 24]
+legal: press center
+Alternative: press
+commit	34	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#35 frame 98390
+battle trainer wins=4 map=1000 | GENGAR L16 HP 88/88 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[88, 13, 18, 22, 55, 23] status=00
+vs EXEGGUTOR L11 bar 48/48 public types=[12, 14] BST=520
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=7746 transitions=50468 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13116,clear=4770,ko=366 3:n=2064,value=12828,clear=1879,ko=185 4:n=5136,value=13329,clear=4829,ko=303
+Alternative: move1
+commit	35	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 98714
+battle trainer wins=4 map=1000 | GENGAR L16 HP 88/88 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[88, 13, 18, 22, 55, 23] status=00
+vs EXEGGUTOR L11 bar 36/48 public types=[12, 14] BST=520
+Exposure: since previous prompt HP 88 -> 88, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 24 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=3314 transitions=41665 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13405,clear=4819,ko=317 3:n=5136,value=13293,clear=4793,ko=343 4:n=2064,value=13006,clear=1889,ko=175
+Alternative: move3
+commit	36	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 99615
+battle trainer wins=4 map=1000 | GENGAR L16 HP 88/88 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[88, 13, 18, 22, 55, 23] status=00
+vs GRANBULL L11 bar 48/48 public types=[0, 0] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 24 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=659 transitions=26774 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14883,clear=5135,ko=1 3:n=5136,value=14853,clear=5134,ko=2 4:n=2064,value=14511,clear=2052,ko=12
+Alternative: move3
+commit	37	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 100119
+battle trainer wins=4 map=1000 | GENGAR L16 HP 73/88 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[88, 13, 18, 22, 55, 23] status=00
+vs GRANBULL L11 bar 43/48 public types=[0, 0] BST=450
+Exposure: since previous prompt HP 88 -> 73, opposing bar 48 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 3 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 24 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=469 transitions=25584 predictor=pressure reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14819,clear=5136,ko=0 3:n=5136,value=14580,clear=5136,ko=0 4:n=2064,value=14365,clear=2064,ko=0
+Alternative: move3
+commit	38	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 100493
+battle trainer wins=4 map=1000 | GENGAR L16 HP 74/88 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[88, 13, 18, 22, 55, 23] status=00
+vs GRANBULL L11 bar 2/48 public types=[0, 0] BST=450
+Exposure: since previous prompt HP 73 -> 74, opposing bar 43 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 2 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 24 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5 transitions=12438 predictor=pressure reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14859,clear=5136,ko=0 3:n=5136,value=14860,clear=5136,ko=0 4:n=2064,value=14843,clear=2064,ko=0
+Alternative: move1
+commit	39	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 102545
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 18 HP 67/98 status 00 bag [185, 24]
+legal: press center
+Alternative: press
+commit	40	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#41 frame 117848
+battle trainer wins=5 map=1000 | GENGAR L18 HP 98/98 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[98, 15, 20, 24, 61, 26] status=00
+vs LOMBRE L14 bar 48/48 public types=[11, 12] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=4 slower=15. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=322 transitions=23910 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15007,clear=5136,ko=0 3:n=5136,value=15008,clear=5136,ko=0 4:n=2064,value=14827,clear=2060,ko=4
+Alternative: move1
+commit	41	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 128057
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 18 HP 98/98 status 00 bag [185, 24, 221]
+legal: rival skip
+Alternative: skip
+commit	42	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#43 frame 130357
+battle trainer wins=6 map=3041 | GENGAR L18 HP 98/98 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[98, 15, 20, 24, 61, 26] status=00
+vs QUILAVA L14 bar 48/48 public types=[10, 10] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+legal: move1 move2 move3 move4
+Tree: nodes=5538 transitions=47348 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13664,clear=4911,ko=225 3:n=5136,value=13595,clear=4884,ko=252 4:n=2064,value=13188,clear=1924,ko=140
+Alternative: move3
+commit	43	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 130842
+battle trainer wins=6 map=3041 | GENGAR L18 HP 98/98 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[98, 15, 20, 24, 61, 26] status=00
+vs QUILAVA L14 bar 35/48 public types=[10, 10] BST=405
+Exposure: since previous prompt HP 98 -> 98, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 3 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+legal: move1 move2 move3 move4
+Tree: nodes=752 transitions=35065 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14474,clear=5093,ko=43 3:n=5136,value=14575,clear=5109,ko=27 4:n=2064,value=14356,clear=2040,ko=24
+Alternative: move1
+commit	44	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 132455
+battle trainer wins=6 map=3041 | GENGAR L19 HP 103/103 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[103, 15, 21, 25, 64, 27] status=00
+vs WOOPER L14 bar 48/48 public types=[11, 4] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 3 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 18 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+legal: move1 move2 move3 move4
+Tree: nodes=698 transitions=20941 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15080,clear=5125,ko=11 3:n=5136,value=15098,clear=5125,ko=11 4:n=2064,value=14892,clear=2052,ko=12
+Alternative: move1
+commit	45	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#46 frame 132787
+battle trainer wins=6 map=3041 | GENGAR L19 HP 90/103 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[103, 15, 21, 25, 64, 27] status=00
+vs WOOPER L14 bar 48/48 public types=[11, 4] BST=210
+Exposure: since previous prompt HP 103 -> 90, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 3 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 18 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+legal: move1 move2 move3 move4
+Tree: nodes=472 transitions=21561 predictor=pressure reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15038,clear=5135,ko=1 3:n=5136,value=14859,clear=5135,ko=1 4:n=2064,value=14789,clear=2062,ko=2
+Alternative: move3
+commit	46	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 148996
+battle trainer wins=7 map=6002 | GENGAR L19 HP 103/103 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[103, 15, 21, 25, 64, 27] status=00
+vs WOBBUFFET L15 bar 48/48 public types=[14, 14] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+legal: move1 move2 move3 move4
+Tree: nodes=782 transitions=28447 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=15035,clear=5074,ko=62 3:n=5136,value=15065,clear=5083,ko=53 4:n=2064,value=14483,clear=2000,ko=64
+Alternative: move1
+commit	47	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#48 frame 150690
+battle trainer wins=7 map=6002 | GENGAR L20 HP 96/108 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[108, 16, 22, 26, 68, 28] status=00
+vs BEEDRILL L17 bar 45/48 public types=[6, 3] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 6 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4
+Tree: nodes=12643 transitions=47711 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=8930,clear=3383,ko=1753 3:n=2064,value=8704,clear=1330,ko=734 4:n=5136,value=9728,clear=3628,ko=1508
+Alternative: move1
+commit	48	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#49 frame 151351
+battle trainer wins=7 map=6002 | GENGAR L20 HP 84/108 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[108, 16, 22, 26, 68, 28] status=00
+vs BEEDRILL L17 bar 43/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 96 -> 84, opposing bar 45 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 6 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4
+Tree: nodes=10152 transitions=45008 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=7813,clear=3028,ko=2108 3:n=2064,value=7429,clear=1164,ko=900 4:n=5136,value=8681,clear=3305,ko=1831
+Alternative: move1
+commit	49	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#50 frame 152060
+battle trainer wins=7 map=6002 | GENGAR L20 HP 78/108 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[108, 16, 22, 26, 68, 28] status=00
+vs BEEDRILL L17 bar 29/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 84 -> 78, opposing bar 43 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 24 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 6 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4
+Tree: nodes=4292 transitions=36737 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=10477,clear=1569,ko=495 3:n=5136,value=10773,clear=4004,ko=1132 4:n=5136,value=11451,clear=4191,ko=945
+Alternative: move3
+commit	50	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#51 frame 152766
+battle trainer wins=7 map=6002 | GENGAR L20 HP 72/108 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[108, 16, 22, 26, 68, 28] status=00
+vs BEEDRILL L17 bar 16/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 78 -> 72, opposing bar 29 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 23 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 6 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4
+Tree: nodes=235 transitions=22325 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=14298,clear=2048,ko=16 3:n=5136,value=14327,clear=5101,ko=35 4:n=5136,value=14695,clear=5125,ko=11
+Alternative: move3
+commit	51	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#52 frame 153595
+battle trainer wins=7 map=6002 | GENGAR L20 HP 66/108 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[108, 16, 22, 26, 68, 28] status=00
+vs BEEDRILL L17 bar 1/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 72 -> 66, opposing bar 16 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 22 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 6 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4
+Tree: nodes=1 transitions=12336 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=14826,clear=2064,ko=0 3:n=5136,value=14868,clear=5136,ko=0 4:n=5136,value=14829,clear=5131,ko=5
+Alternative: move4
+commit	52	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#53 frame 155091
+battle trainer wins=8 map=6002 | GENGAR L20 HP 66/108 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[108, 16, 22, 26, 68, 28] status=00
+vs FEAROW L18 bar 48/48 public types=[0, 2] BST=442
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 18 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 22 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=11853 transitions=52817 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=7151,clear=2796,ko=2291 3:n=5136,value=6804,clear=2698,ko=2419 4:n=2064,value=5957,clear=970,ko=1083
+Alternative: move3
+commit	53	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#54 frame 155511
+battle trainer wins=8 map=6002 | GENGAR L20 HP 76/108 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[108, 16, 22, 26, 68, 28] status=00
+vs FEAROW L18 bar 33/48 public types=[0, 2] BST=442
+Exposure: since previous prompt HP 66 -> 76, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 18 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 22 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=865 transitions=30600 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12089,clear=4379,ko=757 3:n=5136,value=12073,clear=4392,ko=744 4:n=2064,value=10424,clear=1556,ko=508
+Alternative: move3
+commit	54	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#55 frame 156057
+battle trainer wins=8 map=6002 | GENGAR L20 HP 85/108 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[108, 16, 22, 26, 68, 28] status=00
+vs FEAROW L18 bar 33/48 public types=[0, 2] BST=442
+Exposure: since previous prompt HP 76 -> 85, opposing bar 33 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 3 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 18 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 22 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=803 transitions=30968 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12397,clear=4445,ko=691 3:n=5136,value=12617,clear=4544,ko=592 4:n=2064,value=11248,clear=1659,ko=405
+Alternative: move1
+commit	55	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#56 frame 157223
+level-up: TICKLE power=0 acc=100 type=0 prio=0
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0
+2: FORESIGHT power=0 acc=100 type=0 prio=0
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact
+4: AIR CUTTER power=55 acc=95 type=2 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	56	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#57 frame 157992
+battle trainer wins=8 map=6002 | GENGAR L21 HP 57/113 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[113, 16, 22, 27, 70, 29] status=00
+vs ALTARIA L18 bar 37/48 public types=[16, 2] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 3 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 17 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 22 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=12214 transitions=43713 predictor=pressure reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=-387,clear=217,ko=4919 3:n=5136,value=-520,clear=170,ko=4966 4:n=2064,value=-673,clear=47,ko=2017
+Alternative: move3
+commit	57	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#58 frame 158508
+battle trainer wins=8 map=6002 | GENGAR L21 HP 51/113 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[113, 16, 22, 27, 70, 29] status=00
+vs ALTARIA L18 bar 37/48 public types=[16, 2] BST=490
+Exposure: since previous prompt HP 57 -> 51, opposing bar 37 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 3 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 17 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 22 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=9692 transitions=40416 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=-470,clear=188,ko=4948 3:n=5136,value=-609,clear=139,ko=4997 4:n=2064,value=-728,clear=39,ko=2025
+Alternative: move3
+commit	58	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#59 frame 158984
+battle trainer wins=8 map=6002 | GENGAR L21 HP 37/113 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[113, 16, 22, 27, 70, 29] status=00
+vs ALTARIA L18 bar 27/48 public types=[16, 2] BST=490
+Exposure: since previous prompt HP 51 -> 37, opposing bar 37 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 2 special ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 17 special ability-adjusted acc=100
+4: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 22 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=439 transitions=30655 predictor=pressure reply-window-loss=Some(20) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=3999,clear=1781,ko=3355 3:n=5136,value=2075,clear=1097,ko=4039 4:n=2064,value=1783,clear=400,ko=1664
+Alternative: move3
+commit	59	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=159123 wins=8 status=done: lead fainted

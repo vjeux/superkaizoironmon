@@ -1,0 +1,117 @@
+#1 frame 9915
+Bedroom PC withdrawn; bag IDs [193]
+battle lab wins=0 map=4003 | ZANGOOSE L5 HP 20/20 DROUGHT effective [hp,atk,def,spe,spa,spd]=[20, 9, 16, 14, 14, 13] status=00
+vs GRAVELER L8 bar 48/48 public types=[5, 4] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 15 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=820 transitions=12985 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2592,value=7982,clear=1739,ko=853 3:n=2592,value=9114,clear=1956,ko=636 4:n=1056,value=6936,clear=627,ko=429
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10514
+battle lab wins=0 map=4003 | ZANGOOSE L5 HP 20/20 DROUGHT effective [hp,atk,def,spe,spa,spd]=[20, 9, 16, 14, 14, 13] status=00
+vs GRAVELER L8 bar 17/48 public types=[5, 4] BST=390
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+4: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 15 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=102 transitions=7751 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2592,value=10542,clear=2226,ko=366 3:n=2592,value=11412,clear=2392,ko=200 4:n=1056,value=7836,clear=696,ko=360
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11332
+level-up: SWEET SCENT power=0 acc=100 type=0 prio=0
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0
+2: SPIKES power=0 acc=0 type=4 prio=0
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact
+4: ROLLING KICK power=60 acc=85 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37249
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ZANGOOSE L8 DROUGHT [27, 12, 23, 20, 20, 17] ["HYDRO PUMP", "SPIKES", "NEEDLE ARM", "ROLLING KICK"] strength=27200
+Checkpoint: crossing-v1 estimated scout minus keep value -0.029153; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 27/27 status 00 bag [193, 79, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 39052
+wild BALTOY L8: flee or spend medicine; HP 21/27 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 40469
+battle trainer wins=1 map=1000 | ZANGOOSE L8 HP 21/27 DROUGHT effective [hp,atk,def,spe,spa,spd]=[27, 12, 23, 20, 20, 17] status=00
+vs ZAPDOS L9 bar 48/48 public types=[13, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 15 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=28475 transitions=69764 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=1637,clear=482,ko=3330 3:n=5136,value=1584,clear=459,ko=3343 4:n=2064,value=1372,clear=149,ko=1357
+Alternative: move3
+commit	6	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40835
+battle trainer wins=1 map=1000 | ZANGOOSE L8 HP 11/27 DROUGHT effective [hp,atk,def,spe,spa,spd]=[27, 12, 23, 20, 20, 17] status=00
+vs ZAPDOS L9 bar 48/48 public types=[13, 2] BST=580
+Exposure: since previous prompt HP 21 -> 11, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 4 special ability-adjusted acc=80
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 15 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item2
+Tree: nodes=21504 transitions=56845 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=Some(70) 1:n=4608,value=226,clear=234,ko=3866 3:n=1536,value=225,clear=71,ko=1274 4:n=1536,value=102,clear=59,ko=1291 5:n=4608,value=304,clear=217,ko=3772
+Alternative: move1
+commit	7	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41548
+battle trainer wins=1 map=1000 | ZANGOOSE L8 HP 18/27 DROUGHT effective [hp,atk,def,spe,spa,spd]=[27, 12, 23, 20, 20, 17] status=00
+vs ZAPDOS L9 bar 48/48 public types=[13, 2] BST=580
+Exposure: since previous prompt HP 11 -> 18, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 4 special ability-adjusted acc=80
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 15 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=16927 transitions=54977 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=220,clear=306,ko=4450 3:n=5136,value=61,clear=244,ko=4498 4:n=2064,value=-66,clear=78,ko=1820
+Alternative: move3
+commit	8	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41915
+battle trainer wins=1 map=1000 | ZANGOOSE L8 HP 8/27 DROUGHT effective [hp,atk,def,spe,spa,spd]=[27, 12, 23, 20, 20, 17] status=00
+vs ZAPDOS L9 bar 32/48 public types=[13, 2] BST=580
+Exposure: since previous prompt HP 18 -> 8, opposing bar 48 -> 32. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 3 special ability-adjusted acc=80
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 15 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=46 transitions=13132 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=-949,clear=18,ko=5118 3:n=5136,value=-997,clear=1,ko=5135 4:n=2064,value=-993,clear=1,ko=2063
+Alternative: move3
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=42033 wins=1 status=t47,45: lead fainted

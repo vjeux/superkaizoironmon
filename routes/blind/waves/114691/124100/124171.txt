@@ -1,0 +1,149 @@
+#1 frame 10040
+Bedroom PC withdrawn; bag IDs [219]
+battle lab wins=0 map=4003 | WEEPINBELL L5 HP 24/24 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[24, 8, 7, 9, 9, 17] status=00
+vs CLAMPERL L8 bar 48/48 public types=[11, 11] BST=345
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+3: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+4: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1765 transitions=14561 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=6352,clear=1265,ko=1039 2:n=768,value=4379,clear=310,ko=458 3:n=2304,value=4714,clear=987,ko=1317 4:n=768,value=4543,clear=319,ko=449
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10391
+battle lab wins=0 map=4003 | WEEPINBELL L5 HP 24/24 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[24, 8, 7, 9, 9, 17] status=00
+vs CLAMPERL L8 bar 14/48 public types=[11, 11] BST=345
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+2: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+3: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+4: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=317 transitions=9731 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=9516,clear=1802,ko=502 2:n=768,value=6917,clear=454,ko=314 3:n=2304,value=7239,clear=1417,ko=887 4:n=768,value=6886,clear=452,ko=316
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11048
+level-up: FACADE power=70 acc=100 type=0 prio=0 contact
+1: SONICBOOM power=1 acc=90 type=0 prio=0
+2: WITHDRAW power=0 acc=0 type=11 prio=0
+3: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact
+4: OUTRAGE power=90 acc=100 type=16 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37435
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: WEEPINBELL L8 WATER ABSORB [33, 17, 8, 11, 13, 25] ["SONICBOOM", "FACADE", "DYNAMICPUNCH", "OUTRAGE"] strength=4664
+Checkpoint: crossing-v1 estimated scout minus keep value +0.033477; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 33/33 status 00 bag [219, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38462
+Forest: ALTARIA L5; commit on capture, without checking its stats | map 1000 level 8 HP 33/33 status 00 bag [219, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 490, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 39246
+Forest: ALTARIA L8; commit on capture, without checking its stats | map 1000 level 8 HP 33/33 status 00 bag [219, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 490, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 39246
+wild capture: 4 throws in budget, HP 33/33; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 40079
+wild capture: 3 throws in budget, HP 26/33; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 7 HP loss repeats: failed throw or failed escape -> 19 HP; heal 20 then take a hit -> 26 HP; heal then two hits -> 19 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 52802
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | ALTARIA L8 HP 26/26 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[26, 27, 15, 14, 17, 27] status=00
+vs TENTACOOL L9 bar 48/48 public types=[11, 3] BST=335
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+3: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: LOVELY KISS power=0 acc=75 type=0 prio=0 PP 10 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=30503 transitions=77364 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=9451,clear=3235,ko=1190 3:n=5136,value=9135,clear=3175,ko=1323 4:n=2064,value=8746,clear=1128,ko=462
+Alternative: move3
+commit	9	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 53132
+battle trainer wins=1 map=1000 | ALTARIA L8 HP 18/26 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[26, 27, 15, 14, 17, 27] status=00
+vs TENTACOOL L9 bar 48/48 public types=[11, 3] BST=335
+Exposure: since previous prompt HP 26 -> 18, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+3: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: LOVELY KISS power=0 acc=75 type=0 prio=0 PP 10 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item1
+Tree: nodes=20723 transitions=69421 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=5814,clear=2284,ko=2562 3:n=2064,value=4901,clear=798,ko=1162 4:n=5136,value=6554,clear=2417,ko=2158
+Alternative: move2
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53540
+battle trainer wins=1 map=1000 | ALTARIA L8 HP 9/26 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[26, 27, 15, 3, 17, 27] status=40
+vs TENTACOOL L9 bar 48/48 public types=[11, 3] BST=335
+Exposure: since previous prompt HP 18 -> 9, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+3: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: LOVELY KISS power=0 acc=75 type=0 prio=0 PP 9 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item1
+Tree: nodes=26832 transitions=66013 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=4608,value=1953,clear=764,ko=3297 3:n=1536,value=890,clear=153,ko=1241 4:n=1536,value=1626,clear=193,ko=1081 5:n=4608,value=2305,clear=812,ko=3056
+Alternative: move2
+commit	11	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 54287
+battle trainer wins=1 map=1000 | ALTARIA L8 HP 18/26 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[26, 27, 15, 3, 17, 27] status=40
+vs TENTACOOL L9 bar 48/48 public types=[11, 3] BST=335
+Exposure: since previous prompt HP 9 -> 18, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+3: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: LOVELY KISS power=0 acc=75 type=0 prio=0 PP 9 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=22802 transitions=63676 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=2184,clear=1021,ko=3825 3:n=2064,value=1503,clear=311,ko=1627 4:n=5136,value=2096,clear=897,ko=3685
+Alternative: move4
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54621
+battle trainer wins=1 map=1000 | ALTARIA L8 HP 9/26 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[26, 27, 15, 3, 17, 27] status=40
+vs TENTACOOL L9 bar 48/48 public types=[11, 3] BST=335
+Exposure: since previous prompt HP 18 -> 9, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 3 physical ability-adjusted acc=50
+3: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: LOVELY KISS power=0 acc=75 type=0 prio=0 PP 9 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=8046 transitions=39206 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=-13,clear=329,ko=4715 3:n=2064,value=-425,clear=78,ko=1966 4:n=5136,value=63,clear=321,ko=4623
+Alternative: move2
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=54747 wins=1 status=t47,45: lead fainted
