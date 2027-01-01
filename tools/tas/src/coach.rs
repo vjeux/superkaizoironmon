@@ -705,6 +705,32 @@ fn magic_coat_cannot_finish_a_faster_opponent() {
     m.power = 40;
     assert!(priority_hit(&m));
 }
+/// A rejected move costs no PP. Do not repeat a blocked singleton until
+/// the input guard expires. Observe our own refusal at this picker only.
+fn sealed_at_picker(events: &str, own_move: &str) -> bool {
+    let suffix = format!(" CAN'T USE THE SEALED {own_move}!");
+    events
+        .lines()
+        .rev()
+        .take_while(|line| !line.contains(" SENT OUT ") && !line.contains(" USED "))
+        .any(|line| !line.starts_with("FOE ") && line.ends_with(&suffix))
+}
+#[test]
+fn only_our_current_imprison_refusal_blocks_the_picker() {
+    let refusal = "VENUSAUR CAN'T USE THE SEALED METAL CLAW!";
+    assert!(sealed_at_picker(
+        &format!("{refusal}\nBATON PASS\nMUD SPORT\nTYPESTEEL\n"),
+        "METAL CLAW"
+    ));
+    assert!(!sealed_at_picker(refusal, "CLAW"));
+    for line in [
+        format!("FOE {refusal}"),
+        format!("{refusal}\nTRAINER SENT OUT SWELLOW!"),
+        format!("{refusal}\nVENUSAUR USED MUD SPORT!"),
+    ] {
+        assert!(!sealed_at_picker(&line, "METAL CLAW"));
+    }
+}
 /// Do not save a Potion on the assumption that Memento buys another turn.
 /// In game 199374, staying alive let Tauros use Spore, enabling Snore.
 /// Only count slots actually on offer (e.g. Snore is absent while awake).
@@ -1137,6 +1163,9 @@ impl Play {
         {
             let i = action.parse::<usize>()? - 1;
             let m = &v.moves[i];
+            if SEAT.with_borrow(|seat| sealed_at_picker(&seat.as_ref().unwrap().events, &m.name)) {
+                return Err("sole offered move rejected by Imprison at confirmation".into());
+            }
             if m.power == 0
                 && SEAT.with_borrow(|seat| {
                     seat.as_ref().unwrap().events.lines().any(|l| {
