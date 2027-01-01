@@ -306,6 +306,7 @@ fn main() -> Result<()> {
     match args.as_slice(){
     [mode,file,dest,root] if mode=="archive-loss-262147"=>wave::archive_interrupted_trial(file,dest,Path::new(root)),
     [mode,num,dest] if mode=="extension"=>extension::export(num.parse()?,dest),
+    [mode,root] if mode=="forest-design"=>{print!("{}",strategy::design::run(Path::new(root))?);Ok(())},
     [mode,root,last] if mode=="strategy"=>{print!("{}",strategy::compare(Path::new(root),last.parse()?,None)?);Ok(())},
     [mode,file,digest,first,parts,dest] if mode=="collect"=>wave::collect(file,digest,first.parse()?,parts.parse()?,dest,None),
     [mode,file,digest,first,parts,dest,root] if mode=="collect"=>wave::collect(file,digest,first.parse()?,parts.parse()?,dest,Some(Path::new(root))),

@@ -6,6 +6,8 @@ use super::{
 };
 use std::{collections::BTreeMap, fmt::Write, fs, path::Path};
 
+#[path = "strategy/design.rs"]
+pub(super) mod design;
 #[path = "strategy/trial.rs"]
 mod trial;
 const N: usize = 12_288;
@@ -144,6 +146,15 @@ fn badges(line: &str) -> Result<BTreeMap<usize, usize>> {
     Ok(list)
 }
 fn load(dir: &Path, first: usize) -> Result<Counts> {
+    visit(dir, first, |_, _, _, _| Ok(()))
+}
+// An optional offline diagnostic sees public, completed observations only.
+// In particular it never receives a game number, seed or starter order.
+fn visit(
+    dir: &Path,
+    first: usize,
+    mut observe: impl FnMut(usize, &str, &str, bool) -> Result<()>,
+) -> Result<Counts> {
     let mut c = Counts::default();
     let readme = fs::read_to_string(dir.join("README.md"))?;
     if readme.lines().next() != Some(&format!("# Blind wave {first}")) {
@@ -206,6 +217,7 @@ fn load(dir: &Path, first: usize) -> Result<Counts> {
         };
         trial::record(&mut c.trial, n, w, &log, badge.is_some(), state == "hold")?;
         c.game(w, state, &log, badge.is_some())?;
+        observe(w, state, &log, badge.is_some())?;
     }
     if !winners.is_empty()
         || c.gates[0] + c.missing.iter().sum::<usize>() != N
