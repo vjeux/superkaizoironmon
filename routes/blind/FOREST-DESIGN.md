@@ -28,3 +28,9 @@ For scale, **assume**, without claiming, that scouting increases the chance of a
 Normal approximation for planning only, using the historical proportions, independent draws and no losses. Sparse-event tests, guardrails or attrition may need more. The score is measured before treatment: a new study could predeclare a test among eligible runners, still counting unsuccessful catches and travel losses, and report reach and all-draw outcomes. It must not filter by whether a catch succeeded. No retrospective change to the [original decision rule](FOREST-TRIAL.md), no substitution for missing assignments, no policy promotion.
 
 Reproduce with `review-round forest-design routes/blind/waves`. The command fixes the final pre-trial wave; it never looks at active games.
+
+## Reach check: spending more balls
+
+Only 1740 of 147456 starts (1.18%) recorded a voluntary scout followed by an unblocked Forest capture menu with one ordinary throw remaining. That is an upper bound on the opportunities for extending the budget **at that menu**. Count each game once even if medicine reopens the choice. Do not include compulsory scouting or emergency and HM-partner catches. Of these starts, 273 fainted before the first Forest trainer menu, 160 beat the first two trainers, 70 entered Pewter Gym, 8 beat Brock, 0 reached Route 25 and 59 were holds.
+
+At this incidence a six-wave comparison would touch about 435 opportunities per arm. Even a one percentage point gain conditional on this opportunity would imply only 4.3 extra badges at the original size. Do not start another short all-draw test on this mechanism alone.

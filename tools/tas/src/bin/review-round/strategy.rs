@@ -259,7 +259,7 @@ fn report(first: usize, a: Counts, b: Counts, current: Counts) -> Result<String>
         }
         writeln!(
             out,
-            "\nLatest wave: {} holds, {} no-starter records, {} unavailable. Confirmed faints before the first win, after one and after two: {:?}.\n\n**Review priority:** retain verified evidence as individual games finish. Complete the preassigned draws without replacements. Evaluate the keep/scout hypothesis in a fresh independent trial before any adoption.",
+            "\nLatest wave: {} holds, {} no-starter records, {} unavailable. Confirmed faints before the first win, after one and after two: {:?}.\n\n**Review priority:** retain verified evidence as individual games finish. Complete the preassigned draws without replacements. Evaluate the keep/scout hypothesis in a fresh independent trial before any adoption.\n\n**Design check:** [the pre-trial analysis](../../FOREST-DESIGN.md) found that only 4.43% of assignments could change near the cutoff. Another trial of the same size would have little sensitivity. Before testing a new policy, measure how often its first different decision is available, project the number of observable badge events, and count all outcomes from that point. A fourth-throw change alone reaches only 1.18% of historical starts. Prioritize a broader decision, such as the first trainer battle, and verify that a change survives through Brock rather than selecting on opening wins.",
             current.held,
             current.banned,
             current.missing.iter().sum::<usize>(),

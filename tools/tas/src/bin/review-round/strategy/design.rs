@@ -85,7 +85,42 @@ fn per_arm(p: f64, delta: f64) -> f64 {
     let var = |x: f64| x * (1. - x);
     ((1.96 * (2. * var(m)).sqrt() + 0.842 * (var(p) + var(q)).sqrt()) / delta).powi(2)
 }
+/// First eligible opportunity, before the normal final throw is resolved.
+/// Repeated menus after medicine are not additional members. This is an
+/// upper bound: a block or a successful fourth throw can erase the contrast.
+fn can_extend(log: &str) -> bool {
+    path(log) == 1
+        && log
+            .lines()
+            .take_while(|l| !l.starts_with("battle trainer "))
+            .any(|l| {
+                l.starts_with("wild capture: 1 throws in budget, HP ")
+                    && l.contains("a failed throw gives the opponent a turn.")
+                    && !l.contains("Block confirmed")
+            })
+}
+#[test]
+fn no_helper_or_emergency_throws_in_design() {
+    let prompt =
+        "wild capture: 1 throws in budget, HP 21/32; a failed throw gives the opponent a turn.";
+    let primary = "legal: keep scout\ncommit\t4\tscout\tgo\n";
+    assert!(can_extend(&format!("{primary}{prompt}\n{prompt}")));
+    for prefix in [
+        "legal: scout\ncommit\t4\tscout\tforced\n",
+        "legal: keep scout\ncommit\t3\tkeep\tstay\n",
+    ] {
+        assert!(!can_extend(&format!("{prefix}{prompt}")));
+    }
+    for other in [
+        format!("{prompt} Block confirmed: RUN unavailable."),
+        format!("battle trainer wins=1 map=1000 |\n{prompt}"),
+        "wild capture: 1 throws in budget, HP 20/20; Route 6 HM partner only.".to_owned(),
+    ] {
+        assert!(!can_extend(&format!("{primary}{other}")));
+    }
+}
 pub(crate) fn run(root: &Path) -> Result<String> {
+    let mut fourth = Stratum::default();
     let mut rows = [Stratum::default(); 6];
     let mut total = Counts::default();
     let mut out = String::from(
@@ -103,6 +138,9 @@ pub(crate) fn run(root: &Path) -> Result<String> {
                 if i < 4 && path(log) != usize::from(i >= 2) && !(state == "hold" && path(log) == 3)
                 {
                     return Err("pre-trial policy did not match score".into());
+                }
+                if can_extend(log) {
+                    fourth.record(w, state, log, badge)?;
                 }
                 rows[i].record(w, state, log, badge)
             },
@@ -175,6 +213,20 @@ pub(crate) fn run(root: &Path) -> Result<String> {
     writeln!(
         out,
         "\nNormal approximation for planning only, using the historical proportions, independent draws and no losses. Sparse-event tests, guardrails or attrition may need more. The score is measured before treatment: a new study could predeclare a test among eligible runners, still counting unsuccessful catches and travel losses, and report reach and all-draw outcomes. It must not filter by whether a catch succeeded. No retrospective change to the [original decision rule](FOREST-TRIAL.md), no substitution for missing assignments, no policy promotion.\n\nReproduce with `review-round forest-design routes/blind/waves`. The command fixes the final pre-trial wave; it never looks at active games."
+    )?;
+    writeln!(
+        out,
+        "\n## Reach check: spending more balls\n\nOnly {} of {n} starts ({:.2}%) recorded a voluntary scout followed by an unblocked Forest capture menu with one ordinary throw remaining. That is an upper bound on the opportunities for extending the budget **at that menu**. Count each game once even if medicine reopens the choice. Do not include compulsory scouting or emergency and HM-partner catches. Of these starts, {} fainted before the first Forest trainer menu, {} beat the first two trainers, {} entered Pewter Gym, {} beat Brock, {} reached Route 25 and {} were holds.\n\nAt this incidence a six-wave comparison would touch about {:.0} opportunities per arm. Even a one percentage point gain conditional on this opportunity would imply only {:.1} extra badges at the original size. Do not start another short all-draw test on this mechanism alone.",
+        fourth.n,
+        100. * rate(fourth.n, n),
+        fourth.before_menu,
+        fourth.two,
+        fourth.gym,
+        fourth.badge,
+        fourth.downstream,
+        fourth.holds,
+        arm as f64 * rate(fourth.n, n),
+        0.01 * arm as f64 * rate(fourth.n, n)
     )?;
     Ok(out)
 }
