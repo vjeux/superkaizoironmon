@@ -1,0 +1,89 @@
+#1 frame 9863
+Bedroom PC withdrawn; bag IDs [215]
+battle lab wins=0 map=4003 | RAICHU L5 HP 18/18 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[18, 17, 6, 12, 23, 12] status=00
+vs SALAMENCE L8 bar 48/48 public types=[16, 2] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+2: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=757 transitions=9944 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=1279,clear=131,ko=637 2:n=768,value=1280,clear=131,ko=637 3:n=2304,value=1420,clear=417,ko=1887 4:n=2304,value=4035,clear=864,ko=1440
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 36536
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: RAICHU L9 FLASH FIRE [25, 27, 7, 19, 38, 18] ["SIGNAL BEAM", "DRILL PECK", "SHADOW PUNCH", "BLIZZARD"] strength=21147
+Checkpoint: crossing-v1 estimated scout minus keep value +0.000627; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 25/25 status 00 bag [215, 70, 13]
+legal: keep scout
+Alternative: keep
+commit	2	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#3 frame 37468
+Forest: SLOWKING L6; commit on capture, without checking its stats | map 1000 level 9 HP 25/25 status 00 bag [215, 70, 13]
+legal: catch pass keep
+Alternative: catch
+commit	3	pass	Forest candidate: level 6, public BST 490, encounter 1. Compare potential to capture exposure without seeing stats.
+#4 frame 38251
+Forest: SLOWKING L6; commit on capture, without checking its stats | map 1000 level 9 HP 25/25 status 00 bag [215, 70, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 490, encounter 2. Compare potential to capture exposure without seeing stats.
+#5 frame 39043
+Forest: SLOWKING L6; commit on capture, without checking its stats | map 1000 level 9 HP 25/25 status 00 bag [215, 70, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 490, encounter 3. Compare potential to capture exposure without seeing stats.
+#6 frame 39854
+Forest: SLOWKING L6; commit on capture, without checking its stats | map 1000 level 9 HP 25/25 status 00 bag [215, 70, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 490, encounter 4. Compare potential to capture exposure without seeing stats.
+#7 frame 40949
+Forest: CACTURNE L6; commit on capture, without checking its stats | map 1000 level 9 HP 25/25 status 00 bag [215, 70, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 475, encounter 5. Compare potential to capture exposure without seeing stats.
+#8 frame 41677
+Forest: SLOWKING L6; commit on capture, without checking its stats | map 1000 level 9 HP 25/25 status 00 bag [215, 70, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 490, encounter 6. Compare potential to capture exposure without seeing stats.
+#9 frame 42587
+Forest: CACTURNE L6; commit on capture, without checking its stats | map 1000 level 9 HP 25/25 status 00 bag [215, 70, 13]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 475, encounter 7. Compare potential to capture exposure without seeing stats.
+#10 frame 43378
+Forest: SLOWKING L8; commit on capture, without checking its stats | map 1000 level 9 HP 25/25 status 00 bag [215, 70, 13]
+legal: catch pass keep
+Alternative: pass
+commit	10	catch	Forest candidate: level 8, public BST 490, encounter 8. Compare potential to capture exposure without seeing stats.
+#11 frame 43378
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 44439
+wild capture: 3 throws in budget, HP 12/25; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 13 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 12 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	12	item2	Survive another observed hit before risking a throw.
+#13 frame 45283
+wild capture: 3 throws in budget, HP 11/25; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	13	flee	Break off a catch when another observed hit would knock out the lead.
+#14 frame 45433
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 9 HP 11/25 status 08 bag [215, 70]
+legal: press center
+Alternative: press
+commit	14	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+ended: frames=46966 wins=1 status=s: lead fainted in field or wild encounter

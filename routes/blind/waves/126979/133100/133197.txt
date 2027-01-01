@@ -1,0 +1,267 @@
+#1 frame 9942
+Bedroom PC withdrawn; bag IDs [17]
+battle lab wins=0 map=4003 | HYPNO L5 HP 21/21 STATIC effective [hp,atk,def,spe,spa,spd]=[21, 23, 13, 14, 11, 6] status=00
+vs VOLTORB L8 bar 48/48 public types=[13, 13] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=5 slower=20. Not observed enemy speed.
+1: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2671 transitions=16013 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=3072,value=2089,clear=713,ko=2358 4:n=3072,value=3568,clear=1052,ko=2019
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10549
+battle lab wins=0 map=4003 | HYPNO L5 HP 21/21 STATIC effective [hp,atk,def,spe,spa,spd]=[21, 23, 13, 14, 11, 6] status=00
+vs VOLTORB L8 bar 11/48 public types=[13, 13] BST=330
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=5 slower=20. Not observed enemy speed.
+1: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=204 transitions=9251 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=3072,value=9551,clear=2414,ko=658 4:n=3072,value=9592,clear=2424,ko=648
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11167
+level-up: THUNDER WAVE power=0 acc=100 type=13 prio=0
+1: SAFEGUARD power=0 acc=0 type=0 prio=0
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36555
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HYPNO L7 STATIC [25, 30, 16, 18, 13, 6] ["SAFEGUARD", "DRAGON CLAW", "SELFDESTRUCT", "DYNAMICPUNCH"] strength=4644
+Checkpoint: crossing-v1 estimated scout minus keep value +0.118027; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 25/25 status 00 bag [17, 109, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37502
+Forest: MANKEY L5; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [17, 109, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 305, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38434
+Forest: TAUROS L8; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [17, 109, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 490, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38434
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39169
+wild capture: 3 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39946
+wild capture: 2 throws in budget, HP 4/25; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 21 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 3 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	9	item2	Survive another observed hit before risking a throw.
+#10 frame 40906
+wild capture: 2 throws in budget, HP 6/25; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	10	flee	Break off a catch when another observed hit would knock out the lead.
+#11 frame 41057
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 6/25 status 40 bag [17, 109]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 49468
+battle trainer wins=1 map=1000 | HYPNO L7 HP 25/25 STATIC effective [hp,atk,def,spe,spa,spd]=[25, 30, 16, 18, 13, 6] status=00
+vs PILOSWINE L9 bar 48/48 public types=[15, 4] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=3862 transitions=31656 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=6279,clear=2873,ko=3233 4:n=6144,value=7949,clear=3499,ko=2614
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 49735
+battle trainer wins=1 map=1000 | HYPNO L7 HP 25/25 STATIC effective [hp,atk,def,spe,spa,spd]=[25, 30, 16, 18, 13, 6] status=00
+vs PILOSWINE L9 bar 48/48 public types=[15, 4] BST=450
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=4146 transitions=33139 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=7573,clear=3345,ko=2717 4:n=6144,value=9173,clear=3944,ko=2125
+Alternative: move2
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 50049
+battle trainer wins=1 map=1000 | HYPNO L7 HP 22/25 STATIC effective [hp,atk,def,spe,spa,spd]=[25, 30, 16, 18, 13, 6] status=00
+vs PILOSWINE L9 bar 48/48 public types=[15, 4] BST=450
+Exposure: since previous prompt HP 25 -> 22, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 3 physical ability-adjusted acc=50
+item3: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item3
+Tree: nodes=5061 transitions=38650 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=8651,clear=3778,ko=2141 4:n=6144,value=9444,clear=4065,ko=1849
+Alternative: move2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 50310
+battle trainer wins=1 map=1000 | HYPNO L7 HP 22/25 STATIC effective [hp,atk,def,spe,spa,spd]=[25, 30, 16, 18, 13, 6] status=00
+vs PILOSWINE L9 bar 48/48 public types=[15, 4] BST=450
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 2 physical ability-adjusted acc=50
+item3: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item3
+Tree: nodes=6626 transitions=42266 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=8152,clear=3564,ko=2282 4:n=6144,value=9004,clear=3872,ko=1972
+Alternative: move2
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 50718
+battle trainer wins=1 map=1000 | HYPNO L7 HP 22/25 STATIC effective [hp,atk,def,spe,spa,spd]=[25, 30, 16, 18, 13, 6] status=00
+vs PILOSWINE L9 bar 19/48 public types=[15, 4] BST=450
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 1 physical ability-adjusted acc=50
+item3: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item3
+Tree: nodes=1073 transitions=30656 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13129,clear=5563,ko=581 4:n=6144,value=13396,clear=5652,ko=492
+Alternative: move2
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 51165
+battle trainer wins=1 map=1000 | HYPNO L7 HP 22/25 STATIC effective [hp,atk,def,spe,spa,spd]=[25, 30, 16, 18, 13, 6] status=00
+vs PILOSWINE L9 bar 19/48 public types=[15, 4] BST=450
+Exposure: since previous prompt HP 22 -> 22, opposing bar 19 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 0 physical ability-adjusted acc=50 unavailable
+item3: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 item3
+Tree: nodes=230 transitions=35604 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=12288,value=14668,clear=12288,ko=0
+Alternative: move1
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 51608
+battle trainer wins=1 map=1000 | HYPNO L7 HP 22/25 STATIC effective [hp,atk,def,spe,spa,spd]=[25, 30, 16, 18, 13, 6] status=00
+vs PILOSWINE L9 bar 1/48 public types=[15, 4] BST=450
+Exposure: since previous prompt HP 22 -> 22, opposing bar 19 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 14 special ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 0 physical ability-adjusted acc=50 unavailable
+item3: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 item3
+Tree: nodes=1 transitions=12288 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=12288,value=14838,clear=12288,ko=0
+Alternative: move1
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 53138
+battle trainer wins=1 map=1000 | HYPNO L10 HP 29/32 STATIC effective [hp,atk,def,spe,spa,spd]=[32, 41, 21, 24, 17, 7] status=00
+vs MAROWAK L9 bar 48/48 public types=[4, 4] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 13 special ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 0 physical ability-adjusted acc=50 unavailable
+item3: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 item3
+Tree: nodes=2524 transitions=41773 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=12288,value=7476,clear=6862,ko=5426
+Alternative: move1
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 53499
+battle trainer wins=1 map=1000 | HYPNO L10 HP 29/32 STATIC effective [hp,atk,def,spe,spa,spd]=[32, 41, 21, 24, 17, 7] status=00
+vs MAROWAK L9 bar 38/48 public types=[4, 4] BST=425
+Exposure: since previous prompt HP 29 -> 29, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 12 special ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 0 physical ability-adjusted acc=50 unavailable
+item3: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 item3
+Tree: nodes=1039 transitions=44469 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=12288,value=9257,clear=8244,ko=4044
+Alternative: move1
+commit	20	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 53928
+battle trainer wins=1 map=1000 | HYPNO L10 HP 9/32 STATIC effective [hp,atk,def,spe,spa,spd]=[32, 41, 21, 24, 17, 7] status=00
+vs MAROWAK L9 bar 28/48 public types=[4, 4] BST=425
+Exposure: since previous prompt HP 29 -> 9, opposing bar 38 -> 28. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 11 special ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 0 physical ability-adjusted acc=50 unavailable
+item3: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 item3
+Tree: nodes=86 transitions=18416 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=Some(true) asleep=false reflect=false heal=Some(3) cure=None weather=Some(0) 2:n=6144,value=131,clear=483,ko=5661 5:n=6144,value=324,clear=573,ko=5571
+Alternative: move2
+commit	21	item3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 54523
+battle trainer wins=1 map=1000 | HYPNO L10 HP 29/32 STATIC effective [hp,atk,def,spe,spa,spd]=[32, 41, 21, 24, 17, 7] status=00
+vs MAROWAK L9 bar 28/48 public types=[4, 4] BST=425
+Exposure: since previous prompt HP 9 -> 29, opposing bar 28 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 11 special ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 0 physical ability-adjusted acc=50 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2
+Tree: nodes=177 transitions=29435 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=12288,value=11267,clear=9741,ko=2547
+Alternative: move1
+commit	22	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 54791
+battle trainer wins=1 map=1000 | HYPNO L10 HP 9/32 STATIC effective [hp,atk,def,spe,spa,spd]=[32, 41, 21, 24, 17, 7] status=00
+vs MAROWAK L9 bar 17/48 public types=[4, 4] BST=425
+Exposure: since previous prompt HP 29 -> 9, opposing bar 28 -> 17. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 10 special ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 0 physical ability-adjusted acc=50 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2
+Tree: nodes=5 transitions=15332 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=12288,value=3417,clear=3774,ko=8514
+Alternative: move1
+commit	23	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=55023 wins=1 status=t47,45: lead fainted

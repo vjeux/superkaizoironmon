@@ -1,0 +1,382 @@
+#1 frame 9841
+Bedroom PC withdrawn; bag IDs [27]
+battle lab wins=0 map=4003 | GENGAR L5 HP 22/22 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[22, 16, 18, 6, 16, 14] status=00
+vs MARSHTOMP L8 bar 48/48 public types=[11, 4] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100
+3: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=369 transitions=10654 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=11244,clear=2361,ko=231 3:n=2592,value=8801,clear=1897,ko=695 4:n=1056,value=7739,clear=689,ko=367
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10067
+battle lab wins=0 map=4003 | GENGAR L5 HP 13/22 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[22, 16, 18, 6, 16, 14] status=00
+vs MARSHTOMP L8 bar 48/48 public types=[11, 4] BST=405
+Exposure: since previous prompt HP 22 -> 13, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100
+3: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=431 transitions=13609 predictor=pressure reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2304,value=11134,clear=2080,ko=224 3:n=2304,value=10873,clear=2049,ko=255 4:n=768,value=9438,clear=600,ko=168 5:n=768,value=9128,clear=582,ko=186
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11160
+level-up: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0
+2: HELPING HAND power=0 acc=100 type=0 prio=5
+3: GROWL power=0 acc=100 type=0 prio=0
+4: SACRED FIRE power=100 acc=95 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 18525
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild NIDORAN♀ L5: flee or spend medicine; HP 17/29 status=00
+item0: id=27 heal=60
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 19046
+wild NIDORAN♀ L5: flee or spend medicine; HP 16/29 status=00
+item0: id=27 heal=60
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 19705
+wild NIDORAN♀ L5: flee or spend medicine; HP 10/29 status=00
+item0: id=27 heal=60
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 20243
+wild NIDORAN♀ L5: flee or spend medicine; HP 9/29 status=00
+item0: id=27 heal=60
+legal: flee item0
+Alternative: flee
+commit	7	item0	Treat urgent damage or status in battle before attempting another escape.
+#8 frame 31099
+wild NIDORAN♀ L3: flee or spend medicine; HP 28/29 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 32066
+wild NIDORAN♀ L3: flee or spend medicine; HP 28/29 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 41588
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GENGAR L8 ROUGH SKIN [29, 23, 27, 7, 23, 19] ["FRENZY PLANT", "EXTREMESPEED", "GROWL", "SACRED FIRE"] strength=11305
+Checkpoint: crossing-v1 estimated scout minus keep value -0.120592; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 29/29 status 00 bag [13, 182]
+legal: keep scout
+Alternative: scout
+commit	10	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#11 frame 44394
+battle trainer wins=1 map=1000 | GENGAR L8 HP 29/29 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[29, 23, 27, 7, 23, 19] status=00
+vs BLASTOISE L9 bar 48/48 public types=[11, 11] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2801 transitions=34258 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12771,clear=4191,ko=417 2:n=4608,value=11956,clear=3983,ko=625 3:n=1536,value=11415,clear=1277,ko=259 4:n=1536,value=11574,clear=1296,ko=240
+Alternative: move2
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 45871
+battle trainer wins=1 map=1000 | GENGAR L10 HP 32/34 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[34, 27, 32, 8, 28, 23] status=00
+vs DIGLETT L9 bar 45/48 public types=[4, 4] BST=265
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=331 transitions=22313 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14013,clear=1535,ko=1 2:n=4608,value=14668,clear=4601,ko=7 3:n=1536,value=14248,clear=1529,ko=7 4:n=4608,value=14643,clear=4598,ko=10
+Alternative: move4
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 46198
+battle trainer wins=1 map=1000 | GENGAR L10 HP 30/34 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[34, 27, 32, 8, 28, 23] status=00
+vs DIGLETT L9 bar 23/48 public types=[4, 4] BST=265
+Exposure: since previous prompt HP 32 -> 30, opposing bar 45 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+3: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=107 transitions=17682 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13853,clear=1533,ko=3 2:n=4608,value=14708,clear=4603,ko=5 3:n=1536,value=14376,clear=1534,ko=2 4:n=4608,value=14731,clear=4602,ko=6
+Alternative: move2
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 47213
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 33/37 status 00 bag [13, 182, 183, 190]
+legal: press center
+Alternative: press
+commit	14	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#15 frame 55183
+battle trainer wins=2 map=1000 | GENGAR L11 HP 37/37 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[37, 29, 35, 8, 30, 25] status=00
+vs NIDORAN♀ L11 bar 48/48 public types=[3, 3] BST=275
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1196 transitions=29336 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14299,clear=1498,ko=38 2:n=4608,value=14770,clear=4574,ko=34 3:n=1536,value=14371,clear=1499,ko=37 4:n=4608,value=14806,clear=4577,ko=31
+Alternative: move2
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55838
+battle trainer wins=2 map=1000 | GENGAR L11 HP 32/37 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[37, 29, 35, 2, 30, 25] status=40
+vs NIDORAN♀ L11 bar 3/48 public types=[3, 3] BST=275
+Exposure: since previous prompt HP 37 -> 32, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=483 transitions=20307 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=14013,clear=863,ko=1 2:n=4320,value=14779,clear=4315,ko=5 3:n=2256,value=14436,clear=2247,ko=9 4:n=4320,value=14630,clear=4314,ko=6 5:n=864,value=14380,clear=863,ko=1
+Alternative: move4
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 56527
+battle trainer wins=2 map=1000 | GENGAR L12 HP 34/39 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[39, 31, 38, 2, 32, 26] status=40
+vs PINECO L11 bar 48/48 public types=[6, 6] BST=290
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+3: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=1967 transitions=29101 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=13776,clear=830,ko=34 2:n=4320,value=14158,clear=4231,ko=89 3:n=2256,value=14028,clear=2192,ko=64 4:n=4320,value=14425,clear=4262,ko=58 5:n=864,value=14003,clear=844,ko=20
+Alternative: move2
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 56739
+battle trainer wins=2 map=1000 | GENGAR L12 HP 30/39 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[39, 31, 38, 2, 32, 26] status=40
+vs PINECO L11 bar 48/48 public types=[6, 6] BST=290
+Exposure: since previous prompt HP 34 -> 30, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+3: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=2337 transitions=30843 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=13394,clear=828,ko=36 2:n=2256,value=13929,clear=2218,ko=38 3:n=864,value=13858,clear=847,ko=17 4:n=4320,value=14202,clear=4284,ko=36 5:n=4320,value=14049,clear=4261,ko=59
+Alternative: item0
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 57841
+battle trainer wins=2 map=1000 | GENGAR L12 HP 24/39 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[39, 31, 38, 2, 32, 26] status=40
+vs AIPOM L11 bar 45/48 public types=[0, 0] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+3: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=5554 transitions=38125 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 1:n=2256,value=11740,clear=2019,ko=236 2:n=864,value=11759,clear=778,ko=86 3:n=864,value=11155,clear=744,ko=120 4:n=4320,value=12067,clear=3910,ko=409 5:n=4320,value=12282,clear=3968,ko=351
+Alternative: move4
+commit	19	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 58893
+battle trainer wins=2 map=1000 | GENGAR L12 HP 28/39 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[39, 31, 38, 2, 32, 26] status=40
+vs AIPOM L11 bar 37/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 24 -> 28, opposing bar 45 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+3: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2055 transitions=29418 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=11598,clear=1345,ko=191 2:n=4608,value=11920,clear=4113,ko=495 3:n=1536,value=10333,clear=1225,ko=311 4:n=4608,value=12165,clear=4122,ko=486
+Alternative: move2
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 59643
+battle trainer wins=2 map=1000 | GENGAR L12 HP 15/39 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[39, 31, 38, 2, 32, 26] status=40
+vs AIPOM L11 bar 11/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 28 -> 15, opposing bar 37 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+3: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 2 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=105 transitions=16150 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=9438,clear=1186,ko=350 2:n=4608,value=12159,clear=4169,ko=439 3:n=1536,value=7685,clear=951,ko=585 4:n=4608,value=10113,clear=3609,ko=999
+Alternative: move4
+commit	21	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 60110
+level-up: PSYCHIC power=90 acc=100 type=14 prio=0
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+3: GROWL power=0 acc=100 type=0 prio=0
+4: SACRED FIRE power=100 acc=95 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	22	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#23 frame 60848
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 13 HP 18/42 status 40 bag [182, 183, 190]
+legal: press center
+Alternative: press
+commit	23	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#24 frame 70329
+battle trainer wins=3 map=1000 | GENGAR L13 HP 42/42 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[42, 34, 41, 9, 35, 28] status=00
+vs CACTURNE L11 bar 48/48 public types=[12, 17] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=863 transitions=24848 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13368,clear=1944,ko=120 2:n=5136,value=14556,clear=5101,ko=35 4:n=5136,value=14818,clear=5119,ko=17
+Alternative: move2
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 71387
+battle trainer wins=3 map=1000 | GENGAR L14 HP 44/44 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[44, 36, 43, 9, 37, 30] status=00
+vs MANKEY L12 bar 48/48 public types=[1, 1] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=258 transitions=19368 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14358,clear=1533,ko=3 2:n=4608,value=14839,clear=4607,ko=1 3:n=4608,value=15088,clear=4608,ko=0 4:n=1536,value=14818,clear=1533,ko=3
+Alternative: move2
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 72326
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 47/47 status 00 bag [205, 182, 183, 190]
+legal: press center
+Alternative: center
+commit	26	press	Preserve high health and avoid extra wild encounters on the return trip.
+#27 frame 75874
+battle trainer wins=4 map=1000 | GENGAR L15 HP 46/47 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[47, 38, 46, 9, 39, 32] status=00
+vs MURKROW L11 bar 48/48 public types=[17, 2] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 9 special ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=726 transitions=25794 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14286,clear=2052,ko=12 2:n=5136,value=14890,clear=5136,ko=0 4:n=5136,value=14808,clear=5130,ko=6
+Alternative: move4
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 76249
+battle trainer wins=4 map=1000 | GENGAR L15 HP 41/47 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[47, 19, 46, 9, 39, 32] status=10
+vs MURKROW L11 bar 19/48 public types=[17, 2] BST=405
+Exposure: since previous prompt HP 46 -> 41, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 9 special ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=71 transitions=13617 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13351,clear=2055,ko=9 2:n=5136,value=14792,clear=5136,ko=0 4:n=5136,value=14442,clear=5125,ko=11
+Alternative: move4
+commit	28	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 76941
+battle trainer wins=4 map=1000 | GENGAR L15 HP 29/47 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[47, 19, 46, 9, 39, 32] status=10
+vs MURKROW L11 bar 4/48 public types=[17, 2] BST=405
+Exposure: since previous prompt HP 41 -> 29, opposing bar 19 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 3 physical ability-adjusted acc=100
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 9 special ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=185 transitions=16800 predictor=pressure reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12510,clear=2001,ko=63 2:n=5136,value=13623,clear=5018,ko=118 4:n=5136,value=13369,clear=5000,ko=136
+Alternative: move4
+commit	29	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 77550
+battle trainer wins=4 map=1000 | GENGAR L15 HP 24/47 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[47, 19, 46, 9, 39, 32] status=10
+vs NIDOKING L11 bar 48/48 public types=[3, 4] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 2 physical ability-adjusted acc=100
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 9 special ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1109 transitions=24307 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=4197,clear=582,ko=954 2:n=1536,value=4771,clear=628,ko=908 3:n=4608,value=9587,clear=3382,ko=1226 4:n=4608,value=6326,clear=2371,ko=2237
+Alternative: move4
+commit	30	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 78325
+level-up: HEADBUTT power=70 acc=100 type=0 prio=0 contact
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+3: PSYCHIC power=90 acc=100 type=14 prio=0
+4: SACRED FIRE power=100 acc=95 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	31	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+ended: frames=79131 wins=4 status=done: lead fainted

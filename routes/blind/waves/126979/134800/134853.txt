@@ -1,0 +1,108 @@
+#1 frame 9841
+Bedroom PC withdrawn; bag IDs [35]
+battle lab wins=0 map=4003 | SCYTHER L5 HP 18/18 POISON POINT effective [hp,atk,def,spe,spa,spd]=[18, 16, 14, 13, 18, 12] status=00
+vs SPEAROW L8 bar 48/48 public types=[0, 2] BST=262
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=9 slower=13. Not observed enemy speed.
+1: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+2: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=747 transitions=14744 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=4802,clear=1337,ko=1735 4:n=3072,value=9890,clear=2498,ko=574
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10456
+battle lab wins=0 map=4003 | SCYTHER L5 HP 18/18 POISON POINT effective [hp,atk,def,spe,spa,spd]=[18, 16, 14, 13, 18, 12] status=00
+vs SPEAROW L8 bar 16/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=9 slower=13. Not observed enemy speed.
+1: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+2: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=60 transitions=9596 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=11134,clear=2784,ko=288 4:n=3072,value=12450,clear=3072,ko=0
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10981
+level-up: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+1: SKULL BASH power=100 acc=100 type=0 prio=0 contact
+2: MEMENTO power=0 acc=100 type=17 prio=0
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0
+4: SPARK power=65 acc=100 type=13 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36856
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SCYTHER L6 POISON POINT [19, 18, 16, 15, 21, 14] ["FIRE PUNCH", "MEMENTO", "SELFDESTRUCT", "SPARK"] strength=18900
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 19/19 status 00 bag [35, 39, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37853
+Forest: CACNEA L5; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [35, 39, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 335, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38793
+Forest: POLIWAG L5; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [35, 39, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 300, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 39751
+Forest: POLIWAG L8; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [35, 39, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 300, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 40039
+wild POLIWAG L8: flee or spend medicine; HP 8/19 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 40406
+wild POLIWAG L8: flee or spend medicine; HP 6/19 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	9	item2	Treat urgent damage or status in battle before attempting another escape.
+#10 frame 41467
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 9/19 status 40 bag [35, 39]
+legal: press center
+Alternative: press
+commit	10	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#11 frame 49683
+battle trainer wins=1 map=1000 | SCYTHER L6 HP 19/19 POISON POINT effective [hp,atk,def,spe,spa,spd]=[19, 18, 16, 15, 21, 14] status=00
+vs SENTRET L9 bar 48/48 public types=[0, 0] BST=215
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=1579 transitions=33029 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=10590,clear=4544,ko=1600 4:n=6144,value=10623,clear=4554,ko=1590
+Alternative: move1
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 50035
+battle trainer wins=1 map=1000 | SCYTHER L6 HP 5/19 POISON POINT effective [hp,atk,def,spe,spa,spd]=[19, 18, 16, 15, 21, 14] status=00
+vs SENTRET L9 bar 27/48 public types=[0, 0] BST=215
+Exposure: since previous prompt HP 19 -> 5, opposing bar 48 -> 27. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=13 transitions=13318 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=970,clear=833,ko=5311 4:n=6144,value=1594,clear=1098,ko=5046
+Alternative: move1
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=50352 wins=1 status=t47,45: lead fainted

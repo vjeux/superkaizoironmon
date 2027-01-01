@@ -1,0 +1,132 @@
+#1 frame 9800
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | CHARIZARD L5 HP 22/22 MINUS effective [hp,atk,def,spe,spa,spd]=[22, 16, 8, 15, 18, 17] status=00
+vs BLAZIKEN L8 bar 48/48 public types=[10, 1] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2250 transitions=14993 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=2711,clear=722,ko=1870 3:n=1056,value=2153,clear=250,ko=806 4:n=2592,value=4121,clear=993,ko=1599
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10585
+level-up: REVENGE power=60 acc=100 type=1 prio=-4 contact
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact
+2: HORN DRILL power=1 acc=30 type=0 prio=0 contact
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36475
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CHARIZARD L9 MINUS [32, 25, 12, 23, 29, 27] ["POISON TAIL", "REVENGE", "LOW KICK", "HYDRO CANNON"] strength=28152
+Checkpoint: crossing-v1 estimated scout minus keep value -0.071207; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 32/32 status 00 bag [13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39163
+battle trainer wins=1 map=1000 | CHARIZARD L9 HP 32/32 MINUS effective [hp,atk,def,spe,spa,spd]=[32, 25, 12, 23, 29, 27] status=00
+vs LOMBRE L9 bar 48/48 public types=[11, 12] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1501 transitions=30568 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13980,clear=4279,ko=329 2:n=4608,value=13580,clear=4191,ko=417 3:n=1536,value=13433,clear=1384,ko=152 4:n=1536,value=12029,clear=1266,ko=270
+Alternative: move2
+commit	4	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 39968
+battle trainer wins=1 map=1000 | CHARIZARD L9 HP 30/32 MINUS effective [hp,atk,def,spe,spa,spd]=[32, 25, 12, 23, 29, 27] status=00
+vs LOMBRE L9 bar 20/48 public types=[11, 12] BST=340
+Exposure: since previous prompt HP 32 -> 30, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 24 physical ability-adjusted acc=100
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item0: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 4 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=48 transitions=16009 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=15162,clear=4606,ko=2 2:n=1536,value=14150,clear=1457,ko=79 3:n=4608,value=14470,clear=4467,ko=141 4:n=1536,value=13204,clear=1399,ko=137
+Alternative: move3
+commit	5	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 41321
+battle trainer wins=1 map=1000 | CHARIZARD L10 HP 26/34 MINUS effective [hp,atk,def,spe,spa,spd]=[34, 28, 12, 25, 31, 30] status=08
+vs SEADRA L9 bar 45/48 public types=[11, 11] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 23 physical ability-adjusted acc=100
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item0: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 3 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=4141 transitions=35976 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 1:n=4320,value=8291,clear=2752,ko=1568 2:n=4320,value=8647,clear=2842,ko=1478 3:n=2256,value=7934,clear=1388,ko=868 4:n=864,value=5718,clear=407,ko=457 5:n=864,value=5906,clear=423,ko=441
+Alternative: move1
+commit	6	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 42073
+battle trainer wins=1 map=1000 | CHARIZARD L10 HP 20/34 MINUS effective [hp,atk,def,spe,spa,spd]=[34, 28, 6, 25, 31, 30] status=08
+vs SEADRA L9 bar 28/48 public types=[11, 11] BST=440
+Exposure: since previous prompt HP 26 -> 20, opposing bar 45 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 23 physical ability-adjusted acc=100
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 9 physical ability-adjusted acc=100
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item0: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 2 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=697 transitions=25636 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 1:n=4320,value=9950,clear=3194,ko=1126 2:n=864,value=9500,clear=611,ko=253 3:n=4320,value=9877,clear=3205,ko=1115 4:n=864,value=7191,clear=494,ko=370 5:n=2256,value=9769,clear=1663,ko=593
+Alternative: move3
+commit	7	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 42789
+battle trainer wins=1 map=1000 | CHARIZARD L10 HP 2/34 MINUS effective [hp,atk,def,spe,spa,spd]=[34, 28, 6, 25, 31, 30] status=08
+vs SEADRA L9 bar 15/48 public types=[11, 11] BST=440
+Exposure: since previous prompt HP 20 -> 2, opposing bar 28 -> 15. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 22 physical ability-adjusted acc=100
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 9 physical ability-adjusted acc=100
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item0: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 1 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=30 transitions=16344 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 1:n=864,value=746,clear=106,ko=758 2:n=864,value=1025,clear=123,ko=741 3:n=2256,value=4962,clear=945,ko=1311 4:n=4320,value=7467,clear=2749,ko=1571 5:n=4320,value=9107,clear=3087,ko=1233
+Alternative: move4
+commit	8	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 43590
+battle trainer wins=1 map=1000 | CHARIZARD L10 HP 8/34 MINUS effective [hp,atk,def,spe,spa,spd]=[34, 28, 6, 25, 31, 30] status=08
+vs SEADRA L9 bar 15/48 public types=[11, 11] BST=440
+Exposure: since previous prompt HP 2 -> 8, opposing bar 15 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 22 physical ability-adjusted acc=100
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 9 physical ability-adjusted acc=100
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5 transitions=12324 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=827,clear=192,ko=1344 2:n=1536,value=-914,clear=9,ko=1527 3:n=4608,value=5463,clear=2034,ko=2574 4:n=4608,value=8010,clear=3024,ko=1584
+Alternative: move3
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=43826 wins=1 status=t47,45: lead fainted
