@@ -311,6 +311,14 @@ The [six post-trial waves](385027/STRATEGY.md) now cover 73,728 observed starts:
 * [Magneton 399,192](397315/399100/399192.txt) had 34/132 HP and no Eruption left on Route 9. ThunderPunch hit Solrock, which survived and used Revenge. The search had scored 4,628 duel clears in 5,136 samples. A high average score did not rule out a lethal counterattack. [Stock audit](397315/399100/399192.badges.tsv): 50 victories, 363,722 masks, LE16 SHA-256 `9d14aa69bc1b9058de5237641324ab5f3a3d3a74f6a0cd1a47fce4e58a3c2c7a`.
 * [Milotic 397,910](397315/397900/397910.txt) is a classification issue, not a live continuation. The journal ends at battle outcome 2 after selecting an Antidote. The displayed loss sequence showed Moltres using Frenzy Plant and Milotic fainting, followed by a whiteout. The frozen review kept the unfamiliar end marker as a hold. Leave the index unchanged and never retry it.
 
+## Wave 409,603: a narrow finish and an empty moveset
+
+[Games 409,603–421,890](409603/README.md): 12,288 originals, 101,184 reviewed decisions, 174 flags, 134 holds and three no-starter records. 417 beat Rick and Doug, 201 reached Pewter Gym, 17 beat Brock, three reached Route 25, and one beat Surge. This was a weak badge result. The [earlier comparison window](409603/STRATEGY.md) is still incomplete.
+
+[Alakazam 415,213](409603/415200/415213.txt) took two Drill Pecks in Rock Tunnel. Dragonite's bar went from 48 to 31 after Aeroblast, then to 18 after Seismic Toss and a visible Oran Berry. At 44/150 HP, the final Aeroblast edged out Seismic Toss by 40 simulated duel clears in 4,608. It failed to finish Dragonite, and another Drill Peck ended the run. The bar change included a heal and is not a clean estimate of a second Toss. [Stock audit](409603/415200/415213.badges.tsv): 53 wins, 387,197 masks, LE16 SHA-256 `2100b783192290fde01b549107ccc9f526791e55d7ba9bb88733d141cc863801`.
+
+[Xatu 412,858](409603/412800/412858.txt) stopped alive at Misty. Overheat and Drill Peck were empty. Recover and Bulk Up still had PP but were prohibited in that fight. The controller did not use them or assume that the game would permit Struggle. This remains a hold, not a replacement or a confirmed faint.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

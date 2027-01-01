@@ -1,0 +1,64 @@
+#1 frame 9778
+Bedroom PC withdrawn; bag IDs [20]
+battle lab wins=0 map=4003 | RHYDON L5 HP 27/27 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[27, 11, 12, 8, 18, 12] status=00
+vs KRABBY L8 bar 48/48 public types=[11, 11] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: FIRE SPIN power=15 acc=70 type=10 prio=0 PP 15 special ability-adjusted acc=70
+2: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100
+3: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+4: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1483 transitions=15958 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=4249,clear=416,ko=640 3:n=2592,value=6775,clear=1508,ko=1084 4:n=2592,value=7339,clear=1616,ko=976
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10267
+battle lab wins=0 map=4003 | RHYDON L5 HP 16/27 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[27, 11, 12, 8, 18, 12] status=00
+vs KRABBY L8 bar 17/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 27 -> 16, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: FIRE SPIN power=15 acc=70 type=10 prio=0 PP 15 special ability-adjusted acc=70
+2: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100
+3: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+4: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 19 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=103 transitions=10081 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=768,value=11788,clear=734,ko=34 3:n=768,value=12253,clear=758,ko=10 4:n=2304,value=12450,clear=2304,ko=0 5:n=2304,value=12283,clear=2285,ko=19
+Alternative: item0
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36137
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: RHYDON L7 ROCK HEAD [33, 14, 16, 11, 23, 16] ["FIRE SPIN", "MAGIC COAT", "BONEMERANG", "SHOCK WAVE"] strength=18832
+Checkpoint: crossing-v1 estimated scout minus keep value -0.041900; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 33/33 status 00 bag [20, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 37726
+wild ESPEON L8: flee or spend medicine; HP 27/33 status=00
+item0: id=20 heal=999
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 39050
+battle trainer wins=1 map=1000 | RHYDON L7 HP 27/33 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[33, 14, 16, 11, 23, 16] status=00
+vs CLAYDOL L9 bar 48/48 public types=[4, 14] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: FIRE SPIN power=15 acc=70 type=10 prio=0 PP 15 special ability-adjusted acc=70
+2: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100 unavailable
+3: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+4: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=20 heal=999
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item0 item1
+Tree: nodes=9538 transitions=43045 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=5136,value=5670,clear=2235,ko=2851 3:n=5136,value=6324,clear=2453,ko=2655 5:n=2064,value=5690,clear=902,ko=1144
+Alternative: move1
+commit	5	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=39198 wins=1 status=t47,45: lead fainted

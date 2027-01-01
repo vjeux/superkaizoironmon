@@ -1,0 +1,271 @@
+#1 frame 9835
+Bedroom PC withdrawn; bag IDs [179]
+battle lab wins=0 map=4003 | SQUIRTLE L5 HP 23/23 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[23, 7, 18, 7, 11, 6] status=00
+vs PIDGEOTTO L8 bar 48/48 public types=[0, 2] BST=349
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=425 transitions=9974 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=6048,clear=404,ko=364 2:n=2304,value=10634,clear=1993,ko=311 3:n=768,value=3818,clear=277,ko=491 4:n=2304,value=6531,clear=1295,ko=1009
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10705
+level-up: HORN DRILL power=1 acc=30 type=0 prio=0 contact
+1: EMBER power=40 acc=100 type=10 prio=0
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0
+3: BLAST BURN power=150 acc=90 type=10 prio=0
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 27349
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MEGANIUM L5: flee or spend medicine; HP 1/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	3	item1	Treat urgent damage or status in battle before attempting another escape.
+#4 frame 38100
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SQUIRTLE L7 LIGHTNINGROD [28, 8, 23, 9, 14, 6] ["EMBER", "DRAGON RAGE", "BLAST BURN", "ICE PUNCH"] strength=3618
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 28/28 status 00 bag [179]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38999
+Forest: ARMALDO L5; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [179]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 495, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 40199
+Forest: ARMALDO L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 01 bag [179]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 495, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 40986
+Forest: ARMALDO L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 01 bag [179]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 495, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 40986
+wild capture: 4 throws in budget, HP 28/28; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 53762
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 45/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 7, 19, 17, 18] status=00
+vs GIRAFARIG L9 bar 48/48 public types=[0, 14] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=16034 transitions=64624 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=10738,clear=3791,ko=1087 3:n=5136,value=10258,clear=3667,ko=1274 4:n=2064,value=9465,clear=1379,ko=621
+Alternative: move3
+commit	9	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 54110
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 38/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 14, 19, 17, 18] status=00
+vs GIRAFARIG L9 bar 48/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 45 -> 38, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=15359 transitions=63242 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=10083,clear=1486,ko=511 3:n=5136,value=10970,clear=4066,ko=1016 4:n=5136,value=10163,clear=3787,ko=1260
+Alternative: move4
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 54542
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 27/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 14, 19, 17, 18] status=00
+vs GIRAFARIG L9 bar 40/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 38 -> 27, opposing bar 48 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 19 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=8642 transitions=51025 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=1929,clear=412,ko=1650 3:n=5136,value=3833,clear=1707,ko=3429 4:n=5136,value=3815,clear=1699,ko=3436
+Alternative: move4
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 54805
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 27/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 14, 19, 17, 18] status=01
+vs GIRAFARIG L9 bar 33/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 27 -> 27, opposing bar 40 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 18 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=18984 transitions=69736 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=4846,clear=763,ko=1122 3:n=5136,value=5210,clear=2044,ko=2675 4:n=5136,value=5313,clear=2079,ko=2640
+Alternative: move3
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 55018
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 23/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 14, 19, 17, 18] status=01
+vs GIRAFARIG L9 bar 33/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 27 -> 23, opposing bar 33 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 18 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=17411 transitions=67695 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=4913,clear=764,ko=1094 3:n=5136,value=5224,clear=2018,ko=2612 4:n=5136,value=5281,clear=2037,ko=2593
+Alternative: move3
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 55416
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 16/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 14, 19, 17, 18] status=01
+vs GIRAFARIG L9 bar 33/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 23 -> 16, opposing bar 33 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 18 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=10266 transitions=52697 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=1522,clear=338,ko=1658 3:n=5136,value=2014,clear=1029,ko=3945 4:n=5136,value=2094,clear=1057,ko=3917
+Alternative: move3
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55912
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 12/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 14, 19, 17, 18] status=00
+vs GIRAFARIG L9 bar 28/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 16 -> 12, opposing bar 33 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 18 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1878 transitions=38203 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=1149,clear=310,ko=1754 3:n=5136,value=2288,clear=1192,ko=3944 4:n=5136,value=2058,clear=1110,ko=4026
+Alternative: move4
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 56150
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 12/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 14, 19, 17, 18] status=01
+vs GIRAFARIG L9 bar 28/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 12 -> 12, opposing bar 28 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 18 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5640 transitions=40997 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=200,clear=165,ko=1874 3:n=5136,value=415,clear=492,ko=4586 4:n=5136,value=366,clear=475,ko=4603
+Alternative: move4
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 56361
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 10/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 14, 19, 17, 18] status=01
+vs GIRAFARIG L9 bar 28/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 12 -> 10, opposing bar 28 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 18 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2979 transitions=23327 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=-149,clear=117,ko=1929 3:n=5136,value=-140,clear=296,ko=4794 4:n=5136,value=-149,clear=293,ko=4797
+Alternative: move4
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 56858
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 8/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 14, 19, 17, 18] status=00
+vs GIRAFARIG L9 bar 20/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 10 -> 8, opposing bar 28 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 17 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=203 transitions=20837 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=388,clear=200,ko=1864 3:n=5136,value=2048,clear=1101,ko=4035 4:n=5136,value=1138,clear=774,ko=4362
+Alternative: move4
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 57113
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 8/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 14, 19, 17, 18] status=00
+vs GIRAFARIG L9 bar 13/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 8 -> 8, opposing bar 20 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 16 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=78 transitions=20068 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=742,clear=251,ko=1813 3:n=5136,value=2214,clear=1160,ko=3976 4:n=5136,value=1973,clear=1074,ko=4062
+Alternative: move4
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 57349
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 8/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 14, 19, 17, 18] status=01
+vs GIRAFARIG L9 bar 13/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 8 -> 8, opposing bar 13 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 16 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=922 transitions=22365 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=102,clear=158,ko=1901 3:n=5136,value=417,clear=509,ko=4616 4:n=5136,value=359,clear=488,ko=4637
+Alternative: move4
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 57559
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 6/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 14, 19, 17, 18] status=01
+vs GIRAFARIG L9 bar 13/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 8 -> 6, opposing bar 13 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 16 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=404 transitions=18778 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=-690,clear=45,ko=2019 3:n=5136,value=-385,clear=223,ko=4912 4:n=5136,value=-407,clear=215,ko=4920
+Alternative: move4
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 57770
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 4/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 14, 19, 17, 18] status=01
+vs GIRAFARIG L9 bar 13/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 6 -> 4, opposing bar 13 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 16 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=212 transitions=18082 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=-821,clear=26,ko=2038 3:n=5136,value=-543,clear=167,ko=4969 4:n=5136,value=-598,clear=147,ko=4989
+Alternative: move4
+commit	22	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 57980
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 2/45 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[45, 20, 14, 19, 17, 18] status=01
+vs GIRAFARIG L9 bar 13/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 4 -> 2, opposing bar 13 -> 13. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: BARRIER power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 16 physical ability-adjusted acc=100
+4: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=254 transitions=18838 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=-715,clear=42,ko=2022 3:n=5136,value=-441,clear=206,ko=4930 4:n=5136,value=-558,clear=163,ko=4973
+Alternative: move4
+commit	23	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=58271 wins=1 status=t47,45: lead fainted

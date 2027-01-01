@@ -1,0 +1,169 @@
+#1 frame 9863
+Bedroom PC withdrawn; bag IDs [204]
+battle lab wins=0 map=4003 | TROPIUS L5 HP 25/25 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[25, 17, 7, 14, 8, 18] status=00
+vs CRAWDAUNT L8 bar 48/48 public types=[11, 17] BST=468
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: ENDURE power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+2: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2159 transitions=15226 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=3400,clear=349,ko=707 3:n=2592,value=4639,clear=1095,ko=1497 4:n=2592,value=5898,clear=1338,ko=1254
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10836
+level-up: POUND power=40 acc=100 type=0 prio=0 contact
+1: ENDURE power=0 acc=0 type=0 prio=3
+2: MUD-SLAP power=20 acc=100 type=4 prio=0
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36797
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: TROPIUS L8 SERENE GRACE [34, 25, 9, 19, 9, 27] ["POUND", "MUD-SLAP", "FRENZY PLANT", "SKY UPPERCUT"] strength=16245
+Checkpoint: crossing-v1 estimated scout minus keep value +0.018143; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 34/34 status 00 bag [204, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37756
+Forest: WOBBUFFET L6; commit on capture, without checking its stats | map 1000 level 8 HP 34/34 status 00 bag [204, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 405, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38600
+Forest: HARIYAMA L8; commit on capture, without checking its stats | map 1000 level 8 HP 34/34 status 00 bag [204, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 474, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38600
+wild capture: 4 throws in budget, HP 34/34; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 39327
+wild capture: 3 throws in budget, HP 34/34; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 40322
+wild capture: 2 throws in budget, HP 13/34; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 21 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 12 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	8	item1	Survive another observed hit before risking a throw.
+#9 frame 41021
+wild capture: 2 throws in budget, HP 33/34; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 41804
+wild capture: 1 throws in budget, HP 19/34; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 42585
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 8 HP 19/34 status 40 bag [204]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 51012
+battle trainer wins=1 map=1000 | TROPIUS L8 HP 34/34 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[34, 25, 9, 19, 9, 27] status=00
+vs NATU L9 bar 48/48 public types=[14, 2] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: POUND power=40 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=11537 transitions=57972 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10387,clear=3727,ko=1354 3:n=5136,value=9007,clear=3302,ko=1778 4:n=2064,value=8907,clear=1304,ko=721
+Alternative: move3
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 51323
+battle trainer wins=1 map=1000 | TROPIUS L8 HP 27/34 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[34, 25, 9, 19, 9, 27] status=00
+vs NATU L9 bar 39/48 public types=[14, 2] BST=320
+Exposure: since previous prompt HP 34 -> 27, opposing bar 48 -> 39. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: POUND power=40 acc=100 type=0 prio=0 contact PP 34 physical ability-adjusted acc=100
+2: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=13906 transitions=63746 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8319,clear=3225,ko=1896 3:n=2064,value=6950,clear=1102,ko=933 4:n=5136,value=7193,clear=2837,ko=2228
+Alternative: move4
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 51671
+battle trainer wins=1 map=1000 | TROPIUS L8 HP 27/34 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[34, 25, 4, 19, 9, 27] status=00
+vs NATU L9 bar 30/48 public types=[14, 2] BST=320
+Exposure: since previous prompt HP 27 -> 27, opposing bar 39 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: POUND power=40 acc=100 type=0 prio=0 contact PP 33 physical ability-adjusted acc=100
+2: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4710 transitions=48377 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9850,clear=3669,ko=1467 3:n=2064,value=8430,clear=1302,ko=761 4:n=5136,value=8973,clear=3394,ko=1740
+Alternative: move4
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 52144
+battle trainer wins=1 map=1000 | TROPIUS L8 HP 16/34 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[34, 25, 4, 19, 9, 27] status=08
+vs NATU L9 bar 21/48 public types=[14, 2] BST=320
+Exposure: since previous prompt HP 27 -> 16, opposing bar 30 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: POUND power=40 acc=100 type=0 prio=0 contact PP 32 physical ability-adjusted acc=100
+2: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=240 transitions=26206 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=3394,clear=1575,ko=3561 3:n=2064,value=330,clear=195,ko=1869 4:n=5136,value=755,clear=635,ko=4501
+Alternative: move4
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 52801
+battle trainer wins=1 map=1000 | TROPIUS L8 HP 6/34 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[34, 25, 4, 19, 9, 27] status=08
+vs NATU L9 bar 2/48 public types=[14, 2] BST=320
+Exposure: since previous prompt HP 16 -> 6, opposing bar 21 -> 2. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: POUND power=40 acc=100 type=0 prio=0 contact PP 31 physical ability-adjusted acc=100
+2: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3 transitions=12650 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12957,clear=5036,ko=100 3:n=2064,value=-1000,clear=0,ko=2064 4:n=5136,value=10740,clear=4236,ko=900
+Alternative: move4
+commit	16	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 53600
+battle trainer wins=1 map=1000 | TROPIUS L9 HP 5/37 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[37, 27, 4, 21, 10, 30] status=08
+vs WEEDLE L9 bar 48/48 public types=[6, 3] BST=195
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POUND power=40 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=21 transitions=14934 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-765,clear=76,ko=4532 2:n=1536,value=-972,clear=3,ko=1533 3:n=1536,value=-1000,clear=0,ko=1536 4:n=4608,value=-978,clear=7,ko=4601
+Alternative: move4
+commit	17	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=53832 wins=1 status=t47,45: lead fainted

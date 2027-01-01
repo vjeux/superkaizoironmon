@@ -1,0 +1,59 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [184]
+battle lab wins=0 map=4003 | NOCTOWL L5 HP 24/24 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[24, 7, 13, 14, 19, 6] status=00
+vs GOLDUCK L8 bar 48/48 public types=[11, 11] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+2: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1665 transitions=13324 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=2054,clear=176,ko=592 2:n=2304,value=2439,clear=594,ko=1710 3:n=768,value=2247,clear=187,ko=581 4:n=2304,value=4388,clear=928,ko=1376
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10364
+battle lab wins=0 map=4003 | NOCTOWL L5 HP 24/24 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[24, 7, 13, 14, 19, 6] status=00
+vs GOLDUCK L8 bar 1/48 public types=[11, 11] BST=500
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+2: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=9 transitions=6177 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=11574,clear=718,ko=50 2:n=768,value=11344,clear=705,ko=63 3:n=2304,value=11626,clear=2163,ko=141 4:n=2304,value=11626,clear=2163,ko=141
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10872
+level-up: BIDE power=1 acc=100 type=0 prio=0 contact
+1: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact
+2: AEROBLAST power=100 acc=95 type=2 prio=0
+3: ERUPTION power=150 acc=100 type=10 prio=0
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36864
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: NOCTOWL L8 COLOR CHANGE [33, 9, 19, 20, 27, 6] ["SMELLINGSALT", "AEROBLAST", "ERUPTION", "THUNDERBOLT"] strength=21000
+Checkpoint: crossing-v1 estimated scout minus keep value +0.043085; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 33/33 status 00 bag [184, 220, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37803
+Forest: SHUCKLE L8; commit on capture, without checking its stats | map 1000 level 8 HP 33/33 status 00 bag [184, 220, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 505, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37803
+wild capture: 4 throws in budget, HP 33/33; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=38586 wins=1 status=lead fainted during capture

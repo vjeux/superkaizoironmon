@@ -1,0 +1,451 @@
+#1 frame 9835
+Bedroom PC withdrawn; bag IDs [110]
+battle lab wins=0 map=4003 | MACHAMP L5 HP 24/24 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[24, 16, 12, 12, 11, 16] status=00
+vs LICKITUNG L8 bar 48/48 public types=[0, 0] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=4 slower=32. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=890 transitions=15097 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=8724,clear=2229,ko=843 4:n=3072,value=4557,clear=1281,ko=1791
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10907
+level-up: POISON TAIL power=50 acc=100 type=3 prio=0 contact
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact
+2: DISABLE power=0 acc=55 type=0 prio=0
+3: MINIMIZE power=0 acc=0 type=0 prio=0
+4: SKY ATTACK power=140 acc=90 type=2 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36581
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MACHAMP L8 SOUNDPROOF [33, 24, 16, 18, 15, 22] ["VITAL THROW", "POISON TAIL", "MINIMIZE", "SKY ATTACK"] strength=32832
+Checkpoint: crossing-v1 estimated scout minus keep value -0.108475; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 33/33 status 00 bag [110, 103, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39263
+battle trainer wins=1 map=1000 | MACHAMP L8 HP 33/33 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[33, 24, 16, 18, 15, 22] status=00
+vs CHANSEY L9 bar 48/48 public types=[0, 0] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=1063 transitions=27324 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14313,clear=4952,ko=184 2:n=5136,value=12981,clear=4573,ko=563 4:n=2064,value=12220,clear=1748,ko=316
+Alternative: move2
+commit	4	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 40671
+battle trainer wins=1 map=1000 | MACHAMP L11 HP 30/42 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[42, 30, 20, 22, 19, 29] status=00
+vs SHUPPET L9 bar 48/48 public types=[7, 7] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=1744 transitions=38676 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13774,clear=5980,ko=162 4:n=6144,value=14074,clear=6045,ko=91
+Alternative: move2
+commit	5	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 41723
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 19/42 status 00 bag [110, 103, 13, 42, 70]
+legal: press center
+Alternative: press
+commit	6	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#7 frame 49819
+battle trainer wins=2 map=1000 | MACHAMP L11 HP 42/42 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[42, 30, 20, 22, 19, 29] status=00
+vs BULBASAUR L11 bar 48/48 public types=[12, 3] BST=318
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move4
+Tree: nodes=1759 transitions=34805 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14381,clear=2014,ko=50 2:n=5136,value=14429,clear=5031,ko=105 4:n=5136,value=14755,clear=5067,ko=68
+Alternative: move2
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 51048
+battle trainer wins=2 map=1000 | MACHAMP L12 HP 40/45 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[45, 34, 21, 16, 20, 31] status=00
+vs SLAKOTH L11 bar 48/48 public types=[0, 0] BST=280
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=308 transitions=22374 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14757,clear=5106,ko=30 2:n=5136,value=14266,clear=5023,ko=113 4:n=2064,value=14170,clear=2006,ko=58
+Alternative: move2
+commit	8	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 51483
+battle trainer wins=2 map=1000 | MACHAMP L12 HP 40/45 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[45, 17, 21, 16, 20, 31] status=00
+vs SLAKOTH L11 bar 20/48 public types=[0, 0] BST=280
+Exposure: since previous prompt HP 40 -> 40, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+item2: bag id=13 heal=20
+Exposure: own stages [-2, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=141 transitions=21651 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14834,clear=5109,ko=27 2:n=5136,value=14587,clear=5083,ko=53 4:n=2064,value=14557,clear=2038,ko=26
+Alternative: move2
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52152
+level-up: MIST power=0 acc=0 type=15 prio=0
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact
+3: MINIMIZE power=0 acc=0 type=0 prio=0
+4: SKY ATTACK power=140 acc=90 type=2 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	10	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#11 frame 52448
+battle trainer wins=2 map=1000 | MACHAMP L13 HP 29/48 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[48, 18, 23, 17, 21, 34] status=00
+vs SEALEO L11 bar 48/48 public types=[15, 11] BST=410
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 8 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [-2, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=941 transitions=29876 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13581,clear=4978,ko=158 2:n=5136,value=12481,clear=4636,ko=500 4:n=2064,value=11624,clear=1754,ko=310
+Alternative: move2
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 52962
+battle trainer wins=2 map=1000 | MACHAMP L13 HP 20/48 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[48, 36, 23, 17, 21, 34] status=00
+vs SEALEO L11 bar 48/48 public types=[15, 11] BST=410
+Exposure: since previous prompt HP 29 -> 20, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 8 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=1159 transitions=25583 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9750,clear=3761,ko=1375 2:n=5136,value=7756,clear=3091,ko=2045 4:n=2064,value=7320,clear=1184,ko=880
+Alternative: move2
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54056
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 11/51 status 00 bag [110, 103, 13, 42, 70]
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#14 frame 63628
+battle trainer wins=3 map=1000 | MACHAMP L14 HP 51/51 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[51, 38, 24, 27, 23, 36] status=00
+vs LUGIA L11 bar 48/48 public types=[14, 2] BST=680
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=0 slower=26. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=13936 transitions=57609 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=7390,clear=1132,ko=823 2:n=5136,value=8539,clear=3238,ko=1711 4:n=5136,value=9184,clear=3431,ko=1479
+Alternative: move2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 64042
+battle trainer wins=3 map=1000 | MACHAMP L14 HP 51/51 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[51, 38, 24, 27, 23, 36] status=00
+vs LUGIA L11 bar 30/48 public types=[14, 2] BST=680
+Exposure: since previous prompt HP 51 -> 51, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=0 slower=26. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=5288 transitions=49647 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=7118,clear=1130,ko=925 2:n=5136,value=8437,clear=3259,ko=1875 4:n=5136,value=8808,clear=3367,ko=1762
+Alternative: move2
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 65353
+battle trainer wins=3 map=1000 | MACHAMP L15 HP 10/54 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[54, 40, 26, 29, 24, 38] status=00
+vs MAGCARGO L12 bar 48/48 public types=[10, 5] BST=410
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 3 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4 item2
+Tree: nodes=385 transitions=22696 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=8353,clear=3048,ko=1560 2:n=1536,value=7693,clear=948,ko=588 4:n=1536,value=5072,clear=665,ko=871 5:n=4608,value=11481,clear=4052,ko=556
+Alternative: move1
+commit	16	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 65957
+battle trainer wins=3 map=1000 | MACHAMP L15 HP 18/54 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[54, 40, 26, 29, 24, 38] status=00
+vs MAGCARGO L12 bar 48/48 public types=[10, 5] BST=410
+Exposure: since previous prompt HP 10 -> 18, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 3 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=197 transitions=21748 predictor=pressure reply-window-loss=Some(12) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12332,clear=4808,ko=328 2:n=2064,value=2523,clear=509,ko=1555 4:n=5136,value=3442,clear=1616,ko=3520
+Alternative: move4
+commit	17	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 66935
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 7/57 status 00 bag [110, 103, 42, 70]
+legal: press center
+Alternative: press
+commit	18	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#19 frame 78259
+battle trainer wins=4 map=1000 | MACHAMP L16 HP 57/57 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[57, 42, 27, 31, 25, 40] status=00
+vs CASCOON L11 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move4
+Tree: nodes=607 transitions=25751 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14940,clear=2062,ko=2 2:n=5136,value=15060,clear=5132,ko=4 4:n=5136,value=14972,clear=5129,ko=6
+Alternative: move4
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 78630
+battle trainer wins=4 map=1000 | MACHAMP L16 HP 57/57 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[57, 42, 27, 31, 25, 40] status=00
+vs CASCOON L11 bar 18/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 57 -> 57, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 24 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move4
+Tree: nodes=202 transitions=17431 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15060,clear=5136,ko=0 2:n=5136,value=15326,clear=5136,ko=0 4:n=2064,value=14988,clear=2063,ko=1
+Alternative: move1
+commit	20	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 79080
+battle trainer wins=4 map=1000 | MACHAMP L16 HP 57/57 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[57, 42, 27, 31, 25, 40] status=00
+vs CASCOON L11 bar 1/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 57 -> 57, opposing bar 18 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 23 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move4
+Tree: nodes=92 transitions=14816 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15124,clear=5136,ko=0 2:n=5136,value=15326,clear=5136,ko=0 4:n=2064,value=14988,clear=2063,ko=1
+Alternative: move1
+commit	21	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 79560
+battle trainer wins=4 map=1000 | MACHAMP L16 HP 57/57 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[57, 42, 27, 31, 25, 40] status=00
+vs RAIKOU L11 bar 48/48 public types=[13, 13] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 22 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=1825 transitions=31901 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14380,clear=5061,ko=75 2:n=5136,value=13935,clear=4974,ko=162 4:n=2064,value=12852,clear=1878,ko=186
+Alternative: move2
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 79922
+battle trainer wins=4 map=1000 | MACHAMP L16 HP 57/57 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[57, 42, 27, 15, 25, 40] status=00
+vs RAIKOU L11 bar 29/48 public types=[13, 13] BST=580
+Exposure: since previous prompt HP 57 -> 57, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 22 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=572 transitions=30389 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13997,clear=4955,ko=181 2:n=5136,value=13542,clear=4832,ko=304 4:n=2064,value=12266,clear=1792,ko=272
+Alternative: move2
+commit	23	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 80171
+battle trainer wins=4 map=1000 | MACHAMP L16 HP 52/57 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[57, 42, 27, 15, 25, 40] status=00
+vs RAIKOU L11 bar 12/48 public types=[13, 13] BST=580
+Exposure: since previous prompt HP 57 -> 52, opposing bar 29 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 8 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 22 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=65 transitions=20968 predictor=pressure reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14937,clear=5136,ko=0 2:n=5136,value=14743,clear=5136,ko=0 4:n=2064,value=14495,clear=2064,ko=0
+Alternative: move2
+commit	24	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 81007
+battle trainer wins=4 map=1000 | MACHAMP L17 HP 49/59 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[59, 46, 28, 16, 26, 43] status=00
+vs KOFFING L11 bar 48/48 public types=[3, 3] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 7 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 22 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1601 transitions=32256 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14175,clear=5093,ko=43 2:n=2064,value=13737,clear=2008,ko=56 4:n=5136,value=14196,clear=5074,ko=60
+Alternative: move1
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 82097
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 45/59 status 00 bag [110, 103, 42, 70]
+legal: press center
+Alternative: press
+commit	26	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#27 frame 95794
+battle trainer wins=5 map=1000 | MACHAMP L17 HP 59/59 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[59, 46, 28, 33, 26, 43] status=00
+vs GRUMPIG L14 bar 48/48 public types=[14, 14] BST=470
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=6813 transitions=46812 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2064,value=12443,clear=1816,ko=220 2:n=5136,value=12563,clear=4552,ko=506 4:n=5136,value=13077,clear=4686,ko=365
+Alternative: move2
+commit	27	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 96666
+battle trainer wins=5 map=1000 | MACHAMP L17 HP 39/59 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[59, 46, 28, 33, 26, 43] status=00
+vs GRUMPIG L14 bar 11/48 public types=[14, 14] BST=470
+Exposure: since previous prompt HP 59 -> 39, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=95 transitions=15240 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=14118,clear=5130,ko=6 2:n=5136,value=14146,clear=5133,ko=3 4:n=2064,value=13640,clear=2051,ko=13
+Alternative: move1
+commit	28	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 106154
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 18 HP 62/62 status 00 bag [110, 103, 104, 42, 70]
+legal: rival skip
+Alternative: skip
+commit	29	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#30 frame 108492
+battle trainer wins=6 map=3041 | MACHAMP L18 HP 62/62 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[62, 48, 30, 35, 28, 45] status=00
+vs NINETALES L14 bar 48/48 public types=[10, 10] BST=505
+Tempo prior (equal priority, 48 hypothetical spreads): faster=34 tied=2 slower=12. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+legal: move1 move2 move4
+Tree: nodes=3526 transitions=37045 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14122,clear=4990,ko=132 2:n=2064,value=13275,clear=1921,ko=132 4:n=5136,value=13540,clear=4839,ko=269
+Alternative: move4
+commit	30	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 109035
+battle trainer wins=6 map=3041 | MACHAMP L18 HP 62/62 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[62, 48, 30, 35, 28, 45] status=00
+vs NINETALES L14 bar 3/48 public types=[10, 10] BST=505
+Exposure: since previous prompt HP 62 -> 62, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=34 tied=2 slower=12. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+legal: move1 move2 move4
+Tree: nodes=116 transitions=14765 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14903,clear=5126,ko=10 2:n=5136,value=15205,clear=5132,ko=4 4:n=2064,value=14331,clear=2013,ko=51
+Alternative: move1
+commit	31	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 109543
+battle trainer wins=6 map=3041 | MACHAMP L18 HP 62/62 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[62, 48, 30, 35, 28, 45] status=00
+vs LICKITUNG L14 bar 48/48 public types=[0, 0] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 24 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+legal: move1 move2 move4
+Tree: nodes=422 transitions=22016 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14973,clear=5130,ko=6 2:n=5136,value=14605,clear=5103,ko=33 4:n=2064,value=14596,clear=2048,ko=16
+Alternative: move2
+commit	32	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 110226
+level-up: TELEPORT power=0 acc=0 type=14 prio=0
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact
+3: MINIMIZE power=0 acc=0 type=0 prio=0
+4: SKY ATTACK power=140 acc=90 type=2 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	33	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#34 frame 127062
+battle trainer wins=7 map=6002 | MACHAMP L19 HP 66/66 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[66, 50, 31, 36, 29, 47] status=00
+vs CLEFABLE L15 bar 48/48 public types=[0, 0] BST=473
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=1 slower=11. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+legal: move1 move2 move4
+Tree: nodes=569 transitions=23622 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15215,clear=5113,ko=23 2:n=5136,value=14366,clear=4929,ko=207 4:n=2064,value=14276,clear=1978,ko=86
+Alternative: move2
+commit	34	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#35 frame 127861
+battle trainer wins=7 map=6002 | MACHAMP L19 HP 66/66 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[66, 50, 31, 36, 29, 47] status=00
+vs MUK L17 bar 48/48 public types=[3, 3] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+legal: move1 move2 move4
+Tree: nodes=10240 transitions=53189 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11104,clear=3981,ko=1008 2:n=2064,value=10169,clear=1483,ko=532 4:n=5136,value=11658,clear=4129,ko=854
+Alternative: move1
+commit	35	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=128422 wins=7 status=done: lead fainted

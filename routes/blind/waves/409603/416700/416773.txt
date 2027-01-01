@@ -1,0 +1,198 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | IVYSAUR L5 HP 25/25 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[25, 7, 14, 12, 12, 9] status=00
+vs ALTARIA L8 bar 48/48 public types=[16, 2] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+2: ENDURE power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+3: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+4: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1676 transitions=15501 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=2784,clear=300,ko=756 3:n=2592,value=6155,clear=1386,ko=1206 4:n=2592,value=4062,clear=985,ko=1607
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10690
+level-up: SLAM power=80 acc=75 type=0 prio=0 contact
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+2: ENDURE power=0 acc=0 type=0 prio=3
+3: AURORA BEAM power=65 acc=100 type=15 prio=0
+4: WITHDRAW power=0 acc=0 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 37065
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: IVYSAUR L8 FLASH FIRE [34, 8, 20, 18, 16, 12] ["EXTREMESPEED", "SLAM", "AURORA BEAM", "WITHDRAW"] strength=12096
+Checkpoint: crossing-v1 estimated scout minus keep value +0.034553; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 34/34 status 00 bag [36, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37991
+Forest: LAPRAS L8; commit on capture, without checking its stats | map 1000 level 8 HP 34/34 status 00 bag [36, 13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 8, public BST 535, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37991
+wild capture: 4 throws in budget, HP 34/34; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 38832
+wild capture: 3 throws in budget, HP 34/34; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 39623
+wild capture: 2 throws in budget, HP 27/34; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 7 HP loss repeats: failed throw or failed escape -> 20 HP; heal 20 then take a hit -> 27 HP; heal then two hits -> 20 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 51324
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SQUIRTLE L6: flee or spend medicine; HP 25/28 status=00
+item1: id=13 heal=20
+item3: id=21 heal=200
+legal: flee item1 item3
+Alternative: item1
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 52560
+battle trainer wins=1 map=1000 | LAPRAS L8 HP 25/28 CLOUD NINE effective [hp,atk,def,spe,spa,spd]=[28, 25, 22, 10, 14, 34] status=00
+vs MR. MIME L9 bar 48/48 public types=[14, 14] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item3: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item1 item3
+Tree: nodes=5904 transitions=45372 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=11960,clear=1297,ko=233 2:n=4608,value=12384,clear=4012,ko=569 3:n=4608,value=12600,clear=4064,ko=518 5:n=1536,value=10540,clear=1162,ko=344
+Alternative: move2
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 53395
+battle trainer wins=1 map=1000 | LAPRAS L8 HP 25/28 CLOUD NINE effective [hp,atk,def,spe,spa,spd]=[28, 25, 22, 10, 14, 34] status=01
+vs MR. MIME L9 bar 48/48 public types=[14, 14] BST=460
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item3: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item1 item3
+Tree: nodes=28915 transitions=74341 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=8552,clear=2702,ko=1057 2:n=1536,value=8381,clear=882,ko=371 3:n=4608,value=8601,clear=2714,ko=1046 5:n=1536,value=7066,clear=773,ko=511
+Alternative: move1
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53617
+battle trainer wins=1 map=1000 | LAPRAS L8 HP 25/28 CLOUD NINE effective [hp,atk,def,spe,spa,spd]=[28, 25, 22, 10, 14, 34] status=01
+vs MR. MIME L9 bar 48/48 public types=[14, 14] BST=460
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item3: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item1 item3
+Tree: nodes=28915 transitions=74341 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=8552,clear=2702,ko=1057 2:n=1536,value=8381,clear=882,ko=371 3:n=4608,value=8601,clear=2714,ko=1046 5:n=1536,value=7066,clear=773,ko=511
+Alternative: move1
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53933
+battle trainer wins=1 map=1000 | LAPRAS L8 HP 25/28 CLOUD NINE effective [hp,atk,def,spe,spa,spd]=[28, 25, 22, 10, 14, 17] status=01
+vs MR. MIME L9 bar 48/48 public types=[14, 14] BST=460
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item3: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item1 item3
+Tree: nodes=26405 transitions=70389 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=7787,clear=2462,ko=1343 2:n=1536,value=7593,clear=801,ko=467 3:n=4608,value=7884,clear=2488,ko=1314 5:n=1536,value=6422,clear=704,ko=588
+Alternative: move1
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54249
+battle trainer wins=1 map=1000 | LAPRAS L8 HP 25/28 CLOUD NINE effective [hp,atk,def,spe,spa,spd]=[28, 25, 22, 10, 14, 11] status=01
+vs MR. MIME L9 bar 48/48 public types=[14, 14] BST=460
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item3: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, -4] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item1 item3
+Tree: nodes=24335 transitions=64482 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=6647,clear=2136,ko=1727 2:n=1536,value=6620,clear=707,ko=579 3:n=4608,value=6763,clear=2168,ko=1693 5:n=1536,value=5549,clear=622,ko=696
+Alternative: move1
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54472
+battle trainer wins=1 map=1000 | LAPRAS L8 HP 25/28 CLOUD NINE effective [hp,atk,def,spe,spa,spd]=[28, 25, 22, 10, 14, 11] status=01
+vs MR. MIME L9 bar 48/48 public types=[14, 14] BST=460
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item3: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, -4] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item1 item3
+Tree: nodes=24335 transitions=64482 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=6647,clear=2136,ko=1727 2:n=1536,value=6620,clear=707,ko=579 3:n=4608,value=6763,clear=2168,ko=1693 5:n=1536,value=5549,clear=622,ko=696
+Alternative: move1
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 56134
+battle trainer wins=1 map=1000 | LAPRAS L9 HP 6/30 CLOUD NINE effective [hp,atk,def,spe,spa,spd]=[30, 27, 24, 11, 15, 12] status=00
+vs ZAPDOS L9 bar 27/48 public types=[13, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item3: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, -4] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 item1 item3
+Tree: nodes=813 transitions=19182 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=2064,value=-732,clear=37,ko=2027 3:n=5136,value=423,clear=504,ko=4632 5:n=5136,value=1557,clear=894,ko=4242
+Alternative: move3
+commit	15	item3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 56833
+battle trainer wins=1 map=1000 | LAPRAS L9 HP 20/30 CLOUD NINE effective [hp,atk,def,spe,spa,spd]=[30, 27, 24, 11, 15, 12] status=00
+vs ZAPDOS L9 bar 27/48 public types=[13, 2] BST=580
+Exposure: since previous prompt HP 6 -> 20, opposing bar 27 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, -4] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item1
+Tree: nodes=612 transitions=17234 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=410,clear=585,ko=5559 3:n=6144,value=1917,clear=1179,ko=4965
+Alternative: move1
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=57163 wins=1 status=t47,45: lead fainted

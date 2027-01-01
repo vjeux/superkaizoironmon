@@ -1,0 +1,67 @@
+#1 frame 9845
+Bedroom PC withdrawn; bag IDs [184]
+battle lab wins=0 map=4003 | DODUO L5 HP 18/18 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[18, 15, 13, 9, 8, 9] status=00
+vs ARBOK L8 bar 48/48 public types=[3, 3] BST=438
+Tempo prior (equal priority, 48 hypothetical spreads): faster=3 tied=4 slower=41. Not observed enemy speed.
+1: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+3: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 15 status ability-adjusted acc=75
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2867 transitions=16447 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=1728,clear=531,ko=2061 3:n=2592,value=2644,clear=711,ko=1880 4:n=1056,value=1406,clear=191,ko=865
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10078
+battle lab wins=0 map=4003 | DODUO L5 HP 18/18 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[18, 15, 13, 9, 8, 9] status=00
+vs ARBOK L8 bar 48/48 public types=[3, 3] BST=438
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=3 tied=4 slower=41. Not observed enemy speed.
+1: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+3: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 14 status ability-adjusted acc=75
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2255 transitions=18428 predictor=pressure reply-window-loss=None next-order-hint=None asleep=true reflect=false heal=None cure=None weather=None 1:n=3072,value=5976,clear=1607,ko=1465 4:n=3072,value=5576,clear=1516,ko=1556
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36422
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: DODUO L8 LIGHTNINGROD [23, 22, 17, 11, 11, 11] ["THRASH", "FLATTER", "SLEEP POWDER", "CRUSH CLAW"] strength=6050
+Checkpoint: crossing-v1 estimated scout minus keep value +0.025692; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 23/23 status 00 bag [184, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37347
+Forest: HITMONTOP L8; commit on capture, without checking its stats | map 1000 level 8 HP 23/23 status 00 bag [184, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 455, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37579
+wild capture: 11 throws in budget, HP 23/23; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	5	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#6 frame 38489
+wild capture: 10 throws in budget, HP 23/23; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	6	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#7 frame 40524
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+Forest: QWILFISH L8; commit on capture, without checking its stats | map 1000 level 8 HP 23/23 status 00 bag [184, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 430, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 40761
+wild QWILFISH L8: flee or spend medicine; HP 3/23 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	8	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=42133 wins=1 status=lead fainted in field or wild encounter

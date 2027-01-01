@@ -1,0 +1,46 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | WINGULL L5 HP 18/18 STURDY effective [hp,atk,def,spe,spa,spd]=[18, 11, 13, 9, 7, 11] status=00
+vs SHEDINJA L8 bar 48/48 public types=[6, 7] BST=236
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=6 slower=35. Not observed enemy speed.
+1: AMNESIA power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+2: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6682 transitions=23294 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=438,clear=250,ko=2258 2:n=1056,value=-243,clear=59,ko=993 3:n=2592,value=63,clear=199,ko=2370
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10607
+level-up: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+1: AMNESIA power=0 acc=0 type=14 prio=0
+2: BULLET SEED power=10 acc=100 type=12 prio=0
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 35593
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: WINGULL L7 STURDY [22, 14, 17, 11, 8, 14] ["EXTREMESPEED", "BULLET SEED", "METAL CLAW", "HI JUMP KICK"] strength=10010
+Checkpoint: crossing-v1 estimated scout minus keep value +0.028142; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 22/22 status 00 bag [26, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36500
+Forest: MISDREAVUS L8; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 435, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 36929
+wild MISDREAVUS L8: flee or spend medicine; HP 11/22 status=00
+item0: id=26 heal=50
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=37127 wins=1 status=lead fainted in field or wild encounter
