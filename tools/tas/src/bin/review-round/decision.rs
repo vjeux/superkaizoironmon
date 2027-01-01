@@ -86,6 +86,64 @@ fn line_hp(line: &str) -> Option<(u32, u32)> {
         .split_once('/')?;
     Some((x.parse().ok()?, y.parse().ok()?))
 }
+fn band_spent(prompt: &str) -> bool {
+    let Some(slot) = text(prompt, "Exposure: Choice Band announced only slot ")
+        .and_then(|x| x.strip_suffix("; PP 0."))
+        .and_then(|x| x.parse::<u8>().ok())
+    else {
+        return false;
+    };
+    if !(1..=4).contains(&slot)
+        || !prompt
+            .lines()
+            .any(|l| l.starts_with("battle lab wins=0 map=4003 "))
+    {
+        return false;
+    }
+    let mut seen = 0u8;
+    let mut blocked = false;
+    for line in prompt.lines() {
+        if line.starts_with("item") {
+            return false;
+        }
+        if let Some((s, detail)) = line.split_once(": ")
+            && let Ok(n) = s.parse::<u8>()
+        {
+            if !(1..=4).contains(&n) || seen & (1 << n) != 0 || !detail.ends_with(" unavailable") {
+                return false;
+            }
+            seen |= 1 << n;
+            let Some(pp) = detail
+                .split_once(" PP ")
+                .and_then(|(_, t)| t.split_whitespace().next())
+                .and_then(|x| x.parse::<u32>().ok())
+            else {
+                return false;
+            };
+            if pp != 0 {
+                if n == slot || !detail.ends_with(" Choice-Band unavailable") {
+                    return false;
+                }
+                blocked = true;
+            }
+        }
+    }
+    blocked && seen & (1 << slot) != 0
+}
+#[test]
+fn choice_band_requires_the_named_slot_to_be_spent() {
+    let p = "battle lab wins=0 map=4003 | CORPHISH\nExposure: Choice Band announced only slot 1; PP 0.\n1: ICE BEAM PP 0 special unavailable\n2: WISH PP 10 status Choice-Band unavailable\n3: DOUBLE TEAM PP 15 status Choice-Band unavailable\n4: FACADE PP 20 physical Choice-Band unavailable";
+    assert!(band_spent(p));
+    for wrong in [
+        p.replace("slot 1", "slot 4"),
+        p.replace("PP 0 special", "PP 1 special"),
+        p.replace("Choice-Band ", ""),
+        p.replace("battle lab", "battle trainer"),
+        format!("{p}\nitem0: Potion"),
+    ] {
+        assert!(!band_spent(&wrong));
+    }
+}
 fn locked(prompt: &str) -> bool {
     let mut found = false;
     let mut seen = 0u8;
@@ -277,6 +335,16 @@ fn entry(r: &mut Review, prompt: &str, n: usize, a: &str) -> Result<()> {
                 "The menu listed {selected} and {other}, but zero transitions were simulated. Check for item locks or move restrictions; the alternative may be rejected."
             )?;
             check="Do not assign rollout estimates to an unscored choice. Verify what the interface actually allowed.".into();
+        } else if a == "fight"
+            && menu == ["fight"]
+            && tree == "fallback=band-spent"
+            && text(prompt, "Alternative: ") == Some("forced")
+            && band_spent(prompt)
+        {
+            r.unscored += 1;
+            issue(r);
+            effect.push_str("The Choice Band message identified a move with no PP left. Fight requests Struggle without picking any slot.");
+            check="Check the announced lock and Struggle recoil; spare PP in other slots is not an available alternative.".into();
         } else if a == "fight"
             && menu == ["fight"]
             && tree == "fallback=temporary-lock"

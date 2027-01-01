@@ -500,6 +500,36 @@ fn slowking_menu_has_setup_only_where_permitted() {
 /// medicine, exhausting *all* PP forces the game to supply Struggle.
 /// An otherwise forbidden or disabled move is not zero PP. Don't guess
 /// whether an item lock exists or allow physical attacks under Power.
+// Use only a rendered Choice Band rejection from this battle. Other
+// challenge exclusions and a bare prediction of a band cannot force Fight.
+fn exhausted_band(notes: &player::Notes, moves: &[Move; 4], pp: [u32; 4]) -> Option<usize> {
+    let name = notes.choice_band?;
+    let mut matching = moves
+        .iter()
+        .enumerate()
+        .filter(|(_, m)| m.id != 0 && player::Name::from_display(&m.name) == Some(name));
+    let (i, _) = matching.next()?;
+    (matching.next().is_none() && pp[i] == 0 && pp.iter().any(|&n| n > 0)).then_some(i + 1)
+}
+#[test]
+fn ice_beam_lock_needs_an_actual_rejection_and_zero_pp() {
+    let mut notes = player::Notes::default();
+    let mut moves = ["ICE BEAM", "WISH", "DOUBLE TEAM", "FACADE"].map(|name| Move {
+        name: name.to_owned(),
+        id: 1,
+        ..Default::default()
+    });
+    let spent = [0, 10, 15, 20];
+    assert_eq!(exhausted_band(&notes, &moves, spent), None);
+    notes.record("CHOICE BAND'S EFFECT ALLOWS ONLY ICE BEAM TO BE USED!");
+    assert_eq!(exhausted_band(&notes, &moves, [1, 10, 15, 20]), None);
+    assert_eq!(exhausted_band(&notes, &moves, spent), Some(1));
+    moves[3].name = "ICE BEAM".into();
+    assert_eq!(exhausted_band(&notes, &moves, spent), None);
+    moves[3].name = "FACADE".into();
+    moves[0].name = "ICE PUNCH".into();
+    assert_eq!(exhausted_band(&notes, &moves, spent), None);
+}
 fn temporary_lock(pp: [u32; 4], ids: [usize; 4], disabled: usize, torment: usize) -> bool {
     // Positive PP alone does not imply a move can currently be selected.
     // Only allow specific restrictions enforced by the game; never treat
@@ -710,11 +740,28 @@ impl Play {
         let asleep = status & 7 != 0;
         let mut actions = vec![];
         let mut priority = false;
+        // Lab only, at the command menu. If Fight opens the move picker,
+        // do not force a slot; re-evaluate the actual menu from scratch.
+        let band = if bag && v.lab && self.map() == 4003 {
+            self.straight
+                .as_ref()
+                .and_then(|p| p.blind.as_ref())
+                .and_then(|s| exhausted_band(&s.notes, &v.moves, v.pp))
+        } else {
+            None
+        };
+        if let Some(slot) = band {
+            writeln!(
+                info,
+                "Exposure: Choice Band announced only slot {slot}; PP 0."
+            )?;
+        }
         for (i, m) in v.moves.iter().enumerate() {
             if m.id == 0 {
                 continue;
             }
-            let ok = v.pp[i] > 0
+            let ok = band.is_none()
+                && v.pp[i] > 0
                 && (m.id != 173 || asleep)
                 && m.id != v.disabled
                 && m.id != v.last_forbidden
@@ -737,6 +784,8 @@ impl Play {
                 player::accuracy(m, v.mine.ability),
                 if ok {
                     ""
+                } else if v.pp[i] > 0 && band.is_some() {
+                    " Choice-Band unavailable"
                 } else if v.pp[i] > 0 && m.id == v.disabled {
                     " Disable unavailable"
                 } else if v.pp[i] > 0 && m.id == v.last_forbidden {
@@ -790,12 +839,21 @@ impl Play {
         if forced_fight(
             bag,
             actions.is_empty(),
-            if locked { [0; 4] } else { v.pp },
+            if locked || band.is_some() {
+                [0; 4]
+            } else {
+                v.pp
+            },
             v.mine.ability,
             v.lab,
         ) {
             actions.push("fight".into());
-            let (label, reason) = if locked {
+            let (label, reason) = if band.is_some() {
+                (
+                    "band-spent",
+                    "Only the announced Choice Band move was usable, and it is out of PP. Select Fight, not a move slot.",
+                )
+            } else if locked {
                 (
                     "temporary-lock",
                     "All moves with PP are disabled or blocked by Torment. Choose Fight for automatic Struggle without selecting a move slot.",
