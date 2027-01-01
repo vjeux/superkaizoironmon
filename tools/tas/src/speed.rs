@@ -55,6 +55,68 @@ pub fn menus(game: &str, route: &str, from: usize, out: &str) -> Result<()> {
     }
     Ok(())
 }
+/// Passive stock replay of a completed input tape. Report badge transitions
+/// only when back on the field. Require the same power-on endpoint as both
+/// original verifiers; these observations never go back to a playing agent.
+pub fn badges(game: &str, route: &str, reference: &str, native: &str) -> Result<()> {
+    if crate::digest(&fs::read("./core.so")?)
+        != "8603e0c957d126e710aa43618e8f79dc678b1e4145a2c20efdf36ec63918dc95"
+    {
+        return Err("stock verifier required".into());
+    }
+    let checks = fs::read_to_string(reference)?;
+    if checks.is_empty() || checks != fs::read_to_string(native)? {
+        return Err("missing original verification".into());
+    }
+    let keys = tape::expand(&fs::read_to_string(route)?)?;
+    let end = checks
+        .lines()
+        .last()
+        .and_then(|l| l.strip_prefix(&format!("end {} ", keys.len())))
+        .ok_or("wrong tape length")?;
+    let (mut c, _) = start("./core.so", game)?;
+    c.forward_only();
+    let mut last = 0;
+    let mut report = String::from("frame\tmap\tbadges\n");
+    for (i, &k) in keys.iter().enumerate() {
+        c.frame(k);
+        if c.read(0x30030f4, 4)? != 0x80565c9
+            || c.read(0x3000f9c, 1)? != 0
+            || c.read(0x2024029, 1)? == 0
+        {
+            continue;
+        }
+        let sb = c.read(0x3005008, 4)?;
+        if !(0x202552c..0x20255ac).contains(&sb) {
+            continue;
+        }
+        let mask = c.read(sb + 0xfe4, 1)?;
+        if mask != last {
+            if mask & last != last || (mask ^ last).count_ones() != 1 {
+                return Err("unexpected badge change".into());
+            }
+            writeln!(
+                report,
+                "{}\t{}.{}\t{mask:02x}",
+                i + 1,
+                c.read(sb + 4, 1)?,
+                c.read(sb + 5, 1)?
+            )?;
+            last = mask;
+        }
+    }
+    if c.fingerprint() != end {
+        return Err("stock endpoint changed".into());
+    }
+    print!("{report}");
+    eprintln!(
+        "verified {} masks {} end {end}",
+        keys.len(),
+        tape::hash(&keys)
+    );
+    Ok(())
+}
+
 pub fn run(so: &str, game: &str, route: &str, out: &str, n: &str, stride: &str) -> Result<()> {
     let keys = tape::expand(&fs::read_to_string(route)?)?;
     let limit = if n == "all" { keys.len() } else { n.parse()? };

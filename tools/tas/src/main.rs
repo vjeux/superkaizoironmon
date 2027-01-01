@@ -217,6 +217,7 @@ fn run() -> Result<()> {
             mode,
         ),
         ["audit-medicine", rom, route, from] => medicine::audit_return(rom, route, from.parse()?),
+        ["audit-badges", rom, route, stock, native] => speed::badges(rom, route, stock, native),
         ["audit-lock", rom, route] => medicine::audit_lock(rom, route),
         ["audit-bag", rom, route, from] => medicine::audit_bag(rom, route, from.parse()?),
         ["audit-catch", rom, route, from] => field::audit_capture(rom, route, from.parse()?),
