@@ -1,0 +1,59 @@
+#1 frame 9827
+Bedroom PC withdrawn; bag IDs [186]
+battle lab wins=0 map=4003 | KAKUNA L5 HP 21/21 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[21, 8, 8, 8, 8, 9] status=00
+vs PINECO L8 bar 48/48 public types=[6, 6] BST=290
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=6 slower=41. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1880 transitions=14413 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=31,clear=82,ko=974 2:n=2592,value=1994,clear=581,ko=2011 4:n=2592,value=2264,clear=633,ko=1959
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10491
+battle lab wins=0 map=4003 | KAKUNA L5 HP 21/21 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[21, 8, 8, 8, 4, 9] status=00
+vs PINECO L8 bar 15/48 public types=[6, 6] BST=290
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=6 slower=41. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, -2, 0] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=798 transitions=11437 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=1314,clear=183,ko=873 2:n=2592,value=5583,clear=1271,ko=1321 4:n=2592,value=5062,clear=1171,ko=1421
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 24978
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild BALTOY L5: flee or spend medicine; HP 18/23 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26223
+wild BALTOY L5: flee or spend medicine; HP 18/23 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 35768
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: KAKUNA L6 FLAME BODY [23, 8, 8, 8, 9, 9] ["FRENZY PLANT", "MEGAHORN", "FOLLOW ME", "OVERHEAT"] strength=2688
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 23/23 status 00 bag [186, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 36675
+Forest: IVYSAUR L5; commit on capture, without checking its stats | map 1000 level 6 HP 23/23 status 00 bag [186, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 405, encounter 1. Compare potential to capture exposure without seeing stats.
+ended: frames=36898 wins=1 status=lead fainted in field or wild encounter

@@ -1,0 +1,419 @@
+#1 frame 9827
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | PELIPPER L5 HP 23/23 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[23, 7, 14, 9, 14, 16] status=00
+vs BRELOOM L8 bar 48/48 public types=[12, 1] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 15 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5937 transitions=20959 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3408,clear=254,ko=511 2:n=768,value=3229,clear=244,ko=523 3:n=2304,value=4893,clear=1014,ko=1280 4:n=2304,value=4995,clear=1032,ko=1252
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10115
+battle lab wins=0 map=4003 | PELIPPER L5 HP 10/23 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[23, 7, 14, 9, 14, 16] status=00
+vs BRELOOM L8 bar 48/48 public types=[12, 1] BST=460
+Exposure: since previous prompt HP 23 -> 10, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 14 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2185 transitions=17221 predictor=pressure reply-window-loss=Some(13) next-order-hint=Some(false) asleep=true reflect=false heal=None cure=None weather=None 1:n=2592,value=2287,clear=638,ko=1945 2:n=1056,value=1649,clear=209,ko=842 3:n=2592,value=3532,clear=877,ko=1708
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10985
+level-up: BLOCK power=0 acc=100 type=0 prio=0
+1: WITHDRAW power=0 acc=0 type=11 prio=0
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact
+3: BLIZZARD power=120 acc=70 type=15 prio=0
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36791
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PELIPPER L8 SOUNDPROOF [32, 8, 20, 12, 20, 22] ["WITHDRAW", "VITAL THROW", "BLIZZARD", "SLEEP POWDER"] strength=10320
+Checkpoint: crossing-v1 estimated scout minus keep value -0.034450; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 32/32 status 00 bag [13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38490
+wild PELIPPER L8: flee or spend medicine; HP 31/32 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39700
+battle trainer wins=1 map=1000 | PELIPPER L8 HP 31/32 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[32, 8, 20, 12, 20, 22] status=00
+vs HORSEA L9 bar 48/48 public types=[11, 11] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 15 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=26091 transitions=76337 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11555,clear=1204,ko=173 2:n=4608,value=11930,clear=3847,ko=559 3:n=4608,value=11981,clear=3851,ko=537 4:n=1536,value=11686,clear=1210,ko=150
+Alternative: move2
+commit	6	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40022
+battle trainer wins=1 map=1000 | PELIPPER L8 HP 29/32 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[32, 8, 20, 12, 20, 22] status=00
+vs HORSEA L9 bar 48/48 public types=[11, 11] BST=295
+Exposure: since previous prompt HP 31 -> 29, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 15 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=29105 transitions=76834 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11343,clear=1189,ko=190 2:n=4608,value=11891,clear=3852,ko=542 3:n=4608,value=12003,clear=3891,ko=526 4:n=1536,value=11533,clear=1211,ko=172
+Alternative: move2
+commit	7	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40521
+battle trainer wins=1 map=1000 | PELIPPER L8 HP 25/32 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[32, 8, 20, 12, 20, 22] status=00
+vs HORSEA L9 bar 36/48 public types=[11, 11] BST=295
+Exposure: since previous prompt HP 29 -> 25, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 3 special ability-adjusted acc=70
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 15 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=17232 transitions=69790 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11949,clear=3980,ko=543 2:n=1536,value=11814,clear=1318,ko=200 3:n=1536,value=11814,clear=1319,ko=200 4:n=4608,value=11957,clear=3988,ko=525
+Alternative: move1
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 40901
+battle trainer wins=1 map=1000 | PELIPPER L8 HP 21/32 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[32, 8, 20, 12, 20, 22] status=00
+vs HORSEA L9 bar 36/48 public types=[11, 11] BST=295
+Exposure: since previous prompt HP 25 -> 21, opposing bar 36 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 3 special ability-adjusted acc=70
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 14 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=11796 transitions=65916 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(false) asleep=true reflect=false heal=None cure=None weather=None 1:n=2064,value=13184,clear=1959,ko=42 2:n=5136,value=13355,clear=4988,ko=102 3:n=5136,value=13279,clear=4959,ko=115
+Alternative: move3
+commit	9	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 41306
+battle trainer wins=1 map=1000 | PELIPPER L8 HP 19/32 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[32, 8, 20, 12, 20, 22] status=00
+vs HORSEA L9 bar 23/48 public types=[11, 11] BST=295
+Exposure: since previous prompt HP 21 -> 19, opposing bar 36 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 3 special ability-adjusted acc=70
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 14 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=2545 transitions=49221 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=true reflect=false heal=None cure=None weather=None 1:n=5136,value=13592,clear=5073,ko=62 2:n=2064,value=13577,clear=2041,ko=23 3:n=5136,value=13608,clear=5081,ko=55
+Alternative: move1
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 41905
+battle trainer wins=1 map=1000 | PELIPPER L8 HP 17/32 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[32, 8, 20, 12, 20, 22] status=00
+vs HORSEA L9 bar 11/48 public types=[11, 11] BST=295
+Exposure: since previous prompt HP 19 -> 17, opposing bar 23 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 2 special ability-adjusted acc=70
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 14 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=248 transitions=26730 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=true reflect=false heal=None cure=None weather=None 1:n=2064,value=13746,clear=2057,ko=7 2:n=5136,value=13756,clear=5128,ko=8 3:n=5136,value=13773,clear=5127,ko=9
+Alternative: move2
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 42781
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 20/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 22, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 1 special ability-adjusted acc=70
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 14 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=8174 transitions=43217 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10778,clear=1195,ko=234 2:n=1536,value=11073,clear=1244,ko=232 3:n=4608,value=11589,clear=3856,ko=547 4:n=4608,value=11158,clear=3671,ko=567
+Alternative: move4
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 43032
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 16/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 22, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 20 -> 16, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 14 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item0
+Tree: nodes=18245 transitions=86157 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=7544,clear=2820,ko=1466 2:n=5136,value=7436,clear=2804,ko=1567 4:n=2064,value=7292,clear=1026,ko=559
+Alternative: move2
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 43361
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 12/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 33, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 16 -> 12, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 39 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 14 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item0
+Tree: nodes=17995 transitions=84730 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=5619,clear=838,ko=839 2:n=5136,value=5594,clear=2119,ko=2168 4:n=5136,value=6104,clear=2195,ko=1821
+Alternative: move2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 43736
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 9/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 33, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 12 -> 9, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 39 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 13 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item0
+Tree: nodes=16083 transitions=85958 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=5242,clear=1908,ko=2096 2:n=2064,value=4774,clear=716,ko=953 4:n=5136,value=5159,clear=1755,ko=1982
+Alternative: move4
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 44064
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 7/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 44, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 9 -> 7, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 38 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 13 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4 item0
+Tree: nodes=17578 transitions=87793 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1536,value=8079,clear=813,ko=295 2:n=4608,value=9172,clear=3036,ko=838 4:n=1536,value=8826,clear=884,ko=210 5:n=4608,value=9860,clear=3290,ko=631
+Alternative: move2
+commit	16	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 44706
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 25/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 44, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 7 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 38 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 13 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=36025 transitions=92642 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8062,clear=1060,ko=369 2:n=5136,value=9012,clear=3159,ko=856 4:n=5136,value=8668,clear=2879,ko=751
+Alternative: move4
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 45320
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 17/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 44, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 25 -> 17, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 38 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 13 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=29009 transitions=81269 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=2538,clear=386,ko=1317 2:n=5136,value=2893,clear=1206,ko=3334 4:n=5136,value=3252,clear=1175,ko=2935
+Alternative: move2
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 46004
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 7/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 44, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 17 -> 7, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 38 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 12 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=13390 transitions=55739 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=351,clear=347,ko=4374 2:n=2064,value=-98,clear=112,ko=1893 4:n=5136,value=563,clear=430,ko=4298
+Alternative: move1
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 46306
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 7/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 44, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 7 -> 7, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 38 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 11 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=15102 transitions=83103 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=6144,value=3523,clear=1506,ko=3272 2:n=6144,value=3249,clear=1572,ko=3728
+Alternative: move2
+commit	20	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 46610
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 7/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 55, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 7 -> 7, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 37 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 11 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 3, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=13080 transitions=80128 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=6144,value=3546,clear=1638,ko=3492 2:n=6144,value=3393,clear=1744,ko=3811
+Alternative: move2
+commit	21	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 46911
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 7/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 66, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 7 -> 7, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 36 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 11 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 4, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=11959 transitions=74520 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=6144,value=3380,clear=1750,ko=3841 2:n=6144,value=3034,clear=1686,ko=4138
+Alternative: move2
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 47210
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 7/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 77, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 7 -> 7, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 35 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 11 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 5, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=9849 transitions=77856 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=6144,value=3943,clear=1995,ko=3584 2:n=6144,value=3536,clear=1866,ko=3848
+Alternative: move2
+commit	23	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 47608
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 5/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 88, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 7 -> 5, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 34 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 11 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 6, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=6992 transitions=78041 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=3386,clear=1858,ko=3959 4:n=6144,value=4082,clear=2089,ko=3530
+Alternative: move2
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 47860
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 3/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 88, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 5 -> 3, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 34 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 10 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 6, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2932 transitions=61314 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=1143,clear=923,ko=5087 4:n=6144,value=2129,clear=1314,ko=4558
+Alternative: move2
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 48091
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 3/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 88, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 48/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 3 -> 3, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 34 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 9 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 6, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2474 transitions=63936 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 2:n=12288,value=3078,clear=3617,ko=8417
+Alternative: move1
+commit	26	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 48378
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 3/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 88, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 38/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 3 -> 3, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 34 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 8 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 9 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 6, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=444 transitions=53078 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 2:n=12288,value=6434,clear=6760,ko=5528
+Alternative: move1
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 48729
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 1/35 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[35, 8, 88, 13, 22, 24] status=00
+vs SHROOMISH L9 bar 38/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 3 -> 1, opposing bar 38 -> 38. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WITHDRAW power=0 acc=0 type=11 prio=0 PP 34 status ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 8 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: SLEEP POWDER power=0 acc=75 type=12 prio=0 PP 9 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 6, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=158 transitions=25657 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-779,clear=101,ko=6043 4:n=6144,value=1002,clear=918,ko=5226
+Alternative: move2
+commit	28	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=48984 wins=1 status=t47,45: lead fainted

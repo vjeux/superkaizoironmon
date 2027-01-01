@@ -174,6 +174,12 @@ Tauros used Spore. Snore knocked it out, flinched Delcatty twice, then finished 
 
 [Gengar, 216,534](212995/216500/216534.txt), made it to Rock Tunnel. Registeel had ten bar columns left. Hi Jump Kick missed, Gengar crashed and Metal Claw followed. At 30/105 HP the runner chose Hi Jump Kick again. It missed again and the crash ended the run, despite Rock Head. The search gave this line 5,112 clears in 5,136 samples and missed the danger. [Tape](212995/216500/216534.route) · [197 reviews](212995/216500/216534.tsv) · [third badge at 299,625](212995/216500/216534.badges.tsv). Extra stock replay matched at frame 325,925, 52 victories; expanded little-endian u16 masks SHA-256 `6a920b1c1980514fcb9930d364e14234d41b2d1856b22f2a79a7d67df96bf6a0`.
 
+## Wave 225,283: a repeat hit in Rock Tunnel
+
+[Games 225,283–237,570](225283/README.md) added 12,288 verified draws, 104,857 reviews and 40 Boulder Badges. Four runners reached Route 25, one beat Surge. Of 181 flagged records, 150 were holds and two had no eligible starter. [Rolling strategy review](225283/STRATEGY.md): more Pewter arrivals, still no clear increase in Boulder rate.
+
+[Typhlosion, 235,349](225283/235300/235349.txt), got to the first basement of Rock Tunnel. Crunch removed 19 of Lanturn's 48 columns and Mega Kick took 50 HP. At 39/115 Typhlosion chose Crunch again over Confusion. Lanturn survived and a second Mega Kick ended the run. The model assigned 2,124 clears in 4,608 samples to Crunch versus 2,049 in 4,608 to Confusion. This was a close modeled choice, not a replay of the alternative. [Tape](225283/235300/235349.route) · [221 reviews](225283/235300/235349.tsv) · [third badge at 321,175](225283/235300/235349.badges.tsv). Extra stock replay matched at frame 352,609 with 51 wins; expanded little-endian u16 SHA-256 `4a6ada87c445560aaedd063243124c70f97d1e078449ed798b480b2a445905f5`.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

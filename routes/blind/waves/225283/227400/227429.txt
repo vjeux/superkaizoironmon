@@ -1,0 +1,77 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [86]
+battle lab wins=0 map=4003 | TEDDIURSA L5 HP 19/19 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[19, 7, 14, 10, 9, 13] status=00
+vs SMEARGLE L8 bar 48/48 public types=[0, 0] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=7 slower=29. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+3: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+4: PSYBEAM power=65 acc=100 type=14 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1161 transitions=14436 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=7405,clear=1448,ko=856 2:n=2304,value=7880,clear=1528,ko=776 3:n=768,value=6451,clear=429,ko=339 4:n=768,value=5815,clear=392,ko=376
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10305
+battle lab wins=0 map=4003 | TEDDIURSA L5 HP 19/19 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[19, 7, 14, 10, 9, 13] status=00
+vs SMEARGLE L8 bar 2/48 public types=[0, 0] BST=250
+Exposure: since previous prompt HP 19 -> 19, opposing bar 48 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=7 slower=29. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+3: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+4: PSYBEAM power=65 acc=100 type=14 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=37 transitions=6954 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2304,value=11562,clear=2152,ko=152 2:n=768,value=11115,clear=692,ko=76 3:n=768,value=8595,clear=550,ko=218 4:n=2304,value=11562,clear=2152,ko=152
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11115
+level-up: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact
+2: SONICBOOM power=1 acc=90 type=0 prio=0
+3: LIGHT SCREEN power=0 acc=0 type=14 prio=0
+4: PSYBEAM power=65 acc=100 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37373
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: TEDDIURSA L7 SOUNDPROOF [23, 8, 18, 13, 10, 17] ["VITAL THROW", "SONICBOOM", "DYNAMICPUNCH", "PSYBEAM"] strength=9282
+Checkpoint: crossing-v1 estimated scout minus keep value +0.046541; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 23/23 status 00 bag [86, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38302
+Forest: ALAKAZAM L8; commit on capture, without checking its stats | map 1000 level 7 HP 23/23 status 00 bag [86, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 490, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38302
+wild capture: 4 throws in budget, HP 23/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 39205
+wild capture: 3 throws in budget, HP 9/23; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 14 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 9 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	7	item1	Survive another observed hit before risking a throw.
+#8 frame 39970
+wild capture: 3 throws in budget, HP 23/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40825
+wild capture: 2 throws in budget, HP 23/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=41524 wins=1 status=lead fainted during capture

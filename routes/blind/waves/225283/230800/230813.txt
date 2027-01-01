@@ -1,0 +1,574 @@
+#1 frame 9879
+Bedroom PC withdrawn; bag IDs [67]
+battle lab wins=0 map=4003 | EEVEE L5 HP 29/29 TORRENT effective [hp,atk,def,spe,spa,spd]=[29, 8, 8, 7, 11, 10] status=00
+vs YANMA L8 bar 48/48 public types=[6, 2] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3867 transitions=17554 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=768,value=2393,clear=196,ko=572 2:n=2304,value=3906,clear=848,ko=1456 3:n=768,value=2164,clear=183,ko=585 4:n=2304,value=4715,clear=988,ko=1316
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10679
+battle lab wins=0 map=4003 | EEVEE L5 HP 28/29 TORRENT effective [hp,atk,def,spe,spa,spd]=[29, 8, 8, 7, 11, 10] status=00
+vs YANMA L8 bar 22/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 29 -> 28, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=430 transitions=12134 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2304,value=10364,clear=1956,ko=348 2:n=2304,value=11385,clear=2128,ko=176 3:n=768,value=9241,clear=588,ko=180 4:n=768,value=10080,clear=635,ko=133
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11875
+level-up: THRASH power=90 acc=100 type=0 prio=0 contact
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+3: WRAP power=15 acc=85 type=0 prio=0 contact
+4: ZAP CANNON power=100 acc=50 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26772
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild ABSOL L5: flee or spend medicine; HP 32/40 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27129
+wild ABSOL L5: flee or spend medicine; HP 32/40 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27340
+wild ABSOL L5: flee or spend medicine; HP 32/40 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 27561
+wild ABSOL L5: flee or spend medicine; HP 32/40 status=01
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 37339
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: EEVEE L8 TORRENT [40, 11, 11, 9, 14, 13] ["DRAGON CLAW", "THUNDERPUNCH", "WRAP", "ZAP CANNON"] strength=6336
+Checkpoint: crossing-v1 estimated scout minus keep value +0.009991; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 40/40 status 00 bag [67, 81, 13]
+legal: keep scout
+Alternative: keep
+commit	8	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#9 frame 38246
+Forest: MANKEY L8; commit on capture, without checking its stats | map 1000 level 8 HP 40/40 status 00 bag [67, 81, 13]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 8, public BST 305, encounter 1. Compare potential to capture exposure without seeing stats.
+#10 frame 38826
+wild MANKEY L8: flee or spend medicine; HP 28/40 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 39191
+wild MANKEY L8: flee or spend medicine; HP 28/40 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 39401
+wild MANKEY L8: flee or spend medicine; HP 16/40 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	12	flee	Avoid exposure and preserve medicine on a wild encounter.
+#13 frame 39550
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 8 HP 16/40 status 00 bag [67, 81, 13]
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#14 frame 48452
+battle trainer wins=1 map=1000 | EEVEE L8 HP 40/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 48/48 public types=[6, 8] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=28135 transitions=70257 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=5635,clear=602,ko=770 2:n=4608,value=6642,clear=2159,ko=2112 3:n=1536,value=5301,clear=567,ko=800 4:n=4608,value=6866,clear=2186,ko=1981
+Alternative: move2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 48719
+battle trainer wins=1 map=1000 | EEVEE L8 HP 40/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 48/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 40 -> 40, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=27681 transitions=75125 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=7567,clear=762,ko=554 2:n=4608,value=8746,clear=2747,ko=1475 3:n=1536,value=7369,clear=723,ko=537 4:n=4608,value=8574,clear=2599,ko=1390
+Alternative: move4
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 49131
+battle trainer wins=1 map=1000 | EEVEE L8 HP 35/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 42/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 40 -> 35, opposing bar 48 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=51036 transitions=94110 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=3932,clear=298,ko=807 2:n=4320,value=4424,clear=766,ko=1540 3:n=864,value=3542,clear=76,ko=298 4:n=4320,value=4489,clear=771,ko=1447 5:n=864,value=3167,clear=79,ko=360
+Alternative: move2
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 49395
+battle trainer wins=1 map=1000 | EEVEE L8 HP 35/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 42/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 35 -> 35, opposing bar 42 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 3 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=51006 transitions=94107 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=3956,clear=303,ko=806 2:n=4320,value=4395,clear=751,ko=1533 3:n=864,value=3569,clear=81,ko=303 4:n=4320,value=4392,clear=737,ko=1461 5:n=864,value=3298,clear=88,ko=354
+Alternative: move4
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 49807
+battle trainer wins=1 map=1000 | EEVEE L8 HP 30/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 37/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 35 -> 30, opposing bar 42 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 3 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -2, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=50112 transitions=90540 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=2304,clear=22,ko=363 2:n=4320,value=2436,clear=168,ko=1826 3:n=864,value=2335,clear=31,ko=359 4:n=4320,value=2861,clear=323,ko=1744 5:n=2256,value=2374,clear=81,ko=935
+Alternative: move2
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 50072
+battle trainer wins=1 map=1000 | EEVEE L8 HP 30/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 37/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 30 -> 30, opposing bar 37 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 2 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -2, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=49365 transitions=90331 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4320,value=2478,clear=192,ko=1810 2:n=864,value=2337,clear=22,ko=360 3:n=864,value=2242,clear=25,ko=360 4:n=4320,value=2796,clear=305,ko=1750 5:n=2256,value=2262,clear=71,ko=957
+Alternative: move1
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 50428
+battle trainer wins=1 map=1000 | EEVEE L8 HP 30/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 31/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 30 -> 30, opposing bar 37 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 1 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -2, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=48223 transitions=90923 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=2757,clear=118,ko=950 2:n=4320,value=2949,clear=286,ko=1812 3:n=864,value=2679,clear=33,ko=358 4:n=4320,value=2862,clear=247,ko=1776 5:n=864,value=2730,clear=39,ko=360
+Alternative: move4
+commit	20	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 50684
+battle trainer wins=1 map=1000 | EEVEE L8 HP 25/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 31/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 30 -> 25, opposing bar 31 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 12 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 1 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -2, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=46641 transitions=88049 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=2528,clear=33,ko=375 2:n=4320,value=2689,clear=258,ko=1927 3:n=864,value=2355,clear=24,ko=382 4:n=4320,value=2573,clear=193,ko=1884 5:n=2256,value=2584,clear=90,ko=965
+Alternative: move4
+commit	21	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 51095
+battle trainer wins=1 map=1000 | EEVEE L8 HP 20/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 26/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 25 -> 20, opposing bar 31 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 11 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 1 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -3, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=43100 transitions=84253 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=2422,clear=41,ko=414 2:n=4320,value=2598,clear=295,ko=2091 3:n=864,value=2296,clear=32,ko=413 4:n=2256,value=2557,clear=135,ko=1068 5:n=4320,value=2761,clear=250,ko=1902
+Alternative: move2
+commit	22	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 51767
+battle trainer wins=1 map=1000 | EEVEE L8 HP 29/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 26/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 20 -> 29, opposing bar 26 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 11 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 1 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -3, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=50615 transitions=93828 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=3423,clear=160,ko=790 2:n=4320,value=3607,clear=391,ko=1540 3:n=864,value=3380,clear=57,ko=298 4:n=4320,value=3433,clear=309,ko=1515 5:n=864,value=2872,clear=49,ko=360
+Alternative: move4
+commit	23	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 52032
+battle trainer wins=1 map=1000 | EEVEE L8 HP 29/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 26/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 29 -> 29, opposing bar 26 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 10 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 1 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -3, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=50248 transitions=93832 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=3411,clear=162,ko=795 2:n=4320,value=3673,clear=407,ko=1512 3:n=864,value=3372,clear=55,ko=297 4:n=4320,value=3424,clear=301,ko=1506 5:n=864,value=2918,clear=54,ko=361
+Alternative: move4
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 52295
+battle trainer wins=1 map=1000 | EEVEE L8 HP 29/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 26/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 29 -> 29, opposing bar 26 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 9 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 1 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -3, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=50146 transitions=93710 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=3417,clear=169,ko=798 2:n=4320,value=3639,clear=401,ko=1521 3:n=864,value=3380,clear=52,ko=290 4:n=4320,value=3427,clear=310,ko=1509 5:n=864,value=2899,clear=53,ko=361
+Alternative: move4
+commit	25	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 52556
+battle trainer wins=1 map=1000 | EEVEE L8 HP 29/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 26/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 29 -> 29, opposing bar 26 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 8 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 1 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -3, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=50252 transitions=93654 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=3376,clear=160,ko=798 2:n=4320,value=3578,clear=387,ko=1535 3:n=864,value=3322,clear=50,ko=298 4:n=4320,value=3465,clear=330,ko=1509 5:n=864,value=2974,clear=61,ko=360
+Alternative: move4
+commit	26	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 52967
+battle trainer wins=1 map=1000 | EEVEE L8 HP 24/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 20/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 29 -> 24, opposing bar 26 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 7 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 1 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -4, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=42110 transitions=86134 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=4813,clear=186,ko=307 2:n=4320,value=5060,clear=1088,ko=1592 3:n=2256,value=4720,clear=488,ko=834 4:n=4320,value=4979,clear=1036,ko=1573 5:n=864,value=4412,clear=174,ko=345
+Alternative: move4
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 53230
+battle trainer wins=1 map=1000 | EEVEE L8 HP 24/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 20/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 24 -> 24, opposing bar 20 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 6 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 1 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -4, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=41689 transitions=86097 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=4662,clear=176,ko=313 2:n=4320,value=4777,clear=961,ko=1604 3:n=2256,value=4680,clear=466,ko=816 4:n=4320,value=4727,clear=928,ko=1585 5:n=864,value=4413,clear=174,ko=344
+Alternative: move4
+commit	28	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 53492
+battle trainer wins=1 map=1000 | EEVEE L8 HP 24/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 20/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 24 -> 24, opposing bar 20 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 5 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 1 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -4, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=43257 transitions=86638 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=4329,clear=403,ko=846 2:n=4320,value=4369,clear=773,ko=1611 3:n=864,value=4243,clear=137,ko=313 4:n=4320,value=4380,clear=767,ko=1599 5:n=864,value=4064,clear=137,ko=340
+Alternative: move2
+commit	29	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 53756
+battle trainer wins=1 map=1000 | EEVEE L8 HP 24/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 20/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 24 -> 24, opposing bar 20 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 5 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -4, estimated remaining after this foe 1.
+legal: move1 move2 move3 item2
+Tree: nodes=41113 transitions=84966 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=4086,clear=721,ko=1777 2:n=4608,value=4133,clear=729,ko=1755 3:n=1536,value=4008,clear=221,ko=580 5:n=1536,value=3871,clear=234,ko=636
+Alternative: move1
+commit	30	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 54022
+battle trainer wins=1 map=1000 | EEVEE L8 HP 24/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 20/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 24 -> 24, opposing bar 20 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 4 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -4, estimated remaining after this foe 1.
+legal: move1 move2 move3 item2
+Tree: nodes=42558 transitions=85386 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=3664,clear=523,ko=1790 2:n=4608,value=3740,clear=553,ko=1778 3:n=1536,value=3706,clear=177,ko=584 5:n=1536,value=3487,clear=180,ko=642
+Alternative: move1
+commit	31	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 54345
+battle trainer wins=1 map=1000 | EEVEE L8 HP 14/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 20/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 24 -> 14, opposing bar 20 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 3 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -4, estimated remaining after this foe 1.
+legal: move1 move2 move3 item2
+Tree: nodes=35131 transitions=73760 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=1536,value=2479,clear=88,ko=767 2:n=4608,value=2474,clear=267,ko=2308 3:n=1536,value=2389,clear=71,ko=762 5:n=4608,value=2613,clear=283,ko=2208
+Alternative: move2
+commit	32	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 55091
+battle trainer wins=1 map=1000 | EEVEE L8 HP 35/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 20/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 14 -> 35, opposing bar 20 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 3 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -5, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=38650 transitions=85049 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=2598,clear=310,ko=2476 2:n=5136,value=2601,clear=309,ko=2473 3:n=2064,value=2515,clear=106,ko=994
+Alternative: move1
+commit	33	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 55443
+battle trainer wins=1 map=1000 | EEVEE L8 HP 30/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 14/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 35 -> 30, opposing bar 20 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 2 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -5, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=30381 transitions=77057 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=3052,clear=669,ko=2713 2:n=5136,value=3055,clear=653,ko=2693 3:n=2064,value=3033,clear=261,ko=1082
+Alternative: move1
+commit	34	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 55853
+battle trainer wins=1 map=1000 | EEVEE L8 HP 25/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 9/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 30 -> 25, opposing bar 14 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 1 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=21223 transitions=70539 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=2888,clear=746,ko=2967 2:n=5136,value=2853,clear=716,ko=2961 3:n=2064,value=2759,clear=265,ko=1190
+Alternative: move2
+commit	35	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 56105
+battle trainer wins=1 map=1000 | EEVEE L8 HP 20/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 9/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 25 -> 20, opposing bar 9 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 14 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 1 special ability-adjusted acc=100
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=17860 transitions=63609 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=2215,clear=652,ko=3357 2:n=5136,value=2225,clear=650,ko=3348 3:n=2064,value=2032,clear=225,ko=1360
+Alternative: move1
+commit	36	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 56358
+battle trainer wins=1 map=1000 | EEVEE L8 HP 20/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 4/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 20 -> 20, opposing bar 9 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 14 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 0 special ability-adjusted acc=100 unavailable
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=6128 transitions=55401 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=4310,clear=1969,ko=3543 3:n=6144,value=3894,clear=1779,ko=3689
+Alternative: move3
+commit	37	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 56610
+battle trainer wins=1 map=1000 | EEVEE L8 HP 15/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 4/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 20 -> 15, opposing bar 4 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 13 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 0 special ability-adjusted acc=100 unavailable
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=3629 transitions=45679 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=2948,clear=1503,ko=4206 3:n=6144,value=2548,clear=1321,ko=4361
+Alternative: move3
+commit	38	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 56923
+battle trainer wins=1 map=1000 | EEVEE L8 HP 15/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 2/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 15 -> 15, opposing bar 4 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 12 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 0 special ability-adjusted acc=100 unavailable
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=2007 transitions=39452 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=4166,clear=2131,ko=3813 3:n=6144,value=4008,clear=2059,ko=3874
+Alternative: move3
+commit	39	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 57173
+battle trainer wins=1 map=1000 | EEVEE L8 HP 10/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 2/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 15 -> 10, opposing bar 2 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 11 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 0 special ability-adjusted acc=100 unavailable
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=1060 transitions=32257 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=2373,clear=1420,ko=4612 3:n=6144,value=2295,clear=1385,ko=4644
+Alternative: move3
+commit	40	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 57433
+battle trainer wins=1 map=1000 | EEVEE L8 HP 10/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 2/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 10 -> 10, opposing bar 2 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 10 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 0 special ability-adjusted acc=100 unavailable
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=1084 transitions=32238 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=2383,clear=1425,ko=4607 3:n=6144,value=2314,clear=1393,ko=4635
+Alternative: move3
+commit	41	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 57692
+battle trainer wins=1 map=1000 | EEVEE L8 HP 10/40 TORRENT effective [hp,atk,def,spe,spa,spd]=[40, 11, 11, 9, 14, 13] status=00
+vs SCIZOR L9 bar 2/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 10 -> 10, opposing bar 2 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 9 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 0 special ability-adjusted acc=100 unavailable
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=1034 transitions=32194 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=2396,clear=1433,ko=4603 3:n=6144,value=2289,clear=1383,ko=4647
+Alternative: move3
+commit	42	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 58823
+battle trainer wins=1 map=1000 | EEVEE L10 HP 13/48 TORRENT effective [hp,atk,def,spe,spa,spd]=[48, 12, 12, 10, 17, 16] status=00
+vs ELEKID L9 bar 48/48 public types=[13, 13] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 8 special ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 0 special ability-adjusted acc=100 unavailable
+3: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 0 special ability-adjusted acc=50 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 0.
+legal: move1 move3
+Tree: nodes=8055 transitions=43561 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=316,clear=447,ko=5260 3:n=6144,value=82,clear=343,ko=5337
+Alternative: move3
+commit	43	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=58939 wins=1 status=t47,45: lead fainted

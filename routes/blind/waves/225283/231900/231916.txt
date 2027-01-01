@@ -1,0 +1,102 @@
+#1 frame 9891
+Bedroom PC withdrawn; bag IDs [201]
+battle lab wins=0 map=4003 | CHARIZARD L5 HP 29/29 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[29, 6, 8, 16, 16, 17] status=00
+vs KYOGRE L8 bar 48/48 public types=[11, 11] BST=670
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: POISON STING power=15 acc=100 type=3 prio=0 PP 35 physical ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4435 transitions=18444 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=1827,clear=222,ko=827 2:n=2592,value=3037,clear=779,ko=1800 4:n=2592,value=3233,clear=819,ko=1760
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10372
+battle lab wins=0 map=4003 | CHARIZARD L5 HP 29/29 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[29, 6, 8, 16, 16, 17] status=00
+vs KYOGRE L8 bar 29/48 public types=[11, 11] BST=670
+Exposure: since previous prompt HP 29 -> 29, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: POISON STING power=15 acc=100 type=3 prio=0 PP 35 physical ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=245 transitions=9801 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=8367,clear=739,ko=317 2:n=2592,value=11705,clear=2450,ko=142 4:n=2592,value=9277,clear=1988,ko=604
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11060
+level-up: VINE WHIP power=35 acc=100 type=12 prio=0 contact
+1: POISON STING power=15 acc=100 type=3 prio=0
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0
+3: MEAN LOOK power=0 acc=100 type=0 prio=0
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36954
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CHARIZARD L9 SYNCHRONIZE [45, 7, 12, 26, 26, 26] ["POISON STING", "FRENZY PLANT", "VINE WHIP", "GIGA DRAIN"] strength=24336
+Checkpoint: crossing-v1 estimated scout minus keep value -0.081887; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 45/45 status 00 bag [201, 22, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 39799
+battle trainer wins=1 map=1000 | CHARIZARD L9 HP 45/45 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[45, 7, 12, 26, 26, 26] status=00
+vs MAKUHITA L9 bar 48/48 public types=[1, 1] BST=237
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON STING power=15 acc=100 type=3 prio=0 PP 35 physical ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: VINE WHIP power=35 acc=100 type=12 prio=0 contact PP 10 special ability-adjusted acc=100
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1137 transitions=27337 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=13797,clear=1500,ko=36 2:n=4608,value=14150,clear=4514,ko=94 3:n=1536,value=13990,clear=1510,ko=26 4:n=4608,value=14072,clear=4539,ko=69
+Alternative: move4
+commit	5	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40328
+battle trainer wins=1 map=1000 | CHARIZARD L9 HP 38/45 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[45, 7, 12, 26, 26, 26] status=00
+vs MAKUHITA L9 bar 46/48 public types=[1, 1] BST=237
+Exposure: since previous prompt HP 45 -> 38, opposing bar 48 -> 46. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON STING power=15 acc=100 type=3 prio=0 PP 35 physical ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: VINE WHIP power=35 acc=100 type=12 prio=0 contact PP 10 special ability-adjusted acc=100
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+item1: bag id=22 heal=50
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=849 transitions=26697 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(0) 1:n=864,value=12916,clear=819,ko=45 2:n=4320,value=13395,clear=4160,ko=160 3:n=2256,value=13072,clear=2146,ko=110 4:n=4320,value=13942,clear=4219,ko=101 5:n=864,value=12799,clear=820,ko=44
+Alternative: move2
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 41163
+battle trainer wins=1 map=1000 | CHARIZARD L9 HP 43/45 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[45, 7, 12, 26, 26, 26] status=00
+vs MAKUHITA L9 bar 48/48 public types=[1, 1] BST=237
+Exposure: since previous prompt HP 38 -> 43, opposing bar 46 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON STING power=15 acc=100 type=3 prio=0 PP 35 physical ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: VINE WHIP power=35 acc=100 type=12 prio=0 contact PP 10 special ability-adjusted acc=100
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+item1: bag id=22 heal=50
+item2: bag id=13 heal=20
+Exposure: announced Doom Desire due in 2 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=1424 transitions=27479 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(0) 1:n=864,value=12445,clear=817,ko=47 2:n=4320,value=13280,clear=4159,ko=161 3:n=2256,value=12624,clear=2159,ko=97 4:n=4320,value=13091,clear=4154,ko=166 5:n=864,value=12097,clear=816,ko=48
+Alternative: move4
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=42638 wins=1 status=t47,45: lead fainted

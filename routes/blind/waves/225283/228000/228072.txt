@@ -1,0 +1,411 @@
+#1 frame 9801
+Bedroom PC withdrawn; bag IDs [30]
+battle lab wins=0 map=4003 | GARDEVOIR L5 HP 23/23 PLUS effective [hp,atk,def,spe,spa,spd]=[23, 15, 7, 18, 21, 7] status=00
+vs SNORUNT L8 bar 48/48 public types=[15, 15] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: TRIPLE KICK power=10 acc=90 type=1 prio=0 contact PP 10 physical ability-adjusted acc=90
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=551 transitions=10203 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3739,clear=272,ko=496 2:n=2304,value=4489,clear=945,ko=1359 3:n=768,value=3408,clear=253,ko=515 4:n=2304,value=11928,clear=2216,ko=88
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10433
+level-up: BEAT UP power=10 acc=100 type=17 prio=0
+1: TRIPLE KICK power=10 acc=90 type=1 prio=0 contact
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact
+3: MUD-SLAP power=20 acc=100 type=4 prio=0
+4: ERUPTION power=150 acc=100 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36479
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GARDEVOIR L7 PLUS [29, 19, 8, 24, 27, 8] ["TRIPLE KICK", "BEAT UP", "MUD-SLAP", "ERUPTION"] strength=27072
+Checkpoint: crossing-v1 estimated scout minus keep value +0.006881; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 29/29 status 00 bag [30, 195, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37354
+Forest: BLASTOISE L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [30, 195, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 530, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38164
+Forest: BLASTOISE L8; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [30, 195, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 530, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38164
+wild capture: 4 throws in budget, HP 29/29; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38881
+wild capture: 3 throws in budget, HP 19/29; a failed throw gives the opponent a turn.
+item0: id=30 heal=50
+item2: id=13 heal=20
+Exposure: item0: If the observed 10 HP loss repeats: failed throw or failed escape -> 9 HP; heal 50 then take a hit -> 19 HP; heal then two hits -> 9 HP. Success avoids that reply. No odds assumed.
+Exposure: item2: If the observed 10 HP loss repeats: failed throw or failed escape -> 9 HP; heal 20 then take a hit -> 19 HP; heal then two hits -> 9 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0 item2
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 50575
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild FLAREON L8: flee or spend medicine; HP 12/29 status=00
+item0: id=30 heal=50
+item2: id=13 heal=20
+item3: id=22 heal=50
+legal: flee item0 item2 item3
+Alternative: item0
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 50745
+wild FLAREON L8: flee or spend medicine; HP 12/29 status=00
+item0: id=30 heal=50
+item2: id=13 heal=20
+item3: id=22 heal=50
+legal: flee item0 item2 item3
+Alternative: item0
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 51053
+wild FLAREON L8: flee or spend medicine; HP 12/29 status=00
+item0: id=30 heal=50
+item2: id=13 heal=20
+item3: id=22 heal=50
+legal: flee item0 item2 item3
+Alternative: item0
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 52313
+battle trainer wins=1 map=1000 | BLASTOISE L8 HP 12/29 THICK FAT effective [hp,atk,def,spe,spa,spd]=[29, 10, 22, 20, 28, 22] status=00
+vs BANETTE L9 bar 48/48 public types=[7, 7] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=3 slower=19. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+4: AMNESIA power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+item0: bag id=30 heal=50
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2 item3
+Tree: nodes=10322 transitions=57530 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=1536,value=10011,clear=1153,ko=382 3:n=1536,value=9873,clear=1139,ko=395 4:n=4608,value=10546,clear=3579,ko=1010 5:n=4608,value=10677,clear=3592,ko=1010
+Alternative: move4
+commit	11	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53185
+battle trainer wins=1 map=1000 | BLASTOISE L8 HP 22/29 THICK FAT effective [hp,atk,def,spe,spa,spd]=[29, 10, 22, 20, 28, 22] status=00
+vs BANETTE L9 bar 48/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 12 -> 22, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=3 slower=19. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+4: AMNESIA power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+item0: bag id=30 heal=50
+item2: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=11010 transitions=56139 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=4608,value=12064,clear=4027,ko=580 3:n=1536,value=11606,clear=1302,ko=234 4:n=4608,value=12444,clear=4105,ko=494 5:n=1536,value=10783,clear=1218,ko=317
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53789
+battle trainer wins=1 map=1000 | BLASTOISE L8 HP 7/29 THICK FAT effective [hp,atk,def,spe,spa,spd]=[29, 10, 22, 20, 28, 44] status=00
+vs BANETTE L9 bar 48/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 22 -> 7, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=3 slower=19. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+4: AMNESIA power=0 acc=0 type=14 prio=0 PP 19 status ability-adjusted acc=100
+item0: bag id=30 heal=50
+item2: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 2] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=8353 transitions=42899 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=1536,value=3355,clear=454,ko=1082 3:n=1536,value=3192,clear=439,ko=1097 4:n=4608,value=3442,clear=1356,ko=3244 5:n=4608,value=9947,clear=3452,ko=1148
+Alternative: move4
+commit	13	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54389
+battle trainer wins=1 map=1000 | BLASTOISE L8 HP 29/29 THICK FAT effective [hp,atk,def,spe,spa,spd]=[29, 10, 22, 20, 28, 44] status=00
+vs BANETTE L9 bar 48/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 7 -> 29, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=3 slower=19. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+4: AMNESIA power=0 acc=0 type=14 prio=0 PP 19 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 2] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=9385 transitions=54486 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=12534,clear=4526,ko=609 3:n=2064,value=11695,clear=1717,ko=347 4:n=5136,value=12294,clear=4432,ko=700
+Alternative: move4
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54921
+battle trainer wins=1 map=1000 | BLASTOISE L8 HP 23/29 THICK FAT effective [hp,atk,def,spe,spa,spd]=[29, 10, 22, 20, 28, 44] status=00
+vs BANETTE L9 bar 11/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 29 -> 23, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=3 slower=19. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+4: AMNESIA power=0 acc=0 type=14 prio=0 PP 19 status ability-adjusted acc=100
+item0: bag id=30 heal=50
+Exposure: own stages [0, 0, 0, 0, 2] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=130 transitions=21112 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=4608,value=14314,clear=4563,ko=45 3:n=1536,value=13862,clear=1502,ko=34 4:n=4608,value=13918,clear=4490,ko=118 5:n=1536,value=13797,clear=1495,ko=41
+Alternative: move4
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 56015
+level-up: VITAL THROW power=70 acc=100 type=1 prio=-1 contact
+1: HYPER BEAM power=150 acc=90 type=0 prio=0
+2: MIST BALL power=70 acc=100 type=14 prio=0
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0
+4: AMNESIA power=0 acc=0 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	16	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#17 frame 56746
+battle trainer wins=1 map=1000 | BLASTOISE L10 HP 12/33 THICK FAT effective [hp,atk,def,spe,spa,spd]=[33, 12, 27, 23, 34, 50] status=00
+vs CARVANHA L9 bar 48/48 public types=[11, 17] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 3 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+item0: bag id=30 heal=50
+Exposure: own stages [0, 0, 0, 0, 2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=3118 transitions=45968 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1536,value=12701,clear=1379,ko=157 3:n=4608,value=13983,clear=4495,ko=113 4:n=1536,value=13748,clear=1489,ko=47 5:n=4608,value=14239,clear=4550,ko=58
+Alternative: move3
+commit	17	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 57350
+battle trainer wins=1 map=1000 | BLASTOISE L10 HP 30/33 THICK FAT effective [hp,atk,def,spe,spa,spd]=[33, 12, 27, 23, 34, 50] status=00
+vs CARVANHA L9 bar 48/48 public types=[11, 17] BST=305
+Exposure: since previous prompt HP 12 -> 30, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 3 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1540 transitions=35570 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14391,clear=2040,ko=24 3:n=5136,value=14585,clear=5092,ko=44 4:n=5136,value=14716,clear=5126,ko=10
+Alternative: move3
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 57749
+battle trainer wins=1 map=1000 | BLASTOISE L10 HP 27/33 THICK FAT effective [hp,atk,def,spe,spa,spd]=[33, 12, 27, 23, 34, 50] status=00
+vs CARVANHA L9 bar 17/48 public types=[11, 17] BST=305
+Exposure: since previous prompt HP 30 -> 27, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 3 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=127 transitions=17893 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14135,clear=2063,ko=1 3:n=5136,value=14702,clear=5126,ko=10 4:n=5136,value=14803,clear=5133,ko=3
+Alternative: move3
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 58208
+battle trainer wins=1 map=1000 | BLASTOISE L10 HP 27/33 THICK FAT effective [hp,atk,def,spe,spa,spd]=[33, 12, 27, 23, 34, 50] status=00
+vs CARVANHA L9 bar 5/48 public types=[11, 17] BST=305
+Exposure: since previous prompt HP 27 -> 27, opposing bar 17 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 3 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 8 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=18 transitions=13074 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14091,clear=2063,ko=1 3:n=5136,value=14920,clear=5134,ko=2 4:n=5136,value=14792,clear=5134,ko=2
+Alternative: move4
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 59266
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 30/36 status 00 bag [195]
+legal: press center
+Alternative: press
+commit	21	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#22 frame 67255
+battle trainer wins=2 map=1000 | BLASTOISE L11 HP 36/36 THICK FAT effective [hp,atk,def,spe,spa,spd]=[36, 12, 28, 25, 37, 27] status=00
+vs PSYDUCK L11 bar 48/48 public types=[11, 11] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1954 transitions=36155 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14032,clear=1462,ko=74 2:n=4608,value=14831,clear=4550,ko=58 3:n=4608,value=14563,clear=4495,ko=113 4:n=1536,value=14522,clear=1496,ko=40
+Alternative: move3
+commit	22	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 67767
+battle trainer wins=2 map=1000 | BLASTOISE L11 HP 36/36 THICK FAT effective [hp,atk,def,spe,spa,spd]=[36, 12, 28, 25, 37, 27] status=00
+vs PSYDUCK L11 bar 10/48 public types=[11, 11] BST=320
+Exposure: since previous prompt HP 36 -> 36, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=104 transitions=19100 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14725,clear=1536,ko=0 2:n=4608,value=15410,clear=4608,ko=0 3:n=4608,value=15218,clear=4603,ko=5 4:n=1536,value=15157,clear=1535,ko=1
+Alternative: move3
+commit	23	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 68506
+battle trainer wins=2 map=1000 | BLASTOISE L12 HP 38/38 THICK FAT effective [hp,atk,def,spe,spa,spd]=[38, 13, 31, 27, 40, 29] status=00
+vs ILLUMISE L11 bar 48/48 public types=[6, 6] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 3 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2946 transitions=38429 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13675,clear=1438,ko=98 2:n=4608,value=14615,clear=4528,ko=80 3:n=4608,value=14633,clear=4523,ko=85 4:n=1536,value=13842,clear=1447,ko=89
+Alternative: move2
+commit	24	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 68855
+battle trainer wins=2 map=1000 | BLASTOISE L12 HP 38/38 THICK FAT effective [hp,atk,def,spe,spa,spd]=[38, 13, 31, 27, 40, 29] status=00
+vs ILLUMISE L11 bar 24/48 public types=[6, 6] BST=400
+Exposure: since previous prompt HP 38 -> 38, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 3 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2929 transitions=30303 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14006,clear=1463,ko=72 2:n=4608,value=14465,clear=4472,ko=134 3:n=4608,value=14620,clear=4480,ko=125 4:n=1536,value=14156,clear=1471,ko=64
+Alternative: move2
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 69200
+battle trainer wins=2 map=1000 | BLASTOISE L12 HP 35/38 THICK FAT effective [hp,atk,def,spe,spa,spd]=[38, 13, 31, 27, 40, 29] status=00
+vs ILLUMISE L11 bar 24/48 public types=[6, 6] BST=400
+Exposure: since previous prompt HP 38 -> 35, opposing bar 24 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 3 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+Exposure: announced Future Sight due in 2 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3707 transitions=29958 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13033,clear=1418,ko=118 2:n=4608,value=13497,clear=4331,ko=277 3:n=4608,value=13932,clear=4387,ko=221 4:n=1536,value=13129,clear=1424,ko=112
+Alternative: move2
+commit	26	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 69603
+battle trainer wins=2 map=1000 | BLASTOISE L12 HP 35/38 THICK FAT effective [hp,atk,def,spe,spa,spd]=[38, 13, 31, 27, 40, 29] status=00
+vs ILLUMISE L11 bar 1/48 public types=[6, 6] BST=400
+Exposure: since previous prompt HP 35 -> 35, opposing bar 24 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 3 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=90
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+Exposure: announced Future Sight due in 1 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=748 transitions=19529 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13587,clear=1495,ko=41 2:n=4608,value=14189,clear=4498,ko=110 3:n=4608,value=14138,clear=4490,ko=118 4:n=1536,value=13994,clear=1489,ko=47
+Alternative: move3
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 70177
+level-up: LOVELY KISS power=0 acc=75 type=0 prio=0
+1: HYPER BEAM power=150 acc=90 type=0 prio=0
+2: MIST BALL power=70 acc=100 type=14 prio=0
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	28	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#29 frame 70661
+battle trainer wins=2 map=1000 | BLASTOISE L13 HP 30/41 THICK FAT effective [hp,atk,def,spe,spa,spd]=[41, 14, 33, 29, 43, 31] status=00
+vs RAIKOU L11 bar 48/48 public types=[13, 13] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=1 slower=19. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 2 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=90
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=20989 transitions=56282 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=8084,clear=944,ko=525 2:n=4608,value=8475,clear=2964,ko=1453 3:n=4608,value=8194,clear=2870,ko=1555 4:n=1536,value=8036,clear=946,ko=536
+Alternative: move3
+commit	29	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 70919
+battle trainer wins=2 map=1000 | BLASTOISE L13 HP 30/41 THICK FAT effective [hp,atk,def,spe,spa,spd]=[41, 14, 33, 29, 43, 31] status=00
+vs RAIKOU L11 bar 37/48 public types=[13, 13] BST=580
+Exposure: since previous prompt HP 30 -> 30, opposing bar 48 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=1 slower=19. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 1 special ability-adjusted acc=100 Torment unavailable
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=90
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=28645 transitions=71887 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=7894,clear=2898,ko=1377 3:n=5136,value=7938,clear=2915,ko=1363 4:n=2064,value=7813,clear=1158,ko=572
+Alternative: move1
+commit	30	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 71162
+battle trainer wins=2 map=1000 | BLASTOISE L13 HP 26/41 THICK FAT effective [hp,atk,def,spe,spa,spd]=[41, 14, 33, 29, 43, 31] status=00
+vs RAIKOU L11 bar 32/48 public types=[13, 13] BST=580
+Exposure: since previous prompt HP 30 -> 26, opposing bar 37 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=1 slower=19. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 1 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=90 Torment unavailable
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=16833 transitions=60717 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9899,clear=3954,ko=1045 2:n=5136,value=9714,clear=3915,ko=1086 4:n=2064,value=9629,clear=1552,ko=460
+Alternative: move2
+commit	31	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 72102
+battle trainer wins=2 map=1000 | BLASTOISE L13 HP 12/41 THICK FAT effective [hp,atk,def,spe,spa,spd]=[41, 14, 33, 29, 43, 31] status=00
+vs RAIKOU L11 bar 24/48 public types=[13, 13] BST=580
+Exposure: since previous prompt HP 26 -> 12, opposing bar 32 -> 24. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=1 slower=19. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 1 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=90
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5431 transitions=41673 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=4942,clear=671,ko=865 2:n=4608,value=5722,clear=2279,ko=2329 3:n=4608,value=5324,clear=2131,ko=2477 4:n=1536,value=5022,clear=677,ko=859
+Alternative: move3
+commit	32	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 72347
+battle trainer wins=2 map=1000 | BLASTOISE L13 HP 7/41 THICK FAT effective [hp,atk,def,spe,spa,spd]=[41, 14, 33, 29, 43, 31] status=00
+vs RAIKOU L11 bar 15/48 public types=[13, 13] BST=580
+Exposure: since previous prompt HP 12 -> 7, opposing bar 24 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=1 slower=19. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 0 special ability-adjusted acc=100 unavailable
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=90
+4: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=758 transitions=24867 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=578,clear=245,ko=1819 3:n=5136,value=676,clear=634,ko=4502 4:n=5136,value=724,clear=651,ko=4485
+Alternative: move3
+commit	33	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=72461 wins=2 status=done: lead fainted

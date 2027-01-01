@@ -1,0 +1,68 @@
+#1 frame 9879
+Bedroom PC withdrawn; bag IDs [70]
+battle lab wins=0 map=4003 | PINSIR L5 HP 30/30 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[30, 9, 8, 6, 19, 18] status=00
+vs LINOONE L8 bar 48/48 public types=[0, 0] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+3: TRICK power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=9388 transitions=24652 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=1633,clear=205,ko=837 2:n=2592,value=1954,clear=559,ko=1981 4:n=2592,value=3000,clear=764,ko=1783
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10355
+battle lab wins=0 map=4003 | PINSIR L5 HP 19/30 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[30, 9, 8, 6, 19, 18] status=00
+vs LINOONE L8 bar 32/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 30 -> 19, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+3: TRICK power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2888 transitions=18307 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=1963,clear=235,ko=821 2:n=2592,value=1958,clear=576,ko=2016 4:n=2592,value=3304,clear=835,ko=1756
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10756
+battle lab wins=0 map=4003 | PINSIR L5 HP 8/30 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[30, 9, 8, 6, 19, 18] status=00
+vs LINOONE L8 bar 16/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 19 -> 8, opposing bar 32 -> 16. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+3: TRICK power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 3 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=331 transitions=9149 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=843,clear=357,ko=2235 2:n=1056,value=989,clear=157,ko=899 4:n=2592,value=2638,clear=702,ko=1890
+Alternative: move1
+commit	3	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 11644
+level-up: DESTINY BOND power=0 acc=0 type=7 prio=0
+1: BARRAGE power=15 acc=85 type=0 prio=0
+2: ROCK THROW power=50 acc=90 type=5 prio=0
+3: TRICK power=0 acc=100 type=14 prio=0
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	4	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 26837
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild GLALIE L5: flee or spend medicine; HP 20/42 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27108
+wild GLALIE L5: flee or spend medicine; HP 11/42 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	6	item2	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=28566 wins=1 status=n: lead fainted in field or wild encounter

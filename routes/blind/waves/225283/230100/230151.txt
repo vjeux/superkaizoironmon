@@ -1,0 +1,171 @@
+#1 frame 9797
+Bedroom PC withdrawn; bag IDs [215]
+battle lab wins=0 map=4003 | ESPEON L5 HP 18/18 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[18, 24, 25, 10, 8, 8] status=00
+vs TYROGUE L8 bar 48/48 public types=[1, 1] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=5 slower=25. Not observed enemy speed.
+1: DOOM DESIRE power=120 acc=85 type=8 prio=0 PP 5 physical ability-adjusted acc=85
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+3: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=696 transitions=14527 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=9646,clear=2446,ko=626 4:n=3072,value=8724,clear=2233,ko=839
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10392
+battle lab wins=0 map=4003 | ESPEON L5 HP 3/18 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[18, 24, 25, 10, 8, 8] status=00
+vs TYROGUE L8 bar 16/48 public types=[1, 1] BST=210
+Exposure: since previous prompt HP 18 -> 3, opposing bar 48 -> 16. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=5 slower=25. Not observed enemy speed.
+1: DOOM DESIRE power=120 acc=85 type=8 prio=0 PP 5 physical ability-adjusted acc=85
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 14 physical ability-adjusted acc=95
+3: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=3 transitions=6182 predictor=pressure reply-window-loss=Some(15) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=11932,clear=2954,ko=118 4:n=3072,value=12450,clear=3072,ko=0
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26862
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild RELICANTH L5: flee or spend medicine; HP 12/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 36807
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ESPEON L7 OBLIVIOUS [22, 31, 34, 13, 9, 10] ["DOOM DESIRE", "MUD SHOT", "MIRROR MOVE", "HEADBUTT"] strength=13000
+Checkpoint: crossing-v1 estimated scout minus keep value +0.028021; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 22/22 status 00 bag [215, 218, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37734
+Forest: GYARADOS L8; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [215, 218, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 540, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37734
+wild capture: 4 throws in budget, HP 22/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38517
+wild capture: 3 throws in budget, HP 11/22; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 11 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 11 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	7	item2	Survive another observed hit before risking a throw.
+#8 frame 39217
+wild capture: 3 throws in budget, HP 22/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39928
+wild capture: 2 throws in budget, HP 22/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 52751
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | GYARADOS L8 HP 42/42 HUSTLE effective [hp,atk,def,spe,spa,spd]=[42, 18, 19, 20, 18, 16] status=00
+vs LINOONE L9 bar 48/48 public types=[0, 0] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: SUPERSONIC power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=44
+2: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=80
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=17269 transitions=69025 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10450,clear=1529,ko=461 2:n=5136,value=10815,clear=3921,ko=1000 4:n=5136,value=11086,clear=4063,ko=1003
+Alternative: move2
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53000
+battle trainer wins=1 map=1000 | GYARADOS L8 HP 34/42 HUSTLE effective [hp,atk,def,spe,spa,spd]=[42, 18, 19, 20, 18, 16] status=00
+vs LINOONE L9 bar 40/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 42 -> 34, opposing bar 48 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: SUPERSONIC power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=44
+2: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=80
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 24 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=15169 transitions=68411 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8417,clear=3327,ko=1803 2:n=2064,value=8187,clear=1314,ko=747 4:n=5136,value=9588,clear=3749,ko=1387
+Alternative: move1
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53319
+battle trainer wins=1 map=1000 | GYARADOS L8 HP 26/42 HUSTLE effective [hp,atk,def,spe,spa,spd]=[42, 18, 19, 20, 18, 16] status=00
+vs LINOONE L9 bar 24/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 34 -> 26, opposing bar 40 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: SUPERSONIC power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=44
+2: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=80
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 23 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=2446 transitions=46984 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9348,clear=3666,ko=1470 2:n=2064,value=9328,clear=1480,ko=584 4:n=5136,value=11230,clear=4327,ko=809
+Alternative: move1
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53747
+battle trainer wins=1 map=1000 | GYARADOS L8 HP 18/42 HUSTLE effective [hp,atk,def,spe,spa,spd]=[42, 18, 19, 20, 18, 16] status=00
+vs LINOONE L9 bar 16/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 26 -> 18, opposing bar 24 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: SUPERSONIC power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=44
+2: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=80
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 22 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=473 transitions=34688 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8638,clear=3459,ko=1677 2:n=2064,value=8042,clear=1311,ko=753 4:n=5136,value=11244,clear=4383,ko=753
+Alternative: move1
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 53992
+battle trainer wins=1 map=1000 | GYARADOS L8 HP 10/42 HUSTLE effective [hp,atk,def,spe,spa,spd]=[42, 18, 19, 20, 18, 16] status=00
+vs LINOONE L9 bar 8/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 18 -> 10, opposing bar 16 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: SUPERSONIC power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=44
+2: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=80
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 21 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=67 transitions=22538 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=6546,clear=2745,ko=2391 2:n=2064,value=5455,clear=948,ko=1116 4:n=5136,value=10749,clear=4262,ko=874
+Alternative: move1
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54240
+battle trainer wins=1 map=1000 | GYARADOS L8 HP 1/42 HUSTLE effective [hp,atk,def,spe,spa,spd]=[42, 18, 19, 20, 18, 16] status=00
+vs LINOONE L9 bar 1/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 10 -> 1, opposing bar 8 -> 1. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: SUPERSONIC power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=44
+2: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=80
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=4 transitions=12427 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=1328,clear=864,ko=4272 2:n=2064,value=-799,clear=30,ko=2034 4:n=5136,value=12554,clear=5029,ko=107
+Alternative: move1
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55009
+battle trainer wins=1 map=1000 | GYARADOS L9 HP 5/46 HUSTLE effective [hp,atk,def,spe,spa,spd]=[46, 20, 21, 22, 20, 18] status=00
+vs SUNFLORA L9 bar 48/48 public types=[12, 12] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: SUPERSONIC power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=44
+2: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=80
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 19 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1145 transitions=23531 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=2044,clear=1131,ko=4005 2:n=2064,value=1413,clear=361,ko=1703 4:n=5136,value=2512,clear=1299,ko=3837
+Alternative: move1
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=55119 wins=1 status=t47,45: lead fainted

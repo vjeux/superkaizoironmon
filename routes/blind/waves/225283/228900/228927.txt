@@ -1,0 +1,161 @@
+#1 frame 9827
+Bedroom PC withdrawn; bag IDs [17]
+battle lab wins=0 map=4003 | EKANS L5 HP 20/20 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[20, 13, 9, 8, 12, 8] status=00
+vs KIRLIA L8 bar 48/48 public types=[14, 14] BST=278
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=6 slower=41. Not observed enemy speed.
+1: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=75
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2657 transitions=15901 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=-592,clear=92,ko=2975 4:n=3072,value=-31,clear=222,ko=2847
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10486
+battle lab wins=0 map=4003 | EKANS L5 HP 20/20 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[20, 13, 9, 4, 12, 8] status=00
+vs KIRLIA L8 bar 28/48 public types=[14, 14] BST=278
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 14 physical ability-adjusted acc=75
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1027 transitions=13668 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=2128,clear=721,ko=2351 4:n=3072,value=3526,clear=1039,ko=2033
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10925
+battle lab wins=0 map=4003 | EKANS L5 HP 5/20 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[20, 13, 9, 4, 12, 8] status=00
+vs KIRLIA L8 bar 1/48 public types=[14, 14] BST=278
+Exposure: since previous prompt HP 20 -> 5, opposing bar 28 -> 1. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 13 physical ability-adjusted acc=75
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=3 transitions=6235 predictor=pressure reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=12450,clear=3072,ko=0 4:n=3072,value=859,clear=425,ko=2647
+Alternative: move4
+commit	3	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 11826
+level-up: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact
+1: CHARGE power=0 acc=100 type=13 prio=0
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact
+3: AROMATHERAPY power=0 acc=0 type=12 prio=0
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 27935
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MILTANK L5: flee or spend medicine; HP 8/27 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	5	item1	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 39103
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: EKANS L8 WATER ABSORB [27, 18, 11, 9, 16, 11] ["DOUBLE KICK", "MACH PUNCH", "AROMATHERAPY", "IRON TAIL"] strength=6831
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 27/27 status 00 bag [17]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 40023
+Forest: PLUSLE L6; commit on capture, without checking its stats | map 1000 level 8 HP 27/27 status 00 bag [17]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 405, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 40554
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 8 HP 11/27 status 10 bag [17]
+legal: press center
+Alternative: press
+commit	8	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#9 frame 47938
+wild HAUNTER L6: flee or spend medicine; HP 22/27 status=00
+item2: id=31 heal=200
+legal: flee item2
+Alternative: item2
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 48161
+wild HAUNTER L6: flee or spend medicine; HP 22/27 status=01
+item0: id=17 heal=0
+item2: id=31 heal=200
+legal: flee item0 item2
+Alternative: flee
+commit	10	item0	Treat urgent damage or status in battle before attempting another escape.
+#11 frame 48760
+wild HAUNTER L6: flee or spend medicine; HP 22/27 status=00
+item1: id=31 heal=200
+legal: flee item1
+Alternative: item1
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 50025
+battle trainer wins=1 map=1000 | EKANS L8 HP 22/27 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[27, 18, 11, 9, 16, 11] status=00
+vs SOLROCK L9 bar 48/48 public types=[5, 14] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=75
+Exposure: check whether priority can prevent a lethal reply.
+item1: bag id=31 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item1
+Tree: nodes=5517 transitions=35742 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=8548,clear=954,ko=567 2:n=4608,value=8531,clear=2862,ko=1705 4:n=4608,value=9536,clear=3153,ko=1429 5:n=1536,value=7985,clear=896,ko=620
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 50454
+battle trainer wins=1 map=1000 | EKANS L8 HP 22/27 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[27, 18, 11, 9, 16, 11] status=00
+vs SOLROCK L9 bar 30/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 13 physical ability-adjusted acc=75
+Exposure: check whether priority can prevent a lethal reply.
+item1: bag id=31 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item1
+Tree: nodes=5559 transitions=41584 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=10114,clear=3315,ko=1250 2:n=1536,value=9571,clear=1053,ko=467 4:n=4608,value=10355,clear=3381,ko=1203 5:n=1536,value=9359,clear=1031,ko=487
+Alternative: move1
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 50718
+battle trainer wins=1 map=1000 | EKANS L8 HP 10/27 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[27, 18, 11, 9, 16, 11] status=00
+vs SOLROCK L9 bar 30/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 22 -> 10, opposing bar 30 -> 30. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 11 physical ability-adjusted acc=75
+Exposure: check whether priority can prevent a lethal reply.
+item1: bag id=31 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item1
+Tree: nodes=635 transitions=21683 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=-953,clear=5,ko=1531 2:n=1536,value=-971,clear=3,ko=1533 4:n=4608,value=-958,clear=13,ko=4595 5:n=4608,value=4142,clear=1636,ko=2970
+Alternative: move4
+commit	14	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 51319
+battle trainer wins=1 map=1000 | EKANS L8 HP 15/27 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[27, 18, 11, 9, 16, 11] status=00
+vs SOLROCK L9 bar 30/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 10 -> 15, opposing bar 30 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 11 physical ability-adjusted acc=75
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=1053 transitions=29373 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=3528,clear=1572,ko=3559 2:n=2064,value=2928,clear=547,ko=1516 4:n=5136,value=4880,clear=2033,ko=3102
+Alternative: move1
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=51452 wins=1 status=t47,45: lead fainted
