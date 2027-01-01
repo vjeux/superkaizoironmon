@@ -93,6 +93,8 @@ pub struct Context {
     pub heal: u32,
     pub stages: Stages,
     pub reserves: u8,
+    /// Offline ablation only. Live settings remain frozen pending validation.
+    pub forest_carry: bool,
     // Exact number of subsequent forced opponents in the fixed Pewter
     // block. Zero selects the baseline (also used outside that block).
     pub gym_tail: u8,
@@ -327,6 +329,27 @@ fn search_requires_an_explicit_low_bst_for_power_after_lab() {
     assert_eq!(plan(0), None);
     assert_eq!(plan(320), Some(0));
     assert_eq!(plan(450), None);
+}
+// Probe only: a narrow KO with another forced opponent is less useful
+// than one immediately followed by a legal Center trip. Full health gets
+// no bonus. The cap limits the discount when two foes remain.
+fn carry_cost(hp: u32, max: u32, left: u8) -> i32 {
+    let weight = match left {
+        0 => 0,
+        1 => 4800,
+        _ => 6400,
+    };
+    (weight * max.saturating_sub(hp) / max.max(1)) as i32
+}
+#[test]
+fn carry_cost_is_only_for_forced_send_outs() {
+    assert_eq!(carry_cost(1, 32, 0), 0);
+    assert_eq!(carry_cost(32, 32, 2), 0);
+    assert_eq!(carry_cost(8, 32, 1), 3600);
+    assert_eq!(carry_cost(8, 32, 2), 4800);
+    for hp in 1..41 {
+        assert!(carry_cost(hp, 41, 2) > carry_cost(hp + 1, 41, 2));
+    }
 }
 fn sleep(id: usize) -> bool {
     matches!(id, 47 | 79 | 95 | 142 | 320)
@@ -1527,6 +1550,9 @@ impl Tree<'_> {
         };
         if p.enemy == 0 {
             let immediate = 12500 + reserve - 50 * i32::from(p.elapsed);
+            if self.ctx.forest_carry && self.ctx.smart && !self.v.lab && !self.v.long_window {
+                return immediate - carry_cost(p.hp, self.v.mine.stats[0], self.ctx.reserves);
+            }
             if (1..=7).contains(&self.ctx.gym_tail)
                 && matches!(self.ctx.heal, 0 | 20)
                 && self.v.long_window

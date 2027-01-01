@@ -2,6 +2,7 @@
 //! Only near-cutoff starters can change arms. All other starts would
 //! cancel exactly in a paired difference; do not simulate them twice.
 use super::*;
+pub(in crate::school) mod carry;
 pub(in crate::school) mod catch;
 const REST: &[&[u32]] = &[&[11, 12], &[11, 11, 11], &[14]];
 #[derive(Clone, Copy, Default)]
@@ -48,6 +49,9 @@ fn finish(mut p: Lead, t: &Tables, key: u64, budget: usize) -> u8 {
     if !p.block(t, DOUG, f ^ 0x7087, budget, true) {
         return 0;
     }
+    after_two(p, t, key, budget)
+}
+fn after_two(mut p: Lead, t: &Tables, key: u64, budget: usize) -> u8 {
     p.smart_plan = false;
     // Approximate remaining trainer blocks and XP. Same draws in both
     // arms, independent of how many choices any previous trainer took.

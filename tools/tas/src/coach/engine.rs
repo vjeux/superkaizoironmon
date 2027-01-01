@@ -711,6 +711,7 @@ impl Intel {
             solar_release: self.solar_release,
             stages: self.stages,
             reserves: self.reserves,
+            forest_carry: false,
             gym_tail: self.gym_tail,
             post_ko_residual: self.post_ko_residual,
             storm_ticks: self.storm_ticks(),

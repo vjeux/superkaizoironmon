@@ -33,6 +33,9 @@ struct Lead {
     smart_plan: bool,
     shift: bool,
     fresh_heal: bool,
+    // Synthetic comparisons of the value of carrying HP past a KO.
+    forest_probe: bool,
+    forest_trace: Option<Vec<usize>>,
     // A synthetic stress condition: each foe has one Oran Berry. Both
     // variants heal; only the challenger uses the announced recovery.
     berry_observation: Option<bool>,
@@ -60,6 +63,8 @@ impl Lead {
             smart_plan: false,
             shift: false,
             fresh_heal: false,
+            forest_probe: false,
+            forest_trace: None,
             berry_observation: None,
             past_camper: false,
             gym_value: false,
@@ -189,6 +194,9 @@ impl Lead {
                     smart: self.smart_plan,
                     can_setup: self.setup && levels != GYM,
                     reserves: (levels.len() - 1 - j) as u8,
+                    forest_carry: self.forest_probe
+                        && self.smart_plan
+                        && (levels == RICK || levels == DOUG),
                     gym_tail: if self.gym_value && levels == GYM && (!self.spend_probe || med) {
                         (GYM.len() - 1 - j) as u8
                     } else {
@@ -216,6 +224,9 @@ impl Lead {
                 let Some(pick) = plan else {
                     return false;
                 };
+                if let Some(trace) = &mut self.forest_trace {
+                    trace.push(pick);
+                }
                 if !idle {
                     // This update can only reach a future prompt against the
                     // same foe, i.e. one surviving and executing this turn.
