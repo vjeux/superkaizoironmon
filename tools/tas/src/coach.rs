@@ -268,6 +268,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         "trap45"
             | "torment84548"
             | "restock100286"
+            | "celadon141709"
             | "block120"
             | "pickup151"
             | "thief192"
@@ -294,7 +295,15 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         if game != "adapter/game.gba" || out != "000001" {
             return Err("only the pinned field interruption can be extended".into());
         }
-        let (prior, log_sha, keys_sha, count, explanation) = if order == "restock100286" {
+        let (prior, log_sha, keys_sha, count, explanation) = if order == "celadon141709" {
+            (
+                "../coached141709",
+                "1fa1117112645bcc1940eeb47a455900a09d41f2128b58c131ebfbb787b21b02",
+                "368d2b134647ff7f68913a8b779247d309901c8b3c1173dac09b432b1f16c324",
+                288,
+                "Checkpoint: preserved 449480 frames. All seven Celadon trainers were beaten; approach the leader instead of the displaced trainer's old square.\n",
+            )
+        } else if order == "restock100286" {
             (
                 "../coached100286",
                 "98ebe63413c8c338d07d84c3d677e98f9b46a34e8c04a4b624697d01376517b0",
@@ -383,7 +392,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
     }
     let mirror = if matches!(
         order,
-        "helper34786" | "road57093" | "torment84548" | "restock100286"
+        "helper34786" | "road57093" | "torment84548" | "restock100286" | "celadon141709"
     ) {
         let stock = "../core.so";
         if crate::digest(&fs::read(stock)?)
@@ -401,7 +410,9 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
     }
     SEAT.set(Some(seat));
-    let result = if order == "restock100286" {
+    let result = if order == "celadon141709" {
+        blind::porygon::resume(clean)
+    } else if order == "restock100286" {
         blind::umbreon::resume(clean)
     } else if order == "torment84548" {
         SEAT.with_borrow_mut(|s| s.as_mut().unwrap().intel.carry_hypno());
@@ -945,7 +956,7 @@ impl Play {
                     state.vermilion_wins
                 ),
                 (6002, 1, _, _) | (7005, _, 2, _) | (9006, _, _, 3)
-            );
+            ) || (map == 10016 && state.celadon_wins == 7);
             // The two level-32 trainers along this fixed leg each send
             // three. Never query the actual trainer ID or hidden party.
             let tunnel_trio = state.tunnel_west && map == 1082 && v.level == 32;

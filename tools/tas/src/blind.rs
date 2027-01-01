@@ -10,6 +10,7 @@ use crate::{
 };
 pub(crate) mod altaria;
 pub(crate) mod hypno;
+pub(crate) mod porygon;
 pub(crate) mod umbreon;
 use std::fs;
 /// Deny by default. Map/game UI synchronization is separate from strategy.
@@ -156,6 +157,7 @@ pub struct Blind {
     pub pewter_wins: u8,
     pub cerulean_wins: u8,
     pub vermilion_wins: u8,
+    pub celadon_wins: u8,
     // Only true during the second basement walk toward the northwest ladder.
     pub tunnel_west: bool,
     pub runners: Vec<usize>,
@@ -250,6 +252,12 @@ impl Play {
         for line in path.lines() {
             for t in line.split('#').next().unwrap().split_whitespace() {
                 if crate::coach::active() {
+                    if self.map() == 10016 {
+                        let wins = self.blind_mut().celadon_wins;
+                        if (t == "t6,4" && wins != 7) || (t == "v6,18" && wins != 8) {
+                            return Err(format!("Celadon trainer count {wins} before {t}").into());
+                        }
+                    }
                     if t == "retire" {
                         continue;
                     }
@@ -537,6 +545,7 @@ impl Play {
             6002 => b.pewter_wins = b.pewter_wins.saturating_add(1),
             7005 => b.cerulean_wins = b.cerulean_wins.saturating_add(1),
             9006 => b.vermilion_wins = b.vermilion_wins.saturating_add(1),
+            10016 => b.celadon_wins = b.celadon_wins.saturating_add(1),
             _ => (),
         }
         b.wins += 1;

@@ -263,6 +263,23 @@ fn first_edge_honors_ties_jumps_slides_and_blockers() {
     assert!(g.path((0, 0), (3, 0), 'g', &none).is_err());
     assert!(g.path((-1, 0), (3, 0), 'g', &none).is_err());
 }
+fn celadon_cleared_target(map: u32, target: &str, wins: u8) -> bool {
+    map == 10016 && wins == 7 && matches!(target, "t5,4" | "t7,4")
+}
+#[test]
+fn finish_all_seven_before_skipping_a_displaced_trainer() {
+    for t in ["t5,4", "t7,4"] {
+        for n in 0..7 {
+            assert!(!celadon_cleared_target(10016, t, n));
+        }
+        assert!(celadon_cleared_target(10016, t, 7));
+        assert!(!celadon_cleared_target(10016, t, 8));
+        assert!(!celadon_cleared_target(7005, t, 7));
+    }
+    for t in ["t6,4", "v6,18", "t6,8", "g5,4"] {
+        assert!(!celadon_cleared_target(10016, t, 7));
+    }
+}
 fn west_basement_trios(map: u32, start: Pt, target: &str) -> bool {
     // Both routes cross the same two level-32 teams before the item or ladder.
     map == 1082 && start == (27, 12) && matches!(target, "v2,3" | "t9,2")
@@ -820,6 +837,13 @@ impl Play {
         for _ in 0..if bill { 1200 } else { 400 } {
             self.settle(false)?;
             let curr = self.map();
+            // A trainer walking into the aisle can make her starting square
+            // impossible to approach. Count actual victories, not talks.
+            if crate::coach::active()
+                && celadon_cleared_target(curr, t, self.blind_mut().celadon_wins)
+            {
+                return Ok(());
+            }
             if bill && curr == entry {
                 let pos = self.pos();
                 if trail.last() != Some(&pos) {
