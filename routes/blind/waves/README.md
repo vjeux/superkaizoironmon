@@ -97,6 +97,14 @@ On the old **ineligible** controller demonstration, the original traversal met 1
 
 **What could change on the route?** The old walk south from the exit could cross a turning trainer's sight line just before the Center. Starting with game 139,267, walk east along row 58 to x=20, south to row 73, then west toward Lavender, outside the patrol. On an ineligible fixture the original `lavender-direct` took 3,911 frames and one battle to reach the Center and heal. `lavender-road` took 2,166 frames with no battle on that fixture and two other exit fixtures. A test starting on the wrong side of the tunnel failed at frame zero. This changes future games only, not Swampert's tape.
 
+## Wave 114,691: contact and the next two turns
+
+[Games 114,691–126,978](114691/README.md) added 12,288 checked draws, 109,854 reviews, 44 Boulder Badges, nine runners on Route 25, and one third badge. There were 161 flagged results including 126 holds and two draws without an eligible starter.
+
+[Primeape, 120,825](114691/120800/120825.txt), reached the middle 1F stretch in Rock Tunnel with Drought, but the weather had changed to rain. Megahorn beat Zapdos; Flame Body burned Primeape on contact. Burn damage continued through Kirlia's and Tentacruel's arrivals. At 3/169 against Tentacruel, Primeape tried Megahorn rather than the weaker priority Mach Punch. Hyper Beam missed, Megahorn missed and burn ended the game. This was a loss after 56 victories, **not** a Hyper Beam knockout. [Tape](114691/120800/120825.route) · [285 reviews](114691/120800/120825.tsv) · [third badge at frame 370,635](114691/120800/120825.badges.tsv). A third independent stock playback matched all 423,810 masks and the terminal fingerprint; expanded little-endian u16 SHA-256 `d916402c0291e1e4e36479bade3b63879102e628166f6fcf4e9115060da85ce8`.
+
+Three other runners each stopped at 48 wins in Vermilion Gym. [Scizor](114691/123000/123084.txt) was fully paralyzed before Poliwag used Peck. [Blissey](114691/124900/124913.txt) used Hyper Voice; Ludicolo had not previously shown Counter and used it to win. [Steelix](114691/126200/126288.txt) hit itself in confusion and Rayquaza used Karate Chop. None of these three earned a Thunder Badge.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.
