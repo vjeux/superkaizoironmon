@@ -9,6 +9,8 @@ use crate::{
     scout::Actor,
 };
 mod calibration;
+mod delayed;
+pub(crate) use delayed::{Clock, Delayed};
 mod gym;
 mod hiding;
 mod opponent;
@@ -56,6 +58,7 @@ pub struct Context {
     pub gym_tail: u8,
     pub post_ko_residual: bool,
     pub storm_ticks: [u8; 2],
+    pub delayed: Option<Delayed>,
     /// Use a prior clean bar delta to constrain hypothetical same-class bulk.
     pub share_hits: bool,
     pub repeat_id: Option<usize>,
@@ -1364,6 +1367,9 @@ impl Tree<'_> {
             );
         }
         own_residual(p, self.v.mine.stats[0], self.ctx);
+        if let Some(hit) = self.ctx.delayed {
+            hit.apply(p, self.ctx.post_ko_residual, r, t);
+        }
     }
     fn value(&self, p: Position, w: World) -> i32 {
         if p.hp == 0 {

@@ -76,6 +76,8 @@ pub fn battle_event(text: &str, hp: u32) {
         && (text.contains("IS HURT BY POISON")
             || text.contains("IS HURT BY ITS BURN")
             || text.contains("IS BUFFETED BY")
+            || text.contains(" TOOK THE DOOM DESIRE ATTACK!")
+            || text.contains(" TOOK THE FUTURE SIGHT ATTACK!")
             || text.contains("HURT ITSELF"))
     {
         SEAT.with_borrow_mut(|s| {
@@ -917,6 +919,10 @@ impl Play {
                 let count:u8=if map==1000{match wins{1|3=>2,2|4=>3,_=>1}}else{1};
                 s.intel.reserves=count.saturating_sub(s.intel.sent.max(1));
                 s.intel.post_ko_residual=(fighting_leader && (1..6).contains(&s.intel.sent)) || (map==1000 && s.intel.sent>0 && s.intel.reserves>0) || (tunnel_trio && (1..3).contains(&s.intel.sent));
+                if let Some(hit)=s.intel.delayed.pending {
+                    let name=if hit.id==353 {"Doom Desire"} else {"Future Sight"};
+                    info.push_str(&format!("Exposure: announced {name} due in {} turn(s), even if its user has fainted. Damage is estimated from the original matchup.\n",hit.turns));
+                }
                 let [left, _]=s.intel.storm_ticks();
                 if left>0 {
                     let cost=(v.mine.stats[0]/16).max(1);

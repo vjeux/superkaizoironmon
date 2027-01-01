@@ -85,6 +85,7 @@ mod storm;
 #[derive(Default)]
 pub(super) struct Intel {
     storm: storm::Storm,
+    pub delayed: tree::Clock,
     pub observed: Reply,
     pub interrupted: Option<String>,
     // Built from the hash-checked stock reference and already displayed moves.
@@ -370,6 +371,7 @@ impl Intel {
     pub fn update(&mut self, lines: &str, v: &View, r: &Rom, notes: &mut Notes) {
         let pending = self.interrupted.take();
         let lines = pending.as_deref().unwrap_or(lines);
+        self.delayed.advance(lines, v);
         if self.public_moves.is_empty() {
             self.public_moves = (1..=354)
                 .map(|i| r.attack(i))
@@ -651,6 +653,7 @@ impl Intel {
             gym_tail: self.gym_tail,
             post_ko_residual: self.post_ko_residual,
             storm_ticks: self.storm_ticks(),
+            delayed: self.delayed.pending,
             repeat_id: self
                 .tells
                 .last

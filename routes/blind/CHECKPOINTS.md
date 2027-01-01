@@ -2,6 +2,14 @@
 
 `skim checkpoints STOCK.gba 24000 12288 193830000` runs paired, synthetic checkpoint scenarios in [Rust](../../tools/tas/src/school/route.rs), **not** emulator attempts. Stock US 1.1 only. The policy gets the same player-facing battle view as in other offline tests, not the opposing set. Strategies face the same trainers, turn-indexed dice and spreads even if one strategy took extra turns earlier. Primary outcome: finish the forced sequence. Secondary outcome: finish with medicine. Count failed detours in the denominator. The useful comparison is a paired difference, not the nominal in-game odds.
 
+## Forecast delayed hits from their original matchup
+
+[Game 106,635](waves/102403/106600/106635.txt) reached the fifth Celadon gym trainer. Octillery announced Doom Desire, was knocked out and then its delayed attack ended the run two turns later. It did not belong to Torkoal. Counting only the current opponent's ordinary reply misses that loss even when the estimate of Bite is correct.
+
+The controller now looks for the **successful cast** text, not just an attempted move. Retain the caster's public level and base stat total, and our displayed defense at the preceding command. Do not replace those on a new send-out. Count observed turn windows, not frames or duplicate menu prompts; clear the pending hit on the delivery message (even a miss) or trainer change. A simulated fight ending first cancels the hit unless a replacement is expected. Treat the landing as a separate event, rather than learning it as extra direct damage from the active opponent.
+
+This is a risk model. It samples hypothetical Attack for Doom Desire, Special Attack for Future Sight, uses ordinary Gen III powers and accuracies, and does not read the real damage, timer or hidden attacker stats. It cannot reconstruct every forced turn or every modifier between the last prompt and the cast. The `delayed_attack_outlives_its_user_but_not_the_battle` regression tests a public cast, immediate replacement, flinch and delivery, as well as failed and cancelled casts, against synthetic defenses. It does not replay different choices on an eligible cartridge.
+
 ## Keep a previously observed priority attack in the forecast
 
 [Ampharos 97,392](waves/90115/97300/97392.txt) exposed a problem in the ordinary pressure model. A stronger recent attack could make a weaker priority attack disappear entirely. Beedrill had shown Mach Punch, then used Seismic Toss. When Ampharos had only five HP left, every simulation gave the ordinary attack time to finish; Mach Punch acted first instead. There was no remaining potion or priority attack on that actual turn.
