@@ -87,7 +87,14 @@ fn cures(i: u32, status: u32) -> bool {
         _ => false,
     }
 }
-fn choose(items: &[u32], max: u32, hp: u32, status: u32, expected: u32, bar: u32) -> Option<usize> {
+pub(crate) fn choose(
+    items: &[u32],
+    max: u32,
+    hp: u32,
+    status: u32,
+    expected: u32,
+    bar: u32,
+) -> Option<usize> {
     if hp == 0 || max == 0 || hp > max {
         return None;
     }

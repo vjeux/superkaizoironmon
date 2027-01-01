@@ -72,9 +72,58 @@ fn dry(repo: &str, from: usize, to: usize) -> Result<()> {
     );
     Ok(())
 }
+// Eight wins used to be the high-water mark. Don't stop merely for reaching
+// Brock again: the only ordinary eight-win case we can safely pass is a
+// classified faint with both the camper and Brock recorded, no victory over
+// Brock and no later trainer. With a skipped rival, eight wins could already
+// include the badge. Unclear progress is still a checkpoint, never a redraw.
+fn checkpoint(wins: usize, denied: usize, journal: &str) -> bool {
+    if denied != 0 || wins > 8 {
+        return true;
+    }
+    if wins < 8 {
+        return false;
+    }
+    let mut camper = false;
+    let mut brock = false;
+    for l in journal.lines() {
+        if l.starts_with("battle trainer wins=7 map=6002 ") {
+            camper = true;
+        }
+        if l.starts_with("battle trainer wins=8 map=6002 ") && camper {
+            brock = true;
+        }
+        if brock
+            && (l == "Trainer defeated."
+                || l.starts_with("battle trainer ")
+                    && !l.starts_with("battle trainer wins=8 map=6002 "))
+        {
+            return true;
+        }
+    }
+    !brock
+}
+#[test]
+fn ordinary_brock_faint_is_not_a_new_milestone() {
+    let fight = "battle trainer wins=7 map=6002 | A\nTrainer defeated.\nbattle trainer wins=8 map=6002 | A\n";
+    assert!(!checkpoint(8, 0, fight));
+    assert!(checkpoint(
+        8,
+        0,
+        "battle trainer wins=7 map=6002 | A\nTrainer defeated.\n"
+    ));
+    assert!(checkpoint(8, 0, &format!("{fight}Trainer defeated.\n")));
+    assert!(checkpoint(8, 1, fight));
+    assert!(checkpoint(9, 0, fight));
+    assert!(!checkpoint(
+        8,
+        0,
+        include_str!("../../../../routes/blind/coach-186.txt")
+    ));
+}
 fn play(repo: &str, zx: &str, core: &str, start: usize, count: usize, path: &Path) -> Result<()> {
-    if !(1..=120).contains(&count) || start < 36 {
-        return Err("need 1..120 games starting after game 35".into());
+    if !(1..=480).contains(&count) || start < 36 || start.checked_add(count).is_none() {
+        return Err("need 1..480 games starting after game 35".into());
     }
     let root = Path::new(repo).join("routes/blind");
     let ledger = root.join("coached.tsv");
@@ -234,7 +283,7 @@ fn play(repo: &str, zx: &str, core: &str, start: usize, count: usize, path: &Pat
             totals[8],
             totals[9]
         );
-        if wins >= 8 || a.denied > 0 {
+        if checkpoint(wins, a.denied, &journal) {
             println!(
                 "Review checkpoint at game {n}: wins={wins}, rejected={}, no further draw.",
                 a.denied
@@ -283,7 +332,7 @@ fn main() -> Result<()> {
         if !p.metadata()?.file_type().is_socket(){return Err("start the exception listener first".into());}
         let result=play(repo,zx,fast,start.parse()?,count.parse()?,&p);
         if let Ok(mut s)=UnixStream::connect(&p){let _=writeln!(s,"round ended; use the round result");}result
-    },_=>Err("review-round dry REPO FIRST LAST | calibrate REPO FIRST LAST | listen SOCKET | play REPO ZX CORE START COUNT SOCKET | worksheet REPO N".into())}
+    },_=>Err("review-round dry REPO FIRST LAST | calibrate REPO FIRST LAST | listen SOCKET | play REPO ZX CORE START COUNT(1..480) SOCKET | worksheet REPO N".into())}
 }
 #[test]
 fn no_automatic_redraw_after_a_stop() {

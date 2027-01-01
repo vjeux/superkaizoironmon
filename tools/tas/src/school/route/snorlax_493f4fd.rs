@@ -1,0 +1,631 @@
+//! Pure strategy. This module receives a player view and fixed Gen III
+//! mechanics. It has no link to a game instance, world, game file or seed.
+use crate::{
+    rom::{Chart, Move, Species},
+    scout::Actor,
+};
+#[derive(Clone)]
+pub struct View {
+    pub mine: Actor,
+    pub hp: u32,
+    pub moves: [Move; 4],
+    pub pp: [u32; 4],
+    pub foe: Species,
+    pub level: u32,
+    pub pixels: u32,
+    pub lab: bool,
+    pub disabled: usize,
+    pub last_forbidden: usize,
+    pub long_window: bool,
+}
+// Four possible slots; store only effects that change the decision. A fixed
+// ASCII key compares exact public move names, not a lossy string hash.
+#[derive(Clone, Copy, Default, PartialEq, Eq, Debug)]
+pub struct Name([u8; 13]);
+impl Name {
+    pub fn from_display(s: &str) -> Option<Self> {
+        if s.len() > 13 || s.is_empty() || s.as_bytes().contains(&0) {
+            return None;
+        }
+        let mut key = Self::default();
+        key.0[..s.len()].copy_from_slice(s.as_bytes());
+        Some(key)
+    }
+}
+#[derive(Clone, Copy, Default)]
+pub struct Notes {
+    pub previous: Option<(u16, u8, u8, u8, u16)>,
+    ineffective: u8,
+    damage: [u8; 4],
+    pub incoming: u32,
+    pub immunity: u8,
+    pub reported_miss: bool,
+    pub used_pp: u32,
+    pub no_progress: [u8; 18],
+    pub transformed_type: Option<u8>,
+    counter: bool,
+    mirror: bool,
+    explosive: bool,
+    pub destiny: bool,
+    pub enemy_def: [i8; 2],
+    pub critical: bool,
+    pub saw_our_attack: bool,
+    pub shielded: bool,
+    pub last_foe_action: bool,
+    pub poison: bool,
+    pub choice_band: Option<Name>,
+    pub sealed: [Name; 4],
+    blocked: bool,
+}
+fn legal(m: &Move, ab: u8, lab: bool) -> bool {
+    m.id != 0
+        && !matches!(
+            m.id,
+            15 | 19
+                | 57
+                | 70
+                | 127
+                | 148
+                | 249
+                | 291
+                | 120
+                | 153
+                | 165
+                | 102
+                | 144
+                | 118
+                | 214
+                | 274
+                | 271
+                | 119
+                | 166
+                | 235
+                | 156
+                | 105
+                | 135
+                | 208
+                | 215
+                | 234
+                | 236
+                | 273
+                | 220
+                | 147
+                | 73
+        )
+        && (lab || !(matches!(ab, 37 | 74) && m.kind <= 8))
+}
+fn offensive(m: &Move) -> bool {
+    offensive_at(m, m.power)
+}
+fn offensive_at(m: &Move, power: u8) -> bool {
+    m.usable_at(power)
+        || matches!(
+            m.id,
+            216 | 218
+                | 49
+                | 69
+                | 82
+                | 101
+                | 315
+                | 354
+                | 338
+                | 307
+                | 308
+                | 63
+                | 91
+                | 76
+                | 340
+                | 252
+                | 175
+                | 179
+        )
+}
+fn power(m: &Move, hp: u32, max: u32, lab: bool) -> u8 {
+    match m.id {
+        216 => {
+            if lab {
+                28
+            } else {
+                56
+            }
+        }
+        218 => {
+            if lab {
+                74
+            } else {
+                28
+            }
+        }
+        284 | 323 => (150 * hp / max.max(1)).clamp(1, 150) as u8,
+        24 | 41 | 155 | 3 | 4 | 31 | 42 | 131 | 140 | 154 | 198 | 292 | 331 | 333 | 350 => {
+            m.power.saturating_mul(2)
+        }
+        67 => 50,
+        175 | 179 => match hp * 48 / max.max(1) {
+            0..=1 => 200,
+            2..=4 => 150,
+            5..=9 => 100,
+            10..=16 => 80,
+            17..=32 => 40,
+            _ => 20,
+        },
+        _ => m.power,
+    }
+}
+fn accuracy(m: &Move, ab: u8) -> u32 {
+    let h = if m.accuracy == 0 {
+        100
+    } else {
+        m.accuracy as u32
+    };
+    match ab {
+        14 => (h * 13 / 10).min(100),
+        55 if m.kind <= 8 && m.accuracy != 0 => h * 4 / 5,
+        _ => h,
+    }
+}
+/// Coverage over all ordinary public type matchups, excluding knowledge of
+/// this game's encounters. Penalize losing the only reliable or high-PP hit.
+fn loadout(moves: [&Move; 4], me: Actor, chart: &Chart) -> u64 {
+    let mut total = 0;
+    let mut budget = 0;
+    for ty in (0..18).filter(|&t| t != 9) {
+        let mut top = 0;
+        let mut second = 0;
+        for m in moves {
+            if !legal(m, me.ability, false) || !offensive(m) {
+                continue;
+            }
+            let off = me.stats[if m.kind <= 8 { 1 } else { 4 }];
+            let p = match m.id {
+                49 | 82 | 69 | 101 => 60,
+                284 | 323 => 114,
+                216 => 78,
+                218 => 22,
+                63 | 307 | 308 | 91 | 340 | 76 => 66,
+                315 | 354 => 94,
+                _ => power(m, 100, 100, false) as u32,
+            };
+            let stab = if me.types.contains(&m.kind) { 3 } else { 2 };
+            let eff = chart[m.kind as usize][ty] as u64;
+            let acc = u64::from(accuracy(m, me.ability));
+            let v = u64::from(off) * u64::from(p) * stab * eff * acc * acc / 10000;
+            if v > top {
+                second = top;
+                top = v
+            } else if v > second {
+                second = v
+            }
+            if ty == 0 {
+                budget += m.pp.min(20) as u64;
+            }
+        }
+        total += top + second / 4;
+    }
+    total * (35 + budget.min(40)) / 60
+}
+pub fn learn(me: Actor, set: &[Move; 4], new: &Move, chart: &Chart) -> Option<usize> {
+    if !legal(new, me.ability, false) || !offensive(new) {
+        return None;
+    }
+    let before = loadout(set.each_ref(), me, chart);
+    let mut best = before;
+    let mut result = None;
+    for i in 0..4 {
+        let mut next = set.each_ref();
+        next[i] = new;
+        let x = loadout(next, me, chart);
+        if x > best {
+            best = x;
+            result = Some(i)
+        }
+    }
+    result
+}
+fn damage(m: &Move, power: u8, me: Actor, foe: Actor, chart: &Chart) -> u32 {
+    let base = me.hit_at(m, power, &foe, chart);
+    if base == 0 {
+        return 0;
+    }
+    match m.id {
+        49 => 20,
+        82 => 40,
+        69 | 101 => me.level,
+        _ => base,
+    }
+}
+/// A hypothesis about the opponent, never the actual stat spread. The same
+/// fixed grid is used for all attempts. Only species, level and visible health
+/// constrain it; a hit observed on the HP bar updates our next estimate.
+fn scenarios(v: &View) -> impl Iterator<Item = Actor> + '_ {
+    // Fixed quadrature points are unrelated to the cartridge RNG. Bake the
+    // six weights and their normalizer at compile time, stream one foe at a
+    // time and materialize only stats used by the outgoing damage calculation.
+    const GRID: [[u32; 7]; 48] = {
+        let mut grid = [[0; 7]; 48];
+        let mut k = 0;
+        while k < 48 {
+            let mut x = (k as u32 + 1) * 317;
+            let mut i = 0;
+            while i < 6 {
+                x = x.wrapping_mul(1664525).wrapping_add(1013904223);
+                grid[k][i] = (x >> 16) + 1;
+                grid[k][6] += grid[k][i];
+                i += 1;
+            }
+            k += 1;
+        }
+        grid
+    };
+    let bst = v.foe.base.iter().map(|&x| u32::from(x)).sum::<u32>();
+    GRID.iter().map(move |w| {
+        let mut stats = [0; 6];
+        for i in [0, 2, 3, 5] {
+            let b = 10 + u32::from(i == 0) * 10 + (bst - 70) * w[i] / w[6];
+            stats[i] = (b * 2 + 12) * v.level / 100 + if i == 0 { v.level + 10 } else { 5 };
+        }
+        Actor {
+            stats,
+            types: v.foe.types,
+            level: v.level,
+            ability: 0,
+        }
+    })
+}
+impl Notes {
+    /// Use lines from completed actions. A named immunity is much stronger
+    /// evidence than a miss. Remember effects across attacks, not switches.
+    pub fn record(&mut self, line: &str) {
+        if line.contains(" SENT OUT ") || line.ends_with(" FAINTED! ") {
+            *self = Self::default();
+            return;
+        }
+        if let Some((_, x)) = line.split_once("EFFECT ALLOWS ONLY ")
+            && let Some((name, _)) = x.split_once(" TO BE USED")
+        {
+            self.choice_band = Name::from_display(name);
+            self.blocked |= self.choice_band.is_none();
+        }
+        if let Some((_, x)) = line.split_once("CAN'T USE THE SEALED ") {
+            let Some(key) = Name::from_display(x.trim().trim_end_matches('!')) else {
+                self.blocked = true;
+                return;
+            };
+            if !self.sealed.contains(&key) {
+                if let Some(slot) = self.sealed.iter_mut().find(|s| **s == Name::default()) {
+                    *slot = key
+                } else {
+                    self.blocked = true
+                }
+            }
+        }
+        let foe = line.starts_with("FOE ");
+        if let Some((_, name)) = line.split_once(" USED ") {
+            self.last_foe_action = foe;
+            if foe {
+                let name = name.trim_end_matches('!');
+                self.destiny = name == "DESTINY BOND";
+                self.counter |= name == "COUNTER";
+                self.mirror |= name == "MIRROR COAT";
+                self.explosive |= matches!(name, "EXPLOSION" | "SELFDESTRUCT");
+            } else {
+                self.saw_our_attack = true
+            }
+        }
+        if !self.last_foe_action && line.contains("ATTACK MISSED") {
+            self.reported_miss = true
+        }
+        if !self.last_foe_action && line.contains("CRITICAL HIT") {
+            self.critical = true
+        }
+        if !foe {
+            return;
+        }
+        for (name, ab) in [
+            ("LEVITATE", 26),
+            ("WATER ABSORB", 11),
+            ("VOLT ABSORB", 10),
+            ("FLASH FIRE", 18),
+            ("SOUNDPROOF", 43),
+            ("WONDER GUARD", 25),
+            ("ROUGH SKIN", 24),
+            ("LIQUID OOZE", 64),
+        ] {
+            if line.contains(name) {
+                self.immunity = ab;
+                break;
+            }
+        }
+        if line.contains("PROTECTED ITSELF") || line.contains("SUBSTITUTE") {
+            self.shielded = true
+        }
+        if line.contains(" IS POISONED")
+            || line.contains("WAS POISONED")
+            || line.contains("BADLY POISONED")
+        {
+            self.poison = true
+        }
+        if line.contains("COLOR CHANGE MADE IT THE ") {
+            let types = [
+                "NORMAL", "FIGHTING", "FLYING", "POISON", "GROUND", "ROCK", "BUG", "GHOST",
+                "STEEL", "???", "FIRE", "WATER", "GRASS", "ELECTRIC", "PSYCHIC", "ICE", "DRAGON",
+                "DARK",
+            ];
+            self.transformed_type = types
+                .iter()
+                .position(|t| line.ends_with(&format!("THE {t} TYPE!")))
+                .map(|i| i as u8);
+        }
+        for (i, stat) in ["DEFENSE", "SP. DEF"].iter().enumerate() {
+            if line.contains(stat) {
+                let amount = if line.contains("SHARPLY") || line.contains("HARSHLY") {
+                    2
+                } else {
+                    1
+                };
+                if line.contains("ROSE") {
+                    self.enemy_def[i] = (self.enemy_def[i] + amount).min(6);
+                    self.damage = [0; 4]
+                }
+                if line.contains("FELL") {
+                    self.enemy_def[i] = (self.enemy_def[i] - amount).max(-6);
+                    self.damage = [0; 4]
+                }
+            }
+        }
+    }
+    pub fn decide(&mut self, v: &View, chart: &Chart) -> Option<usize> {
+        if let Some((species, level, slot, bar, hp)) = self.previous {
+            let slot = slot as usize;
+            if (species as usize, level as u32) == (v.foe.id, v.level) {
+                self.incoming = self.incoming.max(u32::from(hp).saturating_sub(v.hp));
+                let loss = bar.saturating_sub(v.pixels as u8);
+                let kind = v.moves[slot].kind as usize;
+                if self.saw_our_attack
+                    && self.used_pp > v.pp[slot]
+                    && !self.reported_miss
+                    && !self.shielded
+                {
+                    if loss > 0 {
+                        self.damage[slot] = if self.critical {
+                            loss.div_ceil(2)
+                        } else {
+                            loss
+                        };
+                        self.no_progress[kind] = 0;
+                    } else if v.pixels == u32::from(bar) {
+                        self.no_progress[kind] = self.no_progress[kind].saturating_add(1);
+                        self.ineffective |= 1 << slot;
+                    }
+                }
+            } else {
+                *self = Self::default();
+            }
+        }
+        self.critical = false;
+        self.shielded = false;
+        self.reported_miss = false;
+        self.saw_our_attack = false;
+        if self.blocked {
+            return None;
+        }
+        let moves = &v.moves;
+        let powers = moves
+            .each_ref()
+            .map(|m| power(m, v.hp, v.mine.stats[0], v.lab));
+        let hits = moves
+            .each_ref()
+            .map(|m| i64::from(accuracy(m, v.mine.ability)));
+        let mut scores = [0i64; 4];
+        let allowed = |m: &Move| {
+            let key = Name::from_display(&m.name);
+            !key.is_some_and(|k| self.sealed.contains(&k))
+                && (self.choice_band.is_none() || self.choice_band == key)
+        };
+        let mut available = [false; 4];
+        let mut fallback = None;
+        for (i, m) in moves.iter().enumerate() {
+            if !allowed(m)
+                || v.pp[i] == 0
+                || m.id == v.disabled
+                || m.id == v.last_forbidden
+                || !legal(m, v.mine.ability, v.lab)
+            {
+                continue;
+            }
+            if matches!(
+                m.id,
+                1 | 10
+                    | 33
+                    | 45
+                    | 43
+                    | 39
+                    | 86
+                    | 95
+                    | 108
+                    | 109
+                    | 142
+                    | 28
+                    | 77
+                    | 78
+                    | 79
+                    | 92
+                    | 261
+                    | 97
+                    | 96
+                    | 14
+                    | 74
+                    | 106
+                    | 150
+                    | 116
+                    | 100
+                    | 113
+                    | 115
+                    | 227
+                    | 269
+                    | 207
+                    | 52
+                    | 103
+                    | 104
+                    | 81
+                    | 260
+                    | 270
+                    | 48
+                    | 50
+                    | 110
+                    | 112
+            ) && v.lab
+            {
+                fallback = Some(i)
+            }
+            if !offensive_at(m, powers[i]) || m.id == 252 && self.previous.is_some() {
+                continue;
+            }
+            available[i] = true;
+        }
+        let risk = if self.incoming >= v.hp {
+            4
+        } else if v.hp * 3 < v.mine.stats[0] {
+            2
+        } else {
+            1
+        };
+        for mut e in scenarios(v) {
+            e.ability = self.immunity;
+            if let Some(t) = self.transformed_type {
+                e.types = [t, t]
+            }
+            for (j, &stage) in self.enemy_def.iter().enumerate() {
+                let stat = if j == 0 { 2 } else { 5 };
+                let factor = stage.unsigned_abs() as u32;
+                e.stats[stat] = if stage >= 0 {
+                    e.stats[stat] * (2 + factor) / 2
+                } else {
+                    e.stats[stat] * 2 / (2 + factor)
+                }
+            }
+            let max = e.stats[0];
+            let hp = (max * v.pixels).div_ceil(48).max(1);
+            let d: [u32; 4] = std::array::from_fn(|i| {
+                if !available[i] {
+                    0
+                } else if self.damage[i] != 0 && !matches!(moves[i].id, 284 | 323) {
+                    (max * u32::from(self.damage[i]) / 48).max(1)
+                } else {
+                    damage(&moves[i], powers[i], v.mine, e, chart)
+                }
+            });
+            for (i, m) in moves.iter().enumerate() {
+                if !available[i] {
+                    continue;
+                }
+                let faster = m.priority > 0 || m.priority == 0 && v.mine.stats[3] > e.stats[3];
+                let hit = hits[i];
+                let ko = d[i] >= hp;
+                let left = hp.saturating_sub(d[i]).max(1);
+                let next = if ko {
+                    0
+                } else {
+                    (0..4)
+                        .filter(|&j| available[j] && (i != j || v.pp[i] > 1))
+                        .map(|j| {
+                            let future = if matches!(m.id, 315 | 354) && moves[j].kind > 8 {
+                                d[j] / 2
+                            } else {
+                                d[j]
+                            };
+                            hits[j] * (future.min(left) * 100 / left) as i64
+                        })
+                        .max()
+                        .unwrap_or(0)
+                };
+                let pct = (100 * d[i].min(hp) / hp) as i64;
+                let mut utility = hit * (pct * 4 + if ko { 330 * risk } else { 0 })
+                    + if ko { 0 } else { next * hit / 100 };
+                if faster && ko {
+                    utility += hit * 145 * risk
+                }
+                if m.id == 252 && d[i] > 0 {
+                    utility += 13000
+                }
+                if matches!(m.id, 71 | 72 | 141 | 202) && v.hp < v.mine.stats[0] {
+                    utility += 7000
+                }
+                if d[i] == 0 {
+                    utility -= 100000
+                }
+                if matches!(m.id, 63 | 76 | 307 | 308 | 91 | 340) {
+                    utility -= 12000
+                }
+                if matches!(m.id, 36 | 38 | 66 | 344) {
+                    utility -= 7000
+                }
+                if matches!(m.id, 315 | 354 | 276) && !v.lab {
+                    utility -= 12500
+                }
+                if self.ineffective & (1 << i) != 0 {
+                    utility -= 15000
+                }
+                if self.no_progress[m.kind as usize] >= 2 {
+                    utility -= 95000
+                }
+                if self.destiny && faster && ko {
+                    utility -= 300000
+                }
+                if self.poison && d[i] < hp && v.hp * 2 < v.mine.stats[0] {
+                    utility += if matches!(m.id, 71 | 72 | 141 | 202) {
+                        12000
+                    } else {
+                        0
+                    }
+                }
+                if (self.counter && m.kind <= 8 || self.mirror && m.kind > 8) && !ko {
+                    utility -= 20000
+                }
+                if self.explosive && ko && faster {
+                    utility += 35000
+                }
+                if self.immunity == 24 && m.contact {
+                    utility -= 14000
+                }
+                if v.long_window && v.pp[i] <= 3 {
+                    utility -= 4500
+                }
+                if !m.contact {
+                    utility += 950
+                }
+                scores[i] += utility + v.pp[i].min(18) as i64 * 120;
+            }
+        }
+        let pick = (0..4)
+            .filter(|&i| available[i])
+            .max_by_key(|&i| (scores[i], std::cmp::Reverse(i)))
+            .or(fallback)
+            .or_else(|| {
+                // Don't abandon the lab just because our damage model has no
+                // line. Try a usable attack (including charge/lock moves), or
+                // a non-healing status option to get through Disable/Torment.
+                (0..4)
+                    .filter(|&i| {
+                        let m = &moves[i];
+                        v.lab
+                            && v.pp[i] > 0
+                            && legal(m, v.mine.ability, true)
+                            && allowed(m)
+                            && !matches!(m.id, 256 | 275 | 287 | 289 | 303 | 312 | 138)
+                            && m.id != v.disabled
+                            && m.id != v.last_forbidden
+                    })
+                    .max_by_key(|&i| (powers[i], hits[i], v.pp[i]))
+            })?;
+        self.used_pp = v.pp[pick];
+        self.previous = Some((
+            v.foe.id as u16,
+            v.level as u8,
+            pick as u8,
+            v.pixels as u8,
+            v.hp as u16,
+        ));
+        Some(pick)
+    }
+}

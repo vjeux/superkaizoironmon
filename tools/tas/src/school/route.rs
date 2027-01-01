@@ -9,7 +9,13 @@ use crate::{
 };
 use std::thread;
 pub(super) mod continuation;
+pub(super) mod head_to_head;
 pub(super) mod reflex;
+
+// Frozen attack policy from Git blob 73abea66a60e06ab4bb32dc4c1ec1bb497a1c968.
+// Keep it independent from the live implementation, including its old bugs.
+#[allow(dead_code)]
+mod snorlax_493f4fd;
 const RICK: &[u32] = &[9, 9];
 const DOUG: &[u32] = &[11, 11, 11];
 const RIVAL: &[u32] = &[14, 14];
@@ -32,6 +38,7 @@ struct Lead {
     past_camper: bool,
     gym_value: bool,
     spend_probe: bool,
+    snorlax: bool,
 }
 impl Lead {
     fn new(g: &mut Dice, t: &Tables, s: &Species, level: u32) -> Self {
@@ -53,6 +60,7 @@ impl Lead {
             past_camper: false,
             gym_value: false,
             spend_probe: false,
+            snorlax: false,
         }
     }
     fn grow(&mut self, n: u32) {
@@ -98,6 +106,7 @@ impl Lead {
             let mut berry = self.berry_observation;
             let moves: [&Move; 4] = std::array::from_fn(|_| g.draw(&t.moves));
             let mut notes = Notes::default();
+            let mut archive = snorlax_493f4fd::Notes::default();
             let mut observed = None;
             let mut seen = [0usize; 4];
             let mut last = None;
@@ -189,8 +198,13 @@ impl Lead {
                     seen,
                     last,
                 });
-                let Some(plan) = player::tree::search_with(&v, &notes, &t.chart, ctx, budget, pool)
-                else {
+                let plan = if self.snorlax {
+                    head_to_head::choose(&mut archive, &v, &t.chart, self.med)
+                } else {
+                    player::tree::search_with(&v, &notes, &t.chart, ctx, budget, pool)
+                        .map(|p| p.first)
+                };
+                let Some(pick) = plan else {
                     return false;
                 };
                 if !idle {
@@ -212,7 +226,7 @@ impl Lead {
                         ));
                     }
                 }
-                if plan.first == 4 {
+                if pick == 4 {
                     self.hp = (self.hp + 20).min(side.stats[0]).saturating_sub(loss);
                     self.med = false;
                     notes.previous = None;
@@ -221,7 +235,7 @@ impl Lead {
                     }
                     continue;
                 }
-                let i = plan.first;
+                let i = pick;
                 let m = &self.moves[i];
                 let first = m.priority > foe.priority
                     || m.priority == foe.priority
@@ -270,6 +284,10 @@ impl Lead {
                 }
                 let success = m.accuracy == 0 || our_hit < u32::from(m.accuracy);
                 notes.reported_miss = !success;
+                if self.snorlax {
+                    archive.saw_our_attack = true;
+                    archive.reported_miss = !success;
+                }
                 if success {
                     let d = resolve(side, m, other, self.hp, &t.chart, our_roll).min(hp);
                     hp -= d;
