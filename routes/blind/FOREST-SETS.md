@@ -33,3 +33,21 @@ Both tiny positive differences came from the stronger opening group. Neither is 
 skim forest-sets-smart STOCK.gba 98304 12288 2677180000
 skim forest-sets-shift STOCK.gba 98304 12288 2697180000
 ```
+
+## Fresh full-budget comparison
+
+|Metric|Smart|Shifted|
+|---|---:|---:|
+|Reached first battle|87,534|84,837|
+|Changed at least one choice|28,661|27,892|
+|First trainer|30,393 → 30,401|29,262 → 29,156|
+|First two|10,865 → 10,957|10,774 → 10,806|
+|First two with Potion|6,160 → 6,235|5,993 → 5,955|
+|Gym|6,843 → 6,910|6,723 → 6,727|
+|Boulder|1,072 → 1,078|1,002 → 1,016|
+|Gains / losses|29 / 23|38 / 24|
+|Boulder, below 80%|62 → 64 (+3/−1)|49 → 47 (+1/−3)|
+|Boulder, at least 80%|1,008 → 1,012 (+26/−22)|949 → 965 (+37/−21)|
+|Boulder, fewer than two|2 → 2|4 → 4|
+
+Both selectors again yielded a small positive badge difference. Only 52 and 62 pairs respectively disagreed on the badge. Under a symmetric sign reference the differences of six and fourteen are about 0.83 and 1.78 standard deviations (difference divided by the square root of discordant pairs). The absolute changes were about **0.006 and 0.014 percentage points per synthetic start**, not per real draw. Neither supports a confident change by itself. The shifted case lost first-trainer clears and clears carrying a Potion despite the higher badge total. Do not promote. The weaker opening group still disagreed across evaluators. Simply breaking the spurious pairing of stat spreads and guessed move sets does not address the main losses on the approach or the limitations of the move catalog and battle model.
