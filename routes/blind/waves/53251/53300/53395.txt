@@ -1,0 +1,77 @@
+#1 frame 9880
+Bedroom PC withdrawn; bag IDs [103]
+battle lab wins=0 map=4003 | MAGBY L5 HP 18/18 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[18, 14, 10, 10, 8, 16] status=00
+vs CHARMELEON L8 bar 48/48 public types=[10, 10] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+2: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 5 physical ability-adjusted acc=75
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4024 transitions=16529 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=2,clear=58,ko=710 2:n=2304,value=59,clear=184,ko=2120 3:n=2304,value=292,clear=224,ko=2080 4:n=768,value=-327,clear=39,ko=729
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10622
+battle lab wins=0 map=4003 | MAGBY L5 HP 17/18 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[18, 14, 10, 10, 8, 16] status=00
+vs CHARMELEON L8 bar 16/48 public types=[10, 10] BST=405
+Exposure: since previous prompt HP 18 -> 17, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+2: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 4 physical ability-adjusted acc=75
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=848 transitions=11627 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3935,clear=283,ko=485 2:n=2304,value=4775,clear=993,ko=1311 3:n=2304,value=5182,clear=1062,ko=1242 4:n=768,value=2288,clear=189,ko=579
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11496
+level-up: FACADE power=70 acc=100 type=0 prio=0 contact
+1: FURY SWIPES power=18 acc=80 type=0 prio=0 contact
+2: TRI ATTACK power=80 acc=100 type=0 prio=0
+3: MEGA KICK power=120 acc=75 type=0 prio=0 contact
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37100
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MAGBY L8 COLOR CHANGE [24, 20, 13, 15, 9, 23] ["FACADE", "TRI ATTACK", "MEGA KICK", "METAL CLAW"] strength=15210
+Checkpoint: crossing-v1 estimated scout minus keep value +0.017051; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 24/24 status 00 bag [103, 74, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38123
+Forest: PINSIR L8; commit on capture, without checking its stats | map 1000 level 8 HP 24/24 status 00 bag [103, 74, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38123
+wild capture: 4 throws in budget, HP 24/24; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 39040
+wild capture: 3 throws in budget, HP 8/24; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 16 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 8 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	7	item2	Survive another observed hit before risking a throw.
+#8 frame 39722
+wild capture: 3 throws in budget, HP 24/24; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40737
+wild capture: 2 throws in budget, HP 21/24; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=41374 wins=1 status=lead fainted during capture

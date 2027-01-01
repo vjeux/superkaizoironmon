@@ -1,0 +1,66 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [20]
+battle lab wins=0 map=4003 | NATU L5 HP 18/18 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[18, 13, 8, 8, 12, 13] status=00
+vs NINCADA L8 bar 48/48 public types=[6, 4] BST=266
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=6 slower=41. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+2: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1845 transitions=13867 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=3275,clear=738,ko=1566 2:n=768,value=2931,clear=226,ko=542 3:n=2304,value=5000,clear=1032,ko=1272 4:n=768,value=1341,clear=135,ko=633
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10200
+battle lab wins=0 map=4003 | NATU L5 HP 18/18 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[18, 13, 8, 8, 12, 13] status=00
+vs NINCADA L8 bar 19/48 public types=[6, 4] BST=266
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=6 slower=41. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+2: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 24 physical ability-adjusted acc=95
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=286 transitions=9424 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=5645,clear=381,ko=387 2:n=2304,value=6191,clear=1236,ko=1068 3:n=2304,value=9524,clear=1803,ko=501 4:n=768,value=5033,clear=346,ko=422
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26512
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SHUPPET L5: flee or spend medicine; HP 19/20 status=00
+item0: id=20 heal=999
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26720
+wild SHUPPET L5: flee or spend medicine; HP 19/20 status=00
+item0: id=20 heal=999
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 36466
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: NATU L6 SAND VEIL [20, 15, 9, 9, 14, 15] ["DYNAMICPUNCH", "WATER GUN", "AIR CUTTER", "SUPERPOWER"] strength=8586
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 20/20 status 00 bag [20, 214, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 37380
+Forest: BELLSPROUT L8; commit on capture, without checking its stats | map 1000 level 6 HP 20/20 status 00 bag [20, 214, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 300, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 37603
+wild BELLSPROUT L8: flee or spend medicine; HP 9/20 status=00
+item0: id=20 heal=999
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=37796 wins=1 status=lead fainted in field or wild encounter

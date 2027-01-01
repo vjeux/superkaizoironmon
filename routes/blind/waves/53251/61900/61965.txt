@@ -1,0 +1,122 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [186]
+battle lab wins=0 map=4003 | SUNFLORA L5 HP 24/24 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[24, 12, 9, 15, 8, 14] status=00
+vs QWILFISH L8 bar 48/48 public types=[11, 3] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: TWISTER power=40 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+2: LEECH SEED power=0 acc=90 type=12 prio=0 PP 10 status ability-adjusted acc=90 unavailable
+3: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=5300 transitions=19542 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=1888,clear=665,ko=2397 4:n=3072,value=3033,clear=929,ko=2136
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10311
+battle lab wins=0 map=4003 | SUNFLORA L5 HP 16/24 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[24, 12, 9, 15, 8, 14] status=00
+vs QWILFISH L8 bar 19/48 public types=[11, 3] BST=430
+Exposure: since previous prompt HP 24 -> 16, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: TWISTER power=40 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+2: LEECH SEED power=0 acc=90 type=12 prio=0 PP 10 status ability-adjusted acc=90 unavailable
+3: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 9 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=120 transitions=11160 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=7094,clear=1856,ko=1216 4:n=3072,value=10781,clear=2693,ko=379
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11107
+level-up: LEAF BLADE power=70 acc=100 type=12 prio=0 contact
+1: TWISTER power=40 acc=100 type=16 prio=0
+2: LEECH SEED power=0 acc=90 type=12 prio=0
+3: BELLY DRUM power=0 acc=0 type=0 prio=0
+4: THUNDER power=120 acc=70 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36865
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SUNFLORA L7 COLOR CHANGE [30, 15, 12, 19, 9, 17] ["TWISTER", "LEAF BLADE", "BELLY DRUM", "THUNDER"] strength=10716
+Checkpoint: crossing-v1 estimated scout minus keep value +0.044787; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [186, 206, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37778
+Forest: CRAWDAUNT L6; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [186, 206, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 468, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38560
+Forest: MANTINE L6; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [186, 206, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 465, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 39327
+Forest: CRAWDAUNT L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [186, 206, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 468, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 39691
+wild CRAWDAUNT L8: flee or spend medicine; HP 13/30 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 39980
+wild CRAWDAUNT L8: flee or spend medicine; HP 2/30 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	9	item2	Treat urgent damage or status in battle before attempting another escape.
+#10 frame 40814
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 10/30 status 00 bag [186, 206]
+legal: press center
+Alternative: press
+commit	10	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#11 frame 49114
+battle trainer wins=1 map=1000 | SUNFLORA L7 HP 30/30 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[30, 15, 12, 19, 9, 17] status=00
+vs WARTORTLE L9 bar 48/48 public types=[11, 11] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=4 slower=16. Not observed enemy speed.
+1: TWISTER power=40 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=4988 transitions=40439 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10598,clear=1536,ko=528 2:n=5136,value=11628,clear=4132,ko=1004 4:n=5136,value=11322,clear=4041,ko=1095
+Alternative: move4
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 49605
+battle trainer wins=1 map=1000 | SUNFLORA L7 HP 2/30 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[30, 15, 12, 19, 9, 17] status=00
+vs WARTORTLE L9 bar 34/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 30 -> 2, opposing bar 48 -> 34. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=4 slower=16. Not observed enemy speed.
+1: TWISTER power=40 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+3: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=100 transitions=14260 predictor=smart-partial reply-window-loss=Some(28) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=-564,clear=64,ko=2000 2:n=5136,value=-554,clear=163,ko=4973 4:n=5136,value=298,clear=474,ko=4662
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 49931
+battle trainer wins=1 map=1000 | SUNFLORA L7 HP 2/30 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[30, 15, 12, 19, 9, 17] status=00
+vs WARTORTLE L9 bar 22/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 2 -> 2, opposing bar 34 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=4 slower=16. Not observed enemy speed.
+1: TWISTER power=40 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+3: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 9 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=34 transitions=14311 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=-109,clear=131,ko=1933 2:n=5136,value=1993,clear=1091,ko=4045 4:n=5136,value=1172,clear=793,ko=4343
+Alternative: move4
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=50219 wins=1 status=t47,45: lead fainted

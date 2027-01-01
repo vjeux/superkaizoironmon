@@ -1,0 +1,2230 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [23]
+battle lab wins=0 map=4003 | WHISCASH L5 HP 26/26 POISON POINT effective [hp,atk,def,spe,spa,spd]=[26, 16, 14, 9, 16, 6] status=00
+vs BAGON L8 bar 48/48 public types=[16, 16] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+4: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1354 transitions=15361 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=7963,clear=1543,ko=761 2:n=2304,value=6081,clear=1224,ko=1080 3:n=768,value=4840,clear=336,ko=432 4:n=768,value=5067,clear=349,ko=419
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10386
+battle lab wins=0 map=4003 | WHISCASH L5 HP 15/26 POISON POINT effective [hp,atk,def,spe,spa,spd]=[26, 16, 14, 9, 16, 6] status=00
+vs BAGON L8 bar 9/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 26 -> 15, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 14 special ability-adjusted acc=100
+2: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+4: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=277 transitions=9451 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=8316,clear=1597,ko=707 2:n=768,value=5095,clear=350,ko=418 3:n=768,value=7117,clear=465,ko=303 4:n=2304,value=7889,clear=1525,ko=779
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11174
+level-up: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact
+2: LIGHT SCREEN power=0 acc=0 type=14 prio=0
+3: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact
+4: AERIAL ACE power=60 acc=0 type=2 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 11648
+level-up: BULK UP power=0 acc=0 type=1 prio=0
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+3: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact
+4: AERIAL ACE power=60 acc=0 type=2 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	4	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 26764
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild NUZLEAF L5: flee or spend medicine; HP 30/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27975
+wild NUZLEAF L5: flee or spend medicine; HP 30/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 28185
+wild NUZLEAF L5: flee or spend medicine; HP 30/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 37746
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: WHISCASH L7 POISON POINT [32, 20, 18, 11, 21, 7] ["DRAGON CLAW", "EXTREMESPEED", "QUICK ATTACK", "AERIAL ACE"] strength=7238
+Checkpoint: crossing-v1 estimated scout minus keep value +0.016926; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 32/32 status 00 bag [23, 13]
+legal: keep scout
+Alternative: keep
+commit	8	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#9 frame 38651
+Forest: MAGIKARP L6; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [23, 13]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 200, encounter 1. Compare potential to capture exposure without seeing stats.
+#10 frame 39422
+Forest: FEEBAS L6; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [23, 13]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 200, encounter 2. Compare potential to capture exposure without seeing stats.
+#11 frame 40195
+Forest: MAGIKARP L6; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [23, 13]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 6, public BST 200, encounter 3. Compare potential to capture exposure without seeing stats.
+#12 frame 41000
+Forest: ELECTRIKE L8; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [23, 13]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 8, public BST 295, encounter 4. Compare potential to capture exposure without seeing stats.
+#13 frame 42106
+Forest: FEEBAS L8; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [23, 13]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 8, public BST 200, encounter 5. Compare potential to capture exposure without seeing stats.
+#14 frame 42830
+Forest: ELECTRIKE L8; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [23, 13]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 8, public BST 295, encounter 6. Compare potential to capture exposure without seeing stats.
+#15 frame 43463
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	15	flee	Avoid exposure and preserve medicine on a wild encounter.
+#16 frame 43479
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	16	flee	Avoid exposure and preserve medicine on a wild encounter.
+#17 frame 43496
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	17	flee	Avoid exposure and preserve medicine on a wild encounter.
+#18 frame 43513
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	18	flee	Avoid exposure and preserve medicine on a wild encounter.
+#19 frame 43530
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	19	flee	Avoid exposure and preserve medicine on a wild encounter.
+#20 frame 43546
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	20	flee	Avoid exposure and preserve medicine on a wild encounter.
+#21 frame 43561
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	21	flee	Avoid exposure and preserve medicine on a wild encounter.
+#22 frame 43577
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	22	flee	Avoid exposure and preserve medicine on a wild encounter.
+#23 frame 43594
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	23	flee	Avoid exposure and preserve medicine on a wild encounter.
+#24 frame 43610
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	24	flee	Avoid exposure and preserve medicine on a wild encounter.
+#25 frame 43626
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	25	flee	Avoid exposure and preserve medicine on a wild encounter.
+#26 frame 43642
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	26	flee	Avoid exposure and preserve medicine on a wild encounter.
+#27 frame 43658
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	27	flee	Avoid exposure and preserve medicine on a wild encounter.
+#28 frame 43674
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	28	flee	Avoid exposure and preserve medicine on a wild encounter.
+#29 frame 43689
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	29	flee	Avoid exposure and preserve medicine on a wild encounter.
+#30 frame 43705
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	30	flee	Avoid exposure and preserve medicine on a wild encounter.
+#31 frame 43721
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	31	flee	Avoid exposure and preserve medicine on a wild encounter.
+#32 frame 43737
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	32	flee	Avoid exposure and preserve medicine on a wild encounter.
+#33 frame 43753
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	33	flee	Avoid exposure and preserve medicine on a wild encounter.
+#34 frame 43769
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	34	flee	Avoid exposure and preserve medicine on a wild encounter.
+#35 frame 43786
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	35	flee	Avoid exposure and preserve medicine on a wild encounter.
+#36 frame 43803
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	36	flee	Avoid exposure and preserve medicine on a wild encounter.
+#37 frame 43820
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	37	flee	Avoid exposure and preserve medicine on a wild encounter.
+#38 frame 43836
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	38	flee	Avoid exposure and preserve medicine on a wild encounter.
+#39 frame 43852
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	39	flee	Avoid exposure and preserve medicine on a wild encounter.
+#40 frame 43868
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	40	flee	Avoid exposure and preserve medicine on a wild encounter.
+#41 frame 43884
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	41	flee	Avoid exposure and preserve medicine on a wild encounter.
+#42 frame 43900
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	42	flee	Avoid exposure and preserve medicine on a wild encounter.
+#43 frame 43916
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	43	flee	Avoid exposure and preserve medicine on a wild encounter.
+#44 frame 43933
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	44	flee	Avoid exposure and preserve medicine on a wild encounter.
+#45 frame 43950
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	45	flee	Avoid exposure and preserve medicine on a wild encounter.
+#46 frame 43967
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	46	flee	Avoid exposure and preserve medicine on a wild encounter.
+#47 frame 43984
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	47	flee	Avoid exposure and preserve medicine on a wild encounter.
+#48 frame 44001
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	48	flee	Avoid exposure and preserve medicine on a wild encounter.
+#49 frame 44018
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	49	flee	Avoid exposure and preserve medicine on a wild encounter.
+#50 frame 44035
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	50	flee	Avoid exposure and preserve medicine on a wild encounter.
+#51 frame 44052
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	51	flee	Avoid exposure and preserve medicine on a wild encounter.
+#52 frame 44069
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	52	flee	Avoid exposure and preserve medicine on a wild encounter.
+#53 frame 44086
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	53	flee	Avoid exposure and preserve medicine on a wild encounter.
+#54 frame 44103
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	54	flee	Avoid exposure and preserve medicine on a wild encounter.
+#55 frame 44120
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	55	flee	Avoid exposure and preserve medicine on a wild encounter.
+#56 frame 44137
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	56	flee	Avoid exposure and preserve medicine on a wild encounter.
+#57 frame 44153
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	57	flee	Avoid exposure and preserve medicine on a wild encounter.
+#58 frame 44168
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	58	flee	Avoid exposure and preserve medicine on a wild encounter.
+#59 frame 44184
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	59	flee	Avoid exposure and preserve medicine on a wild encounter.
+#60 frame 44200
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	60	flee	Avoid exposure and preserve medicine on a wild encounter.
+#61 frame 44215
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	61	flee	Avoid exposure and preserve medicine on a wild encounter.
+#62 frame 44230
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	62	flee	Avoid exposure and preserve medicine on a wild encounter.
+#63 frame 44245
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	63	flee	Avoid exposure and preserve medicine on a wild encounter.
+#64 frame 44261
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	64	flee	Avoid exposure and preserve medicine on a wild encounter.
+#65 frame 44278
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	65	flee	Avoid exposure and preserve medicine on a wild encounter.
+#66 frame 44294
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	66	flee	Avoid exposure and preserve medicine on a wild encounter.
+#67 frame 44309
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	67	flee	Avoid exposure and preserve medicine on a wild encounter.
+#68 frame 44324
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	68	flee	Avoid exposure and preserve medicine on a wild encounter.
+#69 frame 44340
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	69	flee	Avoid exposure and preserve medicine on a wild encounter.
+#70 frame 44357
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	70	flee	Avoid exposure and preserve medicine on a wild encounter.
+#71 frame 44374
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	71	flee	Avoid exposure and preserve medicine on a wild encounter.
+#72 frame 44391
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	72	flee	Avoid exposure and preserve medicine on a wild encounter.
+#73 frame 44408
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	73	flee	Avoid exposure and preserve medicine on a wild encounter.
+#74 frame 44425
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	74	flee	Avoid exposure and preserve medicine on a wild encounter.
+#75 frame 44441
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	75	flee	Avoid exposure and preserve medicine on a wild encounter.
+#76 frame 44457
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	76	flee	Avoid exposure and preserve medicine on a wild encounter.
+#77 frame 44473
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	77	flee	Avoid exposure and preserve medicine on a wild encounter.
+#78 frame 44489
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	78	flee	Avoid exposure and preserve medicine on a wild encounter.
+#79 frame 44505
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	79	flee	Avoid exposure and preserve medicine on a wild encounter.
+#80 frame 44520
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	80	flee	Avoid exposure and preserve medicine on a wild encounter.
+#81 frame 44536
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	81	flee	Avoid exposure and preserve medicine on a wild encounter.
+#82 frame 44552
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	82	flee	Avoid exposure and preserve medicine on a wild encounter.
+#83 frame 44568
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	83	flee	Avoid exposure and preserve medicine on a wild encounter.
+#84 frame 44585
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	84	flee	Avoid exposure and preserve medicine on a wild encounter.
+#85 frame 44602
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	85	flee	Avoid exposure and preserve medicine on a wild encounter.
+#86 frame 44619
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	86	flee	Avoid exposure and preserve medicine on a wild encounter.
+#87 frame 44636
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	87	flee	Avoid exposure and preserve medicine on a wild encounter.
+#88 frame 44653
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	88	flee	Avoid exposure and preserve medicine on a wild encounter.
+#89 frame 44670
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	89	flee	Avoid exposure and preserve medicine on a wild encounter.
+#90 frame 44687
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	90	flee	Avoid exposure and preserve medicine on a wild encounter.
+#91 frame 44704
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	91	flee	Avoid exposure and preserve medicine on a wild encounter.
+#92 frame 44720
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	92	flee	Avoid exposure and preserve medicine on a wild encounter.
+#93 frame 44736
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	93	flee	Avoid exposure and preserve medicine on a wild encounter.
+#94 frame 44753
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	94	flee	Avoid exposure and preserve medicine on a wild encounter.
+#95 frame 44770
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	95	flee	Avoid exposure and preserve medicine on a wild encounter.
+#96 frame 44786
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	96	flee	Avoid exposure and preserve medicine on a wild encounter.
+#97 frame 44802
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	97	flee	Avoid exposure and preserve medicine on a wild encounter.
+#98 frame 44818
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	98	flee	Avoid exposure and preserve medicine on a wild encounter.
+#99 frame 44834
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	99	flee	Avoid exposure and preserve medicine on a wild encounter.
+#100 frame 44850
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	100	flee	Avoid exposure and preserve medicine on a wild encounter.
+#101 frame 44866
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	101	flee	Avoid exposure and preserve medicine on a wild encounter.
+#102 frame 44883
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	102	flee	Avoid exposure and preserve medicine on a wild encounter.
+#103 frame 44899
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	103	flee	Avoid exposure and preserve medicine on a wild encounter.
+#104 frame 44914
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	104	flee	Avoid exposure and preserve medicine on a wild encounter.
+#105 frame 44929
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	105	flee	Avoid exposure and preserve medicine on a wild encounter.
+#106 frame 44944
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	106	flee	Avoid exposure and preserve medicine on a wild encounter.
+#107 frame 44960
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	107	flee	Avoid exposure and preserve medicine on a wild encounter.
+#108 frame 44976
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	108	flee	Avoid exposure and preserve medicine on a wild encounter.
+#109 frame 44992
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	109	flee	Avoid exposure and preserve medicine on a wild encounter.
+#110 frame 45008
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	110	flee	Avoid exposure and preserve medicine on a wild encounter.
+#111 frame 45024
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	111	flee	Avoid exposure and preserve medicine on a wild encounter.
+#112 frame 45040
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	112	flee	Avoid exposure and preserve medicine on a wild encounter.
+#113 frame 45055
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	113	flee	Avoid exposure and preserve medicine on a wild encounter.
+#114 frame 45071
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	114	flee	Avoid exposure and preserve medicine on a wild encounter.
+#115 frame 45088
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	115	flee	Avoid exposure and preserve medicine on a wild encounter.
+#116 frame 45105
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	116	flee	Avoid exposure and preserve medicine on a wild encounter.
+#117 frame 45122
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	117	flee	Avoid exposure and preserve medicine on a wild encounter.
+#118 frame 45138
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	118	flee	Avoid exposure and preserve medicine on a wild encounter.
+#119 frame 45154
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	119	flee	Avoid exposure and preserve medicine on a wild encounter.
+#120 frame 45171
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	120	flee	Avoid exposure and preserve medicine on a wild encounter.
+#121 frame 45187
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	121	flee	Avoid exposure and preserve medicine on a wild encounter.
+#122 frame 45203
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	122	flee	Avoid exposure and preserve medicine on a wild encounter.
+#123 frame 45220
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	123	flee	Avoid exposure and preserve medicine on a wild encounter.
+#124 frame 45237
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	124	flee	Avoid exposure and preserve medicine on a wild encounter.
+#125 frame 45254
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	125	flee	Avoid exposure and preserve medicine on a wild encounter.
+#126 frame 45271
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	126	flee	Avoid exposure and preserve medicine on a wild encounter.
+#127 frame 45288
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	127	flee	Avoid exposure and preserve medicine on a wild encounter.
+#128 frame 45305
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	128	flee	Avoid exposure and preserve medicine on a wild encounter.
+#129 frame 45322
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	129	flee	Avoid exposure and preserve medicine on a wild encounter.
+#130 frame 45339
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	130	flee	Avoid exposure and preserve medicine on a wild encounter.
+#131 frame 45355
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	131	flee	Avoid exposure and preserve medicine on a wild encounter.
+#132 frame 45371
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	132	flee	Avoid exposure and preserve medicine on a wild encounter.
+#133 frame 45388
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	133	flee	Avoid exposure and preserve medicine on a wild encounter.
+#134 frame 45405
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	134	flee	Avoid exposure and preserve medicine on a wild encounter.
+#135 frame 45421
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	135	flee	Avoid exposure and preserve medicine on a wild encounter.
+#136 frame 45437
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	136	flee	Avoid exposure and preserve medicine on a wild encounter.
+#137 frame 45453
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	137	flee	Avoid exposure and preserve medicine on a wild encounter.
+#138 frame 45469
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	138	flee	Avoid exposure and preserve medicine on a wild encounter.
+#139 frame 45486
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	139	flee	Avoid exposure and preserve medicine on a wild encounter.
+#140 frame 45502
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	140	flee	Avoid exposure and preserve medicine on a wild encounter.
+#141 frame 45518
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	141	flee	Avoid exposure and preserve medicine on a wild encounter.
+#142 frame 45534
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	142	flee	Avoid exposure and preserve medicine on a wild encounter.
+#143 frame 45550
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	143	flee	Avoid exposure and preserve medicine on a wild encounter.
+#144 frame 45567
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	144	flee	Avoid exposure and preserve medicine on a wild encounter.
+#145 frame 45583
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	145	flee	Avoid exposure and preserve medicine on a wild encounter.
+#146 frame 45599
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	146	flee	Avoid exposure and preserve medicine on a wild encounter.
+#147 frame 45615
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	147	flee	Avoid exposure and preserve medicine on a wild encounter.
+#148 frame 45631
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	148	flee	Avoid exposure and preserve medicine on a wild encounter.
+#149 frame 45647
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	149	flee	Avoid exposure and preserve medicine on a wild encounter.
+#150 frame 45663
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	150	flee	Avoid exposure and preserve medicine on a wild encounter.
+#151 frame 45679
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	151	flee	Avoid exposure and preserve medicine on a wild encounter.
+#152 frame 45694
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	152	flee	Avoid exposure and preserve medicine on a wild encounter.
+#153 frame 45710
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	153	flee	Avoid exposure and preserve medicine on a wild encounter.
+#154 frame 45726
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	154	flee	Avoid exposure and preserve medicine on a wild encounter.
+#155 frame 45742
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	155	flee	Avoid exposure and preserve medicine on a wild encounter.
+#156 frame 45758
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	156	flee	Avoid exposure and preserve medicine on a wild encounter.
+#157 frame 45773
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	157	flee	Avoid exposure and preserve medicine on a wild encounter.
+#158 frame 45788
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	158	flee	Avoid exposure and preserve medicine on a wild encounter.
+#159 frame 45804
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	159	flee	Avoid exposure and preserve medicine on a wild encounter.
+#160 frame 45821
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	160	flee	Avoid exposure and preserve medicine on a wild encounter.
+#161 frame 45837
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	161	flee	Avoid exposure and preserve medicine on a wild encounter.
+#162 frame 45853
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	162	flee	Avoid exposure and preserve medicine on a wild encounter.
+#163 frame 45870
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	163	flee	Avoid exposure and preserve medicine on a wild encounter.
+#164 frame 45887
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	164	flee	Avoid exposure and preserve medicine on a wild encounter.
+#165 frame 45904
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	165	flee	Avoid exposure and preserve medicine on a wild encounter.
+#166 frame 45921
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	166	flee	Avoid exposure and preserve medicine on a wild encounter.
+#167 frame 45937
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	167	flee	Avoid exposure and preserve medicine on a wild encounter.
+#168 frame 45953
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	168	flee	Avoid exposure and preserve medicine on a wild encounter.
+#169 frame 45970
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	169	flee	Avoid exposure and preserve medicine on a wild encounter.
+#170 frame 45986
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	170	flee	Avoid exposure and preserve medicine on a wild encounter.
+#171 frame 46002
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	171	flee	Avoid exposure and preserve medicine on a wild encounter.
+#172 frame 46019
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	172	flee	Avoid exposure and preserve medicine on a wild encounter.
+#173 frame 46036
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	173	flee	Avoid exposure and preserve medicine on a wild encounter.
+#174 frame 46052
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	174	flee	Avoid exposure and preserve medicine on a wild encounter.
+#175 frame 46067
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	175	flee	Avoid exposure and preserve medicine on a wild encounter.
+#176 frame 46083
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	176	flee	Avoid exposure and preserve medicine on a wild encounter.
+#177 frame 46099
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	177	flee	Avoid exposure and preserve medicine on a wild encounter.
+#178 frame 46114
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	178	flee	Avoid exposure and preserve medicine on a wild encounter.
+#179 frame 46129
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	179	flee	Avoid exposure and preserve medicine on a wild encounter.
+#180 frame 46144
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	180	flee	Avoid exposure and preserve medicine on a wild encounter.
+#181 frame 46160
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	181	flee	Avoid exposure and preserve medicine on a wild encounter.
+#182 frame 46177
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	182	flee	Avoid exposure and preserve medicine on a wild encounter.
+#183 frame 46193
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	183	flee	Avoid exposure and preserve medicine on a wild encounter.
+#184 frame 46208
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	184	flee	Avoid exposure and preserve medicine on a wild encounter.
+#185 frame 46223
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	185	flee	Avoid exposure and preserve medicine on a wild encounter.
+#186 frame 46239
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	186	flee	Avoid exposure and preserve medicine on a wild encounter.
+#187 frame 46256
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	187	flee	Avoid exposure and preserve medicine on a wild encounter.
+#188 frame 46273
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	188	flee	Avoid exposure and preserve medicine on a wild encounter.
+#189 frame 46290
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	189	flee	Avoid exposure and preserve medicine on a wild encounter.
+#190 frame 46307
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	190	flee	Avoid exposure and preserve medicine on a wild encounter.
+#191 frame 46324
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	191	flee	Avoid exposure and preserve medicine on a wild encounter.
+#192 frame 46340
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	192	flee	Avoid exposure and preserve medicine on a wild encounter.
+#193 frame 46356
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	193	flee	Avoid exposure and preserve medicine on a wild encounter.
+#194 frame 46372
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	194	flee	Avoid exposure and preserve medicine on a wild encounter.
+#195 frame 46388
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	195	flee	Avoid exposure and preserve medicine on a wild encounter.
+#196 frame 46404
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	196	flee	Avoid exposure and preserve medicine on a wild encounter.
+#197 frame 46419
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	197	flee	Avoid exposure and preserve medicine on a wild encounter.
+#198 frame 46435
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	198	flee	Avoid exposure and preserve medicine on a wild encounter.
+#199 frame 46452
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	199	flee	Avoid exposure and preserve medicine on a wild encounter.
+#200 frame 46469
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	200	flee	Avoid exposure and preserve medicine on a wild encounter.
+#201 frame 46486
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	201	flee	Avoid exposure and preserve medicine on a wild encounter.
+#202 frame 46503
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	202	flee	Avoid exposure and preserve medicine on a wild encounter.
+#203 frame 46519
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	203	flee	Avoid exposure and preserve medicine on a wild encounter.
+#204 frame 46535
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	204	flee	Avoid exposure and preserve medicine on a wild encounter.
+#205 frame 46551
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	205	flee	Avoid exposure and preserve medicine on a wild encounter.
+#206 frame 46567
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	206	flee	Avoid exposure and preserve medicine on a wild encounter.
+#207 frame 46584
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	207	flee	Avoid exposure and preserve medicine on a wild encounter.
+#208 frame 46600
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	208	flee	Avoid exposure and preserve medicine on a wild encounter.
+#209 frame 46616
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	209	flee	Avoid exposure and preserve medicine on a wild encounter.
+#210 frame 46633
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	210	flee	Avoid exposure and preserve medicine on a wild encounter.
+#211 frame 46650
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	211	flee	Avoid exposure and preserve medicine on a wild encounter.
+#212 frame 46667
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	212	flee	Avoid exposure and preserve medicine on a wild encounter.
+#213 frame 46683
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	213	flee	Avoid exposure and preserve medicine on a wild encounter.
+#214 frame 46698
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	214	flee	Avoid exposure and preserve medicine on a wild encounter.
+#215 frame 46713
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	215	flee	Avoid exposure and preserve medicine on a wild encounter.
+#216 frame 46728
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	216	flee	Avoid exposure and preserve medicine on a wild encounter.
+#217 frame 46743
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	217	flee	Avoid exposure and preserve medicine on a wild encounter.
+#218 frame 46758
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	218	flee	Avoid exposure and preserve medicine on a wild encounter.
+#219 frame 46773
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	219	flee	Avoid exposure and preserve medicine on a wild encounter.
+#220 frame 46788
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	220	flee	Avoid exposure and preserve medicine on a wild encounter.
+#221 frame 46803
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	221	flee	Avoid exposure and preserve medicine on a wild encounter.
+#222 frame 46818
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	222	flee	Avoid exposure and preserve medicine on a wild encounter.
+#223 frame 46833
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	223	flee	Avoid exposure and preserve medicine on a wild encounter.
+#224 frame 46848
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	224	flee	Avoid exposure and preserve medicine on a wild encounter.
+#225 frame 46864
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	225	flee	Avoid exposure and preserve medicine on a wild encounter.
+#226 frame 46881
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	226	flee	Avoid exposure and preserve medicine on a wild encounter.
+#227 frame 46897
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	227	flee	Avoid exposure and preserve medicine on a wild encounter.
+#228 frame 46913
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	228	flee	Avoid exposure and preserve medicine on a wild encounter.
+#229 frame 46929
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	229	flee	Avoid exposure and preserve medicine on a wild encounter.
+#230 frame 46944
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	230	flee	Avoid exposure and preserve medicine on a wild encounter.
+#231 frame 46960
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	231	flee	Avoid exposure and preserve medicine on a wild encounter.
+#232 frame 46977
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	232	flee	Avoid exposure and preserve medicine on a wild encounter.
+#233 frame 46993
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	233	flee	Avoid exposure and preserve medicine on a wild encounter.
+#234 frame 47009
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	234	flee	Avoid exposure and preserve medicine on a wild encounter.
+#235 frame 47025
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	235	flee	Avoid exposure and preserve medicine on a wild encounter.
+#236 frame 47040
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	236	flee	Avoid exposure and preserve medicine on a wild encounter.
+#237 frame 47056
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	237	flee	Avoid exposure and preserve medicine on a wild encounter.
+#238 frame 47073
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	238	flee	Avoid exposure and preserve medicine on a wild encounter.
+#239 frame 47089
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	239	flee	Avoid exposure and preserve medicine on a wild encounter.
+#240 frame 47105
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	240	flee	Avoid exposure and preserve medicine on a wild encounter.
+#241 frame 47121
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	241	flee	Avoid exposure and preserve medicine on a wild encounter.
+#242 frame 47137
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	242	flee	Avoid exposure and preserve medicine on a wild encounter.
+#243 frame 47154
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	243	flee	Avoid exposure and preserve medicine on a wild encounter.
+#244 frame 47171
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	244	flee	Avoid exposure and preserve medicine on a wild encounter.
+#245 frame 47188
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	245	flee	Avoid exposure and preserve medicine on a wild encounter.
+#246 frame 47205
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	246	flee	Avoid exposure and preserve medicine on a wild encounter.
+#247 frame 47221
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	247	flee	Avoid exposure and preserve medicine on a wild encounter.
+#248 frame 47237
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	248	flee	Avoid exposure and preserve medicine on a wild encounter.
+#249 frame 47253
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	249	flee	Avoid exposure and preserve medicine on a wild encounter.
+#250 frame 47269
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	250	flee	Avoid exposure and preserve medicine on a wild encounter.
+#251 frame 47286
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	251	flee	Avoid exposure and preserve medicine on a wild encounter.
+#252 frame 47303
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	252	flee	Avoid exposure and preserve medicine on a wild encounter.
+#253 frame 47319
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	253	flee	Avoid exposure and preserve medicine on a wild encounter.
+#254 frame 47335
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	254	flee	Avoid exposure and preserve medicine on a wild encounter.
+#255 frame 47351
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	255	flee	Avoid exposure and preserve medicine on a wild encounter.
+#256 frame 47367
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	256	flee	Avoid exposure and preserve medicine on a wild encounter.
+#257 frame 47384
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	257	flee	Avoid exposure and preserve medicine on a wild encounter.
+#258 frame 47400
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	258	flee	Avoid exposure and preserve medicine on a wild encounter.
+#259 frame 47416
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	259	flee	Avoid exposure and preserve medicine on a wild encounter.
+#260 frame 47432
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	260	flee	Avoid exposure and preserve medicine on a wild encounter.
+#261 frame 47448
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	261	flee	Avoid exposure and preserve medicine on a wild encounter.
+#262 frame 47465
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	262	flee	Avoid exposure and preserve medicine on a wild encounter.
+#263 frame 47481
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	263	flee	Avoid exposure and preserve medicine on a wild encounter.
+#264 frame 47497
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	264	flee	Avoid exposure and preserve medicine on a wild encounter.
+#265 frame 47513
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	265	flee	Avoid exposure and preserve medicine on a wild encounter.
+#266 frame 47529
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	266	flee	Avoid exposure and preserve medicine on a wild encounter.
+#267 frame 47546
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	267	flee	Avoid exposure and preserve medicine on a wild encounter.
+#268 frame 47563
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	268	flee	Avoid exposure and preserve medicine on a wild encounter.
+#269 frame 47579
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	269	flee	Avoid exposure and preserve medicine on a wild encounter.
+#270 frame 47594
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	270	flee	Avoid exposure and preserve medicine on a wild encounter.
+#271 frame 47610
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	271	flee	Avoid exposure and preserve medicine on a wild encounter.
+#272 frame 47626
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	272	flee	Avoid exposure and preserve medicine on a wild encounter.
+#273 frame 47642
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	273	flee	Avoid exposure and preserve medicine on a wild encounter.
+#274 frame 47658
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	274	flee	Avoid exposure and preserve medicine on a wild encounter.
+#275 frame 47673
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	275	flee	Avoid exposure and preserve medicine on a wild encounter.
+#276 frame 47688
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	276	flee	Avoid exposure and preserve medicine on a wild encounter.
+#277 frame 47704
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	277	flee	Avoid exposure and preserve medicine on a wild encounter.
+#278 frame 47721
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	278	flee	Avoid exposure and preserve medicine on a wild encounter.
+#279 frame 47738
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	279	flee	Avoid exposure and preserve medicine on a wild encounter.
+#280 frame 47755
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	280	flee	Avoid exposure and preserve medicine on a wild encounter.
+#281 frame 47772
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	281	flee	Avoid exposure and preserve medicine on a wild encounter.
+#282 frame 47789
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	282	flee	Avoid exposure and preserve medicine on a wild encounter.
+#283 frame 47805
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	283	flee	Avoid exposure and preserve medicine on a wild encounter.
+#284 frame 47820
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	284	flee	Avoid exposure and preserve medicine on a wild encounter.
+#285 frame 47835
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	285	flee	Avoid exposure and preserve medicine on a wild encounter.
+#286 frame 47851
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	286	flee	Avoid exposure and preserve medicine on a wild encounter.
+#287 frame 47868
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	287	flee	Avoid exposure and preserve medicine on a wild encounter.
+#288 frame 47885
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	288	flee	Avoid exposure and preserve medicine on a wild encounter.
+#289 frame 47902
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	289	flee	Avoid exposure and preserve medicine on a wild encounter.
+#290 frame 47919
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	290	flee	Avoid exposure and preserve medicine on a wild encounter.
+#291 frame 47936
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	291	flee	Avoid exposure and preserve medicine on a wild encounter.
+#292 frame 47952
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	292	flee	Avoid exposure and preserve medicine on a wild encounter.
+#293 frame 47968
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	293	flee	Avoid exposure and preserve medicine on a wild encounter.
+#294 frame 47985
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	294	flee	Avoid exposure and preserve medicine on a wild encounter.
+#295 frame 48001
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	295	flee	Avoid exposure and preserve medicine on a wild encounter.
+#296 frame 48017
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	296	flee	Avoid exposure and preserve medicine on a wild encounter.
+#297 frame 48033
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	297	flee	Avoid exposure and preserve medicine on a wild encounter.
+#298 frame 48049
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	298	flee	Avoid exposure and preserve medicine on a wild encounter.
+#299 frame 48065
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	299	flee	Avoid exposure and preserve medicine on a wild encounter.
+#300 frame 48081
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	300	flee	Avoid exposure and preserve medicine on a wild encounter.
+#301 frame 48098
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	301	flee	Avoid exposure and preserve medicine on a wild encounter.
+#302 frame 48114
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	302	flee	Avoid exposure and preserve medicine on a wild encounter.
+#303 frame 48130
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	303	flee	Avoid exposure and preserve medicine on a wild encounter.
+#304 frame 48147
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	304	flee	Avoid exposure and preserve medicine on a wild encounter.
+#305 frame 48164
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	305	flee	Avoid exposure and preserve medicine on a wild encounter.
+#306 frame 48180
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	306	flee	Avoid exposure and preserve medicine on a wild encounter.
+#307 frame 48196
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	307	flee	Avoid exposure and preserve medicine on a wild encounter.
+#308 frame 48213
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	308	flee	Avoid exposure and preserve medicine on a wild encounter.
+#309 frame 48229
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	309	flee	Avoid exposure and preserve medicine on a wild encounter.
+#310 frame 48244
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	310	flee	Avoid exposure and preserve medicine on a wild encounter.
+#311 frame 48260
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	311	flee	Avoid exposure and preserve medicine on a wild encounter.
+#312 frame 48276
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	312	flee	Avoid exposure and preserve medicine on a wild encounter.
+#313 frame 48292
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	313	flee	Avoid exposure and preserve medicine on a wild encounter.
+#314 frame 48308
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	314	flee	Avoid exposure and preserve medicine on a wild encounter.
+#315 frame 48323
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	315	flee	Avoid exposure and preserve medicine on a wild encounter.
+#316 frame 48339
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	316	flee	Avoid exposure and preserve medicine on a wild encounter.
+#317 frame 48356
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	317	flee	Avoid exposure and preserve medicine on a wild encounter.
+#318 frame 48373
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	318	flee	Avoid exposure and preserve medicine on a wild encounter.
+#319 frame 48390
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	319	flee	Avoid exposure and preserve medicine on a wild encounter.
+#320 frame 48407
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	320	flee	Avoid exposure and preserve medicine on a wild encounter.
+#321 frame 48423
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	321	flee	Avoid exposure and preserve medicine on a wild encounter.
+#322 frame 48439
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	322	flee	Avoid exposure and preserve medicine on a wild encounter.
+#323 frame 48456
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	323	flee	Avoid exposure and preserve medicine on a wild encounter.
+#324 frame 48473
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	324	flee	Avoid exposure and preserve medicine on a wild encounter.
+#325 frame 48490
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	325	flee	Avoid exposure and preserve medicine on a wild encounter.
+#326 frame 48507
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	326	flee	Avoid exposure and preserve medicine on a wild encounter.
+#327 frame 48524
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	327	flee	Avoid exposure and preserve medicine on a wild encounter.
+#328 frame 48541
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	328	flee	Avoid exposure and preserve medicine on a wild encounter.
+#329 frame 48558
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	329	flee	Avoid exposure and preserve medicine on a wild encounter.
+#330 frame 48575
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	330	flee	Avoid exposure and preserve medicine on a wild encounter.
+#331 frame 48592
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	331	flee	Avoid exposure and preserve medicine on a wild encounter.
+#332 frame 48608
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	332	flee	Avoid exposure and preserve medicine on a wild encounter.
+#333 frame 48623
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	333	flee	Avoid exposure and preserve medicine on a wild encounter.
+#334 frame 48638
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	334	flee	Avoid exposure and preserve medicine on a wild encounter.
+#335 frame 48653
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	335	flee	Avoid exposure and preserve medicine on a wild encounter.
+#336 frame 48668
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	336	flee	Avoid exposure and preserve medicine on a wild encounter.
+#337 frame 48684
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	337	flee	Avoid exposure and preserve medicine on a wild encounter.
+#338 frame 48700
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	338	flee	Avoid exposure and preserve medicine on a wild encounter.
+#339 frame 48715
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	339	flee	Avoid exposure and preserve medicine on a wild encounter.
+#340 frame 48731
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	340	flee	Avoid exposure and preserve medicine on a wild encounter.
+#341 frame 48747
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	341	flee	Avoid exposure and preserve medicine on a wild encounter.
+#342 frame 48763
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	342	flee	Avoid exposure and preserve medicine on a wild encounter.
+#343 frame 48780
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	343	flee	Avoid exposure and preserve medicine on a wild encounter.
+#344 frame 48796
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	344	flee	Avoid exposure and preserve medicine on a wild encounter.
+#345 frame 48812
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	345	flee	Avoid exposure and preserve medicine on a wild encounter.
+#346 frame 48828
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	346	flee	Avoid exposure and preserve medicine on a wild encounter.
+#347 frame 48843
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	347	flee	Avoid exposure and preserve medicine on a wild encounter.
+#348 frame 48859
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	348	flee	Avoid exposure and preserve medicine on a wild encounter.
+#349 frame 48876
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	349	flee	Avoid exposure and preserve medicine on a wild encounter.
+#350 frame 48892
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	350	flee	Avoid exposure and preserve medicine on a wild encounter.
+#351 frame 48908
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	351	flee	Avoid exposure and preserve medicine on a wild encounter.
+#352 frame 48924
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	352	flee	Avoid exposure and preserve medicine on a wild encounter.
+#353 frame 48939
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	353	flee	Avoid exposure and preserve medicine on a wild encounter.
+#354 frame 48955
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	354	flee	Avoid exposure and preserve medicine on a wild encounter.
+#355 frame 48972
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	355	flee	Avoid exposure and preserve medicine on a wild encounter.
+#356 frame 48988
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	356	flee	Avoid exposure and preserve medicine on a wild encounter.
+#357 frame 49004
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	357	flee	Avoid exposure and preserve medicine on a wild encounter.
+#358 frame 49020
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	358	flee	Avoid exposure and preserve medicine on a wild encounter.
+#359 frame 49036
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	359	flee	Avoid exposure and preserve medicine on a wild encounter.
+#360 frame 49053
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	360	flee	Avoid exposure and preserve medicine on a wild encounter.
+#361 frame 49070
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	361	flee	Avoid exposure and preserve medicine on a wild encounter.
+#362 frame 49087
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	362	flee	Avoid exposure and preserve medicine on a wild encounter.
+#363 frame 49104
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	363	flee	Avoid exposure and preserve medicine on a wild encounter.
+#364 frame 49120
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	364	flee	Avoid exposure and preserve medicine on a wild encounter.
+#365 frame 49136
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	365	flee	Avoid exposure and preserve medicine on a wild encounter.
+#366 frame 49152
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	366	flee	Avoid exposure and preserve medicine on a wild encounter.
+#367 frame 49168
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	367	flee	Avoid exposure and preserve medicine on a wild encounter.
+#368 frame 49185
+wild ELECTRIKE L8: flee or spend medicine; HP 19/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	368	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=49187 wins=1 status=field timeout, callback 8011115

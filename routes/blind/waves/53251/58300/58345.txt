@@ -1,0 +1,45 @@
+#1 frame 9985
+Bedroom PC withdrawn; bag IDs [38]
+battle lab wins=0 map=4003 | ELECTABUZZ L5 HP 33/33 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[33, 6, 7, 6, 19, 16] status=00
+vs SKITTY L8 bar 48/48 public types=[0, 0] BST=260
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+2: LICK power=20 acc=100 type=7 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1558 transitions=15779 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=6960,clear=630,ko=426 3:n=2592,value=7376,clear=1626,ko=966 4:n=2592,value=8825,clear=1903,ko=689
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10438
+battle lab wins=0 map=4003 | ELECTABUZZ L5 HP 29/33 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[33, 3, 7, 6, 19, 16] status=10
+vs SKITTY L8 bar 16/48 public types=[0, 0] BST=260
+Exposure: since previous prompt HP 33 -> 29, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+2: LICK power=20 acc=100 type=7 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=38 heal=0
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=158 transitions=9871 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=Some(0) weather=None 1:n=768,value=7601,clear=493,ko=275 3:n=768,value=8271,clear=531,ko=237 4:n=2304,value=11434,clear=2130,ko=174 6:n=2304,value=8601,clear=1652,ko=652
+Alternative: item0
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 16732
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild CROBAT L5: flee or spend medicine; HP 20/37 status=00
+item1: id=22 heal=50
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 16947
+wild CROBAT L5: flee or spend medicine; HP 4/37 status=00
+item1: id=22 heal=50
+legal: flee item1
+Alternative: flee
+commit	4	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=19502 wins=1 status=n: lead fainted in field or wild encounter
