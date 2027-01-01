@@ -197,6 +197,19 @@ fn entry(r: &mut Review, prompt: &str, n: usize, a: &str) -> Result<()> {
                     .into();
             r.unscored += 1;
             issue(r);
+        } else if menu.len() > 1
+            && text(prompt, "Alternative: ") == Some(alt)
+            && field(tree, "nodes=") == Some("1")
+            && field(tree, "transitions=") == Some("0")
+            && !tree.contains(":n=")
+        {
+            r.unscored += 1;
+            issue(r);
+            write!(
+                effect,
+                "The menu listed {selected} and {other}, but zero transitions were simulated. Check for item locks or move restrictions; the alternative may be rejected."
+            )?;
+            check="Do not assign rollout estimates to an unscored choice. Verify what the interface actually allowed.".into();
         } else if tree == "fallback=legal-pp" && text(prompt, "Alternative: ").is_some() {
             r.unscored += 1;
             issue(r);
@@ -324,6 +337,15 @@ pub fn review(s: &str) -> Result<Review> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn zero_rollouts_for_locked_move_are_not_a_win_estimate() {
+        let p = "#1 frame 10295\nbattle lab wins=0 map=4003 | HITMONCHAN L5 HP 30/30 OVERGROW\nvs PARASECT L8 bar 48/48 public types=[6,12]\nlegal: move1 move2 move3 move4\nTree: nodes=1 transitions=0 predictor=pressure\nAlternative: move1\ncommit\t1\tmove3\tOnly Confuse Ray after Choice Band\n";
+        let r = review(p).unwrap();
+        assert_eq!(r.unscored, 1);
+        assert!(r.rows.contains("zero transitions"));
+        assert!(!r.rows.contains("modeled"));
+        assert!(review(&p.replace("transitions=0", "transitions=7")).is_err());
+    }
     #[test]
     fn no_hindsight() {
         let journal = include_str!("../../../../../routes/blind/coach-21.txt");

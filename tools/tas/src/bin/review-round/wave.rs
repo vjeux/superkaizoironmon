@@ -213,6 +213,44 @@ impl Pool {
             &d.join("wave-sign.txt"),
             &format!("{summary}\n{lesson}\n{check}\n"),
         )?;
+        // Closed losses need the tape, report, setup manifest and replay
+        // receipts, not 37 MiB of duplicated scratch. Keep every interrupted,
+        // manual or advanced game intact. An independent stock replay can
+        // regenerate the cartridge from its sealed seed and verify its hash.
+        if wins < 8
+            && std::env::var_os("SKIM_COMPACT_VERIFIED").as_deref()
+                == Some(std::ffi::OsStr::new("1"))
+        {
+            for name in [
+                "adapter/smart.gba",
+                "adapter/game.gba",
+                "controller",
+                "core.so",
+            ] {
+                let path = d.join(name);
+                if !path.symlink_metadata()?.is_file() {
+                    return Err("unexpected non-file in private staging".into());
+                }
+            }
+            let provenance = fs::read_to_string(d.join("adapter/manifest.txt"))?;
+            if !provenance
+                .lines()
+                .any(|l| l == format!("seed {}", j.row.split('\t').nth(1).unwrap()))
+                || !provenance
+                    .lines()
+                    .any(|l| l.starts_with("randomized SHA-256 "))
+            {
+                return Err("missing reproducibility manifest".into());
+            }
+            for name in [
+                "adapter/smart.gba",
+                "adapter/game.gba",
+                "controller",
+                "core.so",
+            ] {
+                fs::remove_file(d.join(name))?;
+            }
+        }
         Ok(format!(
             "{}\t{wins}\t{frames}\t{num}\t{}\t{}\t{}\t{}\t{}",
             j.n, r.first_forest, r.second_forest, r.gym, r.close, r.zero
