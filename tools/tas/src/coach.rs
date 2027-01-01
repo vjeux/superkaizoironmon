@@ -220,7 +220,13 @@ pub fn client(dir: &str, fields: &[&str]) -> Result<()> {
 pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
     let extending = matches!(
         order,
-        "trap45" | "block120" | "pickup151" | "thief192" | "vortex258" | "helper34786"
+        "trap45"
+            | "block120"
+            | "pickup151"
+            | "thief192"
+            | "vortex258"
+            | "helper34786"
+            | "road57093"
     );
     let mut seat = Seat {
         engine: extending || std::env::var_os("SKIM_REVIEW_ENGINE").is_some_and(|s| s == "1"),
@@ -241,7 +247,15 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         if game != "adapter/game.gba" || out != "000001" {
             return Err("only the pinned field interruption can be extended".into());
         }
-        let (prior, log_sha, keys_sha, count, explanation) = if order == "helper34786" {
+        let (prior, log_sha, keys_sha, count, explanation) = if order == "road57093" {
+            (
+                "../coached57093",
+                "6d6aaab8606a719d9158dab072ea6a1ce2b5e41c352e1d085ce3c226aca3747a",
+                "da40bade23df5433c480abdabb4b12ab65ee4bb8ad28da4c3888fccaab5172fb",
+                149,
+                "Checkpoint: unchanged 234788 frames through Route 25 recovery. The extra trainer victory counts; resume toward Bill from the actual west entrance.\n",
+            )
+        } else if order == "helper34786" {
             (
                 "../coached34786",
                 "3c28aa595a8fc72d418a248b305d93bb9ce23c17224c9a48fd301336f8297ba2",
@@ -304,7 +318,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         seat.masks.sync_all()?;
         seat.events = explanation.into();
     }
-    let mirror = if order == "helper34786" {
+    let mirror = if matches!(order, "helper34786" | "road57093") {
         let stock = "../core.so";
         if crate::digest(&fs::read(stock)?)
             != "8603e0c957d126e710aa43618e8f79dc678b1e4145a2c20efdf36ec63918dc95"
@@ -321,7 +335,9 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
     }
     SEAT.set(Some(seat));
-    let result = if order == "helper34786" {
+    let result = if order == "road57093" {
+        blind::altaria::resume(clean)
+    } else if order == "helper34786" {
         blind::resume_34786(clean)
     } else if order == "vortex258" {
         blind::resume_258(clean)

@@ -70,11 +70,23 @@ fn verify_prefix(
 }
 
 pub(super) fn export(n: usize, dest: &str) -> Result<()> {
-    if n != 34786 {
-        return Err("unsupported extension".into());
-    }
-    let old = Path::new("coached34786");
-    let new = Path::new("extended34786");
+    let (old, new, expected, fp_start, choices) = match n {
+        34786 => (
+            Path::new("coached34786"),
+            Path::new("extended34786"),
+            "frames=299082 wins=42 status=helper: five starter balls spent",
+            "833fe61591fe6d5d685b8e2ad6c20a4e4d1d0cd9bc0fa875411d6ad28ae305c4",
+            169,
+        ),
+        57093 => (
+            Path::new("coached57093"),
+            Path::new("extended57093"),
+            "frames=234788 wins=34 status=v51,4: unexpected Route 25 recovery path",
+            "c59d7c74aca0ad21585df146f269c1195a3dbceda34ddae9f9cf8a64ccebea04",
+            149,
+        ),
+        _ => return Err("unsupported extension".into()),
+    };
     let out = Path::new(dest);
     let stage = out.with_extension("part");
     if out.exists() {
@@ -90,12 +102,8 @@ pub(super) fn export(n: usize, dest: &str) -> Result<()> {
     let newtxt = stage.join(format!("{n}.txt"));
     let (initial, wins0, fp0, stop) = checked(old, &oldtxt)?;
     let (frames, wins, fp, end) = checked(new, &newtxt)?;
-    if stop != "frames=299082 wins=42 status=helper: five starter balls spent"
-        || fp0 != "833fe61591fe6d5d685b8e2ad6c20a4e4d1d0cd9bc0fa875411d6ad28ae305c4"
-        || frames <= initial
-        || wins < wins0
-    {
-        return Err("not the Route 6 extension".into());
+    if stop != expected || fp0 != fp_start || frames <= initial || wins < wins0 {
+        return Err("not the expected field extension".into());
     }
     let public = fs::read_to_string(&newtxt)?;
     let original = fs::read_to_string(&oldtxt)?;
@@ -111,7 +119,7 @@ pub(super) fn export(n: usize, dest: &str) -> Result<()> {
     if !Command::new(exe("skim")?)
         .arg("join")
         .arg(&prefix)
-        .arg(format!("extended34786/000001.route:0:{initial}"))
+        .arg(format!("extended{n}/000001.route:0:{initial}"))
         .status()?
         .success()
         || fs::read(&prefix)? != fs::read(old.join("000001.route"))?
@@ -120,7 +128,7 @@ pub(super) fn export(n: usize, dest: &str) -> Result<()> {
     }
     let r = decision::review(&public)?;
     let r0 = decision::review(&original)?;
-    if r0.choices != 169
+    if r0.choices != choices
         || r.choices <= r0.choices
         || !r.rows.starts_with(&r0.rows)
         || reflect::validate(&public, &r.rows)? != r.choices

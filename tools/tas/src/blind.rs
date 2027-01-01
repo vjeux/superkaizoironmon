@@ -8,6 +8,7 @@ use crate::{
     start,
     straight::Policy,
 };
+pub(crate) mod altaria;
 use std::fs;
 /// Deny by default. Map/game UI synchronization is separate from strategy.
 /// The only reads allowed from any opponent battler are species and level.
