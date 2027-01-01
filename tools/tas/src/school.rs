@@ -369,6 +369,9 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> 
     ) {
         return route::opening(&tab, n, tree_budget, offset, mode);
     }
+    if mode == "rage-lesson" {
+        return route::lesson(&tab, n, tree_budget, offset);
+    }
     if matches!(mode, "snorlax-smart" | "snorlax-shift") {
         return route::head_to_head::run(&tab, n, tree_budget, offset, mode == "snorlax-shift");
     }

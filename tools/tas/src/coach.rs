@@ -869,7 +869,7 @@ impl Play {
         }
         if automatic() {
             let r = Rom::open(&self.cart)?;
-            let proposed = player::learn(self.actor(0), set, new, &r.chart)
+            let proposed = player::fixed_lesson(self.actor(0), set, new, &r.chart)
                 .map_or("decline".to_owned(), |j| format!("replace{}", j + 1));
             if choices.contains(&proposed) {
                 propose(

@@ -293,6 +293,76 @@ pub(crate) fn checkpoint_strength(me: Actor, moves: &[Move; 4], chart: &Chart) -
         * u64::from(me.stats[3])
         * u64::from(me.stats[2].min(me.stats[5]))
 }
+/// Early fixed damage does not depend on either attack stat. Keep the
+/// crossing-v1 input features stable; change only the learning decision. The
+/// replacement is ranked by the coverage left in the other three slots.
+pub(crate) fn fixed_lesson(me: Actor, set: &[Move; 4], new: &Move, chart: &Chart) -> Option<usize> {
+    if me.level > 12 || !legal(new, me.ability, false) || !offensive(new) {
+        return learn(me, set, new, chart);
+    }
+    let rage = |m: &Move| m.id == 82;
+    if !set.iter().any(rage) && !rage(new) {
+        return learn(me, set, new, chart);
+    }
+    let score = |moves: [&Move; 4]| {
+        let has = moves.iter().any(|m| rage(m));
+        let blank = Move::default();
+        let rest = moves.map(|m| if rage(m) { &blank } else { m });
+        (has, loadout(rest, me, chart))
+    };
+    let mut best = score(set.each_ref());
+    let mut choice = None;
+    for i in 0..4 {
+        if matches!(set[i].id, 15 | 19 | 57 | 70 | 127 | 148 | 249 | 291) {
+            continue;
+        }
+        let mut next = set.each_ref();
+        next[i] = new;
+        let value = score(next);
+        if value > best {
+            choice = Some(i);
+            best = value;
+        }
+    }
+    choice
+}
+#[test]
+fn early_dragon_rage_uses_no_spa_multiplier() {
+    let chart = [[10; 18]; 18];
+    let mut me = Actor {
+        stats: [42, 35, 23, 10, 9, 21],
+        level: 9,
+        types: [6, 8],
+        ability: 56,
+    };
+    let mv = |id, kind, power, accuracy, pp| Move {
+        id,
+        kind,
+        power,
+        accuracy,
+        pp,
+        ..Default::default()
+    };
+    let rage = mv(82, 16, 1, 100, 10);
+    let mut set = [
+        mv(231, 8, 100, 75, 15),
+        mv(47, 0, 0, 55, 15),
+        mv(350, 5, 25, 80, 10),
+        mv(337, 16, 80, 100, 15),
+    ];
+    let slot = fixed_lesson(me, &set, &rage, &chart).unwrap();
+    assert_ne!(slot, 0);
+    set[slot] = rage.clone();
+    assert_ne!(
+        fixed_lesson(me, &set, &mv(89, 4, 100, 100, 10), &chart),
+        Some(slot)
+    );
+    me.level = 20;
+    assert_eq!(
+        fixed_lesson(me, &set, &rage, &chart),
+        learn(me, &set, &rage, &chart)
+    );
+}
 pub fn learn(me: Actor, set: &[Move; 4], new: &Move, chart: &Chart) -> Option<usize> {
     if !legal(new, me.ability, false) || !offensive(new) {
         return None;

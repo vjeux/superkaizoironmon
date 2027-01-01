@@ -670,6 +670,99 @@ pub(super) fn gym_probe(t: &Tables, n: u64, budget: usize, offset: u64, mode: &s
     }
     Ok(())
 }
+pub(super) fn lesson(t: &Tables, n: u64, budget: usize, offset: u64) -> Result<()> {
+    if !(192..=12288).contains(&budget) || offset.checked_add(n).is_none() {
+        return Err("bad lesson dimensions".into());
+    }
+    let workers = thread::available_parallelism()
+        .map_or(1, |v| v.get())
+        .min(48) as u64;
+    let mut totals = [Score::default(); 8];
+    let start = std::time::Instant::now();
+    thread::scope(|scope| {
+        let jobs = (0..workers)
+            .map(|idx| {
+                scope.spawn(move || {
+                    let mut group = [Score::default(); 8];
+                    for i in (idx..n).step_by(workers as usize) {
+                        let key = offset + i;
+                        let mut g = Dice(key);
+                        let mut s = g.draw(&t.species);
+                        while !s.eligible() {
+                            s = g.draw(&t.species);
+                        }
+                        let lvl = 7 + g.get(3);
+                        let mut p = Lead::new(&mut g, t, s, lvl);
+                        p.smart_bench = true;
+                        p.smart_plan = true;
+                        p.setup = true;
+                        let rage = &t.public[81];
+                        assert_eq!(rage.id, 82);
+                        for m in &mut p.moves {
+                            while m.id == 82 {
+                                *m = g.draw(&t.moves).clone();
+                            }
+                        }
+                        let offer = p.moves[0].clone();
+                        for (band, new) in [rage, &offer].into_iter().enumerate() {
+                            if band == 1 {
+                                p.moves[0] = rage.clone();
+                            }
+                            p.center();
+                            let old = player::learn(p.actor, &p.moves, new, &t.chart);
+                            let candidate = player::fixed_lesson(p.actor, &p.moves, new, &t.chart);
+                            for shift in 0..=1 {
+                                let eval = |slot: Option<usize>| {
+                                    let mut lead = p.clone();
+                                    if let Some(j) = slot {
+                                        lead.moves[j] = new.clone();
+                                        lead.center();
+                                    }
+                                    lead.shift = shift != 0;
+                                    forest(lead, t, key ^ 0x93feb3, budget, true)
+                                };
+                                let baseline = eval(old);
+                                let test = if old == candidate {
+                                    baseline
+                                } else {
+                                    eval(candidate)
+                                };
+                                let at = band * 4 + shift * 2;
+                                group[at].add(baseline, baseline);
+                                group[at + 1].add(test, baseline);
+                            }
+                        }
+                    }
+                    group
+                })
+            })
+            .collect::<Vec<_>>();
+        for job in jobs {
+            for (a, b) in totals.iter_mut().zip(job.join().unwrap()) {
+                a.merge(b);
+            }
+        }
+    });
+    for (i, x) in totals.into_iter().enumerate() {
+        assert_eq!(u64::from(x.total), n);
+        println!(
+            "mode={} shift={} new={} first={} through={} left={} gains={} losses={}",
+            ["offer", "retain"][i / 4],
+            i / 2 % 2,
+            i % 2,
+            x.first,
+            x.wins,
+            x.med,
+            x.better,
+            x.worse
+        );
+    }
+    println!(
+        "n={n} budget={budget} offset={offset} elapsed={:?}",
+        start.elapsed()
+    );
+    Ok(())
+}
 pub(super) fn evaluate(tab: &Tables, n: u64, budget: usize, offset: u64) -> Result<()> {
     if !(96..=16384).contains(&budget) {
         return Err("invalid policy budget".into());
