@@ -1,5 +1,7 @@
 # Between-round reviews
 
+**Scope:** the following serial protocol describes games 1–258. From 259, [independent parallel games](waves/README.md) use the same information, verification and per-action review restrictions, with a precommitted partition instead of waiting for each previous result.
+
 Starting at game 36 the assistant is **not** the per-game reviewer. Rust plays and reviews one fresh game at a time while the model and executable stay fixed, up to 480 games per round (originally 120). This borrows the between-round feedback pattern from [Weng's Go experiment](https://trinkle23897.github.io/beating-neural-nets/), not its self-play, evaluation opponents or sample size guarantees. There is no search over cartridge seeds. The next seed is not drawn until the previous game is finished, checked, reviewed and filed. There is exactly one live game. Each proposed rule change is evaluated separately, not tried on a lost cartridge.
 
 ## Run

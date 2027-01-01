@@ -1,0 +1,100 @@
+#1 frame 9807
+Bedroom PC withdrawn; bag IDs [33]
+battle lab wins=0 map=4003 | CHARMANDER L5 HP 18/18 MINUS effective [hp,atk,def,spe,spa,spd]=[18, 15, 9, 7, 13, 11] status=00
+vs SHIFTRY L8 bar 48/48 public types=[12, 17] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2150 transitions=12853 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=819,clear=314,ko=1990 2:n=768,value=407,clear=81,ko=687 3:n=2304,value=1238,clear=386,ko=1918 4:n=768,value=-255,clear=43,ko=725
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10713
+level-up: LEAF BLADE power=70 acc=100 type=12 prio=0 contact
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact
+2: KARATE CHOP power=50 acc=100 type=1 prio=0 contact
+3: BLIZZARD power=120 acc=70 type=15 prio=0
+4: SHOCK WAVE power=60 acc=0 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 26704
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild WARTORTLE L5: flee or spend medicine; HP 11/23 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 36488
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CHARMANDER L8 MINUS [23, 20, 12, 9, 18, 14] ["AERIAL ACE", "KARATE CHOP", "BLIZZARD", "LEAF BLADE"] strength=10368
+Checkpoint: crossing-v1 estimated scout minus keep value -0.001005; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 23/23 status 00 bag [33, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 39139
+battle trainer wins=1 map=1000 | CHARMANDER L8 HP 23/23 MINUS effective [hp,atk,def,spe,spa,spd]=[23, 20, 12, 9, 18, 14] status=00
+vs LILEEP L9 bar 48/48 public types=[5, 12] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=3 tied=4 slower=41. Not observed enemy speed.
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1979 transitions=26987 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10749,clear=1145,ko=391 2:n=4608,value=11278,clear=3572,ko=1036 3:n=4608,value=11592,clear=3664,ko=944 4:n=1536,value=10518,clear=1123,ko=413
+Alternative: move2
+commit	5	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 39642
+battle trainer wins=1 map=1000 | CHARMANDER L8 HP 14/23 MINUS effective [hp,atk,def,spe,spa,spd]=[23, 20, 12, 2, 18, 14] status=40
+vs LILEEP L9 bar 10/48 public types=[5, 12] BST=355
+Exposure: since previous prompt HP 23 -> 14, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+4: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=712 transitions=23391 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=12840,clear=2027,ko=229 2:n=4320,value=13287,clear=3999,ko=321 3:n=864,value=12913,clear=782,ko=82 4:n=864,value=12762,clear=772,ko=92 5:n=4320,value=13317,clear=3926,ko=394
+Alternative: move2
+commit	6	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40315
+battle trainer wins=1 map=1000 | CHARMANDER L8 HP 14/23 MINUS effective [hp,atk,def,spe,spa,spd]=[23, 20, 12, 2, 18, 14] status=40
+vs LILEEP L9 bar 10/48 public types=[5, 12] BST=355
+Exposure: since previous prompt HP 14 -> 14, opposing bar 10 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+4: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=260 transitions=16935 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=7910,clear=904,ko=632 2:n=4608,value=9406,clear=3167,ko=1441 3:n=1536,value=8040,clear=919,ko=617 4:n=4608,value=8000,clear=2742,ko=1866
+Alternative: move4
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40550
+battle trainer wins=1 map=1000 | CHARMANDER L8 HP 4/23 MINUS effective [hp,atk,def,spe,spa,spd]=[23, 20, 12, 2, 18, 14] status=40
+vs LILEEP L9 bar 10/48 public types=[5, 12] BST=355
+Exposure: since previous prompt HP 14 -> 4, opposing bar 10 -> 10. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+4: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=22 transitions=12421 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-792,clear=22,ko=1514 2:n=4608,value=-736,clear=84,ko=4524 3:n=4608,value=-802,clear=63,ko=4545 4:n=1536,value=-802,clear=21,ko=1515
+Alternative: move3
+commit	8	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40664 wins=1 status=t47,45: lead fainted

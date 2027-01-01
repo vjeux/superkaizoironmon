@@ -1,0 +1,109 @@
+#1 frame 9859
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | EXEGGCUTE L5 HP 18/18 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[18, 15, 7, 9, 15, 6] status=00
+vs STEELIX L8 bar 48/48 public types=[8, 4] BST=510
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: POUND power=40 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1232 transitions=10826 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=-619,clear=88,ko=2984 4:n=3072,value=-3,clear=229,ko=2842
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10405
+battle lab wins=0 map=4003 | EXEGGCUTE L5 HP 18/18 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[18, 15, 7, 9, 15, 6] status=00
+vs EXEGGCUTE L8 bar 33/48 public types=[12, 14] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=3 slower=40. Not observed enemy speed.
+1: POUND power=40 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2442 transitions=15383 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=985,clear=458,ko=2614 4:n=3072,value=805,clear=417,ko=2655
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10758
+battle lab wins=0 map=4003 | EXEGGCUTE L5 HP 18/18 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[18, 15, 7, 9, 15, 6] status=00
+vs EXEGGCUTE L8 bar 1/48 public types=[12, 14] BST=325
+Exposure: since previous prompt HP 18 -> 18, opposing bar 33 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=3 slower=40. Not observed enemy speed.
+1: POUND power=40 acc=100 type=0 prio=0 contact PP 34 physical ability-adjusted acc=100
+2: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=27 transitions=6695 predictor=pressure reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=8548,clear=2181,ko=891 4:n=3072,value=7458,clear=1933,ko=1139
+Alternative: move4
+commit	3	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 11588
+level-up: AURORA BEAM power=65 acc=100 type=15 prio=0
+1: POUND power=40 acc=100 type=0 prio=0 contact
+2: ENCORE power=0 acc=100 type=0 prio=0
+3: CHARGE power=0 acc=100 type=13 prio=0
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 27627
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild LEDIAN L3: flee or spend medicine; HP 6/22 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	5	item0	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 38622
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: EXEGGCUTE L7 SWIFT SWIM [22, 19, 8, 12, 19, 7] ["POUND", "AURORA BEAM", "CHARGE", "DYNAMICPUNCH"] strength=5712
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 22/22 status 00 bag []
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 39535
+Forest: TANGELA L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 435, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 40950
+Forest: VENUSAUR L8; commit on capture, without checking its stats | map 1000 level 7 HP 16/22 status 00 bag []
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 525, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 40950
+wild capture: 4 throws in budget, HP 16/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 42147
+wild capture: 3 throws in budget, HP 1/22; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	10	flee	Break off a catch when another observed hit would knock out the lead.
+#11 frame 42297
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 1/22 status 00 bag []
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 50991
+battle trainer wins=1 map=1000 | EXEGGCUTE L7 HP 15/22 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[22, 19, 8, 3, 19, 7] status=40
+vs NOSEPASS L9 bar 48/48 public types=[5, 5] BST=375
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POUND power=40 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=5224 transitions=28678 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=1283,clear=307,ko=1722 2:n=5136,value=1372,clear=796,ko=4265 4:n=5136,value=2172,clear=1068,ko=3995
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=51136 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,182 @@
+#1 frame 9756
+Bedroom PC withdrawn; bag IDs [24]
+battle lab wins=0 map=4003 | VENUSAUR L5 HP 26/26 POISON POINT effective [hp,atk,def,spe,spa,spd]=[26, 25, 9, 13, 10, 13] status=00
+vs SILCOON L8 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=4 slower=4. Not observed enemy speed.
+1: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+2: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3
+Tree: nodes=193 transitions=12897 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=11318,clear=5651,ko=493
+Alternative: forced
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10269
+battle lab wins=0 map=4003 | VENUSAUR L5 HP 17/26 POISON POINT effective [hp,atk,def,spe,spa,spd]=[26, 25, 9, 13, 10, 13] status=00
+vs SILCOON L8 bar 9/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 26 -> 17, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=4 slower=4. Not observed enemy speed.
+1: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+2: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3
+Tree: nodes=1 transitions=6144 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=12450,clear=6144,ko=0
+Alternative: forced
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10921
+level-up: MEAN LOOK power=0 acc=100 type=0 prio=0
+1: SPORE power=0 acc=100 type=12 prio=0
+2: MOONLIGHT power=0 acc=0 type=0 prio=0
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact
+4: SPIT UP power=100 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36193
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: VENUSAUR L7 POISON POINT [32, 33, 10, 16, 13, 16] ["SPORE", "MOONLIGHT", "POISON FANG", "SPIT UP"] strength=19360
+Checkpoint: crossing-v1 estimated scout minus keep value -0.028005; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 32/32 status 00 bag [24, 208, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38003
+wild MARSHTOMP L8: flee or spend medicine; HP 22/32 status=00
+item2: id=13 heal=20
+item3: id=26 heal=50
+legal: flee item2 item3
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 38291
+wild MARSHTOMP L8: flee or spend medicine; HP 17/32 status=00
+item2: id=13 heal=20
+item3: id=26 heal=50
+legal: flee item2 item3
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 39615
+battle trainer wins=1 map=1000 | VENUSAUR L7 HP 17/32 POISON POINT effective [hp,atk,def,spe,spa,spd]=[32, 33, 10, 16, 13, 16] status=00
+vs LOUDRED L9 bar 48/48 public types=[0, 0] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=2 slower=22. Not observed enemy speed.
+1: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+2: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+item2: bag id=13 heal=20
+item3: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move3 item2 item3
+Tree: nodes=1780 transitions=34860 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 3:n=6144,value=7098,clear=3392,ko=2752 5:n=6144,value=7520,clear=3507,ko=2637
+Alternative: move3
+commit	7	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40226
+battle trainer wins=1 map=1000 | VENUSAUR L7 HP 32/32 POISON POINT effective [hp,atk,def,spe,spa,spd]=[32, 33, 10, 16, 13, 16] status=00
+vs LOUDRED L9 bar 48/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 17 -> 32, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=2 slower=22. Not observed enemy speed.
+1: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+2: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move3
+Tree: nodes=591 transitions=33457 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=12288,value=13071,clear=11002,ko=1286
+Alternative: forced
+commit	8	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 40503
+battle trainer wins=1 map=1000 | VENUSAUR L7 HP 32/32 POISON POINT effective [hp,atk,def,spe,spa,spd]=[32, 33, 10, 4, 13, 16] status=40
+vs LOUDRED L9 bar 36/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 32 -> 32, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+2: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move3
+Tree: nodes=5763 transitions=46939 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=12288,value=9152,clear=8066,ko=4195
+Alternative: forced
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 40723
+battle trainer wins=1 map=1000 | VENUSAUR L7 HP 24/32 POISON POINT effective [hp,atk,def,spe,spa,spd]=[32, 33, 10, 4, 13, 16] status=40
+vs LOUDRED L9 bar 36/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 32 -> 24, opposing bar 36 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+2: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move3 item2
+Tree: nodes=9800 transitions=52499 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 3:n=6144,value=8332,clear=3926,ko=2191 5:n=6144,value=5973,clear=2963,ko=3161
+Alternative: item2
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 41139
+battle trainer wins=1 map=1000 | VENUSAUR L7 HP 24/32 POISON POINT effective [hp,atk,def,spe,spa,spd]=[32, 33, 10, 4, 13, 16] status=40
+vs LOUDRED L9 bar 23/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 24 -> 24, opposing bar 36 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+2: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 13 physical ability-adjusted acc=100
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move3 item2
+Tree: nodes=543 transitions=30176 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 3:n=6144,value=13041,clear=5731,ko=413 5:n=6144,value=12870,clear=5643,ko=501
+Alternative: item2
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 42695
+battle trainer wins=1 map=1000 | VENUSAUR L9 HP 19/39 POISON POINT effective [hp,atk,def,spe,spa,spd]=[39, 41, 12, 5, 15, 19] status=40
+vs CATERPIE L9 bar 46/48 public types=[6, 6] BST=195
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+2: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 12 physical ability-adjusted acc=100
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 item2
+Tree: nodes=1361 transitions=29358 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 3:n=6144,value=13189,clear=5900,ko=244 5:n=6144,value=13737,clear=5941,ko=202
+Alternative: move3
+commit	12	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 43665
+battle trainer wins=1 map=1000 | VENUSAUR L9 HP 21/39 POISON POINT effective [hp,atk,def,spe,spa,spd]=[39, 41, 12, 5, 15, 19] status=40
+vs CATERPIE L9 bar 44/48 public types=[6, 6] BST=195
+Exposure: since previous prompt HP 19 -> 21, opposing bar 46 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+2: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 12 physical ability-adjusted acc=100
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3
+Tree: nodes=196 transitions=20356 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=12288,value=10741,clear=9802,ko=2486
+Alternative: forced
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 44275
+battle trainer wins=1 map=1000 | VENUSAUR L9 HP 4/39 POISON POINT effective [hp,atk,def,spe,spa,spd]=[39, 41, 12, 5, 15, 19] status=40
+vs CATERPIE L9 bar 42/48 public types=[6, 6] BST=195
+Exposure: since previous prompt HP 21 -> 4, opposing bar 44 -> 42. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+2: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 12 physical ability-adjusted acc=100
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3
+Tree: nodes=20 transitions=13680 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=12288,value=1128,clear=1865,ko=10423
+Alternative: forced
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=44385 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,105 @@
+#1 frame 9799
+Bedroom PC withdrawn; bag IDs [194]
+battle lab wins=0 map=4003 | LICKITUNG L5 HP 21/21 GUTS effective [hp,atk,def,spe,spa,spd]=[21, 13, 7, 12, 15, 11] status=00
+vs TENTACOOL L8 bar 48/48 public types=[11, 3] BST=335
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2762 transitions=15299 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=1899,clear=502,ko=1802 2:n=768,value=1842,clear=164,ko=604 3:n=2304,value=3012,clear=693,ko=1611 4:n=768,value=867,clear=108,ko=660
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10302
+battle lab wins=0 map=4003 | LICKITUNG L5 HP 21/21 GUTS effective [hp,atk,def,spe,spa,spd]=[21, 13, 7, 12, 15, 11] status=00
+vs TENTACOOL L8 bar 13/48 public types=[11, 3] BST=335
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 24 special ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=477 transitions=10044 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=9416,clear=1791,ko=513 2:n=768,value=9247,clear=587,ko=181 3:n=2304,value=11283,clear=2106,ko=198 4:n=768,value=7609,clear=494,ko=274
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10990
+level-up: SUPER FANG power=1 acc=90 type=0 prio=0 contact
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0
+2: UPROAR power=50 acc=100 type=0 prio=0
+3: CONFUSION power=50 acc=100 type=14 prio=0
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36104
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LICKITUNG L7 GUTS [25, 16, 9, 15, 19, 14] ["ROCK SLIDE", "UPROAR", "CONFUSION", "DOUBLE KICK"] strength=10125
+Checkpoint: crossing-v1 estimated scout minus keep value +0.030092; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 25/25 status 00 bag [194, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37226
+Forest: JOLTEON L8; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [194, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 525, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37226
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38183
+wild capture: 3 throws in budget, HP 2/25; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 23 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 0 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	7	flee	Break off a catch when another observed hit would knock out the lead.
+#8 frame 38183
+wild JOLTEON L8: flee or spend medicine; HP 2/25 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	8	item1	Treat urgent damage or status in battle before attempting another escape.
+#9 frame 39221
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 17/25 status 00 bag [194]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 47587
+battle trainer wins=1 map=1000 | LICKITUNG L7 HP 25/25 GUTS effective [hp,atk,def,spe,spa,spd]=[25, 16, 9, 15, 19, 14] status=00
+vs SKIPLOOM L9 bar 48/48 public types=[12, 2] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4606 transitions=36014 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10667,clear=3385,ko=1223 2:n=4608,value=9323,clear=3022,ko=1586 3:n=1536,value=9137,clear=988,ko=548 4:n=1536,value=8506,clear=929,ko=607
+Alternative: move2
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 48088
+battle trainer wins=1 map=1000 | LICKITUNG L7 HP 9/25 GUTS effective [hp,atk,def,spe,spa,spd]=[25, 16, 9, 15, 19, 14] status=00
+vs SKIPLOOM L9 bar 48/48 public types=[12, 2] BST=340
+Exposure: since previous prompt HP 25 -> 9, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+2: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=69 transitions=12650 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-987,clear=4,ko=4604 2:n=4608,value=-1000,clear=0,ko=4608 3:n=1536,value=-1000,clear=0,ko=1536 4:n=1536,value=-1000,clear=0,ko=1536
+Alternative: move2
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=48209 wins=1 status=t47,45: lead fainted

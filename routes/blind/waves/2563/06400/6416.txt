@@ -1,0 +1,64 @@
+#1 frame 9829
+Bedroom PC withdrawn; bag IDs [210]
+battle lab wins=0 map=4003 | FARFETCH'D L5 HP 20/20 LEVITATE effective [hp,atk,def,spe,spa,spd]=[20, 18, 8, 11, 12, 7] status=00
+vs PSYDUCK L8 bar 48/48 public types=[11, 11] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=7 slower=30. Not observed enemy speed.
+1: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+2: STUN SPORE power=0 acc=75 type=12 prio=0 PP 30 status ability-adjusted acc=75
+3: TRANSFORM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1767 transitions=14705 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=691,clear=392,ko=2680 4:n=3072,value=739,clear=401,ko=2671
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10362
+battle lab wins=0 map=4003 | FARFETCH'D L5 HP 1/20 LEVITATE effective [hp,atk,def,spe,spa,spd]=[20, 18, 8, 11, 12, 7] status=00
+vs PSYDUCK L8 bar 13/48 public types=[11, 11] BST=320
+Exposure: since previous prompt HP 20 -> 1, opposing bar 48 -> 13. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=7 slower=30. Not observed enemy speed.
+1: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+2: STUN SPORE power=0 acc=75 type=12 prio=0 PP 30 status ability-adjusted acc=75
+3: TRANSFORM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: SLUDGE power=65 acc=100 type=3 prio=0 PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2 transitions=6189 predictor=pressure reply-window-loss=Some(19) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=5477,clear=2959,ko=3185
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10816
+level-up: MOONLIGHT power=0 acc=0 type=0 prio=0
+1: DISABLE power=0 acc=55 type=0 prio=0
+2: STUN SPORE power=0 acc=75 type=12 prio=0
+3: TRANSFORM power=0 acc=0 type=0 prio=0
+4: SLUDGE power=65 acc=100 type=3 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36029
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: FARFETCH'D L7 LEVITATE [24, 24, 10, 14, 15, 8] ["DISABLE", "STUN SPORE", "TRANSFORM", "SLUDGE"] strength=4704
+Checkpoint: crossing-v1 estimated scout minus keep value +0.038794; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 24/24 status 00 bag [210, 67, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 36943
+Forest: ARBOK L8; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [210, 67, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 8, public BST 438, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37712
+Forest: HYPNO L5; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [210, 67, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 483, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38485
+Forest: ARBOK L9; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [210, 67, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 9, public BST 438, encounter 3. Compare potential to capture exposure without seeing stats.
+ended: frames=38706 wins=1 status=lead fainted in field or wild encounter

@@ -1,5 +1,7 @@
 # Super Kaizo IronMON — a seeded, controller-only TAS
 
+**Current challenge: [blind play with no RNG manipulation](routes/blind/waves/README.md).** The earlier [three-badge Snorlax](routes/blind/snorlax-surge.txt) is still the blind record. See [Jolteon in Misty's gym](routes/blind/waves/2563/03800/3883.txt) for a recent reviewed attempt. Neither is a win. The seeded movie below is a separate timing-manipulated demonstration, not evidence of a blind clear.
+
 **Seed 26281796: from power-on to the Hall of Fame in 882,221 controller frames** (about 4 h 6 min 11 s at GBA speed). Lapras wins the first four badges. One Safari Ball catches a level 41 Crawdaunt, which takes over and defeats the Champion at level 73 with **30/139 HP and one Crunch PP left**. The other party member on the final screen is Seviper, the field-only HM helper.
 
 [Controller tape](routes/26281796.route) · [Strategy and timing experiments](STRATEGY.md) · [Event log](routes/26281796.tsv) · [Turn by turn](routes/26281796.turns.tsv) · [Reproduce](#reproduce)

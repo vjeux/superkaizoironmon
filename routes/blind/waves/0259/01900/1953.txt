@@ -1,0 +1,198 @@
+#1 frame 9879
+Bedroom PC withdrawn; bag IDs [211]
+battle lab wins=0 map=4003 | KECLEON L5 HP 26/26 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[26, 8, 15, 13, 7, 14] status=00
+vs EXEGGUTOR L8 bar 48/48 public types=[12, 14] BST=520
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=3 slower=35. Not observed enemy speed.
+1: TOXIC power=0 acc=85 type=3 prio=0 PP 10 status ability-adjusted acc=85
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1607 transitions=15949 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=5202,clear=357,ko=411 2:n=2304,value=5694,clear=1155,ko=1149 3:n=768,value=4166,clear=298,ko=470 4:n=2304,value=6705,clear=1328,ko=976
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10724
+battle lab wins=0 map=4003 | KECLEON L5 HP 26/26 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[26, 8, 15, 13, 7, 14] status=00
+vs EXEGGUTOR L8 bar 12/48 public types=[12, 14] BST=520
+Exposure: since previous prompt HP 26 -> 26, opposing bar 48 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=3 slower=35. Not observed enemy speed.
+1: TOXIC power=0 acc=85 type=3 prio=0 PP 10 status ability-adjusted acc=85
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=229 transitions=10702 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=10172,clear=881,ko=175 3:n=2592,value=10421,clear=2210,ko=382 4:n=2592,value=11929,clear=2494,ko=98
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11484
+level-up: TRICK power=0 acc=100 type=14 prio=0
+1: TOXIC power=0 acc=85 type=3 prio=0
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact
+4: TWINEEDLE power=25 acc=100 type=6 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37223
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: KECLEON L9 WATER ABSORB [39, 11, 24, 20, 9, 21] ["TOXIC", "SWORDS DANCE", "JUMP KICK", "TWINEEDLE"] strength=17220
+Checkpoint: crossing-v1 estimated scout minus keep value +0.020866; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 39/39 status 00 bag [211, 104, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38121
+Forest: YANMA L5; commit on capture, without checking its stats | map 1000 level 9 HP 39/39 status 00 bag [211, 104, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 390, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38868
+Forest: CLEFABLE L8; commit on capture, without checking its stats | map 1000 level 9 HP 39/39 status 00 bag [211, 104, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 473, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38868
+wild capture: 4 throws in budget, HP 39/39; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39723
+wild capture: 3 throws in budget, HP 39/39; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40404
+wild capture: 2 throws in budget, HP 34/39; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 5 HP loss repeats: failed throw or failed escape -> 29 HP; heal 20 then take a hit -> 34 HP; heal then two hits -> 29 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 41027
+wild capture: 1 throws in budget, HP 29/39; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 5 HP loss repeats: failed throw or failed escape -> 24 HP; heal 20 then take a hit -> 34 HP; heal then two hits -> 29 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 41710
+wild CLEFABLE L8: flee or spend medicine; HP 24/39 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 41859
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 9 HP 24/39 status 00 bag [211, 104, 13]
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 50235
+battle trainer wins=1 map=1000 | KECLEON L9 HP 39/39 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[39, 11, 24, 20, 9, 21] status=00
+vs DRATINI L9 bar 48/48 public types=[16, 16] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: TOXIC power=0 acc=85 type=3 prio=0 PP 10 status ability-adjusted acc=85
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=9845 transitions=58795 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14231,clear=4524,ko=58 2:n=4608,value=15016,clear=4580,ko=24 3:n=1536,value=13883,clear=1478,ko=35 4:n=1536,value=13926,clear=1484,ko=34
+Alternative: move1
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 50910
+battle trainer wins=1 map=1000 | KECLEON L9 HP 37/39 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[39, 22, 24, 20, 9, 21] status=00
+vs DRATINI L9 bar 45/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 39 -> 37, opposing bar 48 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: TOXIC power=0 acc=85 type=3 prio=0 PP 10 status ability-adjusted acc=85
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 29 status ability-adjusted acc=100
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [2, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=2686 transitions=40388 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14548,clear=1531,ko=5 2:n=4608,value=15081,clear=4591,ko=17 3:n=4608,value=14643,clear=4594,ko=14 4:n=1536,value=14610,clear=1532,ko=4
+Alternative: move3
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 51655
+battle trainer wins=1 map=1000 | KECLEON L9 HP 26/39 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[39, 33, 24, 5, 9, 21] status=40
+vs DRATINI L9 bar 42/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 37 -> 26, opposing bar 45 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: TOXIC power=0 acc=85 type=3 prio=0 PP 10 status ability-adjusted acc=85
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 28 status ability-adjusted acc=100
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [4, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=7799 transitions=46524 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=13209,clear=826,ko=35 2:n=4320,value=13616,clear=4142,ko=164 3:n=2256,value=13420,clear=2177,ko=71 4:n=864,value=13366,clear=834,ko=28 5:n=4320,value=13704,clear=4203,ko=103
+Alternative: move2
+commit	15	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 52658
+battle trainer wins=1 map=1000 | KECLEON L9 HP 29/39 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[39, 33, 24, 5, 9, 21] status=40
+vs DRATINI L9 bar 39/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 26 -> 29, opposing bar 42 -> 39. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: TOXIC power=0 acc=85 type=3 prio=0 PP 10 status ability-adjusted acc=85
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 28 status ability-adjusted acc=100
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [4, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4208 transitions=38691 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13387,clear=1468,ko=64 2:n=4608,value=13791,clear=4419,ko=182 3:n=4608,value=13669,clear=4466,ko=136 4:n=1536,value=13601,clear=1485,ko=49
+Alternative: move3
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 53202
+battle trainer wins=1 map=1000 | KECLEON L9 HP 27/39 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[39, 33, 24, 5, 9, 21] status=40
+vs DRATINI L9 bar 36/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 29 -> 27, opposing bar 39 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: TOXIC power=0 acc=85 type=3 prio=0 PP 10 status ability-adjusted acc=85
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 28 status ability-adjusted acc=100
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [4, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4085 transitions=36736 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13178,clear=1454,ko=80 2:n=4608,value=13503,clear=4361,ko=242 3:n=4608,value=13532,clear=4449,ko=156 4:n=1536,value=13393,clear=1472,ko=63
+Alternative: move2
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 53789
+battle trainer wins=1 map=1000 | KECLEON L9 HP 25/39 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[39, 33, 24, 5, 9, 21] status=40
+vs DRATINI L9 bar 10/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 27 -> 25, opposing bar 36 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: TOXIC power=0 acc=85 type=3 prio=0 PP 10 status ability-adjusted acc=85
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 28 status ability-adjusted acc=100
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 24 physical ability-adjusted acc=95
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [4, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=418 transitions=19589 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13487,clear=1496,ko=40 2:n=1536,value=13671,clear=1479,ko=57 3:n=4608,value=13893,clear=4559,ko=49 4:n=4608,value=13915,clear=4563,ko=45
+Alternative: move3
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 55141
+battle trainer wins=1 map=1000 | KECLEON L10 HP 19/43 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[43, 36, 26, 5, 10, 23] status=40
+vs WARTORTLE L9 bar 45/48 public types=[11, 11] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: TOXIC power=0 acc=85 type=3 prio=0 PP 10 status ability-adjusted acc=85
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 28 status ability-adjusted acc=100
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 24 physical ability-adjusted acc=95
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [4, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6191 transitions=40751 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10424,clear=1214,ko=312 2:n=1536,value=10339,clear=1207,ko=323 3:n=4608,value=11295,clear=3903,ko=675 4:n=4608,value=10830,clear=3763,ko=820
+Alternative: move4
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=55271 wins=1 status=t47,45: lead fainted
