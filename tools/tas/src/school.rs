@@ -369,6 +369,9 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> 
     ) {
         return route::opening(&tab, n, tree_budget, offset, mode);
     }
+    if matches!(mode, "pp-smart" | "pp-shift") {
+        return route::pp::run(&tab, n, tree_budget, offset, mode == "pp-shift");
+    }
     if mode == "rage-lesson" {
         return route::lesson(&tab, n, tree_budget, offset);
     }

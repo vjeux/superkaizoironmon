@@ -10,6 +10,7 @@ use crate::{
 use std::thread;
 pub(super) mod continuation;
 pub(super) mod head_to_head;
+pub(super) mod pp;
 pub(super) mod reflex;
 
 // Frozen attack policy from Git blob 73abea66a60e06ab4bb32dc4c1ec1bb497a1c968.
@@ -40,6 +41,8 @@ struct Lead {
     spend_probe: bool,
     snorlax: bool,
     share_hits: bool,
+    gauntlet: bool,
+    price_pp: bool,
 }
 impl Lead {
     fn new(g: &mut Dice, t: &Tables, s: &Species, level: u32) -> Self {
@@ -63,6 +66,8 @@ impl Lead {
             spend_probe: false,
             snorlax: false,
             share_hits: false,
+            gauntlet: false,
+            price_pp: false,
         }
     }
     fn grow(&mut self, n: u32) {
@@ -123,7 +128,7 @@ impl Lead {
                 disabled: 0,
                 last_forbidden: 0,
                 lab: levels == [8],
-                long_window: levels == GYM,
+                long_window: levels == GYM || self.gauntlet,
             };
             for turn in 0..16 {
                 let previous_seen = seen;
@@ -180,6 +185,7 @@ impl Lead {
                 let ctx = Context {
                     stages,
                     share_hits: self.share_hits,
+                    pp_reserve: self.price_pp,
                     smart: self.smart_plan,
                     can_setup: self.setup && levels != GYM,
                     reserves: (levels.len() - 1 - j) as u8,

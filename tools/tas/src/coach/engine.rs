@@ -623,6 +623,7 @@ impl Intel {
         let ctx = Context {
             last_physical: self.strongest_physical,
             priority_hit: self.tells.priority,
+            pp_reserve: false, // offline comparison until both opponent policies are evaluated
             share_hits: true,
             repeat_accuracy: self
                 .tells

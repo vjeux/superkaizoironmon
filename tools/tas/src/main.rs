@@ -204,7 +204,7 @@ fn run() -> Result<()> {
             | "crossing-check" | "pewter-smart" | "pewter-shift" | "pewter-value"
             | "carry-smart" | "carry-shift" | "spend-smart" | "spend-shift"
             | "scout-recovery" | "snorlax-smart" | "snorlax-shift" | "rage-lesson"
-            | "shared-smart" | "shared-shift"),
+            | "shared-smart" | "shared-shift" | "pp-smart" | "pp-shift"),
             stock,
             count,
             budget,

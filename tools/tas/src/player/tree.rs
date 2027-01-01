@@ -14,6 +14,7 @@ pub(crate) use delayed::{Clock, Delayed};
 mod gym;
 mod hiding;
 mod opponent;
+mod reserve;
 pub(crate) mod smart;
 use super::setup;
 use opponent::Attack;
@@ -61,6 +62,7 @@ pub struct Context {
     pub delayed: Option<Delayed>,
     /// Use a prior clean bar delta to constrain hypothetical same-class bulk.
     pub share_hits: bool,
+    pub pp_reserve: bool,
     pub repeat_id: Option<usize>,
     /// Public move and observed direct HP loss, never an opposing stat.
     pub priority_hit: Option<(usize, u32)>,
@@ -834,6 +836,7 @@ struct Tree<'a> {
     ctx: Context,
     worlds: Vec<World>,
     prior: [i32; N],
+    pp_prices: [i32; 4],
     nodes: Vec<Node>,
     links: HashMap<(u32, u8, u64), u32>,
     steps: usize,
@@ -1416,7 +1419,12 @@ impl Tree<'_> {
                 }
                 gain.clamp(-600, 850) * i32::from(self.ctx.reserves.min(2))
             };
-            hp as i32 + pressure * (pp as i32 * 28 - taxes) + carry
+            let spent = if self.ctx.pp_reserve {
+                reserve::spent(self.pp_prices, self.v.pp, p.pp)
+            } else {
+                0
+            };
+            hp as i32 + pressure * (pp as i32 * 28 - taxes) + carry - spent
         };
         if p.enemy == 0 {
             let immediate = 12500 + reserve - 50 * i32::from(p.elapsed);
@@ -1640,6 +1648,11 @@ pub fn search_with(
         ctx,
         worlds,
         prior,
+        pp_prices: if ctx.pp_reserve && v.long_window && !v.lab {
+            reserve::prices(v, chart)
+        } else {
+            [0; 4]
+        },
         nodes: vec![Node::default()],
         links: HashMap::new(),
         steps: 0,
