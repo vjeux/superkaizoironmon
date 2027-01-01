@@ -7,6 +7,12 @@ Starting with game 259 the experiment runs many **different games concurrently**
 
 All 6,912 games have a matching pair of independent power-on replays, including prefixes stopped by a guard, and a review of every commitment (58,101 total). The ordered indexes flag all 105 cases requiring attention, including 83 holds. A hold is not a death and is not permission to reroll. A technical hold can only be continued with a verified exact prefix, not by changing an earlier command. A flagged review can also be a genuine loss following a manual decision or a menu rejection. Neither of these waves reached the required Safari replacement or the League. More playing volume alone is not proof that the new strategy is stronger.
 
+## Wave 7,171: through Misty, then a loss to Surge
+
+[Games 7,171–13,314](7171/README.md) added 6,144 verified draws and 50,237 decision reviews. Fifteen earned the Boulder Badge. Of those, three continued beyond the Cerulean gym's two-badge check: [9,927](7171/09900/9927.txt), [10,224](7171/10200/10224.txt) and [11,013](7171/11000/11013.txt). A zero-action `no-starter` row is neither a loss nor a retry: game 8,810 showed Mew, Kyogre and Zapdos in the declared order and none could be selected. Its review file is empty by design.
+
+Blissey in [9,927](7171/09900/9927.route) was the original starter. It finished the ship rival and all three Vermilion gym trainers, reaching the leader with 37/130 HP and 48 trainer wins. In the first exchange Slash took 23 of Golem's 48 bar columns, then Air Cutter took 34 HP. With 3 HP, no offered medicine and no priority, the planner valued another Slash ahead of Bite. Slash went first but didn't finish; Air Cutter ended the run. [Decision review](7171/09900/9927.tsv). The tie in trainer wins with Snorlax does **not** mean three badges: Snorlax won Surge and Blissey didn't. We need to measure what medicine and damage coverage survive the entire locked gym, not just how many trainers a runner beats entering it.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

@@ -1,0 +1,7 @@
+# Blind wave 7171
+
+6144 draws in precommitted order. Manifest SHA-256 `79250df0b5632519fcca5080bb43e8ef90b78e0e95391fead5703f1716e333d6`. 50237 reviewed decisions, 100 flagged runs. Every included tape or prefix was replayed independently from power-on by both cores; the last column is their matching terminal fingerprint. A hold is **not** a death or a replacement draw. Its tape is an immutable prefix for investigation. Pending holds: [7199, 7325, 7347, 7455, 7582, 7630, 7785, 7875, 7950, 8003, 8077, 8089, 8194, 8214, 8217, 8225, 8278, 8390, 8396, 8584, 8586, 8704, 8708, 8788, 8800, 8806, 8848, 8883, 8909, 8912, 9045, 9249, 9336, 9371, 9446, 9447, 9663, 9738, 9755, 9757, 9899, 9978, 10108, 10137, 10266, 10330, 10395, 10462, 10544, 10552, 10747, 10917, 11122, 11166, 11201, 11222, 11244, 11254, 11390, 11412, 11530, 11682, 11856, 11951, 11955, 12124, 12214, 12404, 12535, 12633, 12771, 12849, 13034, 13069, 13080, 13243, 13304].
+
+Boulder Badge observed (game, trainer wins at stop): [(7792, 10), (7885, 28), (8431, 19), (9924, 26), (9927, 48), (10224, 41), (10425, 21), (10651, 9), (10943, 20), (11013, 34), (11757, 20), (12018, 26), (12413, 10), (12687, 29), (13109, 21)].
+
+[Ordered index](index.tsv). Files are grouped by hundreds: game N has a controller `.route`, a public decision `.txt`, and a per-commit `.tsv` review in its zero-padded hundred directory. For example, [7171](07100/7171.txt). The older individual ledger ends at game 258. No ROMs or saves are included.

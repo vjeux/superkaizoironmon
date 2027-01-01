@@ -1,0 +1,83 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [34]
+battle lab wins=0 map=4003 | PINSIR L5 HP 20/20 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[20, 19, 7, 19, 16, 7] status=00
+vs RATTATA L8 bar 48/48 public types=[0, 0] BST=253
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+2: DREAM EATER power=100 acc=100 type=14 prio=0 PP 15 special ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1174 transitions=13178 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=4869,clear=1138,ko=1454 3:n=2592,value=3662,clear=905,ko=1687 4:n=1056,value=3061,clear=321,ko=735
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10275
+battle lab wins=0 map=4003 | PINSIR L5 HP 2/20 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[20, 19, 7, 19, 16, 7] status=00
+vs RATTATA L8 bar 19/48 public types=[0, 0] BST=253
+Exposure: since previous prompt HP 20 -> 2, opposing bar 48 -> 19. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 9 physical ability-adjusted acc=95
+2: DREAM EATER power=100 acc=100 type=14 prio=0 PP 15 special ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=15 transitions=6413 predictor=pressure reply-window-loss=Some(18) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=5448,clear=1243,ko=1349 3:n=1056,value=500,clear=118,ko=938 4:n=2592,value=10519,clear=2220,ko=372
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36338
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PINSIR L6 OBLIVIOUS [23, 22, 8, 22, 18, 7] ["CRUSH CLAW", "DREAM EATER", "GIGA DRAIN", "HYDRO CANNON"] strength=8778
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 23/23 status 00 bag [34, 39, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37291
+Forest: WEEPINBELL L5; commit on capture, without checking its stats | map 1000 level 6 HP 23/23 status 00 bag [34, 39, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 5, public BST 390, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38063
+Forest: RELICANTH L6; commit on capture, without checking its stats | map 1000 level 6 HP 23/23 status 00 bag [34, 39, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 485, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38856
+Forest: CLOYSTER L8; commit on capture, without checking its stats | map 1000 level 6 HP 23/23 status 00 bag [34, 39, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 525, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 38856
+wild capture: 4 throws in budget, HP 23/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39693
+wild capture: 3 throws in budget, HP 13/23; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 10 HP loss repeats: failed throw or failed escape -> 3 HP; heal 20 then take a hit -> 13 HP; heal then two hits -> 3 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40382
+wild capture: 2 throws in budget, HP 5/23; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 10 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 13 HP; heal then two hits -> 3 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	9	item2	Survive another observed hit before risking a throw.
+#10 frame 41080
+wild capture: 2 throws in budget, HP 12/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 41795
+wild capture: 1 throws in budget, HP 12/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=42472 wins=1 status=lead fainted during capture

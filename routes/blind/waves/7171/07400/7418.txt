@@ -1,0 +1,53 @@
+#1 frame 9783
+Bedroom PC withdrawn; bag IDs [198]
+battle lab wins=0 map=4003 | POLIWHIRL L5 HP 18/18 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[18, 14, 13, 8, 13, 12] status=00
+vs LILEEP L8 bar 48/48 public types=[5, 12] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: MEDITATE power=0 acc=0 type=14 prio=0 PP 40 status ability-adjusted acc=100
+3: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2116 transitions=14495 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=4363,clear=923,ko=1381 2:n=768,value=2459,clear=199,ko=569 3:n=768,value=2346,clear=193,ko=575 4:n=2304,value=2834,clear=662,ko=1642
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10696
+level-up: AEROBLAST power=100 acc=95 type=2 prio=0
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact
+2: MEDITATE power=0 acc=0 type=14 prio=0
+3: AGILITY power=0 acc=0 type=14 prio=0
+4: WATER PULSE power=60 acc=100 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 27975
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SEAKING L5: flee or spend medicine; HP 2/21 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	3	item2	Treat urgent damage or status in battle before attempting another escape.
+#4 frame 30919
+wild capture: 5 throws in budget, HP 5/21; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	4	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#5 frame 41772
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+Checkpoint: keep the legal runner; the Route 1 helper is not a candidate.
+battle trainer wins=1 map=1000 | POLIWHIRL L7 HP 12/21 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[21, 18, 17, 9, 16, 15] status=00
+vs BLAZIKEN L9 bar 48/48 public types=[10, 1] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=2 slower=45. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+3: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2560 transitions=26373 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=3592,clear=479,ko=1057 2:n=4608,value=4832,clear=1821,ko=2787 3:n=1536,value=3782,clear=485,ko=1051 4:n=4608,value=4654,clear=1762,ko=2846
+Alternative: move4
+commit	5	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=41909 wins=1 status=t47,45: lead fainted

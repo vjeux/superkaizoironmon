@@ -1,0 +1,695 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [180]
+battle lab wins=0 map=4003 | HOPPIP L5 HP 19/19 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[19, 9, 10, 13, 6, 9] status=00
+vs SWINUB L8 bar 48/48 public types=[15, 4] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=8 slower=11. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2267 transitions=15979 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=1071,clear=403,ko=2189 3:n=2592,value=3537,clear=880,ko=1712 4:n=1056,value=714,clear=136,ko=920
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10346
+battle lab wins=0 map=4003 | HOPPIP L5 HP 12/19 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[19, 9, 10, 13, 6, 9] status=00
+vs SWINUB L8 bar 16/48 public types=[15, 4] BST=250
+Exposure: since previous prompt HP 19 -> 12, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=8 slower=11. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 4 special ability-adjusted acc=100
+4: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=103 transitions=10627 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=7964,clear=1734,ko=858 3:n=2592,value=11918,clear=2493,ko=99 4:n=1056,value=6533,clear=594,ko=462
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26299
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild HOUNDOOM L5: flee or spend medicine; HP 20/22 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27170
+wild HOUNDOOM L5: flee or spend medicine; HP 20/22 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 36666
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HOPPIP L7 SOUNDPROOF [22, 11, 12, 16, 7, 11] ["ODOR SLEUTH", "BLIZZARD", "ERUPTION", "COVET"] strength=6688
+Checkpoint: crossing-v1 estimated scout minus keep value +0.060704; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 22/22 status 00 bag [180, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 37578
+Forest: JOLTEON L8; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [180, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 525, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 37578
+wild capture: 4 throws in budget, HP 22/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 38355
+wild capture: 3 throws in budget, HP 12/22; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 10 HP loss repeats: failed throw or failed escape -> 2 HP; heal 20 then take a hit -> 12 HP; heal then two hits -> 2 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39134
+wild capture: 2 throws in budget, HP 10/22; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 10 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 12 HP; heal then two hits -> 2 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	9	item1	Survive another observed hit before risking a throw.
+#10 frame 39819
+wild capture: 2 throws in budget, HP 12/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 40678
+wild capture: 1 throws in budget, HP 10/22; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 53477
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | JOLTEON L8 HP 28/28 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[28, 16, 30, 20, 14, 19] status=00
+vs WALREIN L9 bar 48/48 public types=[15, 11] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=1 slower=24. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=12926 transitions=54399 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11042,clear=3542,ko=1061 2:n=1536,value=10036,clear=1093,ko=437 3:n=4608,value=10974,clear=3531,ko=1072 4:n=1536,value=10885,clear=1170,ko=366
+Alternative: move3
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53874
+battle trainer wins=1 map=1000 | JOLTEON L8 HP 28/28 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[28, 16, 30, 20, 14, 19] status=00
+vs WALREIN L9 bar 25/48 public types=[15, 11] BST=530
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=1 slower=24. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1452 transitions=34394 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12737,clear=4001,ko=607 2:n=1536,value=11709,clear=1243,ko=293 3:n=4608,value=12742,clear=4008,ko=600 4:n=1536,value=12625,clear=1320,ko=216
+Alternative: move1
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54118
+battle trainer wins=1 map=1000 | JOLTEON L8 HP 24/28 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[28, 16, 30, 20, 14, 19] status=00
+vs WALREIN L9 bar 18/48 public types=[15, 11] BST=530
+Exposure: since previous prompt HP 28 -> 24, opposing bar 25 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=1 slower=24. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=570 transitions=27024 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13059,clear=4118,ko=490 2:n=1536,value=11771,clear=1259,ko=277 3:n=1536,value=12380,clear=1314,ko=222 4:n=4608,value=12833,clear=4060,ko=548
+Alternative: move4
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54621
+battle trainer wins=1 map=1000 | JOLTEON L8 HP 20/28 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[28, 16, 30, 20, 14, 19] status=00
+vs WALREIN L9 bar 6/48 public types=[15, 11] BST=530
+Exposure: since previous prompt HP 24 -> 20, opposing bar 18 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=1 slower=24. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 23 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=56 transitions=14452 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14037,clear=4455,ko=153 2:n=1536,value=12109,clear=1306,ko=230 3:n=1536,value=13877,clear=1472,ko=64 4:n=4608,value=14164,clear=4491,ko=117
+Alternative: move1
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55894
+battle trainer wins=1 map=1000 | JOLTEON L10 HP 21/33 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[33, 19, 37, 25, 16, 23] status=00
+vs PIDGEY L9 bar 48/48 public types=[0, 2] BST=251
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 23 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 14 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1685 transitions=39638 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=14005,clear=5058,ko=78 2:n=2064,value=13892,clear=2018,ko=46 3:n=5136,value=14354,clear=5124,ko=12
+Alternative: move1
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 56228
+battle trainer wins=1 map=1000 | JOLTEON L10 HP 21/33 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[33, 19, 37, 25, 16, 23] status=00
+vs PIDGEY L9 bar 29/48 public types=[0, 2] BST=251
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 23 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 14 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=386 transitions=33404 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=14225,clear=5105,ko=31 2:n=2064,value=14221,clear=2053,ko=11 3:n=5136,value=14430,clear=5132,ko=4
+Alternative: move1
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 56698
+battle trainer wins=1 map=1000 | JOLTEON L10 HP 21/33 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[33, 19, 37, 12, 16, 23] status=00
+vs PIDGEY L9 bar 9/48 public types=[0, 2] BST=251
+Exposure: since previous prompt HP 21 -> 21, opposing bar 29 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=5 slower=24. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 23 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 14 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=85 transitions=19966 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=14371,clear=5112,ko=24 2:n=2064,value=14328,clear=2053,ko=11 3:n=5136,value=14574,clear=5132,ko=4
+Alternative: move1
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 57564
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 24/36 status 00 bag [180, 96]
+legal: press center
+Alternative: press
+commit	19	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#20 frame 65538
+battle trainer wins=2 map=1000 | JOLTEON L11 HP 36/36 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[36, 21, 40, 27, 18, 25] status=00
+vs HOOTHOOT L11 bar 48/48 public types=[0, 2] BST=262
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=2765 transitions=44895 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14908,clear=5102,ko=34 2:n=2064,value=14852,clear=2046,ko=18 3:n=5136,value=15148,clear=5127,ko=9
+Alternative: move1
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 65812
+battle trainer wins=2 map=1000 | JOLTEON L11 HP 29/36 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[36, 21, 40, 27, 18, 25] status=00
+vs HOOTHOOT L11 bar 14/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 36 -> 29, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=132 transitions=21759 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14683,clear=5131,ko=5 2:n=2064,value=14668,clear=2063,ko=1 3:n=5136,value=15055,clear=5136,ko=0
+Alternative: move1
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 66518
+battle trainer wins=2 map=1000 | JOLTEON L11 HP 29/36 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[36, 21, 40, 27, 18, 25] status=00
+vs VIGOROTH L11 bar 48/48 public types=[0, 0] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=12557 transitions=61902 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=12042,clear=4328,ko=682 2:n=2064,value=11291,clear=1627,ko=340 3:n=5136,value=12546,clear=4476,ko=541
+Alternative: move1
+commit	22	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 66889
+battle trainer wins=2 map=1000 | JOLTEON L11 HP 29/36 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[36, 21, 40, 27, 18, 25] status=00
+vs VIGOROTH L11 bar 32/48 public types=[0, 0] BST=440
+Exposure: since previous prompt HP 29 -> 29, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=790 transitions=34610 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=12953,clear=4593,ko=543 2:n=2064,value=12947,clear=1845,ko=219 3:n=5136,value=13752,clear=4820,ko=316
+Alternative: move1
+commit	23	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 67251
+battle trainer wins=2 map=1000 | JOLTEON L11 HP 23/36 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[36, 21, 40, 27, 18, 25] status=00
+vs VIGOROTH L11 bar 13/48 public types=[0, 0] BST=440
+Exposure: since previous prompt HP 29 -> 23, opposing bar 32 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 11 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=124 transitions=20993 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=13482,clear=4871,ko=265 2:n=2064,value=13345,clear=1943,ko=121 3:n=5136,value=14330,clear=5086,ko=50
+Alternative: move1
+commit	24	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 68304
+battle trainer wins=2 map=1000 | JOLTEON L12 HP 18/38 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[38, 22, 44, 29, 19, 27] status=00
+vs EEVEE L11 bar 48/48 public types=[0, 0] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3247 transitions=47442 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=12246,clear=4583,ko=551 2:n=2064,value=11703,clear=1769,ko=282 3:n=5136,value=13027,clear=4835,ko=294
+Alternative: move1
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 68675
+battle trainer wins=2 map=1000 | JOLTEON L12 HP 18/38 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[38, 22, 44, 29, 19, 27] status=00
+vs EEVEE L11 bar 23/48 public types=[0, 0] BST=325
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=98 transitions=20595 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=13851,clear=5056,ko=80 2:n=2064,value=13831,clear=2029,ko=35 3:n=5136,value=14258,clear=5136,ko=0
+Alternative: move1
+commit	26	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 69407
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 13 HP 20/40 status 00 bag [180, 96]
+legal: press center
+Alternative: press
+commit	27	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#28 frame 78872
+battle trainer wins=3 map=1000 | JOLTEON L13 HP 40/40 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[40, 24, 46, 31, 20, 29] status=00
+vs WEEDLE L11 bar 48/48 public types=[6, 3] BST=195
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=609 transitions=30714 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15014,clear=1536,ko=0 2:n=1536,value=15023,clear=1536,ko=0 3:n=4608,value=15279,clear=4608,ko=0 4:n=4608,value=15123,clear=4608,ko=0
+Alternative: move4
+commit	28	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 79292
+battle trainer wins=3 map=1000 | JOLTEON L13 HP 40/40 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[40, 24, 46, 31, 20, 29] status=00
+vs WEEDLE L11 bar 20/48 public types=[6, 3] BST=195
+Exposure: since previous prompt HP 40 -> 40, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=58 transitions=17634 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15228,clear=1536,ko=0 2:n=1536,value=15229,clear=1536,ko=0 3:n=4608,value=15510,clear=4608,ko=0 4:n=4608,value=15401,clear=4608,ko=0
+Alternative: move4
+commit	29	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 79805
+battle trainer wins=3 map=1000 | JOLTEON L13 HP 40/40 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[40, 24, 46, 31, 20, 29] status=00
+vs ESPEON L12 bar 48/48 public types=[14, 14] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=1 slower=14. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5723 transitions=50377 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11523,clear=1268,ko=268 2:n=1536,value=11321,clear=1251,ko=285 3:n=4608,value=12861,clear=4180,ko=428 4:n=4608,value=12661,clear=4127,ko=481
+Alternative: move4
+commit	30	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 80161
+battle trainer wins=3 map=1000 | JOLTEON L13 HP 40/40 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[40, 24, 46, 31, 20, 29] status=00
+vs ESPEON L12 bar 34/48 public types=[14, 14] BST=525
+Exposure: since previous prompt HP 40 -> 40, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=1 slower=14. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1349 transitions=37759 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13807,clear=1471,ko=65 2:n=1536,value=13632,clear=1460,ko=76 3:n=4608,value=14676,clear=4570,ko=38 4:n=4608,value=14568,clear=4579,ko=29
+Alternative: move4
+commit	31	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 80384
+battle trainer wins=3 map=1000 | JOLTEON L13 HP 40/40 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[40, 24, 46, 31, 20, 29] status=00
+vs ESPEON L12 bar 19/48 public types=[14, 14] BST=525
+Exposure: since previous prompt HP 40 -> 40, opposing bar 34 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=1 slower=14. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 11 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=289 transitions=25699 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14860,clear=1531,ko=5 2:n=1536,value=14729,clear=1527,ko=9 3:n=4608,value=15147,clear=4603,ko=5 4:n=4608,value=15091,clear=4604,ko=4
+Alternative: move4
+commit	32	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 80860
+battle trainer wins=3 map=1000 | JOLTEON L13 HP 8/40 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[40, 24, 46, 31, 20, 29] status=00
+vs ESPEON L12 bar 3/48 public types=[14, 14] BST=525
+Exposure: since previous prompt HP 40 -> 8, opposing bar 19 -> 3. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=1 slower=14. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7 transitions=12431 predictor=pressure reply-window-loss=Some(32) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12857,clear=1458,ko=78 2:n=1536,value=11840,clear=1352,ko=184 3:n=4608,value=13602,clear=4608,ko=0 4:n=4608,value=13602,clear=4608,ko=0
+Alternative: move3
+commit	33	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 81814
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 13/45 status 00 bag [180, 96, 183]
+legal: press center
+Alternative: press
+commit	34	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#35 frame 93144
+battle trainer wins=4 map=1000 | JOLTEON L15 HP 45/45 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[45, 27, 52, 36, 22, 33] status=00
+vs BEEDRILL L11 bar 48/48 public types=[6, 3] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=2380 transitions=37932 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14748,clear=1531,ko=5 2:n=1536,value=14767,clear=1532,ko=4 3:n=4608,value=15106,clear=4607,ko=1 4:n=4608,value=14998,clear=4607,ko=1
+Alternative: move4
+commit	35	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 93484
+battle trainer wins=4 map=1000 | JOLTEON L15 HP 38/45 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[45, 27, 52, 36, 22, 33] status=00
+vs BEEDRILL L11 bar 15/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 45 -> 38, opposing bar 48 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=629 transitions=22107 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14397,clear=1511,ko=25 2:n=1536,value=14397,clear=1511,ko=25 3:n=4608,value=14765,clear=4571,ko=37 4:n=4608,value=14744,clear=4569,ko=39
+Alternative: move4
+commit	36	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 93814
+battle trainer wins=4 map=1000 | JOLTEON L15 HP 28/45 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[45, 27, 52, 36, 22, 33] status=00
+vs BEEDRILL L11 bar 15/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 38 -> 28, opposing bar 15 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=574 transitions=21615 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13042,clear=1431,ko=105 2:n=1536,value=13043,clear=1431,ko=105 3:n=4608,value=13813,clear=4443,ko=165 4:n=4608,value=13779,clear=4437,ko=171
+Alternative: move4
+commit	37	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 94405
+battle trainer wins=4 map=1000 | JOLTEON L15 HP 28/45 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[45, 27, 52, 36, 22, 33] status=00
+vs LOUDRED L11 bar 48/48 public types=[0, 0] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2016 transitions=36730 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13948,clear=5086,ko=50 2:n=2064,value=13479,clear=1994,ko=70 3:n=5136,value=14202,clear=5118,ko=18
+Alternative: move1
+commit	38	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 94640
+battle trainer wins=4 map=1000 | JOLTEON L15 HP 28/45 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[45, 27, 52, 36, 22, 33] status=00
+vs LOUDRED L11 bar 14/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=96 transitions=18067 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14428,clear=5133,ko=3 2:n=2064,value=14208,clear=2059,ko=5 3:n=5136,value=14615,clear=5136,ko=0
+Alternative: move1
+commit	39	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 95105
+level-up: SELFDESTRUCT power=200 acc=100 type=0 prio=0
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0
+2: BEAT UP power=10 acc=100 type=17 prio=0
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	40	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#41 frame 95442
+battle trainer wins=4 map=1000 | JOLTEON L16 HP 31/48 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[48, 28, 56, 37, 24, 34] status=00
+vs DELCATTY L11 bar 48/48 public types=[0, 0] BST=380
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 11 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2157 transitions=36828 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14062,clear=5094,ko=42 2:n=2064,value=13725,clear=2018,ko=46 3:n=5136,value=14284,clear=5124,ko=12
+Alternative: move1
+commit	41	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 95707
+battle trainer wins=4 map=1000 | JOLTEON L16 HP 31/48 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[48, 28, 56, 37, 24, 34] status=00
+vs DELCATTY L11 bar 28/48 public types=[0, 0] BST=380
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=271 transitions=27648 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14366,clear=5135,ko=1 2:n=2064,value=14113,clear=2053,ko=11 3:n=5136,value=14415,clear=5135,ko=1
+Alternative: move1
+commit	42	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 95971
+battle trainer wins=4 map=1000 | JOLTEON L16 HP 31/48 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[48, 28, 56, 37, 24, 34] status=00
+vs DELCATTY L11 bar 10/48 public types=[0, 0] BST=380
+Exposure: since previous prompt HP 31 -> 31, opposing bar 28 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=60 transitions=15850 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14626,clear=5136,ko=0 2:n=2064,value=14346,clear=2064,ko=0 3:n=5136,value=14672,clear=5136,ko=0
+Alternative: move1
+commit	43	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 96485
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 31/48 status 00 bag [180, 96, 183]
+legal: press center
+Alternative: press
+commit	44	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#45 frame 110659
+battle trainer wins=5 map=1000 | JOLTEON L16 HP 48/48 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[48, 28, 56, 37, 24, 34] status=00
+vs WHISMUR L14 bar 48/48 public types=[0, 0] BST=240
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1190 transitions=34402 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15049,clear=5135,ko=1 2:n=2064,value=14905,clear=2062,ko=2 3:n=5136,value=15200,clear=5136,ko=0
+Alternative: move1
+commit	45	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#46 frame 110914
+battle trainer wins=5 map=1000 | JOLTEON L16 HP 45/48 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[48, 28, 56, 37, 24, 34] status=00
+vs WHISMUR L14 bar 25/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 48 -> 45, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=82 transitions=24101 predictor=pressure reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15201,clear=5136,ko=0 2:n=2064,value=15153,clear=2064,ko=0 3:n=5136,value=15266,clear=5136,ko=0
+Alternative: move1
+commit	46	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 111332
+battle trainer wins=5 map=1000 | JOLTEON L16 HP 45/48 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[48, 28, 56, 37, 24, 34] status=00
+vs WHISMUR L14 bar 2/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 45 -> 45, opposing bar 25 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4 transitions=12438 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=15363,clear=2064,ko=0 2:n=5136,value=15372,clear=5136,ko=0 3:n=5136,value=15372,clear=5136,ko=0
+Alternative: move2
+commit	47	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#48 frame 120778
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 17 HP 50/50 status 00 bag [180, 96, 183, 206]
+legal: rival skip
+Alternative: skip
+commit	48	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#49 frame 123103
+battle trainer wins=6 map=3041 | JOLTEON L17 HP 50/50 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[50, 29, 59, 40, 25, 36] status=00
+vs WOBBUFFET L14 bar 48/48 public types=[14, 14] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=1960 transitions=40746 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14561,clear=1528,ko=8 2:n=1536,value=14503,clear=1529,ko=7 3:n=4608,value=14841,clear=4602,ko=6 4:n=4608,value=14791,clear=4603,ko=5
+Alternative: move4
+commit	49	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#50 frame 123525
+battle trainer wins=6 map=3041 | JOLTEON L17 HP 39/50 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[50, 29, 59, 40, 16, 36] status=00
+vs WOBBUFFET L14 bar 29/48 public types=[14, 14] BST=405
+Exposure: since previous prompt HP 50 -> 39, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=458 transitions=29282 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14207,clear=1536,ko=0 2:n=1536,value=14083,clear=1533,ko=3 3:n=4608,value=14566,clear=4606,ko=2 4:n=4608,value=14440,clear=4607,ko=1
+Alternative: move4
+commit	50	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#51 frame 123938
+battle trainer wins=6 map=3041 | JOLTEON L17 HP 39/50 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[50, 29, 59, 40, 16, 36] status=00
+vs WOBBUFFET L14 bar 10/48 public types=[14, 14] BST=405
+Exposure: since previous prompt HP 39 -> 39, opposing bar 29 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=47 transitions=15182 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14595,clear=1536,ko=0 2:n=1536,value=14516,clear=1536,ko=0 3:n=4608,value=14994,clear=4608,ko=0 4:n=4608,value=14994,clear=4608,ko=0
+Alternative: move3
+commit	51	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#52 frame 124652
+battle trainer wins=6 map=3041 | JOLTEON L18 HP 42/53 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[53, 31, 62, 42, 17, 38] status=00
+vs SWINUB L14 bar 48/48 public types=[15, 4] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 14 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=751 transitions=29183 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14723,clear=4608,ko=0 2:n=1536,value=14515,clear=1535,ko=1 3:n=4608,value=14790,clear=4608,ko=0 4:n=1536,value=14688,clear=1536,ko=0
+Alternative: move1
+commit	52	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#53 frame 124879
+battle trainer wins=6 map=3041 | JOLTEON L18 HP 42/53 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[53, 31, 62, 42, 17, 38] status=00
+vs SWINUB L14 bar 24/48 public types=[15, 4] BST=250
+Exposure: since previous prompt HP 42 -> 42, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 14 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=85 transitions=18178 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14905,clear=4608,ko=0 2:n=1536,value=14736,clear=1536,ko=0 3:n=4608,value=14993,clear=4608,ko=0 4:n=1536,value=14840,clear=1536,ko=0
+Alternative: move1
+commit	53	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#54 frame 141310
+battle trainer wins=7 map=6002 | JOLTEON L18 HP 53/53 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[53, 31, 62, 42, 26, 38] status=00
+vs POLIWHIRL L15 bar 48/48 public types=[11, 11] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=2979 transitions=35811 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15542,clear=4594,ko=14 2:n=1536,value=15062,clear=1514,ko=22 3:n=4608,value=15635,clear=4600,ko=8 4:n=1536,value=15478,clear=1531,ko=5
+Alternative: move1
+commit	54	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#55 frame 141714
+battle trainer wins=7 map=6002 | JOLTEON L18 HP 40/53 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[53, 31, 62, 42, 26, 38] status=08
+vs POLIWHIRL L15 bar 38/48 public types=[11, 11] BST=385
+Exposure: since previous prompt HP 53 -> 40, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=850 transitions=31986 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14608,clear=4532,ko=76 2:n=1536,value=13091,clear=1415,ko=121 3:n=1536,value=14104,clear=1490,ko=46 4:n=4608,value=14532,clear=4552,ko=56
+Alternative: move4
+commit	55	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#56 frame 142219
+battle trainer wins=7 map=6002 | JOLTEON L18 HP 34/53 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[53, 31, 62, 42, 26, 38] status=08
+vs POLIWHIRL L15 bar 3/48 public types=[11, 11] BST=385
+Exposure: since previous prompt HP 40 -> 34, opposing bar 38 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=17 transitions=13468 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15303,clear=1536,ko=0 2:n=1536,value=14873,clear=1532,ko=4 3:n=4608,value=15333,clear=4608,ko=0 4:n=4608,value=15333,clear=4608,ko=0
+Alternative: move3
+commit	56	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#57 frame 142791
+battle trainer wins=7 map=6002 | JOLTEON L18 HP 28/53 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[53, 31, 62, 42, 26, 38] status=08
+vs WINGULL L17 bar 48/48 public types=[11, 2] BST=270
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 14 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=1065 transitions=33736 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=8734,clear=991,ko=545 2:n=1536,value=5885,clear=707,ko=829 3:n=4608,value=11752,clear=3852,ko=756 4:n=4608,value=11293,clear=3752,ko=856
+Alternative: move4
+commit	57	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#58 frame 143094
+battle trainer wins=7 map=6002 | JOLTEON L18 HP 22/53 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[53, 31, 62, 42, 26, 38] status=08
+vs WINGULL L17 bar 33/48 public types=[11, 2] BST=270
+Exposure: since previous prompt HP 28 -> 22, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 14 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=212 transitions=27607 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9491,clear=1065,ko=471 2:n=1536,value=6204,clear=740,ko=796 3:n=4608,value=12150,clear=3981,ko=627 4:n=4608,value=13292,clear=4322,ko=286
+Alternative: move3
+commit	58	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#59 frame 143424
+battle trainer wins=7 map=6002 | JOLTEON L18 HP 11/53 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[53, 31, 62, 42, 26, 38] status=08
+vs WINGULL L17 bar 16/48 public types=[11, 2] BST=270
+Exposure: since previous prompt HP 22 -> 11, opposing bar 33 -> 16. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 13 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=9 transitions=15138 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=7295,clear=842,ko=694 2:n=1536,value=3750,clear=489,ko=1047 3:n=4608,value=9139,clear=3093,ko=1515 4:n=4608,value=13724,clear=4445,ko=163
+Alternative: move3
+commit	59	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#60 frame 145034
+battle trainer wins=8 map=6002 | JOLTEON L19 HP 12/55 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[55, 32, 66, 45, 27, 40] status=08
+vs ODDISH L18 bar 48/48 public types=[12, 3] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+4: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 12 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=27 transitions=17709 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-980,clear=2,ko=1534 2:n=1536,value=-990,clear=1,ko=1535 3:n=4608,value=194,clear=366,ko=4242 4:n=4608,value=-664,clear=103,ko=4505
+Alternative: move4
+commit	60	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=145358 wins=8 status=done: lead fainted
