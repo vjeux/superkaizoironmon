@@ -194,6 +194,16 @@ Tauros used Spore. Snore knocked it out, flinched Delcatty twice, then finished 
 
 [Lapras 254,897](249859/254800/254897.txt) was still healthy after seven Route 3 trainers. The walker failed to turn toward the next target. It is recorded as a hold, not a loss. Its tape and both independent replay records were already copied off the original worker before that machine disappeared. That is different from the later missing partition, for which no verified prefixes are available.
 
+### A verified continuation, not another draw
+
+[Continuation 254,897](249859/continued-254897/254897.txt) · [inputs](249859/continued-254897/254897.route) · [review](249859/continued-254897/254897.tsv) · [prefix and endpoint](249859/continued-254897/index.tsv). The [public map](https://github.com/pret/pokefirered/blob/master/data/maps/Route3/map.json#L44-L55) shows that this trainer wanders one tile vertically. After the seven confirmed wins, follow the visible sprite and settle any encounter that interrupts a turn. Do not consult the trainer ID or future direction.
+
+The original machine was gone. Reconstructing the exact cartridge from its sealed row gave SHA-256 `9332d3609bfe42d296b4ee0c86d7b5e32d5363d2ea03397da48140df0c59f786`. **Before** continuing, a passive replay on both engines reproduced the saved check files byte-for-byte (`21a147654e71dfdb644dd48930bb147cd8f057c514ffd8cbdb72ba82e2a5ba98`). [The continuation](../../../tools/tas/src/blind/lapras.rs) required the same checks, entry point and prefix, including the failed turn. The first 149,451 frames (LE16 mask SHA-256 `281e7c63fdafa552dfa7fb0dedd653d96f926620539b5df6b2a84c01924c7229`) and 80 commitments were unchanged.
+
+Lapras beat the eighth Route 3 trainer, got past Misty and made it to the third regular trainer in Vermilion Gym. At 49/86 HP with no offered medicine, it picked Shadow Ball over Signal Beam. Huntail survived and used Volt Tackle. The extended tape ends at frame 327,087, with 47 wins and 206 reviewed decisions. Both engines matched again. The original hold remains in its original wave; the additional 31 wins do not create another game or change the pre-trial comparison.
+
+[Pre-trial design check](../FOREST-DESIGN.md): the proposed Forest change would touch only 4.43% of all starts in the preceding 12 waves. Even a half percentage point benefit among those runners would translate to only about eight extra badges in a 36,864-draw arm. That is a sizing example, not a measured gain.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.
