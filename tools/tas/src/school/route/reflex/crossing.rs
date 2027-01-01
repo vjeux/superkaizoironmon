@@ -75,7 +75,7 @@ fn reply(
     let idle = g.get(100);
     let roll = g.get(256);
     let accuracy = g.get(100);
-    let d = if (!harsh && idle < 25) || accuracy >= player::accuracy(m, 0) {
+    let d = if m.power == 0 || (!harsh && idle < 25) || accuracy >= player::accuracy(m, 0) {
         0
     } else {
         resolve(wild, m, player.actor, wild.stats[0], &t.chart, roll)
@@ -83,6 +83,7 @@ fn reply(
     player.hp = player.hp.saturating_sub(d);
     d
 }
+pub(in crate::school) mod badge;
 pub(in crate::school) mod recovery;
 fn area<'a>(t: &'a Tables, g: &mut Dice) -> Vec<&'a Species> {
     let mut area = Vec::with_capacity(5);
@@ -94,7 +95,19 @@ fn area<'a>(t: &'a Tables, g: &mut Dice) -> Vec<&'a Species> {
     }
     area
 }
-fn travel(t: &Tables, mut p: Lead, key: u64, harsh: bool, linked: bool) -> Option<Lead> {
+fn travel(t: &Tables, p: Lead, key: u64, harsh: bool, linked: bool) -> Option<Lead> {
+    travel_model(t, p, key, harsh, linked, false)
+}
+// In the matched model the scout and the starter get the same utility-move
+// distribution. The set met in the wild is the set obtained on the catch.
+fn travel_model(
+    t: &Tables,
+    mut p: Lead,
+    key: u64,
+    harsh: bool,
+    linked: bool,
+    matched: bool,
+) -> Option<Lead> {
     let mut g = Dice(key ^ 0xd1709);
     let area = area(t, &mut g);
     let mut gap = 0;
@@ -117,7 +130,11 @@ fn travel(t: &Tables, mut p: Lead, key: u64, harsh: bool, linked: bool) -> Optio
         let mut encounter = Dice((key ^ 0xcd15) + step);
         let wild = spread(&mut encounter, s, level);
         let mut mv = Dice(key ^ ((group as u64 + 1) * 0x159342));
-        let moves = std::array::from_fn(|_| mv.draw(&t.moves));
+        let loadout = matched.then(|| make(t, s, level, &mut mv, p.shift));
+        let moves = match &loadout {
+            Some(q) => q.moves.each_ref(),
+            None => std::array::from_fn(|_| mv.draw(&t.moves)),
+        };
         let seek = level >= 8 && level <= p.actor.level + 4 && bst(s) >= 470;
         let max = p.actor.stats[0];
         let mut last = 0;

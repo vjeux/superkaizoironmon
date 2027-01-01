@@ -388,6 +388,19 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> 
             mode.starts_with("shared-"),
         );
     }
+    if matches!(
+        mode,
+        "badge-smart" | "badge-shift" | "badge-equal-smart" | "badge-equal-shift"
+    ) {
+        return route::reflex::crossing::badge::run(
+            &tab,
+            n,
+            tree_budget,
+            offset,
+            mode.ends_with("-shift"),
+            mode.starts_with("badge-equal-"),
+        );
+    }
     if mode == "scout-recovery" {
         return route::reflex::crossing::recovery::run(&tab, n, tree_budget, offset);
     }

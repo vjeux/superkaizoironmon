@@ -3,7 +3,7 @@
 //! a simulated route differs. No reward for dying en route to a free heal.
 use super::*;
 
-fn detour(t: &Tables, p: &Lead, key: u64, harsh: bool, encounters: u64) -> Option<Lead> {
+pub(super) fn detour(t: &Tables, p: &Lead, key: u64, harsh: bool, encounters: u64) -> Option<Lead> {
     let mut q = p.clone();
     let slots = area(t, &mut Dice(key ^ 0xd1709));
     for leg in 0..2 {
