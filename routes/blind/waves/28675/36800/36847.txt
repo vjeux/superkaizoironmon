@@ -1,0 +1,222 @@
+#1 frame 9793
+Bedroom PC withdrawn; bag IDs [219]
+battle lab wins=0 map=4003 | NUZLEAF L5 HP 21/21 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[21, 13, 12, 9, 12, 7] status=00
+vs ODDISH L8 bar 48/48 public types=[12, 3] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=3 slower=40. Not observed enemy speed.
+1: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+2: PSYBEAM power=65 acc=100 type=14 prio=0 PP 20 special ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=2036 transitions=15340 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=3911,clear=954,ko=1638 3:n=1056,value=2290,clear=261,ko=795 4:n=2592,value=2710,clear=722,ko=1870
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10295
+battle lab wins=0 map=4003 | NUZLEAF L5 HP 1/21 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[21, 13, 12, 9, 12, 7] status=00
+vs ODDISH L8 bar 22/48 public types=[12, 3] BST=320
+Exposure: since previous prompt HP 21 -> 1, opposing bar 48 -> 22. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=3 slower=40. Not observed enemy speed.
+1: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+2: PSYBEAM power=65 acc=100 type=14 prio=0 PP 19 special ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=12 transitions=6428 predictor=pressure reply-window-loss=Some(20) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=-309,clear=133,ko=2459 3:n=2592,value=-103,clear=173,ko=2419 4:n=1056,value=-631,clear=29,ko=1027
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10959
+level-up: BEAT UP power=10 acc=100 type=17 prio=0
+1: SNORE power=40 acc=100 type=0 prio=0
+2: PSYBEAM power=65 acc=100 type=14 prio=0
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+4: SLASH power=70 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 38714
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: NUZLEAF L7 CLEAR BODY [25, 17, 15, 11, 15, 8] ["BEAT UP", "PSYBEAM", "EXTREMESPEED", "SLASH"] strength=5984
+Checkpoint: crossing-v1 estimated scout minus keep value +0.033020; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 25/25 status 00 bag [219, 212, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 39601
+Forest: SPEAROW L6; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [219, 212, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 262, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 40375
+Forest: EXPLOUD L8; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [219, 212, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 480, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 40375
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 41152
+wild capture: 3 throws in budget, HP 14/25; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 11 HP loss repeats: failed throw or failed escape -> 3 HP; heal 20 then take a hit -> 14 HP; heal then two hits -> 3 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 53934
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | EXPLOUD L8 HP 23/23 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[23, 30, 23, 24, 11, 11] status=00
+vs EKANS L9 bar 48/48 public types=[3, 3] BST=288
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: LICK power=20 acc=100 type=7 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+4: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=6297 transitions=43196 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11652,clear=1682,ko=382 2:n=5136,value=11900,clear=4255,ko=881 3:n=5136,value=13089,clear=4629,ko=507
+Alternative: move2
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 54433
+battle trainer wins=1 map=1000 | EXPLOUD L8 HP 23/23 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[23, 30, 23, 24, 11, 11] status=00
+vs EKANS L9 bar 48/48 public types=[3, 3] BST=288
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: LICK power=20 acc=100 type=7 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 34 physical ability-adjusted acc=95
+4: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=5801 transitions=44150 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12822,clear=1819,ko=245 2:n=5136,value=13028,clear=4584,ko=552 3:n=5136,value=13876,clear=4842,ko=294
+Alternative: move2
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 55323
+battle trainer wins=1 map=1000 | EXPLOUD L9 HP 25/25 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[25, 34, 26, 27, 12, 12] status=00
+vs MANKEY L9 bar 48/48 public types=[1, 1] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: LICK power=20 acc=100 type=7 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 33 physical ability-adjusted acc=95
+4: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=5035 transitions=40741 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12985,clear=4602,ko=532 2:n=2064,value=12942,clear=1838,ko=226 3:n=5136,value=13843,clear=4852,ko=284
+Alternative: move1
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 55694
+battle trainer wins=1 map=1000 | EXPLOUD L9 HP 25/25 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[25, 34, 26, 27, 12, 12] status=00
+vs MANKEY L9 bar 33/48 public types=[1, 1] BST=305
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: LICK power=20 acc=100 type=7 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 32 physical ability-adjusted acc=95
+4: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=1934 transitions=32214 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2064,value=14314,clear=1984,ko=80 2:n=5136,value=14357,clear=4949,ko=187 3:n=5136,value=14717,clear=5038,ko=98
+Alternative: move2
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 56066
+battle trainer wins=1 map=1000 | EXPLOUD L9 HP 25/25 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[25, 34, 26, 27, 12, 12] status=00
+vs MANKEY L9 bar 16/48 public types=[1, 1] BST=305
+Exposure: since previous prompt HP 25 -> 25, opposing bar 33 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: LICK power=20 acc=100 type=7 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 31 physical ability-adjusted acc=95
+4: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=400 transitions=22107 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2064,value=14902,clear=2042,ko=22 2:n=5136,value=14914,clear=5084,ko=52 3:n=5136,value=15155,clear=5099,ko=37
+Alternative: move2
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 56772
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 9 HP 25/25 status 00 bag [219, 212, 13, 18, 29, 63]
+legal: press center
+Alternative: center
+commit	14	press	Preserve high health and avoid extra wild encounters on the return trip.
+#15 frame 57822
+battle trainer wins=2 map=1000 | EXPLOUD L9 HP 25/25 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[25, 34, 26, 27, 12, 12] status=00
+vs CHIMECHO L11 bar 48/48 public types=[14, 14] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: LICK power=20 acc=100 type=7 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 30 physical ability-adjusted acc=95
+4: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3
+Tree: nodes=12636 transitions=46921 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=6360,clear=987,ko=1070 2:n=5136,value=7229,clear=2732,ko=2392 3:n=5136,value=6895,clear=2626,ko=2497
+Alternative: move3
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 58305
+battle trainer wins=2 map=1000 | EXPLOUD L9 HP 25/25 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[25, 34, 26, 27, 12, 12] status=00
+vs CHIMECHO L11 bar 38/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: LICK power=20 acc=100 type=7 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 30 physical ability-adjusted acc=95
+4: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3
+Tree: nodes=3966 transitions=45903 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10603,clear=1526,ko=538 2:n=5136,value=10997,clear=3909,ko=1227 3:n=5136,value=11221,clear=3977,ko=1159
+Alternative: move2
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 58650
+battle trainer wins=2 map=1000 | EXPLOUD L9 HP 12/25 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[25, 34, 26, 6, 12, 12] status=40
+vs CHIMECHO L11 bar 29/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 25 -> 12, opposing bar 38 -> 29. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: LICK power=20 acc=100 type=7 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 29 physical ability-adjusted acc=95
+4: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=18 heal=0
+item4: bag id=29 heal=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 item2 item3 item4
+Tree: nodes=2596 transitions=29649 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=Some(3) weather=None 1:n=864,value=-203,clear=46,ko=818 2:n=2256,value=146,clear=172,ko=2083 3:n=864,value=-97,clear=52,ko=812 5:n=4320,value=1786,clear=809,ko=3510 6:n=4320,value=431,clear=417,ko=3903
+Alternative: item3
+commit	17	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 59352
+battle trainer wins=2 map=1000 | EXPLOUD L9 HP 13/25 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[25, 34, 26, 6, 12, 12] status=40
+vs CHIMECHO L11 bar 29/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 12 -> 13, opposing bar 29 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: LICK power=20 acc=100 type=7 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 29 physical ability-adjusted acc=95
+4: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=18 heal=0
+item3: bag id=29 heal=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 item2 item3
+Tree: nodes=6667 transitions=51417 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=None asleep=false reflect=false heal=Some(3) cure=Some(2) weather=None 1:n=864,value=5848,clear=398,ko=462 2:n=2256,value=6597,clear=1156,ko=1096 3:n=864,value=6012,clear=408,ko=453 5:n=4320,value=6773,clear=2266,ko=2053 6:n=4320,value=7294,clear=2410,ko=1910
+Alternative: item3
+commit	18	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 60030
+battle trainer wins=2 map=1000 | EXPLOUD L9 HP 13/25 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[25, 34, 26, 27, 12, 12] status=00
+vs CHIMECHO L11 bar 29/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 13 -> 13, opposing bar 29 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: LICK power=20 acc=100 type=7 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 29 physical ability-adjusted acc=95
+4: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+item2: bag id=29 heal=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 item2
+Tree: nodes=2801 transitions=41758 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=1536,value=8218,clear=947,ko=589 2:n=4608,value=8653,clear=2970,ko=1638 3:n=4608,value=8416,clear=2900,ko=1708 5:n=1536,value=8385,clear=965,ko=571
+Alternative: move3
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=60340 wins=2 status=done: lead fainted

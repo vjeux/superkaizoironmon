@@ -1,0 +1,401 @@
+#1 frame 10009
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | MANTINE L5 HP 20/20 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[20, 17, 13, 12, 13, 11] status=00
+vs WOOPER L8 bar 48/48 public types=[11, 4] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=9 slower=9. Not observed enemy speed.
+1: FAKE TEARS power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1847 transitions=16047 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=4358,clear=309,ko=459 2:n=2304,value=7944,clear=1543,ko=761 3:n=768,value=7436,clear=485,ko=283 4:n=2304,value=8775,clear=1684,ko=620
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10655
+battle lab wins=0 map=4003 | MANTINE L5 HP 20/20 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[20, 17, 13, 12, 13, 11] status=00
+vs WOOPER L8 bar 21/48 public types=[11, 4] BST=210
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=9 slower=9. Not observed enemy speed.
+1: FAKE TEARS power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=354 transitions=10940 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=768,value=5893,clear=396,ko=372 2:n=2304,value=9073,clear=1731,ko=573 3:n=768,value=8583,clear=549,ko=219 4:n=2304,value=10490,clear=1971,ko=333
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 27926
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SQUIRTLE L5: flee or spend medicine; HP 20/22 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 28219
+wild SQUIRTLE L5: flee or spend medicine; HP 20/22 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28493
+wild SQUIRTLE L5: flee or spend medicine; HP 18/22 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 38010
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MANTINE L6 RAIN DISH [22, 19, 15, 14, 15, 12] ["FAKE TEARS", "DOUBLE KICK", "REVENGE", "BONEMERANG"] strength=16464
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 22/22 status 00 bag [181, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 38935
+Forest: FERALIGATR L6; commit on capture, without checking its stats | map 1000 level 6 HP 22/22 status 00 bag [181, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 530, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 39728
+Forest: CORPHISH L6; commit on capture, without checking its stats | map 1000 level 6 HP 22/22 status 00 bag [181, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 308, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 40513
+Forest: FERALIGATR L8; commit on capture, without checking its stats | map 1000 level 6 HP 22/22 status 00 bag [181, 13]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 530, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 40513
+wild capture: 4 throws in budget, HP 22/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 41714
+wild capture: 3 throws in budget, HP 19/22; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 3 HP loss repeats: failed throw or failed escape -> 16 HP; heal 20 then take a hit -> 19 HP; heal then two hits -> 16 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 54454
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | FERALIGATR L8 HP 44/44 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[44, 9, 30, 26, 15, 8] status=00
+vs AZURILL L9 bar 48/48 public types=[0, 0] BST=190
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=4676 transitions=40502 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13181,clear=5606,ko=532 3:n=6144,value=13767,clear=5800,ko=339
+Alternative: move2
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54720
+battle trainer wins=1 map=1000 | FERALIGATR L8 HP 44/44 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[44, 9, 30, 26, 15, 8] status=00
+vs AZURILL L9 bar 48/48 public types=[0, 0] BST=190
+Exposure: since previous prompt HP 44 -> 44, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=4274 transitions=41090 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13720,clear=5785,ko=345 3:n=6144,value=14122,clear=5914,ko=214
+Alternative: move2
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54979
+battle trainer wins=1 map=1000 | FERALIGATR L8 HP 44/44 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[44, 9, 30, 26, 15, 8] status=00
+vs AZURILL L9 bar 48/48 public types=[0, 0] BST=190
+Exposure: since previous prompt HP 44 -> 44, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 3 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=4743 transitions=42407 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=14008,clear=5924,ko=196 3:n=6144,value=14240,clear=5979,ko=138
+Alternative: move2
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55518
+battle trainer wins=1 map=1000 | FERALIGATR L8 HP 35/44 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[44, 9, 30, 26, 15, 8] status=00
+vs AZURILL L9 bar 48/48 public types=[0, 0] BST=190
+Exposure: since previous prompt HP 44 -> 35, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 2 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item1
+Tree: nodes=4579 transitions=43410 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=12940,clear=5707,ko=431 3:n=6144,value=13180,clear=5778,ko=361
+Alternative: move2
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55799
+battle trainer wins=1 map=1000 | FERALIGATR L8 HP 35/44 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[44, 9, 30, 26, 15, 8] status=00
+vs AZURILL L9 bar 6/48 public types=[0, 0] BST=190
+Exposure: since previous prompt HP 35 -> 35, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 1 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item1
+Tree: nodes=9 transitions=14133 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=14555,clear=6144,ko=0 3:n=6144,value=14477,clear=6144,ko=0
+Alternative: move3
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 56530
+battle trainer wins=1 map=1000 | FERALIGATR L8 HP 35/44 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[44, 9, 30, 26, 15, 8] status=00
+vs SHELGON L9 bar 48/48 public types=[16, 16] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 19 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 1 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item1
+Tree: nodes=9240 transitions=55356 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=8390,clear=3706,ko=1961 3:n=6144,value=8629,clear=3771,ko=1876
+Alternative: move2
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 56882
+battle trainer wins=1 map=1000 | FERALIGATR L8 HP 35/44 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[44, 9, 30, 26, 15, 8] status=00
+vs SHELGON L9 bar 14/48 public types=[16, 16] BST=420
+Exposure: since previous prompt HP 35 -> 35, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 19 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move4 item1
+Tree: nodes=670 transitions=36654 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=11749,clear=10448,ko=1840
+Alternative: move4
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 57385
+battle trainer wins=1 map=1000 | FERALIGATR L8 HP 28/44 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[44, 9, 30, 26, 15, 8] status=00
+vs SHELGON L9 bar 7/48 public types=[16, 16] BST=420
+Exposure: since previous prompt HP 35 -> 28, opposing bar 14 -> 7. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 18 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 0 special ability-adjusted acc=70 unavailable
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move4 item1
+Tree: nodes=55 transitions=22213 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=13146,clear=11649,ko=639
+Alternative: move4
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 58685
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 36/52 status 00 bag [181, 13, 211]
+legal: press center
+Alternative: press
+commit	20	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#21 frame 66687
+battle trainer wins=2 map=1000 | FERALIGATR L10 HP 52/52 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[52, 10, 36, 31, 18, 9] status=00
+vs SWELLOW L11 bar 48/48 public types=[0, 2] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move2 move3 move4
+Tree: nodes=5287 transitions=38210 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=11100,clear=4750,ko=1263 3:n=6144,value=12248,clear=5150,ko=868
+Alternative: move2
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 67764
+battle trainer wins=2 map=1000 | FERALIGATR L12 HP 61/61 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[61, 11, 42, 36, 20, 10] status=00
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=1980 transitions=29855 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13630,clear=5719,ko=398 3:n=6144,value=14367,clear=5942,ko=173
+Alternative: move2
+commit	22	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 68380
+battle trainer wins=2 map=1000 | FERALIGATR L12 HP 61/61 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[61, 11, 42, 36, 20, 10] status=00
+vs GRUMPIG L11 bar 48/48 public types=[14, 14] BST=470
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 3 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=10944 transitions=50315 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=11244,clear=4873,ko=1244 3:n=6144,value=11371,clear=4919,ko=1203
+Alternative: move2
+commit	23	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 68627
+battle trainer wins=2 map=1000 | FERALIGATR L12 HP 58/61 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[61, 11, 42, 36, 20, 10] status=00
+vs GRUMPIG L11 bar 48/48 public types=[14, 14] BST=470
+Exposure: since previous prompt HP 61 -> 58, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 2 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item1
+Tree: nodes=7802 transitions=50632 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=12204,clear=5288,ko=843 3:n=6144,value=12157,clear=5269,ko=865
+Alternative: move3
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 69138
+battle trainer wins=2 map=1000 | FERALIGATR L12 HP 54/61 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[61, 11, 42, 36, 20, 10] status=00
+vs GRUMPIG L11 bar 25/48 public types=[14, 14] BST=470
+Exposure: since previous prompt HP 58 -> 54, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 19 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 2 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item1
+Tree: nodes=978 transitions=30822 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13619,clear=5820,ko=324 3:n=6144,value=13291,clear=5699,ko=445
+Alternative: move3
+commit	25	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 69791
+battle trainer wins=2 map=1000 | FERALIGATR L12 HP 51/61 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[61, 11, 42, 36, 20, 10] status=00
+vs GRUMPIG L11 bar 36/48 public types=[14, 14] BST=470
+Exposure: since previous prompt HP 54 -> 51, opposing bar 25 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 18 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 2 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item1
+Tree: nodes=3420 transitions=40008 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=12165,clear=5314,ko=827 3:n=6144,value=12131,clear=5306,ko=837
+Alternative: move3
+commit	26	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 70306
+battle trainer wins=2 map=1000 | FERALIGATR L12 HP 40/61 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[61, 11, 42, 36, 20, 10] status=00
+vs GRUMPIG L11 bar 11/48 public types=[14, 14] BST=470
+Exposure: since previous prompt HP 51 -> 40, opposing bar 36 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 17 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 2 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item1
+Tree: nodes=132 transitions=17883 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13850,clear=6030,ko=114 3:n=6144,value=13159,clear=5775,ko=369
+Alternative: move3
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 70925
+level-up: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact
+1: MIND READER power=0 acc=100 type=0 prio=0
+2: TWINEEDLE power=25 acc=100 type=6 prio=0
+3: BLIZZARD power=120 acc=70 type=15 prio=0
+4: RAIN DANCE power=0 acc=0 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	28	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#29 frame 71681
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 13 HP 44/65 status 00 bag [181, 13, 211]
+legal: press center
+Alternative: press
+commit	29	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#30 frame 81204
+battle trainer wins=3 map=1000 | FERALIGATR L13 HP 65/65 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[65, 11, 45, 39, 21, 11] status=00
+vs BANETTE L11 bar 48/48 public types=[7, 7] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=16239 transitions=57510 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=10216,clear=4430,ko=1338 3:n=6144,value=11214,clear=4754,ko=1002
+Alternative: move2
+commit	30	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 81623
+battle trainer wins=3 map=1000 | FERALIGATR L13 HP 50/65 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[65, 11, 45, 39, 21, 11] status=08
+vs BANETTE L11 bar 27/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 65 -> 50, opposing bar 48 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1655 transitions=42608 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=2064,value=9135,clear=1484,ko=580 3:n=5136,value=11397,clear=4388,ko=748 5:n=5136,value=10489,clear=4182,ko=954
+Alternative: item1
+commit	31	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 81966
+battle trainer wins=3 map=1000 | FERALIGATR L13 HP 36/65 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[65, 11, 45, 39, 21, 11] status=08
+vs BANETTE L11 bar 4/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 50 -> 36, opposing bar 27 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 3 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=227 transitions=25748 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=2064,value=12209,clear=1896,ko=168 3:n=5136,value=12911,clear=4861,ko=275 5:n=5136,value=12742,clear=4928,ko=208
+Alternative: item1
+commit	32	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 82548
+battle trainer wins=3 map=1000 | FERALIGATR L13 HP 20/65 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[65, 11, 45, 39, 21, 11] status=08
+vs BANETTE L11 bar 4/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 36 -> 20, opposing bar 4 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 2 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=81 transitions=25352 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=2064,value=10184,clear=1679,ko=385 3:n=5136,value=11220,clear=4451,ko=685 5:n=5136,value=10886,clear=4423,ko=713
+Alternative: item1
+commit	33	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 83733
+battle trainer wins=3 map=1000 | FERALIGATR L15 HP 20/74 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[74, 12, 52, 44, 24, 12] status=08
+vs DONPHAN L12 bar 48/48 public types=[4, 4] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 1 special ability-adjusted acc=70
+4: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=802 transitions=25766 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=1267,clear=251,ko=1285 2:n=1536,value=1261,clear=250,ko=1286 3:n=4608,value=3055,clear=1308,ko=3300 5:n=4608,value=2737,clear=1249,ko=3359
+Alternative: item1
+commit	34	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=84054 wins=3 status=t43,6: lead fainted

@@ -1,0 +1,252 @@
+#1 frame 9807
+Bedroom PC withdrawn; bag IDs [13]
+battle lab wins=0 map=4003 | TENTACOOL L5 HP 25/25 DAMP effective [hp,atk,def,spe,spa,spd]=[25, 9, 11, 9, 11, 9] status=00
+vs ZUBAT L8 bar 48/48 public types=[3, 2] BST=245
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=6 slower=35. Not observed enemy speed.
+1: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+2: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+3: SPLASH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2301 transitions=16519 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=4548,clear=439,ko=616 2:n=2592,value=5412,clear=1245,ko=1346 4:n=2592,value=7700,clear=1685,ko=907
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10439
+level-up: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+1: ABSORB power=20 acc=100 type=12 prio=0
+2: EMBER power=40 acc=100 type=10 prio=0
+3: SPLASH power=0 acc=0 type=0 prio=0
+4: THUNDER power=120 acc=70 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36544
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: TENTACOOL L6 DAMP [28, 9, 12, 10, 13, 10] ["ABSORB", "EMBER", "OVERHEAT", "THUNDER"] strength=6000
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 28/28 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37523
+Forest: EXEGGUTOR L8; commit on capture, without checking its stats | map 1000 level 6 HP 28/28 status 00 bag [13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 8, public BST 520, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37523
+wild capture: 4 throws in budget, HP 28/28; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 38356
+wild capture: 3 throws in budget, HP 16/28; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+Exposure: item0: If the observed 12 HP loss repeats: failed throw or failed escape -> 4 HP; heal 20 then take a hit -> 16 HP; heal then two hits -> 4 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 51151
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 40/40 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[40, 18, 16, 18, 12, 24] status=00
+vs MOLTRES L9 bar 48/48 public types=[10, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=13948 transitions=62877 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=9473,clear=4077,ko=1659 4:n=6144,value=9496,clear=4079,ko=1657
+Alternative: move2
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 51409
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 40/40 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[40, 18, 16, 18, 12, 24] status=00
+vs MOLTRES L9 bar 40/48 public types=[10, 2] BST=580
+Exposure: since previous prompt HP 40 -> 40, opposing bar 48 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=8263 transitions=59433 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=8869,clear=4011,ko=2055 4:n=6144,value=8790,clear=3985,ko=2087
+Alternative: move4
+commit	8	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 51666
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 40/40 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[40, 18, 16, 18, 12, 24] status=00
+vs MOLTRES L9 bar 35/48 public types=[10, 2] BST=580
+Exposure: since previous prompt HP 40 -> 40, opposing bar 40 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=4731 transitions=56384 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=9107,clear=4132,ko=2012 4:n=6144,value=9169,clear=4157,ko=1987
+Alternative: move2
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 51921
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 26/40 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[40, 18, 16, 18, 12, 24] status=00
+vs MOLTRES L9 bar 28/48 public types=[10, 2] BST=580
+Exposure: since previous prompt HP 40 -> 26, opposing bar 35 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 3 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item0
+Tree: nodes=1501 transitions=43652 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=3397,clear=1858,ko=4286 4:n=6144,value=3513,clear=1907,ko=4237
+Alternative: move2
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 52227
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 23/40 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[40, 18, 16, 18, 12, 24] status=00
+vs MOLTRES L9 bar 21/48 public types=[10, 2] BST=580
+Exposure: since previous prompt HP 26 -> 23, opposing bar 28 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 2 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item0
+Tree: nodes=903 transitions=39843 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=6337,clear=3152,ko=2992 4:n=6144,value=5565,clear=2823,ko=3321
+Alternative: move4
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 52480
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 10/40 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[40, 18, 16, 18, 12, 24] status=00
+vs MOLTRES L9 bar 16/48 public types=[10, 2] BST=580
+Exposure: since previous prompt HP 23 -> 10, opposing bar 21 -> 16. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 2 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0
+Tree: nodes=391 transitions=29903 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=5136,value=1655,clear=973,ko=4163 4:n=2064,value=1466,clear=364,ko=1700 5:n=5136,value=6938,clear=2926,ko=2210
+Alternative: move2
+commit	12	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53153
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 16/40 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[40, 18, 16, 18, 12, 24] status=00
+vs MOLTRES L9 bar 16/48 public types=[10, 2] BST=580
+Exposure: since previous prompt HP 10 -> 16, opposing bar 16 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 2 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0
+Tree: nodes=907 transitions=40751 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=5136,value=8784,clear=3563,ko=1573 4:n=2064,value=8406,clear=1381,ko=683 5:n=5136,value=8642,clear=3435,ko=1701
+Alternative: item0
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 53654
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 12/40 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[40, 18, 16, 18, 12, 24] status=00
+vs MOLTRES L9 bar 11/48 public types=[10, 2] BST=580
+Exposure: since previous prompt HP 16 -> 12, opposing bar 16 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 7 physical ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 2 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0
+Tree: nodes=390 transitions=28333 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=2064,value=5823,clear=986,ko=1078 4:n=5136,value=6980,clear=2851,ko=2285 5:n=5136,value=9913,clear=3903,ko=1233
+Alternative: move4
+commit	14	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54244
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 32/40 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[40, 18, 16, 18, 12, 24] status=00
+vs MOLTRES L9 bar 11/48 public types=[10, 2] BST=580
+Exposure: since previous prompt HP 12 -> 32, opposing bar 11 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 7 physical ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 2 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=154 transitions=27582 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=11763,clear=5243,ko=901 4:n=6144,value=13232,clear=5789,ko=355
+Alternative: move2
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 54554
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 29/40 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[40, 18, 16, 18, 12, 24] status=00
+vs MOLTRES L9 bar 4/48 public types=[10, 2] BST=580
+Exposure: since previous prompt HP 32 -> 29, opposing bar 11 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 7 physical ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 1 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=7 transitions=13332 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13055,clear=5757,ko=387 4:n=6144,value=14358,clear=6144,ko=0
+Alternative: move2
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 55603
+battle trainer wins=1 map=1000 | EXEGGUTOR L10 HP 37/48 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[48, 22, 18, 21, 14, 29] status=00
+vs METAGROSS L9 bar 48/48 public types=[8, 14] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 7 physical ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 0 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2
+Tree: nodes=9183 transitions=70240 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=2204,clear=898,ko=4744
+Alternative: move1
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 55919
+battle trainer wins=1 map=1000 | EXEGGUTOR L10 HP 37/48 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[48, 22, 18, 21, 14, 29] status=00
+vs METAGROSS L9 bar 43/48 public types=[8, 14] BST=600
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 6 physical ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 0 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2
+Tree: nodes=5079 transitions=59161 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=1606,clear=6,ko=5982
+Alternative: move1
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 56234
+battle trainer wins=1 map=1000 | EXEGGUTOR L10 HP 17/48 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[48, 22, 18, 21, 14, 29] status=00
+vs METAGROSS L9 bar 39/48 public types=[8, 14] BST=600
+Exposure: since previous prompt HP 37 -> 17, opposing bar 43 -> 39. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 0 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2
+Tree: nodes=25 transitions=16031 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=-998,clear=0,ko=12283
+Alternative: move1
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=56353 wins=1 status=t47,45: lead fainted

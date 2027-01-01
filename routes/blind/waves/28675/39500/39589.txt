@@ -1,0 +1,451 @@
+#1 frame 9827
+Bedroom PC withdrawn; bag IDs [211]
+battle lab wins=0 map=4003 | GLALIE L5 HP 26/26 STENCH effective [hp,atk,def,spe,spa,spd]=[26, 7, 9, 11, 18, 15] status=00
+vs MACHOP L8 bar 48/48 public types=[1, 1] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: ENDEAVOR power=1 acc=100 type=0 prio=0 contact PP 5 physical ability-adjusted acc=100
+2: HEAL BELL power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+4: DIZZY PUNCH power=70 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=7288 transitions=23369 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=4548,clear=1269,ko=1767 4:n=3072,value=3916,clear=1126,ko=1912
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10342
+battle lab wins=0 map=4003 | GLALIE L5 HP 13/26 STENCH effective [hp,atk,def,spe,spa,spd]=[26, 7, 9, 2, 18, 15] status=40
+vs MACHOP L8 bar 16/48 public types=[1, 1] BST=305
+Exposure: since previous prompt HP 26 -> 13, opposing bar 48 -> 16. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ENDEAVOR power=1 acc=100 type=0 prio=0 contact PP 5 physical ability-adjusted acc=100
+2: HEAL BELL power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+4: DIZZY PUNCH power=70 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=695 transitions=11875 predictor=pressure reply-window-loss=Some(13) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=4832,clear=1335,ko=1737 4:n=3072,value=2715,clear=854,ko=2218
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11004
+level-up: CONSTRICT power=10 acc=100 type=0 prio=0 contact
+1: ENDEAVOR power=1 acc=100 type=0 prio=0 contact
+2: HEAL BELL power=0 acc=0 type=0 prio=0
+3: ZAP CANNON power=100 acc=50 type=13 prio=0
+4: DIZZY PUNCH power=70 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 34173
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GLALIE L7 STENCH [33, 8, 11, 15, 24, 20] ["CONSTRICT", "HEAL BELL", "ZAP CANNON", "DIZZY PUNCH"] strength=4950
+Checkpoint: crossing-v1 estimated scout minus keep value +0.035165; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 33/33 status 00 bag [211, 28, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 35228
+Forest: FERALIGATR L8; commit on capture, without checking its stats | map 1000 level 7 HP 33/33 status 00 bag [211, 28, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 530, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 35228
+wild capture: 4 throws in budget, HP 33/33; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 36117
+wild capture: 3 throws in budget, HP 24/33; a failed throw gives the opponent a turn.
+item1: id=28 heal=80
+item2: id=13 heal=20
+Exposure: item1: If the observed 9 HP loss repeats: failed throw or failed escape -> 15 HP; heal 80 then take a hit -> 24 HP; heal then two hits -> 15 HP. Success avoids that reply. No odds assumed.
+Exposure: item2: If the observed 9 HP loss repeats: failed throw or failed escape -> 15 HP; heal 20 then take a hit -> 24 HP; heal then two hits -> 15 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1 item2
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 48907
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | FERALIGATR L8 HP 27/27 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[27, 11, 16, 24, 36, 17] status=00
+vs PARAS L9 bar 48/48 public types=[6, 12] BST=285
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2133 transitions=28776 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13297,clear=1368,ko=168 2:n=4608,value=13514,clear=4155,ko=453 3:n=1536,value=13183,clear=1359,ko=177 4:n=4608,value=14182,clear=4328,ko=280
+Alternative: move2
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 50050
+battle trainer wins=1 map=1000 | FERALIGATR L9 HP 28/29 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[29, 12, 17, 27, 40, 18] status=00
+vs LUVDISC L9 bar 45/48 public types=[11, 11] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+item1: bag id=28 heal=80
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=12017 transitions=51118 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=12442,clear=739,ko=116 2:n=2256,value=12842,clear=1979,ko=256 3:n=4320,value=12931,clear=3816,ko=459 4:n=4320,value=13018,clear=3832,ko=437 5:n=864,value=10763,clear=659,ko=188
+Alternative: move3
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 50876
+battle trainer wins=1 map=1000 | FERALIGATR L9 HP 23/29 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[29, 12, 17, 27, 40, 18] status=00
+vs LUVDISC L9 bar 10/48 public types=[11, 11] BST=330
+Exposure: since previous prompt HP 28 -> 23, opposing bar 45 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+item1: bag id=28 heal=80
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=248 transitions=18918 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=14551,clear=850,ko=14 2:n=2256,value=14844,clear=2252,ko=4 3:n=4320,value=14914,clear=4319,ko=1 4:n=4320,value=14865,clear=4299,ko=21 5:n=864,value=14383,clear=847,ko=17
+Alternative: move4
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 52192
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 21/32 status 00 bag [211, 28, 13, 189, 218]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 60202
+battle trainer wins=2 map=1000 | FERALIGATR L10 HP 32/32 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[32, 13, 18, 29, 44, 20] status=00
+vs TANGELA L11 bar 48/48 public types=[12, 12] BST=435
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=5427 transitions=35961 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11280,clear=1190,ko=345 2:n=4608,value=11670,clear=3670,ko=932 3:n=1536,value=11186,clear=1183,ko=351 4:n=4608,value=12515,clear=3902,ko=702
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 60535
+battle trainer wins=2 map=1000 | FERALIGATR L10 HP 24/32 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[32, 13, 18, 29, 44, 20] status=00
+vs TANGELA L11 bar 23/48 public types=[12, 12] BST=435
+Exposure: since previous prompt HP 32 -> 24, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+item1: bag id=28 heal=80
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=573 transitions=21429 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=13218,clear=2066,ko=190 2:n=4320,value=13816,clear=4106,ko=214 3:n=864,value=13019,clear=781,ko=83 4:n=4320,value=14632,clear=4257,ko=63 5:n=864,value=13241,clear=785,ko=79
+Alternative: move2
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 60860
+battle trainer wins=2 map=1000 | FERALIGATR L10 HP 16/32 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[32, 13, 18, 29, 44, 20] status=00
+vs TANGELA L11 bar 1/48 public types=[12, 12] BST=435
+Exposure: since previous prompt HP 24 -> 16, opposing bar 23 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+item1: bag id=28 heal=80
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=51 transitions=13609 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4320,value=14322,clear=4320,ko=0 2:n=4320,value=14322,clear=4320,ko=0 3:n=2256,value=14322,clear=2256,ko=0 4:n=864,value=13901,clear=843,ko=21 5:n=864,value=13365,clear=793,ko=71
+Alternative: move1
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 62107
+battle trainer wins=2 map=1000 | FERALIGATR L12 HP 20/36 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[36, 15, 22, 35, 52, 23] status=00
+vs REGICE L11 bar 48/48 public types=[15, 15] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+item1: bag id=28 heal=80
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=28457 transitions=66978 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=864,value=5129,clear=303,ko=421 2:n=2256,value=5714,clear=887,ko=1029 3:n=864,value=5593,clear=334,ko=400 4:n=4320,value=5669,clear=1704,ko=1990 5:n=4320,value=6025,clear=1768,ko=1878
+Alternative: move4
+commit	15	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 62984
+battle trainer wins=2 map=1000 | FERALIGATR L12 HP 36/36 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[36, 15, 22, 35, 52, 23] status=00
+vs REGICE L11 bar 48/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 20 -> 36, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=26264 transitions=69151 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=8811,clear=873,ko=425 2:n=1536,value=9140,clear=913,ko=410 3:n=4608,value=9326,clear=2808,ko=1200 4:n=4608,value=9338,clear=2808,ko=1191
+Alternative: move3
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 63433
+battle trainer wins=2 map=1000 | FERALIGATR L12 HP 36/36 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[36, 15, 22, 35, 52, 23] status=00
+vs REGICE L11 bar 48/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 36 -> 36, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 7 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=26997 transitions=69188 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=9045,clear=895,ko=398 2:n=1536,value=9429,clear=942,ko=382 3:n=4608,value=9541,clear=2867,ko=1130 4:n=4608,value=9578,clear=2886,ko=1121
+Alternative: move3
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 63847
+battle trainer wins=2 map=1000 | FERALIGATR L12 HP 30/36 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[36, 15, 22, 35, 52, 23] status=00
+vs REGICE L11 bar 38/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 36 -> 30, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 6 physical ability-adjusted acc=85
+item1: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=14909 transitions=62312 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=Some(2) 1:n=864,value=12095,clear=737,ko=123 2:n=2256,value=12187,clear=1929,ko=311 3:n=4320,value=12353,clear=3740,ko=557 4:n=4320,value=12318,clear=3735,ko=566 5:n=864,value=11784,clear=730,ko=127
+Alternative: move4
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 65107
+battle trainer wins=2 map=1000 | FERALIGATR L12 HP 24/36 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[36, 15, 22, 35, 52, 23] status=00
+vs REGICE L11 bar 16/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 30 -> 24, opposing bar 38 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 6 physical ability-adjusted acc=85
+item1: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=5818 transitions=36086 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=Some(2) 1:n=864,value=13339,clear=808,ko=55 2:n=4320,value=13741,clear=4147,ko=169 3:n=4320,value=14077,clear=4185,ko=131 4:n=2256,value=13561,clear=2141,ko=111 5:n=864,value=13057,clear=795,ko=69
+Alternative: move2
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 65736
+level-up: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0
+3: THRASH power=90 acc=100 type=0 prio=0 contact
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	20	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#21 frame 67048
+battle trainer wins=2 map=1000 | FERALIGATR L13 HP 26/38 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[38, 16, 23, 36, 56, 24] status=00
+vs MAGIKARP L11 bar 19/48 public types=[0, 0] BST=200
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+3: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 6 physical ability-adjusted acc=85
+item1: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=2520 transitions=29386 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=Some(2) 1:n=864,value=13745,clear=826,ko=36 2:n=2256,value=14138,clear=2203,ko=51 3:n=864,value=14062,clear=837,ko=25 4:n=4320,value=14197,clear=4228,ko=88 5:n=4320,value=14162,clear=4198,ko=120
+Alternative: item1
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 67482
+battle trainer wins=2 map=1000 | FERALIGATR L13 HP 26/38 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[38, 16, 23, 36, 56, 24] status=00
+vs MAGIKARP L11 bar 19/48 public types=[0, 0] BST=200
+Exposure: since previous prompt HP 26 -> 26, opposing bar 19 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+3: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 5 physical ability-adjusted acc=85
+item1: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=2531 transitions=29385 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=Some(2) 1:n=864,value=13724,clear=826,ko=36 2:n=2256,value=14106,clear=2202,ko=52 3:n=864,value=14040,clear=837,ko=25 4:n=4320,value=14183,clear=4230,ko=86 5:n=4320,value=14135,clear=4196,ko=122
+Alternative: item1
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 68048
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 13 HP 26/38 status 00 bag [211, 28, 189, 218]
+legal: press center
+Alternative: press
+commit	23	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#24 frame 77575
+battle trainer wins=3 map=1000 | FERALIGATR L13 HP 38/38 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[38, 16, 23, 36, 56, 24] status=00
+vs WYNAUT L11 bar 48/48 public types=[14, 14] BST=260
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=945 transitions=23133 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14754,clear=1522,ko=14 2:n=4608,value=15114,clear=4604,ko=4 3:n=1536,value=14889,clear=1529,ko=7 4:n=4608,value=15252,clear=4601,ko=7
+Alternative: move2
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 78362
+battle trainer wins=3 map=1000 | FERALIGATR L14 HP 41/41 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[41, 16, 24, 39, 60, 26] status=00
+vs PIDGEY L12 bar 48/48 public types=[0, 2] BST=251
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1772 transitions=40032 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14205,clear=4504,ko=104 2:n=1536,value=14051,clear=1494,ko=42 3:n=4608,value=14511,clear=4564,ko=44 4:n=1536,value=14165,clear=1499,ko=37
+Alternative: move1
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 78573
+battle trainer wins=3 map=1000 | FERALIGATR L14 HP 38/41 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[41, 16, 24, 39, 60, 26] status=00
+vs PIDGEY L12 bar 48/48 public types=[0, 2] BST=251
+Exposure: since previous prompt HP 41 -> 38, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+item1: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1152 transitions=43293 predictor=pressure reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=14829,clear=4319,ko=1 2:n=864,value=14826,clear=864,ko=0 3:n=4320,value=14901,clear=4320,ko=0 4:n=2256,value=14851,clear=2255,ko=1 5:n=864,value=14512,clear=864,ko=0
+Alternative: move1
+commit	26	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 78897
+battle trainer wins=3 map=1000 | FERALIGATR L14 HP 27/41 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[41, 16, 24, 39, 60, 26] status=00
+vs PIDGEY L12 bar 29/48 public types=[0, 2] BST=251
+Exposure: since previous prompt HP 38 -> 27, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+item1: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=554 transitions=33579 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=13810,clear=2218,ko=38 2:n=864,value=13597,clear=839,ko=25 3:n=4320,value=14043,clear=4300,ko=20 4:n=864,value=13891,clear=852,ko=12 5:n=4320,value=13872,clear=4311,ko=9
+Alternative: item1
+commit	27	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 79291
+battle trainer wins=3 map=1000 | FERALIGATR L14 HP 15/41 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[41, 16, 24, 39, 60, 26] status=00
+vs PIDGEY L12 bar 11/48 public types=[0, 2] BST=251
+Exposure: since previous prompt HP 27 -> 15, opposing bar 29 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+item1: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=193 transitions=19791 predictor=pressure reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=13713,clear=2213,ko=43 2:n=864,value=13615,clear=844,ko=20 3:n=4320,value=14000,clear=4320,ko=0 4:n=864,value=13672,clear=854,ko=10 5:n=4320,value=14609,clear=4320,ko=0
+Alternative: move3
+commit	28	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 80101
+battle trainer wins=3 map=1000 | FERALIGATR L14 HP 20/41 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[41, 16, 24, 39, 60, 26] status=00
+vs PIDGEY L12 bar 11/48 public types=[0, 2] BST=251
+Exposure: since previous prompt HP 15 -> 20, opposing bar 11 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=60 transitions=15547 predictor=pressure reply-window-loss=Some(21) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13908,clear=4539,ko=69 2:n=1536,value=13623,clear=1498,ko=38 3:n=4608,value=14292,clear=4608,ko=0 4:n=1536,value=13880,clear=1512,ko=24
+Alternative: move1
+commit	29	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 80636
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 20/41 status 00 bag [211, 86, 189, 218]
+legal: press center
+Alternative: press
+commit	30	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#31 frame 92096
+battle trainer wins=4 map=1000 | FERALIGATR L14 HP 41/41 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[41, 16, 24, 39, 60, 26] status=00
+vs SQUIRTLE L11 bar 48/48 public types=[11, 11] BST=314
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1854 transitions=36533 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13997,clear=1487,ko=49 2:n=1536,value=14333,clear=1507,ko=29 3:n=4608,value=14571,clear=4577,ko=31 4:n=4608,value=14566,clear=4559,ko=49
+Alternative: move4
+commit	31	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 92348
+battle trainer wins=4 map=1000 | FERALIGATR L14 HP 36/41 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[41, 16, 24, 39, 60, 26] status=00
+vs SQUIRTLE L11 bar 32/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 41 -> 36, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=361 transitions=27736 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14749,clear=1536,ko=0 2:n=1536,value=14860,clear=1536,ko=0 3:n=4608,value=14871,clear=4608,ko=0 4:n=4608,value=14904,clear=4608,ko=0
+Alternative: move3
+commit	32	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 92612
+battle trainer wins=4 map=1000 | FERALIGATR L14 HP 36/41 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[41, 16, 24, 39, 60, 26] status=00
+vs SQUIRTLE L11 bar 32/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 36 -> 36, opposing bar 32 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=361 transitions=27736 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14749,clear=1536,ko=0 2:n=1536,value=14860,clear=1536,ko=0 3:n=4608,value=14871,clear=4608,ko=0 4:n=4608,value=14904,clear=4608,ko=0
+Alternative: move3
+commit	33	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 92866
+battle trainer wins=4 map=1000 | FERALIGATR L14 HP 31/41 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[41, 16, 24, 39, 60, 26] status=00
+vs SQUIRTLE L11 bar 11/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 36 -> 31, opposing bar 32 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=40 transitions=14420 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14757,clear=1536,ko=0 2:n=1536,value=14863,clear=1536,ko=0 3:n=4608,value=14936,clear=4608,ko=0 4:n=4608,value=14884,clear=4608,ko=0
+Alternative: move4
+commit	34	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 93565
+battle trainer wins=4 map=1000 | FERALIGATR L15 HP 33/43 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[43, 17, 26, 42, 64, 27] status=00
+vs DUSKULL L11 bar 48/48 public types=[7, 7] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=15570 transitions=57409 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8941,clear=1381,ko=657 2:n=5136,value=9738,clear=3703,ko=1392 4:n=5136,value=10132,clear=3830,ko=1259
+Alternative: move2
+commit	35	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 93944
+battle trainer wins=4 map=1000 | FERALIGATR L15 HP 25/43 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[43, 17, 26, 42, 64, 27] status=00
+vs DUSKULL L11 bar 36/48 public types=[7, 7] BST=295
+Exposure: since previous prompt HP 33 -> 25, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 7 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4604 transitions=52195 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13135,clear=1987,ko=76 2:n=5136,value=13348,clear=4990,ko=146 4:n=5136,value=13386,clear=5008,ko=128
+Alternative: move2
+commit	36	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=94256 wins=4 status=done: lead fainted

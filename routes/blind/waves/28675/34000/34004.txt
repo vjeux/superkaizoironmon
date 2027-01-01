@@ -1,0 +1,496 @@
+#1 frame 9764
+Bedroom PC withdrawn; bag IDs [86]
+battle lab wins=0 map=4003 | VENUSAUR L5 HP 27/27 PLUS effective [hp,atk,def,spe,spa,spd]=[27, 14, 19, 15, 11, 10] status=00
+vs BEEDRILL L8 bar 48/48 public types=[6, 3] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+2: SUPERSONIC power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3183 transitions=18115 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=7592,clear=1483,ko=821 2:n=768,value=5665,clear=385,ko=383 3:n=2304,value=6001,clear=1209,ko=1095 4:n=768,value=5919,clear=399,ko=369
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10665
+level-up: SLUDGE BOMB power=90 acc=100 type=3 prio=0
+1: PSYCHIC power=90 acc=100 type=14 prio=0
+2: SUPERSONIC power=0 acc=55 type=0 prio=0
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact
+4: ICE BEAM power=95 acc=100 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36987
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: VENUSAUR L8 PLUS [37, 19, 28, 21, 14, 13] ["PSYCHIC", "SLUDGE BOMB", "DOUBLE-EDGE", "ICE BEAM"] strength=34944
+Checkpoint: crossing-v1 estimated scout minus keep value -0.067967; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 37/37 status 00 bag [86, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39710
+battle trainer wins=1 map=1000 | VENUSAUR L8 HP 37/37 PLUS effective [hp,atk,def,spe,spa,spd]=[37, 19, 28, 21, 14, 13] status=00
+vs DROWZEE L9 bar 48/48 public types=[14, 14] BST=328
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1008 transitions=28356 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13004,clear=1333,ko=203 2:n=4608,value=14262,clear=4341,ko=267 3:n=1536,value=13352,clear=1387,ko=149 4:n=4608,value=13714,clear=4197,ko=411
+Alternative: move4
+commit	4	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 40228
+battle trainer wins=1 map=1000 | VENUSAUR L8 HP 11/37 PLUS effective [hp,atk,def,spe,spa,spd]=[37, 9, 28, 21, 14, 13] status=10
+vs DROWZEE L9 bar 14/48 public types=[14, 14] BST=328
+Exposure: since previous prompt HP 37 -> 11, opposing bar 48 -> 14. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 9 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=22 transitions=17010 predictor=smart-partial reply-window-loss=Some(22) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=524,clear=92,ko=772 2:n=4320,value=13576,clear=4320,ko=0 3:n=864,value=5023,clear=362,ko=502 4:n=2256,value=7209,clear=1275,ko=981 5:n=4320,value=11333,clear=3807,ko=513
+Alternative: item1
+commit	5	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 41066
+battle trainer wins=1 map=1000 | VENUSAUR L9 HP 9/40 PLUS effective [hp,atk,def,spe,spa,spd]=[40, 10, 31, 23, 16, 14] status=10
+vs LOMBRE L9 bar 48/48 public types=[11, 12] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 8 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=979 transitions=29326 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=7585,clear=515,ko=349 2:n=4320,value=8786,clear=2915,ko=1405 3:n=864,value=4010,clear=305,ko=559 4:n=2256,value=7759,clear=1370,ko=886 5:n=4320,value=9633,clear=3155,ko=1165
+Alternative: move2
+commit	6	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 41746
+battle trainer wins=1 map=1000 | VENUSAUR L9 HP 17/40 PLUS effective [hp,atk,def,spe,spa,spd]=[40, 10, 31, 23, 16, 14] status=10
+vs LOMBRE L9 bar 48/48 public types=[11, 12] BST=340
+Exposure: since previous prompt HP 9 -> 17, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 8 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=344 transitions=23531 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=7832,clear=933,ko=603 2:n=4608,value=10776,clear=3682,ko=926 3:n=1536,value=5567,clear=702,ko=834 4:n=4608,value=8294,clear=2943,ko=1665
+Alternative: move4
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 42314
+level-up: STOMP power=65 acc=100 type=0 prio=0 contact
+1: PSYCHIC power=90 acc=100 type=14 prio=0
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact
+4: ICE BEAM power=95 acc=100 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	8	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#9 frame 43039
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 24/47 status 10 bag [86, 43, 64]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 51073
+battle trainer wins=2 map=1000 | VENUSAUR L11 HP 47/47 PLUS effective [hp,atk,def,spe,spa,spd]=[47, 25, 37, 27, 18, 17] status=00
+vs RAYQUAZA L11 bar 48/48 public types=[16, 2] BST=680
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=0 slower=26. Not observed enemy speed.
+1: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1172 transitions=26681 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11738,clear=1218,ko=318 2:n=4608,value=12312,clear=3810,ko=798 3:n=1536,value=11492,clear=1208,ko=328 4:n=4608,value=13115,clear=4015,ko=593
+Alternative: move2
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 51559
+battle trainer wins=2 map=1000 | VENUSAUR L11 HP 21/47 PLUS effective [hp,atk,def,spe,spa,spd]=[47, 25, 37, 27, 18, 17] status=00
+vs RAYQUAZA L11 bar 19/48 public types=[16, 2] BST=680
+Exposure: since previous prompt HP 47 -> 21, opposing bar 48 -> 19. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=0 slower=26. Not observed enemy speed.
+1: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=89 transitions=16612 predictor=smart-partial reply-window-loss=Some(26) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=5956,clear=716,ko=820 2:n=4608,value=7803,clear=2722,ko=1886 3:n=1536,value=6995,clear=835,ko=701 4:n=4608,value=10996,clear=3707,ko=901
+Alternative: move2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 52808
+battle trainer wins=2 map=1000 | VENUSAUR L13 HP 16/54 PLUS effective [hp,atk,def,spe,spa,spd]=[54, 29, 42, 32, 20, 19] status=00
+vs OCTILLERY L11 bar 48/48 public types=[11, 11] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=911 transitions=26300 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=8931,clear=1047,ko=489 2:n=4608,value=10267,clear=3540,ko=1068 3:n=1536,value=8206,clear=985,ko=551 4:n=4608,value=9076,clear=3187,ko=1421
+Alternative: move4
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53652
+battle trainer wins=2 map=1000 | VENUSAUR L14 HP 20/58 PLUS effective [hp,atk,def,spe,spa,spd]=[58, 31, 46, 34, 22, 20] status=00
+vs WAILORD L11 bar 48/48 public types=[11, 11] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 9 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=963 transitions=26742 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10322,clear=3551,ko=1057 2:n=4608,value=11914,clear=4030,ko=578 3:n=1536,value=10193,clear=1189,ko=347 4:n=1536,value=10111,clear=1165,ko=371
+Alternative: move1
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 53918
+battle trainer wins=2 map=1000 | VENUSAUR L14 HP 14/58 PLUS effective [hp,atk,def,spe,spa,spd]=[58, 31, 46, 34, 22, 20] status=00
+vs WAILORD L11 bar 16/48 public types=[11, 11] BST=500
+Exposure: since previous prompt HP 20 -> 14, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 8 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=52 transitions=14993 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12156,clear=1386,ko=150 2:n=4608,value=13701,clear=4608,ko=0 3:n=4608,value=13485,clear=4600,ko=8 4:n=1536,value=11407,clear=1312,ko=224
+Alternative: move3
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54408
+level-up: REVENGE power=60 acc=100 type=1 prio=-4 contact
+1: PSYCHIC power=90 acc=100 type=14 prio=0
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact
+4: ICE BEAM power=95 acc=100 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	15	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#16 frame 54865
+level-up: FORESIGHT power=0 acc=100 type=0 prio=0
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact
+4: ICE BEAM power=95 acc=100 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	16	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#17 frame 55200
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 17/61 status 00 bag [86, 43, 64]
+legal: press center
+Alternative: press
+commit	17	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#18 frame 64703
+battle trainer wins=3 map=1000 | VENUSAUR L15 HP 61/61 PLUS effective [hp,atk,def,spe,spa,spd]=[61, 32, 49, 36, 23, 21] status=00
+vs SHUPPET L11 bar 48/48 public types=[7, 7] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=422 transitions=24597 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=15251,clear=6144,ko=0 4:n=6144,value=15285,clear=6144,ko=0
+Alternative: move2
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 64962
+battle trainer wins=3 map=1000 | VENUSAUR L15 HP 57/61 PLUS effective [hp,atk,def,spe,spa,spd]=[61, 32, 49, 36, 23, 21] status=00
+vs SHUPPET L11 bar 25/48 public types=[7, 7] BST=295
+Exposure: since previous prompt HP 61 -> 57, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=28 transitions=18891 predictor=pressure reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=15298,clear=6144,ko=0 4:n=6144,value=15226,clear=6144,ko=0
+Alternative: move4
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 65604
+battle trainer wins=3 map=1000 | VENUSAUR L15 HP 57/61 PLUS effective [hp,atk,def,spe,spa,spd]=[61, 32, 49, 36, 23, 21] status=00
+vs LEDIAN L12 bar 48/48 public types=[6, 2] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 9 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=470 transitions=21961 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14877,clear=1536,ko=0 2:n=4608,value=15174,clear=4608,ko=0 3:n=1536,value=14732,clear=1535,ko=1 4:n=4608,value=15161,clear=4608,ko=0
+Alternative: move4
+commit	20	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 66387
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 61/65 status 00 bag [86, 34, 43, 64]
+legal: press center
+Alternative: center
+commit	21	press	Preserve high health and avoid extra wild encounters on the return trip.
+#22 frame 69264
+battle trainer wins=4 map=1000 | VENUSAUR L16 HP 61/65 PLUS effective [hp,atk,def,spe,spa,spd]=[65, 34, 51, 38, 24, 22] status=00
+vs RAPIDASH L11 bar 48/48 public types=[10, 10] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 8 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=983 transitions=25685 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14886,clear=4608,ko=0 2:n=4608,value=15137,clear=4608,ko=0 3:n=1536,value=14719,clear=1535,ko=1 4:n=1536,value=14904,clear=1536,ko=0
+Alternative: move1
+commit	22	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 69945
+battle trainer wins=4 map=1000 | VENUSAUR L16 HP 61/65 PLUS effective [hp,atk,def,spe,spa,spd]=[65, 34, 51, 38, 24, 22] status=00
+vs RAPIDASH L11 bar 42/48 public types=[10, 10] BST=500
+Exposure: since previous prompt HP 61 -> 61, opposing bar 48 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 7 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=239 transitions=21902 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14971,clear=4608,ko=0 2:n=4608,value=15177,clear=4608,ko=0 3:n=1536,value=14831,clear=1536,ko=0 4:n=1536,value=14901,clear=1536,ko=0
+Alternative: move1
+commit	23	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 70359
+battle trainer wins=4 map=1000 | VENUSAUR L16 HP 58/65 PLUS effective [hp,atk,def,spe,spa,spd]=[65, 34, 51, 38, 24, 22] status=00
+vs RAPIDASH L11 bar 1/48 public types=[10, 10] BST=500
+Exposure: since previous prompt HP 61 -> 58, opposing bar 42 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 6 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1 transitions=12288 predictor=pressure reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15162,clear=1536,ko=0 2:n=1536,value=15235,clear=1536,ko=0 3:n=4608,value=15263,clear=4608,ko=0 4:n=4608,value=15263,clear=4608,ko=0
+Alternative: move4
+commit	24	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 71138
+battle trainer wins=4 map=1000 | VENUSAUR L17 HP 60/68 PLUS effective [hp,atk,def,spe,spa,spd]=[68, 36, 55, 41, 25, 23] status=00
+vs SHELLDER L11 bar 48/48 public types=[11, 11] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 6 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=167 transitions=19262 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14929,clear=4608,ko=0 2:n=4608,value=15171,clear=4608,ko=0 3:n=1536,value=14783,clear=1536,ko=0 4:n=1536,value=14928,clear=1536,ko=0
+Alternative: move1
+commit	25	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 71665
+battle trainer wins=4 map=1000 | VENUSAUR L17 HP 60/68 PLUS effective [hp,atk,def,spe,spa,spd]=[68, 36, 55, 41, 25, 23] status=00
+vs PIDGEY L11 bar 48/48 public types=[0, 2] BST=251
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 5 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=45 transitions=13817 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14975,clear=1536,ko=0 2:n=4608,value=15175,clear=4608,ko=0 3:n=1536,value=14824,clear=1536,ko=0 4:n=4608,value=15208,clear=4608,ko=0
+Alternative: move2
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 72265
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 60/68 status 00 bag [86, 34, 43, 64]
+legal: press center
+Alternative: press
+commit	27	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#28 frame 86660
+battle trainer wins=5 map=1000 | VENUSAUR L17 HP 68/68 PLUS effective [hp,atk,def,spe,spa,spd]=[68, 36, 55, 41, 25, 23] status=00
+vs UMBREON L14 bar 48/48 public types=[17, 17] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1819 transitions=29175 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14882,clear=4597,ko=11 2:n=4608,value=14982,clear=4600,ko=8 3:n=1536,value=14579,clear=1530,ko=6 4:n=1536,value=14803,clear=1531,ko=5
+Alternative: move1
+commit	28	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 86921
+battle trainer wins=5 map=1000 | VENUSAUR L17 HP 68/68 PLUS effective [hp,atk,def,spe,spa,spd]=[68, 36, 55, 41, 25, 23] status=00
+vs UMBREON L14 bar 34/48 public types=[17, 17] BST=525
+Exposure: since previous prompt HP 68 -> 68, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 9 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=738 transitions=28020 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14994,clear=4603,ko=5 2:n=1536,value=14801,clear=1530,ko=6 3:n=1536,value=14799,clear=1532,ko=4 4:n=4608,value=14834,clear=4589,ko=19
+Alternative: move4
+commit	29	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 87375
+battle trainer wins=5 map=1000 | VENUSAUR L17 HP 60/68 PLUS effective [hp,atk,def,spe,spa,spd]=[68, 36, 55, 41, 25, 23] status=00
+vs UMBREON L14 bar 5/48 public types=[17, 17] BST=525
+Exposure: since previous prompt HP 68 -> 60, opposing bar 34 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 9 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 9 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1 transitions=12288 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14879,clear=1534,ko=2 2:n=4608,value=15239,clear=4608,ko=0 3:n=1536,value=15182,clear=1536,ko=0 4:n=4608,value=15239,clear=4608,ko=0
+Alternative: move4
+commit	30	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 96892
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 18 HP 71/71 status 00 bag [86, 34, 43, 64, 84]
+legal: rival skip
+Alternative: skip
+commit	31	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#32 frame 99222
+battle trainer wins=6 map=3041 | VENUSAUR L18 HP 71/71 PLUS effective [hp,atk,def,spe,spa,spd]=[71, 38, 58, 43, 27, 25] status=00
+vs CLAMPERL L14 bar 48/48 public types=[11, 11] BST=345
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=392 transitions=22182 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15147,clear=4608,ko=0 2:n=4608,value=15393,clear=4608,ko=0 3:n=1536,value=14972,clear=1536,ko=0 4:n=1536,value=15172,clear=1536,ko=0
+Alternative: move1
+commit	32	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 99504
+battle trainer wins=6 map=3041 | VENUSAUR L18 HP 64/71 PLUS effective [hp,atk,def,spe,spa,spd]=[71, 38, 58, 43, 27, 25] status=00
+vs CLAMPERL L14 bar 4/48 public types=[11, 11] BST=345
+Exposure: since previous prompt HP 71 -> 64, opposing bar 48 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 9 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=1 transitions=12288 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15102,clear=1536,ko=0 2:n=4608,value=15285,clear=4608,ko=0 3:n=1536,value=15251,clear=1536,ko=0 4:n=4608,value=15285,clear=4608,ko=0
+Alternative: move4
+commit	33	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 100209
+battle trainer wins=6 map=3041 | VENUSAUR L19 HP 68/75 PLUS effective [hp,atk,def,spe,spa,spd]=[75, 40, 60, 45, 28, 26] status=00
+vs BEEDRILL L14 bar 48/48 public types=[6, 3] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 8 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=700 transitions=27113 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14475,clear=1536,ko=0 2:n=4608,value=14764,clear=4608,ko=0 3:n=1536,value=14665,clear=1536,ko=0 4:n=4608,value=14791,clear=4608,ko=0
+Alternative: move2
+commit	34	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 116932
+battle trainer wins=7 map=6002 | VENUSAUR L19 HP 75/75 PLUS effective [hp,atk,def,spe,spa,spd]=[75, 40, 60, 45, 28, 26] status=00
+vs HOPPIP L15 bar 48/48 public types=[12, 2] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=55 transitions=14341 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15931,clear=1536,ko=0 2:n=4608,value=16193,clear=4608,ko=0 3:n=1536,value=15706,clear=1536,ko=0 4:n=4608,value=16194,clear=4608,ko=0
+Alternative: move2
+commit	35	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#36 frame 117520
+battle trainer wins=7 map=6002 | VENUSAUR L19 HP 75/75 PLUS effective [hp,atk,def,spe,spa,spd]=[75, 40, 60, 45, 28, 26] status=00
+vs QUILAVA L17 bar 48/48 public types=[10, 10] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=1342 transitions=28129 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15617,clear=4607,ko=1 2:n=4608,value=15843,clear=4607,ko=1 3:n=1536,value=15398,clear=1533,ko=3 4:n=1536,value=15622,clear=1536,ko=0
+Alternative: move1
+commit	36	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#37 frame 117854
+battle trainer wins=7 map=6002 | VENUSAUR L19 HP 70/75 PLUS effective [hp,atk,def,spe,spa,spd]=[75, 40, 60, 45, 28, 26] status=00
+vs QUILAVA L17 bar 22/48 public types=[10, 10] BST=405
+Exposure: since previous prompt HP 75 -> 70, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 9 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=64 transitions=18340 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15799,clear=4608,ko=0 2:n=4608,value=16034,clear=4608,ko=0 3:n=1536,value=15719,clear=1536,ko=0 4:n=1536,value=15803,clear=1536,ko=0
+Alternative: move1
+commit	37	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#38 frame 119507
+battle trainer wins=8 map=6002 | VENUSAUR L20 HP 73/78 PLUS effective [hp,atk,def,spe,spa,spd]=[78, 42, 63, 47, 29, 27] status=00
+vs SKIPLOOM L18 bar 48/48 public types=[12, 2] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 8 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=129 transitions=15553 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15686,clear=1536,ko=0 2:n=4608,value=16024,clear=4608,ko=0 3:n=1536,value=15398,clear=1534,ko=2 4:n=4608,value=16023,clear=4608,ko=0
+Alternative: move4
+commit	38	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#39 frame 119785
+battle trainer wins=8 map=6002 | VENUSAUR L20 HP 68/78 PLUS effective [hp,atk,def,spe,spa,spd]=[78, 42, 63, 47, 29, 27] status=00
+vs SKIPLOOM L18 bar 48/48 public types=[12, 2] BST=340
+Exposure: since previous prompt HP 73 -> 68, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 8 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=96 transitions=15629 predictor=pressure reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15699,clear=1536,ko=0 2:n=4608,value=15876,clear=4608,ko=0 3:n=1536,value=15373,clear=1536,ko=0 4:n=4608,value=15874,clear=4608,ko=0
+Alternative: move4
+commit	39	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#40 frame 120863
+battle trainer wins=8 map=6002 | VENUSAUR L20 HP 68/78 PLUS effective [hp,atk,def,spe,spa,spd]=[78, 42, 63, 47, 29, 27] status=00
+vs SLOWBRO L18 bar 48/48 public types=[11, 14] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=1 slower=8. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 7 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=2150 transitions=30070 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14170,clear=1456,ko=80 2:n=4608,value=15177,clear=4580,ko=28 3:n=4608,value=14580,clear=4505,ko=103 4:n=1536,value=14276,clear=1462,ko=74
+Alternative: move3
+commit	40	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#41 frame 121216
+battle trainer wins=8 map=6002 | VENUSAUR L20 HP 68/78 PLUS effective [hp,atk,def,spe,spa,spd]=[78, 42, 63, 47, 29, 27] status=00
+vs SLOWBRO L18 bar 27/48 public types=[11, 14] BST=490
+Exposure: since previous prompt HP 68 -> 68, opposing bar 48 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=1 slower=8. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 6 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=2102 transitions=28734 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14392,clear=1471,ko=65 2:n=4608,value=14763,clear=4490,ko=118 3:n=4608,value=14845,clear=4508,ko=100 4:n=1536,value=14511,clear=1481,ko=55
+Alternative: move2
+commit	41	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#42 frame 121947
+battle trainer wins=8 map=6002 | VENUSAUR L20 HP 15/78 PLUS effective [hp,atk,def,spe,spa,spd]=[78, 42, 63, 47, 29, 27] status=20
+vs SLOWBRO L18 bar 7/48 public types=[11, 14] BST=490
+Exposure: since previous prompt HP 68 -> 15, opposing bar 27 -> 7. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=1 slower=8. Not observed enemy speed.
+1: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 6 physical ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=931 transitions=17154 predictor=pressure reply-window-loss=Some(45) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=852,clear=189,ko=1343 2:n=4608,value=3081,clear=1243,ko=3358 3:n=4608,value=3076,clear=1243,ko=3358 4:n=1536,value=1626,clear=267,ko=1265
+Alternative: move3
+commit	42	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=122154 wins=8 status=done: lead fainted

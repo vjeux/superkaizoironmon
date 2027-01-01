@@ -1,0 +1,150 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [36]
+battle lab wins=0 map=4003 | SLOWKING L5 HP 27/27 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[27, 16, 14, 10, 8, 14] status=00
+vs RALTS L8 bar 48/48 public types=[14, 14] BST=198
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=6 slower=23. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=606 transitions=15596 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=8167,clear=2109,ko=963 4:n=3072,value=9687,clear=2452,ko=620
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10289
+battle lab wins=0 map=4003 | SLOWKING L5 HP 22/27 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[27, 16, 14, 10, 8, 14] status=00
+vs RALTS L8 bar 20/48 public types=[14, 14] BST=198
+Exposure: since previous prompt HP 27 -> 22, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=6 slower=23. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=78 transitions=9397 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=10547,clear=2648,ko=424 4:n=3072,value=12209,clear=3017,ko=55
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11015
+level-up: BELLY DRUM power=0 acc=0 type=0 prio=0
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0
+2: RETURN power=1 acc=100 type=0 prio=0 contact
+3: BATON PASS power=0 acc=0 type=0 prio=0
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36693
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SLOWKING L7 SYNCHRONIZE [34, 20, 18, 13, 10, 17] ["PAIN SPLIT", "RETURN", "BATON PASS", "DOUBLE-EDGE"] strength=21437
+Checkpoint: crossing-v1 estimated scout minus keep value -0.077331; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 34/34 status 00 bag [36, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38322
+wild WOBBUFFET L6: flee or spend medicine; HP 33/34 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39656
+battle trainer wins=1 map=1000 | SLOWKING L7 HP 33/34 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[34, 20, 18, 13, 10, 17] status=00
+vs CARVANHA L9 bar 48/48 public types=[11, 17] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move4 item1
+Tree: nodes=1488 transitions=36493 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=11599,clear=5123,ko=1021 4:n=6144,value=11786,clear=5224,ko=920
+Alternative: move2
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40060
+battle trainer wins=1 map=1000 | SLOWKING L7 HP 26/34 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[34, 20, 18, 13, 10, 17] status=00
+vs CARVANHA L9 bar 27/48 public types=[11, 17] BST=305
+Exposure: since previous prompt HP 33 -> 26, opposing bar 48 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move4 item1
+Tree: nodes=109 transitions=25213 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13717,clear=5978,ko=166 4:n=6144,value=13513,clear=5923,ko=221
+Alternative: move4
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40365
+battle trainer wins=1 map=1000 | SLOWKING L7 HP 23/34 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[34, 20, 18, 13, 10, 17] status=00
+vs CARVANHA L9 bar 20/48 public types=[11, 17] BST=305
+Exposure: since previous prompt HP 26 -> 23, opposing bar 27 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: RETURN power=1 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move4 item1
+Tree: nodes=63 transitions=19706 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13258,clear=5855,ko=289 4:n=6144,value=13942,clear=6078,ko=66
+Alternative: move2
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41253
+battle trainer wins=1 map=1000 | SLOWKING L8 HP 22/37 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[37, 23, 20, 15, 11, 19] status=00
+vs ZAPDOS L9 bar 48/48 public types=[13, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=2 slower=36. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: RETURN power=1 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move4 item1
+Tree: nodes=3444 transitions=39126 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=5700,clear=2837,ko=3180 4:n=6144,value=5557,clear=2782,ko=3234
+Alternative: move4
+commit	9	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 41500
+battle trainer wins=1 map=1000 | SLOWKING L8 HP 9/37 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[37, 23, 20, 15, 11, 19] status=00
+vs ZAPDOS L9 bar 45/48 public types=[13, 2] BST=580
+Exposure: since previous prompt HP 22 -> 9, opposing bar 48 -> 45. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=2 slower=36. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: RETURN power=1 acc=100 type=0 prio=0 contact PP 18 physical ability-adjusted acc=100
+3: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move4 item1
+Tree: nodes=420 transitions=21518 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=2064,value=-1000,clear=0,ko=2064 4:n=5136,value=-600,clear=148,ko=4988 5:n=5136,value=1395,clear=896,ko=4240
+Alternative: move4
+commit	10	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 42167
+battle trainer wins=1 map=1000 | SLOWKING L8 HP 15/37 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[37, 23, 20, 15, 11, 19] status=00
+vs ZAPDOS L9 bar 45/48 public types=[13, 2] BST=580
+Exposure: since previous prompt HP 9 -> 15, opposing bar 45 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=2 slower=36. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: RETURN power=1 acc=100 type=0 prio=0 contact PP 18 physical ability-adjusted acc=100
+3: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move4
+Tree: nodes=170 transitions=20523 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-313,clear=301,ko=5843 4:n=6144,value=511,clear=659,ko=5485
+Alternative: move2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=42482 wins=1 status=t47,45: lead fainted

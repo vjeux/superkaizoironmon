@@ -1,0 +1,78 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [17]
+battle lab wins=0 map=4003 | MEDICHAM L5 HP 25/25 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[25, 9, 11, 12, 16, 6] status=00
+vs POOCHYENA L8 bar 48/48 public types=[17, 17] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=9 slower=11. Not observed enemy speed.
+1: MIRROR COAT power=1 acc=100 type=14 prio=-5 PP 20 special ability-adjusted acc=100
+2: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+3: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+4: DOOM DESIRE power=120 acc=85 type=8 prio=0 PP 5 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2459 transitions=18644 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=1996,clear=693,ko=2379 3:n=3072,value=2391,clear=784,ko=2288
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10539
+battle lab wins=0 map=4003 | MEDICHAM L5 HP 19/25 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[25, 9, 11, 12, 16, 6] status=00
+vs POOCHYENA L8 bar 11/48 public types=[17, 17] BST=220
+Exposure: since previous prompt HP 25 -> 19, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=9 slower=11. Not observed enemy speed.
+1: MIRROR COAT power=1 acc=100 type=14 prio=-5 PP 20 special ability-adjusted acc=100
+2: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+3: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+4: DOOM DESIRE power=120 acc=85 type=8 prio=0 PP 5 physical ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=155 transitions=10992 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=9152,clear=2325,ko=747 3:n=3072,value=8984,clear=2289,ko=783
+Alternative: move3
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36958
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MEDICHAM L6 RAIN DISH [28, 10, 12, 14, 18, 7] ["MIRROR COAT", "ROCK BLAST", "SOLARBEAM", "DOOM DESIRE"] strength=3724
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 28/28 status 00 bag [17, 220, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37937
+Forest: SPOINK L8; commit on capture, without checking its stats | map 1000 level 6 HP 28/28 status 00 bag [17, 220, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 330, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38438
+wild SPOINK L8: flee or spend medicine; HP 12/28 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 38824
+wild SPOINK L8: flee or spend medicine; HP 7/28 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	6	item2	Treat urgent damage or status in battle before attempting another escape.
+#7 frame 39559
+wild capture: 11 throws in budget, HP 26/28; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	7	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#8 frame 41440
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+Forest: EXEGGCUTE L5; commit on capture, without checking its stats | map 1000 level 6 HP 26/28 status 00 bag [17, 220]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 325, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 42253
+Forest: ESPEON L8; commit on capture, without checking its stats | map 1000 level 6 HP 26/28 status 00 bag [17, 220]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 525, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 42253
+wild capture: 4 throws in budget, HP 26/28; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=43012 wins=1 status=lead fainted during capture

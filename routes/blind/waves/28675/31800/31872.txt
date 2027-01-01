@@ -1,0 +1,107 @@
+#1 frame 9799
+Bedroom PC withdrawn; bag IDs [179]
+battle lab wins=0 map=4003 | DEWGONG L5 HP 26/26 NATURAL CURE effective [hp,atk,def,spe,spa,spd]=[26, 14, 15, 17, 10, 6] status=00
+vs AMPHAROS L8 bar 48/48 public types=[13, 13] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 5 physical ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4142 transitions=17004 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=730,clear=138,ko=918 3:n=2592,value=1567,clear=501,ko=2091 4:n=2592,value=1172,clear=424,ko=2167
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10297
+battle lab wins=0 map=4003 | DEWGONG L5 HP 26/26 NATURAL CURE effective [hp,atk,def,spe,spa,spd]=[26, 14, 15, 17, 10, 6] status=00
+vs AMPHAROS L8 bar 25/48 public types=[13, 13] BST=500
+Exposure: since previous prompt HP 26 -> 26, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 9 physical ability-adjusted acc=100
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 5 physical ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=511 transitions=12188 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=3598,clear=363,ko=693 3:n=2592,value=4764,clear=1116,ko=1476 4:n=2592,value=4896,clear=1141,ko=1451
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11533
+level-up: CRUNCH power=80 acc=100 type=17 prio=0 contact
+1: BARRAGE power=15 acc=85 type=0 prio=0
+2: SHEER COLD power=1 acc=30 type=15 prio=0
+3: SLUDGE BOMB power=90 acc=100 type=3 prio=0
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37069
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: DEWGONG L9 NATURAL CURE [39, 22, 23, 27, 15, 7] ["BARRAGE", "CRUNCH", "SLUDGE BOMB", "MEGA KICK"] strength=18522
+Checkpoint: crossing-v1 estimated scout minus keep value +0.024746; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 39/39 status 00 bag [179, 29, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37996
+Forest: CHIMECHO L5; commit on capture, without checking its stats | map 1000 level 9 HP 39/39 status 00 bag [179, 29, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 425, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38768
+Forest: DELCATTY L6; commit on capture, without checking its stats | map 1000 level 9 HP 39/39 status 00 bag [179, 29, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 380, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 39551
+Forest: MILTANK L8; commit on capture, without checking its stats | map 1000 level 9 HP 39/39 status 00 bag [179, 29, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 490, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 39551
+wild capture: 4 throws in budget, HP 39/39; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 51264
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild DELCATTY L5: flee or spend medicine; HP 20/22 status=00
+item1: id=29 heal=100
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 51463
+wild DELCATTY L5: flee or spend medicine; HP 16/22 status=00
+item1: id=29 heal=100
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 51673
+wild DELCATTY L5: flee or spend medicine; HP 16/22 status=00
+item1: id=29 heal=100
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 52899
+battle trainer wins=1 map=1000 | MILTANK L8 HP 16/22 LIMBER effective [hp,atk,def,spe,spa,spd]=[22, 22, 15, 9, 27, 32] status=00
+vs MAGNEMITE L9 bar 48/48 public types=[13, 8] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+3: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 20 status ability-adjusted acc=60
+4: COTTON SPORE power=0 acc=85 type=12 prio=0 PP 40 status ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=29 heal=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=13415 transitions=54797 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=9385,clear=609,ko=254 2:n=4320,value=10351,clear=3321,ko=985 3:n=4320,value=10231,clear=3277,ko=1027 4:n=2256,value=9993,clear=1683,ko=563 5:n=864,value=9661,clear=624,ko=237
+Alternative: move3
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=53042 wins=1 status=t47,45: lead fainted
