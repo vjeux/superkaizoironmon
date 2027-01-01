@@ -181,6 +181,32 @@ fn entry(r: &mut Review, prompt: &str, n: usize, a: &str) -> Result<()> {
                 )?;
                 check="Check whether a legality guard, missing mechanic or resource reservation excluded the alternative.".into();
             }
+        } else if menu.len() == 1
+            && alt == "forced"
+            && text(prompt, "Alternative: ") == Some("forced")
+            && field(tree, "nodes=") == Some("1")
+            && field(tree, "transitions=") == Some("0")
+            && !tree.contains(":n=")
+        {
+            write!(
+                effect,
+                "{selected} was the sole offered move. The tree had zero transitions; there is no scored alternative."
+            )?;
+            check =
+                "Check the original legality and PP constraints, not an invented rollout result."
+                    .into();
+            r.unscored += 1;
+            issue(r);
+        } else if tree == "fallback=legal-pp" && text(prompt, "Alternative: ").is_some() {
+            r.unscored += 1;
+            issue(r);
+            write!(
+                effect,
+                "Unscored fallback: {selected} rather than {other}. No comparable tree estimate. The action was in the offered trainer menu."
+            )?;
+            check =
+                "Recheck PP, last visible rejection, and whether remaining moves can deal damage."
+                    .into();
         } else if tree.is_empty() && text(prompt, "Alternative: ").is_none() {
             // Manual interventions have no tree and no engine alternative.
             // Allow the worksheet, never an automatic sign-off. Never

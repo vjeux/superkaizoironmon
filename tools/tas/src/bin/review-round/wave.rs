@@ -171,7 +171,7 @@ impl Pool {
         }
         let public = fs::read_to_string(&export)?;
         let journal = fs::read_to_string(d.join("decisions.txt"))?;
-        let r = decision::review(&public)?;
+        let r = decision::review(&public).map_err(|_| "manual review required")?;
         let a = audit::audit(&journal);
         let num = reflect::validate(&public, &r.rows)?;
         if num != a.choices

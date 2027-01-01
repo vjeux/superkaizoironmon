@@ -386,6 +386,9 @@ impl Intel {
                 first = None;
                 crit = false;
             }
+            if !l.starts_with("FOE ") && l.contains(" USED ") {
+                self.rejected.clear();
+            }
             if l.contains("WOULDN'T OBEY")
                 || l.contains("CAN'T USE")
                 || l.contains("TAUNT PREVENTS")

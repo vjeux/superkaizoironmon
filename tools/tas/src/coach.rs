@@ -702,6 +702,30 @@ impl Play {
                     meds.clear();info.push_str("Exposure: conserve the only Potion above quarter HP without observed lethal pressure.\n");
                 }
                 s.planned = s.intel.plan(&v, notes, &chart, &actions, &meds, status);
+                if s.planned.is_none() && s.intel.rejected.len()<=3 {
+                    // Use the historical selector when search is out of
+                    // modeled actions, never outside the actual legal list.
+                    let mut masked=v.clone();
+                    for (i,m) in v.moves.iter().enumerate(){
+                        if !actions.contains(&format!("move{}",i+1)) || (m.power==0 && s.intel.rejected.iter().any(|l|l.contains("TAUNT"))) || matches!(m.id,120|153|262) {masked.pp[i]=0;}
+                    }
+                    let mut copy=*notes;
+                    copy.previous=None;
+                    let pick=copy.decide(&masked,&chart).or_else(||{
+                        (0..4).filter(|&i|masked.pp[i]>0 && notes.choice_band.is_none_or(|key|player::Name::from_display(&v.moves[i].name)==Some(key))).max_by_key(|&i|match v.moves[i].id {
+                            281 if !s.events.contains("DROWSY")=>6,
+                            207|260|48|109=>5,
+                            138|12|32|90|329=>0,
+                            _=>1,
+                        })
+                    });
+                    if let Some(i)=pick {
+                        let mut plan=engine::Plan::simple(&format!("move{}",i+1),"Use a legal fallback from the original attack selector or remaining PP when the tree cannot model a turn.");
+                        plan.analysis="Tree: fallback=legal-pp".into();
+                        notes.remember(&v,i);
+                        s.planned=Some(plan);
+                    }
+                }
             });
         }
         ask(self, info.trim_end(), &actions)
