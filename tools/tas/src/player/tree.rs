@@ -581,8 +581,49 @@ fn observation(p: Position, w: World, max: u32) -> u64 {
 // Keep the preexisting 1/8 approximation for poison; no hidden toxic count.
 fn own_residual(p: &mut Position, max: u32, ctx: Context) {
     if (p.enemy > 0 || ctx.post_ko_residual) && !p.cured && (ctx.poisoned || ctx.burn) {
-        p.hp = p.hp.saturating_sub((max / 8).max(1));
+        // A successful recharge move does not grant an action on the next
+        // send-out. Include the second status tick before our next choice.
+        // We do not know the next attacker or any level-up HP gain, so do
+        // not sample an attack from the old opponent for this extra turn.
+        let ticks = if p.enemy == 0 && p.recover { 2 } else { 1 };
+        p.hp = p.hp.saturating_sub(ticks * (max / 8).max(1));
     }
+}
+#[test]
+fn burn_through_forced_recharge() {
+    let ctx = Context {
+        burn: true,
+        post_ko_residual: true,
+        ..Default::default()
+    };
+    let p = Position {
+        hp: 24,
+        enemy: 0,
+        recover: true,
+        ..Default::default()
+    };
+    let mut a = p;
+    own_residual(&mut a, 110, ctx);
+    assert_eq!(a.hp, 0);
+    let mut b = Position {
+        recover: false,
+        ..p
+    };
+    own_residual(&mut b, 110, ctx);
+    assert_eq!(b.hp, 11);
+    let mut c = p;
+    own_residual(
+        &mut c,
+        110,
+        Context {
+            post_ko_residual: false,
+            ..ctx
+        },
+    );
+    assert_eq!(c.hp, 24);
+    let mut d = Position { enemy: 25, ..p };
+    own_residual(&mut d, 110, ctx);
+    assert_eq!(d.hp, 11);
 }
 #[test]
 fn residual_can_lose_after_a_knockout() {
@@ -1111,7 +1152,7 @@ impl Tree<'_> {
                                 p.drop[side] =
                                     (p.drop[side] + if m.id == 276 { 1 } else { 2 }).min(6)
                             }
-                            if matches!(m.id, 63 | 307 | 308) {
+                            if super::recharges(m.id) && dealt > 0 {
                                 p.recover = true
                             }
                             if r.at(t, 15) % 100 < flinch {

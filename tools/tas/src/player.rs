@@ -178,6 +178,18 @@ fn learn_from_clean_hits_not_berry_or_residual_turns() {
     n.record("TRAINER SENT OUT DRATINI!");
     assert_eq!(n.damage, [0; 4]);
 }
+/// Gen III EFFECT_RECHARGE, including Frenzy Plant. The extra turn is
+/// incurred on a connecting hit, not on a miss or immunity.
+pub(crate) const fn recharges(id: usize) -> bool {
+    matches!(id, 63 | 307 | 308 | 338)
+}
+#[test]
+fn all_four_recharge_attacks() {
+    assert_eq!(
+        (1..=354).filter(|&n| recharges(n)).collect::<Vec<_>>(),
+        [63, 307, 308, 338]
+    );
+}
 fn offensive(m: &Move) -> bool {
     offensive_at(m, m.power)
 }
@@ -266,7 +278,7 @@ pub(crate) fn loadout(moves: [&Move; 4], me: Actor, chart: &Chart) -> u64 {
                 284 | 323 => 114,
                 216 => 78,
                 218 => 22,
-                63 | 307 | 308 | 91 | 340 | 76 => 66,
+                id if recharges(id) || matches!(id, 91 | 340 | 76) => 66,
                 315 | 354 => 94,
                 _ => power(m, 100, 100, false) as u32,
             };
@@ -776,7 +788,7 @@ impl Notes {
                 if d[i] == 0 {
                     utility -= 100000
                 }
-                if matches!(m.id, 63 | 76 | 307 | 308 | 91 | 340) {
+                if recharges(m.id) || matches!(m.id, 76 | 91 | 340) {
                     utility -= 12000
                 }
                 if matches!(m.id, 36 | 38 | 66 | 344) {

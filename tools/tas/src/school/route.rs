@@ -299,7 +299,7 @@ impl Lead {
                             side.stats[1] = side.stats[1] * 2 / 3;
                             side.stats[2] = side.stats[2] * 2 / 3
                         }
-                        63 | 307 | 308 => recharge = d > 0,
+                        id if player::recharges(id) => recharge = d > 0,
                         _ => {}
                     }
                 }

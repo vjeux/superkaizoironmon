@@ -278,7 +278,7 @@ pub fn plan(v: &View, notes: &Notes, chart: &Chart, heal: u32, prices: Prices) -
                 recoil: matches!(m.id, 36 | 38 | 66 | 344),
                 drop: matches!(m.id, 315 | 354 | 276),
                 charge: matches!(m.id, 91 | 340 | 76),
-                recharge: matches!(m.id, 63 | 307 | 308),
+                recharge: super::recharges(m.id),
                 flinch: m.id == 252 && first,
             }
         });

@@ -205,7 +205,7 @@ fn simulate(tab: &Tables, id: u64, weights: Option<Prices>, tree_budget: usize) 
                             mine.stats[1] = mine.stats[1] * 2 / 3;
                             mine.stats[2] = mine.stats[2] * 2 / 3
                         }
-                        63 | 307 | 308 => recharge = true,
+                        id if crate::player::recharges(id) => recharge = d > 0,
                         252 => flinch = hit_first,
                         _ => (),
                     }

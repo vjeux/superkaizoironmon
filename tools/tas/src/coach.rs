@@ -678,6 +678,13 @@ impl Play {
             )?;
             if ok {
                 priority |= priority_hit(m);
+                if player::recharges(m.id) {
+                    writeln!(
+                        info,
+                        "Exposure: a hit with {} costs the next turn even after a KO if the trainer has another opponent.",
+                        m.name
+                    )?;
+                }
                 if matches!(m.id, 13 | 76 | 91 | 130 | 143 | 340) {
                     writeln!(
                         info,

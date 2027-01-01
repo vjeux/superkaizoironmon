@@ -66,24 +66,10 @@ pub(super) struct Turn {
 }
 fn ranked(a: Attack) -> bool {
     a.power > 1
+        && !crate::player::recharges(a.id)
         && !matches!(
             a.id,
-            120 | 153
-                | 138
-                | 13
-                | 143
-                | 63
-                | 307
-                | 308
-                | 130
-                | 76
-                | 255
-                | 264
-                | 276
-                | 284
-                | 323
-                | 315
-                | 354
+            120 | 153 | 138 | 13 | 143 | 130 | 76 | 255 | 264 | 276 | 284 | 323 | 315 | 354
         )
 }
 fn viability(a: Attack, turn: Turn, coin: u8, coin2: u8) -> i16 {
@@ -106,7 +92,11 @@ fn viability(a: Attack, turn: Turn, coin: u8, coin2: u8) -> i16 {
         {
             1
         }
-        63 | 307 | 308 | 276 if resisted || if quicker { health >= 60 } else { health > 40 } => -1,
+        id if (crate::player::recharges(id) || id == 276)
+            && (resisted || if quicker { health >= 60 } else { health > 40 }) =>
+        {
+            -1
+        }
         315 | 354 if resisted || health <= if quicker { 80 } else { 60 } => -1,
         284 | 323 if resisted || target <= if quicker { 70 } else { 50 } => -1,
         13 | 76 | 130 | 143 => {
