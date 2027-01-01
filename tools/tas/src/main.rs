@@ -203,7 +203,8 @@ fn run() -> Result<()> {
             | "potion-shift-save" | "berry-save" | "berry-shift-save" | "crossing"
             | "crossing-check" | "pewter-smart" | "pewter-shift" | "pewter-value"
             | "carry-smart" | "carry-shift" | "spend-smart" | "spend-shift"
-            | "scout-recovery" | "snorlax-smart" | "snorlax-shift" | "rage-lesson"),
+            | "scout-recovery" | "snorlax-smart" | "snorlax-shift" | "rage-lesson"
+            | "shared-smart" | "shared-shift"),
             stock,
             count,
             budget,

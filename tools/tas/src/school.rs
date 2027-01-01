@@ -372,8 +372,18 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> 
     if mode == "rage-lesson" {
         return route::lesson(&tab, n, tree_budget, offset);
     }
-    if matches!(mode, "snorlax-smart" | "snorlax-shift") {
-        return route::head_to_head::run(&tab, n, tree_budget, offset, mode == "snorlax-shift");
+    if matches!(
+        mode,
+        "snorlax-smart" | "snorlax-shift" | "shared-smart" | "shared-shift"
+    ) {
+        return route::head_to_head::run(
+            &tab,
+            n,
+            tree_budget,
+            offset,
+            mode.ends_with("-shift"),
+            mode.starts_with("shared-"),
+        );
     }
     if mode == "scout-recovery" {
         return route::reflex::crossing::recovery::run(&tab, n, tree_budget, offset);

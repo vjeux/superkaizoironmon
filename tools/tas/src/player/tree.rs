@@ -8,6 +8,7 @@ use crate::{
     rom::{Chart, Move},
     scout::Actor,
 };
+mod calibration;
 mod gym;
 mod hiding;
 mod opponent;
@@ -54,6 +55,8 @@ pub struct Context {
     // block. Zero selects the baseline (also used outside that block).
     pub gym_tail: u8,
     pub post_ko_residual: bool,
+    /// Use a prior clean bar delta to constrain hypothetical same-class bulk.
+    pub share_hits: bool,
     pub repeat_id: Option<usize>,
     pub can_setup: bool,
     pub ohko_risk: bool,
@@ -1345,12 +1348,16 @@ pub fn search_with(
         }
     }
     let mut prior = [0i32; N];
+    let anchors = calibration::evidence(v, notes, ctx);
     let mut worlds = Vec::with_capacity(48);
     for (k, mut foe) in scenarios(v).enumerate() {
         let r = Draw(k as u64 + 100000);
         foe.ability = notes.immunity;
         if let Some(t) = notes.transformed_type {
             foe.types = [t, t]
+        }
+        if anchors != [None; 2] {
+            calibration::adjust(&mut foe, v, notes, chart, anchors, r);
         }
         for (i, &d) in notes.enemy_def.iter().enumerate() {
             let j = [2, 5][i];

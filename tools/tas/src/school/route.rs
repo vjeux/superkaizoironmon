@@ -39,6 +39,7 @@ struct Lead {
     gym_value: bool,
     spend_probe: bool,
     snorlax: bool,
+    share_hits: bool,
 }
 impl Lead {
     fn new(g: &mut Dice, t: &Tables, s: &Species, level: u32) -> Self {
@@ -61,6 +62,7 @@ impl Lead {
             gym_value: false,
             spend_probe: false,
             snorlax: false,
+            share_hits: false,
         }
     }
     fn grow(&mut self, n: u32) {
@@ -177,6 +179,7 @@ impl Lead {
                         || self.fresh_heal && turn == 0 && self.hp * 3 <= side.stats[0]);
                 let ctx = Context {
                     stages,
+                    share_hits: self.share_hits,
                     smart: self.smart_plan,
                     can_setup: self.setup && levels != GYM,
                     reserves: (levels.len() - 1 - j) as u8,

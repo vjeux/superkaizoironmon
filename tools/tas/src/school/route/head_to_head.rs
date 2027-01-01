@@ -39,7 +39,7 @@ pub(super) fn choose(
     };
     history.decide(&b, chart)
 }
-fn pair(t: &Tables, key: u64, shift: bool, budget: usize, results: &mut [Score; 6]) {
+fn pair(t: &Tables, key: u64, shift: bool, budget: usize, results: &mut [Score; 6], shared: bool) {
     for band in 0..3 {
         let mut g = Dice(key ^ ((band as u64 + 1) * 0x9714ab));
         let mut s = g.draw(&t.species);
@@ -80,9 +80,10 @@ fn pair(t: &Tables, key: u64, shift: bool, budget: usize, results: &mut [Score; 
                 }
             }
         };
-        lead.snorlax = true;
+        lead.snorlax = !shared;
         let base = eval(lead.clone());
         lead.snorlax = false;
+        lead.share_hits = shared;
         let tree = eval(lead);
         results[band * 2].add(base, base);
         results[band * 2 + 1].add(tree, base);
@@ -94,13 +95,14 @@ pub(in crate::school) fn run(
     budget: usize,
     offset: u64,
     shift: bool,
+    shared: bool,
 ) -> Result<()> {
     if !(192..=12288).contains(&budget) || offset.checked_add(n).is_none() {
         return Err("bad comparison dimensions".into());
     }
     let workers = thread::available_parallelism()
         .map_or(1, |x| x.get())
-        .min(76) as u64;
+        .min(if shared { 24 } else { 76 }) as u64;
     let now = std::time::Instant::now();
     let mut totals = [Score::default(); 6];
     thread::scope(|scope| {
@@ -109,7 +111,7 @@ pub(in crate::school) fn run(
                 scope.spawn(move || {
                     let mut part = [Score::default(); 6];
                     for i in (k..n).step_by(workers as usize) {
-                        pair(t, offset + i, shift, budget, &mut part);
+                        pair(t, offset + i, shift, budget, &mut part, shared);
                     }
                     part
                 })
@@ -121,8 +123,15 @@ pub(in crate::school) fn run(
             }
         }
     });
+    let names = if shared {
+        ["independent", "shared-hit"]
+    } else {
+        ["493f4fd", "current"]
+    };
     println!(
-        "493f4fd vs current, n={n} per band, budget={budget}, offset={offset} shift={shift}, elapsed={:?}",
+        "{} vs {}, n={n} per band, budget={budget}, offset={offset} shift={shift}, elapsed={:?}",
+        names[0],
+        names[1],
         now.elapsed()
     );
     for (i, r) in totals.iter().enumerate() {
@@ -130,7 +139,7 @@ pub(in crate::school) fn run(
         println!(
             "{} {} first={} through={} with-potion={} gains={} losses={}",
             ["lab", "forest", "gym"][i / 2],
-            ["493f4fd", "current"][i % 2],
+            names[i % 2],
             r.first,
             r.wins,
             r.med,

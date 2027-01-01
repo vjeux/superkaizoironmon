@@ -566,6 +566,7 @@ impl Intel {
         }
         let ctx = Context {
             last_physical: self.strongest_physical,
+            share_hits: false,
             repeat_accuracy: self
                 .tells
                 .last
