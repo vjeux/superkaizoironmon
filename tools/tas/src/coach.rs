@@ -685,6 +685,15 @@ impl Play {
             let state = self.straight.as_mut().unwrap().blind.as_mut().unwrap();
             let wins = state.wins;
             let pewter_wins = state.pewter_wins;
+            let fighting_leader = matches!(
+                (
+                    map,
+                    state.pewter_wins,
+                    state.cerulean_wins,
+                    state.vermilion_wins
+                ),
+                (6002, 1, _, _) | (7005, _, 2, _) | (9006, _, _, 3)
+            );
             let notes = &mut state.notes;
             SEAT.with_borrow_mut(|s| {
                 let s = s.as_mut().unwrap();
@@ -697,6 +706,8 @@ impl Play {
                 if s.intel.gym_tail>0 {info.push_str(&format!("Exposure: Pewter continuation with {} foes after this one. Price the remaining Potion against HP carried forward.\n",s.intel.gym_tail));}
                 let count:u8=if map==1000{match wins{1|3=>2,2|4=>3,_=>1}}else{1};
                 s.intel.reserves=count.saturating_sub(s.intel.sent.max(1));
+                s.intel.post_ko_residual=(fighting_leader && (1..6).contains(&s.intel.sent)) || (map==1000 && s.intel.sent>0 && s.intel.reserves>0);
+                if s.intel.post_ko_residual && status&0x98!=0 {info.push_str("Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.\n");}
                 if s.intel.setup_allowed{info.push_str(&format!("Exposure: own stages {:?} accuracy {aim}, estimated remaining after this foe {}.\n",stages.0,s.intel.reserves));}
                 if reserve && notes.incoming*6<v.hp*5 && meds.len()==1 && meds[0].1==13{
                     meds.clear();info.push_str("Exposure: conserve the only Potion above quarter HP without observed lethal pressure.\n");

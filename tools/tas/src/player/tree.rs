@@ -53,6 +53,7 @@ pub struct Context {
     // Exact number of subsequent forced opponents in the fixed Pewter
     // block. Zero selects the baseline (also used outside that block).
     pub gym_tail: u8,
+    pub post_ko_residual: bool,
     pub repeat_id: Option<usize>,
     pub can_setup: bool,
     pub ohko_risk: bool,
@@ -575,6 +576,52 @@ fn observation(p: Position, w: World, max: u32) -> u64 {
     }
     key
 }
+// The opponent can faint and be replaced before burn is processed. A
+// known remaining trainer party is not a free pass to the next prompt.
+// Keep the preexisting 1/8 approximation for poison; no hidden toxic count.
+fn own_residual(p: &mut Position, max: u32, ctx: Context) {
+    if (p.enemy > 0 || ctx.post_ko_residual) && !p.cured && (ctx.poisoned || ctx.burn) {
+        p.hp = p.hp.saturating_sub((max / 8).max(1));
+    }
+}
+#[test]
+fn residual_can_lose_after_a_knockout() {
+    let ctx = Context {
+        burn: true,
+        post_ko_residual: true,
+        ..Default::default()
+    };
+    let mut p = Position {
+        hp: 13,
+        enemy: 0,
+        ..Default::default()
+    };
+    let mut last = p;
+    own_residual(
+        &mut last,
+        154,
+        Context {
+            post_ko_residual: false,
+            ..ctx
+        },
+    );
+    assert_eq!(last.hp, 13);
+    let mut cured = Position { cured: true, ..p };
+    own_residual(&mut cured, 154, ctx);
+    assert_eq!(cured.hp, 13);
+    own_residual(&mut p, 154, ctx);
+    assert_eq!(p.hp, 0);
+    let mut edge = Edge::default();
+    edge.add(-1000, p);
+    assert_eq!((edge.won, edge.dead), (0, 1));
+    let mut q = Position {
+        hp: 30,
+        enemy: 1,
+        ..Default::default()
+    };
+    own_residual(&mut q, 154, ctx);
+    assert_eq!(q.hp, 11);
+}
 struct Tree<'a> {
     v: &'a View,
     notes: &'a Notes,
@@ -1096,9 +1143,7 @@ impl Tree<'_> {
         if p.enemy > 0 && p.poison {
             p.enemy = p.enemy.saturating_sub((w.foe.stats[0] / 8).max(1))
         }
-        if p.enemy > 0 && !p.cured && (self.ctx.poisoned || self.ctx.burn) {
-            p.hp = p.hp.saturating_sub((self.v.mine.stats[0] / 8).max(1))
-        }
+        own_residual(p, self.v.mine.stats[0], self.ctx);
     }
     fn value(&self, p: Position, w: World) -> i32 {
         if p.hp == 0 {

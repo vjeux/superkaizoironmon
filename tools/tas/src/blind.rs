@@ -151,6 +151,8 @@ pub struct Blind {
     pub pp_low: bool,
     pub wins: usize,
     pub pewter_wins: u8,
+    pub cerulean_wins: u8,
+    pub vermilion_wins: u8,
     pub runners: Vec<usize>,
     pub final_runner: Option<usize>,
     pub route_balls: bool,
@@ -524,10 +526,13 @@ impl Play {
     pub(crate) fn note_victory(&mut self) {
         crate::coach::clear_offer();
         crate::coach::event("Trainer defeated.");
-        let pewter = self.map() == 6002;
+        let map = self.map();
         let b = self.blind_mut();
-        if pewter {
-            b.pewter_wins = b.pewter_wins.saturating_add(1);
+        match map {
+            6002 => b.pewter_wins = b.pewter_wins.saturating_add(1),
+            7005 => b.cerulean_wins = b.cerulean_wins.saturating_add(1),
+            9006 => b.vermilion_wins = b.vermilion_wins.saturating_add(1),
+            _ => (),
         }
         b.wins += 1;
         b.notes = Notes::default();

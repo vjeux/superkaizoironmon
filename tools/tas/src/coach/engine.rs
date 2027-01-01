@@ -89,6 +89,7 @@ pub(super) struct Intel {
     public_moves: Vec<crate::rom::Move>,
     tells: Tells,
     pub use_smart: bool,
+    pub post_ko_residual: bool,
     pub gym_tail: u8,
     pub stages: crate::player::setup::Stages,
     pub aim: i8,
@@ -592,6 +593,7 @@ impl Intel {
             stages: self.stages,
             reserves: self.reserves,
             gym_tail: self.gym_tail,
+            post_ko_residual: self.post_ko_residual,
             repeat_id: self
                 .tells
                 .last
