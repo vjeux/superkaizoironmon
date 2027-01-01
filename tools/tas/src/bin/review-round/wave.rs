@@ -285,7 +285,9 @@ pub(super) fn run(
                                 &pool.alert,
                                 &format!("inspect game {} on shard {part}", j.n),
                             );
-                            eprintln!("inspect {}: {msg}", j.n);
+                            if !paused {
+                                eprintln!("inspect {}: {msg}", j.n);
+                            }
                             format!("{}\t{}", j.n, if paused { "REVIEW" } else { "ERROR" })
                         }
                     };
@@ -329,6 +331,163 @@ pub(super) fn run(
     if results.len() != jobs.len() || stop.load(Ordering::SeqCst) {
         return Err("wave incomplete, keep original commitments".into());
     }
+    Ok(())
+}
+pub(super) fn collect(
+    manifest: &str,
+    digest: &str,
+    first: usize,
+    parts: usize,
+    dest: &str,
+) -> Result<()> {
+    use std::fmt::Write as _;
+    let contents = fs::read_to_string(manifest)?;
+    if hash(manifest)? != digest
+        || contents != fs::read_to_string(manifest)?
+        || !(1..=3).contains(&parts)
+    {
+        return Err("wrong wave identity".into());
+    }
+    let mut jobs = Vec::new();
+    for part in 0..parts {
+        let group = parse(&contents, first, part, parts)?;
+        let receipts = fs::read_to_string(format!("wave-{first}-{part}.ordered"))?;
+        if receipts.lines().count() != group.len() {
+            return Err("incomplete receipt count".into());
+        }
+        for (j, row) in group.into_iter().zip(receipts.lines()) {
+            let (num, receipt) = row.split_once('\t').ok_or("bad ordered receipt")?;
+            if num.parse::<usize>()? != j.n {
+                return Err("misnumbered receipt".into());
+            }
+            jobs.push((j, receipt.to_string()));
+        }
+    }
+    jobs.sort_by_key(|(j, _)| j.n);
+    let mut index = String::from(
+        "game\tseed\torder\tframes\twins\tdecisions\tstate\treview\tlast_fingerprint\n",
+    );
+    let out = Path::new(dest);
+    if out.exists() {
+        return Err("destination exists".into());
+    }
+    let stage = out.with_extension("part");
+    fs::create_dir_all(&stage)?;
+    let mut held = vec![];
+    let mut decisions = 0;
+    let mut badges = vec![];
+    let mut manual = 0;
+    for (i, (j, receipt)) in jobs.iter().enumerate() {
+        let n = j.n;
+        if n != first + i {
+            return Err("missing game number".into());
+        }
+        let d = PathBuf::from(format!("coached{n:02}"));
+        let end = fs::read_to_string(d.join("000001.result"))?;
+        let row = j.row.trim_end();
+        if fs::read_to_string(d.with_extension("tsv"))? != j.row
+            || fs::read_to_string(d.join("draws.tsv"))? != j.row
+            || fs::read_to_string(d.join("000001.start"))? != row.rsplit('\t').next().unwrap()
+            || fs::read_to_string(d.join("results.tsv"))? != format!("{row}\t{end}\n")
+        {
+            return Err(format!("game {n}: sealed input mismatch").into());
+        }
+        let frames = end
+            .strip_prefix("frames=")
+            .and_then(|s| s.split_once(' '))
+            .ok_or("frames")?
+            .0
+            .parse::<usize>()?;
+        let wins = end
+            .split_once(" wins=")
+            .and_then(|(_, s)| s.split_once(' '))
+            .ok_or("wins")?
+            .0
+            .parse::<usize>()?;
+        let checks = fs::read_to_string(d.join("reference.check"))?;
+        let last = checks
+            .lines()
+            .last()
+            .and_then(|l| l.strip_prefix(&format!("end {frames} ")))
+            .ok_or("no end frame")?;
+        if last.len() != 64
+            || !last.bytes().all(|b| b.is_ascii_hexdigit())
+            || checks != fs::read_to_string(d.join("native.check"))?
+        {
+            return Err(format!("game {n}: replay mismatch").into());
+        }
+        let bucket = stage.join(format!("{:05}", n / 100 * 100));
+        fs::create_dir_all(&bucket)?;
+        let export = bucket.join(format!("{n}.txt"));
+        let result = Command::new(exe("coach-log")?)
+            .arg(&d)
+            .arg(&export)
+            .output()?;
+        if !result.status.success() {
+            return Err(format!("game {n}: {}", String::from_utf8_lossy(&result.stderr)).into());
+        }
+        let public = fs::read_to_string(&export)?;
+        if d.join("review-input.txt").exists()
+            && fs::read_to_string(d.join("review-input.txt"))? != public
+        {
+            return Err(format!("game {n}: export changed").into());
+        }
+        let review = decision::review(&public).map_err(|e| format!("game {n}: {e}"))?;
+        let choices = reflect::validate(&public, &review.rows)?;
+        if choices != review.choices {
+            return Err("review count".into());
+        }
+        if d.join("wave-review.tsv").exists()
+            && fs::read_to_string(d.join("wave-review.tsv"))? != review.rows
+        {
+            return Err(format!("game {n}: prior review differs").into());
+        }
+        let state = if classify(&end).is_ok() {
+            "faint"
+        } else {
+            held.push(n);
+            "hold"
+        };
+        let phase = if matches!(receipt.as_str(), "REVIEW" | "ERROR") {
+            manual += 1;
+            "flagged"
+        } else {
+            if !receipt.starts_with(&format!("{wins}\t{frames}\t{choices}\t"))
+                || state != "faint"
+                || !d.join("wave-review.tsv").is_file()
+                || !d.join("wave-sign.txt").is_file()
+            {
+                return Err(format!("game {n}: incomplete automatic review").into());
+            }
+            "auto"
+        };
+        if fs::read_to_string(d.join("000001.log"))?
+            .lines()
+            .any(|l| l.starts_with("badge\tBrock\t"))
+        {
+            badges.push((n, wins));
+        }
+        let identity = row.strip_prefix("1\t").ok_or("bad identity")?;
+        writeln!(
+            index,
+            "{n}\t{identity}\t{frames}\t{wins}\t{choices}\t{state}\t{phase}\t{last}"
+        )?;
+        write_new(&bucket.join(format!("{n}.tsv")), &review.rows)?;
+        write_new(
+            &bucket.join(format!("{n}.route")),
+            &fs::read_to_string(d.join("000001.route"))?,
+        )?;
+        decisions += choices;
+    }
+    write_new(&stage.join("index.tsv"), &index)?;
+    let summary = format!(
+        "# Blind wave {first}\n\n{} draws in precommitted order. Manifest SHA-256 `{digest}`. {decisions} reviewed decisions, {manual} flagged runs. Every included tape or prefix was replayed independently from power-on by both cores; the last column is their matching terminal fingerprint. A hold is **not** a death or a replacement draw. Its tape is an immutable prefix for investigation. Pending holds: {held:?}.\n\nBoulder Badge observed (game, trainer wins at stop): {badges:?}.\n\n[Ordered index](index.tsv). Files are grouped by hundreds: game N has a controller `.route`, a public decision `.txt`, and a per-commit `.tsv` review in its zero-padded hundred directory. For example, [{first}]({:05}/{first}.txt). The older individual ledger ends at game 258. No ROMs or saves are included.\n",
+        jobs.len(),
+        first / 100 * 100
+    );
+    write_new(&stage.join("README.md"), &summary)?;
+    fs::rename(stage, out)?;
+    print!("{summary}");
     Ok(())
 }
 #[test]

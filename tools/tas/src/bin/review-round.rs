@@ -298,6 +298,7 @@ mod wave;
 fn main() -> Result<()> {
     let args = env::args().skip(1).collect::<Vec<_>>();
     match args.as_slice(){
+    [mode,file,digest,first,parts,dest] if mode=="collect"=>wave::collect(file,digest,first.parse()?,parts.parse()?,dest),
     [mode,zx,native,file,digest,first,part,parts,workers,alert] if mode=="wave"=>wave::run(zx,native,file,digest,first.parse()?,part.parse()?,parts.parse()?,workers.parse()?,alert),
     [mode,repo,num] if mode=="worksheet"=>{
         let n=num.parse::<usize>()?;let name=format!("coached{n:02}");let d=Path::new(&name);

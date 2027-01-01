@@ -19,7 +19,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         _ => return Err("coach-log FINISHED_DIR [NEW_FILE | what-if | reflect FILE.tsv | review EVIDENCE CHANGE CHECK]".into()),
     };
     let d = Path::new(&dir);
-    let end = fs::read_to_string(d.join("000001.result"))?;
+    // A stopped menu can contain a second rendering of the prompt in the
+    // diagnostic. Do not export that diagnostic verbatim or turn the stop
+    // into a loss. Validate its original journal suffix before truncation.
+    let mut end = fs::read_to_string(d.join("000001.result"))?;
+    let restricted_end = end.contains('\n') && end.contains("no permitted actions: battle ");
+    if restricted_end {
+        if out.is_none()
+            || !fs::read_to_string(d.join("decisions.txt"))?.ends_with(&format!("ended: {end}\n"))
+        {
+            return Err("invalid interrupted menu".into());
+        }
+        end.truncate(
+            end.find("no permitted actions: battle ").unwrap() + "no permitted actions".len(),
+        );
+    }
     let key = fs::read(d.join("committed.keys"))?;
     let route = fs::read_to_string(d.join("000001.route"))?;
     let mut frames = 0;
@@ -67,6 +81,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut last = 0;
     let mut summary = String::new();
     for line in text.lines() {
+        if restricted_end && line.starts_with("ended: ") {
+            summary.push_str(&format!("ended: {end}\n"));
+            break;
+        }
         if let Some(pair) = line.strip_prefix('#').and_then(|l| l.split_once(" frame ")) {
             num += 1;
             let now = pair.1.parse::<usize>()?;
