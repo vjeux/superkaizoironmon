@@ -329,7 +329,17 @@ fn main() -> Result<()> {
     },
     [mode,repo,lo,hi] if mode=="calibrate"=>decision::calibrate::run(repo,lo.parse()?,hi.parse()?),
     [mode,repo,lo,hi] if mode=="dry"=>dry(repo,lo.parse()?,hi.parse()?),
-    [mode,path] if mode=="listen"=>{let l=UnixListener::bind(path)?;let mut msg=String::new();l.accept()?.0.take(1024).read_to_string(&mut msg)?;fs::remove_file(path)?;println!("{msg}");Ok(())},
+    [mode,path] if mode=="listen" || mode=="listen-turn"=>{
+        let l=UnixListener::bind(path)?;
+        loop {
+            let mut msg=String::new();
+            l.accept()?.0.take(1024).read_to_string(&mut msg)?;
+            // A completed guard stop has a permanent receipt. It must not
+            // consume the listener needed for an actual unanswered turn.
+            if mode=="listen-turn" && msg.starts_with("inspect game ") {continue;}
+            fs::remove_file(path)?;println!("{msg}");return Ok(());
+        }
+    },
     [mode,repo,zx,fast,start,count,socket] if mode=="play"=>{
         let p=Path::new(socket).canonicalize()?;
         use std::os::unix::fs::FileTypeExt;

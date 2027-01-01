@@ -436,6 +436,25 @@ fn slowking_menu_has_setup_only_where_permitted() {
         [11, 14]
     ));
 }
+/// Select Fight, not a move slot. On a trainer command menu without
+/// medicine, exhausting *all* PP forces the game to supply Struggle.
+/// An otherwise forbidden or disabled move is not zero PP. Don't guess
+/// whether an item lock exists or allow physical attacks under Power.
+fn forced_fight(bag: bool, empty_menu: bool, pp: [u32; 4], ability: u8, lab: bool) -> bool {
+    bag && empty_menu && pp == [0; 4] && (lab || !matches!(ability, 37 | 74))
+}
+#[test]
+fn fight_only_if_all_pp_gone_and_no_other_option() {
+    let no_pp = [0; 4];
+    assert!(forced_fight(true, true, no_pp, 50, false));
+    assert!(forced_fight(true, true, no_pp, 37, true));
+    assert!(!forced_fight(false, true, no_pp, 50, false));
+    assert!(!forced_fight(true, false, no_pp, 50, false));
+    assert!(!forced_fight(true, true, [0, 0, 1, 0], 50, false));
+    for ab in [37, 74] {
+        assert!(!forced_fight(true, true, no_pp, ab, false));
+    }
+}
 fn priority_hit(m: &Move) -> bool {
     m.priority > 0 && m.power > 0
 }
@@ -668,6 +687,22 @@ impl Play {
                 actions.push(format!("item{j}"));
             }
         }
+        if forced_fight(bag, actions.is_empty(), v.pp, v.mine.ability, v.lab) {
+            actions.push("fight".into());
+            writeln!(
+                info,
+                "Exposure: all moves out of PP. Fight forces Struggle, including recoil."
+            )?;
+            if automatic() {
+                SEAT.with_borrow_mut(|s| {
+                    let s=s.as_mut().unwrap();
+                    let mut plan=engine::Plan::simple("fight", "No move PP or medicine left. Choose Fight for automatic Struggle; never select a forbidden slot.");
+                    plan.analysis="Tree: fallback=forced-fight".into();
+                    s.planned=Some(plan);
+                });
+            }
+            return ask(self, info.trim_end(), &actions);
+        }
         if automatic() {
             let mut meds = if bag { self.medicine_actions() } else { vec![] };
             let status = self.r(MON + 76, 4) & 255;
@@ -844,6 +879,11 @@ impl Play {
         let a = self.coach_turn(true)?;
         if let Some(j) = a.strip_prefix("item") {
             return self.spend_medicine(j.parse()?, dialogue, true);
+        }
+        if a == "fight" {
+            // No pending slot: a successful forced Fight cannot open the
+            // move picker. If it does, coach_turn(false) rechecks legality.
+            return Ok(false);
         }
         let i = a[4..].parse::<usize>()? - 1;
         SEAT.with_borrow_mut(|s| s.as_mut().unwrap().pending = Some(i));

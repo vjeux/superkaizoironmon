@@ -86,6 +86,27 @@ fn line_hp(line: &str) -> Option<(u32, u32)> {
         .split_once('/')?;
     Some((x.parse().ok()?, y.parse().ok()?))
 }
+fn exhausted(prompt: &str) -> bool {
+    let mut seen = 0u8;
+    for line in prompt.lines() {
+        if line.starts_with("item") {
+            return false;
+        }
+        if let Some((slot, detail)) = line.split_once(": ")
+            && let Ok(n) = slot.parse::<u8>()
+        {
+            if !(1..=4).contains(&n)
+                || seen & (1 << n) != 0
+                || !detail.contains(" PP 0 ")
+                || !detail.ends_with(" unavailable")
+            {
+                return false;
+            }
+            seen |= 1 << n;
+        }
+    }
+    seen != 0
+}
 fn issue(r: &mut Review) {
     r.first_risk.get_or_insert(r.choices);
 }
@@ -210,6 +231,16 @@ fn entry(r: &mut Review, prompt: &str, n: usize, a: &str) -> Result<()> {
                 "The menu listed {selected} and {other}, but zero transitions were simulated. Check for item locks or move restrictions; the alternative may be rejected."
             )?;
             check="Do not assign rollout estimates to an unscored choice. Verify what the interface actually allowed.".into();
+        } else if a == "fight"
+            && menu == ["fight"]
+            && tree == "fallback=forced-fight"
+            && text(prompt, "Alternative: ") == Some("forced")
+            && exhausted(prompt)
+        {
+            r.unscored += 1;
+            issue(r);
+            effect.push_str("All PP gone and no medicine offered; Fight forces Struggle with recoil. No scored alternative.");
+            check="Review earlier PP allocation and move learning; never assume Struggle just because the policy forbids remaining moves.".into();
         } else if tree == "fallback=legal-pp" && text(prompt, "Alternative: ").is_some() {
             r.unscored += 1;
             issue(r);
@@ -345,6 +376,21 @@ mod tests {
         assert!(r.rows.contains("zero transitions"));
         assert!(!r.rows.contains("modeled"));
         assert!(review(&p.replace("transitions=0", "transitions=7")).is_err());
+    }
+    #[test]
+    fn forced_fight_requires_visible_exhaustion() {
+        let p = "#1 frame 19987\nbattle trainer wins=1 map=1000 | LEAD L9 HP 13/39\nvs FOE L9 bar 30/48\n1: THIEF power=40 PP 0 special unavailable\n2: DISABLE power=0 PP 0 status unavailable\nlegal: fight\nTree: fallback=forced-fight\nAlternative: forced\ncommit\t1\tfight\tForced Struggle\n";
+        let r = review(p).unwrap();
+        assert_eq!(r.unscored, 1);
+        assert!(r.rows.contains("forces Struggle"));
+        for drift in [
+            p.replacen("PP 0", "PP 20", 1),
+            p.replace("legal: fight", "legal: fight item1"),
+            p.replace("legal: fight", "item2: bag id=13 heal=20\nlegal: fight"),
+            p.replace("2: DISABLE", "1: DISABLE"),
+        ] {
+            assert!(review(&drift).is_err());
+        }
     }
     #[test]
     fn no_hindsight() {

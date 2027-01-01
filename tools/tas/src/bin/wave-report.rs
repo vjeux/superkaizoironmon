@@ -10,15 +10,20 @@ use std::{
     time::Duration,
 };
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let prompts = env::args().any(|arg| arg == "--prompts");
+    let in_flight = env::args().any(|arg| arg == "--in-flight");
+    let prompts = in_flight || env::args().any(|arg| arg == "--prompts");
     let args: Vec<usize> = env::args()
         .skip(1)
-        .filter(|s| s != "--prompts")
+        .filter(|s| !matches!(s.as_str(), "--prompts" | "--in-flight"))
         .map(|s| s.parse())
         .collect::<Result<_, _>>()?;
     let [first, count, part, parts] = args[..] else {
-        return Err("FIRST COUNT PART PARTS".into());
+        return Err("FIRST COUNT PART PARTS [--prompts | --in-flight]".into());
     };
+    if parts == 0 || part >= parts || count == 0 || first.checked_add(count).is_none() {
+        return Err("invalid partition".into());
+    }
+    let assigned = count.saturating_sub(part).div_ceil(parts);
     let s = fs::read_to_string(format!("wave-{first}-{part}.receipts"))?;
     let mut table = BTreeMap::new();
     let mut unresolved = 0;
@@ -72,18 +77,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         .collect::<Vec<_>>()
                         .join(" | ")
                 );
-            } else if !prompts {
-                println!("{n} in play");
+            } else if !prompts || in_flight {
+                println!("{n} socket; no pending prompt returned");
             }
-        } else if !prompts {
+        } else if !prompts || (in_flight && p.exists()) {
             println!("{n} {}", if p.exists() { "started" } else { "not started" });
         }
     }
     if prompts {
         println!(
             "{} of {} jobs without terminal receipts",
-            count.div_ceil(parts) - table.len(),
-            count.div_ceil(parts)
+            assigned - table.len(),
+            assigned
         );
         return Ok(());
     }
