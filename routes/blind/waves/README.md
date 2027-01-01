@@ -236,6 +236,16 @@ The [observed counts](262147/STRATEGY.md) were 6 and 12 badges respectively for 
 
 [Flygon 305,384](299011/305300/305384.txt) survived a critical Shadow Ball and Leech Seed at 2/183 HP, finished Pelipper, then spent a Potion against a wild level 24 Dodrio. That gave Dodrio a turn to knock it out with Crush Claw. The policy should compare escape with healing instead of automatically spending medicine at low HP. The [public escape rule](https://github.com/pret/pokefirered/blob/master/src/battle_main.c#L4225-L4270) uses raw Speed. The enemy's actual speed was not known; we cannot say a Run would have succeeded. [Independent stock replay](299011/305300/305384.badges.tsv): 347,610 masks, LE16 SHA-256 `f3efe9b74bb86c1cf9afea85a29fed735140b2409812d8c0b0ddb5ee3de4eaed`.
 
+## Wave 311,299: recovering completed tapes, not replaying lost games
+
+[Assignments 311,299–323,586](311299/README.md) include 11,048 verified outcomes or prefixes and **1,240 unavailable**. A worker ran out of disk space. The streaming backup retained 2,855 complete pairs and one complete tape with a partial copy of its native verification file. For [game 318,738](311299/318700/318738.route), the original controller had already finished. Replaying just its recorded inputs on both engines reproduced the entire stock log and the available native prefix. The [recovery procedure](../FOREST-INTERRUPTION.md#the-second-interruption) checks the exact surviving IDs, not just a count. No missing game is rerun or assigned a result.
+
+There are 94,926 reviewed decisions, 118 holds and five no-starter records among the observations. Twenty-eight beat Brock, four reached Route 25. The [partial trial](311299/STRATEGY.md) now has 2,663 control and 2,673 additional-scouting assignments missing. The predeclared test cannot promote either policy.
+
+[Blastoise 320,603](311299/320600/320603.txt) beat three gyms. With 35/88 HP against Ursaring, the planner estimated 4,498 clears out of 4,608 for Hydro Pump, only 15 more than for Flamethrower. Hydro Pump missed; Secret Power ended the game at 54 wins. The estimate is not proof that Flamethrower would have saved it. [Stock badge check](311299/320600/320603.badges.tsv): 354,971 LE16 masks, SHA-256 `a1b28f4cb900caeccb3f007dc64e3c5632c13667ec06d22fa54e7389777740b9`.
+
+[Grumpig 313,907](311299/313900/313907.txt) exposed a different error. Taunting or disabling an attack is not the same as running out of moves. Here it was Torment: Karate Chop was temporarily blocked, DynamicPunch was empty, and Spit Up was excluded because it had no Stockpile charge. That left only Memento on the controller menu, even at full health. The [post-trial fallback](../../../tools/tas/src/coach.rs) can spend a turn on Spit Up to change the last move in that narrow case, never counting it as damage. No frozen trial decision was changed.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

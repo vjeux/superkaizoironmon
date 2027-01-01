@@ -1,0 +1,94 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | DRAGONAIR L5 HP 18/18 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[18, 14, 8, 17, 15, 9] status=00
+vs SENTRET L8 bar 48/48 public types=[0, 0] BST=215
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1103 transitions=12923 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=8158,clear=1576,ko=728 2:n=768,value=3921,clear=283,ko=485 3:n=2304,value=5971,clear=1201,ko=1103 4:n=768,value=5280,clear=361,ko=407
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10200
+battle lab wins=0 map=4003 | DRAGONAIR L5 HP 18/18 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[18, 14, 8, 17, 15, 9] status=00
+vs SENTRET L8 bar 21/48 public types=[16, 16] BST=215
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 14 special ability-adjusted acc=100
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=174 transitions=8889 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=12450,clear=2304,ko=0 2:n=768,value=5862,clear=394,ko=374 3:n=2304,value=10868,clear=2038,ko=266 4:n=768,value=10011,clear=631,ko=137
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 35875
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: DRAGONAIR L6 LIGHTNINGROD [20, 16, 9, 19, 17, 10] ["DRAGON CLAW", "HYDRO CANNON", "BONE RUSH", "TWINEEDLE"] strength=17271
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 20/20 status 00 bag [103, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36802
+Forest: EEVEE L6; commit on capture, without checking its stats | map 1000 level 6 HP 20/20 status 00 bag [103, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 325, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37600
+Forest: POOCHYENA L6; commit on capture, without checking its stats | map 1000 level 6 HP 20/20 status 00 bag [103, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 220, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38472
+Forest: TENTACRUEL L8; commit on capture, without checking its stats | map 1000 level 6 HP 20/20 status 00 bag [103, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 515, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 38472
+wild capture: 4 throws in budget, HP 20/20; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39375
+wild capture: 3 throws in budget, HP 20/20; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 51344
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild POOCHYENA L8: flee or spend medicine; HP 11/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 51807
+wild POOCHYENA L8: flee or spend medicine; HP 11/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 53144
+battle trainer wins=1 map=1000 | TENTACRUEL L8 HP 11/28 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[28, 23, 30, 10, 25, 12] status=00
+vs HITMONTOP L9 bar 48/48 public types=[1, 1] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+2: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+4: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item1
+Tree: nodes=9759 transitions=48766 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=3908,clear=1730,ko=3302 2:n=2064,value=3225,clear=598,ko=1419 3:n=5136,value=3529,clear=1614,ko=3443
+Alternative: move3
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=53268 wins=1 status=t47,45: lead fainted

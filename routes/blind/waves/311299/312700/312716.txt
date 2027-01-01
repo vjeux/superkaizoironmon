@@ -1,0 +1,589 @@
+#1 frame 9904
+Bedroom PC withdrawn; bag IDs [70]
+battle lab wins=0 map=4003 | GRANBULL L5 HP 27/27 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[27, 11, 10, 16, 12, 10] status=00
+vs SHARPEDO L8 bar 48/48 public types=[11, 17] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=21 tied=2 slower=25. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2205 transitions=14944 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=768,value=631,clear=94,ko=674 2:n=768,value=562,clear=90,ko=678 3:n=2304,value=2564,clear=614,ko=1690 4:n=2304,value=1581,clear=446,ko=1858
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11162
+level-up: GROWTH power=0 acc=0 type=0 prio=0
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 37071
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GRANBULL L8 COMPOUNDEYES [38, 14, 13, 23, 17, 13] ["BUBBLEBEAM", "CRUNCH", "VOLT TACKLE", "SMELLINGSALT"] strength=33488
+Checkpoint: crossing-v1 estimated scout minus keep value -0.049609; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 scout gain=-0.04960916379889381 margin=false seek=false
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 38/38 status 00 bag [70, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39780
+battle trainer wins=1 map=1000 | GRANBULL L8 HP 38/38 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[38, 14, 13, 23, 17, 13] status=00
+vs ODDISH L9 bar 48/48 public types=[12, 3] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5008 transitions=43603 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12723,clear=1347,ko=189 2:n=4608,value=13822,clear=4318,ko=290 3:n=1536,value=13005,clear=1378,ko=158 4:n=4608,value=13979,clear=4367,ko=241
+Alternative: move2
+commit	4	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 40044
+battle trainer wins=1 map=1000 | GRANBULL L8 HP 22/38 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[38, 14, 13, 23, 17, 13] status=00
+vs ODDISH L9 bar 35/48 public types=[12, 3] BST=320
+Exposure: since previous prompt HP 38 -> 22, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1331 transitions=30766 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=4886,clear=610,ko=926 2:n=4608,value=8864,clear=3048,ko=1560 3:n=4608,value=6202,clear=2254,ko=2354 4:n=1536,value=4620,clear=583,ko=953
+Alternative: move3
+commit	5	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40298
+battle trainer wins=1 map=1000 | GRANBULL L8 HP 22/38 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[38, 14, 13, 23, 17, 13] status=00
+vs ODDISH L9 bar 24/48 public types=[12, 3] BST=320
+Exposure: since previous prompt HP 22 -> 22, opposing bar 35 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=460 transitions=29026 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=7959,clear=927,ko=609 2:n=4608,value=9285,clear=3189,ko=1419 3:n=4608,value=8391,clear=2920,ko=1688 4:n=1536,value=8284,clear=961,ko=575
+Alternative: move3
+commit	6	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40551
+battle trainer wins=1 map=1000 | GRANBULL L8 HP 12/38 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[38, 14, 13, 23, 17, 13] status=00
+vs ODDISH L9 bar 12/48 public types=[12, 3] BST=320
+Exposure: since previous prompt HP 22 -> 12, opposing bar 24 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=281 transitions=22545 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=10807,clear=691,ko=173 2:n=2256,value=12005,clear=1979,ko=277 3:n=864,value=10695,clear=685,ko=179 4:n=4320,value=12060,clear=3797,ko=523 5:n=4320,value=13618,clear=4169,ko=151
+Alternative: move4
+commit	7	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41145
+battle trainer wins=1 map=1000 | GRANBULL L8 HP 22/38 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[38, 14, 13, 23, 17, 13] status=00
+vs ODDISH L9 bar 12/48 public types=[12, 3] BST=320
+Exposure: since previous prompt HP 12 -> 22, opposing bar 12 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=91 transitions=21381 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13676,clear=4469,ko=139 2:n=4608,value=13979,clear=4504,ko=104 3:n=1536,value=13635,clear=1488,ko=48 4:n=1536,value=13653,clear=1461,ko=75
+Alternative: move1
+commit	8	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41880
+battle trainer wins=1 map=1000 | GRANBULL L9 HP 25/41 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[41, 15, 14, 26, 18, 14] status=00
+vs ELECTRIKE L9 bar 48/48 public types=[13, 13] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 12 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2948 transitions=39229 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12669,clear=1393,ko=143 2:n=4608,value=12931,clear=4250,ko=358 3:n=1536,value=12009,clear=1339,ko=197 4:n=4608,value=13052,clear=4287,ko=321
+Alternative: move2
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 42302
+battle trainer wins=1 map=1000 | GRANBULL L9 HP 21/41 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[41, 15, 14, 17, 18, 14] status=00
+vs ELECTRIKE L9 bar 33/48 public types=[13, 13] BST=295
+Exposure: since previous prompt HP 25 -> 21, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=3 slower=8. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 12 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=718 transitions=32421 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13076,clear=4337,ko=271 2:n=4608,value=13173,clear=4360,ko=248 3:n=1536,value=12500,clear=1398,ko=138 4:n=1536,value=12964,clear=1436,ko=100
+Alternative: move1
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 43283
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 25/45 status 00 bag [70, 180, 201]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 51337
+battle trainer wins=2 map=1000 | GRANBULL L10 HP 45/45 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[45, 16, 15, 28, 20, 15] status=00
+vs BLAZIKEN L11 bar 48/48 public types=[10, 1] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=4 slower=15. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=7402 transitions=42372 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11999,clear=3797,ko=811 2:n=1536,value=10252,clear=1110,ko=426 3:n=1536,value=10659,clear=1152,ko=384 4:n=4608,value=11018,clear=3544,ko=1064
+Alternative: move4
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 51755
+battle trainer wins=2 map=1000 | GRANBULL L10 HP 45/45 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[45, 16, 15, 28, 20, 15] status=00
+vs BLAZIKEN L11 bar 34/48 public types=[10, 1] BST=530
+Exposure: since previous prompt HP 45 -> 45, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=4 slower=15. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 19 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1731 transitions=35615 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13401,clear=4149,ko=459 2:n=1536,value=12520,clear=1304,ko=232 3:n=4608,value=13293,clear=4152,ko=456 4:n=1536,value=12731,clear=1323,ko=213
+Alternative: move3
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 52074
+battle trainer wins=2 map=1000 | GRANBULL L10 HP 45/45 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[45, 16, 15, 28, 20, 15] status=00
+vs BLAZIKEN L11 bar 21/48 public types=[10, 1] BST=530
+Exposure: since previous prompt HP 45 -> 45, opposing bar 34 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=4 slower=15. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 18 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=407 transitions=26533 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14773,clear=4490,ko=118 2:n=1536,value=13924,clear=1429,ko=107 3:n=4608,value=14526,clear=4455,ko=153 4:n=1536,value=14184,clear=1452,ko=84
+Alternative: move3
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 52583
+battle trainer wins=2 map=1000 | GRANBULL L10 HP 45/45 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[45, 16, 15, 28, 20, 15] status=00
+vs BLAZIKEN L11 bar 8/48 public types=[10, 1] BST=530
+Exposure: since previous prompt HP 45 -> 45, opposing bar 21 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=4 slower=15. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 17 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=55 transitions=15489 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15512,clear=4607,ko=1 2:n=1536,value=14911,clear=1507,ko=29 3:n=4608,value=15306,clear=4585,ko=23 4:n=1536,value=15073,clear=1515,ko=21
+Alternative: move3
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 53613
+battle trainer wins=2 map=1000 | GRANBULL L12 HP 52/52 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[52, 18, 17, 33, 23, 17] status=00
+vs EEVEE L11 bar 48/48 public types=[0, 0] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1470 transitions=33011 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14244,clear=1490,ko=46 2:n=4608,value=14401,clear=4491,ko=117 3:n=1536,value=14229,clear=1493,ko=43 4:n=4608,value=14448,clear=4502,ko=106
+Alternative: move2
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 54133
+battle trainer wins=2 map=1000 | GRANBULL L12 HP 17/52 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[52, 18, 17, 33, 23, 17] status=00
+vs EEVEE L11 bar 26/48 public types=[0, 0] BST=325
+Exposure: since previous prompt HP 52 -> 17, opposing bar 48 -> 26. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=58 transitions=16856 predictor=smart-partial reply-window-loss=Some(35) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=6943,clear=839,ko=697 2:n=4608,value=7732,clear=2754,ko=1854 3:n=4608,value=8184,clear=2899,ko=1709 4:n=1536,value=6939,clear=837,ko=699
+Alternative: move2
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 54692
+level-up: BONE RUSH power=25 acc=80 type=4 prio=0
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	18	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#19 frame 55019
+battle trainer wins=2 map=1000 | GRANBULL L13 HP 15/55 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[55, 19, 18, 36, 24, 18] status=00
+vs TOGETIC L11 bar 48/48 public types=[0, 2] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=347 transitions=20089 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=5972,clear=747,ko=789 2:n=4608,value=6516,clear=2412,ko=2196 3:n=4608,value=8438,clear=3051,ko=1557 4:n=1536,value=6170,clear=768,ko=768
+Alternative: move2
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 56010
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 6/59 status 00 bag [70, 180, 201]
+legal: press center
+Alternative: press
+commit	20	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#21 frame 65577
+battle trainer wins=3 map=1000 | GRANBULL L14 HP 59/59 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[59, 20, 19, 38, 26, 19] status=00
+vs DROWZEE L11 bar 48/48 public types=[14, 14] BST=328
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=309 transitions=22806 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14993,clear=1531,ko=5 2:n=4608,value=15272,clear=4605,ko=3 3:n=1536,value=14829,clear=1534,ko=2 4:n=4608,value=15060,clear=4604,ko=4
+Alternative: move4
+commit	21	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 65922
+battle trainer wins=3 map=1000 | GRANBULL L14 HP 52/59 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[59, 20, 19, 38, 26, 19] status=00
+vs DROWZEE L11 bar 6/48 public types=[14, 14] BST=328
+Exposure: since previous prompt HP 59 -> 52, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1 transitions=12288 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15237,clear=1536,ko=0 2:n=4608,value=15237,clear=4608,ko=0 3:n=1536,value=15190,clear=1536,ko=0 4:n=4608,value=15237,clear=4608,ko=0
+Alternative: move4
+commit	22	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 66523
+battle trainer wins=3 map=1000 | GRANBULL L14 HP 52/59 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[59, 20, 19, 38, 26, 19] status=00
+vs ARTICUNO L12 bar 48/48 public types=[15, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=1 slower=8. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1677 transitions=29998 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10350,clear=1169,ko=367 2:n=1536,value=10457,clear=1178,ko=358 3:n=4608,value=12590,clear=4151,ko=457 4:n=4608,value=11200,clear=3766,ko=842
+Alternative: move4
+commit	23	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 67107
+battle trainer wins=3 map=1000 | GRANBULL L14 HP 36/59 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[59, 20, 19, 38, 26, 12] status=00
+vs ARTICUNO L12 bar 29/48 public types=[15, 2] BST=580
+Exposure: since previous prompt HP 52 -> 36, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=1 slower=8. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, -1] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=447 transitions=30027 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12917,clear=1454,ko=82 2:n=1536,value=13028,clear=1460,ko=76 3:n=4608,value=13361,clear=4459,ko=149 4:n=4608,value=13286,clear=4417,ko=191
+Alternative: move4
+commit	24	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 67797
+battle trainer wins=3 map=1000 | GRANBULL L14 HP 15/59 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[59, 20, 19, 38, 26, 9] status=00
+vs ARTICUNO L12 bar 10/48 public types=[15, 2] BST=580
+Exposure: since previous prompt HP 36 -> 15, opposing bar 29 -> 10. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=1 slower=8. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=27 transitions=16504 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11801,clear=1364,ko=172 2:n=1536,value=11879,clear=1369,ko=167 3:n=4608,value=13601,clear=4608,ko=0 4:n=4608,value=12362,clear=4218,ko=390
+Alternative: move4
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 68928
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 18/66 status 00 bag [70, 180, 201]
+legal: press center
+Alternative: press
+commit	26	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#27 frame 80286
+battle trainer wins=4 map=1000 | GRANBULL L16 HP 66/66 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[66, 23, 21, 43, 29, 21] status=00
+vs MAGBY L11 bar 48/48 public types=[10, 10] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=294 transitions=22734 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15270,clear=4607,ko=1 2:n=1536,value=15122,clear=1535,ko=1 3:n=1536,value=14911,clear=1535,ko=1 4:n=4608,value=15154,clear=4607,ko=1
+Alternative: move4
+commit	27	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 80712
+battle trainer wins=4 map=1000 | GRANBULL L16 HP 66/66 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[66, 23, 21, 43, 29, 21] status=00
+vs MAGBY L11 bar 16/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 66 -> 66, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 19 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=50 transitions=13274 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15509,clear=4608,ko=0 2:n=4608,value=15490,clear=4608,ko=0 3:n=1536,value=15371,clear=1536,ko=0 4:n=1536,value=15483,clear=1536,ko=0
+Alternative: move2
+commit	28	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 81274
+battle trainer wins=4 map=1000 | GRANBULL L16 HP 66/66 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[66, 23, 21, 43, 29, 21] status=00
+vs HOPPIP L11 bar 48/48 public types=[12, 2] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 18 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=459 transitions=22487 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14901,clear=1536,ko=0 2:n=4608,value=15186,clear=4608,ko=0 3:n=1536,value=15029,clear=1536,ko=0 4:n=4608,value=15192,clear=4608,ko=0
+Alternative: move2
+commit	29	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 81615
+battle trainer wins=4 map=1000 | GRANBULL L16 HP 55/66 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[66, 23, 21, 43, 29, 21] status=00
+vs HOPPIP L11 bar 18/48 public types=[12, 2] BST=250
+Exposure: since previous prompt HP 66 -> 55, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 18 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=79 transitions=13897 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14830,clear=1536,ko=0 2:n=4608,value=15105,clear=4608,ko=0 3:n=1536,value=14967,clear=1536,ko=0 4:n=4608,value=15105,clear=4608,ko=0
+Alternative: move4
+commit	30	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 82108
+battle trainer wins=4 map=1000 | GRANBULL L16 HP 55/66 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[66, 23, 21, 43, 29, 21] status=00
+vs SLOWPOKE L11 bar 48/48 public types=[11, 14] BST=315
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 18 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=249 transitions=16848 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14522,clear=1534,ko=2 2:n=4608,value=15008,clear=4605,ko=3 3:n=4608,value=14695,clear=4608,ko=0 4:n=1536,value=14674,clear=1534,ko=2
+Alternative: move3
+commit	31	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 82912
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 58/69 status 00 bag [70, 180, 201]
+legal: press center
+Alternative: press
+commit	32	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#33 frame 96590
+battle trainer wins=5 map=1000 | GRANBULL L17 HP 69/69 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[69, 24, 22, 45, 30, 23] status=00
+vs SLOWBRO L14 bar 48/48 public types=[11, 14] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=1 slower=3. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=837 transitions=25608 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13419,clear=1454,ko=82 2:n=4608,value=14597,clear=4568,ko=40 3:n=4608,value=14490,clear=4584,ko=24 4:n=1536,value=14176,clear=1508,ko=28
+Alternative: move3
+commit	33	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 96923
+battle trainer wins=5 map=1000 | GRANBULL L17 HP 69/69 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[69, 24, 22, 45, 30, 23] status=00
+vs SLOWBRO L14 bar 27/48 public types=[11, 14] BST=490
+Exposure: since previous prompt HP 69 -> 69, opposing bar 48 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=1 slower=3. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=152 transitions=20146 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14606,clear=1528,ko=8 2:n=4608,value=14912,clear=4598,ko=10 3:n=4608,value=15169,clear=4608,ko=0 4:n=1536,value=14880,clear=1534,ko=2
+Alternative: move2
+commit	34	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 106471
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 17 HP 69/69 status 00 bag [70, 180, 201]
+legal: rival skip
+Alternative: skip
+commit	35	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#36 frame 108821
+battle trainer wins=6 map=3041 | GRANBULL L17 HP 69/69 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[69, 24, 22, 45, 30, 23] status=00
+vs DEWGONG L14 bar 48/48 public types=[11, 15] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=795 transitions=26268 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13599,clear=1469,ko=67 2:n=1536,value=14112,clear=1500,ko=36 3:n=4608,value=14565,clear=4595,ko=13 4:n=4608,value=14400,clear=4574,ko=34
+Alternative: move4
+commit	36	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 109281
+battle trainer wins=6 map=3041 | GRANBULL L17 HP 58/69 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[69, 24, 22, 11, 30, 23] status=40
+vs DEWGONG L14 bar 8/48 public types=[11, 15] BST=475
+Exposure: since previous prompt HP 69 -> 58, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=595 transitions=17897 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12187,clear=1331,ko=205 2:n=4608,value=13930,clear=4425,ko=183 3:n=1536,value=13784,clear=1468,ko=68 4:n=4608,value=13909,clear=4425,ko=183
+Alternative: move4
+commit	37	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 110599
+battle trainer wins=6 map=3041 | GRANBULL L18 HP 38/73 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[73, 25, 23, 12, 32, 24] status=40
+vs SHARPEDO L14 bar 45/48 public types=[11, 17] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4
+Tree: nodes=2150 transitions=25772 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=3470,clear=479,ko=1057 2:n=1536,value=3313,clear=462,ko=1074 3:n=4608,value=7194,clear=2605,ko=2003 4:n=4608,value=5395,clear=2042,ko=2566
+Alternative: move4
+commit	38	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 111462
+level-up: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	39	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#40 frame 128829
+battle trainer wins=7 map=6002 | GRANBULL L19 HP 76/76 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[76, 26, 24, 50, 33, 25] status=00
+vs MAREEP L15 bar 48/48 public types=[13, 13] BST=280
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=1140 transitions=30880 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15566,clear=4594,ko=14 2:n=4608,value=15631,clear=4594,ko=14 3:n=1536,value=15304,clear=1526,ko=10 4:n=1536,value=15359,clear=1522,ko=14
+Alternative: move1
+commit	40	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#41 frame 129097
+battle trainer wins=7 map=6002 | GRANBULL L19 HP 67/76 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[76, 26, 24, 50, 33, 25] status=00
+vs MAREEP L15 bar 18/48 public types=[13, 13] BST=280
+Exposure: since previous prompt HP 76 -> 67, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=21 transitions=14024 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15894,clear=4608,ko=0 2:n=4608,value=15909,clear=4608,ko=0 3:n=1536,value=15726,clear=1536,ko=0 4:n=1536,value=15634,clear=1536,ko=0
+Alternative: move1
+commit	41	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#42 frame 129578
+battle trainer wins=7 map=6002 | GRANBULL L19 HP 67/76 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[76, 26, 24, 50, 33, 25] status=00
+vs LOMBRE L17 bar 48/48 public types=[11, 12] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=1912 transitions=33614 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12798,clear=1360,ko=176 2:n=4608,value=14337,clear=4441,ko=167 3:n=1536,value=14291,clear=1484,ko=52 4:n=4608,value=14347,clear=4447,ko=161
+Alternative: move2
+commit	42	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#43 frame 129828
+battle trainer wins=7 map=6002 | GRANBULL L19 HP 55/76 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[76, 26, 24, 50, 33, 25] status=00
+vs LOMBRE L17 bar 40/48 public types=[11, 12] BST=340
+Exposure: since previous prompt HP 67 -> 55, opposing bar 48 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=2544 transitions=44376 predictor=pressure reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10637,clear=1183,ko=353 2:n=4608,value=13217,clear=4272,ko=336 3:n=4608,value=13555,clear=4373,ko=235 4:n=1536,value=13041,clear=1410,ko=126
+Alternative: move2
+commit	43	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#44 frame 130165
+battle trainer wins=7 map=6002 | GRANBULL L19 HP 39/76 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[76, 26, 24, 50, 33, 25] status=00
+vs LOMBRE L17 bar 26/48 public types=[11, 12] BST=340
+Exposure: since previous prompt HP 55 -> 39, opposing bar 40 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=452 transitions=31603 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12814,clear=1399,ko=137 2:n=4608,value=13899,clear=4478,ko=130 3:n=4608,value=14267,clear=4571,ko=37 4:n=1536,value=13617,clear=1469,ko=67
+Alternative: move2
+commit	44	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#45 frame 131777
+battle trainer wins=8 map=6002 | GRANBULL L19 HP 29/76 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[76, 26, 24, 50, 33, 25] status=00
+vs SEALEO L18 bar 48/48 public types=[15, 11] BST=410
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=791 transitions=22350 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=4313,clear=543,ko=993 2:n=1536,value=5860,clear=701,ko=835 3:n=4608,value=7802,clear=2692,ko=1916 4:n=4608,value=9095,clear=3059,ko=1549
+Alternative: move3
+commit	45	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#46 frame 132204
+battle trainer wins=8 map=6002 | GRANBULL L19 HP 29/76 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[76, 26, 24, 50, 33, 25] status=00
+vs SEALEO L18 bar 22/48 public types=[15, 11] BST=410
+Exposure: since previous prompt HP 29 -> 29, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=38 transitions=14556 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10533,clear=1168,ko=368 2:n=1536,value=10852,clear=1190,ko=346 3:n=4608,value=14438,clear=4608,ko=0 4:n=4608,value=14709,clear=4608,ko=0
+Alternative: move3
+commit	46	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#47 frame 133010
+battle trainer wins=8 map=6002 | GRANBULL L20 HP 33/80 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[80, 27, 25, 53, 35, 26] status=00
+vs SHIFTRY L18 bar 48/48 public types=[12, 17] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 12 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=7089 transitions=34666 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-164,clear=86,ko=1450 2:n=4608,value=56,clear=325,ko=4282 3:n=1536,value=-259,clear=76,ko=1460 4:n=4608,value=95,clear=335,ko=4268
+Alternative: move2
+commit	47	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#48 frame 133387
+battle trainer wins=8 map=6002 | GRANBULL L20 HP 33/80 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[80, 27, 25, 53, 35, 26] status=00
+vs SHIFTRY L18 bar 33/48 public types=[12, 17] BST=480
+Exposure: since previous prompt HP 33 -> 33, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 11 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=593 transitions=24456 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9681,clear=1076,ko=460 2:n=4608,value=10769,clear=3549,ko=1059 3:n=1536,value=9534,clear=1064,ko=472 4:n=4608,value=10671,clear=3517,ko=1091
+Alternative: move4
+commit	48	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=133721 wins=8 status=done: lead fainted

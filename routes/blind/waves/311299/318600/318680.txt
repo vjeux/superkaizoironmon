@@ -1,0 +1,94 @@
+#1 frame 9830
+Bedroom PC withdrawn; bag IDs [84]
+battle lab wins=0 map=4003 | STANTLER L5 HP 29/29 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[29, 10, 13, 8, 16, 12] status=00
+vs PILOSWINE L8 bar 48/48 public types=[15, 4] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+3: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1547 transitions=14147 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=768,value=5449,clear=371,ko=397 2:n=2304,value=7721,clear=1501,ko=803 3:n=768,value=4890,clear=339,ko=429 4:n=2304,value=7619,clear=1483,ko=821
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10378
+battle lab wins=0 map=4003 | STANTLER L5 HP 20/29 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[29, 10, 13, 8, 16, 12] status=00
+vs PILOSWINE L8 bar 12/48 public types=[15, 4] BST=450
+Exposure: since previous prompt HP 29 -> 20, opposing bar 48 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+3: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=141 transitions=8235 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=768,value=10651,clear=667,ko=101 2:n=2304,value=12159,clear=2255,ko=49 3:n=768,value=9607,clear=608,ko=160 4:n=2304,value=12017,clear=2231,ko=73
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11190
+level-up: ABSORB power=20 acc=100 type=12 prio=0
+1: SECRET POWER power=70 acc=100 type=0 prio=0
+2: SONICBOOM power=1 acc=90 type=0 prio=0
+3: PECK power=35 acc=100 type=2 prio=0 contact
+4: FIRE BLAST power=120 acc=85 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 28338
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SKARMORY L5: flee or spend medicine; HP 19/41 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28750
+wild SKARMORY L5: flee or spend medicine; HP 17/41 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 29154
+wild SKARMORY L5: flee or spend medicine; HP 4/41 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	6	item1	Treat urgent damage or status in battle before attempting another escape.
+#7 frame 40515
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: STANTLER L8 SAND STREAM [41, 13, 18, 10, 24, 16] ["SECRET POWER", "ABSORB", "PECK", "FIRE BLAST"] strength=18080
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 41/41 status 00 bag [84]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 41545
+Forest: WEEPINBELL L8; commit on capture, without checking its stats | map 1000 level 8 HP 41/41 status 00 bag [84]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 8, public BST 390, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 42259
+wild capture: 11 throws in budget, HP 35/41; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	9	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#10 frame 43585
+wild capture: 10 throws in budget, HP 25/41; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	10	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#11 frame 44757
+wild capture: 9 throws in budget, HP 19/41; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	11	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#12 frame 45956
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 8 HP 19/41 status 00 bag [84]
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+ended: frames=58981 wins=1 status=t47,45: field timeout, callback 8011115

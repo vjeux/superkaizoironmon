@@ -1,0 +1,110 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [32]
+battle lab wins=0 map=4003 | CYNDAQUIL L5 HP 22/22 HUSTLE effective [hp,atk,def,spe,spa,spd]=[22, 8, 10, 7, 13, 11] status=00
+vs CACNEA L8 bar 48/48 public types=[12, 12] BST=335
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: PSYWAVE power=1 acc=80 type=14 prio=0 PP 15 special ability-adjusted acc=80
+2: EXPLOSION power=250 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=80 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=76
+4: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=3687 transitions=17919 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=117,clear=89,ko=967 3:n=2592,value=1354,clear=458,ko=2134 4:n=2592,value=1115,clear=412,ko=2180
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10215
+battle lab wins=0 map=4003 | CYNDAQUIL L5 HP 14/22 HUSTLE effective [hp,atk,def,spe,spa,spd]=[22, 8, 10, 7, 13, 11] status=00
+vs CACNEA L8 bar 35/48 public types=[12, 12] BST=335
+Exposure: since previous prompt HP 22 -> 14, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: PSYWAVE power=1 acc=80 type=14 prio=0 PP 15 special ability-adjusted acc=80
+2: EXPLOSION power=250 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=80 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 24 physical ability-adjusted acc=76
+4: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1255 transitions=13067 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=-420,clear=46,ko=1010 3:n=2592,value=122,clear=218,ko=2374 4:n=2592,value=344,clear=261,ko=2331
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10875
+level-up: FACADE power=70 acc=100 type=0 prio=0 contact
+1: PSYWAVE power=1 acc=80 type=14 prio=0
+2: EXPLOSION power=250 acc=100 type=0 prio=0
+3: AIR CUTTER power=55 acc=95 type=2 prio=0
+4: OUTRAGE power=90 acc=100 type=16 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 15026
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild FURRET L5: flee or spend medicine; HP 28/28 status=01
+item0: id=32 heal=0
+legal: flee item0
+Alternative: flee
+commit	4	item0	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 28087
+wild FURRET L3: flee or spend medicine; HP 16/28 status=01
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 28943
+wild FURRET L3: flee or spend medicine; HP 16/28 status=01
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 38484
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CYNDAQUIL L7 HUSTLE [28, 10, 12, 9, 16, 13] ["FACADE", "EXPLOSION", "AIR CUTTER", "OUTRAGE"] strength=2376
+Checkpoint: crossing-v1 estimated scout minus keep value +0.014071; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 scout gain=0.014071069613381396 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 28/28 status 00 bag [13, 69]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 39388
+Forest: LANTURN L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [13, 69]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 460, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 39597
+wild LANTURN L6: flee or spend medicine; HP 20/28 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 39804
+wild LANTURN L6: flee or spend medicine; HP 12/28 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 40011
+wild LANTURN L6: flee or spend medicine; HP 4/28 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	11	item0	Treat urgent damage or status in battle before attempting another escape.
+#12 frame 41215
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 8/28 status 00 bag [69]
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 49946
+battle trainer wins=1 map=1000 | CYNDAQUIL L7 HP 28/28 HUSTLE effective [hp,atk,def,spe,spa,spd]=[28, 10, 12, 9, 16, 13] status=00
+vs MAGNETON L9 bar 48/48 public types=[13, 8] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=80
+2: EXPLOSION power=250 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=80 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=76
+4: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=27507 transitions=67865 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=993,clear=256,ko=3582 3:n=2064,value=755,clear=63,ko=1443 4:n=5136,value=1284,clear=372,ko=3529
+Alternative: move1
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=50400 wins=1 status=t47,45: lead fainted

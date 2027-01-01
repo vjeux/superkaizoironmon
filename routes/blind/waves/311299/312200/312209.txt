@@ -1,0 +1,192 @@
+#1 frame 9869
+Bedroom PC withdrawn; bag IDs [26]
+battle lab wins=0 map=4003 | MASQUERAIN L5 HP 24/24 KEEN EYE effective [hp,atk,def,spe,spa,spd]=[24, 15, 8, 11, 14, 10] status=00
+vs PARAS L8 bar 48/48 public types=[6, 12] BST=285
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=6 slower=28. Not observed enemy speed.
+1: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: STUN SPORE power=0 acc=75 type=12 prio=0 PP 30 status ability-adjusted acc=75
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3758 transitions=18567 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=2963,clear=771,ko=1821 3:n=2592,value=3292,clear=838,ko=1754 4:n=1056,value=2431,clear=272,ko=784
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10392
+battle lab wins=0 map=4003 | MASQUERAIN L5 HP 21/24 KEEN EYE effective [hp,atk,def,spe,spa,spd]=[24, 15, 8, 11, 14, 10] status=00
+vs PARAS L8 bar 48/48 public types=[6, 12] BST=285
+Exposure: since previous prompt HP 24 -> 21, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=6 slower=28. Not observed enemy speed.
+1: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: STUN SPORE power=0 acc=75 type=12 prio=0 PP 29 status ability-adjusted acc=75
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=4745 transitions=24380 predictor=pressure reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2592,value=11595,clear=2448,ko=134 4:n=2592,value=11634,clear=2458,ko=127 5:n=1056,value=10668,clear=928,ko=127
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10748
+battle lab wins=0 map=4003 | MASQUERAIN L5 HP 21/24 KEEN EYE effective [hp,atk,def,spe,spa,spd]=[24, 15, 8, 11, 14, 10] status=00
+vs PARAS L8 bar 10/48 public types=[6, 12] BST=285
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=6 slower=28. Not observed enemy speed.
+1: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: STUN SPORE power=0 acc=75 type=12 prio=0 PP 29 status ability-adjusted acc=75
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100 Torment unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 item0
+Tree: nodes=106 transitions=10242 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=3072,value=12432,clear=3070,ko=2 5:n=3072,value=12317,clear=3055,ko=17
+Alternative: item0
+commit	3	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 11403
+level-up: EXTRASENSORY power=80 acc=100 type=14 prio=0
+1: METEOR MASH power=100 acc=85 type=8 prio=0 contact
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact
+3: STUN SPORE power=0 acc=75 type=12 prio=0
+4: TRI ATTACK power=80 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 15627
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild HARIYAMA L5: flee or spend medicine; HP 27/30 status=00
+item0: id=26 heal=50
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 15892
+wild HARIYAMA L5: flee or spend medicine; HP 24/30 status=00
+item0: id=26 heal=50
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 16337
+wild HARIYAMA L5: flee or spend medicine; HP 4/30 status=10
+item0: id=26 heal=50
+legal: flee item0
+Alternative: flee
+commit	7	item0	Treat urgent damage or status in battle before attempting another escape.
+#8 frame 28315
+wild AZUMARILL L5: flee or spend medicine; HP 10/30 status=10
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 29180
+wild AZUMARILL L6: flee or spend medicine; HP 10/30 status=10
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 38747
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MASQUERAIN L7 KEEN EYE [30, 18, 9, 14, 18, 12] ["METEOR MASH", "EXTRASENSORY", "STUN SPORE", "TRI ATTACK"] strength=10836
+Checkpoint: crossing-v1 estimated scout minus keep value +0.019009; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 control gain=0.019009026645072268 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	10	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#11 frame 39683
+Forest: KAKUNA L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 8, public BST 205, encounter 1. Compare potential to capture exposure without seeing stats.
+#12 frame 40456
+Forest: SWALOT L5; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 5, public BST 467, encounter 2. Compare potential to capture exposure without seeing stats.
+#13 frame 41219
+Forest: KAKUNA L5; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 5, public BST 205, encounter 3. Compare potential to capture exposure without seeing stats.
+#14 frame 42035
+Forest: KAKUNA L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 8, public BST 205, encounter 4. Compare potential to capture exposure without seeing stats.
+#15 frame 43117
+Forest: NATU L6; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 6, public BST 320, encounter 5. Compare potential to capture exposure without seeing stats.
+#16 frame 43323
+wild NATU L6: flee or spend medicine; HP 24/30 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	16	flee	Avoid exposure and preserve medicine on a wild encounter.
+#17 frame 43613
+wild NATU L6: flee or spend medicine; HP 5/30 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	17	item0	Treat urgent damage or status in battle before attempting another escape.
+#18 frame 44916
+Forest: KAKUNA L6; commit on capture, without checking its stats | map 1000 level 7 HP 25/30 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	18	pass	Forest candidate: level 6, public BST 205, encounter 6. Compare potential to capture exposure without seeing stats.
+#19 frame 45749
+Forest: CHARIZARD L8; commit on capture, without checking its stats | map 1000 level 7 HP 25/30 status 00 bag []
+legal: catch pass keep
+Alternative: pass
+commit	19	catch	Forest candidate: level 8, public BST 534, encounter 7. Compare potential to capture exposure without seeing stats.
+#20 frame 45749
+wild capture: 4 throws in budget, HP 25/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	20	ball	Spend one reserved capture attempt without attacking the wild target.
+#21 frame 58536
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | CHARIZARD L8 HP 21/21 BLAZE effective [hp,atk,def,spe,spa,spd]=[21, 14, 8, 26, 31, 28] status=00
+vs PERSIAN L9 bar 48/48 public types=[0, 0] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+4: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2054 transitions=30048 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=7988,clear=1196,ko=868 3:n=5136,value=8505,clear=3129,ko=2007 4:n=5136,value=8337,clear=3078,ko=2058
+Alternative: move4
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 58826
+battle trainer wins=1 map=1000 | CHARIZARD L8 HP 2/21 BLAZE effective [hp,atk,def,spe,spa,spd]=[21, 14, 8, 26, 31, 28] status=00
+vs PERSIAN L9 bar 36/48 public types=[0, 0] BST=440
+Exposure: since previous prompt HP 21 -> 2, opposing bar 48 -> 36. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 9 special ability-adjusted acc=100
+4: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+item0: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=353 transitions=17697 predictor=smart-partial reply-window-loss=Some(19) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1536,value=-849,clear=16,ko=1520 3:n=1536,value=-946,clear=6,ko=1530 4:n=4608,value=-653,clear=114,ko=4494 5:n=4608,value=-628,clear=118,ko=4490
+Alternative: move4
+commit	22	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 59706
+battle trainer wins=1 map=1000 | CHARIZARD L8 HP 1/21 BLAZE effective [hp,atk,def,spe,spa,spd]=[21, 14, 8, 26, 31, 28] status=00
+vs PERSIAN L9 bar 36/48 public types=[0, 0] BST=440
+Exposure: since previous prompt HP 2 -> 1, opposing bar 36 -> 36. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 9 special ability-adjusted acc=100
+4: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=104 transitions=18294 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=-78,clear=137,ko=1927 3:n=5136,value=1297,clear=854,ko=4282 4:n=5136,value=1401,clear=892,ko=4244
+Alternative: move3
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=59927 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,97 @@
+#1 frame 9880
+Bedroom PC withdrawn; bag IDs [189]
+battle lab wins=0 map=4003 | SQUIRTLE L5 HP 24/24 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[24, 7, 8, 10, 11, 11] status=00
+vs TYROGUE L8 bar 48/48 public types=[1, 1] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=5 slower=25. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=576 transitions=12557 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=3072,value=7537,clear=1961,ko=1111 3:n=3072,value=9536,clear=2413,ko=659
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10583
+battle lab wins=0 map=4003 | SQUIRTLE L5 HP 24/24 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[24, 7, 8, 10, 5, 11] status=00
+vs TYROGUE L8 bar 4/48 public types=[1, 1] BST=210
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=5 slower=25. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 4 special ability-adjusted acc=90 Torment unavailable
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move4
+Tree: nodes=7 transitions=6265 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=12449,clear=6144,ko=0
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11233
+level-up: CONFUSION power=50 acc=100 type=14 prio=0
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0
+2: POISON FANG power=50 acc=100 type=3 prio=0 contact
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0
+4: SAFEGUARD power=0 acc=0 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36111
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SQUIRTLE L7 OWN TEMPO [30, 7, 9, 12, 14, 14] ["CONFUSION", "POISON FANG", "PSYCHO BOOST", "SAFEGUARD"] strength=5724
+Checkpoint: crossing-v1 estimated scout minus keep value +0.042368; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 control gain=0.04236802185426097 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [189, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37010
+Forest: CHARMELEON L6; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [189, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 405, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37380
+wild CHARMELEON L6: flee or spend medicine; HP 18/30 status=08
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 37674
+wild CHARMELEON L6: flee or spend medicine; HP 6/30 status=08
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	7	item1	Treat urgent damage or status in battle before attempting another escape.
+#8 frame 39075
+Forest: NIDORINO L5; commit on capture, without checking its stats | map 1000 level 7 HP 22/30 status 08 bag [189]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 365, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 39850
+Forest: NIDORINO L5; commit on capture, without checking its stats | map 1000 level 7 HP 20/30 status 08 bag [189]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 5, public BST 365, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 40633
+Forest: CHARMELEON L5; commit on capture, without checking its stats | map 1000 level 7 HP 18/30 status 08 bag [189]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 5, public BST 405, encounter 4. Compare potential to capture exposure without seeing stats.
+#11 frame 41416
+Forest: CHARMELEON L5; commit on capture, without checking its stats | map 1000 level 7 HP 16/30 status 08 bag [189]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 5, public BST 405, encounter 5. Compare potential to capture exposure without seeing stats.
+#12 frame 42509
+Forest: VOLTORB L6; commit on capture, without checking its stats | map 1000 level 7 HP 11/30 status 08 bag [189]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 6, public BST 330, encounter 6. Compare potential to capture exposure without seeing stats.
+#13 frame 42662
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 11/30 status 08 bag [189]
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+ended: frames=44201 wins=1 status=v26,26: lead fainted in field or wild encounter
