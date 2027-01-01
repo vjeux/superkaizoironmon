@@ -1,0 +1,278 @@
+#1 frame 9756
+Bedroom PC withdrawn; bag IDs [44]
+battle lab wins=0 map=4003 | CARVANHA L5 HP 22/22 GUTS effective [hp,atk,def,spe,spa,spd]=[22, 8, 14, 12, 10, 6] status=00
+vs YANMA L8 bar 48/48 public types=[6, 2] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=5 slower=32. Not observed enemy speed.
+1: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2556 transitions=15733 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=1606,clear=207,ko=849 2:n=2592,value=1770,clear=540,ko=2052 4:n=2592,value=2668,clear=713,ko=1879
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10402
+battle lab wins=0 map=4003 | CARVANHA L5 HP 18/22 GUTS effective [hp,atk,def,spe,spa,spd]=[22, 8, 14, 12, 10, 6] status=00
+vs YANMA L8 bar 30/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 22 -> 18, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=5 slower=32. Not observed enemy speed.
+1: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=991 transitions=16882 predictor=pressure reply-window-loss=Some(3) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2304,value=10782,clear=2034,ko=270 2:n=768,value=10715,clear=674,ko=94 4:n=2304,value=11113,clear=2086,ko=218 5:n=768,value=10687,clear=673,ko=95
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11287
+level-up: RAIN DANCE power=0 acc=0 type=11 prio=0
+1: TRI ATTACK power=80 acc=100 type=0 prio=0
+2: STOMP power=65 acc=100 type=0 prio=0 contact
+3: HELPING HAND power=0 acc=100 type=0 prio=5
+4: AEROBLAST power=100 acc=95 type=2 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36493
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CARVANHA L8 GUTS [30, 10, 19, 15, 14, 8] ["TRI ATTACK", "STOMP", "HELPING HAND", "AEROBLAST"] strength=5520
+Checkpoint: crossing-v1 estimated scout minus keep value +0.052688; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 30/30 status 00 bag [44, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37384
+Forest: GARDEVOIR L6; commit on capture, without checking its stats | map 1000 level 8 HP 30/30 status 00 bag [44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 518, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38157
+Forest: PORYGON L8; commit on capture, without checking its stats | map 1000 level 8 HP 30/30 status 00 bag [44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 395, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38691
+wild PORYGON L8: flee or spend medicine; HP 29/30 status=00
+item0: id=44 heal=20
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 39220
+wild PORYGON L8: flee or spend medicine; HP 28/30 status=00
+item0: id=44 heal=20
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 39974
+Forest: GARDEVOIR L6; commit on capture, without checking its stats | map 1000 level 8 HP 28/30 status 00 bag [44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 518, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 39974
+wild GARDEVOIR L6: flee or spend medicine; HP 28/30 status=00
+item0: id=44 heal=20
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 40750
+Forest: PORYGON L5; commit on capture, without checking its stats | map 1000 level 8 HP 28/30 status 00 bag [44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 5, public BST 395, encounter 4. Compare potential to capture exposure without seeing stats.
+#12 frame 40750
+wild PORYGON L5: flee or spend medicine; HP 28/30 status=00
+item0: id=44 heal=20
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	12	flee	Avoid exposure and preserve medicine on a wild encounter.
+#13 frame 41812
+Forest: DROWZEE L6; commit on capture, without checking its stats | map 1000 level 8 HP 28/30 status 00 bag [44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 6, public BST 328, encounter 5. Compare potential to capture exposure without seeing stats.
+#14 frame 41812
+wild DROWZEE L6: flee or spend medicine; HP 28/30 status=00
+item0: id=44 heal=20
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	14	flee	Avoid exposure and preserve medicine on a wild encounter.
+#15 frame 42508
+Forest: GARDEVOIR L6; commit on capture, without checking its stats | map 1000 level 8 HP 28/30 status 00 bag [44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 6, public BST 518, encounter 6. Compare potential to capture exposure without seeing stats.
+#16 frame 42508
+wild GARDEVOIR L6: flee or spend medicine; HP 28/30 status=00
+item0: id=44 heal=20
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	16	flee	Avoid exposure and preserve medicine on a wild encounter.
+#17 frame 42853
+wild GARDEVOIR L6: flee or spend medicine; HP 23/30 status=20
+item0: id=44 heal=20
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	17	flee	Avoid exposure and preserve medicine on a wild encounter.
+#18 frame 43189
+wild GARDEVOIR L6: flee or spend medicine; HP 21/30 status=00
+item0: id=44 heal=20
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	18	flee	Avoid exposure and preserve medicine on a wild encounter.
+#19 frame 43993
+Forest: GARDEVOIR L8; commit on capture, without checking its stats | map 1000 level 8 HP 21/30 status 00 bag [44, 13]
+legal: catch pass keep
+Alternative: pass
+commit	19	catch	Forest candidate: level 8, public BST 518, encounter 7. Compare potential to capture exposure without seeing stats.
+#20 frame 43993
+wild capture: 4 throws in budget, HP 21/30; a failed throw gives the opponent a turn.
+item0: id=44 heal=20
+item1: id=13 heal=20
+legal: ball flee item0 item1
+Alternative: flee
+commit	20	ball	Spend one reserved capture attempt without attacking the wild target.
+#21 frame 56779
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | GARDEVOIR L8 HP 41/41 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[41, 9, 23, 21, 13, 20] status=00
+vs FLAAFFY L9 bar 48/48 public types=[13, 13] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 20 status ability-adjusted acc=60
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=14490 transitions=62418 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14292,clear=4476,ko=110 2:n=4608,value=14309,clear=4488,ko=109 3:n=1536,value=14247,clear=1495,ko=37 4:n=1536,value=14189,clear=1491,ko=41
+Alternative: move1
+commit	21	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 57109
+battle trainer wins=1 map=1000 | GARDEVOIR L8 HP 28/41 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[41, 9, 23, 21, 13, 20] status=00
+vs FLAAFFY L9 bar 48/48 public types=[13, 13] BST=365
+Exposure: since previous prompt HP 41 -> 28, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 20 status ability-adjusted acc=60
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 14 special ability-adjusted acc=90
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+item0: bag id=44 heal=20
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=16331 transitions=62599 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=10588,clear=3356,ko=945 2:n=2256,value=10465,clear=1747,ko=505 3:n=864,value=10060,clear=647,ko=215 4:n=864,value=9737,clear=629,ko=234 5:n=4320,value=10482,clear=3357,ko=954
+Alternative: item1
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 57559
+battle trainer wins=1 map=1000 | GARDEVOIR L8 HP 16/41 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[41, 9, 23, 21, 13, 20] status=00
+vs FLAAFFY L9 bar 48/48 public types=[13, 13] BST=365
+Exposure: since previous prompt HP 28 -> 16, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 19 status ability-adjusted acc=60
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 14 special ability-adjusted acc=90
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+item0: bag id=44 heal=20
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=14986 transitions=61209 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=8918,clear=2925,ko=1372 2:n=2256,value=8146,clear=1437,ko=817 3:n=864,value=7232,clear=494,ko=368 4:n=864,value=6944,clear=479,ko=384 5:n=4320,value=9780,clear=3187,ko=1124
+Alternative: move1
+commit	23	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 58493
+battle trainer wins=1 map=1000 | GARDEVOIR L8 HP 23/41 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[41, 9, 23, 21, 13, 20] status=00
+vs FLAAFFY L9 bar 23/48 public types=[13, 13] BST=365
+Exposure: since previous prompt HP 16 -> 23, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 19 status ability-adjusted acc=60
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 14 special ability-adjusted acc=90
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=3159 transitions=39372 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2256,value=12089,clear=1982,ko=274 2:n=4320,value=12624,clear=3967,ko=353 3:n=864,value=12026,clear=761,ko=103 4:n=864,value=11971,clear=762,ko=102 5:n=4320,value=13272,clear=4097,ko=223
+Alternative: move2
+commit	24	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 59182
+battle trainer wins=1 map=1000 | GARDEVOIR L8 HP 34/41 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[41, 9, 23, 21, 13, 20] status=00
+vs FLAAFFY L9 bar 23/48 public types=[13, 13] BST=365
+Exposure: since previous prompt HP 23 -> 34, opposing bar 23 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 19 status ability-adjusted acc=60
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 14 special ability-adjusted acc=90
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1814 transitions=32430 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14352,clear=1517,ko=19 2:n=4608,value=14611,clear=4590,ko=18 3:n=4608,value=14444,clear=4569,ko=39 4:n=1536,value=14399,clear=1519,ko=17
+Alternative: move3
+commit	25	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 59403
+battle trainer wins=1 map=1000 | GARDEVOIR L8 HP 34/41 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[41, 9, 23, 21, 13, 20] status=00
+vs FLAAFFY L9 bar 23/48 public types=[13, 13] BST=365
+Exposure: since previous prompt HP 34 -> 34, opposing bar 23 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 19 status ability-adjusted acc=60
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 13 special ability-adjusted acc=90
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4134 transitions=41320 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13489,clear=4874,ko=259 3:n=5136,value=13596,clear=4917,ko=219 4:n=2064,value=13450,clear=1966,ko=97
+Alternative: move1
+commit	26	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 59660
+battle trainer wins=1 map=1000 | GARDEVOIR L8 HP 27/41 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[41, 9, 23, 21, 13, 20] status=00
+vs FLAAFFY L9 bar 23/48 public types=[13, 13] BST=365
+Exposure: since previous prompt HP 34 -> 27, opposing bar 23 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 19 status ability-adjusted acc=60
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 13 special ability-adjusted acc=90
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2527 transitions=39697 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13118,clear=1949,ko=114 3:n=5136,value=13431,clear=4921,ko=215 4:n=5136,value=13419,clear=4945,ko=191
+Alternative: move4
+commit	27	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 60602
+battle trainer wins=1 map=1000 | GARDEVOIR L9 HP 31/45 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[45, 9, 25, 23, 14, 22] status=00
+vs REMORAID L9 bar 48/48 public types=[11, 11] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 19 status ability-adjusted acc=60
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 13 special ability-adjusted acc=90
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 3 special ability-adjusted acc=70
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6582 transitions=51294 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13858,clear=4527,ko=79 2:n=4608,value=13916,clear=4538,ko=70 3:n=1536,value=13687,clear=1500,ko=36 4:n=1536,value=13700,clear=1502,ko=34
+Alternative: move1
+commit	28	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 61391
+battle trainer wins=1 map=1000 | GARDEVOIR L9 HP 6/45 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[45, 9, 25, 23, 14, 22] status=00
+vs REMORAID L9 bar 48/48 public types=[11, 11] BST=300
+Exposure: since previous prompt HP 31 -> 6, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 19 status ability-adjusted acc=60
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 12 special ability-adjusted acc=90
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 3 special ability-adjusted acc=70
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=747 transitions=21204 predictor=smart-partial reply-window-loss=Some(25) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=3033,clear=1324,ko=3284 2:n=4608,value=-85,clear=299,ko=4309 3:n=1536,value=-124,clear=96,ko=1440 4:n=1536,value=-544,clear=50,ko=1486
+Alternative: move2
+commit	29	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=61729 wins=1 status=t47,45: lead fainted

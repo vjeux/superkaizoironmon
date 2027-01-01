@@ -1,0 +1,57 @@
+#1 frame 9942
+Bedroom PC withdrawn; bag IDs [210]
+battle lab wins=0 map=4003 | SOLROCK L5 HP 20/20 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[20, 8, 20, 7, 20, 12] status=00
+vs KECLEON L8 bar 48/48 public types=[0, 0] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+4: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5901 transitions=20070 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=918,clear=324,ko=1960 2:n=768,value=590,clear=88,ko=671 3:n=2304,value=1706,clear=460,ko=1823 4:n=768,value=288,clear=70,ko=688
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10338
+battle lab wins=0 map=4003 | SOLROCK L5 HP 19/20 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[20, 8, 20, 7, 20, 12] status=00
+vs KECLEON L8 bar 20/48 public types=[0, 0] BST=440
+Exposure: since previous prompt HP 20 -> 19, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+4: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=466 transitions=12358 predictor=pressure reply-window-loss=Some(1) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=11679,clear=2184,ko=120 2:n=768,value=11566,clear=722,ko=46 3:n=2304,value=12409,clear=2297,ko=7 4:n=768,value=11253,clear=705,ko=63
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11213
+level-up: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0
+2: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact
+3: ICE BEAM power=95 acc=100 type=15 prio=0
+4: SOLARBEAM power=120 acc=100 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37882
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SOLROCK L8 INTIMIDATE [26, 9, 30, 9, 29, 17] ["BUBBLEBEAM", "NEEDLE ARM", "ICE BEAM", "SOLARBEAM"] strength=25857
+Checkpoint: crossing-v1 estimated scout minus keep value -0.103840; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 26/26 status 00 bag [210, 85, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 39719
+wild TOTODILE L8: flee or spend medicine; HP 25/26 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=39936 wins=1 status=t47,45: lead fainted in field or wild encounter

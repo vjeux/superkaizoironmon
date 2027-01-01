@@ -274,6 +274,15 @@ There are 94,926 reviewed decisions, 118 holds and five no-starter records among
 
 A [paired experiment](../FOREST-CARRY.md) tested putting a higher value on remaining HP before the next forced send-out. It changed thousands of opening lines without increasing Boulder Badge totals in either evaluation. Keep the live evaluation unchanged.
 
+## Wave 360,451: two more third badges
+
+[Games 360,451–372,738](360451/README.md): 12,288 independent originals, 102,800 reviewed choices, 135 flagged, 106 holds, four no-starter records. 401 got through the first two Forest trainers; 210 entered Pewter Gym, 38 beat Brock, four reached Route 25 and two beat Surge. Neither made it out of Rock Tunnel. The [rolling comparison](360451/STRATEGY.md) contains missing observations; there is no rate claim.
+
+* [Flareon 371,141](360451/371100/371141.txt) had Guts, poison and 4/163 HP. Earthquake was empty. Flareon tried Shadow Ball against Sunflora, which used Howl. Poison finished the run after 56 trainer wins. [Stock audit](360451/371100/371141.badges.tsv): 365,109 masks, SHA-256 of LE16 `ffa32094eb3043e6e8f0336ed2321c3b303d0cbc7b0e9c7fa223bbe5e888d9ca`.
+* [Kingdra 372,287](360451/372200/372287.txt) had 24/133 HP and chose Shock Wave. Walrein moved first with Psywave. That ended the run after 57 wins. [Stock audit](360451/372200/372287.badges.tsv): 422,444 masks, SHA-256 of LE16 `ba574181a9489abc9ff7562e1f3771284b2ee261d22abaf951657d4b5cfd0df2`.
+
+The [new opening review](../FOREST-OPENING.md) counts games with a genuine choice between scored moves before the first trainer turn. It distinguishes those from games lost in travel. It will run automatically on subsequent collections. The live policy remains unchanged in this batch.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

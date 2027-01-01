@@ -1,0 +1,74 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [75]
+battle lab wins=0 map=4003 | LAPRAS L5 HP 28/28 BATTLE ARMOR effective [hp,atk,def,spe,spa,spd]=[28, 22, 13, 7, 16, 7] status=00
+vs SEEDOT L8 bar 48/48 public types=[12, 12] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: HEAL BELL power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4
+Tree: nodes=837 transitions=16151 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=8158,clear=2104,ko=968 4:n=3072,value=7525,clear=1960,ko=1112
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10121
+battle lab wins=0 map=4003 | LAPRAS L5 HP 22/28 BATTLE ARMOR effective [hp,atk,def,spe,spa,spd]=[28, 22, 13, 7, 16, 7] status=00
+vs SEEDOT L8 bar 25/48 public types=[12, 12] BST=220
+Exposure: since previous prompt HP 28 -> 22, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: HEAL BELL power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4
+Tree: nodes=31 transitions=11556 predictor=pressure reply-window-loss=Some(6) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=11872,clear=2950,ko=122 4:n=3072,value=11852,clear=2945,ko=127
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10376
+battle lab wins=0 map=4003 | LAPRAS L5 HP 17/28 BATTLE ARMOR effective [hp,atk,def,spe,spa,spd]=[28, 22, 13, 7, 16, 7] status=00
+vs SEEDOT L8 bar 5/48 public types=[12, 12] BST=220
+Exposure: since previous prompt HP 22 -> 17, opposing bar 25 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: HEAL BELL power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 8 physical ability-adjusted acc=100
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4
+Tree: nodes=1 transitions=6144 predictor=pressure reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=12191,clear=3013,ko=59 4:n=3072,value=12191,clear=3013,ko=59
+Alternative: move4
+commit	3	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 11133
+level-up: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0
+2: HEAL BELL power=0 acc=0 type=0 prio=0
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	4	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 27414
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MACHOP L5: flee or spend medicine; HP 12/36 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27638
+wild MACHOP L5: flee or spend medicine; HP 12/36 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 27840
+wild MACHOP L5: flee or spend medicine; HP 8/36 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	7	item2	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=30097 wins=1 status=n: lead fainted in field or wild encounter

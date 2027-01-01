@@ -1,0 +1,204 @@
+#1 frame 9799
+Bedroom PC withdrawn; bag IDs [85]
+battle lab wins=0 map=4003 | GULPIN L5 HP 21/21 TORRENT effective [hp,atk,def,spe,spa,spd]=[21, 8, 11, 7, 9, 14] status=00
+vs SUNFLORA L8 bar 48/48 public types=[12, 12] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SCARY FACE power=0 acc=90 type=0 prio=0 PP 10 status ability-adjusted acc=90
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2135 transitions=15768 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=2869,clear=753,ko=1839 2:n=2592,value=4542,clear=1074,ko=1518 4:n=1056,value=1163,clear=172,ko=884
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10368
+battle lab wins=0 map=4003 | GULPIN L5 HP 12/21 TORRENT effective [hp,atk,def,spe,spa,spd]=[21, 8, 11, 7, 9, 14] status=00
+vs SUNFLORA L8 bar 24/48 public types=[12, 12] BST=425
+Exposure: since previous prompt HP 21 -> 12, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SCARY FACE power=0 acc=90 type=0 prio=0 PP 10 status ability-adjusted acc=90
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 9 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=90 transitions=10555 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=2923,clear=759,ko=1833 2:n=2592,value=8120,clear=1758,ko=834 4:n=1056,value=-177,clear=65,ko=991
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11110
+level-up: FURY ATTACK power=15 acc=85 type=0 prio=0 contact
+1: SCARY FACE power=0 acc=90 type=0 prio=0
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0
+3: MINIMIZE power=0 acc=0 type=0 prio=0
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27199
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SMOOCHUM L5: flee or spend medicine; HP 22/29 status=10
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 36980
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GULPIN L8 TORRENT [29, 10, 14, 8, 13, 20] ["FURY ATTACK", "SLUDGE BOMB", "MINIMIZE", "FRENZY PLANT"] strength=6384
+Checkpoint: crossing-v1 estimated scout minus keep value +0.003030; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 29/29 status 00 bag [85, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 37885
+Forest: CHARIZARD L8; commit on capture, without checking its stats | map 1000 level 8 HP 29/29 status 00 bag [85, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 534, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 37885
+wild capture: 4 throws in budget, HP 29/29; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 51069
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | CHARIZARD L8 HP 29/29 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[29, 16, 12, 14, 34, 26] status=00
+vs SANDSHREW L9 bar 48/48 public types=[4, 4] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+2: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 5 special ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=86 transitions=18148 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=14542,clear=5961,ko=183 3:n=6144,value=13608,clear=5674,ko=470
+Alternative: move3
+commit	8	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 51931
+battle trainer wins=1 map=1000 | CHARIZARD L9 HP 32/32 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[32, 18, 13, 16, 38, 28] status=00
+vs BANETTE L9 bar 48/48 public types=[7, 7] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+2: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 4 special ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=291 transitions=22084 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=13191,clear=11048,ko=1222
+Alternative: move1
+commit	9	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52373
+battle trainer wins=1 map=1000 | CHARIZARD L9 HP 32/32 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[32, 18, 13, 16, 38, 28] status=00
+vs BANETTE L9 bar 1/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 32 -> 32, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+2: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 3 special ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=1 transitions=12288 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=14339,clear=11832,ko=456
+Alternative: move1
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53603
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 21/37 status 00 bag [85, 13, 208, 195]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 61674
+battle trainer wins=2 map=1000 | CHARIZARD L11 HP 37/37 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[37, 21, 15, 18, 46, 34] status=00
+vs WAILORD L11 bar 48/48 public types=[11, 11] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=3 slower=31. Not observed enemy speed.
+1: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+2: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 5 special ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3
+Tree: nodes=5662 transitions=42686 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=10107,clear=4403,ko=1741 3:n=6144,value=9651,clear=4231,ko=1912
+Alternative: move3
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 62061
+battle trainer wins=2 map=1000 | CHARIZARD L11 HP 33/37 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[37, 21, 15, 18, 46, 34] status=00
+vs WAILORD L11 bar 29/48 public types=[11, 11] BST=500
+Exposure: since previous prompt HP 37 -> 33, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=3 slower=31. Not observed enemy speed.
+1: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+2: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 4 special ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item1
+Tree: nodes=986 transitions=31498 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13040,clear=5574,ko=570 3:n=6144,value=12756,clear=5461,ko=683
+Alternative: move3
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 62442
+battle trainer wins=2 map=1000 | CHARIZARD L11 HP 29/37 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[37, 21, 15, 18, 46, 34] status=00
+vs WAILORD L11 bar 15/48 public types=[11, 11] BST=500
+Exposure: since previous prompt HP 33 -> 29, opposing bar 29 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=3 slower=31. Not observed enemy speed.
+1: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+2: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 3 special ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item1
+Tree: nodes=112 transitions=21770 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13658,clear=5849,ko=295 3:n=6144,value=13639,clear=5851,ko=293
+Alternative: move3
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 63327
+level-up: WILL-O-WISP power=0 acc=75 type=10 prio=0
+1: RAIN DANCE power=0 acc=0 type=11 prio=0
+2: WATER SPOUT power=150 acc=100 type=11 prio=0
+3: STOMP power=65 acc=100 type=0 prio=0 contact
+4: SLEEP TALK power=0 acc=0 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	15	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#16 frame 63640
+battle trainer wins=2 map=1000 | CHARIZARD L13 HP 34/42 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[42, 24, 16, 20, 53, 39] status=00
+vs SWALOT L11 bar 48/48 public types=[3, 3] BST=467
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+2: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 2 special ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item1
+Tree: nodes=613 transitions=24413 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=12935,clear=5579,ko=565 3:n=6144,value=12175,clear=5310,ko=834
+Alternative: move3
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 63907
+battle trainer wins=2 map=1000 | CHARIZARD L13 HP 4/42 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[42, 24, 16, 20, 53, 39] status=00
+vs SWALOT L11 bar 42/48 public types=[3, 3] BST=467
+Exposure: since previous prompt HP 34 -> 4, opposing bar 48 -> 42. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+2: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 1 special ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item1
+Tree: nodes=60 transitions=13290 predictor=smart-partial reply-window-loss=Some(30) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=5136,value=-1000,clear=0,ko=5136 3:n=5136,value=-994,clear=2,ko=5134 5:n=2064,value=-1000,clear=0,ko=2064
+Alternative: move2
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=64019 wins=2 status=done: lead fainted

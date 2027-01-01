@@ -1,0 +1,159 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [190]
+battle lab wins=0 map=4003 | JUMPLUFF L5 HP 24/24 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[24, 8, 19, 16, 11, 7] status=00
+vs WURMPLE L8 bar 48/48 public types=[6, 6] BST=195
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+2: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+4: MEDITATE power=0 acc=0 type=14 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2698 transitions=18088 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=8763,clear=1687,ko=617 2:n=768,value=8182,clear=529,ko=239 3:n=2304,value=10164,clear=1926,ko=378 4:n=768,value=8461,clear=545,ko=223
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10157
+battle lab wins=0 map=4003 | JUMPLUFF L5 HP 24/24 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[24, 8, 19, 16, 11, 7] status=00
+vs WURMPLE L8 bar 23/48 public types=[6, 6] BST=195
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+2: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+4: MEDITATE power=0 acc=0 type=14 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=439 transitions=10977 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=11906,clear=740,ko=28 2:n=2304,value=11845,clear=2210,ko=94 3:n=2304,value=12360,clear=2290,ko=14 4:n=768,value=11354,clear=709,ko=59
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36427
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: JUMPLUFF L6 SHIELD DUST [27, 9, 22, 18, 13, 7] ["FUTURE SIGHT", "SHOCK WAVE", "ROCK SLIDE", "MEDITATE"] strength=4536
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 27/27 status 00 bag [190, 198, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37346
+Forest: NINJASK L8; commit on capture, without checking its stats | map 1000 level 6 HP 27/27 status 00 bag [190, 198, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 456, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38116
+Forest: NINJASK L5; commit on capture, without checking its stats | map 1000 level 6 HP 27/27 status 00 bag [190, 198, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 456, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38883
+Forest: POLITOED L8; commit on capture, without checking its stats | map 1000 level 6 HP 27/27 status 00 bag [190, 198, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 500, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 38883
+wild capture: 4 throws in budget, HP 27/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39756
+wild capture: 3 throws in budget, HP 13/27; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 14 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 13 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	8	item2	Survive another observed hit before risking a throw.
+#9 frame 40606
+wild capture: 3 throws in budget, HP 11/27; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	9	flee	Break off a catch when another observed hit would knock out the lead.
+#10 frame 40756
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 11/27 status 00 bag [190, 198]
+legal: press center
+Alternative: press
+commit	10	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#11 frame 49098
+battle trainer wins=1 map=1000 | JUMPLUFF L6 HP 27/27 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[27, 9, 22, 18, 13, 7] status=00
+vs SMEARGLE L9 bar 48/48 public types=[0, 0] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+2: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+4: MEDITATE power=0 acc=0 type=14 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=16177 transitions=56633 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=9222,clear=3052,ko=1544 2:n=1536,value=9115,clear=1010,ko=525 3:n=4608,value=9241,clear=3062,ko=1537 4:n=1536,value=8012,clear=886,ko=640
+Alternative: move1
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 49322
+battle trainer wins=1 map=1000 | JUMPLUFF L6 HP 27/27 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[27, 9, 22, 18, 13, 7] status=00
+vs SMEARGLE L9 bar 38/48 public types=[0, 0] BST=250
+Exposure: since previous prompt HP 27 -> 27, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+2: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+4: MEDITATE power=0 acc=0 type=14 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=9372 transitions=49431 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10511,clear=3417,ko=1191 2:n=1536,value=10560,clear=1146,ko=390 3:n=4608,value=10798,clear=3497,ko=1110 4:n=1536,value=9629,clear=1044,ko=492
+Alternative: move1
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 49543
+battle trainer wins=1 map=1000 | JUMPLUFF L6 HP 27/27 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[27, 9, 22, 18, 13, 7] status=00
+vs SMEARGLE L9 bar 28/48 public types=[0, 0] BST=250
+Exposure: since previous prompt HP 27 -> 27, opposing bar 38 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+2: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=90
+4: MEDITATE power=0 acc=0 type=14 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4055 transitions=39520 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11779,clear=3746,ko=862 2:n=1536,value=11752,clear=1249,ko=287 3:n=4608,value=11859,clear=3771,ko=837 4:n=1536,value=11003,clear=1167,ko=369
+Alternative: move1
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 49825
+battle trainer wins=1 map=1000 | JUMPLUFF L6 HP 5/27 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[27, 9, 22, 18, 13, 7] status=00
+vs SMEARGLE L9 bar 18/48 public types=[0, 0] BST=250
+Exposure: since previous prompt HP 27 -> 5, opposing bar 28 -> 18. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+2: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=90
+4: MEDITATE power=0 acc=0 type=14 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=100 transitions=16753 predictor=smart-partial reply-window-loss=Some(22) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=2617,clear=1161,ko=3447 2:n=1536,value=1407,clear=258,ko=1278 3:n=4608,value=4126,clear=1650,ko=2958 4:n=1536,value=298,clear=137,ko=1399
+Alternative: move1
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 50232
+battle trainer wins=1 map=1000 | JUMPLUFF L6 HP 5/27 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[27, 9, 22, 18, 13, 7] status=00
+vs SMEARGLE L9 bar 8/48 public types=[0, 0] BST=250
+Exposure: since previous prompt HP 5 -> 5, opposing bar 18 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+2: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 6 physical ability-adjusted acc=90
+4: MEDITATE power=0 acc=0 type=14 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=20 transitions=13198 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10832,clear=3788,ko=820 2:n=1536,value=9990,clear=1173,ko=363 3:n=4608,value=12158,clear=4220,ko=388 4:n=1536,value=2120,clear=329,ko=1207
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 51284
+battle trainer wins=1 map=1000 | JUMPLUFF L8 HP 10/32 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[32, 11, 28, 23, 15, 8] status=00
+vs PARASECT L9 bar 48/48 public types=[6, 12] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+2: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 5 physical ability-adjusted acc=90
+4: MEDITATE power=0 acc=0 type=14 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4060 transitions=31778 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=4197,clear=1679,ko=2928 2:n=1536,value=3553,clear=491,ko=1043 3:n=4608,value=5263,clear=2017,ko=2589 4:n=1536,value=3904,clear=528,ko=1008
+Alternative: move1
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=51595 wins=1 status=t47,45: lead fainted

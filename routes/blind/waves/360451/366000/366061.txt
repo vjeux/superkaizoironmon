@@ -1,0 +1,203 @@
+#1 frame 10084
+Bedroom PC withdrawn; bag IDs [215]
+battle lab wins=0 map=4003 | MINUN L5 HP 22/22 LIMBER effective [hp,atk,def,spe,spa,spd]=[22, 13, 7, 14, 14, 15] status=00
+vs CELEBI L8 bar 48/48 public types=[14, 12] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=2 slower=36. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3552 transitions=15367 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=-13,clear=78,ko=977 3:n=2592,value=588,clear=309,ko=2281 4:n=2592,value=827,clear=355,ko=2236
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10730
+battle lab wins=0 map=4003 | MINUN L5 HP 22/22 LIMBER effective [hp,atk,def,spe,spa,spd]=[22, 13, 7, 14, 14, 15] status=00
+vs CELEBI L8 bar 8/48 public types=[14, 12] BST=600
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=2 slower=36. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=116 transitions=7897 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=4928,clear=467,ko=589 3:n=2592,value=6193,clear=1389,ko=1203 4:n=2592,value=7499,clear=1638,ko=954
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 25768
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild GARDEVOIR L3: flee or spend medicine; HP 15/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26822
+wild POLIWHIRL L3: flee or spend medicine; HP 15/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27707
+wild POLIWHIRL L5: flee or spend medicine; HP 15/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37404
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MINUN L6 LIMBER [25, 15, 8, 15, 15, 17] ["PERISH SONG", "BARRAGE", "THUNDER", "CRUNCH"] strength=9240
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 25/25 status 00 bag [215, 220, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 38379
+Forest: VOLBEAT L6; commit on capture, without checking its stats | map 1000 level 6 HP 25/25 status 00 bag [215, 220, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 400, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 39145
+Forest: VOLBEAT L6; commit on capture, without checking its stats | map 1000 level 6 HP 25/25 status 00 bag [215, 220, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 400, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 39936
+Forest: SCYTHER L8; commit on capture, without checking its stats | map 1000 level 6 HP 25/25 status 00 bag [215, 220, 13]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 500, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 39936
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 40641
+wild capture: 3 throws in budget, HP 20/25; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 5 HP loss repeats: failed throw or failed escape -> 15 HP; heal 20 then take a hit -> 20 HP; heal then two hits -> 15 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 41276
+wild capture: 2 throws in budget, HP 20/25; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 5 HP loss repeats: failed throw or failed escape -> 15 HP; heal 20 then take a hit -> 20 HP; heal then two hits -> 15 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 41963
+wild capture: 1 throws in budget, HP 20/25; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 5 HP loss repeats: failed throw or failed escape -> 15 HP; heal 20 then take a hit -> 20 HP; heal then two hits -> 15 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 42772
+wild SCYTHER L8: flee or spend medicine; HP 14/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	14	flee	Avoid exposure and preserve medicine on a wild encounter.
+#15 frame 42976
+wild SCYTHER L8: flee or spend medicine; HP 9/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	15	flee	Avoid exposure and preserve medicine on a wild encounter.
+#16 frame 45928
+battle trainer wins=1 map=1000 | MINUN L6 HP 25/25 LIMBER effective [hp,atk,def,spe,spa,spd]=[25, 15, 8, 15, 15, 17] status=00
+vs BLISSEY L9 bar 48/48 public types=[0, 0] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=15008 transitions=45363 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=3742,clear=607,ko=1375 3:n=5136,value=4712,clear=1840,ko=3139 4:n=5136,value=3775,clear=1533,ko=3426
+Alternative: move4
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 46266
+battle trainer wins=1 map=1000 | MINUN L6 HP 25/25 LIMBER effective [hp,atk,def,spe,spa,spd]=[25, 15, 8, 15, 15, 17] status=00
+vs BLISSEY L9 bar 38/48 public types=[0, 0] BST=540
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: THUNDER power=120 acc=70 type=13 prio=0 PP 9 special ability-adjusted acc=70
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=14665 transitions=58395 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=6982,clear=1038,ko=965 3:n=5136,value=7390,clear=2750,ko=2311 4:n=5136,value=7036,clear=2626,ko=2415
+Alternative: move4
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 46546
+battle trainer wins=1 map=1000 | MINUN L6 HP 4/25 LIMBER effective [hp,atk,def,spe,spa,spd]=[25, 15, 8, 15, 15, 17] status=00
+vs BLISSEY L9 bar 28/48 public types=[0, 0] BST=540
+Exposure: since previous prompt HP 25 -> 4, opposing bar 38 -> 28. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: THUNDER power=120 acc=70 type=13 prio=0 PP 8 special ability-adjusted acc=70
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2
+Tree: nodes=2583 transitions=28070 predictor=smart-partial reply-window-loss=Some(21) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=4608,value=18,clear=317,ko=4291 3:n=1536,value=-70,clear=97,ko=1439 4:n=1536,value=-64,clear=97,ko=1439 5:n=4608,value=1389,clear=736,ko=3871
+Alternative: move2
+commit	18	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 47234
+battle trainer wins=1 map=1000 | MINUN L6 HP 24/25 LIMBER effective [hp,atk,def,spe,spa,spd]=[25, 15, 8, 15, 15, 17] status=00
+vs BLISSEY L9 bar 28/48 public types=[0, 0] BST=540
+Exposure: since previous prompt HP 4 -> 24, opposing bar 28 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: THUNDER power=120 acc=70 type=13 prio=0 PP 8 special ability-adjusted acc=70
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2
+Tree: nodes=7276 transitions=48448 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=1536,value=6361,clear=729,ko=804 3:n=4608,value=6898,clear=2343,ko=2257 4:n=4608,value=6672,clear=2277,ko=2324 5:n=1536,value=4155,clear=524,ko=1011
+Alternative: move4
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 47507
+battle trainer wins=1 map=1000 | MINUN L6 HP 5/25 LIMBER effective [hp,atk,def,spe,spa,spd]=[25, 15, 8, 15, 15, 17] status=00
+vs BLISSEY L9 bar 19/48 public types=[0, 0] BST=540
+Exposure: since previous prompt HP 24 -> 5, opposing bar 28 -> 19. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: THUNDER power=120 acc=70 type=13 prio=0 PP 7 special ability-adjusted acc=70
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2
+Tree: nodes=1537 transitions=27218 predictor=smart-partial reply-window-loss=Some(19) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=4608,value=987,clear=615,ko=3993 3:n=1536,value=856,clear=193,ko=1343 4:n=1536,value=759,clear=181,ko=1355 5:n=4608,value=2804,clear=1169,ko=3439
+Alternative: move2
+commit	20	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 48118
+battle trainer wins=1 map=1000 | MINUN L6 HP 5/25 LIMBER effective [hp,atk,def,spe,spa,spd]=[25, 15, 8, 15, 15, 17] status=00
+vs BLISSEY L9 bar 19/48 public types=[0, 0] BST=540
+Exposure: since previous prompt HP 5 -> 5, opposing bar 19 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: THUNDER power=120 acc=70 type=13 prio=0 PP 7 special ability-adjusted acc=70
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=213 transitions=17813 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=363,clear=488,ko=4648 3:n=5136,value=165,clear=418,ko=4718 4:n=2064,value=111,clear=160,ko=1904
+Alternative: move3
+commit	21	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=48358 wins=1 status=t47,45: lead fainted

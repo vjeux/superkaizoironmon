@@ -1,0 +1,64 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | LAPRAS L5 HP 22/22 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[22, 22, 15, 9, 18, 9] status=00
+vs HOOTHOOT L8 bar 48/48 public types=[0, 2] BST=262
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=4 slower=37. Not observed enemy speed.
+1: MORNING SUN power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1659 transitions=15650 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=3544,clear=1044,ko=2028 3:n=3072,value=3422,clear=1018,ko=2054
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10385
+battle lab wins=0 map=4003 | LAPRAS L5 HP 16/22 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[22, 22, 15, 9, 18, 9] status=00
+vs HOOTHOOT L8 bar 9/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 22 -> 16, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=4 slower=37. Not observed enemy speed.
+1: MORNING SUN power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 19 physical ability-adjusted acc=85
+3: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=16 transitions=6553 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=12185,clear=3013,ko=59 3:n=3072,value=12450,clear=3072,ko=0
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 35933
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LAPRAS L6 WATER VEIL [24, 25, 17, 10, 21, 9] ["MORNING SUN", "TAKE DOWN", "WEATHER BALL", "DIG"] strength=9450
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 24/24 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36839
+Forest: DUSKULL L5; commit on capture, without checking its stats | map 1000 level 6 HP 24/24 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 5, public BST 295, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37631
+Forest: DUSKULL L8; commit on capture, without checking its stats | map 1000 level 6 HP 24/24 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 8, public BST 295, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 37848
+wild DUSKULL L8: flee or spend medicine; HP 13/24 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 38015
+wild DUSKULL L8: flee or spend medicine; HP 13/24 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=38212 wins=1 status=lead fainted in field or wild encounter

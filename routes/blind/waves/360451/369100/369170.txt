@@ -1,0 +1,47 @@
+#1 frame 9984
+Bedroom PC withdrawn; bag IDs [212]
+battle lab wins=0 map=4003 | MAGIKARP L5 HP 20/20 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[20, 11, 10, 6, 8, 6] status=00
+vs ZIGZAGOON L8 bar 48/48 public types=[0, 0] BST=240
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+2: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+3: GUST power=40 acc=100 type=2 prio=0 PP 35 physical ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1043 transitions=13043 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=4092,clear=879,ko=1425 2:n=2304,value=5389,clear=1098,ko=1206 3:n=768,value=2446,clear=198,ko=570 4:n=768,value=3147,clear=238,ko=530
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 27877
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild HOUNDOOM L5: flee or spend medicine; HP 12/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	2	flee	Avoid exposure and preserve medicine on a wild encounter.
+#3 frame 28161
+wild HOUNDOOM L5: flee or spend medicine; HP 2/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	3	item2	Treat urgent damage or status in battle before attempting another escape.
+#4 frame 40063
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MAGIKARP L6 INTIMIDATE [22, 12, 11, 6, 9, 7] ["SING", "SUPERPOWER", "GUST", "EARTHQUAKE"] strength=3696
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 22/22 status 00 bag [212, 42]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 41196
+Forest: POLIWRATH L6; commit on capture, without checking its stats | map 1000 level 6 HP 22/22 status 00 bag [212, 42]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 42395
+Forest: LEDIAN L5; commit on capture, without checking its stats | map 1000 level 6 HP 22/22 status 00 bag [212, 42]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 390, encounter 2. Compare potential to capture exposure without seeing stats.
+ended: frames=43735 wins=1 status=lead fainted in field or wild encounter
