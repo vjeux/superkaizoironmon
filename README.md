@@ -1,6 +1,6 @@
 # Super Kaizo IronMON — a seeded, controller-only TAS
 
-**Current challenge: [blind play with no RNG manipulation](routes/blind/waves/README.md).** The earlier [three-badge Snorlax](routes/blind/snorlax-surge.txt) is still the blind record. [Blissey](routes/blind/waves/7171/09900/9927.txt) and [Venusaur](routes/blind/waves/13315/15100/15128.txt) both reached Lt. Surge with two badges and 48 trainer wins. Neither beat Surge. The seeded movie below is a separate timing-manipulated demonstration, not evidence of a blind clear.
+**Current challenge: [blind play with no RNG manipulation](routes/blind/waves/README.md).** [Girafarig](routes/blind/waves/40963/48100/48184.txt) and [Porygon2](routes/blind/waves/40963/53000/53048.txt) reached Rock Tunnel with three badges and 58 trainer wins apiece. Both fell in the same part of the basement, farther than the earlier [three-badge Snorlax](routes/blind/snorlax-surge.txt), which lost on the way there after 48 wins. None of them reached the mandatory Safari pivot. The seeded movie below is a separate timing-manipulated demonstration, not evidence of a blind clear.
 
 **Seed 26281796: from power-on to the Hall of Fame in 882,221 controller frames** (about 4 h 6 min 11 s at GBA speed). Lapras wins the first four badges. One Safari Ball catches a level 41 Crawdaunt, which takes over and defeats the Champion at level 73 with **30/139 HP and one Crunch PP left**. The other party member on the final screen is Seviper, the field-only HM helper.
 
