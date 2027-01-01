@@ -2,6 +2,17 @@
 
 `skim checkpoints STOCK.gba 24000 12288 193830000` runs paired, synthetic checkpoint scenarios in [Rust](../../tools/tas/src/school/route.rs), **not** emulator attempts. Stock US 1.1 only. The policy gets the same player-facing battle view as in other offline tests, not the opposing set. Strategies face the same trainers, turn-indexed dice and spreads even if one strategy took extra turns earlier. Primary outcome: finish the forced sequence. Secondary outcome: finish with medicine. Count failed detours in the denominator. The useful comparison is a paired difference, not the nominal in-game odds.
 
+## Use one attack to learn about another
+
+In 34,786's continuation, Hi Jump Kick took 21 of Raichu's 48 HP columns. With Feraligatr at 1 HP the planner chose the weaker neutral AncientPower next. It applied the measurement to a repeat of Hi Jump Kick, but continued to estimate AncientPower against an unconditioned spread. Both attacks target the same defense. This inflated the apparent chance that the second attack would finish the battle. It does not establish there was a winning alternative.
+
+`skim shared-smart STOCK.gba 24000 12288 2038130000` and `shared-shift` compare that baseline with [sharing hit evidence](../../tools/tas/src/player/tree/calibration.rs) on the same synthetic cases as one another. We adjust only the relevant defense of hypothetical spreads. A previous ordinary hit needs at least six columns; retain a fraction of the unadjusted hypotheses, perturb the observed column by one either way, and sample the unknown previous damage roll separately. Skip fixed or variable power, multihits, uncertain modifiers, and opposite-class transfers. The planner has no real opponent stats, move rolls or emulator. The ordinary repeat estimator is unchanged.
+
+* Smart-style evaluation: lab 4,924 → 4,950 (40 gains / 14 losses); both Forest trainers 2,639 → 2,688 (70 / 21); locked Pewter 865 → 875 (28 / 18). Forest clears with Potion 1,634 → 1,661, Pewter 190 → 193.
+* Shifted evaluation: lab 5,472 → 5,507 (56 / 21); both Forest trainers 3,012 → 3,068 (81 / 25); Pewter 1,049 → 1,077 (45 / 17). Forest clears with Potion 1,776 → 1,815, Pewter 222 → 230.
+
+The same 24,000 cases per band are paired under both selectors. These are not real cartridge odds; the four-attack synthetic loadouts omit many of the live restrictions, and in particular the small Pewter difference alone is weak evidence. The direction agreed at all three gates and with the resource check, so the next frozen controller uses the shared estimate.
+
 ## What is health worth *after* the knockout?
 
 Game 186 raised a question about spending a Potion against a weak, known attacker before a fresh opponent comes in. A fixed reward per HP and a fixed cost for consuming a Potion can't distinguish one remaining foe from seven. We trained a small table on synthetic suffixes of the locked gym. The table is not a peek at forthcoming opponents: the challenger only needs the number still to fight, own HP fraction after the simulated KO, and whether it spent the modeled Potion.

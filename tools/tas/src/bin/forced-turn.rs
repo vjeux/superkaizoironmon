@@ -59,6 +59,30 @@ fn main() -> Result<()> {
     let mut s = exchange(&path, "show")?;
     let mut previous = None;
     for _ in 0..80 {
+        if s.contains("battle trainer wins=1 map=1000 | NIDOKING ")
+            && s.contains("vs WEEDLE ")
+            && s.contains("1: SAFEGUARD power=")
+            && s.contains("3: TAUNT power=")
+            && s.contains("4: EXTREMESPEED power=")
+            && s.contains(" PP 0 physical")
+            && s.contains("legal: move1 move3\n")
+            && !s.contains("NIDOKING CAN'T USE")
+            && !s.contains("EFFECT ALLOWS ONLY")
+        {
+            let number = s
+                .split_whitespace()
+                .next()
+                .and_then(|x| x.strip_prefix('#'))
+                .ok_or("prompt")?
+                .parse::<usize>()?;
+            s = exchange(
+                &path,
+                &format!(
+                    "{number}\tmove1\tMaintain Safeguard without renewing Taunt while attacks are depleted. Let Weedle spend status PP rather than forcing super-effective Confusion."
+                ),
+            )?;
+            continue;
+        }
         let strategy = if s.contains("legal: move1 move2 move4\n")
             && s.contains("battle lab ")
             && s.contains("1: MEMENTO power=")

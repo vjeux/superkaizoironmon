@@ -769,7 +769,7 @@ impl Play {
                 s.intel.post_ko_residual=(fighting_leader && (1..6).contains(&s.intel.sent)) || (map==1000 && s.intel.sent>0 && s.intel.reserves>0);
                 if s.intel.post_ko_residual && status&0x98!=0 {info.push_str("Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.\n");}
                 if s.intel.setup_allowed{info.push_str(&format!("Exposure: own stages {:?} accuracy {aim}, estimated remaining after this foe {}.\n",stages.0,s.intel.reserves));}
-                if reserve && notes.incoming*6<v.hp*5 && meds.len()==1 && meds[0].1==13{
+                if reserve && actions.iter().any(|action|action.starts_with("move")) && notes.incoming*6<v.hp*5 && meds.len()==1 && meds[0].1==13{
                     meds.clear();info.push_str("Exposure: conserve the only Potion above quarter HP without observed lethal pressure.\n");
                 }
                 s.planned = s.intel.plan(&v, notes, &chart, &actions, &meds, status);

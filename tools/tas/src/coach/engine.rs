@@ -179,6 +179,25 @@ fn sunlight_is_not_a_free_turn() {
     assert!(!charged_solar(&format!("{charge}\nLEADER SENT OUT GLOOM!")));
     assert!(!charged_solar("WALREIN TOOK IN SUNLIGHT!"));
 }
+fn own_rejection(l: &str) -> bool {
+    !l.starts_with("FOE ")
+        && (l.contains("WOULDN'T OBEY")
+            || l.contains("CAN'T USE")
+            || l.contains("TAUNT PREVENTS")
+            || l.contains("EFFECT ALLOWS ONLY"))
+}
+#[test]
+fn taunting_a_foe_does_not_reject_our_status_moves() {
+    assert!(!own_rejection(
+        "FOE WEEDLE CAN'T USE DEFENSE CURL AFTER THE TAUNT!"
+    ));
+    assert!(own_rejection(
+        "SHUCKLE CAN'T USE ODOR SLEUTH AFTER THE TAUNT!"
+    ));
+    assert!(own_rejection(
+        "CHOICE BAND'S EFFECT ALLOWS ONLY CONFUSE RAY TO BE USED!"
+    ));
+}
 fn read_weather(l: &str) -> Option<u8> {
     if l.contains("SUNLIGHT GOT BRIGHT")
         || l.contains("SUNLIGHT IS STRONG")
@@ -390,11 +409,7 @@ impl Intel {
             if !l.starts_with("FOE ") && l.contains(" USED ") {
                 self.rejected.clear();
             }
-            if l.contains("WOULDN'T OBEY")
-                || l.contains("CAN'T USE")
-                || l.contains("TAUNT PREVENTS")
-                || l.contains("EFFECT ALLOWS ONLY")
-            {
+            if own_rejection(l) {
                 self.rejected.push(l.into());
             }
             if l.starts_with("FOE ") {
@@ -566,7 +581,7 @@ impl Intel {
         }
         let ctx = Context {
             last_physical: self.strongest_physical,
-            share_hits: false,
+            share_hits: true,
             repeat_accuracy: self
                 .tells
                 .last
