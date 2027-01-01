@@ -1,0 +1,77 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [20]
+battle lab wins=0 map=4003 | COMBUSKEN L5 HP 29/29 LIMBER effective [hp,atk,def,spe,spa,spd]=[29, 6, 12, 9, 7, 16] status=00
+vs SHEDINJA L8 bar 48/48 public types=[6, 7] BST=236
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=6 slower=35. Not observed enemy speed.
+1: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+2: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+3: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1888 transitions=17650 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=9043,clear=1733,ko=571 2:n=768,value=7880,clear=512,ko=256 3:n=768,value=8661,clear=556,ko=212 4:n=2304,value=9368,clear=1788,ko=516
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10937
+level-up: FOLLOW ME power=0 acc=100 type=0 prio=3
+1: CRUNCH power=80 acc=100 type=17 prio=0 contact
+2: POWDER SNOW power=40 acc=100 type=15 prio=0
+3: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36309
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: COMBUSKEN L7 LIMBER [37, 7, 15, 12, 8, 21] ["CRUNCH", "POWDER SNOW", "SHADOW PUNCH", "FLAME WHEEL"] strength=8100
+Checkpoint: crossing-v1 estimated scout minus keep value +0.039549; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 37/37 status 00 bag [20, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37160
+Forest: FORRETRESS L6; commit on capture, without checking its stats | map 1000 level 7 HP 37/37 status 00 bag [20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 465, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37477
+wild FORRETRESS L6: flee or spend medicine; HP 33/37 status=08
+item0: id=20 heal=999
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37762
+wild FORRETRESS L6: flee or spend medicine; HP 23/37 status=08
+item0: id=20 heal=999
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 38593
+Forest: BRELOOM L8; commit on capture, without checking its stats | map 1000 level 7 HP 21/37 status 08 bag [20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 460, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 38593
+wild BRELOOM L8: flee or spend medicine; HP 21/37 status=08
+item0: id=20 heal=999
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 38891
+wild BRELOOM L8: flee or spend medicine; HP 17/37 status=08
+item0: id=20 heal=999
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 39039
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 17/37 status 08 bag [20, 13]
+legal: press center
+Alternative: press
+commit	10	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+ended: frames=41308 wins=1 status=v26,26: lead fainted in field or wild encounter

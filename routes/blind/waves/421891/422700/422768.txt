@@ -1,0 +1,117 @@
+#1 frame 9863
+Bedroom PC withdrawn; bag IDs [198]
+battle lab wins=0 map=4003 | HERACROSS L5 HP 23/23 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[23, 20, 11, 12, 15, 9] status=00
+vs MILOTIC L8 bar 48/48 public types=[11, 11] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+3: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1070 transitions=13621 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=1950,clear=1355,ko=4789
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10873
+battle lab wins=0 map=4003 | HERACROSS L5 HP 3/23 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[23, 20, 11, 12, 15, 9] status=08
+vs MILOTIC L8 bar 2/48 public types=[11, 11] BST=540
+Exposure: since previous prompt HP 23 -> 3, opposing bar 48 -> 2. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+3: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2 transitions=6171 predictor=pressure reply-window-loss=Some(18) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=-343,clear=300,ko=5844
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11383
+level-up: ROLLING KICK power=60 acc=85 type=1 prio=0 contact
+1: MINIMIZE power=0 acc=0 type=0 prio=0
+2: SUNNY DAY power=0 acc=0 type=10 prio=0
+3: SHEER COLD power=1 acc=30 type=15 prio=0
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37394
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HERACROSS L9 SYNCHRONIZE [33, 34, 16, 19, 24, 13] ["ROLLING KICK", "SUNNY DAY", "SHEER COLD", "FRENZY PLANT"] strength=21983
+Checkpoint: crossing-v1 estimated scout minus keep value -0.082863; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 33/33 status 00 bag [198, 43, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 39035
+wild GASTLY L8: flee or spend medicine; HP 31/33 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 40361
+battle trainer wins=1 map=1000 | HERACROSS L9 HP 31/33 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[33, 34, 16, 19, 24, 13] status=00
+vs REGISTEEL L9 bar 48/48 public types=[8, 8] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=1 slower=28. Not observed enemy speed.
+1: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 15 physical ability-adjusted acc=85
+2: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+3: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=2249 transitions=30655 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=11845,clear=5005,ko=1139 4:n=6144,value=9149,clear=4051,ko=2093
+Alternative: move4
+commit	6	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40827
+battle trainer wins=1 map=1000 | HERACROSS L9 HP 31/33 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[33, 34, 16, 19, 24, 13] status=00
+vs REGISTEEL L9 bar 12/48 public types=[8, 8] BST=580
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=1 slower=28. Not observed enemy speed.
+1: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 14 physical ability-adjusted acc=85
+2: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+3: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=473 transitions=21630 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=12732,clear=5287,ko=857 4:n=6144,value=11654,clear=5033,ko=1111
+Alternative: move4
+commit	7	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41742
+level-up: SMOG power=20 acc=70 type=3 prio=0
+1: ROLLING KICK power=60 acc=85 type=1 prio=0 contact
+2: SUNNY DAY power=0 acc=0 type=10 prio=0
+3: SHEER COLD power=1 acc=30 type=15 prio=0
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	8	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#9 frame 42466
+battle trainer wins=1 map=1000 | HERACROSS L11 HP 24/38 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[38, 40, 18, 23, 28, 15] status=00
+vs ESPEON L9 bar 48/48 public types=[14, 14] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 13 physical ability-adjusted acc=85
+2: SMOG power=20 acc=70 type=3 prio=0 PP 20 physical ability-adjusted acc=70
+3: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=4398 transitions=34469 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8781,clear=3537,ko=1599 2:n=2064,value=7902,clear=1295,ko=769 4:n=5136,value=8860,clear=3555,ko=1581
+Alternative: move1
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=42744 wins=1 status=t47,45: lead fainted

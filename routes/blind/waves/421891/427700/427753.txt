@@ -1,0 +1,471 @@
+#1 frame 9804
+Bedroom PC withdrawn; bag IDs [20]
+battle lab wins=0 map=4003 | ONIX L5 HP 20/20 STATIC effective [hp,atk,def,spe,spa,spd]=[20, 14, 12, 13, 15, 7] status=00
+vs TROPIUS L8 bar 48/48 public types=[12, 2] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=4 slower=33. Not observed enemy speed.
+1: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: PIN MISSILE power=14 acc=85 type=6 prio=0 PP 20 physical ability-adjusted acc=85
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=978 transitions=11425 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=5837,clear=1176,ko=1128 2:n=768,value=3071,clear=234,ko=534 3:n=768,value=2475,clear=200,ko=568 4:n=2304,value=4345,clear=920,ko=1384
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10536
+battle lab wins=0 map=4003 | ONIX L5 HP 20/20 STATIC effective [hp,atk,def,spe,spa,spd]=[20, 14, 12, 13, 15, 7] status=00
+vs TROPIUS L8 bar 9/48 public types=[12, 2] BST=460
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=4 slower=33. Not observed enemy speed.
+1: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: PIN MISSILE power=14 acc=85 type=6 prio=0 PP 20 physical ability-adjusted acc=85
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=69 transitions=6897 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=10884,clear=2036,ko=268 2:n=2304,value=10730,clear=2010,ko=294 3:n=768,value=7033,clear=460,ko=308 4:n=768,value=10590,clear=662,ko=106
+Alternative: move2
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11508
+level-up: CURSE power=0 acc=0 type=9 prio=0
+1: ICY WIND power=55 acc=95 type=15 prio=0
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact
+3: PIN MISSILE power=14 acc=85 type=6 prio=0
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36900
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ONIX L8 STATIC [26, 20, 16, 18, 22, 8] ["ICY WIND", "POISON TAIL", "PIN MISSILE", "ROCK SLIDE"] strength=15264
+Checkpoint: crossing-v1 estimated scout minus keep value +0.022148; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 26/26 status 00 bag [20, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37839
+Forest: GRUMPIG L8; commit on capture, without checking its stats | map 1000 level 8 HP 26/26 status 00 bag [20, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 470, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37839
+wild capture: 4 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38602
+wild capture: 3 throws in budget, HP 25/26; a failed throw gives the opponent a turn.
+item0: id=20 heal=999
+item1: id=13 heal=20
+Exposure: item0: If the observed 1 HP loss repeats: failed throw or failed escape -> 24 HP; heal 999 then take a hit -> 25 HP; heal then two hits -> 24 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 1 HP loss repeats: failed throw or failed escape -> 24 HP; heal 20 then take a hit -> 25 HP; heal then two hits -> 24 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0 item1
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39571
+wild capture: 2 throws in budget, HP 15/26; a failed throw gives the opponent a turn.
+item0: id=20 heal=999
+item1: id=13 heal=20
+Exposure: item0: If the observed 10 HP loss repeats: failed throw or failed escape -> 5 HP; heal 999 then take a hit -> 16 HP; heal then two hits -> 6 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 10 HP loss repeats: failed throw or failed escape -> 5 HP; heal 20 then take a hit -> 16 HP; heal then two hits -> 6 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0 item1
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 52293
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | GRUMPIG L8 HP 32/32 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[32, 9, 14, 18, 26, 25] status=00
+vs NUZLEAF L9 bar 48/48 public types=[12, 17] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=34 tied=3 slower=11. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1402 transitions=26082 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14880,clear=5073,ko=63 3:n=5136,value=14488,clear=4990,ko=146 4:n=2064,value=14252,clear=1980,ko=84
+Alternative: move3
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 53161
+level-up: ROCK THROW power=50 acc=90 type=5 prio=0
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+2: SUNNY DAY power=0 acc=0 type=10 prio=0
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	10	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#11 frame 53840
+battle trainer wins=1 map=1000 | GRUMPIG L10 HP 38/38 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[38, 10, 17, 21, 31, 30] status=00
+vs CHIMECHO L9 bar 48/48 public types=[14, 14] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7719 transitions=44738 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14656,clear=4498,ko=102 2:n=1536,value=14343,clear=1481,ko=49 3:n=1536,value=14247,clear=1473,ko=57 4:n=4608,value=14321,clear=4439,ko=159
+Alternative: move4
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 54099
+battle trainer wins=1 map=1000 | GRUMPIG L10 HP 38/38 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[38, 10, 17, 21, 31, 30] status=00
+vs CHIMECHO L9 bar 48/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 38 -> 38, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6967 transitions=44559 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14922,clear=4539,ko=61 2:n=1536,value=14630,clear=1495,ko=38 3:n=1536,value=14598,clear=1493,ko=37 4:n=4608,value=14700,clear=4506,ko=91
+Alternative: move4
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54426
+battle trainer wins=1 map=1000 | GRUMPIG L10 HP 32/38 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[38, 10, 17, 21, 31, 30] status=00
+vs CHIMECHO L9 bar 45/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 38 -> 32, opposing bar 48 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 7 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=8010 transitions=46639 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=14552,clear=4272,ko=44 2:n=864,value=14115,clear=831,ko=19 3:n=864,value=14099,clear=833,ko=20 4:n=2256,value=14199,clear=2187,ko=46 5:n=4320,value=14120,clear=4207,ko=84
+Alternative: item1
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54819
+battle trainer wins=1 map=1000 | GRUMPIG L10 HP 27/38 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[38, 10, 17, 21, 31, 30] status=00
+vs CHIMECHO L9 bar 24/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 32 -> 27, opposing bar 45 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 6 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=947 transitions=32771 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=14431,clear=4286,ko=34 2:n=864,value=14466,clear=859,ko=5 3:n=864,value=14388,clear=857,ko=7 4:n=2256,value=14454,clear=2242,ko=14 5:n=4320,value=14511,clear=4275,ko=45
+Alternative: move1
+commit	14	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55567
+battle trainer wins=1 map=1000 | GRUMPIG L10 HP 33/38 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[38, 10, 17, 21, 31, 30] status=00
+vs CHIMECHO L9 bar 21/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 27 -> 33, opposing bar 24 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 6 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=483 transitions=25307 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4320,value=15019,clear=4308,ko=12 2:n=864,value=14853,clear=859,ko=5 3:n=4320,value=14852,clear=4295,ko=25 4:n=2256,value=14869,clear=2245,ko=11 5:n=864,value=14690,clear=857,ko=7
+Alternative: move3
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 56229
+battle trainer wins=1 map=1000 | GRUMPIG L10 HP 24/38 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[38, 10, 17, 21, 31, 30] status=08
+vs CHIMECHO L9 bar 2/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 33 -> 24, opposing bar 21 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 5 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=50 transitions=15915 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=14516,clear=864,ko=0 2:n=4320,value=14550,clear=4317,ko=3 3:n=864,value=14497,clear=864,ko=0 4:n=4320,value=14609,clear=4320,ko=0 5:n=2256,value=14546,clear=2246,ko=10
+Alternative: move2
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 57136
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 26/41 status 08 bag [20, 33, 201]
+legal: press center
+Alternative: press
+commit	17	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#18 frame 65099
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 41/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=00
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=19452 transitions=62336 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13435,clear=4167,ko=302 2:n=1536,value=13066,clear=1356,ko=126 3:n=4608,value=13218,clear=4114,ko=348 4:n=1536,value=12978,clear=1345,ko=131
+Alternative: move3
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 65342
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 36/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=00
+vs BAGON L11 bar 34/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 41 -> 36, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=6995 transitions=52046 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2256,value=13907,clear=2160,ko=96 2:n=4320,value=13859,clear=4139,ko=181 3:n=864,value=13806,clear=827,ko=37 4:n=4320,value=13850,clear=4141,ko=179 5:n=864,value=13176,clear=802,ko=62
+Alternative: move4
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 65604
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 36/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=00
+vs BAGON L11 bar 29/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 36 -> 36, opposing bar 34 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=14435 transitions=57450 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4320,value=13899,clear=4134,ko=133 2:n=864,value=13278,clear=797,ko=49 3:n=4320,value=13673,clear=4088,ko=174 4:n=2256,value=13534,clear=2117,ko=103 5:n=864,value=12746,clear=780,ko=77
+Alternative: move3
+commit	20	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 66087
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 36/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=00
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 36 -> 36, opposing bar 29 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=30833 transitions=78670 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4320,value=13249,clear=3892,ko=69 2:n=864,value=12957,clear=756,ko=15 3:n=2256,value=13088,clear=2006,ko=45 4:n=4320,value=13200,clear=3869,ko=58 5:n=864,value=12271,clear=742,ko=57
+Alternative: move4
+commit	21	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 66489
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 28/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=01
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 36 -> 28, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=49188 transitions=97503 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4320,value=9060,clear=2397,ko=139 2:n=2256,value=8960,clear=1220,ko=61 3:n=864,value=9072,clear=476,ko=20 4:n=4320,value=9072,clear=2398,ko=132 5:n=864,value=8621,clear=463,ko=48
+Alternative: move1
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 66716
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 28/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=01
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=49188 transitions=97503 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4320,value=9060,clear=2397,ko=139 2:n=2256,value=8960,clear=1220,ko=61 3:n=864,value=9072,clear=476,ko=20 4:n=4320,value=9072,clear=2398,ko=132 5:n=864,value=8621,clear=463,ko=48
+Alternative: move1
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 66940
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 28/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=01
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=49188 transitions=97503 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4320,value=9060,clear=2397,ko=139 2:n=2256,value=8960,clear=1220,ko=61 3:n=864,value=9072,clear=476,ko=20 4:n=4320,value=9072,clear=2398,ko=132 5:n=864,value=8621,clear=463,ko=48
+Alternative: move1
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 67166
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 28/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=01
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=49188 transitions=97503 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4320,value=9060,clear=2397,ko=139 2:n=2256,value=8960,clear=1220,ko=61 3:n=864,value=9072,clear=476,ko=20 4:n=4320,value=9072,clear=2398,ko=132 5:n=864,value=8621,clear=463,ko=48
+Alternative: move1
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 67582
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 25/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=00
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 28 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=33485 transitions=82191 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4320,value=12708,clear=3779,ko=129 2:n=2256,value=12602,clear=1934,ko=59 3:n=864,value=12366,clear=728,ko=27 4:n=4320,value=12724,clear=3748,ko=100 5:n=864,value=12271,clear=742,ko=57
+Alternative: move1
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 67997
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 22/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=01
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 25 -> 22, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=51006 transitions=98647 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4320,value=8814,clear=2299,ko=160 2:n=2256,value=8808,clear=1184,ko=71 3:n=864,value=8882,clear=464,ko=29 4:n=4320,value=8812,clear=2289,ko=152 5:n=864,value=8621,clear=463,ko=48
+Alternative: move4
+commit	27	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 68226
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 22/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=01
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=51006 transitions=98647 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4320,value=8814,clear=2299,ko=160 2:n=2256,value=8808,clear=1184,ko=71 3:n=864,value=8882,clear=464,ko=29 4:n=4320,value=8812,clear=2289,ko=152 5:n=864,value=8621,clear=463,ko=48
+Alternative: move4
+commit	28	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 68449
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 22/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=01
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=51006 transitions=98647 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4320,value=8814,clear=2299,ko=160 2:n=2256,value=8808,clear=1184,ko=71 3:n=864,value=8882,clear=464,ko=29 4:n=4320,value=8812,clear=2289,ko=152 5:n=864,value=8621,clear=463,ko=48
+Alternative: move4
+commit	29	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 68666
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 13/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=01
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 22 -> 13, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=45616 transitions=96519 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4320,value=7436,clear=2060,ko=810 2:n=864,value=7138,clear=398,ko=176 3:n=864,value=7132,clear=398,ko=177 4:n=4320,value=7433,clear=2061,ko=811 5:n=2256,value=7345,clear=1083,ko=464
+Alternative: move4
+commit	30	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 68876
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 8/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=01
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 13 -> 8, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=39435 transitions=83071 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2256,value=5618,clear=824,ko=781 2:n=864,value=5497,clear=313,ko=314 3:n=864,value=5503,clear=313,ko=314 4:n=4320,value=5552,clear=1552,ko=1491 5:n=4320,value=7543,clear=2100,ko=738
+Alternative: move4
+commit	31	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 69467
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 32/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=01
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 8 -> 32, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=38319 transitions=83822 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=6626,clear=2180,ko=1763 2:n=1536,value=6384,clear=700,ko=608 3:n=1536,value=6382,clear=699,ko=609 4:n=4608,value=6595,clear=2174,ko=1769
+Alternative: move4
+commit	32	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 69861
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 24/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=00
+vs BAGON L11 bar 32/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 32 -> 24, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 7 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=2281 transitions=41306 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14033,clear=4585,ko=23 2:n=1536,value=13725,clear=1509,ko=27 3:n=4608,value=13887,clear=4561,ko=47 4:n=1536,value=13796,clear=1515,ko=21
+Alternative: move3
+commit	33	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 70127
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 24/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 11, 18, 23, 33, 33] status=00
+vs BAGON L11 bar 16/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 24 -> 24, opposing bar 32 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 6 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=2679 transitions=32407 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12924,clear=4224,ko=384 2:n=1536,value=12019,clear=1335,ko=201 3:n=4608,value=12698,clear=4189,ko=419 4:n=1536,value=12184,clear=1350,ko=186
+Alternative: move3
+commit	34	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 71114
+battle trainer wins=2 map=1000 | GRUMPIG L12 HP 27/44 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[44, 12, 19, 24, 36, 35] status=00
+vs ESPEON L11 bar 48/48 public types=[14, 14] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 5 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=20809 transitions=55071 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=6687,clear=2302,ko=2073 2:n=1536,value=5892,clear=682,ko=762 3:n=1536,value=5618,clear=649,ko=783 4:n=4608,value=6037,clear=2092,ko=2244
+Alternative: move4
+commit	35	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 72061
+battle trainer wins=2 map=1000 | GRUMPIG L12 HP 4/44 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[44, 12, 19, 24, 36, 35] status=00
+vs ESPEON L11 bar 48/48 public types=[14, 14] BST=525
+Exposure: since previous prompt HP 27 -> 4, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 5 physical ability-adjusted acc=85
+2: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+3: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=46 transitions=12468 predictor=smart-partial reply-window-loss=Some(19) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=-990,clear=3,ko=4605 2:n=4608,value=-1000,clear=0,ko=4608 3:n=1536,value=-1000,clear=0,ko=1536 4:n=1536,value=-1000,clear=0,ko=1536
+Alternative: move2
+commit	36	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=72171 wins=2 status=done: lead fainted

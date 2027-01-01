@@ -1,0 +1,179 @@
+#1 frame 9752
+Bedroom PC withdrawn; bag IDs [19]
+battle lab wins=0 map=4003 | MACHAMP L5 HP 30/30 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[30, 6, 14, 13, 13, 17] status=00
+vs VENONAT L8 bar 48/48 public types=[6, 3] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=4 slower=22. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5716 transitions=23664 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=7094,clear=644,ko=412 3:n=2592,value=9113,clear=1967,ko=623 4:n=2592,value=7989,clear=1754,ko=837
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10155
+battle lab wins=0 map=4003 | MACHAMP L5 HP 22/30 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[30, 6, 14, 13, 13, 17] status=00
+vs VENONAT L8 bar 24/48 public types=[6, 3] BST=305
+Exposure: since previous prompt HP 30 -> 22, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=4 slower=22. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 24 special ability-adjusted acc=100
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+item0: bag id=19 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=367 transitions=10748 predictor=pressure+seen-priority reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=768,value=12000,clear=743,ko=25 3:n=2304,value=12363,clear=2291,ko=13 4:n=768,value=11871,clear=738,ko=30 5:n=2304,value=12060,clear=2248,ko=56
+Alternative: item0
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11000
+level-up: SPARK power=65 acc=100 type=13 prio=0 contact
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0
+3: CONFUSION power=50 acc=100 type=14 prio=0
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36701
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MACHAMP L7 LIQUID OOZE [38, 7, 17, 16, 16, 23] ["SPARK", "HYDRO CANNON", "CONFUSION", "DRAGONBREATH"] strength=18768
+Checkpoint: crossing-v1 estimated scout minus keep value -0.054741; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 38/38 status 00 bag [19, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38380
+wild EXPLOUD L6: flee or spend medicine; HP 34/38 status=08
+item0: id=19 heal=999
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39688
+battle trainer wins=1 map=1000 | MACHAMP L7 HP 31/38 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[38, 7, 17, 16, 16, 23] status=08
+vs HARIYAMA L9 bar 48/48 public types=[1, 1] BST=474
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=19 heal=999
+item1: bag id=13 heal=20
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=26530 transitions=66017 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=4991,clear=1705,ko=2281 2:n=864,value=3423,clear=243,ko=543 3:n=4320,value=6362,clear=2154,ko=1968 4:n=2256,value=4626,clear=826,ko=1226 5:n=864,value=2259,clear=203,ko=659
+Alternative: move1
+commit	6	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40063
+battle trainer wins=1 map=1000 | MACHAMP L7 HP 15/38 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[38, 7, 17, 16, 16, 23] status=08
+vs HARIYAMA L9 bar 48/48 public types=[1, 1] BST=474
+Exposure: since previous prompt HP 31 -> 15, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=19 heal=999
+item1: bag id=13 heal=20
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=14824 transitions=48985 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=1962,clear=170,ko=672 2:n=864,value=-696,clear=16,ko=841 3:n=4320,value=2972,clear=1159,ko=3065 4:n=2256,value=2502,clear=520,ko=1655 5:n=4320,value=5662,clear=1909,ko=2204
+Alternative: move3
+commit	7	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40715
+battle trainer wins=1 map=1000 | MACHAMP L7 HP 28/38 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[38, 7, 17, 16, 16, 23] status=00
+vs HARIYAMA L9 bar 48/48 public types=[1, 1] BST=474
+Exposure: since previous prompt HP 15 -> 28, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=19686 transitions=59331 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=6136,clear=731,ko=753 2:n=1536,value=5104,clear=626,ko=864 3:n=4608,value=7143,clear=2534,ko=2025 4:n=4608,value=6774,clear=2407,ko=2094
+Alternative: move4
+commit	8	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41102
+battle trainer wins=1 map=1000 | MACHAMP L7 HP 17/38 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[38, 7, 17, 16, 16, 23] status=00
+vs HARIYAMA L9 bar 38/48 public types=[1, 1] BST=474
+Exposure: since previous prompt HP 28 -> 17, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 24 special ability-adjusted acc=100
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=3295 transitions=35777 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=1600,clear=275,ko=1261 2:n=1536,value=910,clear=203,ko=1333 3:n=4608,value=1804,clear=888,ko=3720 4:n=4608,value=1801,clear=891,ko=3717
+Alternative: move4
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 41485
+battle trainer wins=1 map=1000 | MACHAMP L7 HP 7/38 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[38, 7, 17, 16, 16, 23] status=00
+vs HARIYAMA L9 bar 30/48 public types=[1, 1] BST=474
+Exposure: since previous prompt HP 17 -> 7, opposing bar 38 -> 30. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 23 special ability-adjusted acc=100
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=3800 transitions=27502 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2256,value=-912,clear=14,ko=2242 2:n=864,value=-967,clear=2,ko=862 3:n=4320,value=-915,clear=26,ko=4294 4:n=864,value=-934,clear=4,ko=860 5:n=4320,value=2923,clear=1203,ko=3110
+Alternative: move3
+commit	10	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 42067
+battle trainer wins=1 map=1000 | MACHAMP L7 HP 19/38 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[38, 7, 17, 16, 16, 23] status=00
+vs HARIYAMA L9 bar 30/48 public types=[1, 1] BST=474
+Exposure: since previous prompt HP 7 -> 19, opposing bar 30 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 23 special ability-adjusted acc=100
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3817 transitions=29830 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=411,clear=447,ko=4161 2:n=1536,value=-356,clear=68,ko=1467 3:n=4608,value=361,clear=431,ko=4177 4:n=1536,value=184,clear=125,ko=1411
+Alternative: move3
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 42385
+battle trainer wins=1 map=1000 | MACHAMP L7 HP 9/38 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[38, 7, 17, 16, 16, 23] status=00
+vs HARIYAMA L9 bar 25/48 public types=[1, 1] BST=474
+Exposure: since previous prompt HP 19 -> 9, opposing bar 30 -> 25. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 23 special ability-adjusted acc=100
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=349 transitions=16831 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-805,clear=64,ko=4544 2:n=4608,value=-850,clear=51,ko=4557 3:n=1536,value=-890,clear=12,ko=1524 4:n=1536,value=-862,clear=15,ko=1521
+Alternative: move2
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=42503 wins=1 status=t47,45: lead fainted

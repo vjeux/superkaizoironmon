@@ -1,0 +1,77 @@
+#1 frame 9799
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | MACHAMP L5 HP 21/21 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[21, 23, 19, 6, 7, 17] status=00
+vs SILCOON L8 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move4
+Tree: nodes=279 transitions=12606 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=10572,clear=2657,ko=415 4:n=3072,value=11978,clear=2972,ko=100
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10314
+battle lab wins=0 map=4003 | MACHAMP L5 HP 21/21 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[21, 23, 19, 6, 7, 17] status=00
+vs SILCOON L8 bar 3/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move4
+Tree: nodes=34 transitions=6941 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=12162,clear=3009,ko=63 4:n=3072,value=12410,clear=3063,ko=9
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11209
+level-up: TACKLE power=35 acc=95 type=0 prio=0 contact
+1: RAPID SPIN power=20 acc=100 type=0 prio=0 contact
+2: METRONOME power=0 acc=0 type=0 prio=0
+3: SLEEP TALK power=0 acc=0 type=0 prio=0
+4: AERIAL ACE power=60 acc=0 type=2 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 29492
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild DELIBIRD L5: flee or spend medicine; HP 24/26 status=40
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 38985
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MACHAMP L7 VOLT ABSORB [26, 29, 25, 7, 8, 22] ["TACKLE", "METRONOME", "SLEEP TALK", "AERIAL ACE"] strength=13706
+Checkpoint: crossing-v1 estimated scout minus keep value -0.061922; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 26/26 status 00 bag [183, 13]
+legal: keep scout
+Alternative: scout
+commit	5	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#6 frame 40717
+wild CROCONAW L6: flee or spend medicine; HP 23/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 42033
+battle trainer wins=1 map=1000 | MACHAMP L7 HP 23/26 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[26, 29, 25, 7, 8, 22] status=00
+vs DELCATTY L9 bar 48/48 public types=[0, 0] BST=380
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move4 item1
+Tree: nodes=6097 transitions=51679 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=9771,clear=4377,ko=1693 4:n=6144,value=10440,clear=4660,ko=1470
+Alternative: move1
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=42186 wins=1 status=t47,45: lead fainted

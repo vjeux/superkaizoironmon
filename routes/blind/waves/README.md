@@ -319,6 +319,16 @@ The [six post-trial waves](385027/STRATEGY.md) now cover 73,728 observed starts:
 
 [Xatu 412,858](409603/412800/412858.txt) stopped alive at Misty. Overheat and Drill Peck were empty. Recover and Bulk Up still had PP but were prohibited in that fight. The controller did not use them or assume that the game would permit Struggle. This remains a hold, not a replacement or a confirmed faint.
 
+## Wave 421,891: a live Mt Moon hold continued to Cerulean
+
+[Games 421,891–434,178](421891/README.md) added 12,288 originals and 103,008 decisions. The original records include 179 flags, 142 holds and eight no-starter records. 421 beat the first two Forest trainers, 242 entered Pewter Gym, 33 beat Brock, two reached Route 25 and one beat Surge. [Snorlax 426,546](421891/426500/426546.txt) was poisoned at 27/118 HP in Rock Tunnel. It missed Mega Kick against Aerodactyl and took Bone Rush. [Stock replay](421891/426500/426546.badges.tsv): 51 wins, 328,279 masks, SHA-256 of LE16 `dfd075de138d89b5aefa32690068c52afeae28dda1a5419c82723d8f0a0b5a70`.
+
+[Charizard 424,916](421891/424900/424916.txt) was caught in a wild Alakazam's Bind while crossing Mt Moon 1F. It had 89/117 HP when Run was explicitly refused. The old controller could use an emergency ball in the Forest or on Route 1 but not on this floor. The [inherited rule](https://gist.github.com/valiant-code/adb18d248fa0fae7da6b639e2ee8f9c1) permits throwing a ball when unable to escape. There had been no catches, no balls spent and no field partner. The wild level was within the permitted limit. No wild attack was used.
+
+The [guarded continuation](../../../tools/tas/src/blind/charizard.rs) replayed the **same 178,679 inputs** and checked the exact endpoint, visible Bind and subsequent refusal before the first new input. The first throw failed, Alakazam used Egg Bomb, and Run was still blocked at 76/117 HP. The second throw caught the sole uninspected HM friend. Charizard defeated ten more trainers. In Misty's Gym, at 22/137 HP against Zapdos, Fire Blast narrowly outranked Hyper Fang in the search, 986 vs 969 clears in 4,608 each. Fire Blast missed; Dizzy Punch ended the run.
+
+[Extension proof](421891/continued-424916/index.tsv) · [full tape](421891/continued-424916/424916.route) · [decisions](421891/continued-424916/424916.txt) · [what-if review](421891/continued-424916/424916.tsv). The 85 original choices remain the prefix of all 133. Stock and native replay checks agreed through frame 248,417, SHA-256 of the check stream `14ae9daf65b8275d1b752ca99397b6181cfacf6ac36f2bb452d561fb2b209680`. The original hold is unchanged and the continuation is not a new game. The wider first-floor rescue guard applies to new assignments from 483,331.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

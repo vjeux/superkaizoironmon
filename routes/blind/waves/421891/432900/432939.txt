@@ -1,0 +1,207 @@
+#1 frame 9778
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | WOBBUFFET L5 HP 24/24 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[24, 11, 10, 12, 10, 14] status=00
+vs ONIX L8 bar 48/48 public types=[5, 4] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=4 slower=32. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100
+2: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1297 transitions=14662 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=8930,clear=1923,ko=669 3:n=1056,value=6322,clear=580,ko=476 4:n=2592,value=7382,clear=1626,ko=966
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10268
+battle lab wins=0 map=4003 | WOBBUFFET L5 HP 24/24 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[24, 11, 10, 12, 10, 14] status=00
+vs ONIX L8 bar 18/48 public types=[5, 4] BST=385
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=4 slower=32. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100
+2: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=134 transitions=8482 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=10981,clear=2309,ko=283 3:n=1056,value=6675,clear=605,ko=451 4:n=2592,value=9319,clear=1992,ko=600
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36328
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: WOBBUFFET L7 LIGHTNINGROD [30, 13, 12, 15, 12, 18] ["FOLLOW ME", "GIGA DRAIN", "HORN ATTACK", "BLIZZARD"] strength=7920
+Checkpoint: crossing-v1 estimated scout minus keep value +0.040036; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37268
+Forest: VIGOROTH L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 440, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38056
+Forest: VIGOROTH L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 8, public BST 440, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38854
+Forest: VIGOROTH L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 440, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 39666
+Forest: FLYGON L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 520, encounter 4. Compare potential to capture exposure without seeing stats.
+#8 frame 39666
+wild capture: 4 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40557
+wild capture: 3 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 41400
+wild capture: 2 throws in budget, HP 8/30; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+Exposure: item0: If the observed 22 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 6 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0
+Alternative: ball
+commit	10	item0	Survive another observed hit before risking a throw.
+#11 frame 42136
+wild capture: 2 throws in budget, HP 17/30; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	11	flee	Break off a catch when another observed hit would knock out the lead.
+#12 frame 42694
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 12/30 status 00 bag []
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 50395
+battle trainer wins=1 map=1000 | WOBBUFFET L7 HP 30/30 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[30, 13, 12, 15, 12, 18] status=00
+vs YANMA L9 bar 48/48 public types=[6, 2] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+2: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=10893 transitions=48020 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=10143,clear=1493,ko=544 3:n=5136,value=10673,clear=3883,ko=1210 4:n=5136,value=11237,clear=4057,ko=1051
+Alternative: move3
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 50888
+battle trainer wins=1 map=1000 | WOBBUFFET L7 HP 30/30 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[30, 13, 12, 15, 12, 18] status=00
+vs YANMA L9 bar 46/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 30 -> 30, opposing bar 48 -> 46. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+2: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=10058 transitions=46591 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=8110,clear=1234,ko=808 3:n=5136,value=9012,clear=3368,ko=1736 4:n=5136,value=9891,clear=3642,ko=1478
+Alternative: move3
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 51186
+battle trainer wins=1 map=1000 | WOBBUFFET L7 HP 21/30 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[30, 13, 12, 15, 12, 18] status=20
+vs YANMA L9 bar 46/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 30 -> 21, opposing bar 46 -> 46. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+2: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=13787 transitions=54733 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=3818,clear=657,ko=1325 3:n=5136,value=4097,clear=1730,ko=3204 4:n=5136,value=4381,clear=1829,ko=3107
+Alternative: move3
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 51414
+battle trainer wins=1 map=1000 | WOBBUFFET L7 HP 21/30 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[30, 13, 12, 15, 12, 18] status=20
+vs YANMA L9 bar 46/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 21 -> 21, opposing bar 46 -> 46. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+2: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=13787 transitions=54733 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=3818,clear=657,ko=1325 3:n=5136,value=4097,clear=1730,ko=3204 4:n=5136,value=4381,clear=1829,ko=3107
+Alternative: move3
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 51908
+battle trainer wins=1 map=1000 | WOBBUFFET L7 HP 21/30 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[30, 13, 12, 15, 12, 18] status=00
+vs YANMA L9 bar 13/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 21 -> 21, opposing bar 46 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+2: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 3 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=689 transitions=27214 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=12178,clear=1800,ko=264 3:n=5136,value=13098,clear=4739,ko=397 4:n=5136,value=13780,clear=4935,ko=201
+Alternative: move3
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 52135
+battle trainer wins=1 map=1000 | WOBBUFFET L7 HP 21/30 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[30, 13, 12, 15, 12, 18] status=00
+vs YANMA L9 bar 13/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 21 -> 21, opposing bar 13 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+2: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 2 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=765 transitions=27580 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=12180,clear=1803,ko=261 3:n=5136,value=13127,clear=4756,ko=380 4:n=5136,value=13655,clear=4905,ko=231
+Alternative: move3
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 53282
+battle trainer wins=1 map=1000 | WOBBUFFET L9 HP 27/36 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[36, 15, 14, 17, 14, 22] status=00
+vs RAICHU L9 bar 48/48 public types=[13, 13] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+2: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 1 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=20756 transitions=66944 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=8419,clear=3172,ko=1739 3:n=5136,value=8071,clear=3051,ko=1838 4:n=2064,value=7948,clear=1206,ko=748
+Alternative: move3
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 53799
+battle trainer wins=1 map=1000 | WOBBUFFET L9 HP 19/36 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[36, 30, 14, 17, 14, 22] status=00
+vs RAICHU L9 bar 48/48 public types=[13, 13] BST=475
+Exposure: since previous prompt HP 27 -> 19, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+2: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 1 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [2, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=9406 transitions=42003 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=5112,clear=2143,ko=2958 3:n=5136,value=5281,clear=2206,ko=2895 4:n=2064,value=5102,clear=865,ko=1187
+Alternative: move2
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=54128 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,772 @@
+#1 frame 9758
+Bedroom PC withdrawn; bag IDs [206]
+battle lab wins=0 map=4003 | HITMONTOP L5 HP 29/29 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[29, 6, 8, 17, 19, 8] status=00
+vs BULBASAUR L8 bar 48/48 public types=[12, 3] BST=318
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=870 transitions=14463 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=8617,clear=553,ko=215 2:n=768,value=6760,clear=446,ko=322 3:n=2304,value=10400,clear=1966,ko=338 4:n=2304,value=10452,clear=1968,ko=336
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10272
+battle lab wins=0 map=4003 | HITMONTOP L5 HP 29/29 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[29, 6, 8, 17, 19, 8] status=00
+vs BULBASAUR L8 bar 6/48 public types=[12, 3] BST=318
+Exposure: since previous prompt HP 29 -> 29, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=651 transitions=11994 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=9767,clear=2086,ko=506 2:n=1056,value=8973,clear=787,ko=269 4:n=2592,value=11291,clear=2372,ko=220
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26617
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild BRELOOM L5: flee or spend medicine; HP 16/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 36157
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HITMONTOP L6 WATER VEIL [33, 6, 9, 19, 22, 8] ["SAND-ATTACK", "ABSORB", "FAKE OUT", "HEAT WAVE"] strength=13528
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 33/33 status 00 bag [206, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37066
+Forest: RALTS L6; commit on capture, without checking its stats | map 1000 level 6 HP 33/33 status 00 bag [206, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 198, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37846
+Forest: RELICANTH L8; commit on capture, without checking its stats | map 1000 level 6 HP 33/33 status 00 bag [206, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 485, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 37846
+wild capture: 4 throws in budget, HP 33/33; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 38835
+wild capture: 3 throws in budget, HP 33/33; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39490
+wild capture: 2 throws in budget, HP 10/33; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 23 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 7 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	9	item1	Survive another observed hit before risking a throw.
+#10 frame 40327
+wild capture: 2 throws in budget, HP 30/33; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 41178
+wild capture: 1 throws in budget, HP 6/33; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 42116
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 6/33 status 00 bag [206]
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 50449
+battle trainer wins=1 map=1000 | HITMONTOP L6 HP 33/33 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[33, 6, 9, 19, 22, 8] status=00
+vs METANG L9 bar 48/48 public types=[8, 14] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=4 slower=18. Not observed enemy speed.
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2112 transitions=31472 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9152,clear=997,ko=539 2:n=1536,value=8179,clear=908,ko=628 3:n=4608,value=10771,clear=3447,ko=1161 4:n=4608,value=10785,clear=3445,ko=1163
+Alternative: move3
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 51083
+level-up: SWEET SCENT power=0 acc=100 type=0 prio=0
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0
+2: ABSORB power=20 acc=100 type=12 prio=0
+3: FAKE OUT power=40 acc=100 type=0 prio=1
+4: HEAT WAVE power=100 acc=90 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	14	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#15 frame 51877
+battle trainer wins=1 map=1000 | HITMONTOP L9 HP 45/45 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[45, 7, 11, 27, 31, 10] status=00
+vs CACNEA L9 bar 48/48 public types=[12, 12] BST=335
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=533 transitions=23521 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14534,clear=1491,ko=45 2:n=1536,value=14332,clear=1478,ko=58 3:n=4608,value=15072,clear=4568,ko=40 4:n=4608,value=15108,clear=4567,ko=41
+Alternative: move3
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 52863
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 49/49 status 00 bag [206, 186]
+legal: press center
+Alternative: center
+commit	16	press	Preserve high health and avoid extra wild encounters on the return trip.
+#17 frame 53872
+battle trainer wins=2 map=1000 | HITMONTOP L10 HP 49/49 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[49, 8, 12, 29, 33, 11] status=00
+vs CACNEA L11 bar 48/48 public types=[12, 12] BST=335
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 8 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=663 transitions=24261 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14094,clear=1453,ko=83 2:n=1536,value=13666,clear=1418,ko=118 3:n=4608,value=14814,clear=4501,ko=107 4:n=4608,value=14943,clear=4529,ko=79
+Alternative: move3
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 54715
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 53/53 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[53, 8, 13, 31, 36, 11] status=00
+vs WARTORTLE L11 bar 48/48 public types=[11, 11] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=9950 transitions=54257 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11607,clear=1229,ko=307 2:n=4608,value=11790,clear=3738,ko=870 3:n=4608,value=11899,clear=3776,ko=832 4:n=1536,value=11419,clear=1212,ko=324
+Alternative: move2
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 54973
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 38/53 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[53, 8, 13, 31, 36, 11] status=00
+vs WARTORTLE L11 bar 48/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 53 -> 38, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=8124 transitions=49792 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9713,clear=3574,ko=1561 2:n=5136,value=10042,clear=3680,ko=1456 4:n=2064,value=8779,clear=1322,ko=742
+Alternative: move1
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 55380
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 28/53 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[53, 8, 13, 31, 36, 11] status=00
+vs WARTORTLE L11 bar 35/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 38 -> 28, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 19 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=839 transitions=35937 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9099,clear=3440,ko=1696 2:n=5136,value=10703,clear=3970,ko=1166 4:n=2064,value=8966,clear=1374,ko=690
+Alternative: move1
+commit	20	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 55787
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 20/53 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[53, 8, 13, 31, 36, 11] status=00
+vs WARTORTLE L11 bar 19/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 28 -> 20, opposing bar 35 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 18 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=98 transitions=22733 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8643,clear=1350,ko=714 2:n=5136,value=11649,clear=4400,ko=736 4:n=5136,value=9697,clear=3735,ko=1401
+Alternative: move4
+commit	21	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 56764
+battle trainer wins=2 map=1000 | HITMONTOP L12 HP 32/57 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[57, 8, 13, 34, 39, 12] status=00
+vs WOBBUFFET L11 bar 48/48 public types=[14, 14] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 17 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1934 transitions=32170 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9638,clear=1099,ko=437 2:n=1536,value=9511,clear=1083,ko=453 3:n=4608,value=10995,clear=3695,ko=913 4:n=4608,value=10549,clear=3554,ko=1054
+Alternative: move4
+commit	22	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 57024
+battle trainer wins=2 map=1000 | HITMONTOP L12 HP 17/57 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[57, 8, 13, 34, 39, 12] status=00
+vs WOBBUFFET L11 bar 48/48 public types=[14, 14] BST=405
+Exposure: since previous prompt HP 32 -> 17, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 17 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 8 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1011 transitions=28574 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=4751,clear=2059,ko=3077 2:n=2064,value=4051,clear=721,ko=1343 4:n=5136,value=7132,clear=2903,ko=2233
+Alternative: move1
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 57590
+level-up: REVERSAL power=1 acc=100 type=1 prio=0 contact
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0
+2: ABSORB power=20 acc=100 type=12 prio=0
+3: FAKE OUT power=40 acc=100 type=0 prio=1
+4: HEAT WAVE power=100 acc=90 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	24	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#25 frame 58545
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 25/65 status 00 bag [206, 186]
+legal: press center
+Alternative: press
+commit	25	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#26 frame 68034
+battle trainer wins=3 map=1000 | HITMONTOP L14 HP 65/65 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[65, 9, 15, 39, 45, 14] status=00
+vs MAWILE L11 bar 48/48 public types=[8, 8] BST=380
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=389 transitions=22060 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14858,clear=1528,ko=8 2:n=1536,value=14853,clear=1528,ko=8 3:n=4608,value=15328,clear=4597,ko=11 4:n=4608,value=15426,clear=4601,ko=7
+Alternative: move3
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 68293
+battle trainer wins=3 map=1000 | HITMONTOP L14 HP 57/65 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[65, 9, 15, 39, 45, 14] status=00
+vs MAWILE L11 bar 48/48 public types=[8, 8] BST=380
+Exposure: since previous prompt HP 65 -> 57, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=220 transitions=21835 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14874,clear=2064,ko=0 2:n=5136,value=14882,clear=5135,ko=1 4:n=5136,value=15176,clear=5136,ko=0
+Alternative: move2
+commit	27	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 68906
+battle trainer wins=3 map=1000 | HITMONTOP L14 HP 57/65 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[65, 9, 15, 39, 45, 14] status=00
+vs RATTATA L12 bar 48/48 public types=[0, 0] BST=253
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 8 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=792 transitions=25769 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14622,clear=1527,ko=9 2:n=1536,value=14737,clear=1525,ko=11 3:n=4608,value=14920,clear=4591,ko=17 4:n=4608,value=14950,clear=4588,ko=20
+Alternative: move3
+commit	28	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 69670
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 61/69 status 00 bag [206, 186, 70]
+legal: press center
+Alternative: press
+commit	29	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#30 frame 80966
+battle trainer wins=4 map=1000 | HITMONTOP L15 HP 69/69 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[69, 9, 16, 41, 48, 15] status=00
+vs BUTTERFREE L11 bar 48/48 public types=[6, 2] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=208 transitions=21300 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14934,clear=1530,ko=6 2:n=1536,value=14934,clear=1530,ko=6 3:n=4608,value=15419,clear=4607,ko=1 4:n=4608,value=15455,clear=4605,ko=3
+Alternative: move3
+commit	30	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 81601
+battle trainer wins=4 map=1000 | HITMONTOP L15 HP 69/69 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[69, 9, 16, 41, 48, 15] status=00
+vs MEDICHAM L11 bar 48/48 public types=[1, 14] BST=410
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1403 transitions=28715 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14340,clear=1497,ko=39 2:n=1536,value=14556,clear=1510,ko=26 3:n=4608,value=15050,clear=4579,ko=29 4:n=4608,value=15091,clear=4583,ko=25
+Alternative: move3
+commit	31	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 81955
+battle trainer wins=4 map=1000 | HITMONTOP L15 HP 69/69 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[69, 9, 16, 41, 48, 15] status=00
+vs MEDICHAM L11 bar 18/48 public types=[1, 14] BST=410
+Exposure: since previous prompt HP 69 -> 69, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 8 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1135 transitions=25219 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14289,clear=1991,ko=73 2:n=5136,value=14403,clear=4987,ko=149 4:n=5136,value=15144,clear=5088,ko=48
+Alternative: move2
+commit	32	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 82663
+battle trainer wins=4 map=1000 | HITMONTOP L16 HP 73/73 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[73, 10, 17, 44, 51, 15] status=00
+vs KINGDRA L11 bar 48/48 public types=[11, 16] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=26338 transitions=71679 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=6051,clear=628,ko=690 2:n=4608,value=7149,clear=2229,ko=1773 3:n=4608,value=7735,clear=2391,ko=1549 4:n=1536,value=6666,clear=692,ko=640
+Alternative: move2
+commit	33	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 83245
+battle trainer wins=4 map=1000 | HITMONTOP L16 HP 69/73 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[73, 10, 17, 44, 51, 15] status=00
+vs KINGDRA L11 bar 45/48 public types=[11, 16] BST=540
+Exposure: since previous prompt HP 73 -> 69, opposing bar 48 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+Exposure: observed weather damage, estimate 4 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=12109 transitions=55827 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=6948,clear=1089,ko=937 2:n=5136,value=8783,clear=3336,ko=1742 4:n=5136,value=8340,clear=3190,ko=1869
+Alternative: move4
+commit	34	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 83883
+battle trainer wins=4 map=1000 | HITMONTOP L16 HP 60/73 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[73, 10, 17, 44, 51, 15] status=00
+vs KINGDRA L11 bar 36/48 public types=[11, 16] BST=540
+Exposure: since previous prompt HP 69 -> 60, opposing bar 45 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 19 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+Exposure: observed weather damage, estimate 4 HP per turn, up to 3 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5986 transitions=55750 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=13336,clear=1971,ko=93 2:n=5136,value=13648,clear=4955,ko=181 4:n=5136,value=13483,clear=4938,ko=198
+Alternative: move4
+commit	35	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 84516
+battle trainer wins=4 map=1000 | HITMONTOP L16 HP 51/73 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[73, 10, 17, 44, 51, 15] status=00
+vs KINGDRA L11 bar 28/48 public types=[11, 16] BST=540
+Exposure: since previous prompt HP 60 -> 51, opposing bar 36 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 18 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+Exposure: observed weather damage, estimate 4 HP per turn, up to 2 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2991 transitions=46203 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=13556,clear=2014,ko=50 2:n=5136,value=13821,clear=5039,ko=97 4:n=5136,value=13687,clear=5035,ko=101
+Alternative: move4
+commit	36	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 85150
+battle trainer wins=4 map=1000 | HITMONTOP L16 HP 42/73 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[73, 10, 17, 44, 51, 15] status=00
+vs KINGDRA L11 bar 20/48 public types=[11, 16] BST=540
+Exposure: since previous prompt HP 51 -> 42, opposing bar 28 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 17 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+Exposure: observed weather damage, estimate 4 HP per turn, up to 1 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1143 transitions=36521 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=13665,clear=5043,ko=93 2:n=5136,value=13765,clear=5040,ko=96 4:n=2064,value=13576,clear=2012,ko=52
+Alternative: move1
+commit	37	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 85540
+battle trainer wins=4 map=1000 | HITMONTOP L16 HP 35/73 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[73, 10, 17, 44, 51, 15] status=00
+vs KINGDRA L11 bar 16/48 public types=[11, 16] BST=540
+Exposure: since previous prompt HP 42 -> 35, opposing bar 20 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 16 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1592 transitions=38852 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=13259,clear=4977,ko=159 2:n=2064,value=12840,clear=1956,ko=108 4:n=5136,value=13260,clear=4966,ko=170
+Alternative: move1
+commit	38	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 86368
+battle trainer wins=4 map=1000 | HITMONTOP L16 HP 31/73 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[73, 10, 17, 44, 51, 15] status=00
+vs KINGDRA L11 bar 8/48 public types=[11, 16] BST=540
+Exposure: since previous prompt HP 35 -> 31, opposing bar 16 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 16 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 6 special ability-adjusted acc=90
+Exposure: observed weather damage, estimate 4 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=37 transitions=18645 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=13792,clear=5123,ko=13 2:n=2064,value=13717,clear=2058,ko=6 4:n=5136,value=13754,clear=5106,ko=30
+Alternative: move4
+commit	39	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 87204
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 26/76 status 00 bag [206, 186, 70]
+legal: press center
+Alternative: press
+commit	40	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#41 frame 101358
+battle trainer wins=5 map=1000 | HITMONTOP L17 HP 76/76 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[76, 10, 17, 47, 54, 16] status=00
+vs LANTURN L14 bar 48/48 public types=[11, 13] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=9371 transitions=50881 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10933,clear=1183,ko=353 2:n=1536,value=12167,clear=1297,ko=239 3:n=4608,value=13058,clear=4156,ko=452 4:n=4608,value=12517,clear=3998,ko=610
+Alternative: move4
+commit	41	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 101571
+battle trainer wins=5 map=1000 | HITMONTOP L17 HP 76/76 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[76, 10, 17, 47, 54, 16] status=00
+vs LANTURN L14 bar 43/48 public types=[11, 13] BST=460
+Exposure: since previous prompt HP 76 -> 76, opposing bar 48 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5914 transitions=44250 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11462,clear=1654,ko=410 2:n=5136,value=13178,clear=4653,ko=483 4:n=5136,value=13001,clear=4595,ko=541
+Alternative: move4
+commit	42	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 102053
+battle trainer wins=5 map=1000 | HITMONTOP L17 HP 76/76 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[76, 10, 17, 47, 54, 16] status=00
+vs LANTURN L14 bar 30/48 public types=[11, 13] BST=460
+Exposure: since previous prompt HP 76 -> 76, opposing bar 43 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 19 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=972 transitions=34820 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12811,clear=1835,ko=229 2:n=5136,value=13925,clear=4892,ko=244 4:n=5136,value=14062,clear=4885,ko=251
+Alternative: move2
+commit	43	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 102379
+battle trainer wins=5 map=1000 | HITMONTOP L17 HP 76/76 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[76, 10, 17, 47, 54, 16] status=00
+vs LANTURN L14 bar 18/48 public types=[11, 13] BST=460
+Exposure: since previous prompt HP 76 -> 76, opposing bar 30 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 19 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=300 transitions=27237 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13820,clear=1951,ko=113 2:n=5136,value=14835,clear=5110,ko=26 4:n=5136,value=14775,clear=5090,ko=46
+Alternative: move4
+commit	44	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 102976
+battle trainer wins=5 map=1000 | HITMONTOP L17 HP 52/76 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[76, 10, 17, 47, 54, 16] status=00
+vs LANTURN L14 bar 5/48 public types=[11, 13] BST=460
+Exposure: since previous prompt HP 76 -> 52, opposing bar 18 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 18 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+item3: bag id=30 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item3
+Tree: nodes=60 transitions=15719 predictor=pressure reply-window-loss=Some(24) next-order-hint=Some(true) asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=1536,value=14167,clear=1527,ko=9 2:n=4608,value=14843,clear=4608,ko=0 4:n=4608,value=14691,clear=4606,ko=2 5:n=1536,value=14468,clear=1536,ko=0
+Alternative: move4
+commit	45	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#46 frame 104275
+wild RALTS L5: flee or spend medicine; HP 55/76 status=00
+item3: id=30 heal=50
+legal: flee item3
+Alternative: item3
+commit	46	flee	Avoid exposure and preserve medicine on a wild encounter.
+#47 frame 105070
+wild RALTS L5: flee or spend medicine; HP 55/76 status=00
+item3: id=30 heal=50
+legal: flee item3
+Alternative: item3
+commit	47	flee	Avoid exposure and preserve medicine on a wild encounter.
+#48 frame 105649
+wild RALTS L6: flee or spend medicine; HP 55/76 status=00
+item3: id=30 heal=50
+legal: flee item3
+Alternative: item3
+commit	48	flee	Avoid exposure and preserve medicine on a wild encounter.
+#49 frame 106398
+wild RALTS L6: flee or spend medicine; HP 55/76 status=00
+item3: id=30 heal=50
+legal: flee item3
+Alternative: item3
+commit	49	flee	Avoid exposure and preserve medicine on a wild encounter.
+#50 frame 107437
+wild RALTS L6: flee or spend medicine; HP 55/76 status=00
+item3: id=30 heal=50
+legal: flee item3
+Alternative: item3
+commit	50	flee	Avoid exposure and preserve medicine on a wild encounter.
+#51 frame 108686
+wild RELICANTH L8: flee or spend medicine; HP 55/76 status=00
+item3: id=30 heal=50
+legal: flee item3
+Alternative: item3
+commit	51	flee	Avoid exposure and preserve medicine on a wild encounter.
+#52 frame 113511
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 17 HP 76/76 status 00 bag [206, 186, 70, 30]
+legal: rival skip
+Alternative: skip
+commit	52	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#53 frame 115826
+battle trainer wins=6 map=3041 | HITMONTOP L17 HP 76/76 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[76, 10, 17, 47, 54, 16] status=00
+vs WARTORTLE L14 bar 48/48 public types=[11, 11] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=6636 transitions=47102 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12433,clear=1324,ko=212 2:n=1536,value=13739,clear=1443,ko=93 3:n=4608,value=14120,clear=4437,ko=171 4:n=4608,value=13717,clear=4320,ko=288
+Alternative: move4
+commit	53	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#54 frame 116041
+battle trainer wins=6 map=3041 | HITMONTOP L17 HP 76/76 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[76, 10, 17, 47, 54, 16] status=00
+vs WARTORTLE L14 bar 44/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 76 -> 76, opposing bar 48 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=4268 transitions=41328 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12900,clear=1839,ko=225 2:n=5136,value=14163,clear=4947,ko=189 4:n=5136,value=14072,clear=4917,ko=219
+Alternative: move4
+commit	54	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#55 frame 116451
+battle trainer wins=6 map=3041 | HITMONTOP L17 HP 58/76 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[76, 10, 17, 47, 54, 16] status=00
+vs WARTORTLE L14 bar 25/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 76 -> 58, opposing bar 44 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 19 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+item3: bag id=30 heal=50
+legal: move1 move2 move3 move4 item3
+Tree: nodes=347 transitions=27255 predictor=pressure reply-window-loss=Some(18) next-order-hint=Some(true) asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=1536,value=14195,clear=1530,ko=6 2:n=4608,value=14729,clear=4608,ko=0 4:n=4608,value=14567,clear=4607,ko=1 5:n=1536,value=14332,clear=1536,ko=0
+Alternative: move4
+commit	55	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#56 frame 117059
+battle trainer wins=6 map=3041 | HITMONTOP L17 HP 49/76 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[76, 10, 17, 47, 54, 16] status=00
+vs WARTORTLE L14 bar 6/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 58 -> 49, opposing bar 25 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 18 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+item3: bag id=30 heal=50
+legal: move1 move2 move3 move4 item3
+Tree: nodes=51 transitions=15476 predictor=pressure reply-window-loss=Some(19) next-order-hint=Some(true) asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=1536,value=14305,clear=1535,ko=1 2:n=4608,value=14758,clear=4608,ko=0 4:n=4608,value=14610,clear=4607,ko=1 5:n=1536,value=14572,clear=1536,ko=0
+Alternative: move4
+commit	56	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#57 frame 117907
+battle trainer wins=6 map=3041 | HITMONTOP L18 HP 57/81 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[81, 10, 18, 49, 57, 17] status=00
+vs BULBASAUR L14 bar 48/48 public types=[12, 3] BST=318
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 17 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+item3: bag id=30 heal=50
+legal: move1 move2 move3 move4 item3
+Tree: nodes=288 transitions=22596 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=864,value=14203,clear=857,ko=7 2:n=864,value=14232,clear=858,ko=6 3:n=4320,value=14659,clear=4313,ko=7 4:n=4320,value=14737,clear=4313,ko=7 5:n=2256,value=14609,clear=2249,ko=7
+Alternative: move3
+commit	57	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#58 frame 134487
+battle trainer wins=7 map=6002 | HITMONTOP L18 HP 81/81 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[81, 10, 18, 49, 57, 17] status=00
+vs METANG L15 bar 48/48 public types=[8, 14] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=522 transitions=23073 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15310,clear=1519,ko=17 2:n=1536,value=15292,clear=1518,ko=18 3:n=4608,value=16019,clear=4603,ko=5 4:n=4608,value=16031,clear=4597,ko=11
+Alternative: move3
+commit	58	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#59 frame 134709
+battle trainer wins=7 map=6002 | HITMONTOP L18 HP 72/81 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[81, 10, 18, 49, 57, 17] status=00
+vs METANG L15 bar 48/48 public types=[8, 14] BST=420
+Exposure: since previous prompt HP 81 -> 72, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+item3: bag id=30 heal=50
+legal: move1 move2 move3 move4 item3
+Tree: nodes=392 transitions=23120 predictor=pressure reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=1536,value=15545,clear=1535,ko=1 2:n=4608,value=15581,clear=4603,ko=5 4:n=4608,value=15830,clear=4604,ko=4 5:n=1536,value=15033,clear=1535,ko=1
+Alternative: move2
+commit	59	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#60 frame 135369
+level-up: TELEPORT power=0 acc=0 type=14 prio=0
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact
+2: ABSORB power=20 acc=100 type=12 prio=0
+3: FAKE OUT power=40 acc=100 type=0 prio=1
+4: HEAT WAVE power=100 acc=90 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	60	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#61 frame 135697
+battle trainer wins=7 map=6002 | HITMONTOP L19 HP 76/85 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[85, 11, 19, 51, 60, 18] status=00
+vs RELICANTH L17 bar 48/48 public types=[11, 5] BST=485
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+item3: bag id=30 heal=50
+legal: move1 move2 move3 move4 item3
+Tree: nodes=2999 transitions=37875 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=2256,value=13714,clear=2033,ko=223 2:n=4320,value=15067,clear=4181,ko=139 3:n=4320,value=15135,clear=4206,ko=114 4:n=864,value=13199,clear=752,ko=112 5:n=864,value=12859,clear=763,ko=101
+Alternative: move2
+commit	61	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#62 frame 135965
+battle trainer wins=7 map=6002 | HITMONTOP L19 HP 76/85 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[85, 11, 19, 51, 60, 18] status=00
+vs RELICANTH L17 bar 48/48 public types=[11, 5] BST=485
+Exposure: since previous prompt HP 76 -> 76, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+item3: bag id=30 heal=50
+legal: move1 move2 move3 move4 item3
+Tree: nodes=12077 transitions=44058 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=4608,value=11339,clear=3522,ko=1069 2:n=4608,value=12405,clear=3777,ko=816 4:n=1536,value=11017,clear=1144,ko=385 5:n=1536,value=9741,clear=1061,ko=472
+Alternative: move1
+commit	62	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#63 frame 136553
+battle trainer wins=7 map=6002 | HITMONTOP L19 HP 61/85 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[85, 11, 19, 51, 60, 18] status=00
+vs RELICANTH L17 bar 48/48 public types=[11, 5] BST=485
+Exposure: since previous prompt HP 76 -> 61, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+item3: bag id=30 heal=50
+legal: move1 move2 move3 move4 item3
+Tree: nodes=8810 transitions=47721 predictor=pressure reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=4608,value=14794,clear=4480,ko=99 2:n=4608,value=15087,clear=4506,ko=82 4:n=1536,value=14723,clear=1486,ko=36 5:n=1536,value=13946,clear=1445,ko=88
+Alternative: move1
+commit	63	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#64 frame 137408
+battle trainer wins=7 map=6002 | HITMONTOP L19 HP 70/85 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[85, 11, 19, 51, 60, 18] status=00
+vs RELICANTH L17 bar 1/48 public types=[11, 5] BST=485
+Exposure: since previous prompt HP 61 -> 70, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 19 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+item3: bag id=30 heal=50
+legal: move1 move2 move3 move4 item3
+Tree: nodes=611 transitions=21064 predictor=pressure reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=4608,value=15421,clear=4577,ko=31 2:n=4608,value=15434,clear=4577,ko=31 4:n=1536,value=15335,clear=1520,ko=16 5:n=1536,value=14684,clear=1516,ko=20
+Alternative: move1
+commit	64	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#65 frame 138108
+level-up: ZAP CANNON power=100 acc=50 type=13 prio=0
+1: REVERSAL power=1 acc=100 type=1 prio=0 contact
+2: ABSORB power=20 acc=100 type=12 prio=0
+3: FAKE OUT power=40 acc=100 type=0 prio=1
+4: HEAT WAVE power=100 acc=90 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	65	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#66 frame 139776
+battle trainer wins=8 map=6002 | HITMONTOP L20 HP 75/89 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[89, 11, 20, 53, 63, 18] status=00
+vs MILOTIC L18 bar 48/48 public types=[11, 11] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 18 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+item3: bag id=30 heal=50
+legal: move1 move2 move3 move4 item3
+Tree: nodes=8087 transitions=41367 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=4320,value=11560,clear=3375,ko=880 2:n=2256,value=10245,clear=1594,ko=615 3:n=4320,value=11747,clear=3414,ko=792 4:n=864,value=9312,clear=564,ko=285 5:n=864,value=8833,clear=557,ko=295
+Alternative: move1
+commit	66	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#67 frame 139989
+battle trainer wins=8 map=6002 | HITMONTOP L20 HP 75/89 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[89, 11, 20, 53, 63, 18] status=00
+vs MILOTIC L18 bar 44/48 public types=[11, 11] BST=540
+Exposure: since previous prompt HP 75 -> 75, opposing bar 48 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 18 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 8 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+item3: bag id=30 heal=50
+legal: move1 move2 move3 move4 item3
+Tree: nodes=6534 transitions=36618 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=4608,value=11962,clear=3714,ko=847 2:n=4608,value=10818,clear=3432,ko=1125 4:n=1536,value=9905,clear=1060,ko=459 5:n=1536,value=9004,clear=1004,ko=511
+Alternative: move2
+commit	67	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#68 frame 140610
+battle trainer wins=8 map=6002 | HITMONTOP L20 HP 75/89 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[89, 11, 20, 53, 63, 18] status=00
+vs MAGBY L21 bar 48/48 public types=[10, 10] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 18 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 8 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+item3: bag id=30 heal=50
+legal: move1 move2 move3 move4 item3
+Tree: nodes=14125 transitions=51389 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=4320,value=10412,clear=3134,ko=1098 2:n=864,value=8411,clear=517,ko=312 3:n=4320,value=10674,clear=3170,ko=995 4:n=2256,value=9589,clear=1528,ko=674 5:n=864,value=7622,clear=500,ko=352
+Alternative: move1
+commit	68	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#69 frame 140907
+battle trainer wins=8 map=6002 | HITMONTOP L20 HP 20/89 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[89, 11, 20, 53, 63, 18] status=00
+vs MAGBY L21 bar 48/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 75 -> 20, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 18 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 7 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+item3: bag id=30 heal=50
+legal: move1 move2 move3 move4 item3
+Tree: nodes=4797 transitions=28745 predictor=pressure reply-window-loss=Some(55) next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=4608,value=3372,clear=1353,ko=3229 2:n=1536,value=1220,clear=229,ko=1290 4:n=1536,value=1551,clear=264,ko=1262 5:n=4608,value=3502,clear=1426,ko=3154
+Alternative: move1
+commit	69	item3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#70 frame 141632
+battle trainer wins=8 map=6002 | HITMONTOP L20 HP 20/89 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[89, 11, 20, 53, 63, 18] status=00
+vs MAGBY L21 bar 48/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+2: ABSORB power=20 acc=100 type=12 prio=0 PP 18 special ability-adjusted acc=100
+3: FAKE OUT power=40 acc=100 type=0 prio=1 PP 7 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=1168 transitions=19338 predictor=pressure reply-window-loss=Some(50) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=2477,clear=1191,ko=3945 2:n=2064,value=194,clear=166,ko=1898 4:n=5136,value=640,clear=564,ko=4572
+Alternative: move4
+commit	70	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=141879 wins=8 status=done: lead fainted

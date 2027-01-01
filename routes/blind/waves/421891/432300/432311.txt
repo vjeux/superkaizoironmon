@@ -1,0 +1,149 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [108]
+battle lab wins=0 map=4003 | MAROWAK L5 HP 25/25 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[25, 15, 7, 11, 12, 13] status=00
+vs SEALEO L8 bar 48/48 public types=[15, 11] BST=410
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=3 slower=37. Not observed enemy speed.
+1: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=2519 transitions=15905 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=1678,clear=212,ko=843 3:n=2592,value=2174,clear=617,ko=1974 4:n=2592,value=3616,clear=896,ko=1696
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10243
+battle lab wins=0 map=4003 | MAROWAK L5 HP 10/25 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[25, 15, 7, 11, 12, 13] status=00
+vs SEALEO L8 bar 22/48 public types=[15, 11] BST=410
+Exposure: since previous prompt HP 25 -> 10, opposing bar 48 -> 22. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=3 slower=37. Not observed enemy speed.
+1: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 24 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=32 transitions=6873 predictor=pressure reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=330,clear=257,ko=2335 3:n=1056,value=-74,clear=73,ko=983 4:n=2592,value=1402,clear=463,ko=2129
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36767
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MAROWAK L8 MARVEL SCALE [34, 22, 8, 16, 17, 18] ["FLAIL", "METRONOME", "POISON FANG", "JUMP KICK"] strength=10368
+Checkpoint: crossing-v1 estimated scout minus keep value +0.021302; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 34/34 status 00 bag [108, 20, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37706
+Forest: CLOYSTER L5; commit on capture, without checking its stats | map 1000 level 8 HP 34/34 status 00 bag [108, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 5, public BST 525, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38475
+Forest: WEEDLE L8; commit on capture, without checking its stats | map 1000 level 8 HP 34/34 status 00 bag [108, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 8, public BST 195, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 39456
+wild WEEDLE L8: flee or spend medicine; HP 31/34 status=01
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 40255
+Forest: PIKACHU L8; commit on capture, without checking its stats | map 1000 level 8 HP 31/34 status 01 bag [108, 20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 300, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 40255
+wild PIKACHU L8: flee or spend medicine; HP 31/34 status=01
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 41350
+Forest: CLOYSTER L8; commit on capture, without checking its stats | map 1000 level 8 HP 31/34 status 01 bag [108, 20, 13]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 525, encounter 4. Compare potential to capture exposure without seeing stats.
+#10 frame 41350
+wild capture: 4 throws in budget, HP 31/34; a failed throw gives the opponent a turn.
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: ball flee item1 item2
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 42055
+wild capture: 3 throws in budget, HP 31/34; a failed throw gives the opponent a turn.
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: ball flee item1 item2
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 42824
+wild capture: 2 throws in budget, HP 31/34; a failed throw gives the opponent a turn.
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: ball flee item1 item2
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 43519
+wild capture: 1 throws in budget, HP 31/34; a failed throw gives the opponent a turn.
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: ball flee item1 item2
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 44210
+wild CLOYSTER L8: flee or spend medicine; HP 31/34 status=01
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	14	flee	Avoid exposure and preserve medicine on a wild encounter.
+#15 frame 45906
+wild WEEDLE L8: flee or spend medicine; HP 31/34 status=01
+item1: id=20 heal=999
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	15	flee	Avoid exposure and preserve medicine on a wild encounter.
+#16 frame 47482
+battle trainer wins=1 map=1000 | MAROWAK L8 HP 31/34 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[34, 22, 8, 16, 17, 18] status=01
+vs ARMALDO L9 bar 48/48 public types=[5, 6] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=20 heal=999
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item1 item2
+Tree: nodes=25339 transitions=62955 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=3063,clear=1061,ko=2923 3:n=1536,value=2825,clear=332,ko=1003 4:n=4608,value=3223,clear=1119,ko=2885 5:n=1536,value=2329,clear=299,ko=1072
+Alternative: move1
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 47702
+battle trainer wins=1 map=1000 | MAROWAK L8 HP 22/34 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[34, 22, 8, 16, 17, 18] status=01
+vs ARMALDO L9 bar 48/48 public types=[5, 6] BST=495
+Exposure: since previous prompt HP 31 -> 22, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=20 heal=999
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item1 item2
+Tree: nodes=22366 transitions=55448 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=1865,clear=797,ko=3401 3:n=1536,value=1831,clear=260,ko=1133 4:n=4608,value=2028,clear=853,ko=3361 5:n=1536,value=1585,clear=248,ko=1181
+Alternative: move1
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=47839 wins=1 status=t47,45: lead fainted
