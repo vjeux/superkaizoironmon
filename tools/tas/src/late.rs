@@ -216,6 +216,34 @@ pub fn fixture(clean: &str, game: &str, from: &str, case: &str, out: &str) -> Re
             p.frames(0, 1);
             p.ball_quote(1)
         }
+        "lavender-road" | "lavender-direct" => {
+            p.fixed("badge:07 map:3.28")?;
+            p.expect_party(2)?;
+            if p.pos() != (8, 58) {
+                return Err("expected south Rock Tunnel exit".into());
+            }
+            if case == "lavender-direct" {
+                p.fixed("s map:3.4 v6,5 map:8.0 heal")?;
+            } else {
+                let route = include_str!("../../../routes/blind/erika.inputs");
+                let (_, start) = route
+                    .split_once("v18,37 map:3.28\n")
+                    .ok_or("missing south exit")?;
+                let (walk, _) = start
+                    .split_once(" v18,6 v18,9 ")
+                    .ok_or("missing first Tower visit")?;
+                p.fixed(walk)?;
+                if p.blind_mut().wins != 0 {
+                    return Err("unexpected Route 10 battle".into());
+                }
+            }
+            p.fixed("map:3.4")?;
+            if p.pos() != (6, 6) || p.r(0x20242da, 2) != p.r(0x20242dc, 2) || p.r(0x20242d4, 4) != 0
+            {
+                return Err("Lavender heal not verified".into());
+            }
+            p.expect_party(2)
+        }
         "rock-east" | "rock-west" | "rock-last" => {
             p.fixed("badge:07")?;
             p.expect_party(2)?;
@@ -228,7 +256,7 @@ pub fn fixture(clean: &str, game: &str, from: &str, case: &str, out: &str) -> Re
                 .ok_or("missing west leg")?;
             let (west, rest) = rest.split_once("\ng44,26 ").ok_or("missing exit leg")?;
             let (last, _) = rest
-                .split_once("\ns map:3.4 ")
+                .split_once("\n# Route 10 south:")
                 .ok_or("missing Rock Tunnel exit")?;
             match (case, p.map(), p.pos()) {
                 ("rock-east", 1081, (17, 2)) => p.fixed(east)?,
@@ -259,7 +287,7 @@ pub fn fixture(clean: &str, game: &str, from: &str, case: &str, out: &str) -> Re
                     .split_once("v8,19 map:1.81\n")
                     .ok_or("missing Rock Tunnel entrance")?;
                 let (segment, _) = tail
-                    .split_once("\ns map:3.4 ")
+                    .split_once("\n# Route 10 south:")
                     .ok_or("missing Rock Tunnel exit")?;
                 p.fixed(segment)?;
             }
