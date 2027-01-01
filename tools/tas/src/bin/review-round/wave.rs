@@ -127,6 +127,7 @@ impl Pool {
         }
         write_new(&manifest, &j.row)?;
         let output=Command::new(exe("blind-deal")?).current_dir(self.native.parent().unwrap())
+            .env(super::forest_trial::ENV,super::forest_trial::Arm::assigned(j.n).name())
             .env("SKIM_PROMPT_ALERT",&self.alert).env("SKIM_MIRROR_STOCK",&self.stock)
             .env("JAVA_TOOL_OPTIONS","-XX:ActiveProcessorCount=1 -XX:+UseSerialGC -Xms16m -Xmx512m -XX:TieredStopAtLevel=1")
             .arg("sealed").arg(&self.zx).arg(&self.clean).arg(&manifest).arg(&d).output()?;

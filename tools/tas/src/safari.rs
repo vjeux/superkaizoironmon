@@ -240,7 +240,23 @@ impl Play {
             crate::coach::event(&format!(
                 "Checkpoint: crossing-v1 estimated scout minus keep value {gain:+.6}; synthetic estimate, before any Forest scouting."
             ));
-            gain > 0.
+            // Only the ordinary voluntary choice reaches this point. No arm
+            // can change a mandatory replacement, lab, or wild encounter.
+            use crate::forest_trial::{Arm, ENV};
+            let arm = match std::env::var(ENV) {
+                Ok(s) => Arm::parse(&s).ok_or("unknown Forest experiment arm")?,
+                Err(std::env::VarError::NotPresent) => Arm::Outside,
+                Err(e) => return Err(e.into()),
+            };
+            if arm != Arm::Outside {
+                crate::coach::event(&format!(
+                    "Checkpoint: Forest trial v1 {} gain={gain} margin={} seek={}",
+                    arm.name(),
+                    Arm::margin(gain),
+                    arm.seek(gain)
+                ));
+            }
+            arm.seek(gain)
         } else {
             crate::coach::event(if restricted {
                 "Checkpoint: replacement required; no voluntary comparison."

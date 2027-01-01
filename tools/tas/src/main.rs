@@ -12,6 +12,8 @@ mod early_pivot;
 mod field;
 #[cfg(test)]
 mod fixtures;
+#[allow(dead_code)] // assignment is deliberately used only by the outer runner
+mod forest_trial;
 mod horizon;
 mod late;
 mod medicine;

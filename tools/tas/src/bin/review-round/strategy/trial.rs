@@ -1,0 +1,145 @@
+//! Independent-draw, intent-to-treat monitoring. Count exactly one assignment
+//! per game, including those that never reach the fork. No alternate replay.
+use super::{Arm, Result, forest_trial};
+use std::fmt::Write;
+
+pub(super) fn record(
+    t: &mut [[usize; 8]; 2],
+    id: usize,
+    wins: usize,
+    log: &str,
+    badge: bool,
+    hold: bool,
+) -> Result<()> {
+    let arm = Arm::assigned(id);
+    if arm == Arm::Outside {
+        return Ok(());
+    }
+    let mut line = log
+        .lines()
+        .filter_map(|l| l.strip_prefix("Checkpoint: Forest trial v1 "));
+    let entry = line.next();
+    let scored = log.contains("Checkpoint: crossing-v1 estimated scout minus keep value ");
+    if line.next().is_some() || scored != entry.is_some() {
+        return Err(format!("{id}: missing or duplicate experiment trace").into());
+    }
+    let mut band = false;
+    if let Some(mark) = entry {
+        let (name, v) = mark.split_once(" gain=").ok_or("bad arm")?;
+        let (x, flags) = v.split_once(' ').ok_or("bad trial score")?;
+        let x = x.parse::<f64>()?;
+        band = Arm::margin(x);
+        let seek = arm.seek(x);
+        if Arm::parse(name) != Some(arm)
+            || !x.is_finite()
+            || flags != format!("margin={band} seek={seek}")
+        {
+            return Err(format!("{id}: incorrect treatment").into());
+        }
+        let decision = super::path(log);
+        if decision != usize::from(seek) && !(hold && decision == 3) {
+            return Err(format!("{id}: treatment diverged from commitment").into());
+        }
+    }
+    let row = &mut t[usize::from(arm == Arm::Scout)];
+    let late = log
+        .lines()
+        .any(|l| l.starts_with("battle trainer ") && l.contains(" map=3044 "));
+    for (v, yes) in row.iter_mut().zip([
+        true,
+        band,
+        wins >= 3,
+        badge,
+        late,
+        hold,
+        band && wins >= 3,
+        band && badge,
+    ]) {
+        *v += usize::from(yes);
+    }
+    Ok(())
+}
+pub(super) fn append(out: &mut String, t: [[usize; 8]; 2], last: usize) -> Result<()> {
+    if !(forest_trial::START..forest_trial::END).contains(&last) {
+        return Ok(());
+    }
+    let expected = (last + 1 - forest_trial::START) / 2;
+    if t.iter().any(|r| r[0] != expected) {
+        return Err("missing assigned trial games".into());
+    }
+    writeln!(
+        out,
+        "\n## Frozen Forest trial: {}–{}\n\nAll assigned draws, including lab losses. Marginal means a voluntary score in [−0.04, 0]. Only those runners can change actions.\n",
+        forest_trial::START,
+        last
+    )?;
+    writeln!(
+        out,
+        "|Arm|Draws|Marginal|First two|Boulder|Route 25|Holds|Marginal first two|Marginal Boulder|\n|---|---:|---:|---:|---:|---:|---:|---:|---:|"
+    )?;
+    for (name, r) in ["Control", "Scout more"].into_iter().zip(t) {
+        write!(out, "|{name}|")?;
+        for v in r {
+            write!(out, "{v}|")?;
+        }
+        writeln!(out)?;
+    }
+    if last + 1 < forest_trial::END {
+        writeln!(
+            out,
+            "\nInterim only. No early promotion. Continue the same two policies through game {}.",
+            forest_trial::END - 1
+        )?;
+    } else {
+        let p = super::rate(t[0][3] + t[1][3], 2 * expected);
+        let d = t[1][3] as f64 - t[0][3] as f64;
+        let noise = (2. * expected as f64 * p * (1. - p)).sqrt();
+        let verdict = if t[0][3] + t[1][3] >= 20
+            && d > 1.96 * noise
+            && t[1][4] >= t[0][4]
+            && t[1][5] <= t[0][5]
+        {
+            "Candidate for independent replication, not automatic adoption"
+        } else {
+            "Keep control; the predeclared promotion evidence was not met"
+        };
+        writeln!(
+            out,
+            "\nFinal: **{verdict}.** Boulder change {d:+.0}; equal-rate reference SD {noise:.2}. Check Route 25 and holds, not only early survival."
+        )?;
+    }
+    Ok(())
+}
+#[test]
+fn wrong_and_missing_arms_fail_closed() {
+    let mut t = [[0; 8]; 2];
+    let n = forest_trial::START;
+    let l = "Checkpoint: crossing-v1 estimated scout minus keep value -0.020000; synthetic\nCheckpoint: Forest trial v1 control gain=-0.02 margin=true seek=false\nlegal: keep scout\ncommit\t3\tkeep\tkeep";
+    record(&mut t, n, 1, l, false, false).unwrap();
+    assert!(record(&mut t, n + 1, 1, l, false, false).is_err());
+    assert!(
+        record(
+            &mut t,
+            n,
+            1,
+            &l.replace("Forest trial v1", "missing"),
+            false,
+            false
+        )
+        .is_err()
+    );
+    assert!(
+        record(
+            &mut t,
+            n,
+            1,
+            &l.replace("\tkeep\t", "\tscout\t"),
+            false,
+            false
+        )
+        .is_err()
+    );
+    record(&mut t, n + 1, 0, "", false, true).unwrap();
+    assert_eq!(t, [[1, 1, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 1, 0, 0]]);
+    assert!(append(&mut String::new(), t, n + 3).is_err());
+}

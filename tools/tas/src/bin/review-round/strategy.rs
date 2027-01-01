@@ -1,8 +1,13 @@
 //! Strategy review operates on complete, sealed public waves, never in a
 //! game. All rates include the original draw once; no longest-run selection.
-use super::Result;
+use super::{
+    Result,
+    forest_trial::{self, Arm},
+};
 use std::{collections::BTreeMap, fmt::Write, fs, path::Path};
 
+#[path = "strategy/trial.rs"]
+mod trial;
 const N: usize = 12_288;
 const K: usize = 6;
 const LABELS: [&str; 9] = [
@@ -25,6 +30,7 @@ struct Counts {
     banned: usize,
     // [starters kept, elective scouts, compulsory scouts, other] × [started, two wins in Forest, Brock]
     paths: [[usize; 3]; 4],
+    trial: [[usize; 8]; 2],
 }
 fn path(log: &str) -> usize {
     // Classify the original decision, NOT the success of the catch. If a
@@ -98,6 +104,11 @@ impl Counts {
             *a += b;
         }
         self.held += s.held;
+        for (arm, other) in self.trial.iter_mut().zip(s.trial) {
+            for (a, b) in arm.iter_mut().zip(other) {
+                *a += b;
+            }
+        }
         self.banned += s.banned;
         for (a, b) in self.paths.iter_mut().zip(s.paths) {
             for (x, y) in a.iter_mut().zip(b) {
@@ -172,6 +183,7 @@ fn load(dir: &Path, first: usize) -> Result<Counts> {
             }
             t
         };
+        trial::record(&mut c.trial, n, w, &log, badge.is_some(), state == "hold")?;
         c.game(w, state, &log, badge.is_some())?;
     }
     if !winners.is_empty()
@@ -299,6 +311,7 @@ fn report(first: usize, a: Counts, b: Counts, current: Counts) -> Result<String>
         out,
         "Next experiment: **{focus}**: {test}. Screen on matched synthetic scenarios, then freeze one challenger and a control. Assign independent games before play. Measure the first two Forest wins per draw for fast feedback, Boulder per draw as the primary early milestone, and Route 25 per draw as a downstream check. Do not ship on a simulated gain, a record, or an underpowered tie. Preserve every draw and every hold."
     )?;
+    trial::append(&mut out, b.trial, first + N - 1)?;
     Ok(out)
 }
 /// Use the newly verified stage for the final wave before atomic publication.

@@ -295,6 +295,8 @@ fn play(repo: &str, zx: &str, core: &str, start: usize, count: usize, path: &Pat
 }
 #[path = "review-round/extension.rs"]
 mod extension;
+#[path = "../forest_trial.rs"]
+mod forest_trial;
 #[path = "review-round/strategy.rs"]
 mod strategy;
 #[path = "review-round/wave.rs"]
