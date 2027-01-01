@@ -54,11 +54,22 @@ fn forced(s: &str) -> Option<(usize, &str, u32)> {
     Some((n, act, pp))
 }
 fn locked_rejection(s: &str) -> Option<(usize, &str)> {
-    // Historical frozen workers have no explicit hold op. Two observed
+    // Historical frozen workers have no explicit hold op. The observed
     // move pickers have exactly one listed action, refused by the game.
     // Never drive any battle turn or branch on the frame counter here.
-    let (header, refusal) = if s
-        .contains("battle lab wins=0 map=4003 | BULBASAUR L5 HP 13/23 INTIMIDATE ")
+    let (header, refusal) = if s.contains("battle lab wins=0 map=4003 | MAGBY L5 HP 9/24 STENCH ")
+        && s.contains("vs MILTANK L8 bar 18/48 ")
+        && s.contains("1: BLIZZARD power=120 ")
+        && s.contains(" PP 0 special ")
+        && s.contains("2: SNATCH power=0 ")
+        && s.contains("3: SNORE power=40 ")
+        && s.contains(" PP 9 special ")
+    {
+        (
+            "4: BLAZE KICK power=85 ",
+            "MAGBY CAN'T USE THE SEALED BLAZE KICK!",
+        )
+    } else if s.contains("battle lab wins=0 map=4003 | BULBASAUR L5 HP 13/23 INTIMIDATE ")
         && s.contains("vs NOSEPASS L8 bar 4/48 ")
         && s.contains("2: EXPLOSION power=")
         && s.contains("3: SACRED FIRE power=")
@@ -85,7 +96,11 @@ fn locked_rejection(s: &str) -> Option<(usize, &str)> {
         || !s
             .lines()
             .any(|l| l.starts_with(header) && !l.ends_with(" unavailable"))
-        || !s.ends_with("legal: move1\n")
+        || !s.ends_with(if header.starts_with("4: ") {
+            "legal: move4\n"
+        } else {
+            "legal: move1\n"
+        })
         || s.contains(" USED ")
         || s.contains("WHAT WILL ")
         || s.contains("FAINTED!")
@@ -103,6 +118,15 @@ fn locked_rejection(s: &str) -> Option<(usize, &str)> {
 fn close_refused(path: &Path, mut s: String) -> Result<()> {
     let (mut n, body) = locked_rejection(&s).ok_or("not a recognized blocked move picker")?;
     let body = body.to_string();
+    let magby = body.starts_with("lab wins=0 map=4003 | MAGBY ");
+    if magby != path.starts_with("coached267347") {
+        return Err("wrong pinned menu".into());
+    }
+    let (slot, reason) = if magby {
+        ("move4", "Imprison")
+    } else {
+        ("move1", "Taunt")
+    };
     for _ in 0..320 {
         if locked_rejection(&s) != Some((n, body.as_str())) {
             println!("{s}");
@@ -111,13 +135,26 @@ fn close_refused(path: &Path, mut s: String) -> Result<()> {
         s = exchange(
             path,
             &format!(
-                "{n}\tmove1\tThe sole listed move is refused by Taunt. Confirm only this rejected slot up to the frozen input guard. No legal turn advances; preserve the hold for correction."
+                "{n}\t{slot}\tThe sole listed move is refused by {reason}. Confirm only this rejected slot up to the frozen input guard. No legal turn advances; preserve the hold for correction."
             ),
         )?;
         n += 1;
     }
     println!("{s}");
     Ok(())
+}
+#[test]
+fn sealed_slot_must_be_the_sole_entry() {
+    let prompt = "#13 frame 11583\nMAGBY CAN'T USE THE SEALED BLAZE KICK!\nbattle lab wins=0 map=4003 | MAGBY L5 HP 9/24 STENCH effective\nvs MILTANK L8 bar 18/48 public\n1: BLIZZARD power=120 PP 0 special unavailable\n2: SNATCH power=0 unavailable\n3: SNORE power=40 unavailable\n4: BLAZE KICK power=85 PP 9 special ready\nlegal: move4\n";
+    assert_eq!(locked_rejection(prompt).unwrap().0, 13);
+    for alt in [
+        prompt.replace("legal: move4", "legal: move1"),
+        prompt.replace("legal: move4", "legal: move3 move4"),
+        prompt.replace("SEALED BLAZE KICK!", "SEALED SNATCH!"),
+        prompt.replace("9/24", "8/24"),
+    ] {
+        assert!(locked_rejection(&alt).is_none());
+    }
 }
 fn main() -> Result<()> {
     let path = std::path::PathBuf::from(env::args().nth(1).ok_or("need prompt directory")?)
@@ -126,9 +163,9 @@ fn main() -> Result<()> {
     if env::args().nth(2).as_deref() == Some("--refused-hold") {
         if !matches!(
             env::args().nth(1).as_deref(),
-            Some("coached161241" | "coached176972")
+            Some("coached161241" | "coached176972" | "coached267347")
         ) {
-            return Err("only the two pinned frozen menus".into());
+            return Err("only pinned frozen menus".into());
         }
         return close_refused(&path, s);
     }
