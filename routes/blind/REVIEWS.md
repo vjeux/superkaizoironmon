@@ -513,6 +513,8 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 257. **Forest loss — Rust review.** [Tape](coach-257.route) · [choices](coach-257.txt) · [review](what-if-257.tsv). 1 trainer wins, 15 decisions, 5 own and 14 opposing move announcements. Last opposing move: LEAF BLADE. Escape failures: 5. Rejected: 0. Assess escape and travel cost. Close: 1; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 15. Policy held fixed.
 
+258. **Scizor — escaped Fire Spin, lost to Muk.** [Tape](coach-258.route) · [choices](coach-258.txt) · [review](what-if-258.tsv). An announced Fire Spin and refused Run on the way to the first trainer left Scizor at 30/42. No prior Forest catch or partner. A legal emergency ball caught Salamence as an uninspected noncombat partner, never a runner. Muk moved before Scizor and knocked it out with Sacred Fire. Extend rescue to an unused Forest catch with no existing helper. Investigate why the player declined Dragon Rage over a weak special move. No attacks on wilds or changes to earlier inputs.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.
