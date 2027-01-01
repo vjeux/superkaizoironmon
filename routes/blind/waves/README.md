@@ -329,6 +329,16 @@ The [guarded continuation](../../../tools/tas/src/blind/charizard.rs) replayed t
 
 [Extension proof](421891/continued-424916/index.tsv) · [full tape](421891/continued-424916/424916.route) · [decisions](421891/continued-424916/424916.txt) · [what-if review](421891/continued-424916/424916.tsv). The 85 original choices remain the prefix of all 133. Stock and native replay checks agreed through frame 248,417, SHA-256 of the check stream `14ae9daf65b8275d1b752ca99397b6181cfacf6ac36f2bb452d561fb2b209680`. The original hold is unchanged and the continuation is not a new game. The wider first-floor rescue guard applies to new assignments from 483,331.
 
+## Wave 434,179: two Jolteon runs, one back in Celadon
+
+[Games 434,179–446,466](434179/README.md): 12,288 originals, 104,799 reviewed decisions and 161 flagged games, with 130 holds and four no-starter records. 430 beat the first two Forest trainers, 249 reached Pewter Gym, 39 beat Brock, seven reached Route 25, two beat Surge and one returned to Celadon Gym. The [rolling review](434179/STRATEGY.md) still includes unavailable observations in the earlier window.
+
+[Jolteon 442,747](434179/442700/442747.txt) kept the starter and entered Celadon Gym with full HP after 64 trainer victories. It beat four ordinary trainers despite Groudon using Thunder Wave. In the fifth battle Magcargo used Memento. When Shedinja arrived Jolteon was paralyzed at 22/167 HP. Ice Beam drew the Wonder Guard message, and all four attacks lacked direct super-effective coverage. Two full-paralysis turns and Shedinja's Thunderbolt ended the game. [Stock audit](434179/442700/442747.badges.tsv): 68 wins, 422,902 masks, LE16 SHA-256 `576ce6929c33a7e98d7666d6549ff90b1214cee3d4b6f0cf8535438d26b85fc2`.
+
+The most interesting choice was [decision 135](434179/442700/442747.txt): accepting Needle Arm over Shadow Ball rather than Confusion. The difference was under 0.1% of the higher loadout score. [The paired study](../WONDER-GUARD.md) tested the cost of preserving the last reliable answer in ordinary battles, not just the one matchup that would reward doing so. The broad change lost ordinary fights, and the narrow one gave mixed results. Neither was applied to this or any other original.
+
+[Jolteon 435,999](434179/435900/435999.txt) reached a different wall after 59 victories. Castform's Sand Stream left it at 2/165 HP. Ice Beam landed first but failed to finish Castform, which used Bind. This happened in Rock Tunnel, not in Celadon. [Stock audit](434179/435900/435999.badges.tsv): 367,214 masks, LE16 SHA-256 `ecf94c1fa56289c4d74befc40c578f189b9960bdbc0cb2807e17bb29f5428926`.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

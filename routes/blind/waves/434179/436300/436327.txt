@@ -1,0 +1,60 @@
+#1 frame 10013
+Bedroom PC withdrawn; bag IDs [218]
+battle lab wins=0 map=4003 | MAGMAR L5 HP 28/28 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[28, 13, 14, 13, 9, 15] status=00
+vs ROSELIA L8 bar 48/48 public types=[12, 3] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 30 physical ability-adjusted acc=100
+2: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+3: TRANSFORM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=565 transitions=11502 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=8174,clear=725,ko=331 2:n=2592,value=11358,clear=2387,ko=205 4:n=2592,value=10925,clear=2305,ko=287
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10799
+level-up: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact
+1: MAGNITUDE power=1 acc=100 type=4 prio=0
+2: AEROBLAST power=100 acc=95 type=2 prio=0
+3: TRANSFORM power=0 acc=0 type=0 prio=0
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 35502
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MAGMAR L8 HUGE POWER [40, 18, 20, 17, 12, 21] ["MAGNITUDE", "AEROBLAST", "TRANSFORM", "DRILL PECK"] strength=0
+Checkpoint: crossing-v1 estimated scout minus keep value -0.022860; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 40/40 status 00 bag [218, 195, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 37111
+wild LAPRAS L6: flee or spend medicine; HP 30/40 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 37385
+wild LAPRAS L6: flee or spend medicine; HP 18/40 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 38712
+battle trainer wins=1 map=1000 | MAGMAR L8 HP 18/40 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[40, 18, 20, 17, 12, 21] status=00
+vs DUNSPARCE L9 bar 48/48 public types=[0, 0] BST=415
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 30 physical ability-adjusted acc=100 unavailable
+2: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95 unavailable
+3: TRANSFORM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100 unavailable
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: item2
+Tree: nodes=11 transitions=12288 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 5:n=12288,value=674,clear=0,ko=180
+Alternative: forced
+commit	6	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=39399 wins=1 status=t47,45: no permitted actions

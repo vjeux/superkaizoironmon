@@ -1,0 +1,137 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [26]
+battle lab wins=0 map=4003 | GIRAFARIG L5 HP 21/21 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[21, 9, 18, 20, 7, 12] status=00
+vs SHEDINJA L8 bar 48/48 public types=[6, 7] BST=236
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 30 special ability-adjusted acc=100
+3: REST power=0 acc=0 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=8724 transitions=26527 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=817,clear=342,ko=2215 2:n=2592,value=686,clear=301,ko=2222 4:n=1056,value=259,clear=91,ko=941
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10744
+level-up: ROAR power=0 acc=100 type=0 prio=-6
+1: AURORA BEAM power=65 acc=100 type=15 prio=0
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0
+3: REST power=0 acc=0 type=14 prio=0
+4: SILVER WIND power=60 acc=100 type=6 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 35734
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GIRAFARIG L7 WATER VEIL [26, 10, 23, 27, 8, 16] ["AURORA BEAM", "THUNDERSHOCK", "REST", "SILVER WIND"] strength=15552
+Checkpoint: crossing-v1 estimated scout minus keep value +0.062462; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 26/26 status 00 bag [26, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36744
+Forest: SOLROCK L8; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 440, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37506
+Forest: BUTTERFREE L5; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 385, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38473
+Forest: BUTTERFREE L5; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 385, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 39260
+Forest: BUTTERFREE L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 385, encounter 4. Compare potential to capture exposure without seeing stats.
+#8 frame 40363
+Forest: BUTTERFREE L8; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 8, public BST 385, encounter 5. Compare potential to capture exposure without seeing stats.
+#9 frame 41030
+Forest: EXPLOUD L8; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 480, encounter 6. Compare potential to capture exposure without seeing stats.
+#10 frame 41030
+wild capture: 4 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 41931
+wild capture: 3 throws in budget, HP 12/26; a failed throw gives the opponent a turn.
+item0: id=26 heal=50
+item1: id=13 heal=20
+Exposure: item0: If the observed 14 HP loss repeats: failed throw or failed escape -> 0 HP; heal 50 then take a hit -> 12 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 14 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 12 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0 item1
+Alternative: ball
+commit	11	item1	Survive another observed hit before risking a throw.
+#12 frame 42618
+wild capture: 3 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 43473
+wild capture: 2 throws in budget, HP 18/26; a failed throw gives the opponent a turn.
+item0: id=26 heal=50
+Exposure: item0: If the observed 14 HP loss repeats: failed throw or failed escape -> 4 HP; heal 50 then take a hit -> 12 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 55623
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | EXPLOUD L8 HP 39/39 DAMP effective [hp,atk,def,spe,spa,spd]=[39, 31, 9, 14, 20, 10] status=00
+vs UNOWN L9 bar 48/48 public types=[14, 14] BST=336
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: PAY DAY power=40 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1650 transitions=27702 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13631,clear=4759,ko=377 2:n=2064,value=13253,clear=1870,ko=194 3:n=5136,value=13666,clear=4759,ko=377
+Alternative: move1
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 56114
+battle trainer wins=1 map=1000 | EXPLOUD L8 HP 22/39 DAMP effective [hp,atk,def,spe,spa,spd]=[39, 31, 9, 14, 20, 10] status=00
+vs UNOWN L9 bar 45/48 public types=[14, 14] BST=336
+Exposure: since previous prompt HP 39 -> 22, opposing bar 48 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: PAY DAY power=40 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+4: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=1858 transitions=29716 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=10078,clear=3446,ko=1162 2:n=1536,value=9480,clear=1088,ko=448 3:n=4608,value=10331,clear=3527,ko=1081 5:n=1536,value=9023,clear=1026,ko=510
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 56454
+battle trainer wins=1 map=1000 | EXPLOUD L8 HP 22/39 DAMP effective [hp,atk,def,spe,spa,spd]=[39, 31, 9, 14, 20, 10] status=00
+vs UNOWN L9 bar 13/48 public types=[14, 14] BST=336
+Exposure: since previous prompt HP 22 -> 22, opposing bar 45 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: PAY DAY power=40 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+4: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=103 transitions=14466 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1536,value=7138,clear=853,ko=683 2:n=4608,value=7544,clear=2685,ko=1923 3:n=4608,value=7681,clear=2725,ko=1883 5:n=1536,value=6804,clear=819,ko=717
+Alternative: move2
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=56586 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,134 @@
+#1 frame 9913
+Bedroom PC withdrawn; bag IDs [16]
+battle lab wins=0 map=4003 | SWALOT L5 HP 18/18 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[18, 7, 17, 7, 14, 24] status=00
+vs LOUDRED L8 bar 48/48 public types=[0, 0] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80
+2: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: MORNING SUN power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move4
+Tree: nodes=8893 transitions=24441 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=3072,value=1125,clear=262,ko=2188 4:n=3072,value=1292,clear=313,ko=2171
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10804
+battle lab wins=0 map=4003 | SWALOT L5 HP 17/18 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[18, 7, 17, 7, 7, 24] status=00
+vs LOUDRED L8 bar 30/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 18 -> 17, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80
+2: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: MORNING SUN power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move4
+Tree: nodes=5509 transitions=20400 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=3072,value=312,clear=193,ko=2628 4:n=3072,value=319,clear=197,ko=2628
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11629
+level-up: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact
+1: KINESIS power=0 acc=80 type=14 prio=0
+2: SPORE power=0 acc=100 type=12 prio=0
+3: MORNING SUN power=0 acc=0 type=0 prio=0
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 28538
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild CHARIZARD L5: flee or spend medicine; HP 13/23 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 29509
+wild JOLTEON L5: flee or spend medicine; HP 13/23 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 30033
+wild JOLTEON L5: flee or spend medicine; HP 12/23 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 30548
+wild JOLTEON L5: flee or spend medicine; HP 7/23 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	7	item2	Treat urgent damage or status in battle before attempting another escape.
+#8 frame 41588
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SWALOT L8 SAND STREAM [23, 9, 25, 9, 20, 35] ["DRAGON CLAW", "SPORE", "MORNING SUN", "PSYCHO BOOST"] strength=15075
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 23/23 status 00 bag [16, 75]
+legal: keep scout
+Alternative: keep
+commit	8	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#9 frame 42603
+Forest: VENUSAUR L8; commit on capture, without checking its stats | map 1000 level 8 HP 23/23 status 00 bag [16, 75]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 525, encounter 1. Compare potential to capture exposure without seeing stats.
+#10 frame 42603
+wild capture: 4 throws in budget, HP 23/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 43690
+wild capture: 3 throws in budget, HP 22/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 44697
+wild capture: 2 throws in budget, HP 21/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 45752
+wild capture: 1 throws in budget, HP 15/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 47022
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 8 HP 14/23 status 00 bag [16, 75]
+legal: press center
+Alternative: press
+commit	14	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#15 frame 57269
+battle trainer wins=1 map=1000 | SWALOT L8 HP 9/23 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[23, 9, 25, 9, 20, 35] status=00
+vs LOMBRE L9 bar 48/48 public types=[11, 12] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=3 tied=4 slower=41. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: MORNING SUN power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move4
+Tree: nodes=2331 transitions=34594 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=6144,value=7790,clear=3960,ko=2184 4:n=6144,value=6855,clear=3665,ko=2477
+Alternative: move4
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 57839
+battle trainer wins=1 map=1000 | SWALOT L8 HP 3/23 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[23, 9, 25, 9, 20, 35] status=00
+vs LOMBRE L9 bar 24/48 public types=[11, 12] BST=340
+Exposure: since previous prompt HP 9 -> 3, opposing bar 48 -> 24. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=3 tied=4 slower=41. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 14 special ability-adjusted acc=100
+2: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: MORNING SUN power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move4
+Tree: nodes=9 transitions=12938 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=6144,value=-581,clear=185,ko=5959 4:n=6144,value=-171,clear=379,ko=5765
+Alternative: move1
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=57955 wins=1 status=t47,45: lead fainted

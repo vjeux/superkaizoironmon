@@ -1,0 +1,612 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [212]
+battle lab wins=0 map=4003 | MURKROW L5 HP 19/19 NATURAL CURE effective [hp,atk,def,spe,spa,spd]=[19, 20, 14, 9, 9, 10] status=00
+vs LOTAD L8 bar 48/48 public types=[11, 12] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=9 slower=32. Not observed enemy speed.
+1: HEAL BELL power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=2227 transitions=18188 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=4775,clear=458,ko=598 3:n=2592,value=5891,clear=1339,ko=1253 4:n=2592,value=6471,clear=1454,ko=1138
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10102
+battle lab wins=0 map=4003 | MURKROW L5 HP 13/19 NATURAL CURE effective [hp,atk,def,spe,spa,spd]=[19, 20, 14, 9, 9, 10] status=00
+vs LOTAD L8 bar 48/48 public types=[11, 12] BST=220
+Exposure: since previous prompt HP 19 -> 13, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=9 slower=32. Not observed enemy speed.
+1: HEAL BELL power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: MUD SHOT power=55 acc=95 type=4 prio=0 PP 14 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=830 transitions=18621 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=9144,clear=2337,ko=735 3:n=3072,value=10406,clear=2625,ko=447
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10437
+battle lab wins=0 map=4003 | MURKROW L5 HP 8/19 NATURAL CURE effective [hp,atk,def,spe,spa,spd]=[19, 20, 14, 9, 9, 10] status=00
+vs LOTAD L8 bar 24/48 public types=[11, 12] BST=220
+Exposure: since previous prompt HP 13 -> 8, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=9 slower=32. Not observed enemy speed.
+1: HEAL BELL power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: MUD SHOT power=55 acc=95 type=4 prio=0 PP 14 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=27 transitions=9462 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=11174,clear=2791,ko=281 3:n=3072,value=12244,clear=3027,ko=45
+Alternative: move2
+commit	3	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 25380
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild ABRA L5: flee or spend medicine; HP 17/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26587
+wild ABRA L5: flee or spend medicine; HP 17/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 36153
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MURKROW L7 NATURAL CURE [22, 27, 17, 12, 10, 12] ["HEAL BELL", "THUNDERPUNCH", "STOMP", "MUD SHOT"] strength=14112
+Checkpoint: crossing-v1 estimated scout minus keep value +0.003959; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 22/22 status 00 bag [212, 35, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 37072
+Forest: ELECTRODE L8; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [212, 35, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 480, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 37072
+wild capture: 4 throws in budget, HP 22/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 38283
+wild capture: 3 throws in budget, HP 21/22; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 1 HP loss repeats: failed throw or failed escape -> 20 HP; heal 20 then take a hit -> 21 HP; heal then two hits -> 20 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 51108
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | ELECTRODE L8 HP 34/34 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[34, 8, 23, 18, 16, 23] status=00
+vs CASCOON L9 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=845 transitions=26048 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=15134,clear=2064,ko=0 3:n=5136,value=15211,clear=5136,ko=0 4:n=5136,value=15125,clear=5136,ko=0
+Alternative: move4
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 51990
+battle trainer wins=1 map=1000 | ELECTRODE L9 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 9, 26, 20, 18, 25] status=00
+vs HYPNO L9 bar 48/48 public types=[14, 14] BST=483
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=20931 transitions=66432 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=12121,clear=1706,ko=233 3:n=5136,value=12642,clear=4445,ko=499 4:n=5136,value=12710,clear=4476,ko=492
+Alternative: move3
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 52404
+battle trainer wins=1 map=1000 | ELECTRODE L9 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 6, 17, 20, 18, 25] status=00
+vs HYPNO L9 bar 37/48 public types=[14, 14] BST=483
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 19 special ability-adjusted acc=100
+Exposure: own stages [-1, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=11666 transitions=55062 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=13343,clear=1883,ko=177 3:n=5136,value=13614,clear=4751,ko=368 4:n=5136,value=13709,clear=4786,ko=342
+Alternative: move3
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 52951
+battle trainer wins=1 map=1000 | ELECTRODE L9 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 6, 17, 20, 18, 25] status=00
+vs HYPNO L9 bar 48/48 public types=[14, 14] BST=483
+Exposure: since previous prompt HP 37 -> 37, opposing bar 37 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 18 special ability-adjusted acc=100
+Exposure: own stages [-1, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=20344 transitions=61752 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=13113,clear=1821,ko=166 3:n=5136,value=13526,clear=4681,ko=346 4:n=5136,value=13436,clear=4657,ko=368
+Alternative: move4
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 53294
+battle trainer wins=1 map=1000 | ELECTRODE L9 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 6, 17, 20, 18, 25] status=00
+vs HYPNO L9 bar 29/48 public types=[14, 14] BST=483
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 18 special ability-adjusted acc=100
+Exposure: own stages [-1, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1341 transitions=30168 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=14781,clear=2028,ko=36 3:n=5136,value=14988,clear=5087,ko=49 4:n=5136,value=14902,clear=5065,ko=71
+Alternative: move4
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 53785
+battle trainer wins=1 map=1000 | ELECTRODE L9 HP 28/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 6, 17, 20, 18, 16] status=00
+vs HYPNO L9 bar 15/48 public types=[14, 14] BST=483
+Exposure: since previous prompt HP 37 -> 28, opposing bar 29 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 7 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 18 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [-1, -1, 0, 0, -1] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=426 transitions=24923 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=13980,clear=2012,ko=52 3:n=5136,value=14293,clear=5063,ko=73 4:n=5136,value=14156,clear=5029,ko=107
+Alternative: move4
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 54715
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 31/40 status 00 bag [212, 35, 13, 78, 103]
+legal: press center
+Alternative: press
+commit	16	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#17 frame 62752
+battle trainer wins=2 map=1000 | ELECTRODE L10 HP 40/40 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[40, 9, 28, 22, 19, 28] status=00
+vs VILEPLUME L11 bar 48/48 public types=[12, 3] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move2 move3 move4
+Tree: nodes=5175 transitions=38678 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=13930,clear=4852,ko=284 3:n=5136,value=14016,clear=4874,ko=262 4:n=2064,value=13269,clear=1875,ko=189
+Alternative: move2
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 63178
+battle trainer wins=2 map=1000 | ELECTRODE L10 HP 40/40 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[40, 9, 28, 22, 19, 28] status=00
+vs VILEPLUME L11 bar 15/48 public types=[12, 3] BST=480
+Exposure: since previous prompt HP 40 -> 40, opposing bar 48 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move2 move3 move4
+Tree: nodes=253 transitions=17116 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=14995,clear=5093,ko=43 3:n=5136,value=15067,clear=5104,ko=32 4:n=2064,value=14447,clear=1991,ko=73
+Alternative: move2
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 64349
+battle trainer wins=2 map=1000 | ELECTRODE L12 HP 38/46 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[46, 10, 33, 25, 22, 33] status=00
+vs FLYGON L11 bar 48/48 public types=[4, 16] BST=520
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=23629 transitions=70615 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=11712,clear=4156,ko=602 3:n=2064,value=11108,clear=1562,ko=274 4:n=5136,value=11797,clear=4185,ko=578
+Alternative: move2
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 64685
+battle trainer wins=2 map=1000 | ELECTRODE L12 HP 38/46 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[46, 10, 33, 25, 22, 33] status=00
+vs FLYGON L11 bar 37/48 public types=[4, 16] BST=520
+Exposure: since previous prompt HP 38 -> 38, opposing bar 48 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 19 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=7353 transitions=51746 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=13603,clear=4852,ko=281 3:n=2064,value=13262,clear=1911,ko=149 4:n=5136,value=13819,clear=4910,ko=226
+Alternative: move2
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 65017
+battle trainer wins=2 map=1000 | ELECTRODE L12 HP 38/46 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[46, 10, 33, 25, 22, 33] status=00
+vs FLYGON L11 bar 28/48 public types=[4, 16] BST=520
+Exposure: since previous prompt HP 38 -> 38, opposing bar 37 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 18 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=3531 transitions=43965 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=13948,clear=4935,ko=201 3:n=2064,value=13697,clear=1959,ko=105 4:n=5136,value=14043,clear=4969,ko=167
+Alternative: move2
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 65260
+battle trainer wins=2 map=1000 | ELECTRODE L12 HP 32/46 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[46, 10, 33, 25, 22, 33] status=00
+vs FLYGON L11 bar 18/48 public types=[4, 16] BST=520
+Exposure: since previous prompt HP 38 -> 32, opposing bar 28 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 17 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=579 transitions=29717 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=13792,clear=4937,ko=199 3:n=2064,value=13618,clear=1968,ko=96 4:n=5136,value=14035,clear=5008,ko=128
+Alternative: move2
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 65790
+battle trainer wins=2 map=1000 | ELECTRODE L12 HP 32/46 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[46, 10, 33, 25, 22, 33] status=00
+vs FLYGON L11 bar 1/48 public types=[4, 16] BST=520
+Exposure: since previous prompt HP 32 -> 32, opposing bar 18 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=16 transitions=13068 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=14559,clear=5121,ko=15 3:n=2064,value=14569,clear=2059,ko=5 4:n=5136,value=14623,clear=5136,ko=0
+Alternative: move2
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 66738
+battle trainer wins=2 map=1000 | ELECTRODE L14 HP 38/52 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[52, 11, 38, 29, 25, 37] status=00
+vs GYARADOS L11 bar 48/48 public types=[11, 2] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 15 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=17001 transitions=63673 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=12600,clear=4580,ko=433 3:n=5136,value=12260,clear=4457,ko=488 4:n=2064,value=12253,clear=1788,ko=201
+Alternative: move3
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 66990
+battle trainer wins=2 map=1000 | ELECTRODE L14 HP 31/52 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[52, 11, 38, 29, 25, 37] status=00
+vs GYARADOS L11 bar 48/48 public types=[11, 2] BST=540
+Exposure: since previous prompt HP 38 -> 31, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 14 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 15 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=16247 transitions=60946 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=11324,clear=4278,ko=791 3:n=2064,value=10573,clear=1613,ko=411 4:n=5136,value=10891,clear=4124,ko=910
+Alternative: move4
+commit	25	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 67236
+battle trainer wins=2 map=1000 | ELECTRODE L14 HP 24/52 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[52, 11, 38, 29, 25, 37] status=00
+vs GYARADOS L11 bar 48/48 public types=[11, 2] BST=540
+Exposure: since previous prompt HP 31 -> 24, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 13 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 15 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=13847 transitions=56424 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=8936,clear=3505,ko=1600 3:n=2064,value=7956,clear=1269,ko=777 4:n=5136,value=8242,clear=3263,ko=1828
+Alternative: move4
+commit	26	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 67663
+battle trainer wins=2 map=1000 | ELECTRODE L14 HP 17/52 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[52, 11, 38, 29, 25, 37] status=00
+vs GYARADOS L11 bar 30/48 public types=[11, 2] BST=540
+Exposure: since previous prompt HP 24 -> 17, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 12 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 15 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=3768 transitions=38710 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=9206,clear=3638,ko=1498 3:n=2064,value=8154,clear=1314,ko=750 4:n=5136,value=8442,clear=3376,ko=1759
+Alternative: move4
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 67919
+battle trainer wins=2 map=1000 | ELECTRODE L14 HP 5/52 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[52, 11, 38, 29, 25, 37] status=00
+vs GYARADOS L11 bar 30/48 public types=[11, 2] BST=540
+Exposure: since previous prompt HP 17 -> 5, opposing bar 30 -> 30. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 11 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 15 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4 item2
+Tree: nodes=7117 transitions=37229 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 3:n=2064,value=49,clear=148,ko=1897 4:n=5136,value=513,clear=527,ko=4544 5:n=5136,value=3218,clear=1506,ko=3510
+Alternative: move4
+commit	28	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 68605
+battle trainer wins=2 map=1000 | ELECTRODE L14 HP 18/52 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[52, 11, 38, 29, 25, 37] status=00
+vs GYARADOS L11 bar 30/48 public types=[11, 2] BST=540
+Exposure: since previous prompt HP 5 -> 18, opposing bar 30 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 11 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=5583 transitions=39920 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=2047,clear=1299,ko=4822 4:n=6144,value=2341,clear=1427,ko=4697
+Alternative: move3
+commit	29	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 69086
+battle trainer wins=2 map=1000 | ELECTRODE L14 HP 11/52 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[52, 11, 38, 29, 25, 37] status=00
+vs GYARADOS L11 bar 9/48 public types=[11, 2] BST=540
+Exposure: since previous prompt HP 18 -> 11, opposing bar 30 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 11 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 14 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=13 transitions=15020 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=8019,clear=3882,ko=2262 4:n=6144,value=13461,clear=6144,ko=0
+Alternative: move3
+commit	30	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 69592
+battle trainer wins=2 map=1000 | ELECTRODE L14 HP 9/52 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[52, 11, 38, 29, 25, 37] status=00
+vs GYARADOS L11 bar 3/48 public types=[11, 2] BST=540
+Exposure: since previous prompt HP 11 -> 9, opposing bar 9 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 11 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 13 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=3 transitions=12497 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=12346,clear=5709,ko=435 4:n=6144,value=13369,clear=6144,ko=0
+Alternative: move3
+commit	31	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 70154
+level-up: SLEEP TALK power=0 acc=0 type=0 prio=0
+1: HAIL power=0 acc=0 type=15 prio=0
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact
+4: WATER PULSE power=60 acc=100 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	32	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#33 frame 70486
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 12/55 status 00 bag [212, 35, 78, 103]
+legal: press center
+Alternative: press
+commit	33	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#34 frame 80121
+battle trainer wins=3 map=1000 | ELECTRODE L15 HP 55/55 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[55, 12, 40, 31, 27, 39] status=00
+vs STEELIX L11 bar 48/48 public types=[8, 4] BST=510
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=1 slower=9. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=748 transitions=26524 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=2064,value=14742,clear=2057,ko=7 3:n=5136,value=14842,clear=5123,ko=13 4:n=5136,value=15077,clear=5136,ko=0
+Alternative: move3
+commit	34	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 80561
+battle trainer wins=3 map=1000 | ELECTRODE L15 HP 55/55 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[55, 12, 40, 31, 27, 39] status=00
+vs STEELIX L11 bar 28/48 public types=[8, 4] BST=510
+Exposure: since previous prompt HP 55 -> 55, opposing bar 48 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=1 slower=9. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 19 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=347 transitions=25676 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=2064,value=14845,clear=2060,ko=4 3:n=5136,value=15042,clear=5134,ko=2 4:n=5136,value=15023,clear=5136,ko=0
+Alternative: move4
+commit	35	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 81239
+battle trainer wins=3 map=1000 | ELECTRODE L15 HP 41/55 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[55, 12, 40, 31, 27, 39] status=00
+vs STEELIX L11 bar 19/48 public types=[8, 4] BST=510
+Exposure: since previous prompt HP 55 -> 41, opposing bar 28 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=1 slower=9. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 19 special ability-adjusted acc=100
+item2: bag id=19 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2
+Tree: nodes=204 transitions=21444 predictor=pressure reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 2:n=1536,value=14300,clear=1536,ko=0 3:n=1536,value=14159,clear=1534,ko=2 4:n=4608,value=14723,clear=4608,ko=0 5:n=4608,value=14410,clear=4607,ko=1
+Alternative: item2
+commit	36	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 82187
+battle trainer wins=3 map=1000 | ELECTRODE L16 HP 44/58 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[58, 12, 42, 32, 28, 41] status=00
+vs REGICE L12 bar 48/48 public types=[15, 15] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 18 special ability-adjusted acc=100
+item2: bag id=19 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4 item2
+Tree: nodes=11365 transitions=50393 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 2:n=4608,value=13500,clear=4475,ko=133 3:n=1536,value=13426,clear=1484,ko=52 4:n=4608,value=13657,clear=4502,ko=106 5:n=1536,value=12831,clear=1433,ko=103
+Alternative: move2
+commit	37	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 82549
+battle trainer wins=3 map=1000 | ELECTRODE L16 HP 44/58 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[58, 12, 42, 32, 28, 41] status=00
+vs REGICE L12 bar 36/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 44 -> 44, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 17 special ability-adjusted acc=100 Torment unavailable
+item2: bag id=19 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 item2
+Tree: nodes=9637 transitions=48854 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 2:n=5136,value=13833,clear=5019,ko=101 3:n=5136,value=13864,clear=5029,ko=91 5:n=2064,value=13166,clear=1957,ko=92
+Alternative: move2
+commit	38	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 82979
+battle trainer wins=3 map=1000 | ELECTRODE L16 HP 29/58 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[58, 12, 42, 32, 28, 41] status=00
+vs REGICE L12 bar 23/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 44 -> 29, opposing bar 36 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90 Torment unavailable
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 17 special ability-adjusted acc=100
+item2: bag id=19 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move4 item2
+Tree: nodes=696 transitions=34710 predictor=pressure reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 2:n=2064,value=13766,clear=2031,ko=33 4:n=5136,value=13925,clear=5061,ko=75 5:n=5136,value=14024,clear=5110,ko=26
+Alternative: move4
+commit	39	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 83700
+battle trainer wins=3 map=1000 | ELECTRODE L16 HP 58/58 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[58, 12, 42, 32, 28, 41] status=00
+vs REGICE L12 bar 47/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 29 -> 58, opposing bar 23 -> 47. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90 Torment unavailable
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 17 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move4
+Tree: nodes=4087 transitions=48408 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=13637,clear=5903,ko=241 4:n=6144,value=13884,clear=5995,ko=149
+Alternative: move2
+commit	40	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 84064
+battle trainer wins=3 map=1000 | ELECTRODE L16 HP 44/58 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[58, 12, 42, 32, 28, 41] status=00
+vs REGICE L12 bar 34/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 58 -> 44, opposing bar 47 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100 Torment unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3
+Tree: nodes=1782 transitions=36809 predictor=pressure reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=12875,clear=5706,ko=438 3:n=6144,value=12868,clear=5721,ko=423
+Alternative: move3
+commit	41	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 84505
+battle trainer wins=3 map=1000 | ELECTRODE L16 HP 29/58 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[58, 12, 42, 32, 28, 41] status=20
+vs REGICE L12 bar 34/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 44 -> 29, opposing bar 34 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 14 special ability-adjusted acc=90 Torment unavailable
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4
+Tree: nodes=3951 transitions=43867 predictor=pressure reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 3:n=6144,value=5374,clear=2685,ko=3353 4:n=6144,value=5463,clear=2720,ko=3318
+Alternative: move3
+commit	42	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 85079
+battle trainer wins=3 map=1000 | ELECTRODE L16 HP 16/58 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[58, 12, 42, 32, 28, 41] status=00
+vs REGICE L12 bar 23/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 29 -> 16, opposing bar 34 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 14 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 15 special ability-adjusted acc=100 Torment unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3
+Tree: nodes=446 transitions=24398 predictor=pressure reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=11475,clear=5337,ko=807 3:n=6144,value=12026,clear=5578,ko=566
+Alternative: move2
+commit	43	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 85780
+battle trainer wins=3 map=1000 | ELECTRODE L16 HP 16/58 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[58, 12, 42, 32, 28, 41] status=00
+vs REGICE L12 bar 23/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 16 -> 16, opposing bar 23 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 14 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 7 special ability-adjusted acc=90 Torment unavailable
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move4
+Tree: nodes=338 transitions=25304 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=11079,clear=5165,ko=979 4:n=6144,value=10890,clear=5096,ko=1048
+Alternative: move4
+commit	44	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 86228
+battle trainer wins=3 map=1000 | ELECTRODE L16 HP 16/58 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[58, 12, 42, 32, 28, 41] status=00
+vs REGICE L12 bar 19/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 16 -> 16, opposing bar 23 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 13 special ability-adjusted acc=90 Torment unavailable
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 7 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4
+Tree: nodes=104 transitions=23307 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 3:n=6144,value=12370,clear=5724,ko=420 4:n=6144,value=12689,clear=5863,ko=281
+Alternative: move3
+commit	45	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#46 frame 86691
+battle trainer wins=3 map=1000 | ELECTRODE L16 HP 16/58 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[58, 12, 42, 32, 28, 41] status=00
+vs REGICE L12 bar 32/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 16 -> 16, opposing bar 19 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 13 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 7 special ability-adjusted acc=90
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 14 special ability-adjusted acc=100 Torment unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3
+Tree: nodes=745 transitions=30882 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=3060,clear=1773,ko=4371 3:n=6144,value=5884,clear=2999,ko=3145
+Alternative: move2
+commit	46	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 87322
+battle trainer wins=3 map=1000 | ELECTRODE L16 HP 16/58 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[58, 12, 42, 32, 28, 41] status=00
+vs REGICE L12 bar 32/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 16 -> 16, opposing bar 32 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 13 special ability-adjusted acc=90
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 6 special ability-adjusted acc=90 Torment unavailable
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 14 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move4
+Tree: nodes=488 transitions=31845 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=3613,clear=2010,ko=4134 4:n=6144,value=6332,clear=3182,ko=2962
+Alternative: move2
+commit	47	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=87560 wins=3 status=done: lead fainted

@@ -1,0 +1,292 @@
+#1 frame 10068
+Bedroom PC withdrawn; bag IDs [86]
+battle lab wins=0 map=4003 | GRUMPIG L5 HP 18/18 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[18, 6, 21, 17, 17, 10] status=00
+vs HARIYAMA L8 bar 48/48 public types=[1, 1] BST=474
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=3 slower=23. Not observed enemy speed.
+1: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=780 transitions=12241 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=3591,clear=1057,ko=2015 4:n=3072,value=8825,clear=2249,ko=823
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11019
+level-up: WHIRLPOOL power=15 acc=70 type=11 prio=0
+1: AROMATHERAPY power=0 acc=0 type=12 prio=0
+2: BELLY DRUM power=0 acc=0 type=0 prio=0
+3: BLAST BURN power=150 acc=90 type=10 prio=0
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36657
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GRUMPIG L8 CUTE CHARM [23, 8, 30, 24, 25, 13] ["WHIRLPOOL", "BELLY DRUM", "BLAST BURN", "PSYCHO BOOST"] strength=35256
+Checkpoint: crossing-v1 estimated scout minus keep value -0.019585; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 23/23 status 00 bag [86, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39317
+battle trainer wins=1 map=1000 | GRUMPIG L8 HP 23/23 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[23, 8, 30, 24, 25, 13] status=00
+vs MANTINE L9 bar 48/48 public types=[11, 2] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=4746 transitions=37737 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8950,clear=3513,ko=1566 3:n=2064,value=8904,clear=1398,ko=663 4:n=5136,value=11543,clear=4340,ko=752
+Alternative: move1
+commit	4	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 39765
+battle trainer wins=1 map=1000 | GRUMPIG L8 HP 12/23 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[23, 8, 30, 24, 12, 13] status=00
+vs MANTINE L9 bar 19/48 public types=[11, 2] BST=465
+Exposure: since previous prompt HP 23 -> 12, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 4 special ability-adjusted acc=90
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item1
+Tree: nodes=64 transitions=14289 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=-926,clear=8,ko=1528 3:n=1536,value=-832,clear=18,ko=1518 4:n=4608,value=5151,clear=1944,ko=2664 5:n=4608,value=863,clear=632,ko=3976
+Alternative: item1
+commit	5	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40190
+battle trainer wins=1 map=1000 | GRUMPIG L8 HP 9/23 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[23, 8, 30, 24, 8, 13] status=00
+vs MANTINE L9 bar 3/48 public types=[11, 2] BST=465
+Exposure: since previous prompt HP 12 -> 9, opposing bar 19 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 3 special ability-adjusted acc=90
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item1
+Tree: nodes=34 transitions=13126 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=-605,clear=42,ko=1494 3:n=4608,value=8028,clear=3003,ko=1605 4:n=4608,value=11792,clear=4136,ko=472 5:n=1536,value=5066,clear=678,ko=858
+Alternative: move3
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 41071
+level-up: POISONPOWDER power=0 acc=75 type=3 prio=0
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0
+2: BELLY DRUM power=0 acc=0 type=0 prio=0
+3: BLAST BURN power=150 acc=90 type=10 prio=0
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	7	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#8 frame 41414
+battle trainer wins=1 map=1000 | GRUMPIG L10 HP 13/27 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[27, 8, 37, 29, 7, 16] status=00
+vs CORSOLA L9 bar 48/48 public types=[11, 5] BST=380
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 2 special ability-adjusted acc=90
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, -6, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=17031 transitions=56218 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=600,clear=344,ko=3910 3:n=2064,value=590,clear=136,ko=1565 4:n=5136,value=679,clear=363,ko=3859
+Alternative: move1
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41970
+battle trainer wins=1 map=1000 | GRUMPIG L10 HP 4/27 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[27, 8, 37, 29, 7, 16] status=00
+vs CORSOLA L9 bar 7/48 public types=[11, 5] BST=380
+Exposure: since previous prompt HP 13 -> 4, opposing bar 48 -> 7. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 1 special ability-adjusted acc=90
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, -6, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4 item1
+Tree: nodes=515 transitions=18369 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=-769,clear=26,ko=1510 3:n=1536,value=-878,clear=14,ko=1522 4:n=4608,value=11197,clear=4129,ko=479 5:n=4608,value=11978,clear=4205,ko=392
+Alternative: move4
+commit	9	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 42602
+battle trainer wins=1 map=1000 | GRUMPIG L10 HP 24/27 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[27, 8, 37, 29, 7, 16] status=00
+vs CORSOLA L9 bar 7/48 public types=[11, 5] BST=380
+Exposure: since previous prompt HP 4 -> 24, opposing bar 7 -> 7. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 1 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -6, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=2021 transitions=26867 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12758,clear=4745,ko=362 3:n=2064,value=11243,clear=1731,ko=317 4:n=5136,value=13145,clear=4716,ko=386
+Alternative: move1
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 43503
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 25/28 status 00 bag [86, 41, 200]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 51477
+battle trainer wins=2 map=1000 | GRUMPIG L11 HP 28/28 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[28, 9, 40, 31, 32, 17] status=00
+vs MILTANK L11 bar 48/48 public types=[0, 0] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=3666 transitions=33827 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10683,clear=1646,ko=417 3:n=5136,value=10960,clear=4122,ko=1013 4:n=5136,value=12387,clear=4656,ko=475
+Alternative: move3
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 52740
+battle trainer wins=2 map=1000 | GRUMPIG L13 HP 32/32 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[32, 10, 46, 36, 18, 19] status=00
+vs SPINDA L11 bar 48/48 public types=[0, 0] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=4138 transitions=36571 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12912,clear=1952,ko=111 3:n=5136,value=13379,clear=4953,ko=180 4:n=5136,value=13341,clear=4978,ko=154
+Alternative: move4
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 53880
+battle trainer wins=2 map=1000 | GRUMPIG L14 HP 26/33 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[33, 10, 49, 26, 20, 20] status=00
+vs CLEFABLE L11 bar 48/48 public types=[0, 0] BST=473
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, -1, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=7732 transitions=45780 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10419,clear=1660,ko=369 3:n=5136,value=11197,clear=4386,ko=720 4:n=5136,value=10864,clear=4303,ko=699
+Alternative: move4
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54673
+battle trainer wins=2 map=1000 | GRUMPIG L14 HP 20/33 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[33, 10, 49, 15, 20, 20] status=00
+vs CLEFABLE L11 bar 23/48 public types=[0, 0] BST=473
+Exposure: since previous prompt HP 26 -> 20, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -3, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=322 transitions=17355 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11217,clear=1783,ko=281 3:n=5136,value=12571,clear=4916,ko=220 4:n=5136,value=12533,clear=4837,ko=299
+Alternative: move4
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55655
+battle trainer wins=2 map=1000 | GRUMPIG L14 HP 14/33 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[33, 10, 49, 11, 20, 20] status=00
+vs CLEFABLE L11 bar 1/48 public types=[0, 0] BST=473
+Exposure: since previous prompt HP 20 -> 14, opposing bar 23 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=1 slower=43. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -5, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=96 transitions=14684 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11286,clear=4361,ko=775 3:n=2064,value=11022,clear=1805,ko=259 4:n=5136,value=11361,clear=4494,ko=642
+Alternative: move1
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 56383
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 14/33 status 00 bag [86, 41, 200]
+legal: press center
+Alternative: press
+commit	17	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#18 frame 65892
+battle trainer wins=3 map=1000 | GRUMPIG L14 HP 33/33 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[33, 10, 49, 39, 40, 20] status=00
+vs SEAKING L11 bar 48/48 public types=[11, 11] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=1248 transitions=25866 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13669,clear=5049,ko=87 3:n=2064,value=12694,clear=1918,ko=146 4:n=5136,value=14410,clear=5119,ko=17
+Alternative: move1
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 66815
+battle trainer wins=3 map=1000 | GRUMPIG L15 HP 35/35 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[35, 10, 53, 41, 21, 21] status=00
+vs SEADRA L12 bar 48/48 public types=[11, 11] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=9339 transitions=45599 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10188,clear=1597,ko=370 3:n=5136,value=10272,clear=4034,ko=942 4:n=5136,value=11560,clear=4340,ko=499
+Alternative: move3
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 67257
+battle trainer wins=3 map=1000 | GRUMPIG L15 HP 35/35 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[35, 10, 53, 41, 14, 21] status=00
+vs SEADRA L12 bar 15/48 public types=[11, 11] BST=440
+Exposure: since previous prompt HP 35 -> 35, opposing bar 48 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=914 transitions=25351 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13662,clear=5047,ko=89 3:n=2064,value=12880,clear=1941,ko=123 4:n=5136,value=14488,clear=5119,ko=17
+Alternative: move1
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 67836
+battle trainer wins=3 map=1000 | GRUMPIG L15 HP 29/35 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[35, 10, 53, 41, 10, 21] status=08
+vs SEADRA L12 bar 4/48 public types=[11, 11] BST=440
+Exposure: since previous prompt HP 35 -> 29, opposing bar 15 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -6, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=197 transitions=18820 predictor=pressure reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13490,clear=2044,ko=20 3:n=5136,value=13558,clear=5077,ko=59 4:n=5136,value=14176,clear=5131,ko=5
+Alternative: move3
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 68303
+level-up: EMBER power=40 acc=100 type=10 prio=0
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0
+2: BELLY DRUM power=0 acc=0 type=0 prio=0
+3: BLAST BURN power=150 acc=90 type=10 prio=0
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	22	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#23 frame 69051
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 31/37 status 08 bag [86, 192, 41, 200]
+legal: press center
+Alternative: press
+commit	23	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+ended: frames=73081 wins=4 status=v26,26: lead fainted in field or wild encounter
