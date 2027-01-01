@@ -83,15 +83,20 @@ fn reply(
     player.hp = player.hp.saturating_sub(d);
     d
 }
-fn travel(t: &Tables, mut p: Lead, key: u64, harsh: bool, linked: bool) -> Option<Lead> {
-    let mut g = Dice(key ^ 0xd1709);
+pub(in crate::school) mod recovery;
+fn area<'a>(t: &'a Tables, g: &mut Dice) -> Vec<&'a Species> {
     let mut area = Vec::with_capacity(5);
     while area.len() < 5 {
-        let s = species(t, &mut g);
+        let s = species(t, g);
         if !area.iter().any(|&u: &&Species| u.id == s.id) {
             area.push(s);
         }
     }
+    area
+}
+fn travel(t: &Tables, mut p: Lead, key: u64, harsh: bool, linked: bool) -> Option<Lead> {
+    let mut g = Dice(key ^ 0xd1709);
+    let area = area(t, &mut g);
     let mut gap = 0;
     let mut buff = 0;
     for step in 0..160 {

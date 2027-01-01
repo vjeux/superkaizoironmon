@@ -159,7 +159,7 @@ fn fit(rows: &[Row], i: usize) -> X {
     assert!(b.iter().all(|v| v.is_finite()));
     b
 }
-mod crossing;
+pub(in crate::school) mod crossing;
 type Sample = fn(&Tables, u64, usize, bool) -> Row;
 fn collect(t: &Tables, n: u64, budget: usize, start: u64, shift: bool, row: Sample) -> Vec<Row> {
     let workers = thread::available_parallelism()
