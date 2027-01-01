@@ -281,6 +281,9 @@ pub(super) fn run(
     workers: usize,
     alert: &str,
 ) -> Result<()> {
+    if first == 262147 && part == 1 {
+        return Err("lost trial partition: never replay or replace its assignments".into());
+    }
     let input = fs::read_to_string(manifest)?;
     if hash(manifest)? != digest
         || input != fs::read_to_string(manifest)?
@@ -380,6 +383,32 @@ pub(super) fn collect(
     dest: &str,
     history: Option<&Path>,
 ) -> Result<()> {
+    collect_inner(manifest, digest, first, parts, dest, history, false)
+}
+// Deliberately separate from collect: no generic skip option. The failure
+// covers one known partition on exactly one precommitted wave. Never read
+// or play those draws again, and never manufacture checks or a final state.
+const INTERRUPTION: &str = "aa08e7b98fa03d5f305a0d80acb967c214106588095fa44a5181275345c8d330";
+pub(super) fn archive_interrupted_trial(manifest: &str, dest: &str, history: &Path) -> Result<()> {
+    if Path::new("wave-262147-1.ordered").try_exists()?
+        || Path::new("wave-262147-1.receipts").try_exists()?
+    {
+        return Err("partition evidence exists; reconcile it instead".into());
+    }
+    collect_inner(manifest, INTERRUPTION, 262147, 3, dest, Some(history), true)
+}
+fn collect_inner(
+    manifest: &str,
+    digest: &str,
+    first: usize,
+    parts: usize,
+    dest: &str,
+    history: Option<&Path>,
+    interrupted: bool,
+) -> Result<()> {
+    if interrupted && (first != 262147 || digest != INTERRUPTION || parts != 3) {
+        return Err("unrecognized interruption".into());
+    }
     if first >= 212995 && history.is_none() {
         return Err("collect requires the public waves directory for the strategy review".into());
     }
@@ -394,6 +423,13 @@ pub(super) fn collect(
     let mut jobs = Vec::new();
     for part in 0..parts {
         let group = parse(&contents, first, part, parts)?;
+        if interrupted && part == 1 {
+            if group.len() != 4096 {
+                return Err("wrong assignment count".into());
+            }
+            jobs.extend(group.into_iter().map(|j| (j, String::new())));
+            continue;
+        }
         let receipts = fs::read_to_string(format!("wave-{first}-{part}.ordered"))?;
         if receipts.lines().count() != group.len() {
             return Err("incomplete receipt count".into());
@@ -426,6 +462,18 @@ pub(super) fn collect(
             return Err("missing game number".into());
         }
         let d = PathBuf::from(format!("coached{n:02}"));
+        if interrupted && i % 3 == 1 {
+            if !receipt.is_empty() || d.try_exists()? || d.with_extension("tsv").try_exists()? {
+                return Err("preserve existing evidence, cannot mark missing".into());
+            }
+            let identity = j
+                .row
+                .trim_end()
+                .strip_prefix("1\t")
+                .ok_or("bad lost identity")?;
+            writeln!(index, "{n}\t{identity}\t\t\t\tunavailable\tworker-loss\t-")?;
+            continue;
+        }
         let end = fs::read_to_string(d.join("000001.result"))?;
         let row = j.row.trim_end();
         if fs::read_to_string(d.with_extension("tsv"))? != j.row
@@ -544,8 +592,13 @@ pub(super) fn collect(
         decisions += choices;
     }
     write_new(&stage.join("index.tsv"), &index)?;
+    let gap = if interrupted {
+        "\n\n**Incomplete:** 8,192 preserved outcomes; 4,096 unavailable on partition 1 of 3. Rows marked `unavailable` have no outcome, replay or journal. Neither a loss nor a retry. [Incident and analysis rule](../../FOREST-INTERRUPTION.md)."
+    } else {
+        ""
+    };
     let summary = format!(
-        "# Blind wave {first}\n\n{} draws in precommitted order. Manifest SHA-256 `{digest}`. {decisions} reviewed decisions, {manual} flagged runs. Every included tape or prefix was replayed independently from power-on by both cores; the last column is their matching terminal fingerprint. A hold is **not** a death or a replacement draw. Its tape is an immutable prefix for investigation. Pending holds: {held:?}.\n\nBoulder Badge observed (game, trainer wins at stop): {badges:?}.\n\n[Ordered index](index.tsv). Files are grouped by hundreds: game N has a controller `.route`, a public decision `.txt`, and a per-commit `.tsv` review in its zero-padded hundred directory. For example, [{first}]({:05}/{first}.txt). The older individual ledger ends at game 258. No ROMs or saves are included.\n",
+        "# Blind wave {first}\n\n{} draws in precommitted order. Manifest SHA-256 `{digest}`.{gap} {decisions} reviewed decisions, {manual} flagged runs. Every included tape or prefix was replayed independently from power-on by both cores; the last column is their matching terminal fingerprint. A hold is **not** a death or a replacement draw. Its tape is an immutable prefix for investigation. Pending holds: {held:?}.\n\nBoulder Badge observed (game, trainer wins at stop): {badges:?}.\n\n[Ordered index](index.tsv). Files are grouped by hundreds: each preserved game N has a controller `.route`, a public decision `.txt`, and a per-commit `.tsv` review in its zero-padded hundred directory. For example, [{first}]({:05}/{first}.txt). The older individual ledger ends at game 258. No ROMs or saves are included.\n",
         jobs.len(),
         first / 100 * 100
     );

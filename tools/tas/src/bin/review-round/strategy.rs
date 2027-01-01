@@ -31,6 +31,7 @@ struct Counts {
     // [starters kept, elective scouts, compulsory scouts, other] × [started, two wins in Forest, Brock]
     paths: [[usize; 3]; 4],
     trial: [[usize; 8]; 2],
+    missing: [usize; 2],
 }
 fn path(log: &str) -> usize {
     // Classify the original decision, NOT the success of the catch. If a
@@ -104,6 +105,9 @@ impl Counts {
             *a += b;
         }
         self.held += s.held;
+        for (a, b) in self.missing.iter_mut().zip(s.missing) {
+            *a += b;
+        }
         for (arm, other) in self.trial.iter_mut().zip(s.trial) {
             for (a, b) in arm.iter_mut().zip(other) {
                 *a += b;
@@ -165,6 +169,23 @@ fn load(dir: &Path, first: usize) -> Result<Counts> {
             return Err("invalid row length".into());
         };
         let n = id.parse::<usize>()?;
+        if state == "unavailable" {
+            if n != first + i
+                || first != forest_trial::START
+                || i >= N
+                || i % 3 != 1
+                || !frames.is_empty()
+                || !wins.is_empty()
+                || !values[5].is_empty()
+                || values[7] != "worker-loss"
+                || fp != "-"
+                || winners.contains_key(&n)
+            {
+                return Err("unrecognized missing observation".into());
+            }
+            c.missing[usize::from(Arm::assigned(n) == Arm::Scout)] += 1;
+            continue;
+        }
         let w = wins.parse::<usize>()?;
         if n != first + i || fp.len() != 64 || i >= N {
             return Err("wave gap, overlap or missing replay".into());
@@ -187,7 +208,8 @@ fn load(dir: &Path, first: usize) -> Result<Counts> {
         c.game(w, state, &log, badge.is_some())?;
     }
     if !winners.is_empty()
-        || c.gates[0] != N
+        || c.gates[0] + c.missing.iter().sum::<usize>() != N
+        || !(c.missing == [0; 2] || first == forest_trial::START && c.missing == [2048; 2])
         || c.paths.iter().map(|p| p[0]).sum::<usize>() != c.gates[1]
     {
         return Err("incomplete wave review".into());
@@ -198,8 +220,41 @@ fn rate(x: usize, n: usize) -> f64 {
     x as f64 / n as f64
 }
 fn report(first: usize, a: Counts, b: Counts, current: Counts) -> Result<String> {
-    if a.gates[0] != K * N || b.gates[0] != K * N {
-        return Err("two complete windows required".into());
+    let assigned = |x: &Counts| x.gates[0] + x.missing.iter().sum::<usize>();
+    if assigned(&a) != K * N || assigned(&b) != K * N {
+        return Err("two complete assignment windows required".into());
+    }
+    if a.missing != [0; 2] || b.missing != [0; 2] {
+        let mut out = String::from("# Strategy review: incomplete observation window\n\n");
+        writeln!(
+            out,
+            "[Worker loss](../../FOREST-INTERRUPTION.md) prevents a valid full-window comparison. Earlier: {} observed of {} assigned. Recent: {} observed of {} assigned. Counts below exclude unavailable outcomes. No per-draw improvement or regression inferred.\n",
+            a.gates[0],
+            K * N,
+            b.gates[0],
+            K * N
+        )?;
+        writeln!(
+            out,
+            "|Observed checkpoint|Earlier|Recent|Latest wave|\n|---|---:|---:|---:|"
+        )?;
+        for (i, name) in LABELS.iter().enumerate() {
+            writeln!(
+                out,
+                "|{name}|{}|{}|{}|",
+                a.gates[i], b.gates[i], current.gates[i]
+            )?;
+        }
+        writeln!(
+            out,
+            "\nLatest wave: {} holds, {} no-starter records, {} unavailable. Confirmed faints before the first win, after one and after two: {:?}.\n\n**Review priority:** retain verified evidence as individual games finish. Complete the preassigned draws without replacements. Evaluate the keep/scout hypothesis in a fresh independent trial before any adoption.",
+            current.held,
+            current.banned,
+            current.missing.iter().sum::<usize>(),
+            current.stopped
+        )?;
+        trial::append(&mut out, b.trial, b.missing, first + N - 1)?;
+        return Ok(out);
     }
     let mut out = String::from("# Strategy review: progress per independent draw\n\n");
     writeln!(
@@ -311,7 +366,7 @@ fn report(first: usize, a: Counts, b: Counts, current: Counts) -> Result<String>
         out,
         "Next experiment: **{focus}**: {test}. Screen on matched synthetic scenarios, then freeze one challenger and a control. Assign independent games before play. Measure the first two Forest wins per draw for fast feedback, Boulder per draw as the primary early milestone, and Route 25 per draw as a downstream check. Do not ship on a simulated gain, a record, or an underpowered tie. Preserve every draw and every hold."
     )?;
-    trial::append(&mut out, b.trial, first + N - 1)?;
+    trial::append(&mut out, b.trial, b.missing, first + N - 1)?;
     Ok(out)
 }
 /// Use the newly verified stage for the final wave before atomic publication.

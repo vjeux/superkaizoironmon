@@ -59,13 +59,39 @@ pub(super) fn record(
     }
     Ok(())
 }
-pub(super) fn append(out: &mut String, t: [[usize; 8]; 2], last: usize) -> Result<()> {
+pub(super) fn append(
+    out: &mut String,
+    t: [[usize; 8]; 2],
+    missing: [usize; 2],
+    last: usize,
+) -> Result<()> {
     if !(forest_trial::START..forest_trial::END).contains(&last) {
         return Ok(());
     }
     let expected = (last + 1 - forest_trial::START) / 2;
-    if t.iter().any(|r| r[0] != expected) {
+    if t.iter().zip(missing).any(|(r, m)| r[0] + m != expected)
+        || !matches!(missing, [0, 0] | [2048, 2048])
+    {
         return Err("missing assigned trial games".into());
+    }
+    if missing != [0; 2] {
+        let d = t[1][3] as i64 - t[0][3] as i64;
+        writeln!(
+            out,
+            "\n## Incomplete Forest trial: {}–{}\n\n**No promotion.** {expected} assigned per arm; 2,048 per arm unavailable. Observed totals only, no replacement draws. The assigned difference in Boulder counts (scout minus control) could be anywhere from {} to {}. See [loss record](../../FOREST-INTERRUPTION.md).\n",
+            forest_trial::START,
+            last,
+            d - 2048,
+            d + 2048
+        )?;
+        for (name, r) in ["Control", "Scout more"].into_iter().zip(t) {
+            writeln!(
+                out,
+                "- {name}: {} observed, {} through two trainers, {} Boulder, {} Route 25, {} holds. Among {} observed marginal cases, {} through two trainers, {} Boulder.",
+                r[0], r[2], r[3], r[4], r[5], r[1], r[6], r[7]
+            )?;
+        }
+        return Ok(());
     }
     writeln!(
         out,
@@ -141,5 +167,19 @@ fn wrong_and_missing_arms_fail_closed() {
     );
     record(&mut t, n + 1, 0, "", false, true).unwrap();
     assert_eq!(t, [[1, 1, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 1, 0, 0]]);
-    assert!(append(&mut String::new(), t, n + 3).is_err());
+    assert!(append(&mut String::new(), t, [0; 2], n + 3).is_err());
+}
+#[test]
+fn missing_data_blocks_promotion_even_with_large_apparent_gain() {
+    let mut totals = [[0; 8]; 2];
+    totals[0][0] = 4096;
+    totals[1][0] = 4096;
+    totals[1][3] = 90;
+    let last = forest_trial::START + 12288 - 1;
+    let mut out = String::new();
+    assert!(append(&mut out, totals, [0, 0], last).is_err());
+    assert!(append(&mut out, totals, [2047, 2049], last).is_err());
+    append(&mut out, totals, [2048, 2048], last).unwrap();
+    assert!(out.contains("No promotion"));
+    assert!(out.contains("-1958 to 2138"));
 }
