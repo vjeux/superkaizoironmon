@@ -2,6 +2,7 @@
 //! Only near-cutoff starters can change arms. All other starts would
 //! cancel exactly in a paired difference; do not simulate them twice.
 use super::*;
+pub(in crate::school) mod catch;
 const REST: &[&[u32]] = &[&[11, 12], &[11, 11, 11], &[14]];
 #[derive(Clone, Copy, Default)]
 struct Tally {

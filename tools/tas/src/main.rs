@@ -207,7 +207,8 @@ fn run() -> Result<()> {
             | "carry-smart" | "carry-shift" | "spend-smart" | "spend-shift"
             | "scout-recovery" | "snorlax-smart" | "snorlax-shift" | "rage-lesson"
             | "shared-smart" | "shared-shift" | "pp-smart" | "pp-shift" | "badge-smart"
-            | "badge-shift" | "badge-equal-smart" | "badge-equal-shift"),
+            | "badge-shift" | "badge-equal-smart" | "badge-equal-shift" | "catch-smart"
+            | "catch-shift"),
             stock,
             count,
             budget,

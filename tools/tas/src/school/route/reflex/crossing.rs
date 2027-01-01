@@ -102,11 +102,60 @@ fn travel(t: &Tables, p: Lead, key: u64, harsh: bool, linked: bool) -> Option<Le
 // distribution. The set met in the wild is the set obtained on the catch.
 fn travel_model(
     t: &Tables,
+    p: Lead,
+    key: u64,
+    harsh: bool,
+    linked: bool,
+    matched: bool,
+) -> Option<Lead> {
+    travel_probe(t, p, key, harsh, linked, matched, &mut Probe::default())
+}
+// Offline only. Keep all generated opponents, hidden spreads and independent
+// dice identical before the decision in question. These options do not
+// change the controller or make a second playthrough of a real game.
+#[derive(Default, Clone, Copy)]
+struct Probe {
+    earlier: bool,
+    more_balls: bool,
+    can_change: [bool; 2],
+    caught: bool,
+}
+impl Probe {
+    fn accepts(&mut self, level: u32, total: u32, lead: u32) -> bool {
+        if level > lead + 4 {
+            return false;
+        }
+        if level >= 8 && total >= 470 {
+            return true;
+        }
+        let candidate = level == 6 && total >= 515;
+        self.can_change[0] |= candidate;
+        candidate && self.earlier
+    }
+}
+#[test]
+fn alternatives_are_disjoint_and_use_only_public_cues() {
+    let mut a = Probe::default();
+    assert!(!a.accepts(6, 515, 7));
+    assert!(a.can_change[0]);
+    let mut b = Probe {
+        earlier: true,
+        ..Default::default()
+    };
+    assert!(!b.accepts(6, 514, 7));
+    assert!(!b.accepts(5, 550, 7));
+    assert!(b.accepts(6, 515, 7));
+    assert!(b.accepts(8, 470, 7));
+    assert!(!b.accepts(9, 550, 4));
+}
+fn travel_probe(
+    t: &Tables,
     mut p: Lead,
     key: u64,
     harsh: bool,
     linked: bool,
     matched: bool,
+    probe: &mut Probe,
 ) -> Option<Lead> {
     let mut g = Dice(key ^ 0xd1709);
     let area = area(t, &mut g);
@@ -135,11 +184,15 @@ fn travel_model(
             Some(q) => q.moves.each_ref(),
             None => std::array::from_fn(|_| mv.draw(&t.moves)),
         };
-        let seek = level >= 8 && level <= p.actor.level + 4 && bst(s) >= 470;
+        let seek = probe.accepts(level, bst(s), p.actor.level);
         let max = p.actor.stats[0];
         let mut last = 0;
         if seek {
-            for left in (1..=4).rev() {
+            let balls = if probe.more_balls { 8 } else { 4 };
+            for left in (1..=balls).rev() {
+                // The budget can change the break-off decision on throw
+                // four, not just whether throw five is available.
+                probe.can_change[1] |= balls - left == 3;
                 if last >= p.hp && p.med && max.min(p.hp + 20) > last {
                     p.med = false;
                     p.hp = (p.hp + 20).min(max);
@@ -164,6 +217,7 @@ fn travel_model(
                         new.pp = moves.map(|m| u32::from(m.pp));
                     }
                     new.med = p.med;
+                    probe.caught = true;
                     return Some(new);
                 }
                 last = last.max(reply(t, &mut encounter, &mut p, wild, moves, harsh));
