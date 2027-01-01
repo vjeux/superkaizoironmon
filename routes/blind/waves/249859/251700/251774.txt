@@ -1,0 +1,150 @@
+#1 frame 9847
+Bedroom PC withdrawn; bag IDs [221]
+battle lab wins=0 map=4003 | GROVYLE L5 HP 21/21 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[21, 8, 17, 9, 15, 12] status=00
+vs GYARADOS L8 bar 48/48 public types=[11, 2] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2582 transitions=16035 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=5600,clear=1512,ko=1547 4:n=3072,value=3061,clear=933,ko=2129
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10434
+battle lab wins=0 map=4003 | GROVYLE L5 HP 4/21 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[21, 8, 17, 9, 15, 12] status=00
+vs GYARADOS L8 bar 9/48 public types=[11, 2] BST=540
+Exposure: since previous prompt HP 21 -> 4, opposing bar 48 -> 9. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=49 transitions=7712 predictor=pressure reply-window-loss=Some(17) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=6889,clear=1803,ko=1269 4:n=3072,value=2440,clear=788,ko=2284
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10952
+level-up: RAGE power=20 acc=100 type=0 prio=0 contact
+1: ZAP CANNON power=100 acc=50 type=13 prio=0
+2: MUD SPORT power=0 acc=100 type=4 prio=0
+3: INGRAIN power=0 acc=100 type=12 prio=0
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37857
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GROVYLE L9 SAND VEIL [29, 10, 26, 12, 24, 17] ["ZAP CANNON", "RAGE", "INGRAIN", "HYDRO PUMP"] strength=16116
+Checkpoint: crossing-v1 estimated scout minus keep value -0.051732; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 29/29 status 00 bag [221, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 39433
+wild KABUTOPS L6: flee or spend medicine; HP 25/29 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 40732
+battle trainer wins=1 map=1000 | GROVYLE L9 HP 25/29 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[29, 10, 26, 12, 24, 17] status=00
+vs SPOINK L9 bar 48/48 public types=[14, 14] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=5 slower=31. Not observed enemy speed.
+1: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+2: RAGE power=20 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item1
+Tree: nodes=3866 transitions=36515 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12722,clear=4568,ko=556 2:n=2064,value=11871,clear=1735,ko=327 4:n=5136,value=12891,clear=4619,ko=506
+Alternative: move1
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40997
+battle trainer wins=1 map=1000 | GROVYLE L9 HP 21/29 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[29, 10, 26, 12, 24, 17] status=00
+vs SPOINK L9 bar 23/48 public types=[14, 14] BST=330
+Exposure: since previous prompt HP 25 -> 21, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=5 slower=31. Not observed enemy speed.
+1: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+2: RAGE power=20 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 4 special ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item1
+Tree: nodes=498 transitions=21307 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13295,clear=4826,ko=310 2:n=2064,value=12739,clear=1870,ko=194 4:n=5136,value=13764,clear=4948,ko=188
+Alternative: move1
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41254
+battle trainer wins=1 map=1000 | GROVYLE L9 HP 17/29 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[29, 10, 26, 12, 24, 17] status=00
+vs SPOINK L9 bar 1/48 public types=[14, 14] BST=330
+Exposure: since previous prompt HP 21 -> 17, opposing bar 23 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=5 slower=31. Not observed enemy speed.
+1: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+2: RAGE power=20 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 3 special ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item1
+Tree: nodes=81 transitions=14608 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12527,clear=1867,ko=197 2:n=5136,value=13039,clear=4779,ko=357 4:n=5136,value=12819,clear=4726,ko=410
+Alternative: move4
+commit	8	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 42103
+battle trainer wins=1 map=1000 | GROVYLE L10 HP 8/32 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[32, 11, 29, 13, 26, 18] status=00
+vs METANG L9 bar 48/48 public types=[8, 14] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+2: RAGE power=20 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 3 special ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4 item1
+Tree: nodes=6233 transitions=40293 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=7816,clear=2694,ko=1794 2:n=1536,value=7463,clear=855,ko=623 4:n=1536,value=7681,clear=886,ko=612 5:n=4608,value=9957,clear=3354,ko=1120
+Alternative: move1
+commit	9	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 42767
+battle trainer wins=1 map=1000 | GROVYLE L10 HP 17/32 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[32, 11, 29, 13, 26, 18] status=00
+vs METANG L9 bar 48/48 public types=[8, 14] BST=420
+Exposure: since previous prompt HP 8 -> 17, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+2: RAGE power=20 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 3 special ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1772 transitions=30000 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=6410,clear=2595,ko=2534 2:n=2064,value=3568,clear=644,ko=1420 4:n=5136,value=5805,clear=2369,ko=2759
+Alternative: move4
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 43128
+battle trainer wins=1 map=1000 | GROVYLE L10 HP 17/32 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[32, 11, 29, 13, 26, 18] status=00
+vs METANG L9 bar 48/48 public types=[8, 14] BST=420
+Exposure: since previous prompt HP 17 -> 17, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+2: RAGE power=20 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 3 special ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1861 transitions=30831 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8106,clear=3176,ko=1955 2:n=2064,value=5438,clear=905,ko=1157 4:n=5136,value=8761,clear=3398,ko=1727
+Alternative: move1
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=43377 wins=1 status=t47,45: lead fainted

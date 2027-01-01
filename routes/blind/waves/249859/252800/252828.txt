@@ -1,0 +1,45 @@
+#1 frame 9835
+Bedroom PC withdrawn; bag IDs [31]
+battle lab wins=0 map=4003 | WAILORD L5 HP 29/29 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[29, 16, 9, 7, 19, 11] status=00
+vs SQUIRTLE L8 bar 48/48 public types=[11, 11] BST=314
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+2: REFLECT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3
+Tree: nodes=667 transitions=14526 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=7308,clear=1912,ko=1160 3:n=3072,value=8534,clear=2186,ko=886
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10307
+battle lab wins=0 map=4003 | WAILORD L5 HP 25/29 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[29, 16, 9, 7, 19, 11] status=00
+vs SQUIRTLE L8 bar 16/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 29 -> 25, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+2: REFLECT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=31 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 item0
+Tree: nodes=38 transitions=10588 predictor=pressure reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1056,value=12069,clear=1030,ko=26 3:n=2592,value=12418,clear=2586,ko=6 5:n=2592,value=12133,clear=2543,ko=49
+Alternative: item0
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 14935
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MEOWTH L5: flee or spend medicine; HP 14/32 status=40
+item0: id=31 heal=200
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 15135
+wild MEOWTH L5: flee or spend medicine; HP 9/32 status=40
+item0: id=31 heal=200
+legal: flee item0
+Alternative: flee
+commit	4	item0	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=26051 wins=1 status=sample: lead fainted in field or wild encounter

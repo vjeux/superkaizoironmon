@@ -1,0 +1,38 @@
+#1 frame 9829
+Bedroom PC withdrawn; bag IDs [180]
+battle lab wins=0 map=4003 | SANDSLASH L5 HP 24/24 DAMP effective [hp,atk,def,spe,spa,spd]=[24, 13, 14, 9, 15, 11] status=00
+vs SPINARAK L8 bar 48/48 public types=[6, 3] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=5 slower=36. Not observed enemy speed.
+1: KNOCK OFF power=20 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SPITE power=0 acc=100 type=7 prio=0 PP 10 status ability-adjusted acc=100
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=488 transitions=11785 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=8705,clear=2228,ko=844 4:n=3072,value=11356,clear=2827,ko=245
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10627
+level-up: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+1: KNOCK OFF power=20 acc=100 type=17 prio=0 contact
+2: SOFTBOILED power=0 acc=100 type=0 prio=0
+3: SPITE power=0 acc=100 type=7 prio=0
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 16699
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild HITMONTOP L5: flee or spend medicine; HP 11/27 status=00
+item1: id=26 heal=50
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 17088
+wild HITMONTOP L5: flee or spend medicine; HP 4/27 status=00
+item1: id=26 heal=50
+legal: flee item1
+Alternative: flee
+commit	4	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=19014 wins=1 status=n: lead fainted in field or wild encounter

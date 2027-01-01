@@ -1,0 +1,105 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | GLOOM L5 HP 19/19 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[19, 15, 7, 8, 18, 15] status=00
+vs SANDSHREW L8 bar 48/48 public types=[4, 4] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2537 transitions=14973 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=2141,clear=249,ko=807 2:n=2592,value=3873,clear=945,ko=1647 3:n=2592,value=2502,clear=681,ko=1911
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10350
+battle lab wins=0 map=4003 | GLOOM L5 HP 12/19 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[19, 15, 7, 8, 18, 15] status=00
+vs SANDSHREW L8 bar 16/48 public types=[4, 4] BST=300
+Exposure: since previous prompt HP 19 -> 12, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 29 special ability-adjusted acc=100
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=100 transitions=9634 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=3792,clear=377,ko=679 2:n=2592,value=9183,clear=1963,ko=629 3:n=2592,value=4112,clear=987,ko=1605
+Alternative: move3
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11284
+level-up: MUD SHOT power=55 acc=95 type=4 prio=0
+1: BARRAGE power=15 acc=85 type=0 prio=0
+2: ICICLE SPEAR power=10 acc=100 type=15 prio=0
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26010
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild CAMERUPT L5: flee or spend medicine; HP 21/22 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26235
+wild CAMERUPT L5: flee or spend medicine; HP 21/22 status=01
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 26499
+wild CAMERUPT L5: flee or spend medicine; HP 18/22 status=01
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 27703
+wild SNUBBULL L5: flee or spend medicine; HP 18/22 status=01
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 27918
+wild SNUBBULL L5: flee or spend medicine; HP 10/22 status=01
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 28199
+wild SNUBBULL L5: flee or spend medicine; HP 2/22 status=01
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	9	item1	Treat urgent damage or status in battle before attempting another escape.
+#10 frame 38495
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GLOOM L7 LIGHTNINGROD [22, 19, 9, 9, 23, 19] ["MUD SHOT", "ICICLE SPEAR", "ARM THRUST", "THUNDERPUNCH"] strength=7209
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 22/22 status 00 bag [69]
+legal: keep scout
+Alternative: keep
+commit	10	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#11 frame 39395
+Forest: GROVYLE L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [69]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 6, public BST 405, encounter 1. Compare potential to capture exposure without seeing stats.
+#12 frame 40376
+Forest: GROVYLE L6; commit on capture, without checking its stats | map 1000 level 7 HP 19/22 status 00 bag [69]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 6, public BST 405, encounter 2. Compare potential to capture exposure without seeing stats.
+#13 frame 41347
+Forest: GROVYLE L6; commit on capture, without checking its stats | map 1000 level 7 HP 19/22 status 00 bag [69]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 6, public BST 405, encounter 3. Compare potential to capture exposure without seeing stats.
+#14 frame 42113
+Forest: SEADRA L5; commit on capture, without checking its stats | map 1000 level 7 HP 19/22 status 00 bag [69]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 5, public BST 440, encounter 4. Compare potential to capture exposure without seeing stats.
+ended: frames=43420 wins=1 status=lead fainted in field or wild encounter

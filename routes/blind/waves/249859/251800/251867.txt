@@ -1,0 +1,732 @@
+#1 frame 9809
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | CHARMELEON L5 HP 24/24 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[24, 7, 15, 9, 12, 14] status=00
+vs RHYDON L8 bar 48/48 public types=[4, 5] BST=485
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=170 transitions=10477 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=9366,clear=2007,ko=585 3:n=2592,value=11396,clear=2390,ko=202 4:n=1056,value=7612,clear=679,ko=377
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10657
+level-up: HYPNOSIS power=0 acc=60 type=14 prio=0
+1: AGILITY power=0 acc=0 type=14 prio=0
+2: MIST power=0 acc=0 type=15 prio=0
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36152
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CHARMELEON L9 SHIELD DUST [35, 8, 24, 13, 18, 22] ["AGILITY", "MIST", "DRAGON RAGE", "FIRE PUNCH"] strength=25168
+Checkpoint: crossing-v1 estimated scout minus keep value -0.103605; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 35/35 status 00 bag [13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 37777
+wild NIDOKING L5: flee or spend medicine; HP 33/35 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 39057
+battle trainer wins=1 map=1000 | CHARMELEON L9 HP 33/35 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[35, 8, 24, 13, 18, 22] status=00
+vs SPHEAL L9 bar 48/48 public types=[15, 11] BST=290
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item0
+Tree: nodes=113 transitions=20538 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15133,clear=5127,ko=9 3:n=5136,value=14932,clear=5133,ko=3 4:n=2064,value=14586,clear=2046,ko=18
+Alternative: move3
+commit	5	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 39482
+battle trainer wins=1 map=1000 | CHARMELEON L9 HP 17/35 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[35, 8, 24, 26, 18, 22] status=00
+vs SPHEAL L9 bar 48/48 public types=[15, 11] BST=290
+Exposure: since previous prompt HP 33 -> 17, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item0
+Tree: nodes=124 transitions=20547 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1536,value=12192,clear=1363,ko=173 3:n=4608,value=13951,clear=4608,ko=0 4:n=1536,value=11971,clear=1378,ko=158 5:n=4608,value=14064,clear=4587,ko=21
+Alternative: move3
+commit	6	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40140
+battle trainer wins=1 map=1000 | CHARMELEON L9 HP 18/35 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[35, 8, 24, 26, 18, 22] status=00
+vs SPHEAL L9 bar 48/48 public types=[15, 11] BST=290
+Exposure: since previous prompt HP 17 -> 18, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=63 transitions=19314 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12498,clear=4670,ko=466 3:n=5136,value=14020,clear=5136,ko=0 4:n=2064,value=12205,clear=1883,ko=181
+Alternative: move1
+commit	7	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40910
+battle trainer wins=1 map=1000 | CHARMELEON L10 HP 21/38 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[38, 9, 26, 28, 20, 24] status=00
+vs PILOSWINE L9 bar 48/48 public types=[15, 4] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=2 slower=3. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=112 transitions=18760 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12690,clear=1903,ko=161 3:n=5136,value=13818,clear=5050,ko=86 4:n=5136,value=13046,clear=4819,ko=317
+Alternative: move4
+commit	8	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41856
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 24/41 status 00 bag [111]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 49860
+battle trainer wins=2 map=1000 | CHARMELEON L11 HP 41/41 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[41, 9, 28, 14, 22, 26] status=00
+vs METAPOD L11 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=8 slower=12. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=20 transitions=17495 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15786,clear=5136,ko=0 3:n=5136,value=15126,clear=5136,ko=0 4:n=2064,value=15127,clear=2064,ko=0
+Alternative: move3
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 50310
+battle trainer wins=2 map=1000 | CHARMELEON L11 HP 41/41 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[41, 9, 28, 28, 22, 26] status=00
+vs METAPOD L11 bar 48/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 41 -> 41, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 2, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=19 transitions=17494 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15832,clear=5136,ko=0 3:n=5136,value=15185,clear=5136,ko=0 4:n=2064,value=15183,clear=2064,ko=0
+Alternative: move3
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 50759
+battle trainer wins=2 map=1000 | CHARMELEON L11 HP 41/41 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[41, 9, 28, 42, 22, 26] status=00
+vs METAPOD L11 bar 48/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 41 -> 41, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 28 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 4, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=19 transitions=17494 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15832,clear=5136,ko=0 3:n=5136,value=15185,clear=5136,ko=0 4:n=2064,value=15183,clear=2064,ko=0
+Alternative: move3
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 51112
+battle trainer wins=2 map=1000 | CHARMELEON L11 HP 29/41 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[41, 9, 28, 56, 22, 26] status=00
+vs METAPOD L11 bar 48/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 41 -> 29, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=6 transitions=12332 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=14483,clear=6144,ko=0 4:n=6144,value=14478,clear=6144,ko=0
+Alternative: move4
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 51858
+battle trainer wins=2 map=1000 | CHARMELEON L12 HP 31/43 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[43, 9, 30, 60, 24, 28] status=00
+vs IVYSAUR L11 bar 48/48 public types=[12, 3] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=65 transitions=18947 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=14406,clear=6137,ko=7 4:n=6144,value=14329,clear=6134,ko=10
+Alternative: move4
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 52341
+battle trainer wins=2 map=1000 | CHARMELEON L12 HP 4/43 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[43, 9, 30, 60, 24, 28] status=00
+vs IVYSAUR L11 bar 4/48 public types=[12, 3] BST=405
+Exposure: since previous prompt HP 31 -> 4, opposing bar 48 -> 4. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=1 transitions=12288 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=13006,clear=6143,ko=1 4:n=6144,value=13006,clear=6143,ko=1
+Alternative: move4
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 52830
+level-up: FORESIGHT power=0 acc=100 type=0 prio=0
+1: AGILITY power=0 acc=0 type=14 prio=0
+2: MIST power=0 acc=0 type=15 prio=0
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	16	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#17 frame 53163
+battle trainer wins=2 map=1000 | CHARMELEON L13 HP 7/46 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[46, 10, 31, 64, 26, 30] status=00
+vs SHELGON L11 bar 48/48 public types=[16, 16] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 7 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=36 transitions=17558 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=11118,clear=5278,ko=866 4:n=6144,value=6618,clear=3338,ko=2806
+Alternative: move4
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 53438
+battle trainer wins=2 map=1000 | CHARMELEON L13 HP 3/46 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[46, 10, 31, 64, 26, 30] status=00
+vs SHELGON L11 bar 6/48 public types=[16, 16] BST=420
+Exposure: since previous prompt HP 7 -> 3, opposing bar 48 -> 6. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 6 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=2 transitions=12300 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=12624,clear=6016,ko=128 4:n=6144,value=12156,clear=5798,ko=346
+Alternative: move4
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 54168
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 6/49 status 00 bag [111]
+legal: press center
+Alternative: press
+commit	19	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#20 frame 63659
+battle trainer wins=3 map=1000 | CHARMELEON L14 HP 49/49 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[49, 10, 35, 17, 27, 32] status=00
+vs HOOTHOOT L11 bar 48/48 public types=[0, 2] BST=262
+Tempo prior (equal priority, 48 hypothetical spreads): faster=32 tied=5 slower=11. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=104 transitions=20425 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15226,clear=5136,ko=0 3:n=5136,value=15107,clear=5136,ko=0 4:n=2064,value=14922,clear=2064,ko=0
+Alternative: move3
+commit	20	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 64002
+battle trainer wins=3 map=1000 | CHARMELEON L14 HP 46/49 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[49, 10, 35, 34, 27, 32] status=00
+vs HOOTHOOT L11 bar 48/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 49 -> 46, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item0
+Tree: nodes=89 transitions=21468 predictor=pressure reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=15247,clear=4608,ko=0 3:n=4608,value=15030,clear=4608,ko=0 4:n=1536,value=14929,clear=1536,ko=0 5:n=1536,value=14613,clear=1536,ko=0
+Alternative: move3
+commit	21	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 64362
+battle trainer wins=3 map=1000 | CHARMELEON L14 HP 46/49 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[49, 10, 35, 51, 27, 32] status=00
+vs HOOTHOOT L11 bar 48/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 46 -> 46, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 28 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 4, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item0
+Tree: nodes=89 transitions=21468 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=15247,clear=4608,ko=0 3:n=4608,value=15030,clear=4608,ko=0 4:n=1536,value=14929,clear=1536,ko=0 5:n=1536,value=14613,clear=1536,ko=0
+Alternative: move3
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 64709
+battle trainer wins=3 map=1000 | CHARMELEON L14 HP 42/49 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[49, 10, 35, 68, 27, 32] status=00
+vs HOOTHOOT L11 bar 48/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 46 -> 42, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item0
+Tree: nodes=67 transitions=18910 predictor=pressure reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 3:n=5136,value=14833,clear=5136,ko=0 4:n=5136,value=14719,clear=5136,ko=0 5:n=2064,value=14586,clear=2064,ko=0
+Alternative: move4
+commit	23	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 65240
+battle trainer wins=3 map=1000 | CHARMELEON L14 HP 42/49 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[49, 10, 35, 68, 27, 32] status=00
+vs PSYDUCK L12 bar 48/48 public types=[11, 11] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4 item0
+Tree: nodes=180 transitions=22689 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 3:n=5136,value=14745,clear=5136,ko=0 4:n=5136,value=14470,clear=5136,ko=0 5:n=2064,value=14344,clear=2064,ko=0
+Alternative: move4
+commit	24	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 65579
+battle trainer wins=3 map=1000 | CHARMELEON L14 HP 41/49 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[49, 10, 35, 68, 27, 32] status=00
+vs PSYDUCK L12 bar 6/48 public types=[11, 11] BST=320
+Exposure: since previous prompt HP 42 -> 41, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4 item0
+Tree: nodes=10 transitions=14400 predictor=pressure reply-window-loss=Some(1) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 3:n=5136,value=14794,clear=5136,ko=0 4:n=5136,value=14794,clear=5136,ko=0 5:n=2064,value=14679,clear=2064,ko=0
+Alternative: move4
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 66309
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 44/52 status 00 bag [44, 111]
+legal: press center
+Alternative: press
+commit	26	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#27 frame 77630
+battle trainer wins=4 map=1000 | CHARMELEON L15 HP 52/52 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[52, 11, 36, 18, 28, 34] status=00
+vs ESPEON L11 bar 48/48 public types=[14, 14] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=302 transitions=25858 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15268,clear=5118,ko=18 3:n=5136,value=14723,clear=5133,ko=3 4:n=2064,value=14509,clear=2056,ko=8
+Alternative: move3
+commit	27	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 78042
+battle trainer wins=4 map=1000 | CHARMELEON L15 HP 46/52 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[52, 11, 36, 36, 28, 34] status=00
+vs ESPEON L11 bar 48/48 public types=[14, 14] BST=525
+Exposure: since previous prompt HP 52 -> 46, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=42 tied=1 slower=5. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 29 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 2, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4 item0
+Tree: nodes=243 transitions=26827 predictor=pressure reply-window-loss=Some(6) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=15318,clear=4608,ko=0 3:n=4608,value=14760,clear=4608,ko=0 4:n=1536,value=14674,clear=1536,ko=0 5:n=1536,value=14402,clear=1536,ko=0
+Alternative: move3
+commit	28	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 78454
+battle trainer wins=4 map=1000 | CHARMELEON L15 HP 40/52 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[52, 11, 36, 54, 28, 34] status=00
+vs ESPEON L11 bar 48/48 public types=[14, 14] BST=525
+Exposure: since previous prompt HP 46 -> 40, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 28 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 4, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4 item0
+Tree: nodes=247 transitions=26834 predictor=pressure reply-window-loss=Some(6) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=15042,clear=4608,ko=0 3:n=4608,value=14499,clear=4608,ko=0 4:n=1536,value=14414,clear=1536,ko=0 5:n=1536,value=14417,clear=1536,ko=0
+Alternative: move3
+commit	29	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 78866
+battle trainer wins=4 map=1000 | CHARMELEON L15 HP 34/52 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[52, 11, 36, 72, 28, 34] status=00
+vs ESPEON L11 bar 48/48 public types=[14, 14] BST=525
+Exposure: since previous prompt HP 40 -> 34, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4 item0
+Tree: nodes=203 transitions=26169 predictor=pressure reply-window-loss=Some(6) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 3:n=5136,value=14222,clear=5136,ko=0 4:n=2064,value=14124,clear=2064,ko=0 5:n=5136,value=14416,clear=5136,ko=0
+Alternative: move3
+commit	30	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 79626
+battle trainer wins=4 map=1000 | CHARMELEON L15 HP 52/52 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[52, 22, 36, 72, 28, 34] status=00
+vs ESPEON L11 bar 48/48 public types=[14, 14] BST=525
+Exposure: since previous prompt HP 34 -> 52, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [2, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=2233 transitions=30461 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=14629,clear=6105,ko=39 4:n=6144,value=14526,clear=6101,ko=43
+Alternative: move4
+commit	31	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 80165
+battle trainer wins=4 map=1000 | CHARMELEON L15 HP 45/52 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[52, 22, 36, 72, 28, 34] status=00
+vs ESPEON L11 bar 20/48 public types=[14, 14] BST=525
+Exposure: since previous prompt HP 52 -> 45, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [2, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=497 transitions=21283 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=14524,clear=6116,ko=28 4:n=6144,value=14416,clear=6107,ko=37
+Alternative: move4
+commit	32	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 81100
+battle trainer wins=4 map=1000 | CHARMELEON L16 HP 48/55 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[55, 22, 38, 76, 30, 36] status=00
+vs VAPOREON L11 bar 48/48 public types=[11, 11] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [2, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=2293 transitions=30913 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=13810,clear=5918,ko=226 4:n=6144,value=13459,clear=5849,ko=294
+Alternative: move4
+commit	33	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 81752
+battle trainer wins=4 map=1000 | CHARMELEON L16 HP 48/55 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[55, 22, 38, 76, 30, 36] status=00
+vs CROBAT L11 bar 48/48 public types=[3, 2] BST=535
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 7 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [2, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=2192 transitions=30038 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=13740,clear=5897,ko=247 4:n=6144,value=13445,clear=5826,ko=318
+Alternative: move4
+commit	34	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 82244
+battle trainer wins=4 map=1000 | CHARMELEON L16 HP 48/55 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[55, 22, 38, 76, 30, 36] status=01
+vs CROBAT L11 bar 16/48 public types=[3, 2] BST=535
+Exposure: since previous prompt HP 48 -> 48, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 6 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [2, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=4011 transitions=41551 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=12268,clear=5269,ko=676 4:n=6144,value=12266,clear=5269,ko=676
+Alternative: move4
+commit	35	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 82546
+battle trainer wins=4 map=1000 | CHARMELEON L16 HP 32/55 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[55, 22, 38, 76, 30, 36] status=01
+vs CROBAT L11 bar 11/48 public types=[3, 2] BST=535
+Exposure: since previous prompt HP 48 -> 32, opposing bar 16 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 6 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [2, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1351 transitions=30306 predictor=pressure reply-window-loss=Some(16) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=8218,clear=3828,ko=2245 4:n=6144,value=8225,clear=3828,ko=2245
+Alternative: move3
+commit	36	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 82756
+battle trainer wins=4 map=1000 | CHARMELEON L16 HP 29/55 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[55, 22, 38, 76, 30, 36] status=01
+vs CROBAT L11 bar 11/48 public types=[3, 2] BST=535
+Exposure: since previous prompt HP 32 -> 29, opposing bar 11 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 6 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [2, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1469 transitions=28944 predictor=pressure reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=7881,clear=3689,ko=2389 4:n=6144,value=7888,clear=3689,ko=2389
+Alternative: move3
+commit	37	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 82966
+battle trainer wins=4 map=1000 | CHARMELEON L16 HP 26/55 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[55, 22, 38, 76, 30, 36] status=01
+vs CROBAT L11 bar 11/48 public types=[3, 2] BST=535
+Exposure: since previous prompt HP 29 -> 26, opposing bar 11 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 27 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 6 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [2, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1181 transitions=28322 predictor=pressure reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=7606,clear=3600,ko=2479 4:n=6144,value=7613,clear=3600,ko=2479
+Alternative: move3
+commit	38	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 83766
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 29/58 status 00 bag [111]
+legal: press center
+Alternative: press
+commit	39	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#40 frame 97596
+battle trainer wins=5 map=1000 | CHARMELEON L17 HP 58/58 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[58, 11, 40, 20, 32, 38] status=00
+vs PICHU L14 bar 48/48 public types=[13, 13] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=2 slower=3. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=73 transitions=18277 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14862,clear=2064,ko=0 3:n=5136,value=15150,clear=5136,ko=0 4:n=5136,value=15044,clear=5136,ko=0
+Alternative: move4
+commit	40	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 107086
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 17 HP 58/58 status 00 bag [36, 111]
+legal: rival skip
+Alternative: skip
+commit	41	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#42 frame 109407
+battle trainer wins=6 map=3041 | CHARMELEON L17 HP 58/58 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[58, 11, 40, 20, 32, 38] status=00
+vs BLASTOISE L14 bar 48/48 public types=[11, 11] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move3 move4
+Tree: nodes=334 transitions=27044 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=14508,clear=6121,ko=23 4:n=6144,value=13943,clear=5995,ko=149
+Alternative: move4
+commit	42	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 110470
+battle trainer wins=6 map=3041 | CHARMELEON L18 HP 37/60 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[60, 12, 42, 21, 34, 40] status=00
+vs RHYDON L14 bar 48/48 public types=[4, 5] BST=485
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=2 slower=32. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move3 move4
+Tree: nodes=259 transitions=26449 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=13502,clear=6034,ko=110 4:n=6144,value=12507,clear=5681,ko=463
+Alternative: move4
+commit	43	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 110761
+battle trainer wins=6 map=3041 | CHARMELEON L18 HP 37/60 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[60, 12, 42, 21, 34, 40] status=00
+vs RHYDON L14 bar 3/48 public types=[4, 5] BST=485
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=2 slower=32. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move3 move4
+Tree: nodes=1 transitions=12288 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=13897,clear=6127,ko=17 4:n=6144,value=13897,clear=6127,ko=17
+Alternative: move4
+commit	44	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 111119
+battle trainer wins=6 map=3041 | CHARMELEON L18 HP 34/60 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[60, 12, 42, 21, 34, 40] status=00
+vs RHYDON L14 bar 3/48 public types=[4, 5] BST=485
+Exposure: since previous prompt HP 37 -> 34, opposing bar 3 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=2 slower=32. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move3 move4
+Tree: nodes=237 transitions=18236 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=12263,clear=5550,ko=594 4:n=6144,value=12263,clear=5550,ko=594
+Alternative: move4
+commit	45	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#46 frame 111458
+battle trainer wins=6 map=3041 | CHARMELEON L18 HP 31/60 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[60, 12, 42, 21, 34, 40] status=00
+vs RHYDON L14 bar 3/48 public types=[4, 5] BST=485
+Exposure: since previous prompt HP 34 -> 31, opposing bar 3 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=2 slower=32. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move3 move4
+Tree: nodes=169 transitions=18058 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=11809,clear=5395,ko=749 4:n=6144,value=11809,clear=5395,ko=749
+Alternative: move4
+commit	46	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 128862
+battle trainer wins=7 map=6002 | CHARMELEON L19 HP 63/63 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[63, 12, 45, 22, 36, 42] status=00
+vs TORKOAL L15 bar 48/48 public types=[10, 10] BST=470
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=3 slower=31. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move3 move4
+Tree: nodes=243 transitions=26480 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=14965,clear=6140,ko=4 4:n=6144,value=14632,clear=6098,ko=46
+Alternative: move4
+commit	47	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#48 frame 129223
+battle trainer wins=7 map=6002 | CHARMELEON L19 HP 63/63 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[63, 12, 45, 22, 36, 42] status=00
+vs TORKOAL L15 bar 8/48 public types=[16, 16] BST=470
+Exposure: since previous prompt HP 63 -> 63, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=3 slower=31. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move3 move4
+Tree: nodes=8 transitions=13779 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=15163,clear=6140,ko=4 4:n=6144,value=14948,clear=6080,ko=64
+Alternative: move4
+commit	48	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#49 frame 129840
+battle trainer wins=7 map=6002 | CHARMELEON L19 HP 63/63 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[63, 12, 45, 22, 36, 42] status=00
+vs MISDREAVUS L17 bar 48/48 public types=[7, 7] BST=435
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=1 slower=34. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move3 move4
+Tree: nodes=233 transitions=25415 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=14887,clear=6130,ko=14 4:n=6144,value=14622,clear=6077,ko=67
+Alternative: move4
+commit	49	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#50 frame 130201
+battle trainer wins=7 map=6002 | CHARMELEON L19 HP 41/63 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[63, 12, 45, 22, 36, 42] status=00
+vs MISDREAVUS L17 bar 14/48 public types=[7, 7] BST=435
+Exposure: since previous prompt HP 63 -> 41, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=1 slower=34. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 7 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move3 move4
+Tree: nodes=7 transitions=13495 predictor=pressure reply-window-loss=Some(22) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=13796,clear=6011,ko=133 4:n=6144,value=12922,clear=5669,ko=475
+Alternative: move4
+commit	50	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#51 frame 130674
+level-up: WATER GUN power=40 acc=100 type=11 prio=0
+1: AGILITY power=0 acc=0 type=14 prio=0
+2: MIST power=0 acc=0 type=15 prio=0
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	51	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#52 frame 132278
+battle trainer wins=8 map=6002 | CHARMELEON L20 HP 44/66 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[66, 13, 47, 23, 37, 44] status=00
+vs PIDGEY L18 bar 48/48 public types=[0, 2] BST=251
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=4 slower=15. Not observed enemy speed.
+1: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 6 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+legal: move1 move3 move4
+Tree: nodes=136 transitions=23146 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14462,clear=2053,ko=11 3:n=5136,value=14635,clear=5132,ko=4 4:n=5136,value=14724,clear=5133,ko=3
+Alternative: move3
+commit	52	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#53 frame 132618
+battle trainer wins=8 map=6002 | CHARMELEON L20 HP 34/66 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[66, 13, 47, 23, 37, 44] status=00
+vs PIDGEY L18 bar 23/48 public types=[0, 2] BST=251
+Exposure: since previous prompt HP 44 -> 34, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=4 slower=15. Not observed enemy speed.
+1: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 6 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 14 special ability-adjusted acc=100
+legal: move1 move3 move4
+Tree: nodes=17 transitions=14195 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14362,clear=2064,ko=0 3:n=5136,value=14638,clear=5136,ko=0 4:n=5136,value=14694,clear=5136,ko=0
+Alternative: move3
+commit	53	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#54 frame 133147
+battle trainer wins=8 map=6002 | CHARMELEON L20 HP 34/66 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[66, 13, 47, 23, 37, 44] status=00
+vs AERODACTYL L18 bar 48/48 public types=[5, 2] BST=515
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=1 slower=37. Not observed enemy speed.
+1: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 6 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=782 transitions=28581 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8792,clear=3359,ko=1777 3:n=5136,value=10866,clear=4062,ko=1074 4:n=2064,value=8172,clear=1269,ko=795
+Alternative: move1
+commit	54	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#55 frame 133516
+battle trainer wins=8 map=6002 | CHARMELEON L20 HP 34/66 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[66, 13, 47, 23, 37, 44] status=00
+vs AERODACTYL L18 bar 22/48 public types=[5, 2] BST=515
+Exposure: since previous prompt HP 34 -> 34, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=1 slower=37. Not observed enemy speed.
+1: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 5 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=88 transitions=18641 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10780,clear=4024,ko=1112 3:n=5136,value=13409,clear=4873,ko=263 4:n=2064,value=10240,clear=1545,ko=519
+Alternative: move1
+commit	55	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#56 frame 134360
+battle trainer wins=8 map=6002 | CHARMELEON L21 HP 22/69 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[69, 13, 49, 24, 39, 46] status=00
+vs SHROOMISH L18 bar 48/48 public types=[12, 12] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 4 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 13 special ability-adjusted acc=100
+legal: move1 move3 move4
+Tree: nodes=106 transitions=19688 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11794,clear=1795,ko=269 3:n=5136,value=12646,clear=4765,ko=371 4:n=5136,value=13602,clear=5006,ko=130
+Alternative: move3
+commit	56	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#57 frame 134950
+battle trainer wins=8 map=6002 | CHARMELEON L21 HP 22/69 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[69, 13, 49, 24, 39, 46] status=00
+vs PORYGON2 L18 bar 48/48 public types=[0, 0] BST=515
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=1 slower=36. Not observed enemy speed.
+1: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 4 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 12 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=564 transitions=26173 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=5244,clear=888,ko=1176 3:n=5136,value=8410,clear=3312,ko=1824 4:n=5136,value=6806,clear=2744,ko=2392
+Alternative: move4
+commit	57	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#58 frame 135250
+battle trainer wins=8 map=6002 | CHARMELEON L21 HP 1/69 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[69, 13, 49, 24, 39, 46] status=00
+vs PORYGON2 L18 bar 1/48 public types=[0, 0] BST=515
+Exposure: since previous prompt HP 22 -> 1, opposing bar 48 -> 1. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=1 slower=36. Not observed enemy speed.
+1: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 3 special ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 12 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=1 transitions=12336 predictor=pressure reply-window-loss=Some(21) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=3113,clear=1475,ko=3661 3:n=2064,value=3085,clear=591,ko=1473 4:n=5136,value=3113,clear=1475,ko=3661
+Alternative: move1
+commit	58	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=135354 wins=8 status=done: lead fainted

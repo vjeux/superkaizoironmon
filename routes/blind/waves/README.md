@@ -186,6 +186,14 @@ Tauros used Spore. Snore knocked it out, flinched Delcatty twice, then finished 
 
 [Snorlax, 242,886](237571/242800/242886.txt), reached Vermilion Gym with 43 trainer victories. At 14/161 HP, confused, it chose Extrasensory against Crobat over a Potion. The model gave the Potion ten more clears out of 4,320 samples but scored saving medicine higher. Snorlax hurt itself instead of attacking, and Crobat used Outrage. It is worth testing whether the player overvalues keeping a Potion while confused at low health. The counterfactual result is unknown.
 
+## Wave 249,859: the last pre-trial games
+
+[Games 249,859–262,146](249859/README.md) added 12,288 draws and 104,976 reviews, 146 holds and four no-starter records. Thirty-one beat Brock. Two reached Route 25 and neither beat Surge. In the [rolling comparison](249859/STRATEGY.md), another 154 Pewter arrivals yielded only seven additional Boulder Badges, with 11 fewer Route 25 arrivals. These are different cohorts, not a causal comparison. The Forest experiment starts in the following wave; see the [interruption record](../FOREST-INTERRUPTION.md).
+
+[Golbat 251,527](249859/251500/251527.txt) still had 15 Thunderbolts for Blastoise but the burn tick after Corsola left it on 17/140. Blastoise moved first with Octazooka. [Gardevoir 250,091](249859/250000/250091.txt) beat the Perish Song user and Kingdra, then full paralysis cost both remaining turns against Wingull. With a visible count of one the search still valued a multi-turn line. It should price the remaining turns, not assume a runner can switch out.
+
+[Lapras 254,897](249859/254800/254897.txt) was still healthy after seven Route 3 trainers. The walker failed to turn toward the next target. It is recorded as a hold, not a loss. Its tape and both independent replay records were already copied off the original worker before that machine disappeared. That is different from the later missing partition, for which no verified prefixes are available.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.
