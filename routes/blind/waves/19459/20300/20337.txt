@@ -1,0 +1,196 @@
+#1 frame 9764
+Bedroom PC withdrawn; bag IDs [15]
+battle lab wins=0 map=4003 | FARFETCH'D L5 HP 18/18 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[18, 15, 11, 10, 11, 12] status=00
+vs DIGLETT L8 bar 48/48 public types=[4, 4] BST=265
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=7 slower=30. Not observed enemy speed.
+1: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+3: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=957 transitions=13232 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=4056,clear=291,ko=477 2:n=2304,value=6998,clear=1376,ko=928 3:n=768,value=4440,clear=313,ko=455 4:n=2304,value=7271,clear=1423,ko=881
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10188
+battle lab wins=0 map=4003 | FARFETCH'D L5 HP 7/18 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[18, 15, 11, 10, 11, 12] status=00
+vs DIGLETT L8 bar 22/48 public types=[4, 4] BST=265
+Exposure: since previous prompt HP 18 -> 7, opposing bar 48 -> 22. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=7 slower=30. Not observed enemy speed.
+1: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+3: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=23 transitions=6662 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=2803,clear=218,ko=550 2:n=2304,value=11491,clear=2140,ko=164 3:n=768,value=2751,clear=215,ko=553 4:n=2304,value=12450,clear=2304,ko=0
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10719
+level-up: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact
+1: TAIL WHIP power=0 acc=100 type=0 prio=0
+2: SONICBOOM power=1 acc=90 type=0 prio=0
+3: MUD-SLAP power=20 acc=100 type=4 prio=0
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36414
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: FARFETCH'D L7 HYPER CUTTER [22, 19, 14, 13, 14, 15] ["SEISMIC TOSS", "SONICBOOM", "MUD-SLAP", "ICE PUNCH"] strength=16016
+Checkpoint: crossing-v1 estimated scout minus keep value +0.008694; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 22/22 status 00 bag [15, 31, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37317
+Forest: SHIFTRY L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [15, 31, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 480, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37522
+wild SHIFTRY L6: flee or spend medicine; HP 17/22 status=00
+item1: id=31 heal=200
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 37724
+wild SHIFTRY L6: flee or spend medicine; HP 12/22 status=00
+item1: id=31 heal=200
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 37927
+wild SHIFTRY L6: flee or spend medicine; HP 8/22 status=00
+item1: id=31 heal=200
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 38128
+wild SHIFTRY L6: flee or spend medicine; HP 5/22 status=00
+item1: id=31 heal=200
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: flee
+commit	9	item2	Treat urgent damage or status in battle before attempting another escape.
+#10 frame 38872
+wild SHIFTRY L6: flee or spend medicine; HP 18/22 status=00
+item1: id=31 heal=200
+legal: flee item1
+Alternative: item1
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 39623
+Forest: SHIFTRY L5; commit on capture, without checking its stats | map 1000 level 7 HP 18/22 status 00 bag [15, 31]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 5, public BST 480, encounter 2. Compare potential to capture exposure without seeing stats.
+#12 frame 39623
+wild SHIFTRY L5: flee or spend medicine; HP 18/22 status=00
+item1: id=31 heal=200
+legal: flee item1
+Alternative: item1
+commit	12	flee	Avoid exposure and preserve medicine on a wild encounter.
+#13 frame 39827
+wild SHIFTRY L5: flee or spend medicine; HP 15/22 status=00
+item1: id=31 heal=200
+legal: flee item1
+Alternative: item1
+commit	13	flee	Avoid exposure and preserve medicine on a wild encounter.
+#14 frame 40583
+Forest: SHIFTRY L6; commit on capture, without checking its stats | map 1000 level 7 HP 15/22 status 00 bag [15, 31]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 6, public BST 480, encounter 3. Compare potential to capture exposure without seeing stats.
+#15 frame 40583
+wild SHIFTRY L6: flee or spend medicine; HP 15/22 status=00
+item1: id=31 heal=200
+legal: flee item1
+Alternative: item1
+commit	15	flee	Avoid exposure and preserve medicine on a wild encounter.
+#16 frame 40859
+wild SHIFTRY L6: flee or spend medicine; HP 8/22 status=00
+item1: id=31 heal=200
+legal: flee item1
+Alternative: item1
+commit	16	flee	Avoid exposure and preserve medicine on a wild encounter.
+#17 frame 41203
+wild SHIFTRY L6: flee or spend medicine; HP 5/22 status=00
+item1: id=31 heal=200
+legal: flee item1
+Alternative: flee
+commit	17	item1	Treat urgent damage or status in battle before attempting another escape.
+#18 frame 42637
+Forest: BALTOY L6; commit on capture, without checking its stats | map 1000 level 7 HP 19/22 status 00 bag [15]
+legal: catch pass keep
+Alternative: catch
+commit	18	pass	Forest candidate: level 6, public BST 300, encounter 4. Compare potential to capture exposure without seeing stats.
+#19 frame 43719
+Forest: BALTOY L6; commit on capture, without checking its stats | map 1000 level 7 HP 19/22 status 00 bag [15]
+legal: catch pass keep
+Alternative: catch
+commit	19	pass	Forest candidate: level 6, public BST 300, encounter 5. Compare potential to capture exposure without seeing stats.
+#20 frame 44429
+Forest: BALTOY L8; commit on capture, without checking its stats | map 1000 level 7 HP 19/22 status 00 bag [15]
+legal: catch pass keep
+Alternative: catch
+commit	20	pass	Forest candidate: level 8, public BST 300, encounter 6. Compare potential to capture exposure without seeing stats.
+#21 frame 45226
+Forest: SHIFTRY L5; commit on capture, without checking its stats | map 1000 level 7 HP 19/22 status 00 bag [15]
+legal: catch pass keep
+Alternative: catch
+commit	21	pass	Forest candidate: level 5, public BST 480, encounter 7. Compare potential to capture exposure without seeing stats.
+#22 frame 45980
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 10/22 status 00 bag [15]
+legal: press center
+Alternative: press
+commit	22	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#23 frame 54700
+battle trainer wins=1 map=1000 | FARFETCH'D L7 HP 10/22 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[22, 19, 14, 13, 14, 15] status=00
+vs GRIMER L9 bar 48/48 public types=[3, 3] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+3: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1247 transitions=25985 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=4757,clear=597,ko=939 2:n=4608,value=6691,clear=2386,ko=2222 3:n=1536,value=4298,clear=550,ko=986 4:n=4608,value=5170,clear=1919,ko=2689
+Alternative: move4
+commit	23	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 55089
+battle trainer wins=1 map=1000 | FARFETCH'D L7 HP 10/22 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[22, 19, 14, 13, 14, 15] status=00
+vs GRIMER L9 bar 21/48 public types=[3, 3] BST=325
+Exposure: since previous prompt HP 10 -> 10, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+3: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=481 transitions=22078 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=8051,clear=933,ko=603 2:n=4608,value=10557,clear=3538,ko=1070 3:n=1536,value=7861,clear=914,ko=622 4:n=4608,value=8092,clear=2811,ko=1797
+Alternative: move4
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 56006
+battle trainer wins=1 map=1000 | FARFETCH'D L8 HP 3/23 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[23, 21, 15, 14, 15, 17] status=00
+vs BELLOSSOM L9 bar 48/48 public types=[12, 12] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 18 physical ability-adjusted acc=90
+3: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=287 transitions=14424 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-415,clear=63,ko=1473 2:n=4608,value=-363,clear=205,ko=4403 3:n=1536,value=-518,clear=52,ko=1484 4:n=4608,value=-39,clear=309,ko=4299
+Alternative: move2
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=56120 wins=1 status=t47,45: lead fainted

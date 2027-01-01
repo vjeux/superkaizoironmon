@@ -1,0 +1,142 @@
+#1 frame 9740
+Bedroom PC withdrawn; bag IDs [64]
+battle lab wins=0 map=4003 | SPEAROW L5 HP 22/22 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[22, 7, 12, 7, 12, 7] status=00
+vs GOLDEEN L8 bar 48/48 public types=[11, 11] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: SCREECH power=0 acc=85 type=0 prio=0 PP 40 status ability-adjusted acc=85
+3: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3691 transitions=17505 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=1343,clear=185,ko=867 3:n=2592,value=1711,clear=527,ko=2060 4:n=2592,value=3557,clear=883,ko=1701
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10333
+battle lab wins=0 map=4003 | SPEAROW L5 HP 22/22 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[22, 7, 12, 7, 12, 7] status=00
+vs GOLDEEN L8 bar 12/48 public types=[11, 11] BST=320
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: SCREECH power=0 acc=85 type=0 prio=0 PP 40 status ability-adjusted acc=85
+3: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1452 transitions=14130 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=7084,clear=639,ko=417 3:n=2592,value=7643,clear=1676,ko=916 4:n=2592,value=9803,clear=2086,ko=504
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11017
+level-up: HOWL power=0 acc=0 type=0 prio=0
+1: YAWN power=0 acc=100 type=0 prio=0
+2: SCREECH power=0 acc=85 type=0 prio=0
+3: POISON TAIL power=50 acc=100 type=3 prio=0 contact
+4: ZAP CANNON power=100 acc=50 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 25576
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MAGCARGO L5: flee or spend medicine; HP 17/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26635
+wild MAGCARGO L5: flee or spend medicine; HP 17/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 36386
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SPEAROW L7 MARVEL SCALE [26, 7, 15, 9, 15, 9] ["YAWN", "SCREECH", "POISON TAIL", "ZAP CANNON"] strength=1296
+Checkpoint: crossing-v1 estimated scout minus keep value +0.045698; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 26/26 status 00 bag [64, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 37299
+Forest: FLAREON L5; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [64, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 525, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 38096
+Forest: FLAREON L8; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [64, 13]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 525, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 38096
+wild capture: 4 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 49820
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild LEDIAN L5: flee or spend medicine; HP 40/43 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 50085
+wild LEDIAN L5: flee or spend medicine; HP 33/43 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 50279
+wild LEDIAN L5: flee or spend medicine; HP 30/43 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	12	flee	Avoid exposure and preserve medicine on a wild encounter.
+#13 frame 51554
+battle trainer wins=1 map=1000 | FLAREON L8 HP 30/43 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[43, 14, 16, 10, 25, 25] status=00
+vs GIRAFARIG L9 bar 48/48 public types=[0, 14] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 15 physical ability-adjusted acc=85
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+4: TOXIC power=0 acc=85 type=3 prio=0 PP 10 status ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=2381 transitions=34313 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10427,clear=1587,ko=477 3:n=5136,value=11366,clear=4248,ko=888 4:n=5136,value=10509,clear=3976,ko=1160
+Alternative: move4
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 52331
+battle trainer wins=1 map=1000 | FLAREON L8 HP 6/43 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[43, 14, 16, 10, 25, 25] status=00
+vs GIRAFARIG L9 bar 8/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 30 -> 6, opposing bar 48 -> 8. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 15 physical ability-adjusted acc=85
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 4 special ability-adjusted acc=90
+4: TOXIC power=0 acc=85 type=3 prio=0 PP 10 status ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move3 move4 item1
+Tree: nodes=321 transitions=19849 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=399,clear=154,ko=1382 3:n=1536,value=567,clear=172,ko=1364 4:n=4608,value=528,clear=499,ko=4109 5:n=4608,value=8317,clear=3079,ko=1529
+Alternative: move4
+commit	14	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 53081
+battle trainer wins=1 map=1000 | FLAREON L8 HP 13/43 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[43, 14, 16, 10, 25, 25] status=00
+vs GIRAFARIG L9 bar 8/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 6 -> 13, opposing bar 8 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 15 physical ability-adjusted acc=85
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 4 special ability-adjusted acc=90
+4: TOXIC power=0 acc=85 type=3 prio=0 PP 10 status ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=143 transitions=17565 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=2658,clear=1331,ko=3805 3:n=5136,value=5166,clear=2244,ko=2892 4:n=2064,value=1978,clear=437,ko=1627
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=53207 wins=1 status=t47,45: lead fainted

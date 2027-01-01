@@ -1,0 +1,81 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | CHARMANDER L5 HP 23/23 HUSTLE effective [hp,atk,def,spe,spa,spd]=[23, 7, 7, 14, 6, 14] status=00
+vs CLEFAIRY L8 bar 48/48 public types=[0, 0] BST=323
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=76
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=58 transitions=9210 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=8351,clear=737,ko=319 3:n=2592,value=11199,clear=2351,ko=241 4:n=2592,value=9406,clear=2013,ko=579
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10509
+level-up: MIND READER power=0 acc=100 type=0 prio=0
+1: SLEEP TALK power=0 acc=0 type=0 prio=0
+2: HOWL power=0 acc=0 type=0 prio=0
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0
+4: MUD SHOT power=55 acc=95 type=4 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 35543
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CHARMANDER L7 HUSTLE [28, 8, 8, 17, 6, 18] ["SLEEP TALK", "HOWL", "DRAGON RAGE", "MUD SHOT"] strength=2176
+Checkpoint: crossing-v1 estimated scout minus keep value +0.077514; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 28/28 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 38799
+Forest: SCIZOR L5; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 5, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 40817
+wild METAGROSS L8: flee or spend medicine; HP 20/28 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 41182
+wild METAGROSS L8: flee or spend medicine; HP 20/28 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 41546
+wild METAGROSS L8: flee or spend medicine; HP 20/28 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 41755
+wild METAGROSS L8: flee or spend medicine; HP 11/28 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 41904
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 11/28 status 00 bag [13]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 49602
+battle trainer wins=1 map=1000 | CHARMANDER L7 HP 28/28 HUSTLE effective [hp,atk,def,spe,spa,spd]=[28, 8, 8, 17, 6, 18] status=00
+vs AMPHAROS L9 bar 48/48 public types=[13, 13] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=76
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=240 transitions=20938 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=10737,clear=1528,ko=536 3:n=5136,value=13165,clear=4582,ko=554 4:n=5136,value=11559,clear=4121,ko=1015
+Alternative: move4
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=49757 wins=1 status=t47,45: lead fainted

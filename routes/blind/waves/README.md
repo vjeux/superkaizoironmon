@@ -17,6 +17,14 @@ Blissey in [9,927](7171/09900/9927.route) was the original starter. It finished 
 
 [Games 13,315–19,458](13315/README.md) added 6,144 draws with 51,653 decisions, 13 Boulder Badges and two more trips to Vermilion gym. [Glalie](13315/15800/15840.txt) was paralyzed and fell to Crobat's Blast Burn after 46 trainer wins. [Venusaur](13315/15100/15128.txt) reached the leader at 154/154 with 48 wins. Xatu burned it with Flame Wheel and crit on a subsequent hit. The last Aurora Beam defeated Xatu, but when Octillery came in Venusaur fainted to burn damage before the next menu. The recorded tree had predicted 4,608 clears in 4,608 samples for that attack: it stopped charging burn damage as soon as Xatu fainted. This is a case where winning the immediate duel did **not** mean reaching another decision. There was no offered medicine at 13/154; merely correcting the forecast cannot prove the run was salvageable. [Tape](13315/15100/15128.route) · [review](13315/15100/15128.tsv).
 
+## Wave 19,459: two losses on open roads
+
+[Games 19,459–28,674](19459/README.md) added 9,216 draws, 77,120 decisions and 26 Boulder Badges. Two runners went on past Misty. [Weezing](19459/23900/23938.txt) started a new Route 25 trainer at 20/145 after a prolonged sleep battle. [Steelix](19459/27600/27654.txt) survived Route 25, healed, then entered its fourth Route 6 fight at 15/165. It spent the last Hyper Voice on Jynx. Jirachi resisted Normal anyway in this generation, so saving that PP alone isn't a convincing fix. ThunderPunch was preferred over Pursuit, but Jirachi's Crabhammer ended the run. [Tape](19459/27600/27654.route) · [review](19459/27600/27654.tsv).
+
+Both losses raise a route question before the attack choice: can we reach the Center safely between trainers? Neither route is a locked gym. In this version, several trainers can interrupt a single long walk with no recovery decision in between. The appropriate comparison is the cost of backtracking versus entering the next battle badly hurt, not trying a different input on either cartridge.
+
+Across these first five parallel waves, **28,416** numbered draws have matched power-on replays and **237,111** commitments have a review. There are 68 confirmed Boulder Badges and seven runs past the Cascade Badge check. The indexes include 341 unresolved holds and eight draws with no legal starter. A prefix is still a prefix; neither category is a completed defeat. No run in these waves reached the mandatory Safari replacement.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

@@ -1,0 +1,92 @@
+#1 frame 9764
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | SNORUNT L5 HP 20/20 PRESSURE effective [hp,atk,def,spe,spa,spd]=[20, 11, 12, 9, 8, 12] status=00
+vs DUGTRIO L8 bar 48/48 public types=[4, 4] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: THIEF power=40 acc=100 type=17 prio=0 contact PP 10 special ability-adjusted acc=100
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=158 transitions=9579 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=10346,clear=1944,ko=360 2:n=768,value=5839,clear=392,ko=376 3:n=2304,value=6008,clear=1205,ko=1099 4:n=768,value=5890,clear=395,ko=373
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10608
+level-up: SANDSTORM power=0 acc=0 type=5 prio=0
+1: DRAGON RAGE power=1 acc=100 type=16 prio=0
+2: BONE CLUB power=65 acc=85 type=4 prio=0
+3: THIEF power=40 acc=100 type=17 prio=0 contact
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 35924
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SNORUNT L8 PRESSURE [26, 15, 17, 12, 11, 16] ["DRAGON RAGE", "BONE CLUB", "THIEF", "ROCK SLIDE"] strength=11712
+Checkpoint: crossing-v1 estimated scout minus keep value +0.013417; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 26/26 status 00 bag [28, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36836
+Forest: SWELLOW L5; commit on capture, without checking its stats | map 1000 level 8 HP 26/26 status 00 bag [28, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 5, public BST 430, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37937
+Forest: CARVANHA L9; commit on capture, without checking its stats | map 1000 level 8 HP 26/26 status 00 bag [28, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 9, public BST 305, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38723
+Forest: SNEASEL L8; commit on capture, without checking its stats | map 1000 level 8 HP 26/26 status 00 bag [28, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 430, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 39090
+wild SNEASEL L8: flee or spend medicine; HP 16/26 status=80
+item0: id=28 heal=80
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 39881
+Forest: SWELLOW L6; commit on capture, without checking its stats | map 1000 level 8 HP 14/26 status 80 bag [28, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 430, encounter 4. Compare potential to capture exposure without seeing stats.
+#9 frame 39881
+wild SWELLOW L6: flee or spend medicine; HP 14/26 status=80
+item0: id=28 heal=80
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 40172
+wild SWELLOW L6: flee or spend medicine; HP 5/26 status=80
+item0: id=28 heal=80
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: flee
+commit	10	item1	Treat urgent damage or status in battle before attempting another escape.
+#11 frame 40848
+wild SWELLOW L6: flee or spend medicine; HP 16/26 status=80
+item0: id=28 heal=80
+legal: flee item0
+Alternative: item0
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 41137
+wild SWELLOW L6: flee or spend medicine; HP 8/26 status=80
+item0: id=28 heal=80
+legal: flee item0
+Alternative: flee
+commit	12	item0	Treat urgent damage or status in battle before attempting another escape.
+#13 frame 42267
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 8 HP 11/26 status 80 bag []
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+ended: frames=43814 wins=1 status=v26,26: lead fainted in field or wild encounter

@@ -1,0 +1,160 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [187]
+battle lab wins=0 map=4003 | LOTAD L5 HP 19/19 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[19, 11, 10, 6, 7, 10] status=00
+vs FARFETCH'D L8 bar 48/48 public types=[0, 2] BST=352
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+2: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1167 transitions=13072 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=3595,clear=793,ko=1511 2:n=768,value=2439,clear=198,ko=570 3:n=768,value=2543,clear=204,ko=564 4:n=2304,value=4500,clear=947,ko=1357
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10216
+battle lab wins=0 map=4003 | LOTAD L5 HP 1/19 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[19, 11, 10, 6, 7, 10] status=00
+vs FARFETCH'D L8 bar 6/48 public types=[0, 2] BST=352
+Exposure: since previous prompt HP 19 -> 1, opposing bar 48 -> 6. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+2: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6 transitions=6167 predictor=pressure reply-window-loss=Some(18) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=-387,clear=35,ko=733 2:n=768,value=-387,clear=35,ko=733 3:n=2304,value=11696,clear=2175,ko=129 4:n=2304,value=-328,clear=115,ko=2189
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10863
+level-up: AEROBLAST power=100 acc=95 type=2 prio=0
+1: ROCK TOMB power=50 acc=80 type=5 prio=0
+2: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+4: SONICBOOM power=1 acc=90 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26615
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild WURMPLE L5: flee or spend medicine; HP 16/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27486
+wild WURMPLE L5: flee or spend medicine; HP 16/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 36982
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LOTAD L7 MARVEL SCALE [22, 13, 13, 7, 8, 12] ["ROCK TOMB", "SEISMIC TOSS", "EXTREMESPEED", "AEROBLAST"] strength=6132
+Checkpoint: crossing-v1 estimated scout minus keep value +0.028157; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 22/22 status 00 bag [187, 15, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 37869
+Forest: SHIFTRY L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [187, 15, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 480, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 38074
+wild SHIFTRY L6: flee or spend medicine; HP 17/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 38287
+wild SHIFTRY L6: flee or spend medicine; HP 17/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 38302
+wild capture: 11 throws in budget, HP 17/22; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	10	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#11 frame 39291
+wild SHIFTRY L6: flee or spend medicine; HP 11/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 39308
+wild capture: 10 throws in budget, HP 11/22; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	12	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#13 frame 41107
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+Forest: SHIFTRY L5; commit on capture, without checking its stats | map 1000 level 7 HP 11/22 status 00 bag [187, 15, 13]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 5, public BST 480, encounter 2. Compare potential to capture exposure without seeing stats.
+#14 frame 41107
+wild SHIFTRY L5: flee or spend medicine; HP 11/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	14	flee	Avoid exposure and preserve medicine on a wild encounter.
+#15 frame 41862
+Forest: HARIYAMA L6; commit on capture, without checking its stats | map 1000 level 7 HP 11/22 status 00 bag [187, 15, 13]
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 6, public BST 474, encounter 3. Compare potential to capture exposure without seeing stats.
+#16 frame 41862
+wild HARIYAMA L6: flee or spend medicine; HP 11/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	16	flee	Avoid exposure and preserve medicine on a wild encounter.
+#17 frame 42639
+Forest: HARIYAMA L6; commit on capture, without checking its stats | map 1000 level 7 HP 11/22 status 00 bag [187, 15, 13]
+legal: catch pass keep
+Alternative: catch
+commit	17	pass	Forest candidate: level 6, public BST 474, encounter 4. Compare potential to capture exposure without seeing stats.
+#18 frame 42639
+wild HARIYAMA L6: flee or spend medicine; HP 11/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	18	flee	Avoid exposure and preserve medicine on a wild encounter.
+#19 frame 43697
+Forest: SHIFTRY L6; commit on capture, without checking its stats | map 1000 level 7 HP 11/22 status 00 bag [187, 15, 13]
+legal: catch pass keep
+Alternative: catch
+commit	19	pass	Forest candidate: level 6, public BST 480, encounter 5. Compare potential to capture exposure without seeing stats.
+#20 frame 43697
+wild SHIFTRY L6: flee or spend medicine; HP 11/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	20	flee	Avoid exposure and preserve medicine on a wild encounter.
+#21 frame 43901
+wild SHIFTRY L6: flee or spend medicine; HP 6/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	21	item2	Treat urgent damage or status in battle before attempting another escape.
+#22 frame 46191
+Forest: HARIYAMA L8; commit on capture, without checking its stats | map 1000 level 7 HP 12/22 status 00 bag [187, 15]
+legal: catch pass keep
+Alternative: pass
+commit	22	catch	Forest candidate: level 8, public BST 474, encounter 6. Compare potential to capture exposure without seeing stats.
+#23 frame 46191
+wild capture: 4 throws in budget, HP 12/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	23	ball	Spend one reserved capture attempt without attacking the wild target.
+#24 frame 47022
+wild capture: 3 throws in budget, HP 12/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	24	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=50579 wins=1 status=not at wild prompt

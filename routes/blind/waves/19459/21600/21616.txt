@@ -1,0 +1,68 @@
+#1 frame 9894
+Bedroom PC withdrawn; bag IDs [211]
+battle lab wins=0 map=4003 | CRADILY L5 HP 25/25 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[25, 13, 20, 8, 15, 8] status=00
+vs CROCONAW L8 bar 48/48 public types=[11, 11] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: SAND TOMB power=15 acc=70 type=4 prio=0 PP 15 physical ability-adjusted acc=70
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2241 transitions=15761 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2304,value=4740,clear=991,ko=1313 2:n=2304,value=7793,clear=1512,ko=792 3:n=768,value=1994,clear=173,ko=595 4:n=768,value=3040,clear=233,ko=535
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10564
+battle lab wins=0 map=4003 | CRADILY L5 HP 25/25 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[25, 13, 20, 8, 15, 8] status=00
+vs CROCONAW L8 bar 18/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: SAND TOMB power=15 acc=70 type=4 prio=0 PP 15 physical ability-adjusted acc=70
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=376 transitions=10475 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2304,value=11372,clear=2128,ko=176 2:n=2304,value=12450,clear=2304,ko=0 3:n=768,value=9240,clear=588,ko=180 4:n=768,value=9242,clear=588,ko=180
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11429
+level-up: SLUDGE BOMB power=90 acc=100 type=3 prio=0
+1: SAND TOMB power=15 acc=70 type=4 prio=0
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26207
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MINUN L5: flee or spend medicine; HP 22/34 status=00
+item1: id=28 heal=80
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26518
+wild MINUN L5: flee or spend medicine; HP 18/34 status=08
+item1: id=28 heal=80
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 26880
+wild MINUN L5: flee or spend medicine; HP 1/34 status=08
+item1: id=28 heal=80
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: flee
+commit	6	item2	Treat urgent damage or status in battle before attempting another escape.
+#7 frame 27639
+wild MINUN L5: flee or spend medicine; HP 4/34 status=08
+item1: id=28 heal=80
+legal: flee item1
+Alternative: flee
+commit	7	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=29448 wins=1 status=n: lead fainted in field or wild encounter
