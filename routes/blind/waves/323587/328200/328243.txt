@@ -1,0 +1,62 @@
+#1 frame 9758
+Bedroom PC withdrawn; bag IDs [218]
+battle lab wins=0 map=4003 | SWAMPERT L5 HP 29/29 STURDY effective [hp,atk,def,spe,spa,spd]=[29, 15, 9, 11, 16, 13] status=00
+vs AZUMARILL L8 bar 48/48 public types=[11, 11] BST=410
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=3 slower=37. Not observed enemy speed.
+1: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 30 special ability-adjusted acc=100
+3: CHARM power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6514 transitions=22840 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=3348,clear=849,ko=1743 3:n=2592,value=2857,clear=756,ko=1835 4:n=1056,value=2814,clear=304,ko=752
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10256
+battle lab wins=0 map=4003 | SWAMPERT L5 HP 29/29 STURDY effective [hp,atk,def,spe,spa,spd]=[29, 15, 9, 11, 16, 13] status=00
+vs AZUMARILL L8 bar 20/48 public types=[11, 11] BST=410
+Exposure: since previous prompt HP 29 -> 29, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=3 slower=37. Not observed enemy speed.
+1: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 29 special ability-adjusted acc=100
+3: CHARM power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=94 transitions=10406 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=12450,clear=2592,ko=0 3:n=2592,value=12023,clear=2522,ko=70 4:n=1056,value=11771,clear=1006,ko=50
+Alternative: move3
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10786
+level-up: REFLECT power=0 acc=0 type=14 prio=0
+1: DISABLE power=0 acc=55 type=0 prio=0
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0
+3: CHARM power=0 acc=100 type=0 prio=0
+4: BITE power=60 acc=100 type=17 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36331
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SWAMPERT L8 STURDY [41, 22, 11, 15, 23, 18] ["DISABLE", "THUNDERSHOCK", "CHARM", "BITE"] strength=11880
+Checkpoint: crossing-v1 estimated scout minus keep value -0.013485; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 control gain=-0.013485006689082828 margin=true seek=false
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 41/41 status 00 bag [218, 210, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 37911
+wild ARMALDO L8: flee or spend medicine; HP 31/41 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 38222
+wild ARMALDO L8: flee or spend medicine; HP 29/41 status=80
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=38427 wins=1 status=t47,45: lead fainted in field or wild encounter

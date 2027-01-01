@@ -1,0 +1,50 @@
+#1 frame 9837
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | TOGETIC L5 HP 30/30 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[30, 15, 8, 7, 7, 14] status=00
+vs TENTACOOL L8 bar 48/48 public types=[11, 3] BST=335
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3847 transitions=18699 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=3323,clear=343,ko=712 2:n=2592,value=4881,clear=1142,ko=1448 3:n=2592,value=4583,clear=1085,ko=1506
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10174
+battle lab wins=0 map=4003 | TOGETIC L5 HP 22/30 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[30, 15, 8, 7, 7, 14] status=00
+vs TENTACOOL L8 bar 23/48 public types=[11, 3] BST=335
+Exposure: since previous prompt HP 30 -> 22, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 19 physical ability-adjusted acc=85
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=172 transitions=10332 predictor=pressure+seen-priority reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=10390,clear=898,ko=158 2:n=2592,value=11964,clear=2500,ko=92 3:n=2592,value=11413,clear=2400,ko=192
+Alternative: move3
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 25054
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild PINSIR L5: flee or spend medicine; HP 29/39 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 25268
+wild PINSIR L5: flee or spend medicine; HP 15/39 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 25476
+wild PINSIR L5: flee or spend medicine; HP 2/39 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	5	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=26061 wins=1 status=n: lead fainted during capture

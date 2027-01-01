@@ -1,0 +1,63 @@
+#1 frame 9940
+Bedroom PC withdrawn; bag IDs [30]
+battle lab wins=0 map=4003 | BAYLEEF L5 HP 24/24 PICKUP effective [hp,atk,def,spe,spa,spd]=[24, 16, 12, 9, 14, 7] status=00
+vs YANMA L8 bar 48/48 public types=[6, 2] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: HARDEN power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+2: TAIL GLOW power=0 acc=100 type=6 prio=0 PP 20 status ability-adjusted acc=100
+3: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1469 transitions=14061 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=2745,clear=216,ko=552 2:n=2304,value=4042,clear=869,ko=1435 3:n=2304,value=4765,clear=993,ko=1311 4:n=768,value=2384,clear=195,ko=573
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10437
+battle lab wins=0 map=4003 | BAYLEEF L5 HP 24/24 PICKUP effective [hp,atk,def,spe,spa,spd]=[24, 16, 12, 9, 14, 7] status=00
+vs YANMA L8 bar 28/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: HARDEN power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+2: TAIL GLOW power=0 acc=100 type=6 prio=0 PP 20 status ability-adjusted acc=100
+3: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=494 transitions=12235 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3380,clear=252,ko=516 2:n=2304,value=5254,clear=1076,ko=1228 3:n=2304,value=6125,clear=1225,ko=1079 4:n=768,value=3544,clear=261,ko=507
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10841
+battle lab wins=0 map=4003 | BAYLEEF L5 HP 10/24 PICKUP effective [hp,atk,def,spe,spa,spd]=[24, 16, 12, 9, 14, 7] status=00
+vs YANMA L8 bar 9/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 24 -> 10, opposing bar 28 -> 9. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: HARDEN power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+2: TAIL GLOW power=0 acc=100 type=6 prio=0 PP 20 status ability-adjusted acc=100
+3: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=30 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=51 transitions=9795 predictor=pressure reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1152,value=9798,clear=929,ko=223 2:n=432,value=861,clear=60,ko=372 3:n=2208,value=12450,clear=2208,ko=0 4:n=432,value=4816,clear=187,ko=245 5:n=2208,value=11408,clear=2045,ko=163
+Alternative: item0
+commit	3	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 11695
+level-up: MIST BALL power=70 acc=100 type=14 prio=0
+1: HARDEN power=0 acc=0 type=0 prio=0
+2: TAIL GLOW power=0 acc=100 type=6 prio=0
+3: ICE BEAM power=95 acc=100 type=15 prio=0
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 17619
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild JYNX L6: flee or spend medicine; HP 28/32 status=00
+item0: id=30 heal=50
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=17833 wins=1 status=n: lead fainted in field or wild encounter

@@ -246,6 +246,18 @@ There are 94,926 reviewed decisions, 118 holds and five no-starter records among
 
 [Grumpig 313,907](311299/313900/313907.txt) exposed a different error. Taunting or disabling an attack is not the same as running out of moves. Here it was Torment: Karate Chop was temporarily blocked, DynamicPunch was empty, and Spit Up was excluded because it had no Stockpile charge. That left only Memento on the controller menu, even at full health. The [post-trial fallback](../../../tools/tas/src/coach.rs) can spend a turn on Spit Up to change the last move in that narrow case, never counting it as damage. No frozen trial decision was changed.
 
+## Wave 323,587: the Forest trial ends without a winner
+
+[Games 323,587–335,874](323587/README.md) have 12,288 verified records and 106,875 reviewed choices. There were 105 holds, two no-starter records, 34 Boulder Badges, five Route 25 appearances and three third badges.
+
+**Keep the original policy.** The [six-wave record](323587/STRATEGY.md) contains 68,392 of the 73,728 assignments. Both arms produced 87 observed Boulder Badges. This is not evidence of equivalence. The [two interruptions](../FOREST-INTERRUPTION.md) left 2,663 control and 2,673 challenger outcomes unavailable. Among the only runners whose choice could differ, the original policy had 253 first-two-trainer clears and 12 badges out of 1,467 observed, versus 220 and 7 out of 1,481 for additional scouting. Those numbers do not support adopting the challenger. They do not prove the original is better either. No replacements, extensions of the test, or retrospective changes of the primary endpoint.
+
+[Blastoise 327,318](323587/327300/327318.txt) was poisoned at 8/121 HP. A critical Thunder knocked out Spinda to win the 55th battle, but escaping a wild Walrein did not save the runner from a field faint. [Stock replay](323587/327300/327318.badges.tsv): 434,718 masks, LE16 SHA-256 `3f2af3cf267891c83dab2fa464909726382c704ba30dae707298740e92fe6cb2`.
+
+[Typhlosion 333,747](323587/333700/333747.txt) spent the final Cross Chop on Magneton in Rock Tunnel. Delcatty survived both hits of Twineedle and used Signal Beam against the 4/169 HP runner. [Stock replay](323587/333700/333747.badges.tsv): 385,466 masks, LE16 SHA-256 `ce2dd1f2477cecf7115ddf7cd8bb58257cdd981ff596c28eeae99417d50ce73e`.
+
+[Gyarados 334,225](323587/334200/334225.txt) had 39/84 HP on Route 9. Air Cutter scored higher overall, but AncientPower, with only three PP left, had four more projected clears in 4,320 samples. Air Cutter hit, Pinsir survived and Egg Bomb ended the run. The projected difference is too small to conclude that the alternative was better. [Stock replay](323587/334200/334225.badges.tsv): 333,774 masks, LE16 SHA-256 `55b80573c8a5f7100f16252f97c31a54acf6fba4604be9e1de9df9f622da21e8`.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

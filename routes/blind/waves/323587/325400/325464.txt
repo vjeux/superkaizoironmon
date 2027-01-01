@@ -1,0 +1,177 @@
+#1 frame 9740
+Bedroom PC withdrawn; bag IDs [70]
+battle lab wins=0 map=4003 | NUMEL L5 HP 22/22 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[22, 11, 10, 10, 11, 8] status=00
+vs BUTTERFREE L8 bar 48/48 public types=[6, 2] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+3: DESTINY BOND power=0 acc=0 type=7 prio=0 PP 5 status ability-adjusted acc=100
+4: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1053 transitions=12593 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=5903,clear=1335,ko=1257 2:n=2592,value=3477,clear=868,ko=1724 4:n=1056,value=2451,clear=273,ko=783
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10251
+battle lab wins=0 map=4003 | NUMEL L5 HP 22/22 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[22, 11, 10, 10, 11, 8] status=00
+vs BUTTERFREE L8 bar 1/48 public types=[6, 2] BST=385
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+2: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+3: DESTINY BOND power=0 acc=0 type=7 prio=0 PP 5 status ability-adjusted acc=100
+4: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=178 transitions=7856 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=7615,clear=677,ko=379 2:n=2592,value=7918,clear=1720,ko=872 4:n=2592,value=8163,clear=1767,ko=825
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 25737
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild OCTILLERY L5: flee or spend medicine; HP 15/30 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26916
+wild OCTILLERY L3: flee or spend medicine; HP 15/30 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 36504
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: NUMEL L8 SWIFT SWIM [30, 15, 14, 14, 14, 10] ["ROCK SLIDE", "AIR CUTTER", "DESTINY BOND", "BRICK BREAK"] strength=10780
+Checkpoint: crossing-v1 estimated scout minus keep value +0.025941; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 scout gain=0.025941004187310504 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 30/30 status 00 bag [70, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 37391
+Forest: CRADILY L6; commit on capture, without checking its stats | map 1000 level 8 HP 30/30 status 00 bag [70, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 495, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 38161
+Forest: CRADILY L8; commit on capture, without checking its stats | map 1000 level 8 HP 30/30 status 00 bag [70, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 495, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 38161
+wild capture: 4 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39212
+wild capture: 3 throws in budget, HP 27/30; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 3 HP loss repeats: failed throw or failed escape -> 24 HP; heal 20 then take a hit -> 27 HP; heal then two hits -> 24 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 39843
+wild capture: 2 throws in budget, HP 27/30; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 3 HP loss repeats: failed throw or failed escape -> 24 HP; heal 20 then take a hit -> 27 HP; heal then two hits -> 24 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 40480
+wild capture: 1 throws in budget, HP 14/30; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 13 HP loss repeats: failed throw or failed escape -> 1 HP; heal 20 then take a hit -> 17 HP; heal then two hits -> 4 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 41109
+wild CRADILY L8: flee or spend medicine; HP 14/30 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	12	flee	Avoid exposure and preserve medicine on a wild encounter.
+#13 frame 41260
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 8 HP 14/30 status 00 bag [70, 13]
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#14 frame 49973
+battle trainer wins=1 map=1000 | NUMEL L8 HP 30/30 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[30, 15, 14, 14, 14, 10] status=00
+vs PONYTA L9 bar 48/48 public types=[10, 10] BST=410
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+3: DESTINY BOND power=0 acc=0 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=3800 transitions=34052 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9903,clear=3561,ko=1575 2:n=5136,value=9018,clear=3305,ko=1831 4:n=2064,value=8914,clear=1311,ko=753
+Alternative: move2
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 50385
+battle trainer wins=1 map=1000 | NUMEL L8 HP 30/30 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[30, 15, 14, 14, 14, 10] status=00
+vs PONYTA L9 bar 26/48 public types=[10, 10] BST=410
+Exposure: since previous prompt HP 30 -> 30, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+2: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+3: DESTINY BOND power=0 acc=0 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=609 transitions=25058 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11337,clear=3990,ko=1146 2:n=2064,value=11131,clear=1579,ko=485 4:n=5136,value=11193,clear=3942,ko=1194
+Alternative: move4
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 50959
+battle trainer wins=1 map=1000 | NUMEL L8 HP 3/30 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[30, 15, 14, 14, 14, 10] status=00
+vs PONYTA L9 bar 48/48 public types=[10, 10] BST=410
+Exposure: since previous prompt HP 30 -> 3, opposing bar 26 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=90
+2: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+3: DESTINY BOND power=0 acc=0 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item2: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item1 item2
+Tree: nodes=307 transitions=17393 predictor=smart-partial reply-window-loss=Some(27) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=-980,clear=6,ko=4602 2:n=1536,value=-971,clear=3,ko=1533 4:n=1536,value=-971,clear=3,ko=1533 5:n=4608,value=-835,clear=51,ko=4557
+Alternative: move1
+commit	16	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 51741
+battle trainer wins=1 map=1000 | NUMEL L8 HP 5/30 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[30, 15, 14, 14, 14, 10] status=00
+vs PONYTA L9 bar 48/48 public types=[10, 10] BST=410
+Exposure: since previous prompt HP 3 -> 5, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=90
+2: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+3: DESTINY BOND power=0 acc=0 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item1
+Tree: nodes=167 transitions=15378 predictor=smart-partial reply-window-loss=Some(25) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=-990,clear=3,ko=4605 2:n=1536,value=-990,clear=1,ko=1535 4:n=1536,value=-1000,clear=0,ko=1536 5:n=4608,value=-985,clear=5,ko=4603
+Alternative: move1
+commit	17	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 52430
+battle trainer wins=1 map=1000 | NUMEL L8 HP 18/30 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[30, 15, 14, 14, 14, 10] status=00
+vs PONYTA L9 bar 48/48 public types=[10, 10] BST=410
+Exposure: since previous prompt HP 5 -> 18, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=90
+2: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+3: DESTINY BOND power=0 acc=0 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=35 transitions=12441 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=-986,clear=5,ko=5131 2:n=5136,value=-997,clear=1,ko=5135 4:n=2064,value=-993,clear=1,ko=2063
+Alternative: move2
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=52565 wins=1 status=t47,45: lead fainted

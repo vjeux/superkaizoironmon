@@ -1,0 +1,114 @@
+#1 frame 9866
+Bedroom PC withdrawn; bag IDs [95]
+battle lab wins=0 map=4003 | TRAPINCH L5 HP 23/23 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[23, 9, 13, 9, 9, 7] status=00
+vs NUMEL L8 bar 48/48 public types=[10, 4] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+4: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2497 transitions=17605 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=1056,value=3106,clear=326,ko=730 3:n=2592,value=5197,clear=1208,ko=1384 4:n=2592,value=6283,clear=1414,ko=1178
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10606
+battle lab wins=0 map=4003 | TRAPINCH L5 HP 10/23 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[23, 9, 13, 9, 9, 7] status=00
+vs NUMEL L8 bar 24/48 public types=[10, 4] BST=305
+Exposure: since previous prompt HP 23 -> 10, opposing bar 48 -> 24. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+4: MUD SHOT power=55 acc=95 type=4 prio=0 PP 14 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=93 transitions=8545 predictor=pressure reply-window-loss=Some(13) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=1056,value=1968,clear=234,ko=822 3:n=2592,value=5210,clear=1202,ko=1390 4:n=2592,value=7459,clear=1631,ko=961
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36476
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: TRAPINCH L7 CHLOROPHYLL [29, 12, 16, 10, 10, 8] ["SPIDER WEB", "SLAM", "SING", "MUD SHOT"] strength=3760
+Checkpoint: crossing-v1 estimated scout minus keep value +0.043575; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 scout gain=0.043575371498133016 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 29/29 status 00 bag [95, 179, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37383
+Forest: MAGNEMITE L8; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [95, 179, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 325, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38142
+Forest: BELLSPROUT L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [95, 179, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 300, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38916
+Forest: STEELIX L8; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [95, 179, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 510, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 38916
+wild capture: 4 throws in budget, HP 29/29; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39755
+wild capture: 3 throws in budget, HP 14/29; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 15 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 14 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	8	item2	Survive another observed hit before risking a throw.
+#9 frame 40511
+wild capture: 3 throws in budget, HP 19/29; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 41288
+wild capture: 2 throws in budget, HP 5/29; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	10	flee	Break off a catch when another observed hit would knock out the lead.
+#11 frame 41647
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 5/29 status 00 bag [95, 179]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 49899
+battle trainer wins=1 map=1000 | TRAPINCH L7 HP 29/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 12, 16, 10, 10, 8] status=00
+vs MEDITITE L9 bar 48/48 public types=[1, 14] BST=280
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=4 slower=37. Not observed enemy speed.
+1: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+4: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=14465 transitions=53612 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=6516,clear=1017,ko=1041 3:n=5136,value=7165,clear=2731,ko=2373 4:n=5136,value=6965,clear=2668,ko=2450
+Alternative: move4
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 50242
+battle trainer wins=1 map=1000 | TRAPINCH L7 HP 12/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 12, 16, 10, 10, 8] status=00
+vs MEDITITE L9 bar 48/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 29 -> 12, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=4 slower=37. Not observed enemy speed.
+1: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: SING power=0 acc=55 type=0 prio=0 PP 14 status ability-adjusted acc=55
+4: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=24 transitions=12396 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=-1000,clear=0,ko=5136 3:n=2064,value=-1000,clear=0,ko=2064 4:n=5136,value=-1000,clear=0,ko=5136
+Alternative: move2
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=50367 wins=1 status=t47,45: lead fainted

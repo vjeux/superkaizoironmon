@@ -1,0 +1,208 @@
+#1 frame 9903
+Bedroom PC withdrawn; bag IDs [66]
+battle lab wins=0 map=4003 | SHARPEDO L5 HP 20/20 NATURAL CURE effective [hp,atk,def,spe,spa,spd]=[20, 10, 14, 14, 17, 9] status=00
+vs MURKROW L8 bar 48/48 public types=[17, 2] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3940 transitions=16582 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=677,clear=97,ko=671 2:n=2304,value=866,clear=324,ko=1980 3:n=768,value=642,clear=95,ko=673 4:n=2304,value=1767,clear=479,ko=1825
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10253
+battle lab wins=0 map=4003 | SHARPEDO L5 HP 20/20 NATURAL CURE effective [hp,atk,def,spe,spa,spd]=[20, 10, 14, 14, 17, 9] status=00
+vs MURKROW L8 bar 18/48 public types=[17, 2] BST=405
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 19 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=263 transitions=9480 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=4512,clear=316,ko=452 2:n=2304,value=5258,clear=1076,ko=1228 3:n=768,value=4600,clear=321,ko=447 4:n=2304,value=10249,clear=1927,ko=377
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11013
+level-up: FRENZY PLANT power=150 acc=90 type=12 prio=0
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact
+3: HORN ATTACK power=65 acc=100 type=0 prio=0 contact
+4: WATER PULSE power=60 acc=100 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36653
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SHARPEDO L7 NATURAL CURE [25, 12, 18, 18, 22, 11] ["AERIAL ACE", "CROSS CHOP", "FRENZY PLANT", "WATER PULSE"] strength=21582
+Checkpoint: crossing-v1 estimated scout minus keep value +0.007053; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 control gain=0.007052931891102093 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 25/25 status 00 bag [66, 182, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37586
+Forest: JOLTEON L6; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [66, 182, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 525, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38383
+Forest: LEDIAN L8; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [66, 182, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 390, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 39189
+Forest: DEWGONG L8; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [66, 182, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 475, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 39189
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40012
+wild capture: 3 throws in budget, HP 24/25; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 1 HP loss repeats: failed throw or failed escape -> 23 HP; heal 20 then take a hit -> 24 HP; heal then two hits -> 23 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 52766
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | DEWGONG L8 HP 31/31 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[31, 13, 24, 24, 8, 23] status=00
+vs CLEFFA L9 bar 48/48 public types=[0, 0] BST=218
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: KNOCK OFF power=20 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SUBMISSION power=80 acc=80 type=1 prio=0 contact PP 25 physical ability-adjusted acc=80
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=1690 transitions=30667 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2064,value=13738,clear=1970,ko=94 2:n=5136,value=13998,clear=4957,ko=179 4:n=5136,value=14620,clear=5053,ko=83
+Alternative: move2
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53633
+battle trainer wins=1 map=1000 | DEWGONG L8 HP 28/31 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[31, 13, 24, 24, 8, 23] status=00
+vs DEWGONG L9 bar 48/48 public types=[11, 15] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: KNOCK OFF power=20 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SUBMISSION power=80 acc=80 type=1 prio=0 contact PP 25 physical ability-adjusted acc=80
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 9 physical ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=9084 transitions=46306 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2064,value=8712,clear=1317,ko=713 2:n=5136,value=9497,clear=3561,ko=1505 4:n=5136,value=10348,clear=3803,ko=1271
+Alternative: move2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 54225
+battle trainer wins=1 map=1000 | DEWGONG L8 HP 17/31 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[31, 13, 24, 24, 8, 23] status=00
+vs DEWGONG L9 bar 15/48 public types=[11, 15] BST=475
+Exposure: since previous prompt HP 28 -> 17, opposing bar 48 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: KNOCK OFF power=20 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SUBMISSION power=80 acc=80 type=1 prio=0 contact PP 25 physical ability-adjusted acc=80
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 8 physical ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=217 transitions=20679 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2064,value=9064,clear=1396,ko=668 2:n=5136,value=11850,clear=4407,ko=729 4:n=5136,value=11015,clear=4103,ko=1033
+Alternative: move4
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54658
+battle trainer wins=1 map=1000 | DEWGONG L8 HP 7/31 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[31, 13, 24, 24, 8, 23] status=00
+vs DEWGONG L9 bar 15/48 public types=[11, 15] BST=475
+Exposure: since previous prompt HP 17 -> 7, opposing bar 15 -> 15. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: KNOCK OFF power=20 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SUBMISSION power=80 acc=80 type=1 prio=0 contact PP 24 physical ability-adjusted acc=80
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 8 physical ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4 item2
+Tree: nodes=344 transitions=19380 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(70) 1:n=1536,value=-87,clear=97,ko=1439 2:n=4608,value=5969,clear=2232,ko=2376 4:n=1536,value=2171,clear=333,ko=1203 5:n=4608,value=9222,clear=3230,ko=1378
+Alternative: move2
+commit	13	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 55601
+battle trainer wins=1 map=1000 | DEWGONG L8 HP 16/31 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[31, 13, 24, 24, 8, 23] status=00
+vs DEWGONG L9 bar 12/48 public types=[11, 15] BST=475
+Exposure: since previous prompt HP 7 -> 16, opposing bar 15 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: KNOCK OFF power=20 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SUBMISSION power=80 acc=80 type=1 prio=0 contact PP 24 physical ability-adjusted acc=80
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 8 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=123 transitions=17590 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2064,value=8275,clear=1296,ko=768 2:n=5136,value=12208,clear=4523,ko=613 4:n=5136,value=11492,clear=4261,ko=875
+Alternative: move4
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 56474
+level-up: RAPID SPIN power=20 acc=100 type=0 prio=0 contact
+1: KNOCK OFF power=20 acc=100 type=17 prio=0 contact
+2: SUBMISSION power=80 acc=80 type=1 prio=0 contact
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	15	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#16 frame 57216
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 11/37 status 00 bag [66, 182, 180]
+legal: press center
+Alternative: press
+commit	16	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#17 frame 65310
+battle trainer wins=2 map=1000 | DEWGONG L10 HP 37/37 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[37, 15, 29, 29, 8, 27] status=00
+vs LATIAS L11 bar 48/48 public types=[16, 14] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: KNOCK OFF power=20 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SUBMISSION power=80 acc=80 type=1 prio=0 contact PP 25 physical ability-adjusted acc=80
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move4
+Tree: nodes=35467 transitions=77798 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=1683,clear=243,ko=2929 2:n=2064,value=1450,clear=63,ko=1181 4:n=5136,value=1461,clear=158,ko=2936
+Alternative: move4
+commit	17	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 65745
+battle trainer wins=2 map=1000 | DEWGONG L10 HP 37/37 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[37, 15, 29, 7, 8, 27] status=40
+vs LATIAS L11 bar 44/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: KNOCK OFF power=20 acc=100 type=17 prio=0 contact PP 19 special ability-adjusted acc=100
+2: SUBMISSION power=80 acc=80 type=1 prio=0 contact PP 25 physical ability-adjusted acc=80
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move4
+Tree: nodes=40011 transitions=80226 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=1073,clear=2,ko=2916 2:n=2064,value=1005,clear=0,ko=1176 4:n=5136,value=1002,clear=2,ko=2913
+Alternative: move4
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 65973
+battle trainer wins=2 map=1000 | DEWGONG L10 HP 37/37 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[37, 15, 29, 7, 8, 27] status=40
+vs LATIAS L11 bar 44/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 37 -> 37, opposing bar 44 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: KNOCK OFF power=20 acc=100 type=17 prio=0 contact PP 19 special ability-adjusted acc=100 Disable unavailable
+2: SUBMISSION power=80 acc=80 type=1 prio=0 contact PP 25 physical ability-adjusted acc=80
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move2 move4
+Tree: nodes=37618 transitions=86207 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=1020,clear=41,ko=2945 4:n=6144,value=1023,clear=41,ko=2930
+Alternative: move2
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=66129 wins=2 status=done: lead fainted
