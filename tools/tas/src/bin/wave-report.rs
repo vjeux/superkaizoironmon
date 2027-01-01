@@ -9,7 +9,20 @@ use std::{
     path::Path,
     time::Duration,
 };
+#[path = "wave-report/tail.rs"]
+mod tail;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let raw = env::args().skip(1).collect::<Vec<_>>();
+    if let [first, count, part, parts, option] = raw.as_slice()
+        && option == "--tail"
+    {
+        return tail::notify(
+            first.parse()?,
+            count.parse()?,
+            part.parse()?,
+            parts.parse()?,
+        );
+    }
     let in_flight = env::args().any(|arg| arg == "--in-flight");
     let prompts = in_flight || env::args().any(|arg| arg == "--prompts");
     let args: Vec<usize> = env::args()
