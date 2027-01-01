@@ -81,8 +81,10 @@ fn recoil_is_not_part_of_the_enemy_hit() {
     h.move_start(true, 18);
     assert_eq!(h.loss(10), Some(8));
 }
+mod storm;
 #[derive(Default)]
 pub(super) struct Intel {
+    storm: storm::Storm,
     pub observed: Reply,
     pub interrupted: Option<String>,
     // Built from the hash-checked stock reference and already displayed moves.
@@ -323,6 +325,9 @@ fn only_first_two_forest_trainers_and_displayed_moves() {
     assert_eq!(tells.seen, [87, 66, 0, 0]);
 }
 impl Intel {
+    pub(super) fn storm_ticks(&self) -> [u8; 2] {
+        self.storm.ticks()
+    }
     pub(super) fn carry_thief(&mut self) {
         self.sent = 2;
         self.turns = 1;
@@ -354,6 +359,7 @@ impl Intel {
         let mut recharging_move = false;
         let mut foe_missed = false;
         for l in lines.lines() {
+            self.storm.observe(l);
             if let Some(w) = read_weather(l) {
                 if self.weather != Some(w) {
                     notes.enemy_changed();
@@ -610,6 +616,7 @@ impl Intel {
             reserves: self.reserves,
             gym_tail: self.gym_tail,
             post_ko_residual: self.post_ko_residual,
+            storm_ticks: self.storm_ticks(),
             repeat_id: self
                 .tells
                 .last

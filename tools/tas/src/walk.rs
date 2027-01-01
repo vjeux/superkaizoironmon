@@ -324,11 +324,21 @@ impl Play {
             }
         }
         self.fixed("w map:3.43 s map:3.3 v22,19 heal n e map:3.44")?;
-        if self.pos() != (0, 9) || self.blind_mut().wins != wins {
+        // A trainer can turn into line of sight on the reverse leg. Their
+        // real fight and XP stand. Validate the destination, not an assumed
+        // invariant that the number of victories never increased (#57093).
+        let after = self.blind_mut().wins;
+        if self.pos() != (0, 9) || after < wins || self.r(0x20242da, 2) == 0 {
             return Err("unexpected Route 25 recovery path".into());
         }
+        if after > wins {
+            crate::coach::event(&format!(
+                "Checkpoint: {} extra trainer wins on Route 25 recovery; continue from the west entrance.",
+                after - wins
+            ));
+        }
         println!(
-            "road-center\t{}\tRoute 25, {wins} wins, {} return steps",
+            "road-center\t{}\tRoute 25, {after} wins, {} return steps",
             self.inputs.len(),
             trail.len() - 1
         );
@@ -760,6 +770,12 @@ impl Play {
     }
     pub fn walk(&mut self, t: &str) -> Result<()> {
         let interrupt = crate::coach::active() && self.map() == 3044 && t == "v51,4";
+        if crate::coach::active() && self.map() == 1082 && t == "v2,3" && self.pos() == (27, 12) {
+            self.blind_mut().tunnel_west = true;
+            let out = self.walk_segment(t, false);
+            self.blind_mut().tunnel_west = false;
+            return out;
+        }
         self.walk_segment(t, interrupt)
     }
     // This is a walk to Bill, not a dungeon or a gym. Other walks (including

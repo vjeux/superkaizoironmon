@@ -55,6 +55,7 @@ pub struct Context {
     // block. Zero selects the baseline (also used outside that block).
     pub gym_tail: u8,
     pub post_ko_residual: bool,
+    pub storm_ticks: [u8; 2],
     /// Use a prior clean bar delta to constrain hypothetical same-class bulk.
     pub share_hits: bool,
     pub repeat_id: Option<usize>,
@@ -578,6 +579,77 @@ fn observation(p: Position, w: World, max: u32) -> u64 {
         key = key * 13 + (stage + 6) as u64;
     }
     key
+}
+// Price only observed weather damage, never a hidden weather counter. A
+// replacement after our direct KO can still expose us to the current tick.
+fn storm_residual(p: &mut Position, ours: u32, theirs: u32, ctx: Context, hidden: bool) {
+    let [own, foe] = ctx.storm_ticks;
+    let direct_ko = p.enemy == 0;
+    if direct_ko && !ctx.post_ko_residual {
+        return;
+    }
+    if !hidden && own >= p.elapsed {
+        let ticks = if direct_ko && p.recover && own > p.elapsed {
+            2
+        } else {
+            1
+        };
+        p.hp = p.hp.saturating_sub(ticks * (ours / 16).max(1));
+    }
+    if !direct_ko && foe >= p.elapsed {
+        p.enemy = p.enemy.saturating_sub((theirs / 16).max(1));
+    }
+}
+#[test]
+fn storm_can_finish_the_lead_after_crunch() {
+    let ctx = Context {
+        storm_ticks: [3, 3],
+        post_ko_residual: true,
+        ..Default::default()
+    };
+    let p = Position {
+        hp: 2,
+        enemy: 0,
+        elapsed: 1,
+        ..Default::default()
+    };
+    let mut replacement = p;
+    storm_residual(&mut replacement, 168, 100, ctx, false);
+    assert_eq!(replacement.hp, 0);
+    let mut last = p;
+    storm_residual(
+        &mut last,
+        168,
+        100,
+        Context {
+            post_ko_residual: false,
+            ..ctx
+        },
+        false,
+    );
+    assert_eq!(last.hp, 2);
+    let mut hole = Position { enemy: 8, ..p };
+    storm_residual(&mut hole, 168, 100, ctx, true);
+    assert_eq!((hole.hp, hole.enemy), (2, 2));
+    let mut expired = Position {
+        elapsed: 4,
+        enemy: 8,
+        ..p
+    };
+    storm_residual(&mut expired, 168, 100, ctx, false);
+    assert_eq!((expired.hp, expired.enemy), (2, 8));
+    let mut immune = Position { enemy: 8, ..p };
+    storm_residual(
+        &mut immune,
+        168,
+        100,
+        Context {
+            storm_ticks: [0, 2],
+            ..ctx
+        },
+        false,
+    );
+    assert_eq!((immune.hp, immune.enemy), (2, 2));
 }
 // The opponent can faint and be replaced before burn is processed. A
 // known remaining trainer party is not a free pass to the next prompt.
@@ -1186,6 +1258,17 @@ impl Tree<'_> {
         }
         if p.enemy > 0 && p.poison {
             p.enemy = p.enemy.saturating_sub((w.foe.stats[0] / 8).max(1))
+        }
+        if self.ctx.storm_ticks != [0; 2] {
+            let underground =
+                p.charged > 0 && matches!(self.v.moves[usize::from(p.charged) - 1].id, 91 | 291);
+            storm_residual(
+                p,
+                self.v.mine.stats[0],
+                w.foe.stats[0],
+                self.ctx,
+                underground,
+            );
         }
         own_residual(p, self.v.mine.stats[0], self.ctx);
     }

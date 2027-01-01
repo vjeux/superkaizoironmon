@@ -153,6 +153,8 @@ pub struct Blind {
     pub pewter_wins: u8,
     pub cerulean_wins: u8,
     pub vermilion_wins: u8,
+    // Only true during the second basement walk toward the northwest ladder.
+    pub tunnel_west: bool,
     pub runners: Vec<usize>,
     pub final_runner: Option<usize>,
     pub route_balls: bool,
