@@ -95,6 +95,7 @@ pub struct Context {
     pub reserves: u8,
     /// Offline ablation only. Live settings remain frozen pending validation.
     pub forest_carry: bool,
+    pub forest_sets: bool,
     // Exact number of subsequent forced opponents in the fixed Pewter
     // block. Zero selects the baseline (also used outside that block).
     pub gym_tail: u8,
@@ -138,6 +139,8 @@ pub struct Context {
 }
 #[derive(Debug)]
 pub struct Search {
+    /// Offline stratification only; not the party or badge probability.
+    pub favored_move: Option<bool>,
     pub first: usize,
     pub second: Option<usize>,
     pub nodes: usize,
@@ -1746,6 +1749,25 @@ pub fn search_with(
             },
         });
     }
+    // The ordinary search pairs each hypothesized defense with just one
+    // moveset for the entire search. In the probe, cross each spread with
+    // eight sets. Retain the first bank, root draws, ordering, prior scale,
+    // and the same 48 spreads in every block. No additional tree visits.
+    if ctx.forest_sets
+        && ctx.smart
+        && !v.lab
+        && !v.long_window
+        && let Some(source) = pool
+    {
+        assert_eq!(worlds.len(), 48);
+        worlds.reserve(7 * 48);
+        for i in 48..8 * 48 {
+            let mut other = worlds[i % 48];
+            other.moves =
+                Some(source.fill(v, other.foe, chart, ctx.weather, Draw(100000 + i as u64)));
+            worlds.push(other);
+        }
+    }
     // Do not let sampling noise or a nonterminal leaf rank an immune hit
     // ahead of a real attack. Keep a fallback if no damaging alternative
     // exists (e.g. a locked moveset must still advance the game).
@@ -1838,7 +1860,14 @@ pub fn search_with(
         })
         .collect::<Vec<_>>()
         .join(" ");
+    let attacks = &tree.nodes[0].edges[..4];
+    let favored_move = (attacks.iter().filter(|e| e.n > 0).count() > 1).then(|| {
+        attacks
+            .iter()
+            .any(|e| e.n > 0 && u64::from(e.won) * 5 >= u64::from(e.n) * 4)
+    });
     Some(Search {
+        favored_move,
         first: candidates[0],
         second: candidates.get(1).copied(),
         nodes: tree.nodes.len(),

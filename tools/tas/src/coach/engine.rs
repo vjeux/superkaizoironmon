@@ -712,6 +712,7 @@ impl Intel {
             stages: self.stages,
             reserves: self.reserves,
             forest_carry: false,
+            forest_sets: false,
             gym_tail: self.gym_tail,
             post_ko_residual: self.post_ko_residual,
             storm_ticks: self.storm_ticks(),

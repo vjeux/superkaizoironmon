@@ -401,13 +401,17 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> 
             mode.starts_with("badge-equal-"),
         );
     }
-    if matches!(mode, "forest-carry-smart" | "forest-carry-shift") {
+    if matches!(
+        mode,
+        "forest-carry-smart" | "forest-carry-shift" | "forest-sets-smart" | "forest-sets-shift"
+    ) {
         return route::reflex::crossing::badge::carry::run(
             &tab,
             n,
             tree_budget,
             offset,
             mode.ends_with("-shift"),
+            mode.starts_with("forest-sets-"),
         );
     }
     if matches!(mode, "catch-smart" | "catch-shift") {

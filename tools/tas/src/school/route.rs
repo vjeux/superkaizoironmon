@@ -35,6 +35,8 @@ struct Lead {
     fresh_heal: bool,
     // Synthetic comparisons of the value of carrying HP past a KO.
     forest_probe: bool,
+    forest_sets: bool,
+    first_forecast: Option<bool>,
     forest_trace: Option<Vec<usize>>,
     // A synthetic stress condition: each foe has one Oran Berry. Both
     // variants heal; only the challenger uses the announced recovery.
@@ -64,6 +66,8 @@ impl Lead {
             shift: false,
             fresh_heal: false,
             forest_probe: false,
+            forest_sets: false,
+            first_forecast: None,
             forest_trace: None,
             berry_observation: None,
             past_camper: false,
@@ -194,6 +198,9 @@ impl Lead {
                     smart: self.smart_plan,
                     can_setup: self.setup && levels != GYM,
                     reserves: (levels.len() - 1 - j) as u8,
+                    forest_sets: self.forest_sets
+                        && self.smart_plan
+                        && (levels == RICK || levels == DOUG),
                     forest_carry: self.forest_probe
                         && self.smart_plan
                         && (levels == RICK || levels == DOUG),
@@ -218,8 +225,12 @@ impl Lead {
                 let plan = if self.snorlax {
                     head_to_head::choose(&mut archive, &v, &t.chart, self.med)
                 } else {
-                    player::tree::search_with(&v, &notes, &t.chart, ctx, budget, pool)
-                        .map(|p| p.first)
+                    player::tree::search_with(&v, &notes, &t.chart, ctx, budget, pool).map(|p| {
+                        if self.forest_trace.is_some() && levels == RICK && j == 0 && turn == 0 {
+                            self.first_forecast = p.favored_move;
+                        }
+                        p.first
+                    })
                 };
                 let Some(pick) = plan else {
                     return false;
