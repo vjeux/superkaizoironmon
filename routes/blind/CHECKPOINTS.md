@@ -1,5 +1,13 @@
 # Measure the stretch, not just the duel
 
+## What can a transformed opponent still use?
+
+[Game 174,443](waves/163843/174400/174443.txt) lost to a Tauros that copied Feraligatr's empty Slam. [Game 180,112](waves/176131/180100/180112.txt) lost after a Regice copied another Feraligatr's empty Giga Drain. Neither opponent was limited to our remaining PP. In [FireRed's Transform routine](https://github.com/pret/pokefirered/blob/master/src/battle_script_commands.c#L7398-L7439) copied moves start with the smaller of five PP and their base PP. The user's HP and level do not change.
+
+Starting at game 225,283 the [tracker](../../tools/tas/src/coach/engine/transform.rs) requires both the opponent's rendered move announcement and its success line, plus a matching visible form and a previous menu. It uses the runner's own five non-HP stats, stages, ability and types, not the player's badge bonuses or paralysis. It keeps sampling HP from the original opponent's public base-stat total, clears stale move and speed evidence and reprices the copied attacks. A new send-out clears the copy. It stops assuming a full copied set if an observed use exhausts a slot, an unknown move is announced or the set changes. This is an approximation: stages can change during the copying turn, displayed uses are not a perfect resource count, and the lookahead does not model every copied effect or PP exhaustion inside its own simulations.
+
+Reproduce the synthetic regression with `cargo test --bin skim requires_success_refills -- --nocapture`. In a one-choice test with a paralyzed Water runner and only DragonBreath left, the pressure search projected 9,557 clears in 12,288 simulations. The same search using the public copy projected 2,771. This checks that the model responds to a copied threat, **not** that the new number is calibrated. The only move did not change, and neither lost game was replayed with alternate inputs.
+
 ## Can we save the right attacks for Giovanni?
 
 [Porygon2](waves/139267/continued-141709/141709.txt) entered the Rocket Hideout boss fight with no Hyper Voice and only four Tri Attacks. At decision 318, all three candidates cleared Girafarig in every sample. Spending Tri Attack won the search by 53 value points over Sludge. At decision 324 the last Tri Attack beat Rock Blast by just two points. Both Normal attacks were empty against Mew and Grumpig. This suggests a **resource valuation** experiment, not a claim that a different input would have saved the actual run. We never played an alternate branch of that cartridge.

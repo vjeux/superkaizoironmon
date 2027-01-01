@@ -3,7 +3,7 @@
 //! Root sequential halving shares synthetic draws across candidates. Deeper
 //! nodes use UCB with a public heuristic prior. No save/load or emulation.
 use super::setup::Stages;
-use super::{Name, Notes, View, accuracy, damage, power, scenarios};
+use super::{Name, Notes, View, accuracy, damage, power};
 use crate::{
     rom::{Chart, Move},
     scout::Actor,
@@ -49,8 +49,44 @@ struct Node {
     edges: [Edge; N],
     visits: u32,
 }
+#[derive(Clone, Copy, Debug)]
+pub struct Replica {
+    pub source_base: [u8; 6],
+    pub stats: [u32; 5],
+    pub types: [u8; 2],
+    pub ability: u8,
+}
+impl Replica {
+    fn apply(self, foe: &mut Actor) {
+        // Retain the original hypothetical HP and the observed foe level.
+        foe.stats[1..].copy_from_slice(&self.stats);
+        foe.types = self.types;
+        foe.ability = self.ability;
+    }
+}
+#[test]
+fn transform_copies_stats_but_neither_hp_nor_level() {
+    let form = Replica {
+        source_base: [85; 6],
+        stats: [149, 41, 110, 46, 36],
+        types: [11, 11],
+        ability: 18,
+    };
+    let mut foe = Actor {
+        stats: [116, 77, 77, 77, 77, 77],
+        types: [0; 2],
+        ability: 0,
+        level: 36,
+    };
+    form.apply(&mut foe);
+    assert_eq!(foe.stats, [116, 149, 41, 110, 46, 36]);
+    assert_eq!(foe.level, 36);
+    assert_eq!(foe.types, [11; 2]);
+    assert_eq!(foe.ability, 18);
+}
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Context {
+    pub replica: Option<Replica>,
     pub heal: u32,
     pub stages: Stages,
     pub reserves: u8,
@@ -1596,13 +1632,17 @@ pub fn search_with(
     let mut prior = [0i32; N];
     let anchors = calibration::evidence(v, notes, ctx);
     let mut worlds = Vec::with_capacity(48);
-    for (k, mut foe) in scenarios(v).enumerate() {
+    let base = ctx.replica.map_or(v.foe.base, |form| form.source_base);
+    for (k, mut foe) in super::scenarios_for(v, base).enumerate() {
         let r = Draw(k as u64 + 100000);
         foe.ability = notes.immunity;
+        if let Some(form) = ctx.replica {
+            form.apply(&mut foe);
+        }
         if let Some(t) = notes.transformed_type {
             foe.types = [t, t]
         }
-        if anchors != [None; 2] {
+        if ctx.replica.is_none() && anchors != [None; 2] {
             calibration::adjust(&mut foe, v, notes, chart, anchors, r);
         }
         for (i, &d) in notes.enemy_def.iter().enumerate() {

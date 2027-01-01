@@ -458,6 +458,9 @@ fn damage(m: &Move, power: u8, me: Actor, foe: Actor, chart: &Chart) -> u32 {
 /// fixed grid is used for all attempts. Only species, level and visible health
 /// constrain it; a hit observed on the HP bar updates our next estimate.
 fn scenarios(v: &View) -> impl Iterator<Item = Actor> + '_ {
+    scenarios_for(v, v.foe.base)
+}
+fn scenarios_for(v: &View, base: [u8; 6]) -> impl Iterator<Item = Actor> + '_ {
     // Fixed quadrature points are unrelated to the cartridge RNG. Bake the
     // six weights and their normalizer at compile time. Stream one foe at a
     // time including hypothetical attacks for racing versus healing.
@@ -477,7 +480,7 @@ fn scenarios(v: &View) -> impl Iterator<Item = Actor> + '_ {
         }
         grid
     };
-    let bst = v.foe.base.iter().map(|&x| u32::from(x)).sum::<u32>();
+    let bst = base.iter().map(|&x| u32::from(x)).sum::<u32>();
     GRID.iter().map(move |w| {
         let mut stats = [0; 6];
         for i in 0..6 {
@@ -647,6 +650,21 @@ impl Notes {
     pub fn decide(&mut self, v: &View, chart: &Chart) -> Option<usize> {
         self.observe(v);
         self.baseline(v, chart)
+    }
+    pub(crate) fn after_transform(&mut self) {
+        // Keep our own restrictions and the opponent's persistent status;
+        // discard only estimates tied to the old defenses and moveset.
+        self.enemy_changed();
+        self.ineffective = 0;
+        self.no_progress = [0; 18];
+        self.enemy_def = [0; 2];
+        self.incoming = 0;
+        self.immunity = 0;
+        self.transformed_type = None;
+        self.counter = false;
+        self.mirror = false;
+        self.explosive = false;
+        self.destiny = false;
     }
     pub(crate) fn enemy_changed(&mut self) {
         self.damage = [0; 4];

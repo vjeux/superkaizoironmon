@@ -1040,6 +1040,7 @@ impl Play {
             }));
             let aim = self.r(MON + 30, 1).min(12) as i8 - 6;
             let map = self.map();
+            let own = self.actor(0);
             let state = self.straight.as_mut().unwrap().blind.as_mut().unwrap();
             let wins = state.wins;
             let pewter_wins = state.pewter_wins;
@@ -1059,6 +1060,7 @@ impl Play {
             SEAT.with_borrow_mut(|s| {
                 let s = s.as_mut().unwrap();
                 s.intel.update(&s.events, &v, &r, notes);
+                if s.intel.track_transform(&s.events,&v,own,stages,notes) {info.push_str("Exposure: successful Transform. Override the species speed prior with our copied stats; our empty slots can still be used against us. HP and level do not copy.\n");}
                 if s.intel.stages.0[0]!=stages.0[0] || s.intel.stages.0[3]!=stages.0[3]{notes.enemy_changed();}
                 s.intel.stages=stages;s.intel.aim=aim;
                 s.intel.setup_allowed=(v.lab&&map==4003)||map==1000;

@@ -82,8 +82,10 @@ fn recoil_is_not_part_of_the_enemy_hit() {
     assert_eq!(h.loss(10), Some(8));
 }
 mod storm;
+mod transform;
 #[derive(Default)]
 pub(super) struct Intel {
+    replica: transform::Trace,
     storm: storm::Storm,
     pub delayed: tree::Clock,
     pub observed: Reply,
@@ -400,6 +402,27 @@ impl Intel {
         self.last_speed = 19;
         self.stages = crate::player::setup::Stages([-2, -2, 0, 0, 0]);
     }
+    pub(super) fn track_transform(
+        &mut self,
+        lines: &str,
+        v: &View,
+        own: crate::scout::Actor,
+        stages: crate::player::setup::Stages,
+        notes: &mut Notes,
+    ) -> bool {
+        if self.replica.observe(lines, v, own, stages) {
+            self.tempo = None;
+            self.speed_stage = 0;
+            self.foe_aim = 0;
+            self.evasion = 0;
+            self.tells = Tells::default();
+            self.strongest_physical = None;
+            self.ohko_risk = false;
+            self.psywave = false;
+            notes.after_transform();
+        }
+        self.replica.form().is_some()
+    }
     pub fn update(&mut self, lines: &str, v: &View, r: &Rom, notes: &mut Notes) {
         let pending = self.interrupted.take();
         let lines = pending.as_deref().unwrap_or(lines);
@@ -652,7 +675,9 @@ impl Intel {
         if self.rejected.len() > 2 {
             return None;
         }
+        let copied = self.replica.attacks();
         let ctx = Context {
+            replica: self.replica.form(),
             last_physical: self.strongest_physical,
             priority_hit: self.tells.priority,
             pp_reserve: self.pp_reserve,
@@ -706,17 +731,26 @@ impl Intel {
             paralyzed: status & 64 != 0,
             first_turn: self.turns == 0,
         };
-        let result = if ctx.smart {
+        let result = if ctx.smart || copied.is_some() {
             let pool = tree::Pool {
                 all: &self.public_moves,
-                seen: self.tells.seen,
+                seen: copied.unwrap_or(self.tells.seen),
                 last: self.tells.last,
             };
-            tree::search_with(v, notes, chart, ctx, 12288, Some(pool))?
+            tree::search_with(
+                v,
+                notes,
+                chart,
+                ctx,
+                if v.lab { 6144 } else { 12288 },
+                Some(pool),
+            )?
         } else {
             tree::search(v, notes, chart, ctx, if v.lab { 6144 } else { 12288 })?
         };
-        let predictor = if ctx.smart {
+        let predictor = if copied.is_some() {
+            "observed-transform"
+        } else if ctx.smart {
             "smart-partial"
         } else if ctx.priority_hit.is_some() {
             "pressure+seen-priority"
