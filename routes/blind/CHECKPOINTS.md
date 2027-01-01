@@ -1,5 +1,19 @@
 # Measure the stretch, not just the duel
 
+## Can we save the right attacks for Giovanni?
+
+[Porygon2](waves/139267/continued-141709/141709.txt) entered the Rocket Hideout boss fight with no Hyper Voice and only four Tri Attacks. At decision 318, all three candidates cleared Girafarig in every sample. Spending Tri Attack won the search by 53 value points over Sludge. At decision 324 the last Tri Attack beat Rock Blast by just two points. Both Normal attacks were empty against Mew and Grumpig. This suggests a **resource valuation** experiment, not a claim that a different input would have saved the actual run. We never played an alternate branch of that cartridge.
+
+The old reserve term values every damaging slot equally below six PP. The [challenger](../../tools/tas/src/player/tree/reserve.rs) also prices what would be lost if a slot ran out. On each of 17 public monotypes, estimate the gap between the best and next-best current attack using offensive stats, type bonus, effectiveness, accuracy and power. Only the winner gets credit for the gap. Deduct a bounded cost when simulated actions spend that coverage, emphasizing the last three uses. A miss still spends PP. This is not a guess about the identity of a particular upcoming opponent.
+
+[Paired synthetic test](../../tools/tas/src/school/route/pp.rs): start with a level 51 eligible runner (430+ BST), four attack slots and four further move offers, and a 50% chance of one Potion. Fight the poster guard, four more trainers and a six-opponent boss without a Center. Use fixed levels, two level gains and synthetic enemies. Count a loss on the way as a failed clear. Each pair shares the same start and turn-indexed randomness. Both use the pressure planner. `pp-smart` and `pp-shift` change the simulated opponent, not information exposed to the planner. No saved state, live randomized cartridge or known future lineup enters the test.
+
+- Exploration: `skim pp-smart STOCK.gba 4096 3072 2181760000`, then `pp-shift` with identical arguments. Clears 374 → 385 (+34/−23) and 405 → 418 (+33/−20).
+- Fresh cases, full search: `skim pp-smart STOCK.gba 12288 12288 2245210000` and `pp-shift`. Against the first selector, 4,286 → 4,317 reached the boss and **1,090 → 1,138** cleared (+104/−56); 492 → 521 cleared with a Potion. Against the shifted selector, 4,530 → 4,594 reached the boss and **1,194 → 1,233** cleared (+100/−61); 538 → 561 carried a Potion out.
+- Among the 4,178 common boss arrivals in the first test, total PP in the slot ranked highest by initial power × offense × type bonus rose from 21,573 to 23,560. Among 4,417 in the shifted test it rose from 23,025 to 25,045. These conditional diagnostics don't replace the all-starts clear counts.
+
+Starting with game 200,707, enable the additional cost only at the Game Corner and on the four Hideout floors. Treat the poster guard as part of the unhealed stretch. The study tests the extra cost with the long-window setting in both arms, not that map correction by itself. Simplified opponent moves, levels, status, item handling and correlated tests limit the result. It is **not** a measured increase in cartridge wins or evidence for changing any earlier gym.
+
 `skim checkpoints STOCK.gba 24000 12288 193830000` runs paired, synthetic checkpoint scenarios in [Rust](../../tools/tas/src/school/route.rs), **not** emulator attempts. Stock US 1.1 only. The policy gets the same player-facing battle view as in other offline tests, not the opposing set. Strategies face the same trainers, turn-indexed dice and spreads even if one strategy took extra turns earlier. Primary outcome: finish the forced sequence. Secondary outcome: finish with medicine. Count failed detours in the denominator. The useful comparison is a paired difference, not the nominal in-game odds.
 
 ## Forecast delayed hits from their original matchup

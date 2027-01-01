@@ -988,6 +988,8 @@ impl Play {
                 s.intel.stages=stages;s.intel.aim=aim;
                 s.intel.setup_allowed=(v.lab&&map==4003)||map==1000;
                 s.intel.use_smart=engine::smart_segment(v.lab,map,wins);
+                s.intel.pp_reserve=engine::hideout_segment(v.lab,map);
+                if s.intel.pp_reserve {info.push_str("Exposure: price scarce coverage through the Rocket Hideout without a Center break.\n");}
                 s.intel.gym_tail=engine::pewter_tail(map,pewter_wins,s.intel.sent,&meds);
                 if s.intel.gym_tail>0 {info.push_str(&format!("Exposure: Pewter continuation with {} foes after this one. Price the remaining Potion against HP carried forward.\n",s.intel.gym_tail));}
                 let count:u8=if map==1000{match wins{1|3=>2,2|4=>3,_=>1}}else{1};

@@ -94,6 +94,7 @@ pub(super) struct Intel {
     pub use_smart: bool,
     pub post_ko_residual: bool,
     pub gym_tail: u8,
+    pub pp_reserve: bool,
     pub stages: crate::player::setup::Stages,
     pub aim: i8,
     pub setup_allowed: bool,
@@ -281,6 +282,22 @@ fn pewter_value_only_for_the_tested_window() {
     assert_eq!(pewter_tail(6002, 1, 4, &[(2, 44, 20)]), 0);
     assert_eq!(pewter_tail(6002, 1, 4, &[(2, 22, 50)]), 0);
     assert_eq!(pewter_tail(6002, 1, 4, &[(2, 13, 20), (3, 18, 0)]), 0);
+}
+// Price scarce attacks only in the evaluated stretch: Game Corner poster
+// guard and Rocket Hideout floors. The public map, not the opposing roster,
+// selects the policy; the elevator isn't a battle map.
+pub(super) fn hideout_segment(lab: bool, map: u32) -> bool {
+    !lab && matches!(map, 10014 | 1042..=1045)
+}
+#[test]
+fn hideout_does_not_change_earlier_gyms_or_other_caves() {
+    for map in [10014, 1042, 1043, 1044, 1045] {
+        assert!(hideout_segment(false, map));
+        assert!(!hideout_segment(true, map));
+    }
+    for map in [1000, 10016, 1041, 1046, 1081, 1082, 9006, 1092, 3006] {
+        assert!(!hideout_segment(false, map));
+    }
 }
 pub(super) fn smart_segment(lab: bool, map: u32, wins: usize) -> bool {
     !lab && map == 1000 && matches!(wins, 1 | 2)
@@ -623,7 +640,7 @@ impl Intel {
         let ctx = Context {
             last_physical: self.strongest_physical,
             priority_hit: self.tells.priority,
-            pp_reserve: false, // offline comparison until both opponent policies are evaluated
+            pp_reserve: self.pp_reserve,
             share_hits: true,
             repeat_accuracy: self
                 .tells
