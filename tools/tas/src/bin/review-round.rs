@@ -295,13 +295,17 @@ fn play(repo: &str, zx: &str, core: &str, start: usize, count: usize, path: &Pat
 }
 #[path = "review-round/extension.rs"]
 mod extension;
+#[path = "review-round/strategy.rs"]
+mod strategy;
 #[path = "review-round/wave.rs"]
 mod wave;
 fn main() -> Result<()> {
     let args = env::args().skip(1).collect::<Vec<_>>();
     match args.as_slice(){
     [mode,num,dest] if mode=="extension"=>extension::export(num.parse()?,dest),
-    [mode,file,digest,first,parts,dest] if mode=="collect"=>wave::collect(file,digest,first.parse()?,parts.parse()?,dest),
+    [mode,root,last] if mode=="strategy"=>{print!("{}",strategy::compare(Path::new(root),last.parse()?,None)?);Ok(())},
+    [mode,file,digest,first,parts,dest] if mode=="collect"=>wave::collect(file,digest,first.parse()?,parts.parse()?,dest,None),
+    [mode,file,digest,first,parts,dest,root] if mode=="collect"=>wave::collect(file,digest,first.parse()?,parts.parse()?,dest,Some(Path::new(root))),
     [mode,zx,native,file,digest,first,part,parts,workers,alert] if mode=="wave"=>wave::run(zx,native,file,digest,first.parse()?,part.parse()?,parts.parse()?,workers.parse()?,alert),
     [mode,repo,num] if mode=="worksheet"=>{
         let n=num.parse::<usize>()?;let name=format!("coached{n:02}");let d=Path::new(&name);

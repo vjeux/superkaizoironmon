@@ -1,0 +1,376 @@
+//! Strategy review operates on complete, sealed public waves, never in a
+//! game. All rates include the original draw once; no longest-run selection.
+use super::Result;
+use std::{collections::BTreeMap, fmt::Write, fs, path::Path};
+
+const N: usize = 12_288;
+const K: usize = 6;
+const LABELS: [&str; 9] = [
+    "Draws",
+    "Lab won",
+    "First Forest trainer beaten",
+    "First two beaten",
+    "Five Forest trainers beaten",
+    "Pewter gym menu",
+    "Boulder Badge",
+    "Route 25 menu",
+    "Celadon gym menu",
+];
+#[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
+struct Counts {
+    gates: [usize; 9],
+    // exclusive outcomes before three wins, other confirmed progress separate
+    stopped: [usize; 3],
+    held: usize,
+    banned: usize,
+    // [starters kept, elective scouts, compulsory scouts, other] × [started, two wins in Forest, Brock]
+    paths: [[usize; 3]; 4],
+}
+fn path(log: &str) -> usize {
+    // Classify the original decision, NOT the success of the catch. If a
+    // scout catches nothing or dies on a throw, it still counts as scouting.
+    let mut offered = false;
+    for line in log.lines() {
+        if line.starts_with("battle trainer ") {
+            break;
+        }
+        if let Some(menu) = line.strip_prefix("legal: ") {
+            offered = menu.split_whitespace().any(|a| a == "keep")
+                && menu.split_whitespace().any(|a| a == "scout");
+        }
+        if let Some(commit) = line.strip_prefix("commit\t") {
+            match commit.split('\t').nth(1) {
+                Some("keep") if offered => return 0,
+                Some("scout") => return if offered { 1 } else { 2 },
+                _ => offered = false,
+            }
+        }
+    }
+    3
+}
+impl Counts {
+    fn game(&mut self, wins: usize, state: &str, log: &str, brock: bool) -> Result<()> {
+        match state {
+            "hold" => self.held += 1,
+            "no-starter" if wins == 0 => self.banned += 1,
+            "faint" => {
+                if wins < 3 {
+                    self.stopped[wins] += 1;
+                }
+            }
+            _ => return Err("invalid wave outcome".into()),
+        }
+        let mut menus = [false; 3];
+        for l in log.lines().filter(|l| l.starts_with("battle trainer ")) {
+            for (hit, marker) in menus
+                .iter_mut()
+                .zip([" map=6002 ", " map=3044 ", " map=10016 "])
+            {
+                *hit |= l.contains(marker);
+            }
+        }
+        for (n, entered) in self.gates.iter_mut().zip([
+            true,
+            wins >= 1,
+            wins >= 2,
+            wins >= 3,
+            wins >= 6,
+            menus[0],
+            brock,
+            menus[1],
+            menus[2],
+        ]) {
+            *n += usize::from(entered);
+        }
+        if wins >= 1 {
+            let p = &mut self.paths[path(log)];
+            p[0] += 1;
+            p[1] += usize::from(wins >= 3);
+            p[2] += usize::from(brock);
+        }
+        Ok(())
+    }
+    fn merge(&mut self, s: Self) {
+        for (a, b) in self.gates.iter_mut().zip(s.gates) {
+            *a += b;
+        }
+        for (a, b) in self.stopped.iter_mut().zip(s.stopped) {
+            *a += b;
+        }
+        self.held += s.held;
+        self.banned += s.banned;
+        for (a, b) in self.paths.iter_mut().zip(s.paths) {
+            for (x, y) in a.iter_mut().zip(b) {
+                *x += y;
+            }
+        }
+    }
+}
+fn badges(line: &str) -> Result<BTreeMap<usize, usize>> {
+    let mut list = BTreeMap::new();
+    let raw = line
+        .strip_prefix("Boulder Badge observed (game, trainer wins at stop): [")
+        .and_then(|s| s.strip_suffix("]."))
+        .ok_or("missing badge ledger")?;
+    if raw.is_empty() {
+        return Ok(list);
+    }
+    for row in raw
+        .strip_prefix('(')
+        .and_then(|s| s.strip_suffix(')'))
+        .ok_or("malformed badge records")?
+        .split("), (")
+    {
+        let (id, w) = row.split_once(", ").ok_or("badge pair")?;
+        if list.insert(id.parse()?, w.parse()?).is_some() {
+            return Err("duplicate badge".into());
+        }
+    }
+    Ok(list)
+}
+fn load(dir: &Path, first: usize) -> Result<Counts> {
+    let mut c = Counts::default();
+    let readme = fs::read_to_string(dir.join("README.md"))?;
+    if readme.lines().next() != Some(&format!("# Blind wave {first}")) {
+        return Err("wrong wave".into());
+    }
+    let mut winners = badges(
+        readme
+            .lines()
+            .find(|l| l.starts_with("Boulder Badge observed"))
+            .ok_or("missing Boulder count")?,
+    )?;
+    let index = fs::read_to_string(dir.join("index.tsv"))?;
+    let mut rows = index.lines();
+    if rows.next()
+        != Some("game\tseed\torder\tframes\twins\tdecisions\tstate\treview\tlast_fingerprint")
+    {
+        return Err("unexpected wave index".into());
+    }
+    for (i, row) in rows.enumerate() {
+        // Ignore seed and starter order. They are never features.
+        let values: Vec<_> = row.split('\t').collect();
+        let [id, _, _, frames, wins, _, state, _, fp] = values[..] else {
+            return Err("invalid row length".into());
+        };
+        let n = id.parse::<usize>()?;
+        let w = wins.parse::<usize>()?;
+        if n != first + i || fp.len() != 64 || i >= N {
+            return Err("wave gap, overlap or missing replay".into());
+        }
+        let badge = winners.remove(&n);
+        if badge.is_some_and(|b| b != w || w < 8) {
+            return Err("inconsistent Boulder receipt".into());
+        }
+        let log = if w == 0 {
+            String::new()
+        } else {
+            let t = fs::read_to_string(dir.join(format!("{:05}/{n}.txt", n / 100 * 100)))?;
+            let marker = format!("ended: frames={frames} wins={w} status=");
+            if !t.lines().any(|l| l.starts_with(&marker)) {
+                return Err(format!("mismatched journal {n}").into());
+            }
+            t
+        };
+        c.game(w, state, &log, badge.is_some())?;
+    }
+    if !winners.is_empty()
+        || c.gates[0] != N
+        || c.paths.iter().map(|p| p[0]).sum::<usize>() != c.gates[1]
+    {
+        return Err("incomplete wave review".into());
+    }
+    Ok(c)
+}
+fn rate(x: usize, n: usize) -> f64 {
+    x as f64 / n as f64
+}
+fn report(first: usize, a: Counts, b: Counts, current: Counts) -> Result<String> {
+    if a.gates[0] != K * N || b.gates[0] != K * N {
+        return Err("two complete windows required".into());
+    }
+    let mut out = String::from("# Strategy review: progress per independent draw\n\n");
+    writeln!(
+        out,
+        "Two consecutive windows of {} draws each. Earlier: {}–{}. Recent: {}–{}. The last wave alone is shown for diagnosis, not as a separate sample. These are mixed policies, not a randomized experiment.\n",
+        N * K,
+        first - (2 * K - 1) * N,
+        first - (K - 1) * N - 1,
+        first - (K - 1) * N,
+        first + N - 1
+    )?;
+    writeln!(
+        out,
+        "|Checkpoint|Earlier|Recent|Latest wave|Change per 10,000 draws|\n|---|---:|---:|---:|---:|"
+    )?;
+    for (i, name) in LABELS.iter().enumerate() {
+        writeln!(
+            out,
+            "|{name}|{}|{}|{}|{:+.2}|",
+            a.gates[i],
+            b.gates[i],
+            current.gates[i],
+            10000. * (rate(b.gates[i], K * N) - rate(a.gates[i], K * N))
+        )?;
+    }
+    writeln!(
+        out,
+        "\nOriginal records only: extensions never add draws or replace original endpoints. Recent window: {} holds and {} no-starter records (earlier: {} and {}). Neither is counted as a faint. Menus are witnessed decisions, not badges. The fixed route fights the lab rival, then the first five Forest trainers before the optional rival.\n",
+        b.held, b.banned, a.held, a.banned
+    )?;
+    writeln!(
+        out,
+        "## Where did runs end?\n\nRecent confirmed faints by trainer victories: {} before the first win, {} after one and {} after two. That includes travel and capture losses, not just battles with the next trainer.\n",
+        b.stopped[0], b.stopped[1], b.stopped[2]
+    )?;
+    writeln!(
+        out,
+        "|Original choice after lab|Starts|First two Forest wins|Boulder|\n|---|---:|---:|---:|"
+    )?;
+    for (label, row) in [
+        "Elective keep",
+        "Elective scout, including failed catches",
+        "Scout without keep offered",
+        "No classified choice",
+    ]
+    .iter()
+    .zip(b.paths)
+    {
+        writeln!(out, "|{label}|{}|{}|{}|", row[0], row[1], row[2])?;
+    }
+    writeln!(
+        out,
+        "\nThe groups start with different runners. Comparing keep with scout directly would reward selection bias.\n"
+    )?;
+    let p = rate(a.gates[6] + b.gates[6], 2 * N * K);
+    let delta = b.gates[6] as f64 - a.gates[6] as f64;
+    let noise = (2. * (K * N) as f64 * p * (1. - p)).sqrt();
+    let verdict = if a.gates[6] + b.gates[6] < 20 || delta.abs() <= 1.96 * noise {
+        "No clear change in Boulder rate"
+    } else if delta < 0. {
+        "Investigate a possible Boulder regression"
+    } else {
+        "Boulder rate rose; require a controlled replication"
+    };
+    writeln!(
+        out,
+        "## What should change next?\n\n**{verdict}.** Difference: {delta:+.0} badges, versus about {noise:.1} for one standard deviation under an equal-rate binomial reference. This is a screening signal only: overlapping reviews, policy changes and repeated looks prevent causal claims. A new record never promotes a policy.\n"
+    )?;
+    if a.gates[5] > 0 && b.gates[5] > 0 {
+        writeln!(
+            out,
+            "Pewter arrivals converting to Boulder: {:.2}% earlier vs {:.2}% recent. Those are different survivors, not a controlled comparison.\n",
+            100. * rate(a.gates[6], a.gates[5]),
+            100. * rate(b.gates[6], b.gates[5])
+        )?;
+    }
+    let (focus, test) = if b.held > 2 * a.held.max(1) {
+        (
+            "controller stops",
+            "audit the largest class of holds before attributing losses to strategy",
+        )
+    } else if b.gates[5] > a.gates[5] && b.gates[6] <= a.gates[6] {
+        (
+            "getting stronger runners through Pewter",
+            "more gym arrivals did not yield more badges. Compare marginal elective keeps versus scouts through Brock, not just the first two Forest wins. If that fails, test conserving resources across the two Pewter battles",
+        )
+    } else if b.gates[3] * 2 < b.gates[1] && b.paths[0][0] > 0 && b.paths[1][0] > 0 {
+        (
+            "starter retention and scouting",
+            "vary only the elective keep/scout decision near its cutoff; count failed scouts, travel deaths and missed catches against the assigned arm",
+        )
+    } else if b.gates[5] * 2 < b.gates[3] {
+        (
+            "the rest of Viridian Forest",
+            "compare recovery and PP use before the next trainer",
+        )
+    } else if b.gates[6] * 2 < b.gates[5] {
+        (
+            "Pewter gym",
+            "compare medicine and PP carried into the leader fight",
+        )
+    } else {
+        (
+            "post-Brock survival",
+            "compare reaching Route 25 while retaining useful PP and medicine",
+        )
+    };
+    writeln!(
+        out,
+        "Next experiment: **{focus}**: {test}. Screen on matched synthetic scenarios, then freeze one challenger and a control. Assign independent games before play. Measure the first two Forest wins per draw for fast feedback, Boulder per draw as the primary early milestone, and Route 25 per draw as a downstream check. Do not ship on a simulated gain, a record, or an underpowered tie. Preserve every draw and every hold."
+    )?;
+    Ok(out)
+}
+/// Use the newly verified stage for the final wave before atomic publication.
+pub(super) fn compare(root: &Path, latest: usize, stage: Option<&Path>) -> Result<String> {
+    if latest < 65539 + 11 * N || !(latest - 65539).is_multiple_of(N) {
+        return Err("need 12 consecutive full waves ending at a valid wave start".into());
+    }
+    let mut totals = [Counts::default(); 2];
+    let mut last = Counts::default();
+    for i in 0..2 * K {
+        let first = latest - (2 * K - 1 - i) * N;
+        let dir = root.join(first.to_string());
+        let source = if first == latest {
+            stage.unwrap_or(&dir)
+        } else {
+            &dir
+        };
+        last = load(source, first).map_err(|e| format!("wave {first}: {e}"))?;
+        totals[i / K].merge(last);
+    }
+    report(latest, totals[0], totals[1], last)
+}
+#[test]
+fn distinguish_intent_from_capture_success() {
+    let mut c = Counts::default();
+    c.game(1,"faint","legal: keep scout\ncommit\t3\tscout\tsearch\nlegal: catch pass keep\ncommit\t4\tkeep\tleave",false).unwrap();
+    c.game(1, "hold", "legal: scout\ncommit\t2\tscout\trequired", false)
+        .unwrap();
+    c.game(0, "no-starter", "", false).unwrap();
+    c.game(
+        8,
+        "hold",
+        "legal: keep scout\ncommit\t4\tkeep\tstay\nbattle trainer wins=7 map=6002 |",
+        true,
+    )
+    .unwrap();
+    assert_eq!(c.gates, [4, 3, 1, 1, 1, 1, 1, 0, 0]);
+    assert_eq!(c.stopped, [0, 1, 0]);
+    assert_eq!(c.held, 2);
+    assert_eq!(c.paths, [[1, 1, 1], [1, 0, 0], [1, 0, 0], [0; 3]]);
+}
+#[test]
+fn badge_count_cannot_double_count_or_use_wins_as_a_proxy() {
+    assert!(
+        badges("Boulder Badge observed (game, trainer wins at stop): [(123, 8), (123, 9)].")
+            .is_err()
+    );
+    assert!(
+        badges("Boulder Badge observed (game, trainer wins at stop): [].")
+            .unwrap()
+            .is_empty()
+    );
+    let mut c = Counts::default();
+    c.game(9, "faint", "", false).unwrap();
+    assert_eq!(c.gates[6], 0);
+}
+#[test]
+fn a_record_is_not_a_rate_improvement() {
+    let mut a = Counts::default();
+    a.gates[0] = K * N;
+    a.gates[6] = 201;
+    let mut b = a;
+    b.gates[6] = 190;
+    b.gates[8] = 3;
+    let text = report(200707, a, b, b).unwrap();
+    assert!(text.contains("No clear change"));
+    assert!(text.contains("65539–139266"));
+    assert!(text.contains("139267–212994"));
+    b.gates[6] = 90;
+    assert!(
+        report(200707, a, b, b)
+            .unwrap()
+            .contains("possible Boulder regression")
+    );
+}

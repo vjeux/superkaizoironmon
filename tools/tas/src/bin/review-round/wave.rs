@@ -377,7 +377,11 @@ pub(super) fn collect(
     first: usize,
     parts: usize,
     dest: &str,
+    history: Option<&Path>,
 ) -> Result<()> {
+    if first >= 212995 && history.is_none() {
+        return Err("collect requires the public waves directory for the strategy review".into());
+    }
     use std::fmt::Write as _;
     let contents = fs::read_to_string(manifest)?;
     if hash(manifest)? != digest
@@ -545,6 +549,11 @@ pub(super) fn collect(
         first / 100 * 100
     );
     write_new(&stage.join("README.md"), &summary)?;
+    if let Some(root) = history {
+        let review = super::strategy::compare(root, first, Some(&stage))?;
+        write_new(&stage.join("STRATEGY.md"), &review)?;
+        println!("{review}");
+    }
     fs::rename(stage, out)?;
     print!("{summary}");
     Ok(())
