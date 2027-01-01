@@ -105,6 +105,12 @@ On the old **ineligible** controller demonstration, the original traversal met 1
 
 Three other runners each stopped at 48 wins in Vermilion Gym. [Scizor](114691/123000/123084.txt) was fully paralyzed before Poliwag used Peck. [Blissey](114691/124900/124913.txt) used Hyper Voice; Ludicolo had not previously shown Counter and used it to win. [Steelix](114691/126200/126288.txt) hit itself in confusion and Rayquaza used Karate Chop. None of these three earned a Thunder Badge.
 
+## Wave 126,979: another Swampert beyond the tunnel
+
+[Games 126,979–139,266](126979/README.md) added 12,288 checked draws and 103,578 reviewed decisions. Twenty-nine beat Brock, three reached Route 25 and one beat Surge. There were 168 flags, including 135 holds and four games without a legal starter.
+
+[Swampert, 137,004](126979/137000/137004.txt), was a different starter from game 109,977. This one had Pressure. It also got out of Rock Tunnel and lost on the road to Lavender. At level 46 its Special Attack was 193, but Blaze Kick and Water Spout were empty. Intimidate left 24 Attack. Its last Crunch reduced Rayquaza from 48 to six columns; White Herb removed the Special Defense drop. Comet Punch missed after a critical Dragon Claw. There was no other attack left. The next Dragon Claw went first and ended the run at 60 wins and 346,444 frames. [Tape](126979/137000/137004.route) · [216 reviews](126979/137000/137004.tsv) · [third badge at frame 283,487](126979/137000/137004.badges.tsv). The extra stock replay matched the terminal fingerprint. Expanded little-endian u16 input SHA-256 `a4695ed56fbbae39d6b846ba37f51c79a91578173a19403c0e39a6e465e3fa9b`. This wave still used the old south path; the eastern route first applies in 139,267.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.
