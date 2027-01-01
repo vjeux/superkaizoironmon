@@ -263,7 +263,77 @@ fn first_edge_honors_ties_jumps_slides_and_blockers() {
     assert!(g.path((0, 0), (3, 0), 'g', &none).is_err());
     assert!(g.path((-1, 0), (3, 0), 'g', &none).is_err());
 }
+// Keep a breadcrumb trail only for the outbound leg on Route 25. The
+// geometrically shortest path back can engage a different trainer. Refuse
+// grass, obstacles and jumps rather than inventing a safe shortcut.
+fn reversible(g: &Grid, trail: &[Pt]) -> bool {
+    trail.first() == Some(&(0, 9))
+        && trail.iter().all(|&p| {
+            let (collision, _, kind) = g.get(p);
+            collision == 0
+                && !g.objects.contains(&p)
+                && !matches!(kind,2 | 0x38..=0x3b | 0x54..=0x58 | 0x60..=0x71)
+        })
+        && trail
+            .windows(2)
+            .all(|a| (a[0].0 - a[1].0).abs() + (a[0].1 - a[1].1).abs() == 1)
+}
+#[test]
+fn reverse_only_the_walked_safe_road() {
+    let mut g = Grid {
+        w: 4,
+        h: 10,
+        tiles: vec![(0, 3, 0); 40],
+        objects: HashSet::new(),
+        surf: false,
+    };
+    let trail = [(0, 9), (1, 9), (1, 8)];
+    assert!(reversible(&g, &trail));
+    assert!(!reversible(&g, &[(0, 9), (2, 9)]));
+    assert!(!reversible(&g, &[(1, 9), (1, 8)]));
+    g.objects.insert((1, 9));
+    assert!(!reversible(&g, &trail));
+    g.objects.clear();
+    for kind in [2, 0x3b, 0x56, 0x60] {
+        g.tiles[37].2 = kind;
+        assert!(!reversible(&g, &trail));
+    }
+}
 impl Play {
+    fn bill_recover(&mut self, trail: &[Pt]) -> Result<bool> {
+        // Poison on a long outdoor walk can itself knock out the lead.
+        // Don't add a long detour under poison, or on any other map.
+        if self.map() != 3044 || self.r(0x20242d4, 4) & 0x88 != 0 {
+            return Ok(false);
+        }
+        if crate::coach::active() && self.field_choice("Between Route 25 trainers: retrace the walked path to Cerulean for a free heal or press on to Bill?", &["press","center"])? != "center" {return Ok(false);}
+        // Non-coached calls are only from the fixed, disqualified UI fixture.
+        let wins = self.blind_mut().wins;
+        for &pt in trail.iter().rev().skip(1) {
+            let pos = self.pos();
+            let (_, _, dir) = DIR
+                .iter()
+                .find(|&&(x, y, _)| (pos.0 + x, pos.1 + y) == pt)
+                .ok_or("bad Route 25 breadcrumb")?;
+            if !self.one_step(*dir)? {
+                return Err("blocked Route 25 return".into());
+            }
+            self.settle(false)?;
+            if self.map() != 3044 || self.pos() != pt {
+                return Err("Route 25 trail changed".into());
+            }
+        }
+        self.fixed("w map:3.43 s map:3.3 v22,19 heal n e map:3.44")?;
+        if self.pos() != (0, 9) || self.blind_mut().wins != wins {
+            return Err("unexpected Route 25 recovery path".into());
+        }
+        println!(
+            "road-center\t{}\tRoute 25, {wins} wins, {} return steps",
+            self.inputs.len(),
+            trail.len() - 1
+        );
+        Ok(true)
+    }
     pub fn sb(&self) -> u32 {
         self.r(0x3005008, 4)
     }
@@ -689,6 +759,15 @@ impl Play {
         Err("boulder push limit".into())
     }
     pub fn walk(&mut self, t: &str) -> Result<()> {
+        let interrupt = crate::coach::active() && self.map() == 3044 && t == "v51,4";
+        self.walk_segment(t, interrupt)
+    }
+    // This is a walk to Bill, not a dungeon or a gym. Other walks (including
+    // every step of the return trip) do not insert any recovery checkpoints.
+    pub(crate) fn walk_segment(&mut self, t: &str, bill: bool) -> Result<()> {
+        if bill && (!self.is_blind() || self.map() != 3044 || t != "v51,4") {
+            return Err("not the outbound Route 25 walk".into());
+        }
         if t == "grid" {
             self.grid(true)?;
             return Ok(());
@@ -705,9 +784,32 @@ impl Play {
         let mut final_step = None;
         let mut visits = HashMap::new();
         let mut last_step = None;
-        for _ in 0..400 {
+        let mut trail = Vec::new();
+        let mut wins = if bill { self.blind_mut().wins } else { 0 };
+        for _ in 0..if bill { 1200 } else { 400 } {
             self.settle(false)?;
             let curr = self.map();
+            if bill && curr == entry {
+                let pos = self.pos();
+                if trail.last() != Some(&pos) {
+                    trail.push(pos);
+                }
+                let now = self.blind_mut().wins;
+                if now > wins {
+                    wins = now;
+                    let grid = self.grid(false)?;
+                    if reversible(&grid, &trail) && self.bill_recover(&trail)? {
+                        // Restart from the same west entrance. Trainers remain
+                        // defeated; this is real travel, not a state restore.
+                        trail.clear();
+                        visits.clear();
+                        banned.clear();
+                        last_step = None;
+                        wins = self.blind_mut().wins;
+                        continue;
+                    }
+                }
+            }
             if curr != entry {
                 println!(
                     "{} map {}.{} at {:?}",

@@ -203,6 +203,22 @@ pub fn fixture(clean: &str, game: &str, from: &str, case: &str, out: &str) -> Re
             p.frames(0, 1);
             p.ball_quote(1)
         }
+        "bill-road" | "bill-trainers" => {
+            p.fixed("map:3.44")?;
+            if case == "bill-trainers" {
+                // The old demonstration's lead still holds its original item.
+                // Remove it through the same Summary guard as the live player.
+                p.unequip_lead(1, 1)?;
+                p.fixed("w s v22,19 heal n e map:3.44")?;
+            }
+            p.walk_segment("v51,4", true)?;
+            p.fixed("map:30.0")?;
+            if case == "bill-trainers" && p.blind_mut().wins == 0 {
+                return Err("no trainer coverage".into());
+            }
+            Ok(())
+        }
+        "bill-center" => p.fixed("map:3.44 w s v22,19 heal n e map:3.44"),
         "pickup-check" => p.check_pickup(),
         "equipment-lab" => p.unequip_lead(1, 0),
         "equipment-solo" => p.unequip_lead(1, 1),
@@ -322,6 +338,9 @@ pub fn fixture(clean: &str, game: &str, from: &str, case: &str, out: &str) -> Re
         p.r(0x20242d8, 1),
         p.blind_mut().wins
     );
-    p.c.screenshot(Path::new(out))?;
-    result
+    // A rejected entrance can fail before the first rendered frame. Preserve
+    // the actual guard's diagnostic even when there is no screen to save.
+    let capture = p.c.screenshot(Path::new(out));
+    result?;
+    capture
 }
