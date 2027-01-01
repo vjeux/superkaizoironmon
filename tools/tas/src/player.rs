@@ -194,6 +194,11 @@ fn offensive(m: &Move) -> bool {
     offensive_at(m, m.power)
 }
 fn offensive_at(m: &Move, power: u8) -> bool {
+    // The controller never uses Stockpile. A 100-power label on Spit Up
+    // gives neither coverage nor usable PP without a stockpiled charge.
+    if m.id == 255 {
+        return false;
+    }
     m.usable_at(power)
         || matches!(
             m.id,
@@ -337,6 +342,41 @@ pub(crate) fn fixed_lesson(me: Actor, set: &[Move; 4], new: &Move, chart: &Chart
         }
     }
     choice
+}
+#[test]
+fn never_trade_spark_to_keep_an_unusable_spit_up() {
+    let me = Actor {
+        stats: [110, 72, 70, 44, 72, 74],
+        level: 33,
+        types: [5, 2],
+        ability: 1,
+    };
+    let mut chart = [[10; 18]; 18];
+    chart[13][11] = 20;
+    chart[12][4] = 20;
+    chart[12][5] = 20;
+    let mv = |id, kind, power, accuracy, pp| Move {
+        id,
+        kind,
+        power,
+        accuracy,
+        pp,
+        ..Default::default()
+    };
+    let set = [
+        mv(255, 0, 100, 100, 10),
+        mv(172, 10, 60, 100, 25),
+        mv(177, 2, 100, 95, 5),
+        mv(209, 13, 65, 100, 20),
+    ];
+    let plant = mv(338, 12, 150, 90, 5);
+    assert_eq!(fixed_lesson(me, &set, &plant, &chart), Some(0));
+    assert!(!offensive(&set[0]));
+    assert_eq!(fixed_lesson(me, &set, &set[0], &chart), None);
+    assert_eq!(
+        loadout(set.each_ref(), me, &chart),
+        loadout([&Move::default(), &set[1], &set[2], &set[3]], me, &chart)
+    );
 }
 #[test]
 fn early_dragon_rage_uses_no_spa_multiplier() {
