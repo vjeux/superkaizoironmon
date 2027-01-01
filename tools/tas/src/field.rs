@@ -76,7 +76,10 @@ impl Play {
     // can advance it; any catch is the single pre-Safari HM friend. No
     // moves, ability, item, IVs, wild HP or party data of the friend read.
     pub(crate) fn trap_ball(&mut self) -> Result<()> {
-        if self.map() != 3019
+        let forest = self.map() == 1000;
+        let total = 5 + self.blind_mut().bought_balls;
+        if !matches!(self.map(), 3019 | 1000)
+            || (forest && self.blind_mut().pivoted)
             || !self.blind_mut().route_balls
             || self.blind_mut().early_friend
             || self.blind_mut().must_pivot
@@ -84,14 +87,14 @@ impl Play {
             || self.r(0x2022b4c, 4) & 8 != 0
             || self.control() != 0x802e44d
             || self.r(0x2023c66, 1) > self.r(0x20242d8, 1) + 4
-            || self.blind_mut().rescue_throws >= 5
+            || self.blind_mut().rescue_throws >= total
         {
-            return Err("wild bind: no safe Route 1 ball available".into());
+            return Err("wild bind: no safe emergency ball available".into());
         }
         let n = self.blind_mut().rescue_throws;
         let prompt = format!(
             "wild capture: {} throws in budget, HP {}/{}; RUN blocked, HM partner only, never attack.",
-            5 - n,
+            total - n,
             self.r(0x2023c0c, 2),
             self.r(0x2023c10, 2)
         );
@@ -117,7 +120,7 @@ impl Play {
                 if self.r(0x2024029, 1) == 2 && self.r(0x2023e8a, 1) == 7 {
                     self.blind_mut().early_friend = true;
                     crate::coach::event(
-                        "Checkpoint: Route 1 escape catch is the sole HM friend. No inspection or second catch.",
+                        "Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.",
                     );
                 } else if self.r(0x2024029, 1) != 1 {
                     return Err("escape catch party mismatch".into());

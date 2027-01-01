@@ -273,6 +273,9 @@ impl Play {
                         if required && !self.blind_mut().pivoted {
                             return Err("restricted starter: replacement still required before entering a trainer battle".into());
                         }
+                        if seek && !required && !self.blind_mut().pivoted && self.r(0x20242da,2)*10 < self.r(0x20242dc,2)*9 && self.field_choice("After optional scouting: heal the hurt starter before the first Forest trainer?", &["press","center"])?=="center" {
+                            self.fixed("v29,62 v7,10 s v26,26 heal n v5,51 v7,1")?;
+                        }
                         continue;
                     }
                     if matches!(t, "relieve" | "rest3") {
@@ -1035,10 +1038,87 @@ pub(crate) fn resume_192(clean: &str) -> Result<()> {
     new_file("000001.start", b"321")?;
     finish_first_trainer(p, &source, &prior)
 }
+/// Rejected Run while Fire Spin was active, en route to the first trainer.
+/// No catch in the Forest, no partner. The wild can never be our runner.
+pub(crate) fn resume_258(clean: &str) -> Result<()> {
+    let old = "../coached258-stop";
+    let cart = fs::read(clean)?;
+    let source = fs::read_to_string(format!("{old}/000001.route"))?;
+    let prior = fs::read_to_string(format!("{old}/results.tsv"))?;
+    if digest(&cart) != STOCK
+        || digest(source.as_bytes())
+            != "000c2209507e5d4a795c9b1e7fcd267c8cdba0199fc954401255982f56e518bf"
+        || digest(prior.as_bytes())
+            != "53c3a430123a5fb2b7fc94321e4801b9f58ce0a9a05a99ecbf5b81e9859de971"
+        || fs::read(format!("{old}/000001.start"))? != b"213"
+        || std::env::var_os("SKIM_RUN").is_some()
+    {
+        return Err("wrong Forest vortex prefix".into());
+    }
+    let (mut c, h) = start("./core.so", "adapter/game.gba")?;
+    if h != "SKIM1 9e63b6796af64221ca8c3c3a8d9fd090c9f1a5f1146917eaee038f0e9d430f49 a6166491282a490e4a1544544616675208d493ceace4d7cc5fb987203d2280b4"
+    {
+        return Err("vortex replay identity".into());
+    }
+    c.forward_only();
+    let inputs = crate::tape::expand(&source)?;
+    let mut seen = false;
+    let mut denied = false;
+    let mut text = crate::dialogue::Dialogue::default();
+    for (i, &k) in inputs.iter().enumerate() {
+        c.frame(k);
+        if i > 35862 {
+            if c.read(0x20242da, 2)? == 0 {
+                return Err("lead already fainted".into());
+            }
+            if let Some(l) = text.line(&c)? {
+                seen |= l.contains("SCIZOR WAS TRAPPED IN THE VORTEX!");
+                denied |= seen && l.contains("CAN'T ESCAPE!");
+            }
+        }
+    }
+    let p = Play {
+        c,
+        inputs,
+        cart,
+        straight: Some(Policy {
+            blind: Some(Blind {
+                wins: 1,
+                runners: vec![212],
+                bought_balls: 6,
+                route_balls: true,
+                resume_trapped: true,
+                ..Default::default()
+            }),
+            ..Default::default()
+        }),
+    };
+    if !denied
+        || p.inputs.len() != 38606
+        || p.map() != 1000
+        || p.cb() != 0x8011115
+        || p.control() != 0x802e44d
+        || p.r(0x2022b4c, 4) & 8 != 0
+        || p.r(0x2024029, 1) != 1
+        || p.r(MY, 2) != 212
+        || p.r(MY + 40, 2) != 30
+        || p.r(MY + 42, 1) != 9
+        || p.r(MY + 130, 1) != 8
+        || Rom::open(&p.cart)?.species(p.r(MY + 88, 2) as usize)?.name != "SALAMENCE"
+        || p.ball_types() != [4, 2]
+    {
+        return Err("wrong trap or missing resources".into());
+    }
+    new_file("000001.start", b"213")?;
+    finish_first_trainer(p, &source, &prior)
+}
 fn finish_first_trainer(mut p: Play, source: &str, prior: &str) -> Result<()> {
     let res = (|| -> Result<()> {
-        // The next command resolves the current encounter, not a new battle.
+        let en_route = p.blind_mut().resume_trapped;
         p.settle(false)?;
+        if en_route {
+            p.fixed("t47,45 done")?;
+        }
         let (_, travel) = ROAD
             .split_once("t47,45 done ")
             .ok_or("missing first trainer")?;

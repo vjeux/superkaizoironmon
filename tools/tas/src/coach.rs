@@ -218,7 +218,10 @@ pub fn client(dir: &str, fields: &[&str]) -> Result<()> {
     Ok(())
 }
 pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
-    let extending = matches!(order, "trap45" | "block120" | "pickup151" | "thief192");
+    let extending = matches!(
+        order,
+        "trap45" | "block120" | "pickup151" | "thief192" | "vortex258"
+    );
     let mut seat = Seat {
         engine: extending || std::env::var_os("SKIM_REVIEW_ENGINE").is_some_and(|s| s == "1"),
         intel: engine::Intel::default(),
@@ -238,7 +241,15 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         if game != "adapter/game.gba" || out != "000001" {
             return Err("only the pinned field interruption can be extended".into());
         }
-        let (prior, log_sha, keys_sha, count, explanation) = if order == "thief192" {
+        let (prior, log_sha, keys_sha, count, explanation) = if order == "vortex258" {
+            (
+                "../coached258-stop",
+                "e8d46845777200ed7604eaabb18fd1dcdb70c3428fdc45fcf46dddf5d77a7839",
+                "ec9858f191e614ae2020cc3b11a90216ec38c6b946536d07a0b6f290ea705f63",
+                4,
+                "Checkpoint: resumed the exact 38606-frame Forest bind. No prior Forest capture, no helper; rescue only, never a runner.\n",
+            )
+        } else if order == "thief192" {
             (
                 "../coached192-stop",
                 "30f78047822979b528fdcdb580687bc58c35ab40f5d71031b1eb07f38d3925d7",
@@ -294,7 +305,9 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
     }
     SEAT.set(Some(seat));
-    let result = if order == "thief192" {
+    let result = if order == "vortex258" {
+        blind::resume_258(clean)
+    } else if order == "thief192" {
         blind::resume_192(clean)
     } else if order == "pickup151" {
         blind::resume_151(clean)
