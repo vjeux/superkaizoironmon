@@ -64,6 +64,15 @@ pub struct Notes {
     blocked: bool,
 }
 pub(crate) fn legal(m: &Move, ab: u8, lab: bool) -> bool {
+    legal_for(m, ab, lab, 0)
+}
+// Zero means the active runner's identity has not been verified. Keep the
+// separate 400–410 exception closed: a possible future evolution is not a
+// commitment that the runner will actually evolve.
+pub(crate) fn power_exception(ab: u8, bst: u16) -> bool {
+    matches!(ab, 37 | 74) && (1..=399).contains(&bst)
+}
+pub(crate) fn legal_for(m: &Move, ab: u8, lab: bool, bst: u16) -> bool {
     m.id != 0
         && !matches!(
             m.id,
@@ -98,7 +107,7 @@ pub(crate) fn legal(m: &Move, ab: u8, lab: bool) -> bool {
                 | 147
                 | 73
         )
-        && (lab || !(matches!(ab, 37 | 74) && m.kind <= 8))
+        && (lab || power_exception(ab, bst) || !(matches!(ab, 37 | 74) && m.kind <= 8))
 }
 pub fn has_offense(v: &View) -> bool {
     v.moves.iter().any(|m| {

@@ -95,6 +95,7 @@ pub(super) struct Intel {
     pub post_ko_residual: bool,
     pub gym_tail: u8,
     pub pp_reserve: bool,
+    pub runner_bst: u16,
     pub stages: crate::player::setup::Stages,
     pub aim: i8,
     pub setup_allowed: bool,
@@ -641,6 +642,7 @@ impl Intel {
             last_physical: self.strongest_physical,
             priority_hit: self.tells.priority,
             pp_reserve: self.pp_reserve,
+            runner_bst: self.runner_bst,
             share_hits: true,
             repeat_accuracy: self
                 .tells

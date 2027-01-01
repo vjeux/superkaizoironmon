@@ -532,6 +532,46 @@ fn miltank_can_heal_without_attacking() {
     assert_eq!(capture_menu(2, 31, 31, &[], false).1, ["ball", "flee"]);
 }
 #[test]
+fn low_bst_power_is_not_a_lab_or_healing_exception() {
+    let physical = Move {
+        id: 155,
+        kind: 4,
+        power: 50,
+        accuracy: 90,
+        pp: 10,
+        ..Default::default()
+    };
+    let special = Move {
+        id: 55,
+        kind: 11,
+        power: 40,
+        ..Default::default()
+    };
+    for ab in [37, 74] {
+        let allowed = |m: &Move, bst| enabled_for(m, ab, false, 6002, [11, 11], bst);
+        for bst in [320, 385, 399] {
+            assert!(allowed(&physical, bst));
+            for id in [15, 105, 120, 147, 153, 156, 215, 220, 294] {
+                assert!(!allowed(
+                    &Move {
+                        id,
+                        kind: 0,
+                        ..Default::default()
+                    },
+                    bst
+                ));
+            }
+        }
+        // Unknown and conditional-evolution bands remain excluded. Evolving
+        // out of the unconditional band revokes the exception immediately.
+        for bst in [0, 400, 405, 410, 411, 450, 530] {
+            assert!(!allowed(&physical, bst));
+            assert!(allowed(&special, bst));
+        }
+        assert!(enabled_for(&physical, ab, true, 4003, [11, 11], 530));
+    }
+}
+#[test]
 fn slowking_menu_has_setup_only_where_permitted() {
     let m = Move {
         id: 294,
@@ -647,14 +687,18 @@ fn describe(m: &Move) -> String {
         if m.contact { " contact" } else { "" }
     )
 }
+#[cfg(test)]
 fn enabled(m: &Move, ability: u8, lab: bool, map: u32, types: [u8; 2]) -> bool {
+    enabled_for(m, ability, lab, map, types, 0)
+}
+fn enabled_for(m: &Move, ability: u8, lab: bool, map: u32, types: [u8; 2], bst: u16) -> bool {
     if player::setup::Stages::default().apply(m.id).is_some() {
-        return player::legal(m, ability, lab)
+        return player::legal_for(m, ability, lab, bst)
             && player::setup::Stages::permits(m.id, lab, map, types);
     }
     // Additional conservative exclusions: healing, forced self-KO, indirect
     // calls and permanent setup. Choosing a move never relaxes the rules.
-    player::legal(m, ability, lab)
+    player::legal_for(m, ability, lab, bst)
         && !matches!(m.id, 255 | 256 | 275 | 287 | 289 | 303 | 312)
         && (lab
             || m.power > 0
@@ -764,6 +808,13 @@ impl Play {
                 .map_or(v.foe.types, |t| [t, t]),
             v.foe.base.iter().map(|&x| x as u32).sum::<u32>()
         );
+        let runner_bst = species.base.iter().map(|&n| u16::from(n)).sum();
+        if !v.lab && player::power_exception(v.mine.ability, runner_bst) {
+            writeln!(
+                info,
+                "Exposure: own public base stat total {runner_bst} is at most 399. The physical restriction on {ability} does not apply at this stage."
+            )?;
+        }
         let prior = SEAT.with_borrow_mut(|s| {
             let seat = s.as_mut().unwrap();
             let changed = seat.events.contains(" SENT OUT ");
@@ -821,7 +872,14 @@ impl Play {
                 && (m.id != 173 || asleep)
                 && m.id != v.disabled
                 && m.id != v.last_forbidden
-                && enabled(m, v.mine.ability, v.lab, self.map(), v.mine.types);
+                && enabled_for(
+                    m,
+                    v.mine.ability,
+                    v.lab,
+                    self.map(),
+                    v.mine.types,
+                    runner_bst,
+                );
             writeln!(
                 info,
                 "{}: {} PP {} {} ability-adjusted acc={}{}",
@@ -988,6 +1046,7 @@ impl Play {
                 s.intel.stages=stages;s.intel.aim=aim;
                 s.intel.setup_allowed=(v.lab&&map==4003)||map==1000;
                 s.intel.use_smart=engine::smart_segment(v.lab,map,wins);
+                s.intel.runner_bst=runner_bst;
                 s.intel.pp_reserve=engine::hideout_segment(v.lab,map);
                 if s.intel.pp_reserve {info.push_str("Exposure: price scarce coverage through the Rocket Hideout without a Center break.\n");}
                 s.intel.gym_tail=engine::pewter_tail(map,pewter_wins,s.intel.sent,&meds);
@@ -1158,7 +1217,11 @@ impl Play {
         };
         let (v, _) = self.visible()?;
         let m = &v.moves[i];
-        if !enabled(m, v.mine.ability, v.lab, self.map(), v.mine.types) || v.pp[i] == 0 {
+        // Recompute at the actual picker from this lead and the immutable
+        // public reference. A permit must not carry through evolution.
+        let species = Rom::open(&self.cart)?.species(self.r(MON, 2) as usize)?;
+        let bst = species.base.iter().map(|&n| u16::from(n)).sum();
+        if !enabled_for(m, v.mine.ability, v.lab, self.map(), v.mine.types, bst) || v.pp[i] == 0 {
             return Err("move unavailable at confirmation".into());
         }
         println!("decision\t{}\t{}\t{}", self.inputs.len(), i + 1, m.name);

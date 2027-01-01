@@ -1,14 +1,14 @@
 //! Price scarce attacks by what a runner could use instead against future
 //! public types. The only inputs are its own menu, its stats and the chart.
-use super::{Chart, View, accuracy, effective, legal, power};
+use super::{Chart, View, accuracy, effective, power};
 
-pub(super) fn prices(v: &View, chart: &Chart) -> [i32; 4] {
+pub(super) fn prices(v: &View, chart: &Chart, runner_bst: u16) -> [i32; 4] {
     let mut cost = [0; 4];
     for ty in (0..18).filter(|&t| t != 9) {
         let score: [u64; 4] = std::array::from_fn(|i| {
             let m = &v.moves[i];
             if v.pp[i] == 0
-                || !legal(m, v.mine.ability, false)
+                || !super::super::legal_for(m, v.mine.ability, false, runner_bst)
                 || !effective(m)
                 || m.kind >= 18
                 || matches!(

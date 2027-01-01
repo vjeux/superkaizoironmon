@@ -3,7 +3,7 @@
 //! Root sequential halving shares synthetic draws across candidates. Deeper
 //! nodes use UCB with a public heuristic prior. No save/load or emulation.
 use super::setup::Stages;
-use super::{Name, Notes, View, accuracy, damage, legal, power, scenarios};
+use super::{Name, Notes, View, accuracy, damage, power, scenarios};
 use crate::{
     rom::{Chart, Move},
     scout::Actor,
@@ -63,6 +63,7 @@ pub struct Context {
     /// Use a prior clean bar delta to constrain hypothetical same-class bulk.
     pub share_hits: bool,
     pub pp_reserve: bool,
+    pub runner_bst: u16,
     pub repeat_id: Option<usize>,
     /// Public move and observed direct HP loss, never an opposing stat.
     pub priority_hit: Option<(usize, u32)>,
@@ -232,6 +233,61 @@ fn known_priority_can_intercept_a_certain_finish() {
     assert!(priority_reply(None, 5, 0).is_none());
     assert!(priority_reply(Some((252, 20)), 5, 0).is_none());
     assert!(priority_reply(Some((183, 10)), 5, 1).is_none());
+}
+#[test]
+fn search_requires_an_explicit_low_bst_for_power_after_lab() {
+    let v = View {
+        mine: Actor {
+            level: 8,
+            stats: [30, 18, 11, 14, 8, 16],
+            ability: 37,
+            types: [11, 11],
+        },
+        hp: 14,
+        moves: [
+            Move {
+                id: 155,
+                kind: 4,
+                power: 50,
+                accuracy: 90,
+                pp: 10,
+                ..Default::default()
+            },
+            Move::default(),
+            Move::default(),
+            Move::default(),
+        ],
+        pp: [10, 0, 0, 0],
+        foe: crate::rom::Species {
+            id: 1,
+            base: [45, 49, 49, 45, 65, 65],
+            types: [12, 3],
+            ..Default::default()
+        },
+        level: 9,
+        pixels: 37,
+        lab: false,
+        disabled: 0,
+        last_forbidden: 0,
+        long_window: false,
+    };
+    let plan = |runner_bst| {
+        search(
+            &v,
+            &Notes::default(),
+            &[[10; 18]; 18],
+            Context {
+                mask: 1,
+                runner_bst,
+                ..Default::default()
+            },
+            1536,
+        )
+        .map(|p| p.first)
+    };
+    assert_eq!(plan(0), None);
+    assert_eq!(plan(320), Some(0));
+    assert_eq!(plan(450), None);
 }
 fn sleep(id: usize) -> bool {
     matches!(id, 47 | 79 | 95 | 142 | 320)
@@ -1523,7 +1579,7 @@ pub fn search_with(
     }
     for (i, m) in v.moves.iter().enumerate() {
         let key = Name::from_display(&m.name);
-        if !legal(m, v.mine.ability, v.lab)
+        if !super::legal_for(m, v.mine.ability, v.lab, ctx.runner_bst)
             || !(supported(m)
                 || ctx.can_setup
                     && ctx.stages.apply(m.id).is_some()
@@ -1649,7 +1705,7 @@ pub fn search_with(
         worlds,
         prior,
         pp_prices: if ctx.pp_reserve && v.long_window && !v.lab {
-            reserve::prices(v, chart)
+            reserve::prices(v, chart, ctx.runner_bst)
         } else {
             [0; 4]
         },
