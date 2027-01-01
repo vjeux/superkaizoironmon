@@ -1,5 +1,6 @@
-//! Inspect only public controller prompts, completion and review receipts.
-//! Does not inspect inputs, games, journals, live manifests or RAM.
+//! Status modes use only prompts and completion receipts. The private
+//! --bank mode copies allowlisted, already completed replay evidence only;
+//! neither mode touches live game logs, randomized cartridges or RAM.
 use std::{
     collections::BTreeMap,
     env, fs,
@@ -9,10 +10,17 @@ use std::{
     path::Path,
     time::Duration,
 };
+#[path = "wave-report/bank.rs"]
+mod bank;
 #[path = "wave-report/tail.rs"]
 mod tail;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let raw = env::args().skip(1).collect::<Vec<_>>();
+    if let [first, part, opt] = raw.as_slice()
+        && opt == "--bank"
+    {
+        return bank::stream(first.parse()?, part.parse()?);
+    }
     if let [first, count, part, parts, option] = raw.as_slice()
         && option == "--tail"
     {

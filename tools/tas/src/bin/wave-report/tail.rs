@@ -69,7 +69,7 @@ impl Stripe {
 }
 
 #[cfg(target_os = "linux")]
-fn watch(file: &File) -> Result<File> {
+pub(super) fn watch(file: &File) -> Result<File> {
     use std::{
         ffi::CString,
         io::Error,
@@ -96,7 +96,7 @@ fn watch(file: &File) -> Result<File> {
     Ok(events)
 }
 #[cfg(not(target_os = "linux"))]
-fn watch(_: &File) -> Result<File> {
+pub(super) fn watch(_: &File) -> Result<File> {
     Err("receipt notifications require Linux".into())
 }
 
