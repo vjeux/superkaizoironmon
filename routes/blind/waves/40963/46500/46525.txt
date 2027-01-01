@@ -1,0 +1,53 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [203]
+battle lab wins=0 map=4003 | WAILMER L5 HP 24/24 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[24, 13, 12, 10, 14, 6] status=00
+vs RATTATA L8 bar 48/48 public types=[0, 0] BST=253
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=7 slower=30. Not observed enemy speed.
+1: METAL SOUND power=0 acc=85 type=8 prio=0 PP 40 status ability-adjusted acc=85
+2: RAZOR WIND power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: RAZOR WIND requires a charging turn under ordinary conditions.
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3868 transitions=17939 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=1468,clear=143,ko=625 2:n=768,value=1261,clear=131,ko=637 3:n=2304,value=3656,clear=806,ko=1498 4:n=2304,value=2381,clear=586,ko=1718
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10325
+battle lab wins=0 map=4003 | WAILMER L5 HP 24/24 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[24, 13, 12, 10, 14, 6] status=00
+vs RATTATA L8 bar 19/48 public types=[0, 0] BST=253
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=7 slower=30. Not observed enemy speed.
+1: METAL SOUND power=0 acc=85 type=8 prio=0 PP 40 status ability-adjusted acc=85
+2: RAZOR WIND power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: RAZOR WIND requires a charging turn under ordinary conditions.
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=213 transitions=10372 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=11233,clear=2104,ko=200 2:n=768,value=8967,clear=573,ko=195 3:n=2304,value=12450,clear=2304,ko=0 4:n=768,value=11139,clear=696,ko=72
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36182
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: WAILMER L6 SWIFT SWIM [27, 14, 13, 12, 16, 6] ["METAL SOUND", "RAZOR WIND", "BODY SLAM", "ANCIENTPOWER"] strength=3168
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 27/27 status 00 bag [203, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37135
+Forest: CRAWDAUNT L8; commit on capture, without checking its stats | map 1000 level 6 HP 27/27 status 00 bag [203, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 468, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37411
+wild CRAWDAUNT L8: flee or spend medicine; HP 25/27 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=37628 wins=1 status=lead fainted in field or wild encounter

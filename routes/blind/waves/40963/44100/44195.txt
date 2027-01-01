@@ -1,0 +1,210 @@
+#1 frame 10136
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | SMOOCHUM L5 HP 26/26 PRESSURE effective [hp,atk,def,spe,spa,spd]=[26, 11, 9, 7, 9, 8] status=00
+vs RHYHORN L8 bar 48/48 public types=[4, 5] BST=345
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1605 transitions=15019 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=3623,clear=898,ko=1694 3:n=1056,value=2381,clear=268,ko=788 4:n=2592,value=6235,clear=1402,ko=1190
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10765
+battle lab wins=0 map=4003 | SMOOCHUM L5 HP 26/26 PRESSURE effective [hp,atk,def,spe,spa,spd]=[26, 11, 9, 7, 9, 8] status=00
+vs RHYHORN L8 bar 25/48 public types=[4, 5] BST=345
+Exposure: since previous prompt HP 26 -> 26, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=423 transitions=11999 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=7553,clear=1657,ko=935 3:n=1056,value=5036,clear=477,ko=579 4:n=2592,value=9967,clear=2118,ko=474
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26723
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild ELECTRODE L3: flee or spend medicine; HP 32/36 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26926
+wild ELECTRODE L3: flee or spend medicine; HP 26/36 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27292
+wild ELECTRODE L3: flee or spend medicine; HP 26/36 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 28145
+wild PIDGEY L5: flee or spend medicine; HP 26/36 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 37689
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SMOOCHUM L8 PRESSURE [36, 17, 12, 8, 13, 10] ["SNORE", "MACH PUNCH", "UPROAR", "BONEMERANG"] strength=5360
+Checkpoint: crossing-v1 estimated scout minus keep value +0.012983; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 36/36 status 00 bag [206, 13]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 38666
+Forest: DIGLETT L5; commit on capture, without checking its stats | map 1000 level 8 HP 36/36 status 00 bag [206, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 265, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 39442
+Forest: KINGDRA L8; commit on capture, without checking its stats | map 1000 level 8 HP 36/36 status 00 bag [206, 13]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 540, encounter 2. Compare potential to capture exposure without seeing stats.
+#10 frame 39442
+wild capture: 4 throws in budget, HP 36/36; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 40361
+wild capture: 3 throws in budget, HP 11/36; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 25 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 6 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	11	item1	Survive another observed hit before risking a throw.
+#12 frame 41056
+wild capture: 3 throws in budget, HP 8/36; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	12	flee	Break off a catch when another observed hit would knock out the lead.
+#13 frame 41865
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 8 HP 8/36 status 00 bag [206]
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#14 frame 50570
+battle trainer wins=1 map=1000 | SMOOCHUM L8 HP 36/36 PRESSURE effective [hp,atk,def,spe,spa,spd]=[36, 17, 12, 8, 13, 10] status=00
+vs SLOWPOKE L9 bar 48/48 public types=[11, 14] BST=315
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=9175 transitions=47219 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=8744,clear=1275,ko=754 3:n=5136,value=9366,clear=3388,ko=1691 4:n=5136,value=10596,clear=3782,ko=1328
+Alternative: move3
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 51022
+battle trainer wins=1 map=1000 | SMOOCHUM L8 HP 36/36 PRESSURE effective [hp,atk,def,spe,spa,spd]=[36, 17, 12, 8, 13, 10] status=00
+vs SLOWPOKE L9 bar 30/48 public types=[11, 14] BST=315
+Exposure: since previous prompt HP 36 -> 36, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=4139 transitions=36032 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=12033,clear=1687,ko=354 3:n=5136,value=12456,clear=4346,ko=779 4:n=5136,value=13575,clear=4668,ko=464
+Alternative: move3
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 51735
+battle trainer wins=1 map=1000 | SMOOCHUM L8 HP 36/36 PRESSURE effective [hp,atk,def,spe,spa,spd]=[36, 17, 12, 8, 13, 10] status=00
+vs SLOWPOKE L9 bar 1/48 public types=[11, 14] BST=315
+Exposure: since previous prompt HP 36 -> 36, opposing bar 30 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 8 physical ability-adjusted acc=90
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=11 transitions=12529 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=15522,clear=5136,ko=0 3:n=5136,value=14794,clear=4987,ko=149 4:n=2064,value=14782,clear=2003,ko=61
+Alternative: move3
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 52283
+level-up: AERIAL ACE power=60 acc=0 type=2 prio=0 contact
+1: SNORE power=40 acc=100 type=0 prio=0
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact
+3: UPROAR power=50 acc=100 type=0 prio=0
+4: BONEMERANG power=50 acc=90 type=4 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	17	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#18 frame 53004
+battle trainer wins=1 map=1000 | SMOOCHUM L9 HP 39/39 PRESSURE effective [hp,atk,def,spe,spa,spd]=[39, 18, 13, 9, 14, 11] status=00
+vs WARTORTLE L9 bar 48/48 public types=[11, 11] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 8 physical ability-adjusted acc=90
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=10169 transitions=48120 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=9976,clear=3239,ko=1365 2:n=1536,value=9759,clear=1059,ko=475 3:n=1536,value=9904,clear=1073,ko=461 4:n=4608,value=10827,clear=3477,ko=1127
+Alternative: move1
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 53285
+battle trainer wins=1 map=1000 | SMOOCHUM L9 HP 39/39 PRESSURE effective [hp,atk,def,spe,spa,spd]=[39, 18, 13, 9, 14, 11] status=00
+vs WARTORTLE L9 bar 48/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 39 -> 39, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 7 physical ability-adjusted acc=90
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=13031 transitions=63078 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10289,clear=3692,ko=1419 2:n=2064,value=9988,clear=1441,ko=607 3:n=5136,value=10134,clear=3651,ko=1470
+Alternative: move3
+commit	19	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 53540
+battle trainer wins=1 map=1000 | SMOOCHUM L9 HP 39/39 PRESSURE effective [hp,atk,def,spe,spa,spd]=[39, 18, 13, 9, 14, 11] status=00
+vs WARTORTLE L9 bar 38/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 39 -> 39, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 19 physical ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 7 physical ability-adjusted acc=90
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6331 transitions=53182 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11647,clear=4124,ko=1012 2:n=2064,value=11451,clear=1630,ko=434 3:n=5136,value=11731,clear=4151,ko=985
+Alternative: move1
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 54243
+battle trainer wins=1 map=1000 | SMOOCHUM L9 HP 26/39 PRESSURE effective [hp,atk,def,spe,spa,spd]=[39, 18, 13, 9, 14, 11] status=00
+vs WARTORTLE L9 bar 22/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 39 -> 26, opposing bar 38 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 19 physical ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 7 physical ability-adjusted acc=90
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=300 transitions=27808 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10455,clear=1571,ko=493 2:n=5136,value=10945,clear=4070,ko=1066 3:n=5136,value=12662,clear=4608,ko=528
+Alternative: move2
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=54380 wins=1 status=t47,45: lead fainted

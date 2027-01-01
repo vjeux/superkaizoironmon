@@ -1,0 +1,55 @@
+#1 frame 9920
+Bedroom PC withdrawn; bag IDs [69]
+battle lab wins=0 map=4003 | AGGRON L5 HP 18/18 PLUS effective [hp,atk,def,spe,spa,spd]=[18, 18, 10, 14, 16, 18] status=00
+vs JUMPLUFF L8 bar 48/48 public types=[12, 2] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80
+2: CLAMP power=35 acc=75 type=11 prio=0 contact PP 10 special ability-adjusted acc=75
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1094 transitions=11734 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=768,value=5174,clear=355,ko=413 2:n=768,value=4569,clear=320,ko=448 3:n=2304,value=7731,clear=1499,ko=805 4:n=2304,value=5541,clear=1126,ko=1178
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10829
+level-up: FLAMETHROWER power=95 acc=100 type=10 prio=0
+1: KINESIS power=0 acc=80 type=14 prio=0
+2: CLAMP power=35 acc=75 type=11 prio=0 contact
+3: BLIZZARD power=120 acc=70 type=15 prio=0
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36754
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: AGGRON L8 PLUS [23, 26, 14, 20, 22, 25] ["FLAMETHROWER", "CLAMP", "BLIZZARD", "POISON FANG"] strength=34160
+Checkpoint: crossing-v1 estimated scout minus keep value -0.042504; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 23/23 status 00 bag [69, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 38442
+wild LICKITUNG L8: flee or spend medicine; HP 13/23 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 39818
+battle trainer wins=1 map=1000 | AGGRON L8 HP 13/23 PLUS effective [hp,atk,def,spe,spa,spd]=[23, 26, 14, 20, 22, 25] status=00
+vs TROPIUS L9 bar 48/48 public types=[12, 2] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=3 slower=19. Not observed enemy speed.
+1: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+2: CLAMP power=35 acc=75 type=11 prio=0 contact PP 10 special ability-adjusted acc=75
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=709 transitions=21556 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10773,clear=3576,ko=1032 2:n=1536,value=9265,clear=1044,ko=492 3:n=4608,value=11915,clear=3903,ko=705 4:n=1536,value=9919,clear=1107,ko=429
+Alternative: move1
+commit	5	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40073 wins=1 status=t47,45: lead fainted

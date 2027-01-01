@@ -1,0 +1,45 @@
+#1 frame 9909
+Bedroom PC withdrawn; bag IDs [22]
+battle lab wins=0 map=4003 | BEEDRILL L5 HP 22/22 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[22, 13, 8, 9, 14, 14] status=00
+vs IGGLYBUFF L8 bar 48/48 public types=[0, 0] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=10 slower=30. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: STEEL WING power=70 acc=90 type=8 prio=0 contact PP 25 physical ability-adjusted acc=90
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2127 transitions=15074 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=5305,clear=1087,ko=1217 2:n=768,value=3987,clear=287,ko=481 3:n=768,value=3794,clear=276,ko=492 4:n=2304,value=4977,clear=1030,ko=1274
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10561
+battle lab wins=0 map=4003 | BEEDRILL L5 HP 15/22 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[22, 13, 8, 9, 14, 14] status=00
+vs IGGLYBUFF L8 bar 19/48 public types=[0, 0] BST=210
+Exposure: since previous prompt HP 22 -> 15, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=10 slower=30. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+2: STEEL WING power=70 acc=90 type=8 prio=0 contact PP 25 physical ability-adjusted acc=90
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=256 transitions=10706 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2208,value=12299,clear=2188,ko=20 2:n=432,value=12090,clear=422,ko=10 3:n=432,value=12058,clear=421,ko=11 4:n=2208,value=12409,clear=2203,ko=5 5:n=1152,value=12166,clear=1134,ko=18
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 16427
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild CLOYSTER L5: flee or spend medicine; HP 11/25 status=00
+item0: id=22 heal=50
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 17400
+wild CLOYSTER L6: flee or spend medicine; HP 11/25 status=00
+item0: id=22 heal=50
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=17703 wins=1 status=n: lead fainted in field or wild encounter

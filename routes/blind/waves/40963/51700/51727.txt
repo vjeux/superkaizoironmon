@@ -1,0 +1,72 @@
+#1 frame 9789
+Bedroom PC withdrawn; bag IDs [40]
+battle lab wins=0 map=4003 | BULBASAUR L5 HP 20/20 LEVITATE effective [hp,atk,def,spe,spa,spd]=[20, 8, 10, 9, 14, 11] status=00
+vs OMANYTE L8 bar 48/48 public types=[5, 11] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+2: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+3: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+4: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 20 status ability-adjusted acc=60
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=940 transitions=11239 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=2666,clear=211,ko=557 2:n=2304,value=6357,clear=1265,ko=1039 3:n=2304,value=8303,clear=1596,ko=708 4:n=768,value=5873,clear=395,ko=373
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10583
+level-up: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0
+2: THUNDER power=120 acc=70 type=13 prio=0
+3: RAZOR LEAF power=55 acc=95 type=12 prio=0
+4: HYPNOSIS power=0 acc=60 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36214
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BULBASAUR L7 LEVITATE [25, 9, 12, 10, 17, 14] ["HYDRO CANNON", "THUNDER", "RAZOR LEAF", "QUICK ATTACK"] strength=8640
+Checkpoint: crossing-v1 estimated scout minus keep value +0.015394; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 25/25 status 00 bag [40, 38, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37130
+Forest: KINGLER L6; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [40, 38, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 475, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37913
+Forest: KINGLER L6; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [40, 38, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 475, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38668
+Forest: KINGLER L5; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [40, 38, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 475, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 39656
+Forest: EXEGGUTOR L5; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [40, 38, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 520, encounter 4. Compare potential to capture exposure without seeing stats.
+#8 frame 39860
+wild EXEGGUTOR L5: flee or spend medicine; HP 21/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 40061
+wild EXEGGUTOR L5: flee or spend medicine; HP 17/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 40274
+wild EXEGGUTOR L5: flee or spend medicine; HP 8/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	10	item2	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=41428 wins=1 status=lead fainted in field or wild encounter

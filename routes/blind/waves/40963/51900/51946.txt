@@ -1,0 +1,69 @@
+#1 frame 9970
+Bedroom PC withdrawn; bag IDs [13]
+battle lab wins=0 map=4003 | PUPITAR L5 HP 25/25 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[25, 11, 10, 6, 13, 15] status=00
+vs MARSHTOMP L8 bar 48/48 public types=[11, 4] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+3: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+4: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3593 transitions=19148 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2304,value=4580,clear=967,ko=1337 2:n=768,value=4086,clear=294,ko=474 3:n=2304,value=5447,clear=1116,ko=1188 4:n=768,value=4140,clear=297,ko=471
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10616
+battle lab wins=0 map=4003 | PUPITAR L5 HP 25/25 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[25, 11, 10, 6, 13, 15] status=00
+vs MARSHTOMP L8 bar 26/48 public types=[11, 4] BST=405
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+3: ABSORB power=20 acc=100 type=12 prio=0 PP 19 special ability-adjusted acc=100
+4: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=374 transitions=12300 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=768,value=5552,clear=377,ko=391 2:n=2304,value=7238,clear=1417,ko=887 3:n=2304,value=8767,clear=1679,ko=625 4:n=768,value=6921,clear=454,ko=314
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11181
+battle lab wins=0 map=4003 | PUPITAR L5 HP 23/25 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[25, 11, 10, 6, 13, 15] status=00
+vs MARSHTOMP L8 bar 5/48 public types=[11, 4] BST=405
+Exposure: since previous prompt HP 25 -> 23, opposing bar 26 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+3: ABSORB power=20 acc=100 type=12 prio=0 PP 18 special ability-adjusted acc=100
+4: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=28 transitions=7482 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=Some(2) 1:n=432,value=12058,clear=421,ko=11 2:n=1152,value=12395,clear=1148,ko=4 3:n=2208,value=12425,clear=2204,ko=4 4:n=2208,value=12425,clear=2204,ko=4 5:n=432,value=12057,clear=421,ko=11
+Alternative: move4
+commit	3	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 12296
+level-up: BULLET SEED power=10 acc=100 type=12 prio=0
+1: GROWTH power=0 acc=0 type=0 prio=0
+2: WATER GUN power=40 acc=100 type=11 prio=0
+3: ABSORB power=20 acc=100 type=12 prio=0
+4: OUTRAGE power=90 acc=100 type=16 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 18140
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild CRADILY L5: flee or spend medicine; HP 30/34 status=40
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 18520
+wild CRADILY L5: flee or spend medicine; HP 9/34 status=40
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	6	item0	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=28561 wins=1 status=sample: lead fainted in field or wild encounter
