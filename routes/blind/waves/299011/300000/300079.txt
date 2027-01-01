@@ -1,0 +1,89 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [97]
+battle lab wins=0 map=4003 | GRANBULL L5 HP 23/23 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[23, 11, 14, 14, 17, 7] status=00
+vs VOLBEAT L8 bar 48/48 public types=[6, 6] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+4: TELEPORT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=679 transitions=13053 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=6249,clear=1667,ko=1405 3:n=3072,value=8449,clear=2167,ko=905
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10524
+battle lab wins=0 map=4003 | GRANBULL L5 HP 14/23 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[23, 11, 14, 21, 17, 7] status=00
+vs VOLBEAT L8 bar 1/48 public types=[6, 6] BST=400
+Exposure: since previous prompt HP 23 -> 14, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 14 special ability-adjusted acc=100
+4: TELEPORT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=9 transitions=6427 predictor=pressure reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=12283,clear=3035,ko=37 3:n=3072,value=12379,clear=3056,ko=16
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11484
+level-up: BIDE power=1 acc=100 type=0 prio=0 contact
+1: SLEEP TALK power=0 acc=0 type=0 prio=0
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0
+4: TELEPORT power=0 acc=0 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36812
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GRANBULL L8 SPEED BOOST [31, 14, 20, 20, 24, 8] ["SLEEP TALK", "FUTURE SIGHT", "FLAMETHROWER", "TELEPORT"] strength=11520
+Checkpoint: crossing-v1 estimated scout minus keep value +0.034304; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 control gain=0.034304008297731156 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 31/31 status 00 bag [97, 219, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37747
+Forest: NIDOKING L5; commit on capture, without checking its stats | map 1000 level 8 HP 31/31 status 00 bag [97, 219, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 495, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38180
+wild NIDOKING L5: flee or spend medicine; HP 24/31 status=40
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 38541
+wild NIDOKING L5: flee or spend medicine; HP 17/31 status=40
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 39131
+wild NIDOKING L5: flee or spend medicine; HP 16/31 status=40
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 39952
+Forest: NIDOKING L8; commit on capture, without checking its stats | map 1000 level 8 HP 16/31 status 40 bag [97, 219, 13]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 495, encounter 2. Compare potential to capture exposure without seeing stats.
+#10 frame 39952
+wild capture: 4 throws in budget, HP 16/31; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+legal: ball flee item2
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 40817
+wild capture: 3 throws in budget, HP 16/31; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+legal: ball flee item2
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=41494 wins=1 status=lead fainted during capture

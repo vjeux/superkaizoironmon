@@ -1,0 +1,163 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [215]
+battle lab wins=0 map=4003 | ELEKID L5 HP 22/22 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[22, 6, 14, 12, 12, 7] status=00
+vs DUSTOX L8 bar 48/48 public types=[6, 3] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=4 slower=32. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: RAGE power=20 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3611 transitions=16030 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=948,clear=110,ko=653 2:n=768,value=580,clear=88,ko=673 3:n=2304,value=3142,clear=704,ko=1580 4:n=2304,value=1921,clear=498,ko=1792
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10379
+battle lab wins=0 map=4003 | ELEKID L5 HP 22/22 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[22, 6, 14, 12, 6, 7] status=00
+vs DUSTOX L8 bar 8/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=4 slower=32. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: RAGE power=20 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 4 special ability-adjusted acc=90
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=275 transitions=9722 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=5456,clear=370,ko=398 2:n=768,value=4387,clear=309,ko=459 3:n=2304,value=9610,clear=1818,ko=486 4:n=2304,value=5654,clear=1144,ko=1160
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 35884
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ELEKID L8 OBLIVIOUS [30, 7, 20, 18, 17, 9] ["BULLET SEED", "RAGE", "PSYCHO BOOST", "CRUNCH"] strength=12798
+Checkpoint: crossing-v1 estimated scout minus keep value +0.041300; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 scout gain=0.04129970340536429 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 30/30 status 00 bag [215, 196, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36797
+Forest: POLITOED L8; commit on capture, without checking its stats | map 1000 level 8 HP 30/30 status 00 bag [215, 196, 13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 8, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 36797
+wild capture: 4 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 37754
+wild capture: 3 throws in budget, HP 15/30; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 15 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 15 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	6	item2	Survive another observed hit before risking a throw.
+#7 frame 38684
+wild capture: 3 throws in budget, HP 15/30; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	7	flee	Break off a catch when another observed hit would knock out the lead.
+#8 frame 38835
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 8 HP 15/30 status 00 bag [215, 196]
+legal: press center
+Alternative: press
+commit	8	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#9 frame 47260
+battle trainer wins=1 map=1000 | ELEKID L8 HP 30/30 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[30, 7, 20, 18, 17, 9] status=00
+vs RATTATA L9 bar 48/48 public types=[0, 0] BST=253
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: RAGE power=20 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=6469 transitions=40160 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=12049,clear=3952,ko=654 2:n=1536,value=11023,clear=1224,ko=311 3:n=1536,value=11396,clear=1281,ko=252 4:n=4608,value=12891,clear=4173,ko=435
+Alternative: move1
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 47777
+battle trainer wins=1 map=1000 | ELEKID L8 HP 30/30 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[30, 7, 20, 18, 17, 9] status=00
+vs RATTATA L9 bar 48/48 public types=[0, 0] BST=253
+Exposure: since previous prompt HP 30 -> 30, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: RAGE power=20 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100 Torment unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=8878 transitions=46982 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=12449,clear=4525,ko=606 2:n=2064,value=11310,clear=1687,ko=364 3:n=5136,value=12178,clear=4533,ko=582
+Alternative: move3
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 48585
+battle trainer wins=1 map=1000 | ELEKID L8 HP 18/30 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[30, 7, 13, 18, 17, 9] status=00
+vs RATTATA L9 bar 35/48 public types=[0, 0] BST=253
+Exposure: since previous prompt HP 30 -> 18, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 29 special ability-adjusted acc=100 Torment unavailable
+2: RAGE power=20 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: own stages [0, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=491 transitions=24509 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=2064,value=8089,clear=1284,ko=780 3:n=5136,value=10018,clear=3894,ko=1242 4:n=5136,value=10732,clear=4054,ko=1082
+Alternative: move3
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 49120
+battle trainer wins=1 map=1000 | ELEKID L8 HP 3/30 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[30, 7, 10, 18, 17, 9] status=00
+vs RATTATA L9 bar 12/48 public types=[0, 0] BST=253
+Exposure: since previous prompt HP 18 -> 3, opposing bar 35 -> 12. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 29 special ability-adjusted acc=100
+2: RAGE power=20 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100 Torment unavailable
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=11 transitions=12680 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=4468,clear=1962,ko=3174 2:n=2064,value=-259,clear=111,ko=1953 3:n=5136,value=11171,clear=4528,ko=608
+Alternative: move1
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 49778
+level-up: TAIL GLOW power=0 acc=100 type=6 prio=0
+1: BULLET SEED power=10 acc=100 type=12 prio=0
+2: RAGE power=20 acc=100 type=0 prio=0 contact
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	13	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#14 frame 50328
+battle trainer wins=1 map=1000 | ELEKID L9 HP 5/32 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[32, 7, 11, 19, 9, 11] status=00
+vs AERODACTYL L9 bar 48/48 public types=[5, 2] BST=515
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 29 special ability-adjusted acc=100
+2: RAGE power=20 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 4 special ability-adjusted acc=90 Torment unavailable
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, -2, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=773 transitions=15635 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2064,value=-929,clear=10,ko=2053 2:n=5136,value=-931,clear=25,ko=5110 4:n=5136,value=-900,clear=36,ko=5099
+Alternative: move2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 50687
+battle trainer wins=1 map=1000 | ELEKID L9 HP 5/32 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[32, 7, 11, 19, 9, 11] status=00
+vs AERODACTYL L9 bar 42/48 public types=[5, 2] BST=515
+Exposure: since previous prompt HP 5 -> 5, opposing bar 48 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 29 special ability-adjusted acc=100
+2: RAGE power=20 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 4 special ability-adjusted acc=90
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 12 special ability-adjusted acc=100 Torment unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, -2, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=297 transitions=15685 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=-991,clear=3,ko=5133 2:n=2064,value=-1000,clear=0,ko=2064 3:n=5136,value=-973,clear=10,ko=5126
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=51172 wins=1 status=t47,45: lead fainted

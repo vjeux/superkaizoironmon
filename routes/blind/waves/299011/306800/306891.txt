@@ -1,0 +1,107 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [111]
+battle lab wins=0 map=4003 | TOTODILE L5 HP 19/19 CLOUD NINE effective [hp,atk,def,spe,spa,spd]=[19, 13, 8, 10, 14, 9] status=00
+vs SEEDOT L8 bar 48/48 public types=[12, 12] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=7 slower=25. Not observed enemy speed.
+1: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+4: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=611 transitions=11720 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3783,clear=275,ko=493 2:n=768,value=5098,clear=350,ko=418 3:n=2304,value=5683,clear=1150,ko=1154 4:n=2304,value=7428,clear=1448,ko=856
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10354
+battle lab wins=0 map=4003 | TOTODILE L5 HP 11/19 CLOUD NINE effective [hp,atk,def,spe,spa,spd]=[19, 13, 8, 10, 14, 6] status=00
+vs SEEDOT L8 bar 11/48 public types=[12, 12] BST=220
+Exposure: since previous prompt HP 19 -> 11, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=7 slower=25. Not observed enemy speed.
+1: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+4: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -1] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=24 transitions=7305 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=10883,clear=681,ko=87 2:n=768,value=11937,clear=739,ko=29 3:n=2304,value=11979,clear=2225,ko=79 4:n=2304,value=12450,clear=2304,ko=0
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11072
+level-up: AERIAL ACE power=60 acc=0 type=2 prio=0 contact
+1: BONE RUSH power=25 acc=80 type=4 prio=0
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact
+3: CROSS CHOP power=100 acc=80 type=1 prio=0 contact
+4: FLAMETHROWER power=95 acc=100 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 35980
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: TOTODILE L7 CLOUD NINE [22, 16, 9, 13, 18, 10] ["AERIAL ACE", "DOUBLE KICK", "CROSS CHOP", "FLAMETHROWER"] strength=11934
+Checkpoint: crossing-v1 estimated scout minus keep value +0.027924; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 control gain=0.027923523053898353 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 22/22 status 00 bag [111, 77, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 36903
+Forest: SWABLU L8; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [111, 77, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 8, public BST 310, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37173
+wild SWABLU L8: flee or spend medicine; HP 18/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 37384
+wild SWABLU L8: flee or spend medicine; HP 9/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 37533
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 9/22 status 00 bag [111, 77, 13]
+legal: press center
+Alternative: press
+commit	8	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#9 frame 38133
+wild BEAUTIFLY L6: flee or spend medicine; HP 9/22 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 46626
+battle trainer wins=1 map=1000 | TOTODILE L7 HP 22/22 CLOUD NINE effective [hp,atk,def,spe,spa,spd]=[22, 16, 9, 13, 18, 10] status=00
+vs AZURILL L9 bar 48/48 public types=[0, 0] BST=190
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=4 slower=5. Not observed enemy speed.
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+4: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=973 transitions=24517 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11527,clear=1217,ko=319 2:n=4608,value=12565,clear=3930,ko=678 3:n=4608,value=13370,clear=4141,ko=467 4:n=1536,value=12047,clear=1260,ko=276
+Alternative: move2
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 47542
+battle trainer wins=1 map=1000 | TOTODILE L7 HP 16/22 CLOUD NINE effective [hp,atk,def,spe,spa,spd]=[22, 16, 9, 13, 12, 10] status=00
+vs ARCANINE L9 bar 48/48 public types=[10, 10] BST=555
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 4 physical ability-adjusted acc=80
+4: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, -1, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=9156 transitions=32292 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=373,clear=125,ko=1360 2:n=4608,value=429,clear=392,ko=4064 3:n=4608,value=392,clear=375,ko=4068 4:n=1536,value=251,clear=109,ko=1367
+Alternative: move3
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=47685 wins=1 status=t47,45: lead fainted

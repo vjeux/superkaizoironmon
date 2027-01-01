@@ -228,6 +228,14 @@ The [observed counts](262147/STRATEGY.md) were 6 and 12 badges respectively for 
 
 [Haunter 288,086](286723/288000/288086.txt) reached the Vermilion leader on 27/144. Ice Punch took only 11 columns off Kingdra. After seeing a missed Heat Wave, the controller chose to charge SolarBeam rather than repeat Ice Punch. The second Heat Wave connected. A missed attack reveals a move, not evidence of zero damage. Test how dangerous the newly observed attack is before volunteering a free reply.
 
+## Wave 299,011: a dangerous free turn in Rock Tunnel
+
+[Games 299,011–311,298](299011/README.md) added 12,288 verified originals, 107,888 decision reviews, 150 holds and three no-starter records. Thirty-five beat Brock and seven reached Route 25. Two earned a third badge. In the [incomplete trial](299011/STRATEGY.md) each arm has 22,528 preserved outcomes. The control has 51 observed badges versus 61 for extra scouting, but in the affected band the control has 10 out of 967 versus 6 out of 962. Even the direction changes with the population. Neither comparison can promote the challenger.
+
+[Claydol 301,114](299011/301100/301114.txt) got to 55 wins. Typhlosion called Swagger via Metronome. The boost brought Claydol to 253 Attack; confusion then turned that stat against it. Drill Peck and ExtremeSpeed had the same estimated clears (2,493/4,608), and prioritizing a move does not bypass confusion. No heal was offered. [Independent stock replay](299011/301100/301114.badges.tsv): 377,987 masks, LE16 SHA-256 `6bb94d5501edba3e70df1e337079bb7b4b89914bdec0a668054e0babb30af62b`.
+
+[Flygon 305,384](299011/305300/305384.txt) survived a critical Shadow Ball and Leech Seed at 2/183 HP, finished Pelipper, then spent a Potion against a wild level 24 Dodrio. That gave Dodrio a turn to knock it out with Crush Claw. The policy should compare escape with healing instead of automatically spending medicine at low HP. The [public escape rule](https://github.com/pret/pokefirered/blob/master/src/battle_main.c#L4225-L4270) uses raw Speed. The enemy's actual speed was not known; we cannot say a Run would have succeeded. [Independent stock replay](299011/305300/305384.badges.tsv): 347,610 masks, LE16 SHA-256 `f3efe9b74bb86c1cf9afea85a29fed735140b2409812d8c0b0ddb5ee3de4eaed`.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

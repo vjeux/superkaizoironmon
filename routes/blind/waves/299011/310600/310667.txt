@@ -1,0 +1,213 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [20]
+battle lab wins=0 map=4003 | METAPOD L5 HP 20/20 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[20, 9, 8, 9, 8, 9] status=00
+vs SWINUB L8 bar 48/48 public types=[15, 4] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=5 slower=36. Not observed enemy speed.
+1: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+2: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: WISH power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1244 transitions=14076 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=2786,clear=872,ko=2198 4:n=3072,value=5472,clear=1485,ko=1584
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10306
+battle lab wins=0 map=4003 | METAPOD L5 HP 20/20 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[20, 9, 8, 13, 8, 9] status=00
+vs SWINUB L8 bar 20/48 public types=[15, 4] BST=250
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=8 slower=11. Not observed enemy speed.
+1: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+2: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: WISH power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 4 physical ability-adjusted acc=80
+Exposure: own stages [0, 0, 1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=150 transitions=9629 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=8673,clear=2219,ko=853 4:n=3072,value=11167,clear=2781,ko=291
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11029
+level-up: RECYCLE power=0 acc=100 type=0 prio=0
+1: STRING SHOT power=0 acc=95 type=6 prio=0
+2: YAWN power=0 acc=100 type=0 prio=0
+3: WISH power=0 acc=100 type=0 prio=0
+4: CROSS CHOP power=100 acc=80 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 16163
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild CRAWDAUNT L6: flee or spend medicine; HP 2/25 status=00
+item0: id=20 heal=999
+legal: flee item0
+Alternative: flee
+commit	4	item0	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 28215
+wild BALTOY L5: flee or spend medicine; HP 19/25 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 29096
+wild BALTOY L5: flee or spend medicine; HP 19/25 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 38813
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: METAPOD L7 SPEED BOOST [25, 11, 10, 11, 9, 10] ["STRING SHOT", "YAWN", "WISH", "CROSS CHOP"] strength=1870
+Checkpoint: crossing-v1 estimated scout minus keep value +0.050774; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 control gain=0.05077415594618538 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 25/25 status 00 bag [13, 214]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 39734
+Forest: TAUROS L5; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [13, 214]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 490, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 40097
+wild TAUROS L5: flee or spend medicine; HP 22/25 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 40455
+wild TAUROS L5: flee or spend medicine; HP 16/25 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 40812
+wild TAUROS L5: flee or spend medicine; HP 10/25 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 40961
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 10/25 status 00 bag [13, 214]
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 49415
+battle trainer wins=1 map=1000 | METAPOD L7 HP 25/25 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[25, 11, 10, 11, 9, 10] status=00
+vs MEDITITE L9 bar 48/48 public types=[1, 14] BST=280
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=5 slower=32. Not observed enemy speed.
+1: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+2: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: WISH power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=18717 transitions=56650 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=446,clear=51,ko=4116 4:n=6144,value=695,clear=59,ko=3762
+Alternative: move1
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 49954
+battle trainer wins=1 map=1000 | METAPOD L7 HP 25/25 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[25, 11, 10, 16, 9, 10] status=00
+vs MEDITITE L9 bar 41/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=3 slower=9. Not observed enemy speed.
+1: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+2: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: WISH power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 4 physical ability-adjusted acc=80
+Exposure: own stages [0, 0, 1, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=13771 transitions=55974 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=1413,clear=28,ko=3292 4:n=6144,value=1655,clear=34,ko=3009
+Alternative: move1
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 50554
+battle trainer wins=1 map=1000 | METAPOD L7 HP 16/25 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[25, 11, 10, 22, 9, 10] status=00
+vs MEDITITE L9 bar 34/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 25 -> 16, opposing bar 41 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+2: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: WISH power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 3 physical ability-adjusted acc=80
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item0
+Tree: nodes=4710 transitions=42817 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=364,clear=8,ko=4531 4:n=6144,value=461,clear=11,ko=4413
+Alternative: move1
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 51100
+battle trainer wins=1 map=1000 | METAPOD L7 HP 6/25 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[25, 11, 10, 27, 9, 10] status=00
+vs MEDITITE L9 bar 34/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 16 -> 6, opposing bar 34 -> 34. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+2: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: WISH power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 2 physical ability-adjusted acc=80
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 3, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0
+Tree: nodes=3282 transitions=31199 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2064,value=-724,clear=0,ko=1933 4:n=5136,value=-685,clear=0,ko=4770 5:n=5136,value=512,clear=0,ko=3367
+Alternative: move4
+commit	16	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 51837
+battle trainer wins=1 map=1000 | METAPOD L7 HP 15/25 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[25, 11, 10, 33, 9, 10] status=00
+vs MEDITITE L9 bar 34/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 6 -> 15, opposing bar 34 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+2: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: WISH power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 2 physical ability-adjusted acc=80
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 4, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item0
+Tree: nodes=2098 transitions=38148 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=-394,clear=0,ko=5291 4:n=6144,value=-364,clear=0,ko=5248
+Alternative: move1
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 52440
+battle trainer wins=1 map=1000 | METAPOD L7 HP 5/25 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[25, 11, 10, 38, 9, 10] status=00
+vs MEDITITE L9 bar 27/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 15 -> 5, opposing bar 34 -> 27. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+2: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: WISH power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 1 physical ability-adjusted acc=80
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 5, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0
+Tree: nodes=1945 transitions=29277 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2064,value=-862,clear=0,ko=1999 4:n=5136,value=-842,clear=0,ko=4952 5:n=5136,value=172,clear=0,ko=3752
+Alternative: move4
+commit	18	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 53177
+battle trainer wins=1 map=1000 | METAPOD L7 HP 15/25 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[25, 11, 10, 44, 9, 10] status=00
+vs MEDITITE L9 bar 27/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 5 -> 15, opposing bar 27 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+2: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: WISH power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 1 physical ability-adjusted acc=80
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=651 transitions=34527 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=-766,clear=0,ko=5815 4:n=6144,value=-765,clear=0,ko=5814
+Alternative: move1
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 53494
+battle trainer wins=1 map=1000 | METAPOD L7 HP 6/25 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[25, 11, 10, 44, 9, 10] status=00
+vs MEDITITE L9 bar 20/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 15 -> 6, opposing bar 27 -> 20. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+2: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: WISH power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 0 physical ability-adjusted acc=80 unavailable
+Exposure: own stages [0, 0, 6, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=12 transitions=13166 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=12288,value=-1000,clear=0,ko=12288
+Alternative: move2
+commit	20	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=53816 wins=1 status=t47,45: lead fainted

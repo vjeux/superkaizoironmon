@@ -1,0 +1,434 @@
+#1 frame 10108
+Bedroom PC withdrawn; bag IDs [214]
+battle lab wins=0 map=4003 | SWELLOW L5 HP 26/26 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[26, 10, 13, 12, 12, 9] status=00
+vs REGISTEEL L8 bar 48/48 public types=[8, 8] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1373 transitions=14929 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=2504,clear=682,ko=1910 3:n=1056,value=2241,clear=257,ko=799 4:n=2592,value=4847,clear=1133,ko=1459
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10453
+battle lab wins=0 map=4003 | SWELLOW L5 HP 19/26 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[26, 10, 13, 12, 12, 9] status=00
+vs REGISTEEL L8 bar 20/48 public types=[8, 8] BST=580
+Exposure: since previous prompt HP 26 -> 19, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=250 transitions=11797 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=11668,clear=2455,ko=137 3:n=1056,value=11521,clear=988,ko=68 4:n=2592,value=12322,clear=2569,ko=23
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11236
+level-up: POISON FANG power=50 acc=100 type=3 prio=0 contact
+1: HAIL power=0 acc=0 type=15 prio=0
+2: BITE power=60 acc=100 type=17 prio=0 contact
+3: METEOR MASH power=100 acc=85 type=8 prio=0 contact
+4: SONICBOOM power=1 acc=90 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36865
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SWELLOW L9 MARVEL SCALE [40, 15, 21, 17, 17, 13] ["POISON FANG", "BITE", "METEOR MASH", "SONICBOOM"] strength=14807
+Checkpoint: crossing-v1 estimated scout minus keep value -0.001756; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 scout gain=-0.001755858365399807 margin=true seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 40/40 status 00 bag [214, 15, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37862
+Forest: VAPOREON L9; commit on capture, without checking its stats | map 1000 level 9 HP 40/40 status 00 bag [214, 15, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 9, public BST 525, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37862
+wild capture: 4 throws in budget, HP 40/40; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38671
+wild capture: 3 throws in budget, HP 35/40; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 5 HP loss repeats: failed throw or failed escape -> 30 HP; heal 20 then take a hit -> 35 HP; heal then two hits -> 30 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 51616
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | VAPOREON L9 HP 26/26 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[26, 14, 27, 26, 41, 10] status=00
+vs PRIMEAPE L9 bar 48/48 public types=[1, 1] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=1737 transitions=32671 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=10785,clear=4650,ko=1494 3:n=6144,value=11912,clear=5078,ko=1066
+Alternative: move2
+commit	8	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 52575
+battle trainer wins=1 map=1000 | VAPOREON L10 HP 28/28 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[28, 15, 29, 29, 45, 11] status=00
+vs MAKUHITA L9 bar 48/48 public types=[1, 1] BST=237
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=156 transitions=20736 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=14114,clear=5853,ko=291 3:n=6144,value=14991,clear=6111,ko=33
+Alternative: move2
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 53485
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 30/30 status 00 bag [214, 15, 13, 71, 77]
+legal: press center
+Alternative: center
+commit	10	press	Preserve high health and avoid extra wild encounters on the return trip.
+#11 frame 54685
+battle trainer wins=2 map=1000 | VAPOREON L11 HP 30/30 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[30, 16, 32, 31, 49, 11] status=00
+vs WAILORD L11 bar 48/48 public types=[11, 11] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=1 slower=8. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 13 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move2 move3 move4
+Tree: nodes=501 transitions=23260 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=11178,clear=4779,ko=1365 3:n=6144,value=12897,clear=5378,ko=766
+Alternative: move2
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 55408
+battle trainer wins=2 map=1000 | VAPOREON L11 HP 20/30 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[30, 16, 32, 31, 49, 11] status=00
+vs WAILORD L11 bar 3/48 public types=[11, 11] BST=500
+Exposure: since previous prompt HP 30 -> 20, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=1 slower=8. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 12 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=6 transitions=12372 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=10996,clear=4907,ko=1237 3:n=6144,value=11113,clear=4955,ko=1189
+Alternative: move2
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 56708
+battle trainer wins=2 map=1000 | VAPOREON L13 HP 13/33 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[33, 18, 37, 36, 57, 13] status=00
+vs BANETTE L11 bar 48/48 public types=[7, 7] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 11 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=414 transitions=24575 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=7532,clear=3640,ko=2504 3:n=6144,value=9375,clear=4390,ko=1754
+Alternative: move2
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 57434
+battle trainer wins=2 map=1000 | VAPOREON L13 HP 13/33 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[33, 18, 37, 36, 57, 13] status=00
+vs BANETTE L11 bar 9/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 13 -> 13, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 9 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=32 transitions=16977 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=10057,clear=4671,ko=1473 3:n=6144,value=13707,clear=6137,ko=7
+Alternative: move2
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 58434
+battle trainer wins=2 map=1000 | VAPOREON L14 HP 13/35 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[35, 19, 39, 39, 61, 14] status=00
+vs GROUDON L11 bar 48/48 public types=[4, 4] BST=670
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=1 slower=9. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 7 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=251 transitions=20981 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=6138,clear=3055,ko=3089 3:n=6144,value=9668,clear=4523,ko=1621
+Alternative: move2
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 59280
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 15/37 status 00 bag [214, 15, 13, 71, 77]
+legal: press center
+Alternative: press
+commit	16	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#17 frame 68885
+battle trainer wins=3 map=1000 | VAPOREON L15 HP 37/37 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[37, 20, 42, 41, 65, 15] status=00
+vs CHARMANDER L11 bar 48/48 public types=[10, 10] BST=309
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=646 transitions=27648 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=14365,clear=6085,ko=59 3:n=6144,value=14564,clear=6117,ko=27
+Alternative: move2
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 69335
+battle trainer wins=3 map=1000 | VAPOREON L15 HP 37/37 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[37, 20, 42, 41, 65, 15] status=00
+vs CHARMANDER L11 bar 16/48 public types=[10, 10] BST=309
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=19 transitions=13946 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=15009,clear=6144,ko=0 3:n=6144,value=15186,clear=6144,ko=0
+Alternative: move2
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 69989
+battle trainer wins=3 map=1000 | VAPOREON L15 HP 37/37 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[37, 20, 42, 41, 65, 15] status=00
+vs SANDSHREW L12 bar 48/48 public types=[4, 4] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 13 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=90 transitions=18422 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=14649,clear=6134,ko=10 3:n=6144,value=15186,clear=6144,ko=0
+Alternative: move2
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 70547
+level-up: GRUDGE power=0 acc=100 type=7 prio=0
+1: BATON PASS power=0 acc=0 type=0 prio=0
+2: SLUDGE power=65 acc=100 type=3 prio=0
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact
+4: SWAGGER power=0 acc=90 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	20	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#21 frame 70900
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 39/39 status 00 bag [214, 15, 13, 71, 77, 35]
+legal: press center
+Alternative: center
+commit	21	press	Preserve high health and avoid extra wild encounters on the return trip.
+#22 frame 73958
+battle trainer wins=4 map=1000 | VAPOREON L16 HP 39/39 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[39, 21, 44, 44, 69, 15] status=00
+vs SHIFTRY L11 bar 48/48 public types=[12, 17] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 12 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move2 move3 move4
+Tree: nodes=1239 transitions=28234 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=14021,clear=5942,ko=202 3:n=6144,value=13822,clear=5914,ko=230
+Alternative: move3
+commit	22	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 74410
+battle trainer wins=4 map=1000 | VAPOREON L16 HP 23/39 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[39, 21, 44, 44, 69, 15] status=00
+vs SHIFTRY L11 bar 20/48 public types=[12, 17] BST=480
+Exposure: since previous prompt HP 39 -> 23, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 19 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 12 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=16 transitions=15717 predictor=pressure reply-window-loss=Some(16) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=14201,clear=6144,ko=0 3:n=6144,value=13311,clear=5961,ko=183
+Alternative: move3
+commit	23	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 75315
+battle trainer wins=4 map=1000 | VAPOREON L17 HP 25/41 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[41, 22, 46, 46, 73, 16] status=00
+vs SILCOON L11 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 18 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 12 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=130 transitions=21751 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=13871,clear=6132,ko=12 3:n=6144,value=14051,clear=6143,ko=1
+Alternative: move2
+commit	24	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 75768
+battle trainer wins=4 map=1000 | VAPOREON L17 HP 20/41 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[41, 22, 46, 46, 73, 16] status=00
+vs SILCOON L11 bar 1/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 25 -> 20, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 18 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 11 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=1 transitions=12288 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=13956,clear=6144,ko=0 3:n=6144,value=13956,clear=6144,ko=0
+Alternative: move2
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 76402
+battle trainer wins=4 map=1000 | VAPOREON L17 HP 20/41 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[41, 22, 46, 46, 73, 16] status=00
+vs CHINCHOU L11 bar 48/48 public types=[11, 13] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 18 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 10 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=111 transitions=18279 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=13036,clear=5929,ko=215 3:n=6144,value=13956,clear=6144,ko=0
+Alternative: move2
+commit	26	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 77002
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 20/41 status 00 bag [214, 15, 13, 71, 77, 35]
+legal: press center
+Alternative: press
+commit	27	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#28 frame 78410
+wild CLAMPERL L8: flee or spend medicine; HP 20/41 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	28	flee	Avoid exposure and preserve medicine on a wild encounter.
+#29 frame 90917
+battle trainer wins=5 map=1000 | VAPOREON L17 HP 41/41 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[41, 22, 46, 46, 73, 16] status=00
+vs GULPIN L14 bar 48/48 public types=[3, 3] BST=302
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1654 transitions=35464 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=12775,clear=5588,ko=556 3:n=6144,value=14102,clear=6019,ko=125
+Alternative: move2
+commit	29	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 91437
+battle trainer wins=5 map=1000 | VAPOREON L17 HP 41/41 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[41, 22, 46, 46, 73, 16] status=00
+vs GULPIN L14 bar 22/48 public types=[3, 3] BST=302
+Exposure: since previous prompt HP 41 -> 41, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=37 transitions=18418 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=14605,clear=6130,ko=14 3:n=6144,value=15186,clear=6144,ko=0
+Alternative: move2
+commit	30	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 102518
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 17 HP 41/41 status 00 bag [214, 15, 13, 71, 77, 35, 18]
+legal: rival skip
+Alternative: skip
+commit	31	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#32 frame 104941
+battle trainer wins=6 map=3041 | VAPOREON L17 HP 41/41 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[41, 22, 46, 46, 73, 16] status=00
+vs GYARADOS L14 bar 48/48 public types=[11, 2] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+legal: move2 move3 move4
+Tree: nodes=1927 transitions=31370 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=11356,clear=5035,ko=1109 3:n=6144,value=12594,clear=5445,ko=699
+Alternative: move2
+commit	32	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 105589
+battle trainer wins=6 map=3041 | VAPOREON L17 HP 35/41 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[41, 22, 46, 46, 73, 16] status=00
+vs GYARADOS L14 bar 11/48 public types=[11, 2] BST=540
+Exposure: since previous prompt HP 41 -> 35, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=37 transitions=16115 predictor=pressure reply-window-loss=Some(6) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=14440,clear=6127,ko=17 3:n=6144,value=14796,clear=6144,ko=0
+Alternative: move2
+commit	33	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 106441
+battle trainer wins=6 map=3041 | VAPOREON L18 HP 37/43 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[43, 23, 49, 48, 77, 17] status=00
+vs REGISTEEL L14 bar 48/48 public types=[8, 8] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 13 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=3555 transitions=42465 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 3:n=12288,value=7230,clear=6873,ko=5412
+Alternative: move2
+commit	34	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 106869
+battle trainer wins=6 map=3041 | VAPOREON L18 HP 37/43 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[43, 23, 49, 48, 77, 17] status=00
+vs REGISTEEL L14 bar 37/48 public types=[0, 0] BST=580
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 12 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 move4 item2
+Tree: nodes=615 transitions=26216 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=12146,clear=5381,ko=763 3:n=6144,value=13620,clear=5863,ko=281
+Alternative: move2
+commit	35	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 107401
+battle trainer wins=6 map=3041 | VAPOREON L18 HP 17/43 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[43, 23, 49, 48, 77, 17] status=00
+vs REGISTEEL L14 bar 23/48 public types=[0, 0] BST=580
+Exposure: since previous prompt HP 37 -> 17, opposing bar 37 -> 23. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 11 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+item2: bag id=13 heal=20
+legal: move2 move3 move4 item2
+Tree: nodes=175 transitions=21263 predictor=pressure reply-window-loss=Some(20) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 2:n=2064,value=2708,clear=526,ko=1538 3:n=5136,value=3493,clear=1574,ko=3562 5:n=5136,value=5039,clear=2166,ko=2970
+Alternative: move3
+commit	36	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 108357
+battle trainer wins=6 map=3041 | VAPOREON L18 HP 16/43 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[43, 23, 49, 48, 77, 17] status=00
+vs REGISTEEL L14 bar 32/48 public types=[0, 0] BST=580
+Exposure: since previous prompt HP 17 -> 16, opposing bar 23 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 11 special ability-adjusted acc=100
+4: SWAGGER power=0 acc=90 type=0 prio=0 PP 15 status ability-adjusted acc=90
+legal: move2 move3 move4
+Tree: nodes=166 transitions=16385 predictor=pressure reply-window-loss=Some(21) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=6144,value=1434,clear=1043,ko=5101 3:n=6144,value=1352,clear=1010,ko=5134
+Alternative: move3
+commit	37	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=108670 wins=6 status=g33,5: lead fainted

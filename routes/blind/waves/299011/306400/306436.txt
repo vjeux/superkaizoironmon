@@ -1,0 +1,137 @@
+#1 frame 9740
+Bedroom PC withdrawn; bag IDs [27]
+battle lab wins=0 map=4003 | DONPHAN L5 HP 29/29 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[29, 15, 13, 16, 12, 9] status=00
+vs HORSEA L8 bar 48/48 public types=[11, 11] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+3: SMOKESCREEN power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1322 transitions=14805 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=9509,clear=604,ko=164 2:n=2304,value=11192,clear=2098,ko=206 3:n=768,value=9488,clear=604,ko=164 4:n=2304,value=10907,clear=2050,ko=254
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10100
+battle lab wins=0 map=4003 | DONPHAN L5 HP 29/29 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[29, 15, 13, 16, 12, 9] status=00
+vs HORSEA L8 bar 12/48 public types=[11, 11] BST=295
+Exposure: since previous prompt HP 29 -> 29, opposing bar 48 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+3: SMOKESCREEN power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=236 transitions=8313 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=12275,clear=760,ko=8 2:n=2304,value=12403,clear=2297,ko=7 3:n=768,value=12040,clear=748,ko=20 4:n=2304,value=12404,clear=2298,ko=6
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 35906
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: DONPHAN L7 SYNCHRONIZE [37, 19, 16, 20, 14, 11] ["ANCIENTPOWER", "SONICBOOM", "SMOKESCREEN", "AEROBLAST"] strength=18480
+Checkpoint: crossing-v1 estimated scout minus keep value -0.002283; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 scout gain=-0.002282727791682689 margin=true seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 37/37 status 00 bag [27, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36836
+Forest: SCEPTILE L8; commit on capture, without checking its stats | map 1000 level 7 HP 37/37 status 00 bag [27, 13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 8, public BST 530, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 36836
+wild capture: 4 throws in budget, HP 37/37; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 37623
+wild capture: 3 throws in budget, HP 18/37; a failed throw gives the opponent a turn.
+item0: id=27 heal=60
+item1: id=13 heal=20
+Exposure: item0: If the observed 19 HP loss repeats: failed throw or failed escape -> 0 HP; heal 60 then take a hit -> 18 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 19 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 18 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0 item1
+Alternative: ball
+commit	6	item1	Survive another observed hit before risking a throw.
+#7 frame 38314
+wild capture: 3 throws in budget, HP 37/37; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 51216
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | SCEPTILE L8 HP 38/38 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[38, 12, 19, 19, 12, 29] status=00
+vs CAMERUPT L9 bar 48/48 public types=[10, 4] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=2 slower=22. Not observed enemy speed.
+1: POISON STING power=15 acc=100 type=3 prio=0 PP 35 physical ability-adjusted acc=100
+2: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+4: WILL-O-WISP power=0 acc=75 type=10 prio=0 PP 15 status ability-adjusted acc=75
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=25508 transitions=81131 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=8872,clear=3460,ko=1372 3:n=6144,value=10060,clear=4095,ko=1192
+Alternative: move1
+commit	8	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 51467
+battle trainer wins=1 map=1000 | SCEPTILE L8 HP 27/38 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[38, 12, 19, 19, 12, 29] status=00
+vs CAMERUPT L9 bar 41/48 public types=[10, 4] BST=460
+Exposure: since previous prompt HP 38 -> 27, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=2 slower=22. Not observed enemy speed.
+1: POISON STING power=15 acc=100 type=3 prio=0 PP 35 physical ability-adjusted acc=100
+2: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+4: WILL-O-WISP power=0 acc=75 type=10 prio=0 PP 15 status ability-adjusted acc=75
+item0: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item0
+Tree: nodes=20800 transitions=85501 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=5136,value=8778,clear=3313,ko=1505 3:n=5136,value=9739,clear=3757,ko=1314 5:n=2064,value=6829,clear=1094,ko=918
+Alternative: move1
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 51715
+battle trainer wins=1 map=1000 | SCEPTILE L8 HP 16/38 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[38, 12, 19, 19, 12, 29] status=00
+vs CAMERUPT L9 bar 34/48 public types=[10, 4] BST=460
+Exposure: since previous prompt HP 27 -> 16, opposing bar 41 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=2 slower=22. Not observed enemy speed.
+1: POISON STING power=15 acc=100 type=3 prio=0 PP 35 physical ability-adjusted acc=100
+2: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 13 special ability-adjusted acc=100
+4: WILL-O-WISP power=0 acc=75 type=10 prio=0 PP 15 status ability-adjusted acc=75
+item0: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item0
+Tree: nodes=12562 transitions=75944 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=5136,value=8023,clear=3206,ko=1911 3:n=5136,value=9064,clear=3571,ko=1565 5:n=2064,value=7749,clear=1241,ko=822
+Alternative: move1
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 51963
+battle trainer wins=1 map=1000 | SCEPTILE L8 HP 5/38 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[38, 12, 19, 19, 12, 29] status=00
+vs CAMERUPT L9 bar 28/48 public types=[10, 4] BST=460
+Exposure: since previous prompt HP 16 -> 5, opposing bar 34 -> 28. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=2 slower=22. Not observed enemy speed.
+1: POISON STING power=15 acc=100 type=3 prio=0 PP 35 physical ability-adjusted acc=100
+2: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 12 special ability-adjusted acc=100
+4: WILL-O-WISP power=0 acc=75 type=10 prio=0 PP 15 status ability-adjusted acc=75
+item0: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item0
+Tree: nodes=6081 transitions=41816 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2064,value=160,clear=167,ko=1897 3:n=5136,value=315,clear=467,ko=4669 5:n=5136,value=6937,clear=2836,ko=2300
+Alternative: move3
+commit	11	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 52716
+battle trainer wins=1 map=1000 | SCEPTILE L8 HP 19/38 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[38, 12, 19, 19, 12, 29] status=00
+vs CAMERUPT L9 bar 28/48 public types=[10, 4] BST=460
+Exposure: since previous prompt HP 5 -> 19, opposing bar 28 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=2 slower=22. Not observed enemy speed.
+1: POISON STING power=15 acc=100 type=3 prio=0 PP 35 physical ability-adjusted acc=100
+2: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 12 special ability-adjusted acc=100
+4: WILL-O-WISP power=0 acc=75 type=10 prio=0 PP 15 status ability-adjusted acc=75
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=3697 transitions=44785 predictor=smart-partial reply-window-loss=Some(19) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=859,clear=806,ko=5338 3:n=6144,value=1897,clear=1249,ko=4895
+Alternative: move1
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=52847 wins=1 status=t47,45: lead fainted
