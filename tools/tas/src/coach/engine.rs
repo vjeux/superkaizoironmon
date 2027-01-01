@@ -89,6 +89,7 @@ pub(super) struct Intel {
     public_moves: Vec<crate::rom::Move>,
     tells: Tells,
     pub use_smart: bool,
+    pub gym_tail: u8,
     pub stages: crate::player::setup::Stages,
     pub aim: i8,
     pub setup_allowed: bool,
@@ -222,6 +223,40 @@ fn detour_only_after_recovery() {
     assert_eq!(intel.field(&opts, 52, 52, 0).unwrap().action, "rival");
     assert_eq!(intel.field(&opts, 52, 52, 8).unwrap().action, "skip");
     assert_eq!(intel.field(&opts, 28, 52, 0).unwrap().action, "skip");
+}
+/// The two fixed Pewter teams are separated by a trainer change but no
+/// Center. The optional earlier rival cannot be used as a team counter.
+pub(super) fn pewter_tail(map: u32, defeated: u8, sent: u8, meds: &[(usize, u32, u32)]) -> u8 {
+    if map != 6002 || !matches!(meds, [(_, 13, 20)]) {
+        return 0;
+    }
+    match (defeated, sent) {
+        (0, 1..=2) => 8 - sent,
+        (1, 1..=6) => 6 - sent,
+        _ => 0,
+    }
+}
+#[test]
+fn pewter_value_only_for_the_tested_window() {
+    let small = [(7, 13, 20)];
+    for (won, sent, expected) in [
+        (0, 0, 0),
+        (0, 1, 7),
+        (0, 2, 6),
+        (0, 3, 0),
+        (1, 1, 5),
+        (1, 4, 2),
+        (1, 5, 1),
+        (1, 6, 0),
+        (2, 1, 0),
+    ] {
+        assert_eq!(pewter_tail(6002, won, sent, &small), expected);
+    }
+    assert_eq!(pewter_tail(1000, 0, 1, &small), 0);
+    assert_eq!(pewter_tail(6002, 1, 4, &[]), 0);
+    assert_eq!(pewter_tail(6002, 1, 4, &[(2, 44, 20)]), 0);
+    assert_eq!(pewter_tail(6002, 1, 4, &[(2, 22, 50)]), 0);
+    assert_eq!(pewter_tail(6002, 1, 4, &[(2, 13, 20), (3, 18, 0)]), 0);
 }
 pub(super) fn smart_segment(lab: bool, map: u32, wins: usize) -> bool {
     !lab && map == 1000 && matches!(wins, 1 | 2)
@@ -553,7 +588,7 @@ impl Intel {
             solar_release: self.solar_release,
             stages: self.stages,
             reserves: self.reserves,
-            gym_tail: 0,
+            gym_tail: self.gym_tail,
             repeat_id: self
                 .tells
                 .last

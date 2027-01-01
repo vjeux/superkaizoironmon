@@ -31,6 +31,7 @@ struct Lead {
     berry_observation: Option<bool>,
     past_camper: bool,
     gym_value: bool,
+    spend_probe: bool,
 }
 impl Lead {
     fn new(g: &mut Dice, t: &Tables, s: &Species, level: u32) -> Self {
@@ -51,6 +52,7 @@ impl Lead {
             berry_observation: None,
             past_camper: false,
             gym_value: false,
+            spend_probe: false,
         }
     }
     fn grow(&mut self, n: u32) {
@@ -159,6 +161,7 @@ impl Lead {
                 v.pixels = (48 * hp / other.stats[0]).max(1);
                 notes.observe(&v);
                 let med = self.med
+                    && (!self.spend_probe || self.hp < side.stats[0])
                     && (!save
                         || levels == GYM
                         || self.hp * 4 <= side.stats[0]
@@ -168,7 +171,7 @@ impl Lead {
                     smart: self.smart_plan,
                     can_setup: self.setup && levels != GYM,
                     reserves: (levels.len() - 1 - j) as u8,
-                    gym_tail: if self.gym_value && levels == GYM {
+                    gym_tail: if self.gym_value && levels == GYM && (!self.spend_probe || med) {
                         (GYM.len() - 1 - j) as u8
                     } else {
                         0
@@ -572,14 +575,10 @@ pub(super) fn opening(t: &Tables, n: u64, budget: usize, offset: u64, mode: &str
 /// Compare predictors on the locked Pewter window, not isolated first hits.
 /// Keep the runner, medicine, opponent selection rule and indexed dice fixed.
 /// No leader setup. Pressure and Smart may both use earlier observed replies.
-pub(super) fn gym_probe(
-    t: &Tables,
-    n: u64,
-    budget: usize,
-    offset: u64,
-    shift: bool,
-    carry: bool,
-) -> Result<()> {
+pub(super) fn gym_probe(t: &Tables, n: u64, budget: usize, offset: u64, mode: &str) -> Result<()> {
+    let shift = mode.ends_with("-shift");
+    let spend = mode.starts_with("spend-");
+    let carry = spend || mode.starts_with("carry-");
     if !(192..=12288).contains(&budget) || offset.checked_add(n).is_none() {
         return Err("bad Pewter probe range".into());
     }
@@ -602,7 +601,8 @@ pub(super) fn gym_probe(
                         }
                         let level = 18 + g.get(3);
                         let mut runner = Lead::new(&mut g, t, species, level);
-                        runner.med = g.get(2) == 1;
+                        runner.med = spend || g.get(2) == 1;
+                        runner.spend_probe = spend;
                         runner.smart_bench = true;
                         runner.shift = shift;
                         let idx = 2 * usize::from(runner.med);
@@ -634,7 +634,7 @@ pub(super) fn gym_probe(
     });
     assert_eq!(totals[0].total + totals[2].total, n as u32);
     println!(
-        "Pewter planner probe n={n} budget={budget} offset={offset} shift={shift} carry={carry} elapsed={:?}",
+        "Pewter planner probe n={n} budget={budget} offset={offset} mode={mode} shift={shift} carry={carry} elapsed={:?}",
         now.elapsed()
     );
     for (i, s) in totals.into_iter().enumerate() {

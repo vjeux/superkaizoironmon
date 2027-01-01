@@ -669,15 +669,10 @@ impl Play {
             }));
             let aim = self.r(MON + 30, 1).min(12) as i8 - 6;
             let map = self.map();
-            let wins = self.straight.as_ref().unwrap().blind.as_ref().unwrap().wins;
-            let notes = &mut self
-                .straight
-                .as_mut()
-                .unwrap()
-                .blind
-                .as_mut()
-                .unwrap()
-                .notes;
+            let state = self.straight.as_mut().unwrap().blind.as_mut().unwrap();
+            let wins = state.wins;
+            let pewter_wins = state.pewter_wins;
+            let notes = &mut state.notes;
             SEAT.with_borrow_mut(|s| {
                 let s = s.as_mut().unwrap();
                 s.intel.update(&s.events, &v, &r, notes);
@@ -685,6 +680,8 @@ impl Play {
                 s.intel.stages=stages;s.intel.aim=aim;
                 s.intel.setup_allowed=(v.lab&&map==4003)||map==1000;
                 s.intel.use_smart=engine::smart_segment(v.lab,map,wins);
+                s.intel.gym_tail=engine::pewter_tail(map,pewter_wins,s.intel.sent,&meds);
+                if s.intel.gym_tail>0 {info.push_str(&format!("Exposure: Pewter continuation with {} foes after this one. Price the remaining Potion against HP carried forward.\n",s.intel.gym_tail));}
                 let count:u8=if map==1000{match wins{1|3=>2,2|4=>3,_=>1}}else{1};
                 s.intel.reserves=count.saturating_sub(s.intel.sent.max(1));
                 if s.intel.setup_allowed{info.push_str(&format!("Exposure: own stages {:?} accuracy {aim}, estimated remaining after this foe {}.\n",stages.0,s.intel.reserves));}
