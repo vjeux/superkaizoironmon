@@ -10,6 +10,7 @@ use crate::{
 use std::thread;
 pub(super) mod continuation;
 pub(super) mod head_to_head;
+pub(super) mod insurance;
 pub(super) mod pp;
 pub(super) mod reflex;
 
@@ -47,6 +48,8 @@ struct Lead {
     snorlax: bool,
     share_hits: bool,
     gauntlet: bool,
+    // Offline forced matchup, not available to action selection.
+    guard_opponent: Option<usize>,
     price_pp: bool,
 }
 impl Lead {
@@ -76,6 +79,7 @@ impl Lead {
             snorlax: false,
             share_hits: false,
             gauntlet: false,
+            guard_opponent: None,
             price_pp: false,
         }
     }
@@ -116,8 +120,21 @@ impl Lead {
             }
             let key = id ^ ((j as u64 + 1) * 0x1526267dec);
             let mut g = Dice(key);
-            let species = g.draw(&t.species);
-            let other = spread(&mut g, species, level);
+            let ordinary = g.draw(&t.species);
+            let wall = self.guard_opponent == Some(j);
+            let species = if wall {
+                t.species
+                    .iter()
+                    .find(|s| s.name == "SHEDINJA")
+                    .expect("stock Shedinja")
+            } else {
+                ordinary
+            };
+            let mut other = spread(&mut g, species, level);
+            if wall {
+                other.stats[0] = 1;
+                other.ability = 25;
+            }
             let mut hp = other.stats[0];
             let mut berry = self.berry_observation;
             let moves: [&Move; 4] = std::array::from_fn(|_| g.draw(&t.moves));
@@ -321,6 +338,17 @@ impl Lead {
                 }
                 if success {
                     let d = resolve(side, m, other, self.hp, &t.chart, our_roll).min(hp);
+                    if wall && d == 0 {
+                        // A blocked would-be hit produces the public message.
+                        // Ordinary immunities (e.g. Normal vs Ghost) reveal nothing.
+                        let plain = Actor {
+                            ability: 0,
+                            ..other
+                        };
+                        if resolve(side, m, plain, self.hp, &t.chart, our_roll) > 0 {
+                            notes.record("FOE SHEDINJA AVOIDED DAMAGE WITH WONDER GUARD!");
+                        }
+                    }
                     hp -= d;
                     match m.id {
                         71 | 72 | 141 | 202 => self.hp = (self.hp + d / 2).min(side.stats[0]),

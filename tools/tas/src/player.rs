@@ -1,6 +1,7 @@
 //! Pure strategy. This module receives a player view and fixed Gen III
 //! mechanics. It has no link to a game instance, world, game file or seed.
 pub mod crossing;
+pub(crate) mod insurance;
 pub mod race;
 pub mod setup;
 pub mod tree;
