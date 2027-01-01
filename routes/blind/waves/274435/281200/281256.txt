@@ -1,0 +1,59 @@
+#1 frame 9789
+Bedroom PC withdrawn; bag IDs [194]
+battle lab wins=0 map=4003 | CHIMECHO L5 HP 25/25 STURDY effective [hp,atk,def,spe,spa,spd]=[25, 9, 7, 5, 17, 19] status=00
+vs HOUNDOUR L8 bar 48/48 public types=[17, 10] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+2: FRUSTRATION power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+4: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6544 transitions=21388 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=3681,clear=906,ko=1670 2:n=2592,value=2761,clear=727,ko=1847 4:n=1056,value=2575,clear=281,ko=766
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10269
+battle lab wins=0 map=4003 | CHIMECHO L5 HP 15/25 STURDY effective [hp,atk,def,spe,spa,spd]=[25, 9, 7, 5, 17, 19] status=00
+vs HOUNDOUR L8 bar 26/48 public types=[17, 10] BST=330
+Exposure: since previous prompt HP 25 -> 15, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+2: FRUSTRATION power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+4: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1050 transitions=14694 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=6026,clear=1359,ko=1233 2:n=2592,value=4315,clear=1030,ko=1562 4:n=1056,value=3756,clear=376,ko=680
+Alternative: move2
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11001
+level-up: MUD-SLAP power=20 acc=100 type=4 prio=0
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact
+2: FRUSTRATION power=1 acc=100 type=0 prio=0 contact
+3: PROTECT power=0 acc=0 type=0 prio=3
+4: FAINT ATTACK power=60 acc=0 type=17 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27998
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild TRAPINCH L5: flee or spend medicine; HP 13/31 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28871
+wild TRAPINCH L5: flee or spend medicine; HP 13/31 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 29146
+wild TRAPINCH L5: flee or spend medicine; HP 4/31 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	6	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=30349 wins=1 status=n: lead fainted in field or wild encounter

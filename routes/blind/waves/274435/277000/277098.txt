@@ -1,0 +1,39 @@
+#1 frame 9762
+Bedroom PC withdrawn; bag IDs [44]
+battle lab wins=0 map=4003 | JUMPLUFF L5 HP 26/26 NATURAL CURE effective [hp,atk,def,spe,spa,spd]=[26, 23, 10, 7, 12, 9] status=00
+vs TOTODILE L8 bar 48/48 public types=[11, 11] BST=314
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: IMPRISON power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3617 transitions=19017 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=2065,clear=244,ko=812 2:n=2592,value=3301,clear=838,ko=1754 4:n=2592,value=2772,clear=736,ko=1856
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10187
+battle lab wins=0 map=4003 | JUMPLUFF L5 HP 11/26 NATURAL CURE effective [hp,atk,def,spe,spa,spd]=[26, 23, 10, 7, 12, 9] status=00
+vs TOTODILE L8 bar 20/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 26 -> 11, opposing bar 48 -> 20. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 24 physical ability-adjusted acc=100
+3: IMPRISON power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100
+4: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=56 transitions=8872 predictor=pressure reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=768,value=1545,clear=146,ko=622 2:n=768,value=1626,clear=150,ko=618 4:n=2304,value=7202,clear=1406,ko=898 5:n=2304,value=6982,clear=1373,ko=931
+Alternative: item0
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 14263
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild TRAPINCH L5: flee or spend medicine; HP 7/30 status=00
+item0: id=44 heal=20
+legal: flee item0
+Alternative: flee
+commit	3	item0	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=17713 wins=1 status=n: lead fainted in field or wild encounter

@@ -1,0 +1,137 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [36]
+battle lab wins=0 map=4003 | PRIMEAPE L5 HP 20/20 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[20, 16, 15, 11, 15, 9] status=00
+vs SWINUB L8 bar 48/48 public types=[15, 4] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: THIEF power=40 acc=100 type=17 prio=0 contact PP 10 special ability-adjusted acc=100
+2: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+3: TRANSFORM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=444 transitions=11072 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=7204,clear=647,ko=409 2:n=2592,value=8267,clear=1793,ko=799 4:n=2592,value=10509,clear=2221,ko=371
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10543
+level-up: PRESENT power=1 acc=90 type=0 prio=0
+1: THIEF power=40 acc=100 type=17 prio=0 contact
+2: MAGICAL LEAF power=60 acc=0 type=12 prio=0
+3: TRANSFORM power=0 acc=0 type=0 prio=0
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 40558
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PRIMEAPE L7 ILLUMINATE [24, 20, 19, 14, 19, 11] ["THIEF", "MAGICAL LEAF", "TRANSFORM", "HI JUMP KICK"] strength=17864
+Checkpoint: crossing-v1 estimated scout minus keep value +0.002084; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 scout gain=0.0020840530060868495 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 24/24 status 00 bag [36, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 41461
+Forest: NINCADA L5; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [36, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 5, public BST 266, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 42137
+Forest: VICTREEBEL L5; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [36, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 480, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 42812
+Forest: VICTREEBEL L5; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [36, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 480, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 43541
+Forest: VICTREEBEL L5; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [36, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 480, encounter 4. Compare potential to capture exposure without seeing stats.
+#8 frame 44228
+Forest: ESPEON L8; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [36, 13]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 525, encounter 5. Compare potential to capture exposure without seeing stats.
+#9 frame 44228
+wild capture: 4 throws in budget, HP 24/24; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 45117
+wild capture: 3 throws in budget, HP 20/24; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 4 HP loss repeats: failed throw or failed escape -> 16 HP; heal 20 then take a hit -> 20 HP; heal then two hits -> 16 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 45948
+wild capture: 2 throws in budget, HP 20/24; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 4 HP loss repeats: failed throw or failed escape -> 16 HP; heal 20 then take a hit -> 20 HP; heal then two hits -> 16 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 46769
+wild capture: 1 throws in budget, HP 6/24; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 14 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 10 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	12	item1	Survive another observed hit before risking a throw.
+#13 frame 47532
+wild capture: 1 throws in budget, HP 24/24; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 59801
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | ESPEON L8 HP 41/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 21, 9, 18, 17, 22] status=00
+vs SLOWKING L9 bar 48/48 public types=[11, 14] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=21 tied=2 slower=25. Not observed enemy speed.
+1: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SMOKESCREEN power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=19005 transitions=66462 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=8776,clear=965,ko=524 2:n=4608,value=9565,clear=3071,ko=1287 3:n=4608,value=9525,clear=3107,ko=1373 4:n=1536,value=8739,clear=960,ko=527
+Alternative: move3
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 60232
+battle trainer wins=1 map=1000 | ESPEON L8 HP 41/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 21, 9, 12, 17, 22] status=00
+vs SLOWKING L9 bar 48/48 public types=[11, 14] BST=490
+Exposure: since previous prompt HP 41 -> 41, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SMOKESCREEN power=0 acc=100 type=0 prio=0 PP 19 status ability-adjusted acc=100
+3: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=14237 transitions=68447 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11435,clear=1222,ko=301 2:n=4608,value=11594,clear=3651,ko=786 3:n=4608,value=11840,clear=3780,ko=805 4:n=1536,value=11347,clear=1213,ko=307
+Alternative: move2
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 60569
+battle trainer wins=1 map=1000 | ESPEON L8 HP 41/41 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[41, 21, 9, 9, 17, 22] status=00
+vs SLOWKING L9 bar 41/48 public types=[11, 14] BST=490
+Exposure: since previous prompt HP 41 -> 41, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SMOKESCREEN power=0 acc=100 type=0 prio=0 PP 19 status ability-adjusted acc=100
+3: SWIFT power=60 acc=0 type=0 prio=0 PP 19 physical ability-adjusted acc=100
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=17922 transitions=82815 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10666,clear=1164,ko=371 2:n=4608,value=10843,clear=3507,ko=1021 3:n=4608,value=10766,clear=3517,ko=1090 4:n=1536,value=10696,clear=1155,ko=356
+Alternative: move3
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=60931 wins=1 status=t47,45: lead fainted

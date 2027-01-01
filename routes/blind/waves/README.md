@@ -212,6 +212,14 @@ The [observed counts](262147/STRATEGY.md) were 6 and 12 badges respectively for 
 
 [Forretress 269,196](262147/269100/269196.txt) was assigned the additional-scouting arm but had score −0.16677. Either policy would have kept the starter. A separate [stock replay](262147/269100/269196.badges.tsv) verified three badges and all 385,930 masks (LE16 SHA-256 `3ca5f7bfb429620eeec0a13f6939ac5ce839e43ac32b196b2c07b5f2cae60391`). After 52 trainer wins, Forretress met a Gyarados in Rock Tunnel that survived Megahorn and used Ember against the Bug/Steel runner. The prior turn it had loafed around and restored health with Berry Juice. There was no offered medicine. [Tape](262147/269100/269196.route) · [what-if review](262147/269100/269196.tsv).
 
+## Wave 274,435: two different ways to lose a runner after Surge
+
+[Games 274,435–286,722](274435/README.md) added 12,288 verified originals and 108,061 decision reviews. Twenty-eight beat Brock, four reached Route 25 and two beat Surge. There were 139 holds and three no-starter records. This wave is complete; the [cumulative trial](274435/STRATEGY.md) is not. Across the two waves both arms have 328 observed first-two-trainer clears. Control has 21 observed badges and additional scouting has 25, but in the only band where the choice changes those counts are **four and two**. Neither difference is evidence to switch.
+
+[Kingdra 274,451](274435/274400/274451.txt) reached Celadon Gym with 63 wins and beat four trainers inside. Five Mega Drain attempts went into Castform, two into Protect. At 38/179 HP with a burn, there was no Mega Drain left for Omastar. DragonBreath paralyzed it but Zap Cannon and burn ended the game. Test the price of scarce draining moves across a whole gym, not just their immediate recovery. We could not know the final matchup when spending PP. [Stock badges](274435/274400/274451.badges.tsv), 488,072 masks, LE16 SHA-256 `6aebe5541777293e74d5afbe5644a50848069b085a0a52f48d77be5fba7a8f56`.
+
+[Gengar 282,352](274435/282300/282352.txt) was paralyzed at 27/138 HP on Route 9. The controller had tracked Doom Desire from the previous opponent. Armaldo missed Blizzard twice; Gengar got past paralysis and knocked it out with Rock Slide. Tauros came in and Doom Desire landed before another menu. The planner printed the right countdown but its post-KO damage logic did not expect another opponent on that road. [Stock badges](274435/282300/282352.badges.tsv), 366,411 masks, LE16 SHA-256 `4bd416be1caff6ec11cdf01657a13e6637a8f3f220df263a6a077393cbe1e8fb`.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

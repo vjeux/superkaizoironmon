@@ -1,0 +1,219 @@
+#1 frame 9819
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | LICKITUNG L5 HP 26/26 PLUS effective [hp,atk,def,spe,spa,spd]=[26, 16, 9, 13, 8, 8] status=00
+vs RAICHU L8 bar 48/48 public types=[13, 13] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=3 slower=34. Not observed enemy speed.
+1: STUN SPORE power=0 acc=75 type=12 prio=0 PP 30 status ability-adjusted acc=75
+2: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+3: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2939 transitions=16560 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=1946,clear=575,ko=2016 2:n=2592,value=1748,clear=534,ko=2058 4:n=1056,value=902,clear=151,ko=905
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10118
+battle lab wins=0 map=4003 | LICKITUNG L5 HP 8/26 PLUS effective [hp,atk,def,spe,spa,spd]=[26, 16, 9, 13, 8, 8] status=00
+vs RAICHU L8 bar 48/48 public types=[13, 13] BST=475
+Exposure: since previous prompt HP 26 -> 8, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=3 slower=34. Not observed enemy speed.
+1: STUN SPORE power=0 acc=75 type=12 prio=0 PP 29 status ability-adjusted acc=75
+2: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+3: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=302 transitions=9168 predictor=pressure reply-window-loss=Some(18) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=1090,clear=479,ko=2593 4:n=3072,value=-47,clear=219,ko=2853
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10851
+level-up: GUILLOTINE power=1 acc=30 type=0 prio=0 contact
+1: STUN SPORE power=0 acc=75 type=12 prio=0
+2: HYPER BEAM power=150 acc=90 type=0 prio=0
+3: SLACK OFF power=0 acc=100 type=0 prio=0
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26089
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild WEEZING L5: flee or spend medicine; HP 27/33 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26968
+wild CYNDAQUIL L5: flee or spend medicine; HP 27/33 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 36467
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LICKITUNG L7 PLUS [33, 21, 10, 16, 9, 10] ["STUN SPORE", "HYPER BEAM", "SLACK OFF", "METEOR MASH"] strength=9440
+Checkpoint: crossing-v1 estimated scout minus keep value +0.002062; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 control gain=0.0020621630220923823 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 33/33 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 37377
+Forest: VENUSAUR L6; commit on capture, without checking its stats | map 1000 level 7 HP 33/33 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 525, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 38171
+Forest: VENUSAUR L8; commit on capture, without checking its stats | map 1000 level 7 HP 33/33 status 00 bag [13]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 525, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 38171
+wild capture: 4 throws in budget, HP 33/33; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 50983
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | VENUSAUR L8 HP 31/31 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[31, 20, 12, 26, 18, 26] status=00
+vs CHIMECHO L9 bar 48/48 public types=[14, 14] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=7806 transitions=47692 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=11378,clear=4020,ko=1050 3:n=2064,value=11375,clear=1617,ko=423 4:n=5136,value=11788,clear=4149,ko=926
+Alternative: move2
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 51247
+battle trainer wins=1 map=1000 | VENUSAUR L8 HP 31/31 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[31, 20, 12, 26, 18, 26] status=00
+vs CHIMECHO L9 bar 36/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2089 transitions=42624 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=12833,clear=1783,ko=281 3:n=5136,value=12880,clear=4450,ko=686 4:n=5136,value=13258,clear=4570,ko=566
+Alternative: move3
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 51518
+battle trainer wins=1 map=1000 | VENUSAUR L8 HP 31/31 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[31, 20, 12, 26, 18, 26] status=01
+vs CHIMECHO L9 bar 22/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 31 -> 31, opposing bar 36 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=7121 transitions=50248 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=11769,clear=4010,ko=847 3:n=2064,value=11666,clear=1599,ko=356 4:n=5136,value=11785,clear=4014,ko=843
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 51819
+battle trainer wins=1 map=1000 | VENUSAUR L8 HP 14/31 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[31, 20, 12, 26, 18, 26] status=01
+vs CHIMECHO L9 bar 22/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 31 -> 14, opposing bar 22 -> 22. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+item1: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=370 transitions=19174 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=1536,value=-536,clear=47,ko=1489 3:n=1536,value=-605,clear=40,ko=1496 4:n=4608,value=-330,clear=204,ko=4404 5:n=4608,value=276,clear=400,ko=4208
+Alternative: move4
+commit	13	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 52503
+battle trainer wins=1 map=1000 | VENUSAUR L8 HP 31/31 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[31, 20, 12, 26, 18, 26] status=01
+vs CHIMECHO L9 bar 22/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 14 -> 31, opposing bar 22 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1318 transitions=30677 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=5003,clear=1977,ko=3158 3:n=2064,value=4197,clear=689,ko=1375 4:n=5136,value=5055,clear=1992,ko=3143
+Alternative: move2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 53101
+battle trainer wins=1 map=1000 | VENUSAUR L8 HP 15/31 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[31, 20, 12, 26, 18, 26] status=00
+vs CHIMECHO L9 bar 9/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 31 -> 15, opposing bar 22 -> 9. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 7 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=46 transitions=17202 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1536,value=12836,clear=1395,ko=141 3:n=1536,value=9629,clear=1079,ko=457 4:n=4608,value=14255,clear=4608,ko=0 5:n=4608,value=13617,clear=4492,ko=116
+Alternative: item0
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 53864
+level-up: CURSE power=0 acc=0 type=9 prio=0
+1: HORN DRILL power=1 acc=30 type=0 prio=0 contact
+2: HORN ATTACK power=65 acc=100 type=0 prio=0 contact
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact
+4: TRI ATTACK power=80 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	16	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#17 frame 54188
+battle trainer wins=1 map=1000 | VENUSAUR L10 HP 20/36 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[36, 24, 14, 32, 21, 32] status=00
+vs AGGRON L9 bar 48/48 public types=[8, 5] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 6 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=23501 transitions=63856 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=370,clear=152,ko=3780 3:n=5136,value=358,clear=133,ko=3784 4:n=2064,value=380,clear=61,ko=1513
+Alternative: move3
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 54509
+battle trainer wins=1 map=1000 | VENUSAUR L10 HP 4/36 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[36, 24, 14, 32, 21, 32] status=00
+vs AGGRON L9 bar 42/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 20 -> 4, opposing bar 48 -> 42. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 24 physical ability-adjusted acc=100
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 6 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=616 transitions=17991 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1536,value=-991,clear=1,ko=1535 3:n=1536,value=-1000,clear=0,ko=1536 4:n=4608,value=-994,clear=2,ko=4606 5:n=4608,value=-944,clear=18,ko=4590
+Alternative: move4
+commit	18	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 55114
+battle trainer wins=1 map=1000 | VENUSAUR L10 HP 6/36 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[36, 24, 14, 32, 21, 32] status=00
+vs AGGRON L9 bar 42/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 4 -> 6, opposing bar 42 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 24 physical ability-adjusted acc=100
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 6 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=28 transitions=12519 predictor=smart-partial reply-window-loss=Some(18) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=-1000,clear=0,ko=5136 3:n=2064,value=-1000,clear=0,ko=2064 4:n=5136,value=-1000,clear=0,ko=5136
+Alternative: move2
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=55231 wins=1 status=t47,45: lead fainted

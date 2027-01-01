@@ -1,0 +1,845 @@
+#1 frame 9754
+Bedroom PC withdrawn; bag IDs [27]
+battle lab wins=0 map=4003 | FORRETRESS L5 HP 24/24 THICK FAT effective [hp,atk,def,spe,spa,spd]=[24, 10, 13, 13, 20, 8] status=00
+vs TYROGUE L8 bar 48/48 public types=[1, 1] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=4 slower=5. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+3: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1768 transitions=15810 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=9438,clear=1799,ko=505 2:n=2304,value=9260,clear=1768,ko=536 3:n=768,value=8251,clear=532,ko=236 4:n=768,value=8944,clear=571,ko=197
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10141
+battle lab wins=0 map=4003 | FORRETRESS L5 HP 19/24 THICK FAT effective [hp,atk,def,spe,spa,spd]=[24, 10, 13, 13, 20, 8] status=00
+vs TYROGUE L8 bar 34/48 public types=[1, 1] BST=210
+Exposure: since previous prompt HP 24 -> 19, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=4 slower=5. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+2: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+3: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+item0: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=781 transitions=14202 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1152,value=12210,clear=1138,ko=14 2:n=432,value=12077,clear=422,ko=10 3:n=2208,value=12222,clear=2184,ko=24 4:n=2208,value=12296,clear=2187,ko=21 5:n=432,value=12058,clear=422,ko=10
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 35903
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: FORRETRESS L7 THICK FAT [30, 12, 16, 16, 26, 9] ["FACADE", "ZAP CANNON", "QUICK ATTACK", "FRENZY PLANT"] strength=9936
+Checkpoint: crossing-v1 estimated scout minus keep value +0.022926; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 scout gain=0.022926083588164323 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [27, 21, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36841
+Forest: MAGMAR L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [27, 21, 13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 8, public BST 495, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 36841
+wild capture: 4 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 37794
+wild capture: 3 throws in budget, HP 22/30; a failed throw gives the opponent a turn.
+item0: id=27 heal=60
+item1: id=21 heal=200
+item2: id=13 heal=20
+Exposure: item0: If the observed 8 HP loss repeats: failed throw or failed escape -> 14 HP; heal 60 then take a hit -> 22 HP; heal then two hits -> 14 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 8 HP loss repeats: failed throw or failed escape -> 14 HP; heal 200 then take a hit -> 22 HP; heal then two hits -> 14 HP. Success avoids that reply. No odds assumed.
+Exposure: item2: If the observed 8 HP loss repeats: failed throw or failed escape -> 14 HP; heal 20 then take a hit -> 22 HP; heal then two hits -> 14 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0 item1 item2
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38563
+wild capture: 2 throws in budget, HP 22/30; a failed throw gives the opponent a turn.
+item0: id=27 heal=60
+item1: id=21 heal=200
+item2: id=13 heal=20
+Exposure: item0: If the observed 8 HP loss repeats: failed throw or failed escape -> 14 HP; heal 60 then take a hit -> 22 HP; heal then two hits -> 14 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 8 HP loss repeats: failed throw or failed escape -> 14 HP; heal 200 then take a hit -> 22 HP; heal then two hits -> 14 HP. Success avoids that reply. No odds assumed.
+Exposure: item2: If the observed 8 HP loss repeats: failed throw or failed escape -> 14 HP; heal 20 then take a hit -> 22 HP; heal then two hits -> 14 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0 item1 item2
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 51292
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | MAGMAR L8 HP 37/37 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[37, 20, 15, 15, 23, 17] status=00
+vs ELEKID L9 bar 48/48 public types=[13, 13] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2040 transitions=29258 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=13360,clear=1907,ko=157 3:n=5136,value=14285,clear=4962,ko=174 4:n=5136,value=14228,clear=4972,ko=164
+Alternative: move4
+commit	8	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 51705
+battle trainer wins=1 map=1000 | MAGMAR L8 HP 32/37 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[37, 20, 15, 15, 23, 17] status=00
+vs ELEKID L9 bar 48/48 public types=[13, 13] BST=360
+Exposure: since previous prompt HP 37 -> 32, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+item0: bag id=27 heal=60
+item1: bag id=21 heal=200
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1 item2
+Tree: nodes=2552 transitions=30624 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=1536,value=12267,clear=1358,ko=178 3:n=4608,value=13364,clear=4320,ko=288 4:n=4608,value=13128,clear=4291,ko=317 5:n=1536,value=12534,clear=1385,ko=151
+Alternative: move4
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 51955
+battle trainer wins=1 map=1000 | MAGMAR L8 HP 26/37 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[37, 20, 15, 15, 23, 17] status=00
+vs ELEKID L9 bar 48/48 public types=[13, 13] BST=360
+Exposure: since previous prompt HP 32 -> 26, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+item0: bag id=27 heal=60
+item1: bag id=21 heal=200
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1 item2
+Tree: nodes=3279 transitions=32715 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=1536,value=10916,clear=1253,ko=283 3:n=4608,value=12144,clear=4067,ko=541 4:n=1536,value=11766,clear=1332,ko=204 5:n=4608,value=12371,clear=4134,ko=474
+Alternative: move3
+commit	10	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 52697
+battle trainer wins=1 map=1000 | MAGMAR L8 HP 36/37 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[37, 20, 15, 15, 23, 17] status=00
+vs ELEKID L9 bar 48/48 public types=[13, 13] BST=360
+Exposure: since previous prompt HP 26 -> 36, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+item0: bag id=27 heal=60
+item1: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=2432 transitions=30431 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1536,value=13283,clear=1429,ko=107 3:n=4608,value=13784,clear=4369,ko=239 4:n=4608,value=13785,clear=4382,ko=226 5:n=1536,value=12647,clear=1391,ko=145
+Alternative: move3
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 54015
+battle trainer wins=1 map=1000 | MAGMAR L9 HP 33/40 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[40, 22, 17, 17, 25, 18] status=00
+vs GIRAFARIG L9 bar 48/48 public types=[0, 14] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=27 heal=60
+item1: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=10300 transitions=41864 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1536,value=10524,clear=1188,ko=343 3:n=4608,value=11174,clear=3728,ko=867 4:n=4608,value=10803,clear=3631,ko=965 5:n=1536,value=9474,clear=1088,ko=446
+Alternative: move4
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54365
+battle trainer wins=1 map=1000 | MAGMAR L9 HP 26/40 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[40, 22, 17, 17, 25, 18] status=00
+vs GIRAFARIG L9 bar 48/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 33 -> 26, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=27 heal=60
+item1: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=10421 transitions=43261 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1536,value=10344,clear=1181,ko=349 3:n=4608,value=10831,clear=3671,ko=920 4:n=4608,value=10732,clear=3641,ko=948 5:n=1536,value=10389,clear=1178,ko=357
+Alternative: move4
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54712
+battle trainer wins=1 map=1000 | MAGMAR L9 HP 19/40 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[40, 22, 17, 17, 25, 18] status=00
+vs GIRAFARIG L9 bar 48/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 26 -> 19, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=27 heal=60
+item1: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=9123 transitions=42637 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1536,value=9153,clear=1064,ko=467 3:n=4608,value=9923,clear=3421,ko=1173 4:n=1536,value=9712,clear=1115,ko=415 5:n=4608,value=10116,clear=3438,ko=1165
+Alternative: move3
+commit	14	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55323
+battle trainer wins=1 map=1000 | MAGMAR L9 HP 40/40 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[40, 22, 17, 17, 25, 18] status=00
+vs GIRAFARIG L9 bar 48/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 19 -> 40, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=8557 transitions=40715 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=11123,clear=1641,ko=423 3:n=5136,value=11793,clear=4266,ko=868 4:n=5136,value=11623,clear=4231,ko=905
+Alternative: move4
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55672
+battle trainer wins=1 map=1000 | MAGMAR L9 HP 34/40 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[40, 22, 17, 17, 25, 18] status=00
+vs GIRAFARIG L9 bar 48/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 40 -> 34, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=10342 transitions=43050 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1536,value=11229,clear=1246,ko=279 3:n=4608,value=11752,clear=3882,ko=698 4:n=4608,value=11612,clear=3840,ko=745 5:n=1536,value=10396,clear=1179,ko=355
+Alternative: move4
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 56290
+battle trainer wins=1 map=1000 | MAGMAR L9 HP 34/40 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[40, 22, 17, 17, 25, 18] status=00
+vs GIRAFARIG L9 bar 11/48 public types=[0, 14] BST=455
+Exposure: since previous prompt HP 34 -> 34, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 2 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=197 transitions=16112 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1536,value=13526,clear=1508,ko=28 3:n=4608,value=14244,clear=4506,ko=102 4:n=4608,value=14385,clear=4542,ko=66 5:n=1536,value=13554,clear=1462,ko=74
+Alternative: move3
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 57412
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 41/47 status 00 bag [21, 68, 15, 81]
+legal: press center
+Alternative: press
+commit	18	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#19 frame 65384
+battle trainer wins=2 map=1000 | MAGMAR L11 HP 47/47 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[47, 26, 20, 19, 30, 22] status=00
+vs NIDORAN♀ L11 bar 48/48 public types=[3, 3] BST=275
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=920 transitions=24878 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=14449,clear=2027,ko=37 3:n=5136,value=15055,clear=5122,ko=14 4:n=5136,value=14895,clear=5113,ko=23
+Alternative: move4
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 65977
+battle trainer wins=2 map=1000 | MAGMAR L11 HP 47/47 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[47, 26, 20, 19, 30, 22] status=00
+vs ELECTABUZZ L11 bar 48/48 public types=[13, 13] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3241 transitions=32967 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=13005,clear=1869,ko=195 3:n=5136,value=13870,clear=4865,ko=270 4:n=5136,value=13878,clear=4878,ko=258
+Alternative: move3
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 67616
+level-up: BUBBLEBEAM power=65 acc=100 type=11 prio=0
+1: ATTRACT power=0 acc=100 type=0 prio=0
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0
+3: FIRE BLAST power=120 acc=85 type=10 prio=0
+4: THRASH power=90 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	21	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#22 frame 68366
+battle trainer wins=2 map=1000 | MAGMAR L13 HP 49/54 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[54, 30, 22, 22, 34, 25] status=00
+vs MILTANK L11 bar 48/48 public types=[0, 0] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=0 slower=25. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=9205 transitions=39323 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2256,value=12548,clear=1979,ko=267 2:n=864,value=12283,clear=748,ko=113 3:n=4320,value=12918,clear=3872,ko=433 4:n=4320,value=12871,clear=3873,ko=434 5:n=864,value=11198,clear=698,ko=165
+Alternative: move4
+commit	22	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 69230
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 52/57 status 00 bag [21, 68, 15, 81]
+legal: press center
+Alternative: center
+commit	23	press	Preserve high health and avoid extra wild encounters on the return trip.
+#24 frame 71128
+battle trainer wins=3 map=1000 | MAGMAR L14 HP 52/57 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[57, 32, 24, 23, 37, 26] status=00
+vs ARIADOS L11 bar 48/48 public types=[6, 3] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+item1: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1283 transitions=24661 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=Some(2) 1:n=4320,value=14700,clear=4311,ko=9 2:n=864,value=13545,clear=824,ko=40 3:n=4320,value=14808,clear=4301,ko=19 4:n=2256,value=14676,clear=2252,ko=4 5:n=864,value=13957,clear=845,ko=19
+Alternative: move1
+commit	24	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 72163
+battle trainer wins=3 map=1000 | MAGMAR L15 HP 45/61 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[61, 33, 25, 25, 39, 28] status=00
+vs CATERPIE L12 bar 48/48 public types=[6, 6] BST=195
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 2 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+item1: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=257 transitions=16604 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=Some(2) 1:n=4320,value=14731,clear=4320,ko=0 2:n=864,value=14029,clear=863,ko=1 3:n=4320,value=14671,clear=4320,ko=0 4:n=2256,value=14637,clear=2256,ko=0 5:n=864,value=14632,clear=864,ko=0
+Alternative: move3
+commit	25	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 72727
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 45/61 status 00 bag [32, 21, 68, 15, 81]
+legal: press center
+Alternative: press
+commit	26	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#27 frame 84031
+battle trainer wins=4 map=1000 | MAGMAR L15 HP 61/61 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[61, 33, 25, 25, 39, 28] status=00
+vs WIGGLYTUFF L11 bar 48/48 public types=[0, 0] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=34 tied=3 slower=11. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=841 transitions=21932 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14764,clear=1529,ko=7 2:n=1536,value=14291,clear=1531,ko=5 3:n=4608,value=15118,clear=4605,ko=3 4:n=4608,value=14890,clear=4606,ko=2
+Alternative: move4
+commit	27	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 84723
+battle trainer wins=4 map=1000 | MAGMAR L15 HP 61/61 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[61, 33, 25, 25, 39, 28] status=00
+vs TENTACOOL L11 bar 48/48 public types=[11, 3] BST=335
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=752 transitions=22374 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14172,clear=1536,ko=0 2:n=1536,value=14394,clear=1536,ko=0 3:n=4608,value=14739,clear=4608,ko=0 4:n=4608,value=14904,clear=4608,ko=0
+Alternative: move3
+commit	28	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 85500
+battle trainer wins=4 map=1000 | MAGMAR L15 HP 39/61 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[61, 66, 25, 25, 39, 28] status=00
+vs TENTACOOL L11 bar 16/48 public types=[11, 3] BST=335
+Exposure: since previous prompt HP 61 -> 39, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+item1: bag id=21 heal=200
+Exposure: own stages [2, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=842 transitions=26763 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=13146,clear=808,ko=56 2:n=864,value=13082,clear=824,ko=40 3:n=4320,value=13910,clear=4192,ko=128 4:n=4320,value=14068,clear=4220,ko=100 5:n=2256,value=13157,clear=2106,ko=150
+Alternative: move3
+commit	29	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 86922
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 42/64 status 00 bag [32, 21, 68, 15, 81]
+legal: press center
+Alternative: press
+commit	30	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#31 frame 87774
+wild GASTLY L8: flee or spend medicine; HP 42/64 status=00
+item1: id=21 heal=200
+legal: flee item1
+Alternative: item1
+commit	31	flee	Avoid exposure and preserve medicine on a wild encounter.
+#32 frame 101101
+battle trainer wins=5 map=1000 | MAGMAR L16 HP 64/64 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[64, 35, 26, 26, 41, 29] status=00
+vs LUDICOLO L14 bar 48/48 public types=[11, 12] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2547 transitions=29342 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12741,clear=1372,ko=164 2:n=1536,value=12962,clear=1408,ko=128 3:n=4608,value=14280,clear=4494,ko=114 4:n=4608,value=14007,clear=4448,ko=160
+Alternative: move4
+commit	32	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 101374
+battle trainer wins=5 map=1000 | MAGMAR L16 HP 64/64 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[64, 35, 26, 26, 41, 29] status=00
+vs LUDICOLO L14 bar 22/48 public types=[11, 12] BST=480
+Exposure: since previous prompt HP 64 -> 64, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=499 transitions=18948 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13480,clear=1437,ko=99 2:n=1536,value=14021,clear=1525,ko=11 3:n=4608,value=14683,clear=4550,ko=58 4:n=4608,value=14484,clear=4556,ko=52
+Alternative: move4
+commit	33	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 102973
+wild GASTLY L8: flee or spend medicine; HP 46/68 status=00
+item1: id=21 heal=200
+legal: flee item1
+Alternative: item1
+commit	34	flee	Avoid exposure and preserve medicine on a wild encounter.
+#35 frame 103962
+wild SMOOCHUM L8: flee or spend medicine; HP 46/68 status=00
+item1: id=21 heal=200
+legal: flee item1
+Alternative: item1
+commit	35	flee	Avoid exposure and preserve medicine on a wild encounter.
+#36 frame 104666
+wild SMOOCHUM L5: flee or spend medicine; HP 46/68 status=00
+item1: id=21 heal=200
+legal: flee item1
+Alternative: item1
+commit	36	flee	Avoid exposure and preserve medicine on a wild encounter.
+#37 frame 105593
+wild SMOOCHUM L6: flee or spend medicine; HP 46/68 status=00
+item1: id=21 heal=200
+legal: flee item1
+Alternative: item1
+commit	37	flee	Avoid exposure and preserve medicine on a wild encounter.
+#38 frame 106744
+wild GASTLY L8: flee or spend medicine; HP 46/68 status=00
+item1: id=21 heal=200
+legal: flee item1
+Alternative: item1
+commit	38	flee	Avoid exposure and preserve medicine on a wild encounter.
+#39 frame 111623
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 17 HP 68/68 status 00 bag [32, 21, 68, 15, 81, 204]
+legal: rival skip
+Alternative: skip
+commit	39	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#40 frame 113934
+battle trainer wins=6 map=3041 | MAGMAR L17 HP 68/68 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[68, 37, 28, 27, 43, 31] status=00
+vs FLAREON L14 bar 48/48 public types=[10, 10] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=2194 transitions=30949 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14540,clear=4550,ko=58 2:n=1536,value=11997,clear=1308,ko=228 3:n=1536,value=13583,clear=1440,ko=96 4:n=4608,value=14335,clear=4513,ko=95
+Alternative: move4
+commit	40	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 114950
+battle trainer wins=6 map=3041 | MAGMAR L17 HP 64/68 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[68, 37, 28, 27, 43, 31] status=00
+vs FLAREON L14 bar 5/48 public types=[10, 10] BST=525
+Exposure: since previous prompt HP 68 -> 64, opposing bar 48 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 19 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=21 heal=200
+Exposure: observed weather damage, estimate 4 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=33 transitions=13916 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=Some(0) 1:n=4320,value=15228,clear=4317,ko=3 2:n=864,value=14320,clear=863,ko=1 3:n=2256,value=15106,clear=2253,ko=3 4:n=4320,value=15224,clear=4317,ko=3 5:n=864,value=14005,clear=845,ko=19
+Alternative: move4
+commit	41	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 116034
+battle trainer wins=6 map=3041 | MAGMAR L18 HP 63/71 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[71, 39, 29, 29, 46, 33] status=00
+vs TYROGUE L14 bar 45/48 public types=[1, 1] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 18 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+item1: bag id=21 heal=200
+Exposure: observed weather damage, estimate 4 HP per turn, up to 3 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=194 transitions=16667 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=Some(0) 1:n=2256,value=14924,clear=2256,ko=0 2:n=864,value=14307,clear=864,ko=0 3:n=4320,value=15089,clear=4320,ko=0 4:n=4320,value=15064,clear=4320,ko=0 5:n=864,value=14526,clear=864,ko=0
+Alternative: move4
+commit	42	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 132535
+battle trainer wins=7 map=6002 | MAGMAR L18 HP 71/71 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[71, 39, 29, 29, 46, 33] status=00
+vs OCTILLERY L15 bar 48/48 public types=[11, 11] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=1088 transitions=23186 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13032,clear=1488,ko=48 2:n=4608,value=13839,clear=4589,ko=19 3:n=1536,value=13262,clear=1495,ko=41 4:n=4608,value=13621,clear=4547,ko=61
+Alternative: move4
+commit	43	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#44 frame 133103
+level-up: ICICLE SPEAR power=10 acc=100 type=15 prio=0
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0
+3: FIRE BLAST power=120 acc=85 type=10 prio=0
+4: THRASH power=90 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	44	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#45 frame 134047
+battle trainer wins=7 map=6002 | MAGMAR L19 HP 74/74 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[74, 41, 31, 30, 48, 34] status=00
+vs RALTS L17 bar 48/48 public types=[14, 14] BST=198
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=392 transitions=19070 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15216,clear=4608,ko=0 2:n=1536,value=14141,clear=1536,ko=0 3:n=4608,value=15785,clear=4608,ko=0 4:n=1536,value=14401,clear=1536,ko=0
+Alternative: move1
+commit	45	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#46 frame 134374
+battle trainer wins=7 map=6002 | MAGMAR L19 HP 61/74 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[74, 41, 31, 30, 48, 34] status=00
+vs RALTS L17 bar 48/48 public types=[14, 14] BST=198
+Exposure: since previous prompt HP 74 -> 61, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+item1: bag id=21 heal=200
+legal: move1 move2 move3 move4 item1
+Tree: nodes=277 transitions=20886 predictor=pressure reply-window-loss=Some(13) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=15008,clear=4320,ko=0 2:n=864,value=13721,clear=864,ko=0 3:n=4320,value=15364,clear=4320,ko=0 4:n=864,value=14309,clear=864,ko=0 5:n=2256,value=14603,clear=2256,ko=0
+Alternative: move1
+commit	46	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#47 frame 135860
+battle trainer wins=8 map=6002 | MAGMAR L19 HP 61/74 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[74, 41, 31, 30, 48, 34] status=00
+vs WAILMER L18 bar 48/48 public types=[11, 11] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=0 slower=23. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+item1: bag id=21 heal=200
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1587 transitions=25436 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=12381,clear=2172,ko=84 2:n=4320,value=13205,clear=4289,ko=31 3:n=4320,value=12519,clear=4162,ko=158 4:n=864,value=12148,clear=819,ko=45 5:n=864,value=11966,clear=832,ko=32
+Alternative: move3
+commit	47	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#48 frame 136174
+battle trainer wins=8 map=6002 | MAGMAR L19 HP 58/74 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[74, 41, 31, 30, 48, 34] status=00
+vs WAILMER L18 bar 48/48 public types=[11, 11] BST=400
+Exposure: since previous prompt HP 61 -> 58, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=0 slower=23. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+item1: bag id=21 heal=200
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1174 transitions=27913 predictor=pressure reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=13245,clear=2255,ko=0 2:n=4320,value=13473,clear=4317,ko=2 3:n=4320,value=13612,clear=4317,ko=1 4:n=864,value=13189,clear=863,ko=1 5:n=864,value=12944,clear=863,ko=1
+Alternative: move2
+commit	48	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#49 frame 136552
+battle trainer wins=8 map=6002 | MAGMAR L19 HP 55/74 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[74, 41, 31, 30, 48, 34] status=00
+vs WAILMER L18 bar 33/48 public types=[11, 11] BST=400
+Exposure: since previous prompt HP 58 -> 55, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=0 slower=23. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 2 special ability-adjusted acc=85
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+item1: bag id=21 heal=200
+legal: move1 move2 move3 move4 item1
+Tree: nodes=618 transitions=30412 predictor=pressure reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=13542,clear=4319,ko=1 2:n=2256,value=13305,clear=2255,ko=0 3:n=4320,value=13833,clear=4318,ko=1 4:n=864,value=13134,clear=864,ko=0 5:n=864,value=12919,clear=864,ko=0
+Alternative: move1
+commit	49	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#50 frame 137000
+battle trainer wins=8 map=6002 | MAGMAR L19 HP 51/74 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[74, 41, 31, 30, 48, 34] status=00
+vs WAILMER L18 bar 20/48 public types=[11, 11] BST=400
+Exposure: since previous prompt HP 55 -> 51, opposing bar 33 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=0 slower=23. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 1 special ability-adjusted acc=85
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+item1: bag id=21 heal=200
+legal: move1 move2 move3 move4 item1
+Tree: nodes=649 transitions=27674 predictor=pressure reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=13983,clear=4318,ko=2 2:n=864,value=13125,clear=864,ko=0 3:n=4320,value=13978,clear=4318,ko=2 4:n=2256,value=13682,clear=2256,ko=0 5:n=864,value=13058,clear=864,ko=0
+Alternative: move3
+commit	50	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#51 frame 137443
+battle trainer wins=8 map=6002 | MAGMAR L19 HP 46/74 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[74, 41, 31, 30, 48, 34] status=00
+vs WAILMER L18 bar 15/48 public types=[11, 11] BST=400
+Exposure: since previous prompt HP 51 -> 46, opposing bar 20 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=0 slower=23. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 19 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 1 special ability-adjusted acc=85
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+item1: bag id=21 heal=200
+legal: move1 move2 move3 move4 item1
+Tree: nodes=535 transitions=24937 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=14035,clear=4316,ko=4 2:n=864,value=12961,clear=864,ko=0 3:n=4320,value=14180,clear=4316,ko=4 4:n=2256,value=13780,clear=2255,ko=1 5:n=864,value=13444,clear=864,ko=0
+Alternative: move1
+commit	51	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#52 frame 137981
+battle trainer wins=8 map=6002 | MAGMAR L19 HP 46/74 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[74, 41, 31, 30, 48, 34] status=00
+vs WAILMER L18 bar 3/48 public types=[11, 11] BST=400
+Exposure: since previous prompt HP 46 -> 46, opposing bar 15 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=0 slower=23. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 19 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+item1: bag id=21 heal=200
+legal: move1 move2 move4 item1
+Tree: nodes=74 transitions=14978 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=14781,clear=4608,ko=0 2:n=1536,value=12961,clear=1536,ko=0 4:n=4608,value=14581,clear=4606,ko=2 5:n=1536,value=14400,clear=1536,ko=0
+Alternative: move4
+commit	52	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#53 frame 138761
+battle trainer wins=8 map=6002 | MAGMAR L20 HP 50/78 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[78, 43, 32, 32, 51, 36] status=00
+vs HAUNTER L18 bar 48/48 public types=[7, 3] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 18 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+item1: bag id=21 heal=200
+legal: move1 move2 move4 item1
+Tree: nodes=8189 transitions=47204 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=12907,clear=4282,ko=326 2:n=1536,value=11302,clear=1287,ko=249 4:n=4608,value=12239,clear=4104,ko=504 5:n=1536,value=11271,clear=1286,ko=250
+Alternative: move4
+commit	53	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#54 frame 139247
+battle trainer wins=8 map=6002 | MAGMAR L20 HP 28/78 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[78, 43, 32, 21, 51, 36] status=00
+vs HAUNTER L18 bar 25/48 public types=[7, 3] BST=405
+Exposure: since previous prompt HP 50 -> 28, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 17 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=21 heal=200
+legal: move1 move2 move4 item1
+Tree: nodes=305 transitions=29954 predictor=pressure reply-window-loss=Some(22) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=13075,clear=4386,ko=222 2:n=1536,value=6434,clear=830,ko=706 4:n=4608,value=12988,clear=4351,ko=257 5:n=1536,value=12863,clear=1457,ko=79
+Alternative: move4
+commit	54	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#55 frame 140345
+battle trainer wins=8 map=6002 | MAGMAR L20 HP 11/78 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[78, 43, 32, 21, 51, 36] status=00
+vs WINGULL L18 bar 45/48 public types=[11, 2] BST=270
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+item1: bag id=21 heal=200
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+legal: move1 move2 move4 item1
+Tree: nodes=688 transitions=21806 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=Some(0) 1:n=1536,value=3819,clear=557,ko=979 2:n=4608,value=4820,clear=2127,ko=2481 4:n=1536,value=3809,clear=557,ko=979 5:n=4608,value=11761,clear=4500,ko=108
+Alternative: move2
+commit	55	item1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#56 frame 141242
+battle trainer wins=8 map=6002 | MAGMAR L20 HP 70/78 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[78, 43, 32, 21, 51, 36] status=00
+vs WINGULL L18 bar 42/48 public types=[11, 2] BST=270
+Exposure: since previous prompt HP 11 -> 70, opposing bar 45 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+legal: move1 move2 move4
+Tree: nodes=574 transitions=23887 predictor=pressure+seen-priority reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=12923,clear=2063,ko=1 2:n=5136,value=13247,clear=5136,ko=0 4:n=5136,value=13353,clear=5133,ko=3
+Alternative: move2
+commit	56	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#57 frame 142157
+battle trainer wins=8 map=6002 | MAGMAR L20 HP 62/78 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[78, 43, 32, 21, 51, 36] status=00
+vs WINGULL L18 bar 25/48 public types=[11, 2] BST=270
+Exposure: since previous prompt HP 70 -> 62, opposing bar 42 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 29 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+legal: move1 move2 move4
+Tree: nodes=174 transitions=22372 predictor=pressure+seen-priority reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=14292,clear=5135,ko=1 2:n=2064,value=12979,clear=2064,ko=0 4:n=5136,value=14402,clear=5135,ko=1
+Alternative: move1
+commit	57	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#58 frame 143038
+battle trainer wins=8 map=6002 | MAGMAR L20 HP 58/78 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[78, 43, 32, 21, 51, 36] status=00
+vs WINGULL L18 bar 35/48 public types=[11, 2] BST=270
+Exposure: since previous prompt HP 62 -> 58, opposing bar 25 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 28 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+legal: move1 move2 move4
+Tree: nodes=348 transitions=27320 predictor=pressure+seen-priority reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=13801,clear=5131,ko=5 2:n=2064,value=12906,clear=2064,ko=0 4:n=5136,value=13906,clear=5133,ko=3
+Alternative: move1
+commit	58	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#59 frame 143777
+battle trainer wins=8 map=6002 | MAGMAR L20 HP 50/78 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[78, 43, 32, 21, 51, 36] status=00
+vs WINGULL L18 bar 27/48 public types=[11, 2] BST=270
+Exposure: since previous prompt HP 58 -> 50, opposing bar 35 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 27 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+legal: move1 move2 move4
+Tree: nodes=156 transitions=23540 predictor=pressure+seen-priority reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=14009,clear=5131,ko=5 2:n=2064,value=12661,clear=2064,ko=0 4:n=5136,value=14101,clear=5132,ko=4
+Alternative: move1
+commit	59	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#60 frame 144758
+battle trainer wins=8 map=6002 | MAGMAR L20 HP 46/78 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[78, 43, 32, 21, 51, 36] status=00
+vs WINGULL L18 bar 35/48 public types=[11, 2] BST=270
+Exposure: since previous prompt HP 50 -> 46, opposing bar 27 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 26 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+legal: move1 move2 move4
+Tree: nodes=456 transitions=27212 predictor=pressure+seen-priority reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=13327,clear=5129,ko=7 2:n=2064,value=12510,clear=2061,ko=3 4:n=5136,value=13441,clear=5129,ko=7
+Alternative: move1
+commit	60	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#61 frame 145596
+battle trainer wins=8 map=6002 | MAGMAR L20 HP 38/78 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[78, 43, 32, 21, 51, 36] status=00
+vs WINGULL L18 bar 24/48 public types=[11, 2] BST=270
+Exposure: since previous prompt HP 46 -> 38, opposing bar 35 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+legal: move1 move2 move4
+Tree: nodes=153 transitions=21933 predictor=pressure+seen-priority reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=13759,clear=5123,ko=13 2:n=2064,value=12292,clear=2062,ko=2 4:n=5136,value=13799,clear=5123,ko=13
+Alternative: move1
+commit	61	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#62 frame 146476
+battle trainer wins=8 map=6002 | MAGMAR L20 HP 34/78 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[78, 43, 32, 21, 51, 36] status=00
+vs WINGULL L18 bar 36/48 public types=[11, 2] BST=270
+Exposure: since previous prompt HP 38 -> 34, opposing bar 24 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 24 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+legal: move1 move2 move4
+Tree: nodes=314 transitions=27140 predictor=pressure+seen-priority reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=12901,clear=5048,ko=88 2:n=2064,value=12089,clear=2052,ko=12 4:n=5136,value=13042,clear=5066,ko=70
+Alternative: move1
+commit	62	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#63 frame 147285
+battle trainer wins=8 map=6002 | MAGMAR L20 HP 26/78 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[78, 43, 32, 21, 51, 36] status=00
+vs WINGULL L18 bar 23/48 public types=[11, 2] BST=270
+Exposure: since previous prompt HP 34 -> 26, opposing bar 36 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 23 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+legal: move1 move2 move4
+Tree: nodes=88 transitions=21225 predictor=pressure+seen-priority reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=13265,clear=5029,ko=107 2:n=2064,value=11821,clear=2046,ko=18 4:n=5136,value=13323,clear=5059,ko=77
+Alternative: move1
+commit	63	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#64 frame 148235
+battle trainer wins=8 map=6002 | MAGMAR L20 HP 22/78 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[78, 43, 32, 21, 51, 36] status=00
+vs WINGULL L18 bar 31/48 public types=[11, 2] BST=270
+Exposure: since previous prompt HP 26 -> 22, opposing bar 23 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 22 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+legal: move1 move2 move4
+Tree: nodes=143 transitions=20132 predictor=pressure+seen-priority reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=10857,clear=1845,ko=219 2:n=5136,value=11567,clear=5041,ko=95 4:n=5136,value=11107,clear=4631,ko=505
+Alternative: move4
+commit	64	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#65 frame 149572
+battle trainer wins=8 map=6002 | MAGMAR L20 HP 1/78 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[78, 43, 32, 21, 51, 36] status=00
+vs SNEASEL L18 bar 43/48 public types=[17, 15] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=1 slower=36. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 16 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+4: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 22 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+legal: move1 move2 move4
+Tree: nodes=1 transitions=12336 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=-1000,clear=0,ko=5136 2:n=5136,value=-1000,clear=0,ko=5136 4:n=2064,value=-1000,clear=0,ko=2064
+Alternative: move1
+commit	65	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=149679 wins=8 status=done: lead fainted

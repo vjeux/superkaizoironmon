@@ -1,0 +1,162 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [201]
+battle lab wins=0 map=4003 | TENTACOOL L5 HP 18/18 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[18, 7, 13, 11, 10, 15] status=00
+vs IGGLYBUFF L8 bar 48/48 public types=[0, 0] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=7 slower=18. Not observed enemy speed.
+1: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+2: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3038 transitions=17941 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=5632,clear=1146,ko=1158 2:n=768,value=2911,clear=226,ko=542 3:n=2304,value=5596,clear=1139,ko=1165 4:n=768,value=3590,clear=265,ko=503
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10550
+battle lab wins=0 map=4003 | TENTACOOL L5 HP 17/18 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[18, 7, 13, 11, 10, 15] status=00
+vs IGGLYBUFF L8 bar 18/48 public types=[0, 0] BST=210
+Exposure: since previous prompt HP 18 -> 17, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=7 slower=18. Not observed enemy speed.
+1: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 24 physical ability-adjusted acc=95
+2: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=198 transitions=8370 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=768,value=10087,clear=634,ko=134 2:n=768,value=7076,clear=463,ko=305 3:n=2304,value=10717,clear=2009,ko=295 4:n=2304,value=10785,clear=2020,ko=284
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11133
+level-up: DIZZY PUNCH power=70 acc=100 type=0 prio=0 contact
+1: JUMP KICK power=70 acc=95 type=1 prio=0 contact
+2: TACKLE power=35 acc=95 type=0 prio=0 contact
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0
+4: BLAST BURN power=150 acc=90 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37079
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: TENTACOOL L6 SWIFT SWIM [19, 7, 14, 13, 11, 17] ["JUMP KICK", "DIZZY PUNCH", "PSYCHO BOOST", "BLAST BURN"] strength=8918
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 19/19 status 00 bag [201, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38002
+Forest: MAREEP L6; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [201, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 280, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38799
+Forest: TANGELA L8; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [201, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 435, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 39579
+Forest: LAPRAS L8; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [201, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 535, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 39579
+wild capture: 4 throws in budget, HP 19/19; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 52355
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | LAPRAS L8 HP 28/28 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[28, 25, 25, 11, 17, 27] status=00
+vs SLOWKING L9 bar 48/48 public types=[11, 14] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+4: SNATCH power=0 acc=100 type=17 prio=4 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=7502 transitions=44527 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10499,clear=1525,ko=527 2:n=5136,value=12008,clear=4282,ko=849 3:n=5136,value=11668,clear=4169,ko=946
+Alternative: move3
+commit	9	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52808
+battle trainer wins=1 map=1000 | LAPRAS L8 HP 18/28 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[28, 25, 25, 11, 17, 27] status=00
+vs SLOWKING L9 bar 29/48 public types=[11, 14] BST=490
+Exposure: since previous prompt HP 28 -> 18, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+4: SNATCH power=0 acc=100 type=17 prio=4 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item1
+Tree: nodes=1354 transitions=29883 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=5629,clear=921,ko=1143 2:n=5136,value=8032,clear=3111,ko=2025 3:n=5136,value=8091,clear=3132,ko=2004
+Alternative: move2
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53223
+battle trainer wins=1 map=1000 | LAPRAS L8 HP 11/28 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[28, 25, 25, 11, 17, 27] status=00
+vs SLOWKING L9 bar 17/48 public types=[11, 14] BST=490
+Exposure: since previous prompt HP 18 -> 11, opposing bar 29 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 14 physical ability-adjusted acc=95
+4: SNATCH power=0 acc=100 type=17 prio=4 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item1
+Tree: nodes=1016 transitions=27828 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=9566,clear=1074,ko=462 2:n=4608,value=11043,clear=3721,ko=887 3:n=1536,value=10113,clear=1131,ko=405 5:n=4608,value=12254,clear=4003,ko=605
+Alternative: move2
+commit	11	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53906
+battle trainer wins=1 map=1000 | LAPRAS L8 HP 17/28 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[28, 25, 25, 11, 17, 27] status=00
+vs SLOWKING L9 bar 17/48 public types=[11, 14] BST=490
+Exposure: since previous prompt HP 11 -> 17, opposing bar 17 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 14 physical ability-adjusted acc=95
+4: SNATCH power=0 acc=100 type=17 prio=4 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=302 transitions=22924 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8439,clear=1303,ko=761 2:n=5136,value=11554,clear=4258,ko=878 3:n=5136,value=10879,clear=4061,ko=1075
+Alternative: move3
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 55186
+battle trainer wins=1 map=1000 | LAPRAS L10 HP 18/33 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[33, 30, 30, 13, 20, 33] status=00
+vs MARSHTOMP L9 bar 48/48 public types=[11, 4] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=3 slower=34. Not observed enemy speed.
+1: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 8 physical ability-adjusted acc=90
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 14 physical ability-adjusted acc=95
+4: SNATCH power=0 acc=100 type=17 prio=4 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=2138 transitions=31086 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10845,clear=1645,ko=419 2:n=5136,value=12120,clear=4514,ko=622 3:n=5136,value=11596,clear=4337,ko=799
+Alternative: move3
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 55803
+battle trainer wins=1 map=1000 | LAPRAS L10 HP 13/33 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[33, 30, 30, 13, 20, 33] status=00
+vs MARSHTOMP L9 bar 44/48 public types=[11, 4] BST=405
+Exposure: since previous prompt HP 18 -> 13, opposing bar 48 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=3 slower=34. Not observed enemy speed.
+1: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 7 physical ability-adjusted acc=90
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 14 physical ability-adjusted acc=95
+4: SNATCH power=0 acc=100 type=17 prio=4 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=1708 transitions=29264 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11097,clear=4278,ko=858 2:n=5136,value=12792,clear=4842,ko=294 3:n=2064,value=10867,clear=1685,ko=379
+Alternative: move1
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=56260 wins=1 status=t47,45: lead fainted

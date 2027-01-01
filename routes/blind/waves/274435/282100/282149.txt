@@ -1,0 +1,149 @@
+#1 frame 9848
+Bedroom PC withdrawn; bag IDs [15]
+battle lab wins=0 map=4003 | DUNSPARCE L5 HP 19/19 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[19, 17, 12, 12, 17, 5] status=00
+vs AZURILL L8 bar 48/48 public types=[0, 0] BST=190
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=5 slower=5. Not observed enemy speed.
+1: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+2: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+3: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+4: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1564 transitions=17284 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=4941,clear=342,ko=426 2:n=2304,value=5887,clear=1188,ko=1116 3:n=2304,value=5223,clear=1078,ko=1226 4:n=768,value=2931,clear=227,ko=541
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10152
+battle lab wins=0 map=4003 | DUNSPARCE L5 HP 19/19 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[19, 17, 12, 12, 17, 5] status=00
+vs AZURILL L8 bar 22/48 public types=[0, 0] BST=190
+Exposure: since previous prompt HP 19 -> 19, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=5 slower=5. Not observed enemy speed.
+1: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+2: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 29 special ability-adjusted acc=100
+3: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+4: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=145 transitions=10108 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=9940,clear=1881,ko=423 2:n=2304,value=12391,clear=2294,ko=10 3:n=768,value=9606,clear=610,ko=158 4:n=768,value=9660,clear=611,ko=157
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 37452
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: DUNSPARCE L6 TRACE [21, 19, 13, 14, 20, 6] ["BONE CLUB", "EXTRASENSORY", "DIG", "AGILITY"] strength=8064
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 21/21 status 00 bag [15, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 38473
+Forest: CROCONAW L6; commit on capture, without checking its stats | map 1000 level 6 HP 21/21 status 00 bag [15, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 405, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 39361
+Forest: KIRLIA L6; commit on capture, without checking its stats | map 1000 level 6 HP 21/21 status 00 bag [15, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 278, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 40335
+Forest: GRUMPIG L8; commit on capture, without checking its stats | map 1000 level 6 HP 21/21 status 00 bag [15, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 470, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 40335
+wild capture: 4 throws in budget, HP 21/21; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 41184
+wild capture: 3 throws in budget, HP 1/21; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 20 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 1 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	8	item1	Survive another observed hit before risking a throw.
+#9 frame 41957
+wild capture: 3 throws in budget, HP 19/21; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	9	flee	Break off a catch when another observed hit would knock out the lead.
+#10 frame 45503
+battle trainer wins=1 map=1000 | DUNSPARCE L6 HP 19/21 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[21, 19, 13, 14, 20, 6] status=00
+vs SPHEAL L9 bar 48/48 public types=[15, 11] BST=290
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=5 slower=20. Not observed enemy speed.
+1: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+2: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+3: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+4: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4190 transitions=36710 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=4624,clear=563,ko=973 2:n=4608,value=5015,clear=1806,ko=2802 3:n=4608,value=4781,clear=1746,ko=2862 4:n=1536,value=4637,clear=552,ko=984
+Alternative: move3
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 45830
+battle trainer wins=1 map=1000 | DUNSPARCE L6 HP 19/21 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[21, 19, 13, 14, 20, 6] status=00
+vs SPHEAL L9 bar 32/48 public types=[15, 11] BST=290
+Exposure: since previous prompt HP 19 -> 19, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=5 slower=20. Not observed enemy speed.
+1: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+2: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 29 special ability-adjusted acc=100
+3: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+4: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1054 transitions=27386 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=6450,clear=2225,ko=2383 2:n=4608,value=7752,clear=2592,ko=2016 3:n=1536,value=6321,clear=728,ko=808 4:n=1536,value=6128,clear=690,ko=846
+Alternative: move1
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 46197
+battle trainer wins=1 map=1000 | DUNSPARCE L6 HP 19/21 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[21, 19, 13, 14, 20, 6] status=00
+vs SPHEAL L9 bar 17/48 public types=[15, 11] BST=290
+Exposure: since previous prompt HP 19 -> 19, opposing bar 32 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=5 slower=20. Not observed enemy speed.
+1: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+2: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 28 special ability-adjusted acc=100
+3: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+4: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=228 transitions=27623 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=11061,clear=3513,ko=1095 2:n=1536,value=10590,clear=1127,ko=409 3:n=4608,value=10997,clear=3511,ko=1097 4:n=1536,value=8150,clear=878,ko=658
+Alternative: move3
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 47281
+battle trainer wins=1 map=1000 | DUNSPARCE L7 HP 21/23 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[23, 14, 15, 15, 22, 6] status=00
+vs ABSOL L9 bar 48/48 public types=[17, 17] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: BONE CLUB power=65 acc=85 type=4 prio=0 PP 19 physical ability-adjusted acc=85
+2: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 28 special ability-adjusted acc=100
+3: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+4: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=14110 transitions=51578 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=301,clear=178,ko=4130 3:n=5136,value=349,clear=144,ko=4005 4:n=2064,value=89,clear=52,ko=1673
+Alternative: move1
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 48090
+battle trainer wins=1 map=1000 | DUNSPARCE L7 HP 21/23 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[23, 14, 10, 15, 22, 6] status=00
+vs ABSOL L9 bar 42/48 public types=[17, 17] BST=465
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: BONE CLUB power=65 acc=85 type=4 prio=0 PP 19 physical ability-adjusted acc=85
+2: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 28 special ability-adjusted acc=100
+3: DIG power=60 acc=100 type=4 prio=0 contact PP 9 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+4: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2412 transitions=22516 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=-790,clear=48,ko=5033 3:n=5136,value=-837,clear=13,ko=5017 4:n=2064,value=-853,clear=8,ko=2025
+Alternative: move3
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=48240 wins=1 status=t47,45: lead fainted

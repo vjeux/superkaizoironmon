@@ -1,0 +1,129 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [192]
+battle lab wins=0 map=4003 | ODDISH L5 HP 24/24 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[24, 9, 7, 15, 10, 9] status=00
+vs SHEDINJA L8 bar 48/48 public types=[6, 7] BST=236
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1260 transitions=16538 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=2449,clear=797,ko=2275 4:n=3072,value=5321,clear=1455,ko=1617
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10579
+level-up: BULLET SEED power=10 acc=100 type=12 prio=0
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0
+2: BELLY DRUM power=0 acc=0 type=0 prio=0
+3: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact
+4: AERIAL ACE power=60 acc=0 type=2 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36079
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ODDISH L7 EFFECT SPORE [30, 11, 8, 19, 12, 10] ["BULLET SEED", "BELLY DRUM", "SMELLINGSALT", "AERIAL ACE"] strength=5776
+Checkpoint: crossing-v1 estimated scout minus keep value +0.059429; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 control gain=0.059428663500072705 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [192, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36998
+Forest: GRUMPIG L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [192, 13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 8, public BST 470, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 36998
+wild capture: 4 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 37715
+wild capture: 3 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38424
+wild capture: 2 throws in budget, HP 11/30; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 19 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 11 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	7	item1	Survive another observed hit before risking a throw.
+#8 frame 39105
+wild capture: 2 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39936
+wild capture: 1 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 52649
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | GRUMPIG L8 HP 31/31 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[31, 25, 12, 10, 35, 8] status=00
+vs DRATINI L9 bar 48/48 public types=[16, 16] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+3: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+4: POISONPOWDER power=0 acc=75 type=3 prio=0 PP 35 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1573 transitions=26521 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11215,clear=1198,ko=338 2:n=4608,value=13131,clear=4114,ko=494 3:n=4608,value=11654,clear=3715,ko=893 4:n=1536,value=11212,clear=1196,ko=340
+Alternative: move3
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 52983
+battle trainer wins=1 map=1000 | GRUMPIG L8 HP 24/31 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[31, 25, 12, 10, 35, 8] status=00
+vs DRATINI L9 bar 46/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 31 -> 24, opposing bar 48 -> 46. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 14 special ability-adjusted acc=90
+3: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+4: POISONPOWDER power=0 acc=75 type=3 prio=0 PP 35 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=19402 transitions=60734 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=6132,clear=979,ko=979 2:n=864,value=5491,clear=346,ko=400 3:n=4320,value=7319,clear=2270,ko=1660 4:n=4320,value=7895,clear=2530,ko=1631 5:n=864,value=5028,clear=325,ko=446
+Alternative: move3
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53583
+battle trainer wins=1 map=1000 | GRUMPIG L8 HP 18/31 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[31, 25, 8, 10, 35, 8] status=00
+vs DRATINI L9 bar 38/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 24 -> 18, opposing bar 46 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 14 special ability-adjusted acc=90
+3: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+4: POISONPOWDER power=0 acc=75 type=3 prio=0 PP 34 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=20 heal=999
+Exposure: own stages [0, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=4100 transitions=33349 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=8835,clear=3045,ko=1563 2:n=1536,value=7571,clear=890,ko=646 3:n=4608,value=8983,clear=3092,ko=1516 5:n=1536,value=8275,clear=950,ko=586
+Alternative: move1
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54691
+battle trainer wins=1 map=1000 | GRUMPIG L9 HP 21/34 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[34, 28, 8, 11, 39, 9] status=00
+vs AGGRON L9 bar 12/48 public types=[8, 5] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 14 special ability-adjusted acc=90
+3: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 4 special ability-adjusted acc=80
+4: POISONPOWDER power=0 acc=75 type=3 prio=0 PP 34 status ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=20 heal=999
+Exposure: own stages [0, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=608 transitions=18427 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=6300,clear=750,ko=786 2:n=4608,value=7375,clear=2573,ko=2035 3:n=4608,value=7725,clear=2674,ko=1934 5:n=1536,value=6963,clear=802,ko=734
+Alternative: move2
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=54823 wins=1 status=t47,45: lead fainted

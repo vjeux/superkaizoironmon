@@ -1,0 +1,425 @@
+#1 frame 9858
+Bedroom PC withdrawn; bag IDs [40]
+battle lab wins=0 map=4003 | GIRAFARIG L5 HP 26/26 DROUGHT effective [hp,atk,def,spe,spa,spd]=[26, 13, 14, 13, 12, 8] status=00
+vs ABRA L8 bar 48/48 public types=[14, 14] BST=310
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=3 slower=23. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: TICKLE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2043 transitions=17403 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=768,value=5440,clear=371,ko=397 2:n=768,value=4640,clear=325,ko=443 3:n=2304,value=6156,clear=1237,ko=1067 4:n=2304,value=6845,clear=1353,ko=951
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10642
+battle lab wins=0 map=4003 | GIRAFARIG L5 HP 26/26 DROUGHT effective [hp,atk,def,spe,spa,spd]=[26, 13, 14, 13, 12, 8] status=00
+vs ABRA L8 bar 23/48 public types=[14, 14] BST=310
+Exposure: since previous prompt HP 26 -> 26, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=3 slower=23. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: TICKLE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 19 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1487 transitions=14299 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2304,value=9685,clear=1841,ko=463 2:n=768,value=9397,clear=597,ko=171 3:n=768,value=8954,clear=572,ko=196 4:n=2304,value=10432,clear=1966,ko=338
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11627
+level-up: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0
+2: PSYCHIC power=90 acc=100 type=14 prio=0
+3: TICKLE power=0 acc=100 type=0 prio=0
+4: TWINEEDLE power=25 acc=100 type=6 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37685
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GIRAFARIG L7 DROUGHT [32, 16, 18, 16, 16, 9] ["ROCK SLIDE", "PSYCHIC", "MEGAHORN", "TWINEEDLE"] strength=17280
+Checkpoint: crossing-v1 estimated scout minus keep value +0.011791; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 scout gain=0.011791285294658426 margin=false seek=true
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 32/32 status 00 bag [40, 96, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38695
+Forest: ALTARIA L9; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [40, 96, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 9, public BST 490, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38695
+wild capture: 4 throws in budget, HP 32/32; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 39512
+wild capture: 3 throws in budget, HP 24/32; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 8 HP loss repeats: failed throw or failed escape -> 16 HP; heal 20 then take a hit -> 24 HP; heal then two hits -> 16 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 40621
+wild capture: 2 throws in budget, HP 11/32; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 13 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 18 HP; heal then two hits -> 5 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	8	item2	Survive another observed hit before risking a throw.
+#9 frame 41673
+wild capture: 2 throws in budget, HP 18/32; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 54479
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 45/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 13, 23, 12, 25] status=00
+vs DODRIO L9 bar 48/48 public types=[0, 2] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=15350 transitions=64208 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11717,clear=1244,ko=260 2:n=1536,value=11934,clear=1263,ko=241 3:n=4608,value=12098,clear=3838,ko=673 4:n=4608,value=12315,clear=3848,ko=607
+Alternative: move3
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 55119
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 45/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 13, 23, 12, 25] status=00
+vs DODRIO L9 bar 48/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 45 -> 45, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 19 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=19047 transitions=78452 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11242,clear=1135,ko=242 2:n=4608,value=11611,clear=3561,ko=690 3:n=4608,value=11580,clear=3518,ko=660 4:n=1536,value=11449,clear=1086,ko=155
+Alternative: move3
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 55570
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 45/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 13, 23, 12, 25] status=00
+vs DODRIO L9 bar 33/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 45 -> 45, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 19 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=7167 transitions=65670 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13609,clear=1400,ko=104 2:n=1536,value=13714,clear=1409,ko=95 3:n=4608,value=13938,clear=4281,ko=233 4:n=4608,value=14161,clear=4313,ko=192
+Alternative: move3
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 55986
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 45/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 19, 23, 12, 37] status=00
+vs DODRIO L9 bar 33/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 45 -> 45, opposing bar 33 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 18 status ability-adjusted acc=100
+Exposure: own stages [0, 1, 0, 0, 1] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=6707 transitions=65695 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14182,clear=1452,ko=52 2:n=1536,value=14205,clear=1452,ko=52 3:n=4608,value=14342,clear=4391,ko=123 4:n=4608,value=14496,clear=4405,ko=102
+Alternative: move3
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 56401
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 45/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 26, 23, 12, 50] status=00
+vs DODRIO L9 bar 33/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 45 -> 45, opposing bar 33 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 17 status ability-adjusted acc=100
+Exposure: own stages [0, 2, 0, 0, 2] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5731 transitions=65074 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14506,clear=1481,ko=23 2:n=1536,value=14538,clear=1482,ko=22 3:n=4608,value=14605,clear=4464,ko=52 4:n=4608,value=14620,clear=4436,ko=76
+Alternative: move3
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 56816
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 45/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 32, 23, 12, 62] status=00
+vs DODRIO L9 bar 33/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 45 -> 45, opposing bar 33 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 16 status ability-adjusted acc=100
+Exposure: own stages [0, 3, 0, 0, 3] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5559 transitions=65458 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14547,clear=1482,ko=22 2:n=1536,value=14586,clear=1484,ko=20 3:n=4608,value=14662,clear=4473,ko=41 4:n=4608,value=14694,clear=4449,ko=61
+Alternative: move3
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 57453
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 45/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 32, 23, 12, 62] status=00
+vs DODRIO L9 bar 33/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 45 -> 45, opposing bar 33 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: own stages [0, 3, 0, 0, 3] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=9898 transitions=74475 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14162,clear=1438,ko=30 2:n=4608,value=14277,clear=4362,ko=80 3:n=4608,value=14256,clear=4344,ko=74 4:n=1536,value=13847,clear=1358,ko=27
+Alternative: move3
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 58071
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 45/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 32, 23, 12, 62] status=00
+vs DODRIO L9 bar 48/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 45 -> 45, opposing bar 33 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 28 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: own stages [0, 3, 0, 0, 3] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=25865 transitions=92364 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10776,clear=915,ko=54 2:n=4608,value=11535,clear=3107,ko=154 3:n=4608,value=11523,clear=3091,ko=141 4:n=1536,value=10000,clear=786,ko=47
+Alternative: move3
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 58516
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 45/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 32, 23, 12, 62] status=00
+vs DODRIO L9 bar 37/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 45 -> 45, opposing bar 48 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 27 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: own stages [0, 3, 0, 0, 3] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=12700 transitions=80303 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13303,clear=1301,ko=34 2:n=4608,value=13843,clear=4168,ko=94 3:n=4608,value=13764,clear=4117,ko=86 4:n=1536,value=13062,clear=1233,ko=27
+Alternative: move3
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 59024
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 40/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 32, 5, 12, 62] status=40
+vs DODRIO L9 bar 26/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 45 -> 40, opposing bar 37 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 26 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 3, 0, 0, 3] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=18974 transitions=77860 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13132,clear=1317,ko=1 2:n=4608,value=13390,clear=4077,ko=12 3:n=4608,value=13272,clear=4019,ko=12 4:n=1536,value=12689,clear=1223,ko=2
+Alternative: move3
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 59454
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 35/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 32, 5, 12, 62] status=40
+vs DODRIO L9 bar 16/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 40 -> 35, opposing bar 26 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 3, 0, 0, 3] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=6065 transitions=52984 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14077,clear=1491,ko=3 2:n=4608,value=14168,clear=4496,ko=7 3:n=4608,value=14134,clear=4490,ko=8 4:n=1536,value=14073,clear=1476,ko=3
+Alternative: move3
+commit	20	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 59887
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 30/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 32, 5, 12, 62] status=40
+vs DODRIO L9 bar 5/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 35 -> 30, opposing bar 16 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 24 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 3, 0, 0, 3] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=637 transitions=26145 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14355,clear=1536,ko=0 2:n=4608,value=14404,clear=4608,ko=0 3:n=1536,value=14371,clear=1536,ko=0 4:n=4608,value=14413,clear=4606,ko=0
+Alternative: move2
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 60290
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 25/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 39, 5, 12, 75] status=40
+vs DODRIO L9 bar 5/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 30 -> 25, opposing bar 5 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 24 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 14 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 4, 0, 0, 4] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=725 transitions=26611 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14081,clear=1535,ko=1 2:n=4608,value=14133,clear=4606,ko=2 3:n=1536,value=14099,clear=1535,ko=1 4:n=4608,value=14139,clear=4602,ko=3
+Alternative: move2
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 60691
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 21/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 45, 5, 12, 87] status=40
+vs DODRIO L9 bar 5/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 25 -> 21, opposing bar 5 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 24 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 13 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 5, 0, 0, 5] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=532 transitions=26297 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13903,clear=1535,ko=1 2:n=4608,value=13945,clear=4604,ko=4 3:n=1536,value=13917,clear=1535,ko=1 4:n=4608,value=13965,clear=4600,ko=6
+Alternative: move2
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 60901
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 17/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 45, 5, 12, 87] status=40
+vs DODRIO L9 bar 5/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 21 -> 17, opposing bar 5 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 24 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 13 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 5, 0, 0, 5] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=524 transitions=26417 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13645,clear=1530,ko=6 2:n=4608,value=13718,clear=4599,ko=9 3:n=1536,value=13649,clear=1529,ko=7 4:n=4608,value=13704,clear=4584,ko=22
+Alternative: move4
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 61162
+battle trainer wins=1 map=1000 | ALTARIA L9 HP 17/45 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[45, 20, 45, 5, 12, 87] status=40
+vs DODRIO L9 bar 5/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 17 -> 17, opposing bar 5 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 24 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 13 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 5, 0, 0, 5] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=524 transitions=26417 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13645,clear=1530,ko=6 2:n=4608,value=13718,clear=4599,ko=9 3:n=1536,value=13649,clear=1529,ko=7 4:n=4608,value=13704,clear=4584,ko=22
+Alternative: move4
+commit	25	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 62110
+battle trainer wins=1 map=1000 | ALTARIA L10 HP 17/49 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[49, 22, 45, 6, 13, 94] status=40
+vs BELLSPROUT L9 bar 48/48 public types=[12, 3] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 23 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 13 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 5, 0, 0, 5] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=8798 transitions=50570 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12109,clear=4155,ko=399 2:n=1536,value=11790,clear=1349,ko=156 3:n=4608,value=12181,clear=4175,ko=383 4:n=1536,value=11996,clear=1371,ko=128
+Alternative: move1
+commit	26	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 62389
+battle trainer wins=1 map=1000 | ALTARIA L10 HP 16/49 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[49, 22, 45, 6, 13, 94] status=40
+vs BELLSPROUT L9 bar 48/48 public types=[12, 3] BST=300
+Exposure: since previous prompt HP 17 -> 16, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 23 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 13 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 5, 0, 0, 5] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=9356 transitions=51280 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12546,clear=4310,ko=247 2:n=1536,value=12240,clear=1402,ko=107 3:n=4608,value=12607,clear=4325,ko=234 4:n=1536,value=12297,clear=1410,ko=95
+Alternative: move1
+commit	27	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 62774
+battle trainer wins=1 map=1000 | ALTARIA L10 HP 13/49 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[49, 22, 45, 6, 13, 94] status=40
+vs BELLSPROUT L9 bar 23/48 public types=[12, 3] BST=300
+Exposure: since previous prompt HP 16 -> 13, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 23 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 13 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 5, 0, 0, 5] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=580 transitions=25074 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12910,clear=4444,ko=164 2:n=1536,value=12783,clear=1469,ko=67 3:n=4608,value=13267,clear=4532,ko=76 4:n=1536,value=12736,clear=1465,ko=71
+Alternative: move1
+commit	28	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 63418
+level-up: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact
+3: STOMP power=65 acc=100 type=0 prio=0 contact
+4: COSMIC POWER power=0 acc=0 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	29	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#30 frame 64325
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 16/53 status 40 bag [40, 96, 77]
+legal: press center
+Alternative: press
+commit	30	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#31 frame 72294
+battle trainer wins=2 map=1000 | ALTARIA L11 HP 53/53 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[53, 24, 14, 27, 14, 29] status=00
+vs SCYTHER L11 bar 48/48 public types=[6, 2] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=16146 transitions=64768 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11251,clear=3524,ko=885 2:n=1536,value=10721,clear=1119,ko=331 3:n=4608,value=11612,clear=3622,ko=788 4:n=1536,value=10523,clear=1094,ko=343
+Alternative: move1
+commit	31	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 72762
+battle trainer wins=2 map=1000 | ALTARIA L11 HP 40/53 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[53, 24, 14, 18, 14, 29] status=00
+vs SCYTHER L11 bar 38/48 public types=[6, 2] BST=500
+Exposure: since previous prompt HP 53 -> 40, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=3 slower=31. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=3821 transitions=52277 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11000,clear=3606,ko=1002 2:n=1536,value=10437,clear=1145,ko=391 3:n=4608,value=11621,clear=3783,ko=825 4:n=1536,value=10754,clear=1179,ko=357
+Alternative: move1
+commit	32	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 73084
+battle trainer wins=2 map=1000 | ALTARIA L11 HP 27/53 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[53, 24, 14, 18, 14, 29] status=00
+vs SCYTHER L11 bar 27/48 public types=[6, 2] BST=500
+Exposure: since previous prompt HP 40 -> 27, opposing bar 38 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=3 slower=31. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1055 transitions=33916 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=7281,clear=2531,ko=2077 2:n=1536,value=6448,clear=758,ko=778 3:n=4608,value=7602,clear=2628,ko=1980 4:n=1536,value=6316,clear=745,ko=791
+Alternative: move1
+commit	33	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 73403
+battle trainer wins=2 map=1000 | ALTARIA L11 HP 14/53 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[53, 24, 14, 18, 14, 29] status=00
+vs SCYTHER L11 bar 17/48 public types=[6, 2] BST=500
+Exposure: since previous prompt HP 27 -> 14, opposing bar 27 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=3 slower=31. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 17 physical ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=140 transitions=17363 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-88,clear=290,ko=4318 2:n=1536,value=-521,clear=51,ko=1485 3:n=4608,value=472,clear=469,ko=4139 4:n=1536,value=-505,clear=53,ko=1483
+Alternative: move1
+commit	34	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=73522 wins=2 status=done: lead fainted
