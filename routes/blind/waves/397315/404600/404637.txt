@@ -1,0 +1,54 @@
+#1 frame 9801
+Bedroom PC withdrawn; bag IDs [210]
+battle lab wins=0 map=4003 | HOUNDOUR L5 HP 19/19 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[19, 12, 9, 7, 14, 13] status=00
+vs DRAGONAIR L8 bar 48/48 public types=[16, 16] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2336 transitions=15446 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=2204,clear=623,ko=1969 2:n=1056,value=900,clear=151,ko=905 4:n=2592,value=1045,clear=399,ko=2193
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10544
+battle lab wins=0 map=4003 | HOUNDOUR L5 HP 18/19 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[19, 12, 9, 7, 14, 13] status=00
+vs DRAGONAIR L8 bar 5/48 public types=[16, 16] BST=420
+Exposure: since previous prompt HP 19 -> 18, opposing bar 48 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7 transitions=6301 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2592,value=8563,clear=1843,ko=749 2:n=1056,value=8358,clear=735,ko=321 4:n=2592,value=12450,clear=2592,ko=0
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11152
+level-up: OUTRAGE power=90 acc=100 type=16 prio=0 contact
+1: AURORA BEAM power=65 acc=100 type=15 prio=0
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+3: FLATTER power=0 acc=100 type=17 prio=0
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26658
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MINUN L5: flee or spend medicine; HP 10/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26872
+wild MINUN L5: flee or spend medicine; HP 10/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=27064 wins=1 status=n: lead fainted in field or wild encounter

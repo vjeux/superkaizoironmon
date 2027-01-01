@@ -1,0 +1,269 @@
+#1 frame 9815
+Bedroom PC withdrawn; bag IDs [109]
+battle lab wins=0 map=4003 | SQUIRTLE L5 HP 22/22 TRUANT effective [hp,atk,def,spe,spa,spd]=[22, 8, 12, 8, 11, 11] status=00
+vs HO-OH L8 bar 48/48 public types=[10, 2] BST=680
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=0 slower=47. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: CURSE power=0 acc=0 type=9 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3249 transitions=14858 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=512,clear=261,ko=2041 2:n=2304,value=1283,clear=393,ko=1911 3:n=768,value=110,clear=64,ko=704 4:n=768,value=235,clear=71,ko=696
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10745
+level-up: CRABHAMMER power=90 acc=85 type=11 prio=0 contact
+1: BLIZZARD power=120 acc=70 type=15 prio=0
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0
+3: CONFUSION power=50 acc=100 type=14 prio=0
+4: CURSE power=0 acc=0 type=9 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36563
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SQUIRTLE L9 TRUANT [32, 11, 18, 10, 16, 16] ["BLIZZARD", "HYDRO CANNON", "CONFUSION", "CRABHAMMER"] strength=15040
+Checkpoint: crossing-v1 estimated scout minus keep value -0.086579; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 32/32 status 00 bag [109, 85, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 38128
+wild STARMIE L6: flee or spend medicine; HP 25/32 status=00
+item2: id=13 heal=20
+item3: id=20 heal=999
+legal: flee item2 item3
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 39417
+battle trainer wins=1 map=1000 | SQUIRTLE L9 HP 25/32 TRUANT effective [hp,atk,def,spe,spa,spd]=[32, 11, 18, 10, 16, 16] status=00
+vs VIGOROTH L9 bar 48/48 public types=[0, 0] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 10 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=8428 transitions=43686 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=8932,clear=1570,ko=684 2:n=4320,value=9221,clear=3080,ko=1233 3:n=864,value=8652,clear=585,ko=278 4:n=4320,value=9374,clear=3125,ko=1193 5:n=864,value=8627,clear=585,ko=279
+Alternative: move2
+commit	5	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 39740
+battle trainer wins=1 map=1000 | SQUIRTLE L9 HP 19/32 TRUANT effective [hp,atk,def,spe,spa,spd]=[32, 11, 18, 10, 16, 16] status=00
+vs VIGOROTH L9 bar 48/48 public types=[0, 0] BST=440
+Exposure: since previous prompt HP 25 -> 19, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 9 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=10363 transitions=47138 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=9900,clear=1743,ko=503 2:n=864,value=9480,clear=638,ko=225 3:n=864,value=9149,clear=623,ko=240 4:n=4320,value=10229,clear=3429,ko=885 5:n=4320,value=10187,clear=3376,ko=935
+Alternative: item2
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40017
+battle trainer wins=1 map=1000 | SQUIRTLE L9 HP 13/32 TRUANT effective [hp,atk,def,spe,spa,spd]=[32, 11, 18, 10, 16, 16] status=00
+vs VIGOROTH L9 bar 48/48 public types=[0, 0] BST=440
+Exposure: since previous prompt HP 19 -> 13, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 9 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=10397 transitions=46790 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=8612,clear=1557,ko=696 2:n=864,value=8267,clear=573,ko=291 3:n=864,value=8121,clear=564,ko=299 4:n=4320,value=8877,clear=3048,ko=1268 5:n=4320,value=9936,clear=3303,ko=1007
+Alternative: move4
+commit	7	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40625
+battle trainer wins=1 map=1000 | SQUIRTLE L9 HP 32/32 TRUANT effective [hp,atk,def,spe,spa,spd]=[32, 11, 18, 10, 16, 16] status=00
+vs VIGOROTH L9 bar 48/48 public types=[0, 0] BST=440
+Exposure: since previous prompt HP 13 -> 32, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 9 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=7578 transitions=41997 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11525,clear=1302,ko=233 2:n=4608,value=11503,clear=3872,ko=733 3:n=1536,value=11213,clear=1270,ko=266 4:n=4608,value=11976,clear=4014,ko=593
+Alternative: move2
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 40904
+battle trainer wins=1 map=1000 | SQUIRTLE L9 HP 26/32 TRUANT effective [hp,atk,def,spe,spa,spd]=[32, 11, 18, 10, 16, 16] status=00
+vs VIGOROTH L9 bar 48/48 public types=[0, 0] BST=440
+Exposure: since previous prompt HP 32 -> 26, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 9 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=9378 transitions=44603 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=11105,clear=1884,ko=361 2:n=4320,value=11113,clear=3603,ko=709 3:n=864,value=10575,clear=693,ko=170 4:n=4320,value=11453,clear=3699,ko=615 5:n=864,value=10293,clear=681,ko=182
+Alternative: move2
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 41305
+battle trainer wins=1 map=1000 | SQUIRTLE L9 HP 20/32 TRUANT effective [hp,atk,def,spe,spa,spd]=[32, 11, 18, 10, 16, 16] status=00
+vs VIGOROTH L9 bar 10/48 public types=[0, 0] BST=440
+Exposure: since previous prompt HP 26 -> 20, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 8 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=321 transitions=17440 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4320,value=13701,clear=4165,ko=155 2:n=2256,value=13541,clear=2240,ko=16 3:n=864,value=12773,clear=795,ko=69 4:n=4320,value=14289,clear=4274,ko=46 5:n=864,value=13273,clear=814,ko=50
+Alternative: move1
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 41554
+battle trainer wins=1 map=1000 | SQUIRTLE L9 HP 20/32 TRUANT effective [hp,atk,def,spe,spa,spd]=[32, 11, 18, 10, 16, 16] status=00
+vs VIGOROTH L9 bar 33/48 public types=[0, 0] BST=440
+Exposure: since previous prompt HP 20 -> 20, opposing bar 10 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 8 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=2990 transitions=35798 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=12333,clear=2083,ko=173 2:n=864,value=11799,clear=768,ko=96 3:n=864,value=12159,clear=791,ko=73 4:n=4320,value=13111,clear=4075,ko=245 5:n=4320,value=12553,clear=3991,ko=329
+Alternative: item2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 42118
+level-up: HEADBUTT power=70 acc=100 type=0 prio=0 contact
+1: BLIZZARD power=120 acc=70 type=15 prio=0
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0
+3: CONFUSION power=50 acc=100 type=14 prio=0
+4: CRABHAMMER power=90 acc=85 type=11 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	12	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#13 frame 42643
+battle trainer wins=1 map=1000 | SQUIRTLE L10 HP 23/35 TRUANT effective [hp,atk,def,spe,spa,spd]=[35, 12, 20, 11, 17, 17] status=00
+vs SANDSLASH L9 bar 48/48 public types=[4, 4] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 7 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=705 transitions=21771 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=864,value=11565,clear=741,ko=123 2:n=2256,value=12355,clear=2078,ko=178 3:n=864,value=11201,clear=733,ko=131 4:n=4320,value=12805,clear=3916,ko=404 5:n=4320,value=12432,clear=3829,ko=491
+Alternative: item2
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 42989
+battle trainer wins=1 map=1000 | SQUIRTLE L10 HP 23/35 TRUANT effective [hp,atk,def,spe,spa,spd]=[35, 12, 20, 2, 17, 17] status=40
+vs SANDSLASH L9 bar 48/48 public types=[4, 4] BST=450
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 7 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1722 transitions=24247 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=864,value=11180,clear=721,ko=143 2:n=4320,value=11934,clear=3849,ko=471 3:n=864,value=10803,clear=710,ko=154 4:n=4320,value=12145,clear=3780,ko=540 5:n=2256,value=11850,clear=1965,ko=291
+Alternative: move2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 43330
+battle trainer wins=1 map=1000 | SQUIRTLE L10 HP 3/35 TRUANT effective [hp,atk,def,spe,spa,spd]=[35, 12, 20, 2, 17, 17] status=40
+vs SANDSLASH L9 bar 48/48 public types=[4, 4] BST=450
+Exposure: since previous prompt HP 23 -> 3, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 7 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=933 transitions=20441 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=864,value=637,clear=100,ko=764 2:n=2256,value=841,clear=306,ko=1950 3:n=864,value=582,clear=96,ko=768 4:n=4320,value=824,clear=550,ko=3770 5:n=4320,value=9095,clear=3073,ko=1247
+Alternative: move4
+commit	15	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 44100
+battle trainer wins=1 map=1000 | SQUIRTLE L10 HP 25/35 TRUANT effective [hp,atk,def,spe,spa,spd]=[35, 12, 20, 2, 17, 17] status=40
+vs SANDSLASH L9 bar 44/48 public types=[4, 4] BST=450
+Exposure: since previous prompt HP 3 -> 25, opposing bar 48 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 7 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=623 transitions=19786 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=5252,clear=665,ko=871 2:n=4608,value=9659,clear=3489,ko=1119 3:n=1536,value=3643,clear=501,ko=1035 4:n=4608,value=9045,clear=3125,ko=1483
+Alternative: move4
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 44510
+battle trainer wins=1 map=1000 | SQUIRTLE L10 HP 15/35 TRUANT effective [hp,atk,def,spe,spa,spd]=[35, 12, 20, 2, 17, 17] status=40
+vs SANDSLASH L9 bar 40/48 public types=[4, 4] BST=450
+Exposure: since previous prompt HP 25 -> 15, opposing bar 44 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 7 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=235 transitions=16238 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=1897,clear=307,ko=1229 2:n=4608,value=4775,clear=1933,ko=2675 3:n=1536,value=463,clear=161,ko=1375 4:n=4608,value=4572,clear=1757,ko=2851
+Alternative: move4
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 44913
+battle trainer wins=1 map=1000 | SQUIRTLE L10 HP 5/35 TRUANT effective [hp,atk,def,spe,spa,spd]=[35, 12, 20, 2, 17, 17] status=40
+vs SANDSLASH L9 bar 37/48 public types=[4, 4] BST=450
+Exposure: since previous prompt HP 15 -> 5, opposing bar 40 -> 37. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 7 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6 transitions=12296 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=-990,clear=1,ko=1535 2:n=4608,value=-965,clear=12,ko=4596 3:n=1536,value=-1000,clear=0,ko=1536 4:n=4608,value=-966,clear=11,ko=4597
+Alternative: move4
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=45024 wins=1 status=t47,45: lead fainted

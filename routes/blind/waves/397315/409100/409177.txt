@@ -1,0 +1,384 @@
+#1 frame 9807
+Bedroom PC withdrawn; bag IDs [17]
+battle lab wins=0 map=4003 | HITMONLEE L5 HP 27/27 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[27, 11, 6, 10, 15, 17] status=00
+vs BEEDRILL L8 bar 48/48 public types=[6, 3] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: SNATCH power=0 acc=100 type=17 prio=4 PP 10 status ability-adjusted acc=100 unavailable
+2: SUPER FANG power=1 acc=90 type=0 prio=0 contact PP 10 physical ability-adjusted acc=90
+3: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+4: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=591 transitions=12769 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=6083,clear=1627,ko=1445 4:n=3072,value=6335,clear=1684,ko=1388
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10237
+battle lab wins=0 map=4003 | HITMONLEE L5 HP 14/27 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[27, 11, 6, 10, 15, 17] status=00
+vs BEEDRILL L8 bar 10/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 27 -> 14, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: SNATCH power=0 acc=100 type=17 prio=4 PP 10 status ability-adjusted acc=100 unavailable
+2: SUPER FANG power=1 acc=90 type=0 prio=0 contact PP 10 physical ability-adjusted acc=90
+3: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+4: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=19 transitions=8922 predictor=pressure reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=766,clear=405,ko=2667 4:n=3072,value=11092,clear=2762,ko=310
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10877
+level-up: SPIT UP power=100 acc=100 type=0 prio=0
+1: SNATCH power=0 acc=100 type=17 prio=4
+2: SUPER FANG power=1 acc=90 type=0 prio=0 contact
+3: SPIDER WEB power=0 acc=100 type=6 prio=0
+4: FLAMETHROWER power=95 acc=100 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36445
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HITMONLEE L8 OBLIVIOUS [38, 14, 7, 14, 21, 24] ["SNATCH", "SUPER FANG", "SPIDER WEB", "FLAMETHROWER"] strength=6174
+Checkpoint: crossing-v1 estimated scout minus keep value +0.033753; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 38/38 status 00 bag [17, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37248
+Forest: GOREBYSS L6; commit on capture, without checking its stats | map 1000 level 8 HP 38/38 status 00 bag [17, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 485, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38034
+Forest: EEVEE L6; commit on capture, without checking its stats | map 1000 level 8 HP 38/38 status 00 bag [17, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 325, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38247
+wild EEVEE L6: flee or spend medicine; HP 24/38 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 38419
+wild EEVEE L6: flee or spend medicine; HP 24/38 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 38629
+wild EEVEE L6: flee or spend medicine; HP 10/38 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	9	item1	Treat urgent damage or status in battle before attempting another escape.
+#10 frame 40220
+Forest: EEVEE L8; commit on capture, without checking its stats | map 1000 level 8 HP 30/38 status 00 bag [17]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 8, public BST 325, encounter 3. Compare potential to capture exposure without seeing stats.
+#11 frame 41015
+Forest: GOREBYSS L8; commit on capture, without checking its stats | map 1000 level 8 HP 30/38 status 00 bag [17]
+legal: catch pass keep
+Alternative: pass
+commit	11	catch	Forest candidate: level 8, public BST 485, encounter 4. Compare potential to capture exposure without seeing stats.
+#12 frame 41015
+wild capture: 4 throws in budget, HP 30/38; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 42006
+wild capture: 3 throws in budget, HP 30/38; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 54200
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | GOREBYSS L8 HP 55/55 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[55, 11, 20, 9, 11, 20] status=00
+vs METAPOD L9 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=5 slower=36. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=825 transitions=35972 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=14876,clear=2062,ko=2 3:n=5136,value=15014,clear=5136,ko=0 4:n=5136,value=14936,clear=5133,ko=3
+Alternative: move4
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54701
+battle trainer wins=1 map=1000 | GOREBYSS L8 HP 52/55 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[55, 11, 20, 9, 11, 13] status=00
+vs METAPOD L9 bar 18/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 55 -> 52, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=5 slower=36. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -1] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=56 transitions=18655 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=14788,clear=2049,ko=15 3:n=5136,value=15068,clear=5136,ko=0 4:n=5136,value=14857,clear=5109,ko=27
+Alternative: move4
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55782
+battle trainer wins=1 map=1000 | GOREBYSS L9 HP 53/60 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[60, 12, 22, 9, 11, 11] status=00
+vs WHISMUR L9 bar 48/48 public types=[0, 0] BST=240
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7563 transitions=62255 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=12518,clear=1819,ko=228 3:n=5136,value=12992,clear=4680,ko=438 4:n=5136,value=13037,clear=4687,ko=437
+Alternative: move3
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 56112
+battle trainer wins=1 map=1000 | GOREBYSS L9 HP 44/60 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[60, 12, 22, 9, 11, 11] status=00
+vs WHISMUR L9 bar 32/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 53 -> 44, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2553 transitions=46007 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=13595,clear=1989,ko=75 3:n=5136,value=14016,clear=5067,ko=69 4:n=5136,value=13770,clear=5002,ko=134
+Alternative: move4
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 56393
+battle trainer wins=1 map=1000 | GOREBYSS L9 HP 44/60 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[60, 12, 22, 9, 11, 11] status=00
+vs WHISMUR L9 bar 48/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 44 -> 44, opposing bar 32 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 17 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=8365 transitions=62710 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=13204,clear=1942,ko=99 3:n=5136,value=13566,clear=4955,ko=166 4:n=5136,value=13337,clear=4899,ko=211
+Alternative: move4
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 56635
+battle trainer wins=1 map=1000 | GOREBYSS L9 HP 35/60 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[60, 12, 22, 9, 11, 11] status=00
+vs WHISMUR L9 bar 41/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 44 -> 35, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 16 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=8614 transitions=75841 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=12558,clear=4759,ko=375 3:n=5136,value=12433,clear=4726,ko=410 4:n=2064,value=12356,clear=1884,ko=179
+Alternative: move3
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 56882
+battle trainer wins=1 map=1000 | GOREBYSS L9 HP 26/60 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[60, 12, 22, 9, 11, 11] status=00
+vs WHISMUR L9 bar 36/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 35 -> 26, opposing bar 41 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 16 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7937 transitions=68435 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=11213,clear=1760,ko=303 3:n=5136,value=11379,clear=4429,ko=706 4:n=5136,value=11432,clear=4442,ko=690
+Alternative: move3
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 57113
+battle trainer wins=1 map=1000 | GOREBYSS L9 HP 26/60 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[60, 12, 22, 9, 11, 11] status=00
+vs WHISMUR L9 bar 17/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 26 -> 26, opposing bar 36 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 16 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 3 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=927 transitions=35924 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=12818,clear=1955,ko=109 3:n=5136,value=12930,clear=4897,ko=239 4:n=5136,value=13241,clear=4976,ko=160
+Alternative: move3
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 58017
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 32/66 status 00 bag [17]
+legal: press center
+Alternative: press
+commit	22	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#23 frame 66014
+battle trainer wins=2 map=1000 | GOREBYSS L10 HP 66/66 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[66, 13, 24, 10, 12, 24] status=00
+vs HOUNDOUR L11 bar 48/48 public types=[17, 10] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=18207 transitions=79283 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=12673,clear=1768,ko=128 3:n=5136,value=13164,clear=4603,ko=258 4:n=5136,value=13173,clear=4571,ko=240
+Alternative: move3
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 66425
+battle trainer wins=2 map=1000 | GOREBYSS L10 HP 55/66 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[66, 13, 24, 10, 12, 24] status=00
+vs HOUNDOUR L11 bar 29/48 public types=[17, 10] BST=330
+Exposure: since previous prompt HP 66 -> 55, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=5765 transitions=53418 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=12824,clear=1904,ko=151 3:n=5136,value=13245,clear=4867,ko=256 4:n=5136,value=13298,clear=4860,ko=258
+Alternative: move3
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 66831
+battle trainer wins=2 map=1000 | GOREBYSS L10 HP 45/66 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[66, 13, 24, 10, 12, 24] status=00
+vs HOUNDOUR L11 bar 10/48 public types=[17, 10] BST=330
+Exposure: since previous prompt HP 55 -> 45, opposing bar 29 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 3 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=295 transitions=25557 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=13961,clear=5103,ko=33 3:n=5136,value=13952,clear=5080,ko=56 4:n=2064,value=13720,clear=2013,ko=51
+Alternative: move3
+commit	25	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 67180
+battle trainer wins=2 map=1000 | GOREBYSS L10 HP 45/66 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[66, 13, 24, 10, 12, 24] status=00
+vs LATIAS L11 bar 45/48 public types=[16, 14] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 3 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=33509 transitions=84019 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=3815,clear=393,ko=879 3:n=5136,value=4261,clear=1183,ko=2124 4:n=5136,value=3869,clear=895,ko=1981
+Alternative: move4
+commit	26	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 67490
+battle trainer wins=2 map=1000 | GOREBYSS L10 HP 37/66 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[66, 13, 24, 10, 12, 24] status=00
+vs LATIAS L11 bar 40/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 45 -> 37, opposing bar 45 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 3 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=31383 transitions=83086 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=3628,clear=450,ko=1115 3:n=5136,value=4336,clear=1545,ko=2725 4:n=5136,value=3791,clear=991,ko=2432
+Alternative: move4
+commit	27	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 67740
+battle trainer wins=2 map=1000 | GOREBYSS L10 HP 37/66 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[66, 13, 24, 10, 12, 24] status=00
+vs LATIAS L11 bar 36/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 37 -> 37, opposing bar 40 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 3 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=36741 transitions=92078 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=4542,clear=1072,ko=1916 3:n=5136,value=4455,clear=1026,ko=1943 4:n=2064,value=3835,clear=207,ko=698
+Alternative: move3
+commit	28	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 67991
+battle trainer wins=2 map=1000 | GOREBYSS L10 HP 37/66 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[66, 13, 24, 10, 12, 24] status=00
+vs LATIAS L11 bar 33/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 37 -> 37, opposing bar 36 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 3 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=35934 transitions=93598 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=4108,clear=315,ko=788 3:n=5136,value=4899,clear=1283,ko=1950 4:n=5136,value=4265,clear=728,ko=1716
+Alternative: move4
+commit	29	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 68303
+battle trainer wins=2 map=1000 | GOREBYSS L10 HP 28/66 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[66, 13, 24, 10, 12, 24] status=00
+vs LATIAS L11 bar 29/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 37 -> 28, opposing bar 33 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 17 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 3 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=25838 transitions=80615 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=3208,clear=423,ko=1210 3:n=5136,value=3572,clear=1337,ko=3066 4:n=5136,value=3873,clear=1340,ko=2820
+Alternative: move3
+commit	30	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 68828
+battle trainer wins=2 map=1000 | GOREBYSS L10 HP 19/66 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[66, 13, 24, 10, 12, 24] status=00
+vs LATIAS L11 bar 26/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 28 -> 19, opposing bar 29 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 17 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 2 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=11698 transitions=70702 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=2802,clear=1199,ko=3488 3:n=5136,value=3037,clear=1323,ko=3449 4:n=2064,value=1804,clear=259,ko=1456
+Alternative: move2
+commit	31	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 69207
+battle trainer wins=2 map=1000 | GOREBYSS L10 HP 10/66 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[66, 13, 24, 10, 12, 24] status=00
+vs LATIAS L11 bar 16/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 19 -> 10, opposing bar 26 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 16 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 2 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=835 transitions=36672 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=2874,clear=1427,ko=3709 3:n=5136,value=2997,clear=1472,ko=3664 4:n=2064,value=2497,clear=519,ko=1545
+Alternative: move2
+commit	32	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 69514
+battle trainer wins=2 map=1000 | GOREBYSS L10 HP 1/66 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[66, 13, 24, 10, 12, 24] status=00
+vs LATIAS L11 bar 12/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 10 -> 1, opposing bar 16 -> 12. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: AERIAL ACE power=60 acc=0 type=2 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 2 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=144 transitions=17134 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=-946,clear=20,ko=5116 3:n=5136,value=-914,clear=32,ko=5104 4:n=2064,value=-966,clear=5,ko=2059
+Alternative: move2
+commit	33	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=69618 wins=2 status=done: lead fainted

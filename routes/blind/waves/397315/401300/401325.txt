@@ -1,0 +1,110 @@
+#1 frame 9829
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | BEAUTIFLY L5 HP 20/20 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[20, 15, 10, 9, 8, 17] status=00
+vs SPINARAK L8 bar 48/48 public types=[6, 3] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=5 slower=36. Not observed enemy speed.
+1: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+2: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+3: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3348 transitions=17650 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=4279,clear=913,ko=1391 2:n=2304,value=5806,clear=1174,ko=1130 3:n=768,value=2965,clear=229,ko=539 4:n=768,value=2718,clear=215,ko=553
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 27149
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SQUIRTLE L8: flee or spend medicine; HP 16/22 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	2	flee	Avoid exposure and preserve medicine on a wild encounter.
+#3 frame 27437
+wild SQUIRTLE L8: flee or spend medicine; HP 3/22 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	3	item1	Treat urgent damage or status in battle before attempting another escape.
+#4 frame 37759
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BEAUTIFLY L6 WATER VEIL [22, 17, 11, 9, 8, 19] ["SIGNAL BEAM", "FIRE BLAST", "WATER GUN", "SKULL BASH"] strength=8910
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 22/22 status 00 bag [15]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38728
+Forest: HOUNDOOM L8; commit on capture, without checking its stats | map 1000 level 6 HP 22/22 status 00 bag [15]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38728
+wild capture: 4 throws in budget, HP 22/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 39503
+wild capture: 3 throws in budget, HP 22/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 40476
+wild capture: 2 throws in budget, HP 9/22; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	8	flee	Break off a catch when another observed hit would knock out the lead.
+#9 frame 40627
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 9/22 status 00 bag [15]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 49217
+battle trainer wins=1 map=1000 | BEAUTIFLY L6 HP 22/22 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[22, 17, 11, 9, 8, 19] status=00
+vs NOCTOWL L9 bar 48/48 public types=[0, 2] BST=442
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+2: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+3: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=20013 transitions=54839 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=2019,clear=716,ko=3399 2:n=1536,value=1819,clear=214,ko=1148 3:n=1536,value=1576,clear=179,ko=1153 4:n=4608,value=1977,clear=712,ko=3424
+Alternative: move4
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 49531
+battle trainer wins=1 map=1000 | BEAUTIFLY L6 HP 15/22 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[22, 17, 11, 9, 8, 19] status=00
+vs NOCTOWL L9 bar 42/48 public types=[0, 2] BST=442
+Exposure: since previous prompt HP 22 -> 15, opposing bar 48 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+2: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+3: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=12276 transitions=47850 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=963,clear=575,ko=3963 2:n=4608,value=975,clear=574,ko=3952 3:n=1536,value=811,clear=166,ko=1324 4:n=1536,value=996,clear=190,ko=1309
+Alternative: move1
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 49916
+battle trainer wins=1 map=1000 | BEAUTIFLY L6 HP 15/22 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[22, 17, 11, 9, 8, 19] status=00
+vs NIDOKING L9 bar 42/48 public types=[3, 4] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+2: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+3: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=12301 transitions=43652 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=1132,clear=190,ko=1272 2:n=4608,value=1191,clear=587,ko=3802 3:n=4608,value=1260,clear=617,ko=3796 4:n=1536,value=975,clear=171,ko=1284
+Alternative: move2
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=50057 wins=1 status=t47,45: lead fainted

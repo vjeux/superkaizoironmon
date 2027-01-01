@@ -1,0 +1,44 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [207]
+battle lab wins=0 map=4003 | MAGNETON L5 HP 25/25 IMMUNITY effective [hp,atk,def,spe,spa,spd]=[25, 7, 8, 13, 23, 10] status=00
+vs POOCHYENA L8 bar 48/48 public types=[17, 17] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=4 slower=7. Not observed enemy speed.
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1292 transitions=14851 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=7852,clear=509,ko=259 2:n=2304,value=8858,clear=1702,ko=602 3:n=768,value=7974,clear=516,ko=252 4:n=2304,value=10944,clear=2054,ko=250
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10393
+level-up: RAPID SPIN power=20 acc=100 type=0 prio=0 contact
+1: POISON FANG power=50 acc=100 type=3 prio=0 contact
+2: KINESIS power=0 acc=80 type=14 prio=0
+3: HYPER VOICE power=90 acc=100 type=0 prio=0
+4: SPARK power=65 acc=100 type=13 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 35626
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MAGNETON L6 IMMUNITY [29, 8, 8, 15, 27, 11] ["POISON FANG", "KINESIS", "HYPER VOICE", "SPARK"] strength=13920
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 29/29 status 00 bag [207, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36575
+Forest: LUDICOLO L6; commit on capture, without checking its stats | map 1000 level 6 HP 29/29 status 00 bag [207, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 480, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 36883
+wild LUDICOLO L6: flee or spend medicine; HP 1/29 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	5	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=37685 wins=1 status=lead fainted in field or wild encounter

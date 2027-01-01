@@ -1,0 +1,240 @@
+#1 frame 10023
+Bedroom PC withdrawn; bag IDs [179]
+battle lab wins=0 map=4003 | AMPHAROS L5 HP 28/28 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[28, 17, 11, 11, 10, 14] status=00
+vs WEEDLE L8 bar 48/48 public types=[6, 3] BST=195
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=10 slower=12. Not observed enemy speed.
+1: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+2: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1309 transitions=14686 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=10647,clear=668,ko=100 2:n=2304,value=11263,clear=2111,ko=193 3:n=2304,value=11013,clear=2069,ko=235 4:n=768,value=10064,clear=636,ko=132
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10360
+battle lab wins=0 map=4003 | AMPHAROS L5 HP 28/28 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[28, 17, 11, 11, 10, 14] status=00
+vs WEEDLE L8 bar 26/48 public types=[6, 3] BST=195
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=10 slower=12. Not observed enemy speed.
+1: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+2: SECRET POWER power=70 acc=100 type=0 prio=0 PP 19 physical ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=266 transitions=10343 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=12292,clear=2278,ko=26 2:n=2304,value=11627,clear=2171,ko=133 3:n=768,value=11508,clear=717,ko=51 4:n=768,value=11259,clear=703,ko=65
+Alternative: move2
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36149
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: AMPHAROS L6 ROUGH SKIN [32, 19, 12, 12, 12, 16] ["BLAST BURN", "SECRET POWER", "METAL CLAW", "POISON FANG"] strength=9792
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 32/32 status 00 bag [179, 14, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37018
+Forest: SHELLDER L5; commit on capture, without checking its stats | map 1000 level 6 HP 32/32 status 00 bag [179, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 5, public BST 305, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37803
+Forest: SHELLDER L6; commit on capture, without checking its stats | map 1000 level 6 HP 32/32 status 00 bag [179, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 305, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38579
+Forest: ARMALDO L6; commit on capture, without checking its stats | map 1000 level 6 HP 32/32 status 00 bag [179, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 495, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 38849
+wild ARMALDO L6: flee or spend medicine; HP 26/32 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 39649
+Forest: ARMALDO L8; commit on capture, without checking its stats | map 1000 level 6 HP 26/32 status 00 bag [179, 14, 13]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 495, encounter 4. Compare potential to capture exposure without seeing stats.
+#9 frame 39649
+wild capture: 4 throws in budget, HP 26/32; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+legal: ball flee item2
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40544
+wild capture: 3 throws in budget, HP 26/32; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+legal: ball flee item2
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 41247
+wild capture: 2 throws in budget, HP 20/32; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 6 HP loss repeats: failed throw or failed escape -> 14 HP; heal 20 then take a hit -> 26 HP; heal then two hits -> 20 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 53314
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 31/31 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[31, 23, 14, 26, 10, 21] status=00
+vs JIGGLYPUFF L9 bar 48/48 public types=[0, 0] BST=270
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+4: SKILL SWAP power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=1421 transitions=31247 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=14398,clear=6056,ko=88 3:n=6144,value=14675,clear=6107,ko=37
+Alternative: move2
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53728
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 31/31 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[31, 23, 14, 26, 10, 21] status=00
+vs JIGGLYPUFF L9 bar 21/48 public types=[0, 0] BST=270
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+4: SKILL SWAP power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: announced Doom Desire due in 2 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=206 transitions=19817 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=9727,clear=4381,ko=1763 3:n=6144,value=14249,clear=5883,ko=261
+Alternative: move2
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 53986
+battle trainer wins=1 map=1000 | ARMALDO L8 HP 31/31 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[31, 23, 14, 26, 10, 21] status=00
+vs JIGGLYPUFF L9 bar 21/48 public types=[0, 0] BST=270
+Exposure: since previous prompt HP 31 -> 31, opposing bar 21 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 3 physical ability-adjusted acc=95
+4: SKILL SWAP power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: announced Doom Desire due in 1 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=173 transitions=17927 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=9744,clear=4387,ko=1757 3:n=6144,value=13604,clear=5876,ko=268
+Alternative: move2
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54942
+battle trainer wins=1 map=1000 | ARMALDO L9 HP 25/34 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[34, 26, 15, 28, 11, 23] status=00
+vs EXPLOUD L9 bar 48/48 public types=[0, 0] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 2 physical ability-adjusted acc=95
+4: SKILL SWAP power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=8193 transitions=47125 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=10991,clear=4811,ko=1092 3:n=6144,value=11016,clear=4827,ko=1080
+Alternative: move2
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55381
+battle trainer wins=1 map=1000 | ARMALDO L9 HP 11/34 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[34, 13, 15, 28, 11, 23] status=10
+vs EXPLOUD L9 bar 13/48 public types=[0, 0] BST=480
+Exposure: since previous prompt HP 25 -> 11, opposing bar 48 -> 13. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 1 physical ability-adjusted acc=95
+4: SKILL SWAP power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 item2
+Tree: nodes=292 transitions=22066 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=2064,value=6040,clear=1027,ko=1037 3:n=5136,value=12743,clear=4906,ko=230 5:n=5136,value=12515,clear=4819,ko=317
+Alternative: item2
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 56589
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 16/39 status 10 bag [179, 14, 13, 66, 192]
+legal: press center
+Alternative: press
+commit	17	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#18 frame 64596
+battle trainer wins=2 map=1000 | ARMALDO L11 HP 39/39 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[39, 30, 17, 34, 12, 28] status=00
+vs MARSHTOMP L11 bar 48/48 public types=[11, 4] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+4: SKILL SWAP power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3
+Tree: nodes=2838 transitions=35619 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13233,clear=5633,ko=510 3:n=6144,value=13787,clear=5803,ko=340
+Alternative: move2
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 65021
+battle trainer wins=2 map=1000 | ARMALDO L11 HP 29/39 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[39, 30, 17, 22, 12, 28] status=00
+vs MARSHTOMP L11 bar 27/48 public types=[11, 4] BST=405
+Exposure: since previous prompt HP 39 -> 29, opposing bar 48 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+4: SKILL SWAP power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=369 transitions=26837 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13070,clear=5712,ko=432 3:n=6144,value=13165,clear=5753,ko=391
+Alternative: move2
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 65445
+battle trainer wins=2 map=1000 | ARMALDO L11 HP 19/39 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[39, 30, 17, 17, 12, 28] status=00
+vs MARSHTOMP L11 bar 4/48 public types=[11, 4] BST=405
+Exposure: since previous prompt HP 29 -> 19, opposing bar 27 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 3 physical ability-adjusted acc=95
+4: SKILL SWAP power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=11 transitions=12588 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=12240,clear=5461,ko=683 3:n=6144,value=12299,clear=5536,ko=608
+Alternative: move2
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 66391
+battle trainer wins=2 map=1000 | ARMALDO L12 HP 6/42 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[42, 33, 18, 18, 13, 30] status=00
+vs AERODACTYL L11 bar 48/48 public types=[5, 2] BST=515
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 2 physical ability-adjusted acc=95
+4: SKILL SWAP power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item2
+Tree: nodes=16187 transitions=49897 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=5136,value=654,clear=209,ko=3786 3:n=2064,value=516,clear=84,ko=1579 5:n=5136,value=1750,clear=516,ko=3194
+Alternative: move2
+commit	21	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 67084
+battle trainer wins=2 map=1000 | ARMALDO L12 HP 11/42 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[42, 33, 18, 18, 13, 30] status=00
+vs AERODACTYL L11 bar 48/48 public types=[5, 2] BST=515
+Exposure: since previous prompt HP 6 -> 11, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 2 physical ability-adjusted acc=95
+4: SKILL SWAP power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=49 transitions=12612 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-995,clear=2,ko=6142 3:n=6144,value=-997,clear=1,ko=6143
+Alternative: move3
+commit	22	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=67533 wins=2 status=done: lead fainted

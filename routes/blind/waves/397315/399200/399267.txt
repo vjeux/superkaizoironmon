@@ -1,0 +1,189 @@
+#1 frame 10110
+Bedroom PC withdrawn; bag IDs [45]
+battle lab wins=0 map=4003 | ANORITH L5 HP 21/21 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[21, 9, 13, 6, 15, 13] status=00
+vs MOLTRES L8 bar 48/48 public types=[10, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5879 transitions=18724 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=-415,clear=103,ko=2457 3:n=2592,value=-549,clear=73,ko=2478 4:n=1056,value=-669,clear=23,ko=1023
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10455
+battle lab wins=0 map=4003 | ANORITH L5 HP 13/21 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[21, 9, 13, 6, 15, 13] status=00
+vs MOLTRES L8 bar 25/48 public types=[10, 2] BST=580
+Exposure: since previous prompt HP 21 -> 13, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+2: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=402 transitions=12289 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=2588,clear=693,ko=1899 3:n=2592,value=607,clear=311,ko=2281 4:n=1056,value=51,clear=83,ko=973
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11323
+level-up: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+1: BLIZZARD power=120 acc=70 type=15 prio=0
+2: MEAN LOOK power=0 acc=100 type=0 prio=0
+3: HIDDEN POWER power=1 acc=100 type=0 prio=0
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 30330
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild PINSIR L3: flee or spend medicine; HP 8/31 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	4	item2	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 42265
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ANORITH L9 SOUNDPROOF [31, 12, 19, 7, 24, 20] ["BLIZZARD", "OVERHEAT", "HIDDEN POWER", "FLAME WHEEL"] strength=13300
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 31/31 status 00 bag [45, 215]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 43152
+Forest: HOUNDOOM L6; commit on capture, without checking its stats | map 1000 level 9 HP 31/31 status 00 bag [45, 215]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 43912
+Forest: CHARMELEON L8; commit on capture, without checking its stats | map 1000 level 9 HP 31/31 status 00 bag [45, 215]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 405, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 44972
+Forest: GROWLITHE L8; commit on capture, without checking its stats | map 1000 level 9 HP 31/31 status 00 bag [45, 215]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 8, public BST 350, encounter 3. Compare potential to capture exposure without seeing stats.
+#9 frame 45671
+wild capture: 11 throws in budget, HP 23/31; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	9	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#10 frame 46513
+wild capture: 10 throws in budget, HP 16/31; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	10	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#11 frame 48334
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+Forest: GROWLITHE L8; commit on capture, without checking its stats | map 1000 level 9 HP 16/31 status 00 bag [45, 215]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 8, public BST 350, encounter 4. Compare potential to capture exposure without seeing stats.
+#12 frame 50001
+Forest: CHARMELEON L6; commit on capture, without checking its stats | map 1000 level 9 HP 16/31 status 00 bag [45, 215]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 6, public BST 405, encounter 5. Compare potential to capture exposure without seeing stats.
+#13 frame 50698
+Forest: GROWLITHE L5; commit on capture, without checking its stats | map 1000 level 9 HP 16/31 status 00 bag [45, 215]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 5, public BST 350, encounter 6. Compare potential to capture exposure without seeing stats.
+#14 frame 51777
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 9 HP 11/31 status 00 bag [45, 215]
+legal: press center
+Alternative: press
+commit	14	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#15 frame 60486
+battle trainer wins=1 map=1000 | ANORITH L9 HP 31/31 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[31, 12, 19, 7, 24, 20] status=00
+vs LUVDISC L9 bar 48/48 public types=[11, 11] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+3: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=26533 transitions=65160 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=9394,clear=3046,ko=1075 2:n=1536,value=6836,clear=717,ko=475 3:n=4608,value=9524,clear=3087,ko=1054 4:n=1536,value=8793,clear=949,ko=388
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 61077
+battle trainer wins=1 map=1000 | ANORITH L9 HP 27/31 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[31, 12, 19, 7, 24, 20] status=00
+vs LUVDISC L9 bar 42/48 public types=[11, 11] BST=330
+Exposure: since previous prompt HP 31 -> 27, opposing bar 48 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+3: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 14 unknown type and power ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=20675 transitions=61118 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=9566,clear=3213,ko=1100 2:n=1536,value=7705,clear=871,ko=466 3:n=1536,value=9058,clear=1019,ko=403 4:n=4608,value=9423,clear=3158,ko=1142
+Alternative: move4
+commit	16	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 61407
+battle trainer wins=1 map=1000 | ANORITH L9 HP 27/31 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[31, 12, 19, 7, 24, 20] status=00
+vs LUVDISC L9 bar 23/48 public types=[11, 11] BST=330
+Exposure: since previous prompt HP 27 -> 27, opposing bar 42 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+2: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+3: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 14 unknown type and power ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2712 transitions=32328 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13040,clear=4211,ko=383 2:n=1536,value=12084,clear=1343,ko=185 3:n=1536,value=12421,clear=1357,ko=179 4:n=4608,value=12827,clear=4168,ko=432
+Alternative: move4
+commit	17	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 62172
+battle trainer wins=1 map=1000 | ANORITH L9 HP 24/31 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[31, 12, 19, 7, 24, 20] status=00
+vs LUVDISC L9 bar 4/48 public types=[11, 11] BST=330
+Exposure: since previous prompt HP 27 -> 24, opposing bar 23 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 3 special ability-adjusted acc=70
+2: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+3: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 14 unknown type and power ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=65 transitions=13249 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13652,clear=1471,ko=65 2:n=1536,value=13646,clear=1507,ko=29 3:n=4608,value=14401,clear=4584,ko=24 4:n=4608,value=14218,clear=4540,ko=68
+Alternative: move4
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 63071
+battle trainer wins=1 map=1000 | ANORITH L10 HP 14/33 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[33, 13, 21, 8, 26, 21] status=00
+vs SHUPPET L9 bar 48/48 public types=[7, 7] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 3 special ability-adjusted acc=70
+2: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+3: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 13 unknown type and power ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1207 transitions=24088 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11226,clear=3912,ko=696 2:n=4608,value=11364,clear=4047,ko=561 3:n=1536,value=10342,clear=1230,ko=306 4:n=1536,value=10638,clear=1257,ko=279
+Alternative: move1
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 63625
+battle trainer wins=1 map=1000 | ANORITH L10 HP 3/33 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[33, 13, 21, 8, 13, 21] status=00
+vs SHUPPET L9 bar 10/48 public types=[7, 7] BST=295
+Exposure: since previous prompt HP 14 -> 3, opposing bar 48 -> 10. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 3 special ability-adjusted acc=70
+2: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+3: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 13 unknown type and power ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7 transitions=12462 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-72,clear=302,ko=4306 2:n=4608,value=100,clear=371,ko=4237 3:n=1536,value=-502,clear=54,ko=1482 4:n=1536,value=-557,clear=48,ko=1488
+Alternative: move1
+commit	20	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=63731 wins=1 status=t47,45: lead fainted

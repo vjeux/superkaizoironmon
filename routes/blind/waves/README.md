@@ -303,6 +303,14 @@ The first **export**, not gameplay, hit a time limit. The [collector](../../../t
 
 The [six post-trial waves](385027/STRATEGY.md) now cover 73,728 observed starts: 2,609 first-two clears, 1,432 Pewter arrivals, 200 Boulder Badges and 28 Route 25 menus. The preceding window is incomplete. Even here 4,570 confirmed faints came after the lab but before the first trainer menu. A better battle selector alone cannot reach those games.
 
+## Wave 397,315: Muk and Magneton
+
+[Games 397,315–409,602](397315/README.md) added 12,288 originals and 108,215 reviewed choices, with 168 flags, 139 holds and four no-starter records. 435 beat Rick and Doug, 244 reached a Pewter Gym battle menu, 33 defeated Brock, five reached Route 25, and two beat Surge. The [opening profile](397315/STRATEGY.md) still shows more than 4,500 losses between the lab victory and the first Forest battle menu in the recent six waves.
+
+* [Muk 404,294](397315/404200/404294.txt) was burned, out of Bonemerang and at 11/142 HP in Rock Tunnel. Wobbuffet used Swagger, raising Muk's Attack and causing confusion. Muk picked Poison Tail but hurt itself. [Stock audit](397315/404200/404294.badges.tsv): 56 victories, 380,084 masks, LE16 SHA-256 `9014536e0cfaeca2913b90523de29e1e9c179c11801cd10b368ce4fd4495cd9a`.
+* [Magneton 399,192](397315/399100/399192.txt) had 34/132 HP and no Eruption left on Route 9. ThunderPunch hit Solrock, which survived and used Revenge. The search had scored 4,628 duel clears in 5,136 samples. A high average score did not rule out a lethal counterattack. [Stock audit](397315/399100/399192.badges.tsv): 50 victories, 363,722 masks, LE16 SHA-256 `9d14aa69bc1b9058de5237641324ab5f3a3d3a74f6a0cd1a47fce4e58a3c2c7a`.
+* [Milotic 397,910](397315/397900/397910.txt) is a classification issue, not a live continuation. The journal ends at battle outcome 2 after selecting an Antidote. The displayed loss sequence showed Moltres using Frenzy Plant and Milotic fainting, followed by a whiteout. The frozen review kept the unfamiliar end marker as a hold. Leave the index unchanged and never retry it.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

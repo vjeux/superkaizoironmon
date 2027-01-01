@@ -1,0 +1,859 @@
+#1 frame 9827
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | URSARING L5 HP 31/31 PRESSURE effective [hp,atk,def,spe,spa,spd]=[31, 19, 15, 8, 9, 10] status=00
+vs TORKOAL L8 bar 48/48 public types=[10, 10] BST=470
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2864 transitions=17853 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=5978,clear=1353,ko=1239 2:n=1056,value=3477,clear=355,ko=701 4:n=2592,value=4090,clear=990,ko=1602
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10334
+battle lab wins=0 map=4003 | URSARING L5 HP 28/31 PRESSURE effective [hp,atk,def,spe,spa,spd]=[31, 19, 15, 8, 9, 10] status=08
+vs TORKOAL L8 bar 23/48 public types=[10, 10] BST=470
+Exposure: since previous prompt HP 31 -> 28, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=232 transitions=10091 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=10812,clear=2277,ko=315 2:n=2592,value=6737,clear=1497,ko=1095 4:n=1056,value=6141,clear=563,ko=493
+Alternative: move2
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11174
+level-up: ROLLOUT power=30 acc=90 type=5 prio=0 contact
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0
+2: BITE power=60 acc=100 type=17 prio=0 contact
+3: MEAN LOOK power=0 acc=100 type=0 prio=0
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36811
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: URSARING L8 PRESSURE [43, 28, 21, 10, 11, 13] ["ROCK SLIDE", "BITE", "MEAN LOOK", "POISON FANG"] strength=12870
+Checkpoint: crossing-v1 estimated scout minus keep value -0.060657; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 43/43 status 00 bag [190, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38487
+wild HUNTAIL L6: flee or spend medicine; HP 33/43 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39842
+battle trainer wins=1 map=1000 | URSARING L8 HP 33/43 PRESSURE effective [hp,atk,def,spe,spa,spd]=[43, 28, 21, 10, 11, 13] status=00
+vs WEEZING L9 bar 48/48 public types=[3, 3] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=11934 transitions=53021 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10707,clear=3952,ko=1079 2:n=5136,value=9804,clear=3662,ko=1371 4:n=2064,value=9530,clear=1433,ko=585
+Alternative: move2
+commit	6	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40181
+battle trainer wins=1 map=1000 | URSARING L8 HP 14/43 PRESSURE effective [hp,atk,def,spe,spa,spd]=[43, 28, 21, 10, 11, 13] status=00
+vs WEEZING L9 bar 24/48 public types=[3, 3] BST=490
+Exposure: since previous prompt HP 33 -> 14, opposing bar 48 -> 24. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=56 transitions=17702 predictor=smart-partial reply-window-loss=Some(19) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=10126,clear=3481,ko=1127 2:n=1536,value=2454,clear=366,ko=1170 4:n=1536,value=-897,clear=11,ko=1525 5:n=4608,value=9704,clear=3422,ko=1186
+Alternative: item1
+commit	7	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41161
+battle trainer wins=1 map=1000 | URSARING L10 HP 23/52 PRESSURE effective [hp,atk,def,spe,spa,spd]=[52, 34, 26, 12, 13, 15] status=00
+vs ILLUMISE L9 bar 48/48 public types=[6, 6] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=737 transitions=24976 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13503,clear=5030,ko=106 2:n=2064,value=12296,clear=1867,ko=197 4:n=5136,value=12431,clear=4699,ko=437
+Alternative: move4
+commit	8	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 42171
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 27/56 status 00 bag [190, 13, 32, 76]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 50187
+battle trainer wins=2 map=1000 | URSARING L11 HP 56/56 PRESSURE effective [hp,atk,def,spe,spa,spd]=[56, 37, 28, 13, 14, 16] status=00
+vs DUSTOX L11 bar 48/48 public types=[6, 3] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1238 transitions=27234 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15039,clear=5129,ko=7 2:n=5136,value=14818,clear=5111,ko=25 4:n=2064,value=14825,clear=2057,ko=7
+Alternative: move2
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 50422
+battle trainer wins=2 map=1000 | URSARING L11 HP 56/56 PRESSURE effective [hp,atk,def,spe,spa,spd]=[56, 37, 28, 13, 14, 16] status=01
+vs DUSTOX L11 bar 48/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 56 -> 56, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=32 heal=0
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=3221 transitions=39738 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=Some(2) weather=None 1:n=4608,value=14600,clear=4524,ko=60 2:n=1536,value=14504,clear=1503,ko=18 4:n=1536,value=14500,clear=1503,ko=18 6:n=4608,value=14881,clear=4594,ko=14
+Alternative: move1
+commit	11	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 51024
+battle trainer wins=2 map=1000 | URSARING L11 HP 54/56 PRESSURE effective [hp,atk,def,spe,spa,spd]=[56, 37, 28, 13, 14, 16] status=00
+vs DUSTOX L11 bar 48/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 56 -> 54, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=959 transitions=28132 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15060,clear=5133,ko=3 2:n=5136,value=14911,clear=5128,ko=8 4:n=2064,value=14917,clear=2061,ko=3
+Alternative: move2
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 51259
+battle trainer wins=2 map=1000 | URSARING L11 HP 54/56 PRESSURE effective [hp,atk,def,spe,spa,spd]=[56, 37, 28, 13, 14, 16] status=01
+vs DUSTOX L11 bar 48/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 54 -> 54, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=9670 transitions=57129 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=13225,clear=4099,ko=114 2:n=4608,value=13193,clear=4098,ko=115 4:n=1536,value=13219,clear=1370,ko=43 5:n=1536,value=12227,clear=1299,ko=89
+Alternative: move2
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 51469
+battle trainer wins=2 map=1000 | URSARING L11 HP 52/56 PRESSURE effective [hp,atk,def,spe,spa,spd]=[56, 37, 28, 13, 14, 16] status=01
+vs DUSTOX L11 bar 48/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 54 -> 52, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=10404 transitions=56663 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=13096,clear=4083,ko=141 2:n=4608,value=13063,clear=4082,ko=142 4:n=1536,value=13116,clear=1368,ko=53 5:n=1536,value=12227,clear=1299,ko=89
+Alternative: move2
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 51689
+battle trainer wins=2 map=1000 | URSARING L11 HP 52/56 PRESSURE effective [hp,atk,def,spe,spa,spd]=[56, 37, 28, 13, 14, 16] status=01
+vs DUSTOX L11 bar 48/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 52 -> 52, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=9715 transitions=57399 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=10888,clear=1147,ko=273 2:n=4608,value=11119,clear=3512,ko=726 4:n=4608,value=11055,clear=3511,ko=727 5:n=1536,value=10511,clear=1129,ko=249
+Alternative: move4
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 51998
+battle trainer wins=2 map=1000 | URSARING L11 HP 50/56 PRESSURE effective [hp,atk,def,spe,spa,spd]=[56, 37, 28, 13, 14, 16] status=00
+vs DUSTOX L11 bar 43/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 52 -> 50, opposing bar 48 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1132 transitions=37792 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12119,clear=1704,ko=360 2:n=5136,value=14080,clear=4946,ko=190 4:n=5136,value=13478,clear=4799,ko=337
+Alternative: move4
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 52233
+battle trainer wins=2 map=1000 | URSARING L11 HP 50/56 PRESSURE effective [hp,atk,def,spe,spa,spd]=[56, 37, 28, 13, 14, 16] status=01
+vs DUSTOX L11 bar 43/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 50 -> 50, opposing bar 43 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=8590 transitions=57753 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=11110,clear=1173,ko=247 2:n=4608,value=11280,clear=3584,ko=637 4:n=4608,value=11228,clear=3572,ko=649 5:n=1536,value=10805,clear=1160,ko=224
+Alternative: move4
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 52443
+battle trainer wins=2 map=1000 | URSARING L11 HP 48/56 PRESSURE effective [hp,atk,def,spe,spa,spd]=[56, 37, 28, 13, 14, 16] status=01
+vs DUSTOX L11 bar 43/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 50 -> 48, opposing bar 43 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=8532 transitions=59603 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=10821,clear=1147,ko=274 2:n=4608,value=11264,clear=3576,ko=628 4:n=4608,value=11152,clear=3555,ko=649 5:n=1536,value=10805,clear=1160,ko=224
+Alternative: move4
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 52653
+battle trainer wins=2 map=1000 | URSARING L11 HP 46/56 PRESSURE effective [hp,atk,def,spe,spa,spd]=[56, 37, 28, 13, 14, 16] status=01
+vs DUSTOX L11 bar 43/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 48 -> 46, opposing bar 43 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=9287 transitions=58779 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=10606,clear=1131,ko=291 2:n=4608,value=10963,clear=3515,ko=697 4:n=4608,value=10981,clear=3527,ko=685 5:n=1536,value=10805,clear=1160,ko=224
+Alternative: move2
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 52875
+battle trainer wins=2 map=1000 | URSARING L11 HP 46/56 PRESSURE effective [hp,atk,def,spe,spa,spd]=[56, 37, 28, 13, 14, 16] status=01
+vs DUSTOX L11 bar 43/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 46 -> 46, opposing bar 43 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=9287 transitions=58779 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=10606,clear=1131,ko=291 2:n=4608,value=10963,clear=3515,ko=697 4:n=4608,value=10981,clear=3527,ko=685 5:n=1536,value=10805,clear=1160,ko=224
+Alternative: move2
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 53260
+battle trainer wins=2 map=1000 | URSARING L11 HP 44/56 PRESSURE effective [hp,atk,def,spe,spa,spd]=[56, 37, 28, 13, 14, 16] status=00
+vs DUSTOX L11 bar 26/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 46 -> 44, opposing bar 43 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=160 transitions=22250 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14775,clear=5136,ko=0 2:n=5136,value=14590,clear=5129,ko=7 4:n=2064,value=13557,clear=1984,ko=80
+Alternative: move2
+commit	21	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 54061
+level-up: DOUBLE TEAM power=0 acc=0 type=0 prio=0
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0
+2: BITE power=60 acc=100 type=17 prio=0 contact
+3: MEAN LOOK power=0 acc=100 type=0 prio=0
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	22	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#23 frame 54421
+battle trainer wins=2 map=1000 | URSARING L13 HP 52/64 PRESSURE effective [hp,atk,def,spe,spa,spd]=[64, 42, 32, 15, 16, 18] status=00
+vs REGIROCK L11 bar 48/48 public types=[5, 5] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=7410 transitions=46382 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13278,clear=4747,ko=298 2:n=5136,value=12837,clear=4627,ko=423 4:n=2064,value=12683,clear=1837,ko=185
+Alternative: move2
+commit	23	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 54815
+battle trainer wins=2 map=1000 | URSARING L13 HP 41/64 PRESSURE effective [hp,atk,def,spe,spa,spd]=[64, 42, 32, 15, 16, 18] status=00
+vs REGIROCK L11 bar 38/48 public types=[5, 5] BST=580
+Exposure: since previous prompt HP 52 -> 41, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=9324 transitions=57003 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10457,clear=3993,ko=1141 2:n=5136,value=10251,clear=3928,ko=1206 4:n=2064,value=9711,clear=1508,ko=555
+Alternative: move2
+commit	24	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 55140
+battle trainer wins=2 map=1000 | URSARING L13 HP 36/64 PRESSURE effective [hp,atk,def,spe,spa,spd]=[64, 42, 32, 15, 16, 18] status=00
+vs REGIROCK L11 bar 30/48 public types=[5, 5] BST=580
+Exposure: since previous prompt HP 41 -> 36, opposing bar 38 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=7454 transitions=56389 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9689,clear=3767,ko=1368 2:n=5136,value=9728,clear=3770,ko=1365 4:n=2064,value=8929,clear=1411,ko=651
+Alternative: move1
+commit	25	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 55564
+battle trainer wins=2 map=1000 | URSARING L13 HP 31/64 PRESSURE effective [hp,atk,def,spe,spa,spd]=[64, 42, 32, 15, 16, 18] status=00
+vs REGIROCK L11 bar 28/48 public types=[5, 5] BST=580
+Exposure: since previous prompt HP 36 -> 31, opposing bar 30 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=13017 transitions=63908 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=7598,clear=2949,ko=1943 2:n=5136,value=6206,clear=2396,ko=2332 4:n=2064,value=5488,clear=824,ko=998
+Alternative: move2
+commit	26	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 55892
+battle trainer wins=2 map=1000 | URSARING L13 HP 25/64 PRESSURE effective [hp,atk,def,spe,spa,spd]=[64, 42, 32, 15, 16, 18] status=00
+vs REGIROCK L11 bar 21/48 public types=[5, 5] BST=580
+Exposure: since previous prompt HP 31 -> 25, opposing bar 28 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 6 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=6942 transitions=52613 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=6825,clear=2767,ko=2264 2:n=2064,value=5362,clear=888,ko=1105 4:n=5136,value=6220,clear=2557,ko=2491
+Alternative: move4
+commit	27	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 56214
+battle trainer wins=2 map=1000 | URSARING L13 HP 20/64 PRESSURE effective [hp,atk,def,spe,spa,spd]=[64, 42, 32, 15, 16, 18] status=00
+vs REGIROCK L11 bar 13/48 public types=[5, 5] BST=580
+Exposure: since previous prompt HP 25 -> 20, opposing bar 21 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 5 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1318 transitions=31625 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9410,clear=3723,ko=1409 2:n=2064,value=7117,clear=1173,ko=887 4:n=5136,value=7746,clear=3144,ko=1987
+Alternative: move4
+commit	28	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 56537
+battle trainer wins=2 map=1000 | URSARING L13 HP 15/64 PRESSURE effective [hp,atk,def,spe,spa,spd]=[64, 42, 32, 15, 16, 18] status=00
+vs REGIROCK L11 bar 5/48 public types=[5, 5] BST=580
+Exposure: since previous prompt HP 20 -> 15, opposing bar 13 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 4 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=511 transitions=22181 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=10200,clear=3608,ko=1000 2:n=1536,value=8720,clear=1053,ko=483 4:n=1536,value=8487,clear=1027,ko=509 5:n=4608,value=10914,clear=3808,ko=800
+Alternative: move1
+commit	29	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 57192
+battle trainer wins=2 map=1000 | URSARING L13 HP 26/64 PRESSURE effective [hp,atk,def,spe,spa,spd]=[64, 42, 32, 15, 16, 18] status=00
+vs REGIROCK L11 bar 5/48 public types=[5, 5] BST=580
+Exposure: since previous prompt HP 15 -> 26, opposing bar 5 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 4 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=264 transitions=20645 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12426,clear=4728,ko=408 2:n=2064,value=9743,clear=1538,ko=526 4:n=5136,value=9933,clear=3886,ko=1250
+Alternative: move4
+commit	30	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 58067
+battle trainer wins=2 map=1000 | URSARING L14 HP 26/68 PRESSURE effective [hp,atk,def,spe,spa,spd]=[68, 45, 34, 16, 17, 19] status=00
+vs ONIX L11 bar 48/48 public types=[5, 4] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 3 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6502 transitions=52352 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10912,clear=4282,ko=853 2:n=5136,value=10535,clear=4150,ko=985 4:n=2064,value=9894,clear=1576,ko=485
+Alternative: move2
+commit	31	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 58359
+battle trainer wins=2 map=1000 | URSARING L14 HP 26/68 PRESSURE effective [hp,atk,def,spe,spa,spd]=[68, 45, 34, 16, 17, 19] status=00
+vs ONIX L11 bar 25/48 public types=[5, 4] BST=385
+Exposure: since previous prompt HP 26 -> 26, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 2 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=425 transitions=26371 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12939,clear=4926,ko=210 2:n=5136,value=12740,clear=4867,ko=269 4:n=2064,value=12425,clear=1915,ko=149
+Alternative: move2
+commit	32	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 58695
+battle trainer wins=2 map=1000 | URSARING L14 HP 2/68 PRESSURE effective [hp,atk,def,spe,spa,spd]=[68, 45, 34, 16, 17, 19] status=00
+vs ONIX L11 bar 7/48 public types=[5, 4] BST=385
+Exposure: since previous prompt HP 26 -> 2, opposing bar 25 -> 7. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 1 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=8 transitions=15943 predictor=smart-partial reply-window-loss=Some(24) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11509,clear=4637,ko=499 2:n=5136,value=10152,clear=4126,ko=1010 4:n=2064,value=966,clear=293,ko=1771
+Alternative: move2
+commit	33	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 59543
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 7/73 status 00 bag [190, 76]
+legal: press center
+Alternative: press
+commit	34	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#35 frame 69153
+battle trainer wins=3 map=1000 | URSARING L15 HP 73/73 PRESSURE effective [hp,atk,def,spe,spa,spd]=[73, 48, 36, 17, 18, 20] status=00
+vs TYPHLOSION L11 bar 48/48 public types=[10, 10] BST=534
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=970 transitions=24516 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14945,clear=5132,ko=4 2:n=2064,value=14656,clear=2056,ko=8 4:n=5136,value=14675,clear=5118,ko=18
+Alternative: move4
+commit	35	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 70179
+battle trainer wins=3 map=1000 | URSARING L16 HP 58/77 PRESSURE effective [hp,atk,def,spe,spa,spd]=[77, 51, 38, 18, 18, 21] status=00
+vs SMEARGLE L12 bar 48/48 public types=[0, 0] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=3 slower=9. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=442 transitions=21608 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14633,clear=5136,ko=0 2:n=2064,value=14500,clear=2064,ko=0 4:n=5136,value=14544,clear=5136,ko=0
+Alternative: move4
+commit	36	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 70756
+battle trainer wins=3 map=1000 | URSARING L16 HP 58/77 PRESSURE effective [hp,atk,def,spe,spa,spd]=[77, 51, 38, 18, 18, 21] status=00
+vs SMEARGLE L12 bar 2/48 public types=[0, 0] BST=250
+Exposure: since previous prompt HP 58 -> 58, opposing bar 48 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=3 slower=9. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=13 transitions=12549 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14701,clear=2064,ko=0 2:n=5136,value=14725,clear=5136,ko=0 4:n=5136,value=14725,clear=5136,ko=0
+Alternative: move2
+commit	37	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 71396
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 53/77 status 00 bag [190, 35, 76]
+legal: press center
+Alternative: press
+commit	38	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#39 frame 82786
+battle trainer wins=4 map=1000 | URSARING L16 HP 77/77 PRESSURE effective [hp,atk,def,spe,spa,spd]=[77, 51, 38, 18, 18, 21] status=00
+vs UNOWN L11 bar 48/48 public types=[14, 14] BST=336
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=611 transitions=23008 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15124,clear=5136,ko=0 2:n=5136,value=15038,clear=5136,ko=0 4:n=2064,value=15035,clear=2064,ko=0
+Alternative: move2
+commit	39	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 83344
+battle trainer wins=4 map=1000 | URSARING L16 HP 77/77 PRESSURE effective [hp,atk,def,spe,spa,spd]=[77, 51, 38, 18, 18, 21] status=00
+vs HYPNO L11 bar 48/48 public types=[14, 14] BST=483
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1973 transitions=29275 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14828,clear=5127,ko=8 2:n=5136,value=14744,clear=5124,ko=12 4:n=2064,value=14747,clear=2061,ko=3
+Alternative: move2
+commit	40	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 83677
+battle trainer wins=4 map=1000 | URSARING L16 HP 75/77 PRESSURE effective [hp,atk,def,spe,spa,spd]=[77, 51, 38, 18, 18, 21] status=00
+vs HYPNO L11 bar 25/48 public types=[14, 14] BST=483
+Exposure: since previous prompt HP 77 -> 75, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=93 transitions=22907 predictor=pressure reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15126,clear=5136,ko=0 2:n=5136,value=15130,clear=5136,ko=0 4:n=2064,value=15112,clear=2064,ko=0
+Alternative: move1
+commit	41	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 83967
+battle trainer wins=4 map=1000 | URSARING L16 HP 75/77 PRESSURE effective [hp,atk,def,spe,spa,spd]=[77, 51, 38, 18, 18, 21] status=00
+vs HYPNO L11 bar 9/48 public types=[14, 14] BST=483
+Exposure: since previous prompt HP 75 -> 75, opposing bar 25 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=6 transitions=12535 predictor=pressure reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=15214,clear=2064,ko=0 2:n=5136,value=15227,clear=5136,ko=0 4:n=5136,value=15227,clear=5136,ko=0
+Alternative: move4
+commit	42	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 84913
+battle trainer wins=4 map=1000 | URSARING L17 HP 59/81 PRESSURE effective [hp,atk,def,spe,spa,spd]=[81, 53, 41, 18, 19, 22] status=00
+vs ROSELIA L11 bar 48/48 public types=[12, 3] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1130 transitions=26210 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14377,clear=5133,ko=3 2:n=2064,value=14199,clear=2060,ko=4 4:n=5136,value=14266,clear=5130,ko=6
+Alternative: move4
+commit	43	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 85157
+battle trainer wins=4 map=1000 | URSARING L17 HP 59/81 PRESSURE effective [hp,atk,def,spe,spa,spd]=[81, 53, 41, 18, 19, 22] status=00
+vs ROSELIA L11 bar 7/48 public types=[12, 3] BST=400
+Exposure: since previous prompt HP 59 -> 59, opposing bar 48 -> 7. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=26 transitions=13160 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14533,clear=2063,ko=1 2:n=5136,value=14555,clear=5136,ko=0 4:n=5136,value=14568,clear=5136,ko=0
+Alternative: move2
+commit	44	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 85877
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 18 HP 63/85 status 00 bag [190, 35, 76]
+legal: press center
+Alternative: press
+commit	45	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#46 frame 99602
+battle trainer wins=5 map=1000 | URSARING L18 HP 85/85 PRESSURE effective [hp,atk,def,spe,spa,spd]=[85, 57, 43, 19, 20, 23] status=00
+vs DUSCLOPS L14 bar 48/48 public types=[7, 7] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2838 transitions=32217 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14673,clear=5111,ko=24 2:n=5136,value=14628,clear=5119,ko=17 4:n=2064,value=14429,clear=2047,ko=17
+Alternative: move2
+commit	46	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 99861
+battle trainer wins=5 map=1000 | URSARING L18 HP 79/85 PRESSURE effective [hp,atk,def,spe,spa,spd]=[85, 57, 43, 19, 20, 23] status=00
+vs DUSCLOPS L14 bar 26/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 85 -> 79, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=150 transitions=25456 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14802,clear=5136,ko=0 2:n=5136,value=14828,clear=5136,ko=0 4:n=2064,value=14767,clear=2064,ko=0
+Alternative: move1
+commit	47	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#48 frame 109673
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 18 HP 85/85 status 00 bag [190, 35, 76, 220]
+legal: rival skip
+Alternative: skip
+commit	48	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#49 frame 112024
+battle trainer wins=6 map=3041 | URSARING L18 HP 85/85 PRESSURE effective [hp,atk,def,spe,spa,spd]=[85, 57, 43, 19, 20, 23] status=00
+vs ZAPDOS L14 bar 48/48 public types=[13, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=0 slower=39. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=1711 transitions=27151 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14799,clear=5126,ko=10 2:n=2064,value=14357,clear=2038,ko=26 4:n=5136,value=14409,clear=5079,ko=57
+Alternative: move4
+commit	49	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#50 frame 112799
+level-up: CAMOUFLAGE power=0 acc=100 type=0 prio=0
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0
+2: BITE power=60 acc=100 type=17 prio=0 contact
+3: MEAN LOOK power=0 acc=100 type=0 prio=0
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	50	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#51 frame 113115
+battle trainer wins=6 map=3041 | URSARING L19 HP 80/89 PRESSURE effective [hp,atk,def,spe,spa,spd]=[89, 60, 45, 20, 21, 24] status=00
+vs TORKOAL L14 bar 48/48 public types=[10, 10] BST=470
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=2 slower=33. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=797 transitions=23957 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14781,clear=5133,ko=3 2:n=2064,value=14481,clear=2056,ko=8 4:n=5136,value=14543,clear=5126,ko=10
+Alternative: move4
+commit	51	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#52 frame 131101
+battle trainer wins=7 map=6002 | URSARING L19 HP 89/89 PRESSURE effective [hp,atk,def,spe,spa,spd]=[89, 60, 45, 20, 21, 24] status=00
+vs DEWGONG L15 bar 48/48 public types=[11, 15] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=1001 transitions=24521 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15427,clear=5132,ko=4 2:n=2064,value=15102,clear=2054,ko=10 4:n=5136,value=15128,clear=5112,ko=24
+Alternative: move4
+commit	52	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#53 frame 131363
+battle trainer wins=7 map=6002 | URSARING L19 HP 89/89 PRESSURE effective [hp,atk,def,spe,spa,spd]=[89, 60, 45, 20, 21, 24] status=00
+vs DEWGONG L15 bar 48/48 public types=[11, 15] BST=475
+Exposure: since previous prompt HP 89 -> 89, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=1001 transitions=24526 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15426,clear=5132,ko=4 2:n=2064,value=15101,clear=2054,ko=10 4:n=5136,value=15127,clear=5112,ko=24
+Alternative: move4
+commit	53	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#54 frame 131624
+battle trainer wins=7 map=6002 | URSARING L19 HP 89/89 PRESSURE effective [hp,atk,def,spe,spa,spd]=[89, 60, 45, 20, 21, 24] status=00
+vs DEWGONG L15 bar 48/48 public types=[11, 15] BST=475
+Exposure: since previous prompt HP 89 -> 89, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=1002 transitions=24521 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15421,clear=5132,ko=4 2:n=2064,value=15098,clear=2054,ko=10 4:n=5136,value=15125,clear=5112,ko=24
+Alternative: move4
+commit	54	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#55 frame 132569
+battle trainer wins=7 map=6002 | URSARING L20 HP 82/94 PRESSURE effective [hp,atk,def,spe,spa,spd]=[94, 62, 47, 21, 22, 25] status=00
+vs MANKEY L17 bar 48/48 public types=[1, 1] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=21 tied=1 slower=26. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=1103 transitions=32009 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14992,clear=5134,ko=2 2:n=2064,value=14812,clear=2056,ko=8 4:n=5136,value=15061,clear=5135,ko=1
+Alternative: move1
+commit	55	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#56 frame 132848
+battle trainer wins=7 map=6002 | URSARING L20 HP 74/94 PRESSURE effective [hp,atk,def,spe,spa,spd]=[94, 62, 47, 21, 22, 25] status=00
+vs MANKEY L17 bar 21/48 public types=[1, 1] BST=305
+Exposure: since previous prompt HP 82 -> 74, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=21 tied=1 slower=26. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=36 transitions=18833 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14996,clear=5136,ko=0 2:n=2064,value=14960,clear=2064,ko=0 4:n=5136,value=15185,clear=5136,ko=0
+Alternative: move1
+commit	56	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#57 frame 134430
+battle trainer wins=8 map=6002 | URSARING L20 HP 66/94 PRESSURE effective [hp,atk,def,spe,spa,spd]=[94, 62, 47, 21, 22, 25] status=00
+vs ILLUMISE L18 bar 48/48 public types=[6, 6] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 13 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=979 transitions=24424 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14435,clear=5045,ko=91 2:n=2064,value=13577,clear=1941,ko=123 4:n=5136,value=13858,clear=4918,ko=218
+Alternative: move4
+commit	57	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#58 frame 135244
+battle trainer wins=8 map=6002 | URSARING L21 HP 70/98 PRESSURE effective [hp,atk,def,spe,spa,spd]=[98, 66, 49, 22, 23, 26] status=00
+vs CYNDAQUIL L18 bar 48/48 public types=[10, 10] BST=309
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 6 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 13 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=475 transitions=21269 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14894,clear=5134,ko=2 2:n=2064,value=14522,clear=2048,ko=16 4:n=5136,value=14632,clear=5121,ko=15
+Alternative: move4
+commit	58	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#59 frame 135507
+battle trainer wins=8 map=6002 | URSARING L21 HP 54/98 PRESSURE effective [hp,atk,def,spe,spa,spd]=[98, 66, 49, 22, 23, 26] status=00
+vs CYNDAQUIL L18 bar 48/48 public types=[10, 10] BST=309
+Exposure: since previous prompt HP 70 -> 54, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 4 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 13 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=466 transitions=22117 predictor=pressure reply-window-loss=Some(16) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14513,clear=5128,ko=8 2:n=5136,value=14150,clear=5110,ko=26 4:n=2064,value=14201,clear=2060,ko=4
+Alternative: move2
+commit	59	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#60 frame 136114
+battle trainer wins=8 map=6002 | URSARING L21 HP 54/98 PRESSURE effective [hp,atk,def,spe,spa,spd]=[98, 66, 49, 22, 23, 26] status=00
+vs WOBBUFFET L18 bar 48/48 public types=[14, 14] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=1 slower=34. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 2 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 13 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=2593 transitions=31698 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12649,clear=4705,ko=431 2:n=2064,value=12152,clear=1824,ko=240 4:n=5136,value=12336,clear=4607,ko=529
+Alternative: move4
+commit	60	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#61 frame 136409
+battle trainer wins=8 map=6002 | URSARING L21 HP 31/98 PRESSURE effective [hp,atk,def,spe,spa,spd]=[98, 66, 49, 22, 23, 26] status=00
+vs WOBBUFFET L18 bar 8/48 public types=[14, 14] BST=405
+Exposure: since previous prompt HP 54 -> 31, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=1 slower=34. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 1 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 13 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=8 transitions=12573 predictor=pressure reply-window-loss=Some(23) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11992,clear=1857,ko=207 2:n=5136,value=12724,clear=4861,ko=275 4:n=5136,value=12844,clear=4904,ko=232
+Alternative: move2
+commit	61	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#62 frame 137239
+battle trainer wins=8 map=6002 | URSARING L22 HP 13/102 PRESSURE effective [hp,atk,def,spe,spa,spd]=[102, 69, 51, 24, 24, 27] status=00
+vs PHANPY L18 bar 48/48 public types=[4, 4] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 1 physical ability-adjusted acc=90
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 12 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=1649 transitions=28972 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=2191,clear=1158,ko=3978 2:n=5136,value=1861,clear=1040,ko=4096 4:n=2064,value=1773,clear=405,ko=1659
+Alternative: move2
+commit	62	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#63 frame 137739
+battle trainer wins=8 map=6002 | URSARING L22 HP 13/102 PRESSURE effective [hp,atk,def,spe,spa,spd]=[102, 69, 51, 24, 24, 27] status=00
+vs PHANPY L18 bar 25/48 public types=[4, 4] BST=330
+Exposure: since previous prompt HP 13 -> 13, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 0 physical ability-adjusted acc=90 unavailable
+2: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+3: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 12 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move2 move3 move4
+Tree: nodes=45 transitions=14480 predictor=pressure reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-878,clear=53,ko=6091 4:n=6144,value=-765,clear=102,ko=6042
+Alternative: move2
+commit	63	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=137863 wins=8 status=done: lead fainted
