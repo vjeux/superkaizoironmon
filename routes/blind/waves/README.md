@@ -161,6 +161,13 @@ Two controller failures were originally holds, not defeats. [Metang](151555/1531
 
 Tauros used Spore. Snore knocked it out, flinched Delcatty twice, then finished it with a critical hit. Steelix returned to the Center and went on to reach Brock. After beating Golbat it chose Stomp against Mew at 28/75 HP, but Flame Wheel landed first. [161,911-frame tape](188419/199300/199374.route) · [92 reviews](188419/199300/199374.tsv). Starting at 237,571 the early Potion reserve only applies if a move other than a self-KO is offered. A synthetic menu test checks that the planner picks the Potion without being told the opponent will use Spore. It does not predict sleep or establish a survival rate.
 
+## Wave 200,707: two Vermilion losses
+
+[Games 200,707–212,994](200707/README.md) added 12,288 draws and 105,483 reviews. Thirty-eight earned the Boulder Badge, four reached Route 25 and none beat Surge. Of 169 flagged records, 134 were holds and four had no eligible starter.
+
+- [Snorlax, 205,442](200707/205400/205442.txt), reached the leader with 49 wins but only 5/187 HP, paralyzed after Lapras's Stun Spore. It selected Tri Attack over Spark. Wigglytuff moved first with Sludge at frame 398,272. No priority move or medicine was offered.
+- [Shuckle, 203,001](200707/203000/203001.txt), had 11/161 HP after knocking out Seaking. Thunderbolt and Blizzard scored almost identically against Umbreon. The more accurate Thunderbolt connected but didn't finish it; Needle Arm ended the run with 47 trainer victories at frame 353,692. This is not evidence that Blizzard would have won.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

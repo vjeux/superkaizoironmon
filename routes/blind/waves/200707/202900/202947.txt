@@ -1,0 +1,188 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [24]
+battle lab wins=0 map=4003 | CHARIZARD L5 HP 28/28 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[28, 20, 22, 6, 10, 11] status=00
+vs SWINUB L8 bar 48/48 public types=[15, 4] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POUND power=40 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: FAKE TEARS power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+3: STUN SPORE power=0 acc=75 type=12 prio=0 PP 30 status ability-adjusted acc=97
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=732 transitions=13953 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=10450,clear=657,ko=111 2:n=768,value=9905,clear=627,ko=141 3:n=2304,value=11915,clear=2227,ko=77 4:n=2304,value=11972,clear=2227,ko=77
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10180
+battle lab wins=0 map=4003 | CHARIZARD L5 HP 18/28 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[28, 20, 22, 6, 10, 11] status=00
+vs SWINUB L8 bar 2/48 public types=[15, 4] BST=250
+Exposure: since previous prompt HP 28 -> 18, opposing bar 48 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POUND power=40 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: FAKE TEARS power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+3: STUN SPORE power=0 acc=75 type=12 prio=0 PP 30 status ability-adjusted acc=97
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=26 transitions=7723 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=11971,clear=2222,ko=82 2:n=768,value=6095,clear=407,ko=361 3:n=768,value=11771,clear=732,ko=36 4:n=2304,value=11971,clear=2222,ko=82
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11082
+level-up: BOUNCE power=85 acc=85 type=2 prio=0 contact
+1: POUND power=40 acc=100 type=0 prio=0 contact
+2: FAKE TEARS power=0 acc=100 type=17 prio=0
+3: STUN SPORE power=0 acc=75 type=12 prio=0
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27807
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SCYTHER L5: flee or spend medicine; HP 16/36 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28017
+wild SCYTHER L5: flee or spend medicine; HP 16/36 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 28902
+wild SCYTHER L6: flee or spend medicine; HP 16/36 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 29196
+wild SCYTHER L6: flee or spend medicine; HP 16/36 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 29403
+wild SCYTHER L6: flee or spend medicine; HP 6/36 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	8	item2	Treat urgent damage or status in battle before attempting another escape.
+#9 frame 39946
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CHARIZARD L7 COMPOUNDEYES [36, 27, 29, 7, 12, 13] ["POUND", "BOUNCE", "STUN SPORE", "SKY UPPERCUT"] strength=15925
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 36/36 status 00 bag [24, 189]
+legal: keep scout
+Alternative: keep
+commit	9	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#10 frame 40875
+Forest: MAROWAK L9; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [24, 189]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 9, public BST 425, encounter 1. Compare potential to capture exposure without seeing stats.
+#11 frame 41755
+Forest: SHIFTRY L8; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [24, 189]
+legal: catch pass keep
+Alternative: pass
+commit	11	catch	Forest candidate: level 8, public BST 480, encounter 2. Compare potential to capture exposure without seeing stats.
+#12 frame 41755
+wild capture: 4 throws in budget, HP 36/36; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 42636
+wild capture: 3 throws in budget, HP 31/36; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 55823
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | SHIFTRY L8 HP 23/23 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[23, 31, 25, 7, 15, 21] status=00
+vs BAYLEEF L9 bar 48/48 public types=[12, 12] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move3 move4
+Tree: nodes=3289 transitions=33825 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=11760,clear=5032,ko=1111 4:n=6144,value=11999,clear=5113,ko=1028
+Alternative: move3
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 56390
+battle trainer wins=1 map=1000 | SHIFTRY L8 HP 17/23 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[23, 46, 25, 7, 15, 21] status=00
+vs BAYLEEF L9 bar 32/48 public types=[8, 8] BST=405
+Exposure: since previous prompt HP 23 -> 17, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 9 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move3 move4
+Tree: nodes=3607 transitions=38146 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=11422,clear=5126,ko=1012 4:n=6144,value=12715,clear=5587,ko=556
+Alternative: move3
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 56854
+battle trainer wins=1 map=1000 | SHIFTRY L8 HP 12/23 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[23, 46, 25, 7, 15, 21] status=00
+vs BAYLEEF L9 bar 21/48 public types=[8, 8] BST=405
+Exposure: since previous prompt HP 17 -> 12, opposing bar 32 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 8 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move3 move4
+Tree: nodes=1261 transitions=34914 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=6648,clear=3244,ko=2900 4:n=6144,value=8073,clear=3837,ko=2307
+Alternative: move3
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 57247
+battle trainer wins=1 map=1000 | SHIFTRY L8 HP 5/23 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[23, 46, 25, 7, 15, 21] status=00
+vs BAYLEEF L9 bar 9/48 public types=[8, 8] BST=405
+Exposure: since previous prompt HP 12 -> 5, opposing bar 21 -> 9. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 7 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move3 move4
+Tree: nodes=17 transitions=13005 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=320,clear=572,ko=5572 4:n=6144,value=11167,clear=5226,ko=918
+Alternative: move3
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 58287
+battle trainer wins=1 map=1000 | SHIFTRY L10 HP 9/27 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[27, 57, 30, 8, 17, 25] status=00
+vs POLIWAG L9 bar 48/48 public types=[11, 11] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 6 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4
+Tree: nodes=1479 transitions=29064 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=8160,clear=3962,ko=2182 4:n=6144,value=9947,clear=4715,ko=1428
+Alternative: move3
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 58770
+battle trainer wins=1 map=1000 | SHIFTRY L10 HP 3/27 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[27, 57, 30, 8, 17, 25] status=00
+vs POLIWAG L9 bar 8/48 public types=[11, 11] BST=300
+Exposure: since previous prompt HP 9 -> 3, opposing bar 48 -> 8. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 5 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4
+Tree: nodes=57 transitions=15541 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=2631,clear=1610,ko=4534 4:n=6144,value=4576,clear=2461,ko=3683
+Alternative: move3
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=58877 wins=1 status=t47,45: lead fainted

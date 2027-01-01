@@ -1,0 +1,246 @@
+#1 frame 10128
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | MACHOKE L5 HP 20/20 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[20, 15, 9, 9, 13, 19] status=00
+vs MURKROW L8 bar 48/48 public types=[17, 2] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+2: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+3: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3750 transitions=18671 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=888,clear=150,ko=905 3:n=2592,value=980,clear=387,ko=2205 4:n=2592,value=1278,clear=444,ko=2147
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10971
+battle lab wins=0 map=4003 | MACHOKE L5 HP 9/20 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[20, 15, 13, 9, 13, 19] status=00
+vs MURKROW L8 bar 36/48 public types=[17, 2] BST=405
+Exposure: since previous prompt HP 20 -> 9, opposing bar 48 -> 36. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+2: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+3: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1162 transitions=12130 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=-671,clear=64,ko=2528 3:n=2592,value=-619,clear=74,ko=2518 4:n=1056,value=-949,clear=4,ko=1052
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 12129
+level-up: FUTURE SIGHT power=80 acc=90 type=14 prio=0
+1: CONVERSION power=0 acc=0 type=0 prio=0
+2: WATER PULSE power=60 acc=100 type=11 prio=0
+3: OUTRAGE power=90 acc=100 type=16 prio=0 contact
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27313
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MAGCARGO L5: flee or spend medicine; HP 12/24 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27516
+wild MAGCARGO L5: flee or spend medicine; HP 9/24 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 28368
+wild MAGCARGO L5: flee or spend medicine; HP 9/24 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 28571
+wild MAGCARGO L5: flee or spend medicine; HP 6/24 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	7	item0	Treat urgent damage or status in battle before attempting another escape.
+#8 frame 39117
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MACHOKE L7 HUGE POWER [24, 19, 10, 11, 16, 25] ["CONVERSION", "WATER PULSE", "OUTRAGE", "SKULL BASH"] strength=3520
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 24/24 status 00 bag []
+legal: keep scout
+Alternative: keep
+commit	8	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#9 frame 40021
+Forest: TENTACOOL L6; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 335, encounter 1. Compare potential to capture exposure without seeing stats.
+#10 frame 40777
+Forest: TANGELA L6; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 435, encounter 2. Compare potential to capture exposure without seeing stats.
+#11 frame 41522
+Forest: TENTACOOL L6; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 6, public BST 335, encounter 3. Compare potential to capture exposure without seeing stats.
+#12 frame 42303
+Forest: TENTACOOL L5; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 5, public BST 335, encounter 4. Compare potential to capture exposure without seeing stats.
+#13 frame 43388
+Forest: TANGELA L5; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 5, public BST 435, encounter 5. Compare potential to capture exposure without seeing stats.
+#14 frame 44103
+Forest: GOLDEEN L8; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 8, public BST 320, encounter 6. Compare potential to capture exposure without seeing stats.
+#15 frame 45388
+Forest: TENTACOOL L8; commit on capture, without checking its stats | map 1000 level 7 HP 23/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 8, public BST 335, encounter 7. Compare potential to capture exposure without seeing stats.
+#16 frame 46184
+Forest: TANGELA L8; commit on capture, without checking its stats | map 1000 level 7 HP 23/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	16	pass	Forest candidate: level 8, public BST 435, encounter 8. Compare potential to capture exposure without seeing stats.
+#17 frame 46820
+Forest: TANGELA L8; commit on capture, without checking its stats | map 1000 level 7 HP 23/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	17	pass	Forest candidate: level 8, public BST 435, encounter 9. Compare potential to capture exposure without seeing stats.
+#18 frame 47773
+Forest: TENTACOOL L6; commit on capture, without checking its stats | map 1000 level 7 HP 21/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	18	pass	Forest candidate: level 6, public BST 335, encounter 10. Compare potential to capture exposure without seeing stats.
+#19 frame 48475
+Forest: TANGELA L6; commit on capture, without checking its stats | map 1000 level 7 HP 21/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	19	pass	Forest candidate: level 6, public BST 435, encounter 11. Compare potential to capture exposure without seeing stats.
+#20 frame 49194
+Forest: TENTACOOL L6; commit on capture, without checking its stats | map 1000 level 7 HP 21/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	20	pass	Forest candidate: level 6, public BST 335, encounter 12. Compare potential to capture exposure without seeing stats.
+#21 frame 49975
+Forest: TENTACOOL L6; commit on capture, without checking its stats | map 1000 level 7 HP 21/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	21	pass	Forest candidate: level 6, public BST 335, encounter 13. Compare potential to capture exposure without seeing stats.
+#22 frame 50774
+Forest: TENTACOOL L6; commit on capture, without checking its stats | map 1000 level 7 HP 21/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	22	pass	Forest candidate: level 6, public BST 335, encounter 14. Compare potential to capture exposure without seeing stats.
+#23 frame 51511
+Forest: TENTACOOL L6; commit on capture, without checking its stats | map 1000 level 7 HP 21/24 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	23	pass	Forest candidate: level 6, public BST 335, encounter 15. Compare potential to capture exposure without seeing stats.
+#24 frame 51798
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 21/24 status 00 bag []
+legal: press center
+Alternative: press
+commit	24	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#25 frame 60015
+battle trainer wins=1 map=1000 | MACHOKE L7 HP 24/24 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[24, 19, 10, 11, 16, 25] status=00
+vs QWILFISH L9 bar 48/48 public types=[11, 3] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+3: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3
+Tree: nodes=13520 transitions=56519 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=4766,clear=2228,ko=3687 3:n=6144,value=5557,clear=2615,ko=3463
+Alternative: move2
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 60665
+battle trainer wins=1 map=1000 | MACHOKE L7 HP 24/24 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[24, 19, 10, 11, 16, 25] status=00
+vs QWILFISH L9 bar 19/48 public types=[11, 3] BST=430
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+3: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3
+Tree: nodes=1313 transitions=32141 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=8253,clear=3662,ko=2482 3:n=6144,value=9213,clear=4015,ko=2129
+Alternative: move2
+commit	26	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 62442
+battle trainer wins=1 map=1000 | MACHOKE L9 HP 12/28 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[28, 24, 12, 13, 19, 31] status=00
+vs CASCOON L9 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=35 tied=5 slower=8. Not observed enemy speed.
+1: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+3: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 13 special ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3
+Tree: nodes=888 transitions=25728 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=5075,clear=2552,ko=3592 3:n=6144,value=5771,clear=2839,ko=3305
+Alternative: move2
+commit	27	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 63663
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 14/30 status 00 bag [39, 216]
+legal: press center
+Alternative: press
+commit	28	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#29 frame 71629
+battle trainer wins=2 map=1000 | MACHOKE L10 HP 30/30 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[30, 26, 13, 14, 21, 34] status=00
+vs PHANPY L11 bar 48/48 public types=[4, 4] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+3: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move2 move3
+Tree: nodes=1402 transitions=31272 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13417,clear=5615,ko=529 3:n=6144,value=13000,clear=5487,ko=657
+Alternative: move3
+commit	29	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 72199
+battle trainer wins=2 map=1000 | MACHOKE L10 HP 14/30 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[30, 13, 13, 14, 21, 34] status=10
+vs PHANPY L11 bar 19/48 public types=[4, 4] BST=330
+Exposure: since previous prompt HP 30 -> 14, opposing bar 48 -> 19. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: WATER PULSE power=60 acc=100 type=11 prio=0 PP 19 special ability-adjusted acc=100
+3: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move2 move3
+Tree: nodes=10 transitions=15189 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=10107,clear=4681,ko=1463 3:n=6144,value=6023,clear=2980,ko=3164
+Alternative: move3
+commit	30	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 73213
+battle trainer wins=2 map=1000 | MACHOKE L11 HP 5/32 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[32, 14, 14, 15, 22, 37] status=10
+vs LEDYBA L11 bar 48/48 public types=[6, 2] BST=265
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+2: WATER PULSE power=60 acc=100 type=11 prio=0 PP 18 special ability-adjusted acc=100
+3: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100 unavailable
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3
+Tree: nodes=21 transitions=14761 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-974,clear=11,ko=6133 3:n=6144,value=-862,clear=60,ko=6084
+Alternative: move2
+commit	31	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=73331 wins=2 status=done: lead fainted

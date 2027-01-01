@@ -1,0 +1,60 @@
+#1 frame 9920
+Bedroom PC withdrawn; bag IDs [64]
+battle lab wins=0 map=4003 | CHANSEY L5 HP 26/26 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[26, 15, 9, 7, 16, 12] status=00
+vs COMBUSKEN L8 bar 48/48 public types=[10, 1] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+2: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 5 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: LEER power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4502 transitions=21761 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=768,value=4812,clear=333,ko=426 2:n=2304,value=7109,clear=1399,ko=881 3:n=2304,value=5851,clear=1182,ko=1111 4:n=768,value=4423,clear=313,ko=453
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11068
+battle lab wins=0 map=4003 | CHANSEY L5 HP 21/26 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[26, 15, 9, 7, 16, 12] status=00
+vs COMBUSKEN L8 bar 8/48 public types=[10, 1] BST=405
+Exposure: since previous prompt HP 26 -> 21, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+2: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 4 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: LEER power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=71 transitions=9950 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=768,value=11391,clear=709,ko=59 2:n=2304,value=12183,clear=2268,ko=36 3:n=2304,value=12450,clear=2304,ko=0 4:n=768,value=10017,clear=632,ko=136
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26952
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild HITMONLEE L5: flee or spend medicine; HP 29/35 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27162
+wild HITMONLEE L5: flee or spend medicine; HP 29/35 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 36679
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CHANSEY L8 SAND VEIL [35, 21, 12, 9, 22, 16] ["DYNAMICPUNCH", "BOUNCE", "EXTREMESPEED", "LEER"] strength=7776
+Checkpoint: crossing-v1 estimated scout minus keep value -0.045365; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 35/35 status 00 bag [64, 13]
+legal: keep scout
+Alternative: scout
+commit	5	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#6 frame 38284
+wild EXPLOUD L8: flee or spend medicine; HP 6/35 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	6	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=39077 wins=1 status=t47,45: lead fainted in field or wild encounter

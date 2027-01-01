@@ -1,0 +1,53 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [23]
+battle lab wins=0 map=4003 | SNEASEL L5 HP 27/27 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[27, 15, 6, 17, 13, 6] status=00
+vs WURMPLE L8 bar 48/48 public types=[6, 6] BST=195
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FAKE TEARS power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: ASSIST power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=243 transitions=10185 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=7873,clear=1717,ko=875 2:n=1056,value=5706,clear=529,ko=527 4:n=2592,value=12315,clear=2567,ko=25
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 34778
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SNEASEL L6 INSOMNIA [30, 17, 6, 19, 15, 6] ["FAKE TEARS", "OCTAZOOKA", "ASSIST", "ERUPTION"] strength=6840
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 30/30 status 00 bag [23, 192, 13]
+legal: keep scout
+Alternative: keep
+commit	2	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#3 frame 35611
+Forest: WALREIN L8; commit on capture, without checking its stats | map 1000 level 6 HP 30/30 status 00 bag [23, 192, 13]
+legal: catch pass keep
+Alternative: pass
+commit	3	catch	Forest candidate: level 8, public BST 530, encounter 1. Compare potential to capture exposure without seeing stats.
+#4 frame 35611
+wild capture: 4 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	4	ball	Spend one reserved capture attempt without attacking the wild target.
+#5 frame 36440
+wild capture: 3 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 37209
+wild capture: 2 throws in budget, HP 5/30; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 25 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 0 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	6	flee	Break off a catch when another observed hit would knock out the lead.
+#7 frame 37209
+wild WALREIN L8: flee or spend medicine; HP 5/30 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	7	item2	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=37899 wins=1 status=lead fainted in field or wild encounter

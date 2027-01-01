@@ -1,0 +1,72 @@
+#1 frame 9789
+Bedroom PC withdrawn; bag IDs [110]
+battle lab wins=0 map=4003 | SPINARAK L5 HP 18/18 HUSTLE effective [hp,atk,def,spe,spa,spd]=[18, 12, 9, 9, 11, 6] status=00
+vs MACHOP L8 bar 48/48 public types=[1, 1] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: ASSIST power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=80 unavailable
+2: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+3: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=80
+Exposure: DIG requires a charging turn under ordinary conditions.
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1831 transitions=13976 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=283,clear=250,ko=2342 3:n=1056,value=155,clear=92,ko=964 4:n=2592,value=859,clear=361,ko=2231
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10230
+battle lab wins=0 map=4003 | SPINARAK L5 HP 18/18 HUSTLE effective [hp,atk,def,spe,spa,spd]=[18, 12, 9, 9, 11, 6] status=00
+vs MACHOP L8 bar 26/48 public types=[1, 1] BST=305
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: ASSIST power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=80 unavailable
+2: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+3: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=80
+Exposure: DIG requires a charging turn under ordinary conditions.
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 9 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=514 transitions=11720 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=2300,clear=639,ko=1953 3:n=1056,value=1943,clear=233,ko=823 4:n=2592,value=2668,clear=710,ko=1882
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10562
+battle lab wins=0 map=4003 | SPINARAK L5 HP 12/18 HUSTLE effective [hp,atk,def,spe,spa,spd]=[18, 12, 9, 9, 11, 6] status=00
+vs MACHOP L8 bar 6/48 public types=[1, 1] BST=305
+Exposure: since previous prompt HP 18 -> 12, opposing bar 26 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: ASSIST power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=80 unavailable
+2: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+3: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=80
+Exposure: DIG requires a charging turn under ordinary conditions.
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 8 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=55 transitions=9351 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=11474,clear=2404,ko=188 3:n=2592,value=10816,clear=2287,ko=305 4:n=1056,value=10697,clear=919,ko=137
+Alternative: move3
+commit	3	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 11196
+level-up: ERUPTION power=150 acc=100 type=10 prio=0
+1: ASSIST power=0 acc=100 type=0 prio=0
+2: FLAMETHROWER power=95 acc=100 type=10 prio=0
+3: DIG power=60 acc=100 type=4 prio=0 contact
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 27624
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild GOREBYSS L6: flee or spend medicine; HP 4/22 status=00
+item1: id=19 heal=999
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: flee
+commit	5	item2	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 28318
+wild GOREBYSS L6: flee or spend medicine; HP 5/22 status=00
+item1: id=19 heal=999
+legal: flee item1
+Alternative: flee
+commit	6	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=30060 wins=1 status=n: lead fainted in field or wild encounter

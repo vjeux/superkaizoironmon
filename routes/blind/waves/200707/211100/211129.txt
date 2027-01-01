@@ -1,0 +1,748 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [216]
+battle lab wins=0 map=4003 | AZUMARILL L5 HP 18/18 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[18, 11, 13, 13, 8, 16] status=00
+vs PICHU L8 bar 48/48 public types=[13, 13] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=4 slower=4. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+3: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=75
+4: MEDITATE power=0 acc=0 type=14 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=852 transitions=15157 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=10464,clear=2219,ko=373 3:n=2592,value=8524,clear=1848,ko=744 4:n=1056,value=7124,clear=643,ko=413
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10139
+battle lab wins=0 map=4003 | AZUMARILL L5 HP 13/18 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[18, 11, 13, 13, 8, 16] status=00
+vs PICHU L8 bar 12/48 public types=[13, 13] BST=205
+Exposure: since previous prompt HP 18 -> 13, opposing bar 48 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=4 slower=4. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+3: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=75
+4: MEDITATE power=0 acc=0 type=14 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=215 transitions=11210 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=12407,clear=2585,ko=7 3:n=1056,value=12204,clear=1041,ko=15 4:n=2592,value=12155,clear=2548,ko=44
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10598
+level-up: FURY ATTACK power=15 acc=85 type=0 prio=0 contact
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0
+2: SONICBOOM power=1 acc=90 type=0 prio=0
+3: IRON TAIL power=100 acc=75 type=8 prio=0 contact
+4: MEDITATE power=0 acc=0 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36132
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: AZUMARILL L6 SAND VEIL [20, 13, 15, 15, 9, 18] ["FURY ATTACK", "SONICBOOM", "IRON TAIL", "MEDITATE"] strength=8550
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 20/20 status 00 bag [216, 32, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37063
+Forest: TORKOAL L8; commit on capture, without checking its stats | map 1000 level 6 HP 20/20 status 00 bag [216, 32, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 470, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37063
+wild capture: 4 throws in budget, HP 20/20; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 37888
+wild capture: 3 throws in budget, HP 15/20; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 5 HP loss repeats: failed throw or failed escape -> 10 HP; heal 20 then take a hit -> 15 HP; heal then two hits -> 10 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 38813
+wild capture: 2 throws in budget, HP 12/20; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 5 HP loss repeats: failed throw or failed escape -> 7 HP; heal 20 then take a hit -> 15 HP; heal then two hits -> 10 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39622
+wild capture: 1 throws in budget, HP 6/20; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 6 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 14 HP; heal then two hits -> 8 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	9	item2	Survive another observed hit before risking a throw.
+#10 frame 40428
+wild capture: 1 throws in budget, HP 12/20; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 53303
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | TORKOAL L8 HP 28/28 PICKUP effective [hp,atk,def,spe,spa,spd]=[28, 15, 18, 21, 20, 20] status=00
+vs KIRLIA L9 bar 48/48 public types=[14, 14] BST=278
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=769 transitions=28546 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=14928,clear=4545,ko=63 2:n=1536,value=14514,clear=1481,ko=55 3:n=1536,value=14283,clear=1464,ko=72 4:n=4608,value=15180,clear=4579,ko=29
+Alternative: move1
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 54037
+battle trainer wins=1 map=1000 | TORKOAL L8 HP 27/28 PICKUP effective [hp,atk,def,spe,spa,spd]=[28, 15, 18, 21, 20, 20] status=00
+vs KIRLIA L9 bar 39/48 public types=[14, 14] BST=278
+Exposure: since previous prompt HP 28 -> 27, opposing bar 48 -> 39. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=315 transitions=24313 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=14760,clear=4549,ko=59 2:n=1536,value=14669,clear=1511,ko=25 3:n=1536,value=14060,clear=1463,ko=73 4:n=4608,value=15041,clear=4592,ko=16
+Alternative: move1
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54640
+battle trainer wins=1 map=1000 | TORKOAL L8 HP 26/28 PICKUP effective [hp,atk,def,spe,spa,spd]=[28, 15, 18, 21, 20, 20] status=00
+vs KIRLIA L9 bar 8/48 public types=[14, 14] BST=278
+Exposure: since previous prompt HP 27 -> 26, opposing bar 39 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=27 transitions=13769 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=15262,clear=4608,ko=0 2:n=1536,value=15199,clear=1534,ko=2 3:n=1536,value=14768,clear=1525,ko=11 4:n=4608,value=15262,clear=4608,ko=0
+Alternative: move1
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 55987
+battle trainer wins=1 map=1000 | TORKOAL L10 HP 28/32 PICKUP effective [hp,atk,def,spe,spa,spd]=[32, 18, 21, 25, 24, 24] status=00
+vs SLOWBRO L9 bar 46/48 public types=[11, 14] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 22 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=943 transitions=29512 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=13088,clear=4170,ko=438 2:n=1536,value=12801,clear=1366,ko=170 3:n=1536,value=12176,clear=1309,ko=227 4:n=4608,value=13724,clear=4309,ko=299
+Alternative: move1
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 56642
+battle trainer wins=1 map=1000 | TORKOAL L10 HP 19/32 PICKUP effective [hp,atk,def,spe,spa,spd]=[32, 18, 21, 25, 24, 24] status=00
+vs SLOWBRO L9 bar 7/48 public types=[11, 14] BST=490
+Exposure: since previous prompt HP 28 -> 19, opposing bar 46 -> 7. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 21 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=16 transitions=13420 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=14547,clear=4608,ko=0 2:n=1536,value=13772,clear=1469,ko=67 3:n=1536,value=12189,clear=1338,ko=198 4:n=4608,value=14547,clear=4608,ko=0
+Alternative: move1
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 58361
+Checkpoint: lead Summary confirmed no Pickup item after the trainer.
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 21/34 status 00 bag [216, 32, 96, 107]
+legal: press center
+Alternative: press
+commit	16	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#17 frame 66337
+battle trainer wins=2 map=1000 | TORKOAL L11 HP 34/34 PICKUP effective [hp,atk,def,spe,spa,spd]=[34, 20, 23, 27, 26, 26] status=00
+vs MEGANIUM L11 bar 48/48 public types=[12, 12] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=20040 transitions=67087 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9627,clear=996,ko=422 2:n=4608,value=9907,clear=3135,ko=1251 3:n=1536,value=9039,clear=932,ko=458 4:n=4608,value=10324,clear=3236,ko=1132
+Alternative: move2
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 66668
+battle trainer wins=2 map=1000 | TORKOAL L11 HP 34/34 PICKUP effective [hp,atk,def,spe,spa,spd]=[34, 20, 23, 27, 26, 26] status=00
+vs MEGANIUM L11 bar 43/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 34 -> 34, opposing bar 48 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=31280 transitions=85644 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=8541,clear=2584,ko=1431 2:n=4608,value=8782,clear=2677,ko=1388 3:n=1536,value=6457,clear=532,ko=519 4:n=1536,value=7758,clear=752,ko=510
+Alternative: move1
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 67005
+battle trainer wins=2 map=1000 | TORKOAL L11 HP 34/34 PICKUP effective [hp,atk,def,spe,spa,spd]=[34, 20, 23, 27, 26, 26] status=00
+vs MEGANIUM L11 bar 32/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 34 -> 34, opposing bar 43 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=8286 transitions=56764 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11255,clear=1203,ko=333 2:n=4608,value=12630,clear=3958,ko=650 3:n=1536,value=10464,clear=1123,ko=384 4:n=4608,value=11596,clear=3699,ko=903
+Alternative: move4
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 67254
+battle trainer wins=2 map=1000 | TORKOAL L11 HP 25/34 PICKUP effective [hp,atk,def,spe,spa,spd]=[34, 20, 23, 27, 26, 26] status=00
+vs MEGANIUM L11 bar 21/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 34 -> 25, opposing bar 32 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 28 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1777 transitions=34388 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11419,clear=3739,ko=869 2:n=4608,value=12235,clear=3950,ko=658 3:n=1536,value=10016,clear=1117,ko=419 4:n=1536,value=10230,clear=1137,ko=399
+Alternative: move1
+commit	20	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 67509
+battle trainer wins=2 map=1000 | TORKOAL L11 HP 25/34 PICKUP effective [hp,atk,def,spe,spa,spd]=[34, 20, 23, 27, 26, 26] status=00
+vs MEGANIUM L11 bar 9/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 25 -> 25, opposing bar 21 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 27 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=203 transitions=19646 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12682,clear=4066,ko=542 2:n=4608,value=13751,clear=4336,ko=272 3:n=1536,value=12274,clear=1320,ko=216 4:n=1536,value=12446,clear=1336,ko=200
+Alternative: move1
+commit	21	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 68589
+battle trainer wins=2 map=1000 | TORKOAL L13 HP 30/39 PICKUP effective [hp,atk,def,spe,spa,spd]=[39, 22, 26, 31, 30, 30] status=00
+vs SEEL L11 bar 48/48 public types=[11, 11] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 26 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2042 transitions=38183 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13437,clear=1426,ko=110 2:n=4608,value=13606,clear=4326,ko=282 3:n=1536,value=12834,clear=1373,ko=163 4:n=4608,value=13899,clear=4393,ko=215
+Alternative: move2
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 68818
+battle trainer wins=2 map=1000 | TORKOAL L13 HP 30/39 PICKUP effective [hp,atk,def,spe,spa,spd]=[39, 22, 26, 31, 30, 30] status=00
+vs SEEL L11 bar 25/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 30 -> 30, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 26 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=158 transitions=24234 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14615,clear=4581,ko=27 2:n=1536,value=14672,clear=1530,ko=6 3:n=1536,value=14443,clear=1512,ko=24 4:n=4608,value=14769,clear=4597,ko=11
+Alternative: move1
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 69149
+battle trainer wins=2 map=1000 | TORKOAL L13 HP 18/39 PICKUP effective [hp,atk,def,spe,spa,spd]=[39, 22, 26, 31, 30, 30] status=00
+vs SEEL L11 bar 1/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 30 -> 18, opposing bar 25 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 26 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 22 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5 transitions=12611 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14229,clear=1536,ko=0 2:n=4608,value=14229,clear=4608,ko=0 3:n=1536,value=13696,clear=1489,ko=47 4:n=4608,value=14229,clear=4608,ko=0
+Alternative: move2
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 69648
+battle trainer wins=2 map=1000 | TORKOAL L13 HP 18/39 PICKUP effective [hp,atk,def,spe,spa,spd]=[39, 22, 26, 31, 30, 30] status=00
+vs NATU L11 bar 48/48 public types=[14, 2] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 26 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 21 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=411 transitions=24603 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12921,clear=4274,ko=334 2:n=1536,value=12777,clear=1413,ko=123 3:n=1536,value=11946,clear=1332,ko=204 4:n=4608,value=13569,clear=4447,ko=161
+Alternative: move1
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 69960
+battle trainer wins=2 map=1000 | TORKOAL L13 HP 18/39 PICKUP effective [hp,atk,def,spe,spa,spd]=[39, 22, 26, 31, 30, 30] status=00
+vs NATU L11 bar 3/48 public types=[14, 2] BST=320
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 26 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6 transitions=12733 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14228,clear=4608,ko=0 2:n=1536,value=14227,clear=1536,ko=0 3:n=1536,value=13965,clear=1515,ko=21 4:n=4608,value=14228,clear=4608,ko=0
+Alternative: move1
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 70476
+level-up: FAKE OUT power=40 acc=100 type=0 prio=1
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact
+3: BIND power=15 acc=75 type=0 prio=0 contact
+4: BITE power=60 acc=100 type=17 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	27	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#28 frame 71556
+Checkpoint: lead Summary confirmed no Pickup item after the trainer.
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 20/41 status 00 bag [216, 32, 96, 107]
+legal: press center
+Alternative: press
+commit	28	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#29 frame 81067
+battle trainer wins=3 map=1000 | TORKOAL L14 HP 41/41 PICKUP effective [hp,atk,def,spe,spa,spd]=[41, 24, 28, 33, 32, 32] status=00
+vs STARMIE L11 bar 48/48 public types=[11, 14] BST=520
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1836 transitions=32747 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13981,clear=4391,ko=217 2:n=1536,value=13870,clear=1460,ko=76 3:n=1536,value=13200,clear=1399,ko=137 4:n=4608,value=14691,clear=4535,ko=73
+Alternative: move1
+commit	29	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 81399
+battle trainer wins=3 map=1000 | TORKOAL L14 HP 41/41 PICKUP effective [hp,atk,def,spe,spa,spd]=[41, 24, 28, 33, 32, 32] status=00
+vs STARMIE L11 bar 31/48 public types=[11, 14] BST=520
+Exposure: since previous prompt HP 41 -> 41, opposing bar 48 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=525 transitions=27381 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14942,clear=4592,ko=16 2:n=1536,value=14575,clear=1517,ko=19 3:n=1536,value=14143,clear=1485,ko=51 4:n=4608,value=15075,clear=4596,ko=12
+Alternative: move1
+commit	30	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 81657
+battle trainer wins=3 map=1000 | TORKOAL L14 HP 41/41 PICKUP effective [hp,atk,def,spe,spa,spd]=[41, 24, 28, 33, 32, 32] status=00
+vs STARMIE L11 bar 31/48 public types=[11, 14] BST=520
+Exposure: since previous prompt HP 41 -> 41, opposing bar 31 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=525 transitions=27381 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14942,clear=4592,ko=16 2:n=1536,value=14575,clear=1517,ko=19 3:n=1536,value=14143,clear=1485,ko=51 4:n=4608,value=15075,clear=4596,ko=12
+Alternative: move1
+commit	31	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 81917
+battle trainer wins=3 map=1000 | TORKOAL L14 HP 41/41 PICKUP effective [hp,atk,def,spe,spa,spd]=[41, 24, 28, 33, 32, 32] status=00
+vs STARMIE L11 bar 31/48 public types=[11, 14] BST=520
+Exposure: since previous prompt HP 41 -> 41, opposing bar 31 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 22 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=525 transitions=27381 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14942,clear=4592,ko=16 2:n=1536,value=14575,clear=1517,ko=19 3:n=1536,value=14143,clear=1485,ko=51 4:n=4608,value=15075,clear=4596,ko=12
+Alternative: move1
+commit	32	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 82246
+battle trainer wins=3 map=1000 | TORKOAL L14 HP 41/41 PICKUP effective [hp,atk,def,spe,spa,spd]=[41, 24, 28, 33, 32, 32] status=00
+vs STARMIE L11 bar 12/48 public types=[11, 14] BST=520
+Exposure: since previous prompt HP 41 -> 41, opposing bar 31 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 21 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=77 transitions=15675 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15460,clear=4608,ko=0 2:n=1536,value=15247,clear=1536,ko=0 3:n=1536,value=14897,clear=1532,ko=4 4:n=4608,value=15522,clear=4608,ko=0
+Alternative: move1
+commit	33	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 83051
+battle trainer wins=3 map=1000 | TORKOAL L15 HP 43/43 PICKUP effective [hp,atk,def,spe,spa,spd]=[43, 25, 30, 35, 34, 34] status=00
+vs SHELGON L12 bar 48/48 public types=[16, 16] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4444 transitions=42888 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13714,clear=1448,ko=88 2:n=4608,value=14101,clear=4449,ko=159 3:n=1536,value=13217,clear=1409,ko=127 4:n=4608,value=14393,clear=4489,ko=119
+Alternative: move2
+commit	34	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 83559
+battle trainer wins=3 map=1000 | TORKOAL L15 HP 33/43 PICKUP effective [hp,atk,def,spe,spa,spd]=[43, 25, 30, 35, 34, 34] status=00
+vs SHELGON L12 bar 30/48 public types=[16, 16] BST=420
+Exposure: since previous prompt HP 43 -> 33, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 19 special ability-adjusted acc=100
+item4: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item4
+Tree: nodes=501 transitions=31532 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=Some(4) cure=None weather=None 1:n=864,value=14382,clear=863,ko=1 2:n=4320,value=14418,clear=4317,ko=3 3:n=864,value=14198,clear=862,ko=2 4:n=4320,value=14577,clear=4320,ko=0 5:n=2256,value=14360,clear=2256,ko=0
+Alternative: move2
+commit	35	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 83777
+battle trainer wins=3 map=1000 | TORKOAL L15 HP 33/43 PICKUP effective [hp,atk,def,spe,spa,spd]=[43, 25, 30, 35, 34, 34] status=00
+vs SHELGON L12 bar 14/48 public types=[16, 16] BST=420
+Exposure: since previous prompt HP 33 -> 33, opposing bar 30 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 18 special ability-adjusted acc=100
+item4: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item4
+Tree: nodes=77 transitions=19226 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=Some(4) cure=None weather=None 1:n=864,value=14670,clear=864,ko=0 2:n=4320,value=14715,clear=4320,ko=0 3:n=864,value=14505,clear=864,ko=0 4:n=4320,value=14963,clear=4320,ko=0 5:n=2256,value=14689,clear=2256,ko=0
+Alternative: move2
+commit	36	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 85266
+Checkpoint: lead Summary confirmed no Pickup item after the trainer.
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 36/46 status 00 bag [216, 32, 96, 107, 21]
+legal: press center
+Alternative: press
+commit	37	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#38 frame 96562
+battle trainer wins=4 map=1000 | TORKOAL L16 HP 46/46 PICKUP effective [hp,atk,def,spe,spa,spd]=[46, 26, 32, 37, 36, 36] status=00
+vs LOMBRE L11 bar 48/48 public types=[11, 12] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1147 transitions=32402 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14960,clear=1533,ko=3 2:n=4608,value=15017,clear=4604,ko=4 3:n=1536,value=14821,clear=1531,ko=5 4:n=4608,value=15146,clear=4604,ko=4
+Alternative: move2
+commit	38	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 96926
+battle trainer wins=4 map=1000 | TORKOAL L16 HP 46/46 PICKUP effective [hp,atk,def,spe,spa,spd]=[46, 26, 32, 37, 36, 36] status=00
+vs LOMBRE L11 bar 38/48 public types=[11, 12] BST=340
+Exposure: since previous prompt HP 46 -> 46, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=582 transitions=27506 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15053,clear=1533,ko=3 2:n=4608,value=15146,clear=4608,ko=0 3:n=1536,value=14924,clear=1533,ko=3 4:n=4608,value=15270,clear=4608,ko=0
+Alternative: move2
+commit	39	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 97254
+battle trainer wins=4 map=1000 | TORKOAL L16 HP 39/46 PICKUP effective [hp,atk,def,spe,spa,spd]=[46, 26, 32, 37, 36, 36] status=00
+vs LOMBRE L11 bar 12/48 public types=[11, 12] BST=340
+Exposure: since previous prompt HP 46 -> 39, opposing bar 38 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+item4: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item4
+Tree: nodes=44 transitions=15186 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=Some(4) cure=None weather=None 1:n=2256,value=15119,clear=2256,ko=0 2:n=4320,value=15125,clear=4320,ko=0 3:n=864,value=14818,clear=864,ko=0 4:n=4320,value=15156,clear=4320,ko=0 5:n=864,value=14763,clear=864,ko=0
+Alternative: move2
+commit	40	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 97785
+battle trainer wins=4 map=1000 | TORKOAL L16 HP 39/46 PICKUP effective [hp,atk,def,spe,spa,spd]=[46, 26, 32, 37, 36, 36] status=00
+vs SCIZOR L11 bar 48/48 public types=[6, 8] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=1 slower=3. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 22 special ability-adjusted acc=100
+item4: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item4
+Tree: nodes=37727 transitions=86391 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(4) cure=None weather=None 1:n=2256,value=9406,clear=1322,ko=360 2:n=4320,value=10316,clear=2867,ko=552 3:n=864,value=8532,clear=434,ko=146 4:n=4320,value=10111,clear=2749,ko=571 5:n=864,value=7159,clear=403,ko=265
+Alternative: move4
+commit	41	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 98106
+battle trainer wins=4 map=1000 | TORKOAL L16 HP 39/46 PICKUP effective [hp,atk,def,spe,spa,spd]=[46, 26, 32, 37, 36, 36] status=00
+vs SCIZOR L11 bar 36/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 39 -> 39, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=1 slower=3. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 22 special ability-adjusted acc=100
+item4: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item4
+Tree: nodes=15800 transitions=68155 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(4) cure=None weather=None 1:n=2256,value=12711,clear=2025,ko=201 2:n=4320,value=13403,clear=4072,ko=248 3:n=864,value=12118,clear=727,ko=84 4:n=4320,value=13437,clear=4083,ko=223 5:n=864,value=10910,clear=684,ko=151
+Alternative: move2
+commit	42	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 98432
+battle trainer wins=4 map=1000 | TORKOAL L16 HP 39/46 PICKUP effective [hp,atk,def,spe,spa,spd]=[46, 26, 32, 37, 36, 36] status=00
+vs SCIZOR L11 bar 24/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 39 -> 39, opposing bar 36 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=1 slower=3. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 21 special ability-adjusted acc=100
+item4: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item4
+Tree: nodes=1175 transitions=34065 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(4) cure=None weather=None 1:n=2256,value=13940,clear=2166,ko=90 2:n=4320,value=14345,clear=4244,ko=76 3:n=864,value=13782,clear=823,ko=41 4:n=4320,value=14506,clear=4263,ko=57 5:n=864,value=13769,clear=832,ko=32
+Alternative: move2
+commit	43	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 98712
+battle trainer wins=4 map=1000 | TORKOAL L16 HP 39/46 PICKUP effective [hp,atk,def,spe,spa,spd]=[46, 26, 32, 37, 36, 36] status=00
+vs SCIZOR L11 bar 11/48 public types=[6, 8] BST=500
+Exposure: since previous prompt HP 39 -> 39, opposing bar 24 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=1 slower=3. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+item4: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item4
+Tree: nodes=110 transitions=16866 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=Some(4) cure=None weather=None 1:n=2256,value=14689,clear=2247,ko=9 2:n=4320,value=15098,clear=4314,ko=6 3:n=864,value=14704,clear=863,ko=1 4:n=4320,value=15156,clear=4320,ko=0 5:n=864,value=14667,clear=863,ko=1
+Alternative: move2
+commit	44	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 99240
+level-up: PSYCH UP power=0 acc=0 type=0 prio=0
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact
+3: BIND power=15 acc=75 type=0 prio=0 contact
+4: BITE power=60 acc=100 type=17 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	45	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#46 frame 99845
+battle trainer wins=4 map=1000 | TORKOAL L17 HP 38/48 PICKUP effective [hp,atk,def,spe,spa,spd]=[48, 28, 33, 39, 38, 38] status=00
+vs PILOSWINE L11 bar 48/48 public types=[15, 4] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 19 special ability-adjusted acc=100
+item4: bag id=21 heal=200
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item4
+Tree: nodes=3648 transitions=40989 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(4) cure=None weather=Some(0) 1:n=2256,value=13817,clear=2209,ko=47 2:n=4320,value=13917,clear=4259,ko=61 3:n=864,value=13372,clear=828,ko=36 4:n=4320,value=14134,clear=4281,ko=39 5:n=864,value=13158,clear=822,ko=42
+Alternative: move2
+commit	46	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 100305
+battle trainer wins=4 map=1000 | TORKOAL L17 HP 35/48 PICKUP effective [hp,atk,def,spe,spa,spd]=[48, 28, 33, 39, 38, 38] status=00
+vs PILOSWINE L11 bar 33/48 public types=[15, 4] BST=450
+Exposure: since previous prompt HP 38 -> 35, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 18 special ability-adjusted acc=100
+item4: bag id=21 heal=200
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item4
+Tree: nodes=1223 transitions=35554 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(4) cure=None weather=Some(0) 1:n=2256,value=13899,clear=2221,ko=35 2:n=4320,value=14105,clear=4300,ko=20 3:n=864,value=13488,clear=835,ko=29 4:n=4320,value=14030,clear=4291,ko=29 5:n=864,value=13310,clear=829,ko=35
+Alternative: move4
+commit	47	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#48 frame 100740
+battle trainer wins=4 map=1000 | TORKOAL L17 HP 30/48 PICKUP effective [hp,atk,def,spe,spa,spd]=[48, 28, 33, 39, 38, 38] status=00
+vs PILOSWINE L11 bar 25/48 public types=[15, 4] BST=450
+Exposure: since previous prompt HP 35 -> 30, opposing bar 33 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 28 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 18 special ability-adjusted acc=100
+item4: bag id=21 heal=200
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item4
+Tree: nodes=342 transitions=34429 predictor=pressure reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=Some(4) cure=None weather=Some(0) 1:n=2256,value=14265,clear=2256,ko=0 2:n=864,value=14108,clear=864,ko=0 3:n=864,value=14095,clear=864,ko=0 4:n=4320,value=14293,clear=4320,ko=0 5:n=4320,value=14496,clear=4320,ko=0
+Alternative: move4
+commit	48	item4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#49 frame 101633
+battle trainer wins=4 map=1000 | TORKOAL L17 HP 45/48 PICKUP effective [hp,atk,def,spe,spa,spd]=[48, 28, 33, 39, 38, 38] status=00
+vs PILOSWINE L11 bar 25/48 public types=[15, 4] BST=450
+Exposure: since previous prompt HP 30 -> 45, opposing bar 25 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 28 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 18 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=194 transitions=29813 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=15013,clear=4608,ko=0 2:n=1536,value=14852,clear=1536,ko=0 3:n=1536,value=14835,clear=1536,ko=0 4:n=4608,value=15046,clear=4608,ko=0
+Alternative: move1
+commit	49	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#50 frame 102096
+battle trainer wins=4 map=1000 | TORKOAL L17 HP 42/48 PICKUP effective [hp,atk,def,spe,spa,spd]=[48, 28, 33, 39, 38, 38] status=00
+vs PILOSWINE L11 bar 12/48 public types=[15, 4] BST=450
+Exposure: since previous prompt HP 45 -> 42, opposing bar 25 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 28 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 17 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=44 transitions=17947 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=15104,clear=4608,ko=0 2:n=1536,value=14933,clear=1536,ko=0 3:n=1536,value=14878,clear=1536,ko=0 4:n=4608,value=15204,clear=4608,ko=0
+Alternative: move1
+commit	50	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#51 frame 103555
+Checkpoint: lead Summary confirmed no Pickup item after the trainer.
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 18 HP 44/50 status 00 bag [216, 32, 96, 107]
+legal: press center
+Alternative: press
+commit	51	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#52 frame 117684
+battle trainer wins=5 map=1000 | TORKOAL L18 HP 50/50 PICKUP effective [hp,atk,def,spe,spa,spd]=[50, 29, 35, 41, 40, 40] status=00
+vs RATTATA L14 bar 48/48 public types=[0, 0] BST=253
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=706 transitions=28975 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15034,clear=1533,ko=3 2:n=4608,value=15112,clear=4606,ko=2 3:n=1536,value=14890,clear=1530,ko=6 4:n=4608,value=15233,clear=4605,ko=3
+Alternative: move2
+commit	52	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#53 frame 128907
+Checkpoint: lead Summary confirmed no Pickup item after the trainer.
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 18 HP 50/50 status 00 bag [216, 32, 96, 107, 34]
+legal: rival skip
+Alternative: skip
+commit	53	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#54 frame 131225
+battle trainer wins=6 map=3041 | TORKOAL L18 HP 50/50 PICKUP effective [hp,atk,def,spe,spa,spd]=[50, 29, 35, 41, 40, 40] status=00
+vs GLALIE L14 bar 48/48 public types=[15, 15] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=7010 transitions=47518 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12943,clear=1382,ko=154 2:n=4608,value=13481,clear=4298,ko=310 3:n=1536,value=12353,clear=1333,ko=203 4:n=4608,value=13863,clear=4370,ko=238
+Alternative: move2
+commit	54	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#55 frame 131449
+battle trainer wins=6 map=3041 | TORKOAL L18 HP 50/50 PICKUP effective [hp,atk,def,spe,spa,spd]=[50, 29, 35, 41, 40, 40] status=00
+vs GLALIE L14 bar 32/48 public types=[15, 15] BST=480
+Exposure: since previous prompt HP 50 -> 50, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=600 transitions=30727 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14388,clear=1499,ko=37 2:n=4608,value=14661,clear=4556,ko=52 3:n=1536,value=13993,clear=1466,ko=70 4:n=4608,value=14874,clear=4556,ko=52
+Alternative: move2
+commit	55	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#56 frame 131783
+battle trainer wins=6 map=3041 | TORKOAL L18 HP 42/50 PICKUP effective [hp,atk,def,spe,spa,spd]=[50, 29, 35, 41, 40, 40] status=01
+vs GLALIE L14 bar 15/48 public types=[15, 15] BST=480
+Exposure: since previous prompt HP 50 -> 42, opposing bar 32 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+item1: bag id=32 heal=0
+legal: move1 move2 move3 move4 item1
+Tree: nodes=345 transitions=33022 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=Some(1) weather=None 1:n=864,value=14479,clear=863,ko=1 2:n=2256,value=14433,clear=2255,ko=1 3:n=864,value=14458,clear=863,ko=1 4:n=4320,value=14490,clear=4319,ko=1 6:n=4320,value=14668,clear=4320,ko=0
+Alternative: move4
+commit	56	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#57 frame 132398
+battle trainer wins=6 map=3041 | TORKOAL L18 HP 34/50 PICKUP effective [hp,atk,def,spe,spa,spd]=[50, 29, 35, 41, 40, 40] status=00
+vs GLALIE L14 bar 15/48 public types=[15, 15] BST=480
+Exposure: since previous prompt HP 42 -> 34, opposing bar 15 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=102 transitions=19242 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14435,clear=1536,ko=0 2:n=4608,value=14458,clear=4608,ko=0 3:n=1536,value=14315,clear=1536,ko=0 4:n=4608,value=14754,clear=4608,ko=0
+Alternative: move2
+commit	57	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#58 frame 132915
+battle trainer wins=6 map=3041 | TORKOAL L18 HP 26/50 PICKUP effective [hp,atk,def,spe,spa,spd]=[50, 29, 35, 41, 40, 40] status=01
+vs GLALIE L14 bar 1/48 public types=[15, 15] BST=480
+Exposure: since previous prompt HP 34 -> 26, opposing bar 15 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 22 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=2117 transitions=34985 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9378,clear=1064,ko=464 2:n=4608,value=9533,clear=3237,ko=1344 3:n=1536,value=9356,clear=1064,ko=464 4:n=4608,value=9533,clear=3237,ko=1344
+Alternative: move2
+commit	58	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#59 frame 133134
+battle trainer wins=6 map=3041 | TORKOAL L18 HP 17/50 PICKUP effective [hp,atk,def,spe,spa,spd]=[50, 29, 35, 41, 40, 40] status=01
+vs GLALIE L14 bar 1/48 public types=[15, 15] BST=480
+Exposure: since previous prompt HP 26 -> 17, opposing bar 1 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 22 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=1111 transitions=29137 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=7423,clear=883,ko=649 2:n=4608,value=7623,clear=2713,ko=1886 3:n=1536,value=7399,clear=883,ko=649 4:n=4608,value=7623,clear=2713,ko=1886
+Alternative: move2
+commit	59	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#60 frame 133705
+battle trainer wins=6 map=3041 | TORKOAL L18 HP 17/50 PICKUP effective [hp,atk,def,spe,spa,spd]=[50, 29, 35, 41, 40, 40] status=00
+vs PICHU L14 bar 48/48 public types=[13, 13] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 21 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=459 transitions=25964 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13080,clear=1482,ko=54 2:n=4608,value=13273,clear=4502,ko=106 3:n=1536,value=11998,clear=1378,ko=158 4:n=4608,value=13618,clear=4569,ko=39
+Alternative: move2
+commit	60	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#61 frame 133939
+battle trainer wins=6 map=3041 | TORKOAL L18 HP 17/50 PICKUP effective [hp,atk,def,spe,spa,spd]=[50, 29, 35, 41, 40, 40] status=00
+vs PICHU L14 bar 21/48 public types=[13, 13] BST=205
+Exposure: since previous prompt HP 17 -> 17, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=42 transitions=15776 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13746,clear=1526,ko=10 2:n=4608,value=13842,clear=4604,ko=4 3:n=1536,value=13277,clear=1498,ko=38 4:n=4608,value=13938,clear=4608,ko=0
+Alternative: move2
+commit	61	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=135607 wins=7 status=g33,5: Pickup item on lead: discard before any further movement or use

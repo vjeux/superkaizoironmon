@@ -1,0 +1,57 @@
+#1 frame 9795
+Bedroom PC withdrawn; bag IDs [20]
+battle lab wins=0 map=4003 | CLAYDOL L5 HP 17/17 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[17, 18, 23, 8, 12, 13] status=00
+vs SQUIRTLE L8 bar 48/48 public types=[11, 11] BST=314
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100
+4: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3173 transitions=18440 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=4130,clear=997,ko=1595 2:n=2592,value=3869,clear=947,ko=1645 4:n=1056,value=2499,clear=278,ko=778
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10529
+battle lab wins=0 map=4003 | CLAYDOL L5 HP 10/17 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[17, 18, 23, 8, 12, 13] status=00
+vs SQUIRTLE L8 bar 17/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 17 -> 10, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 29 special ability-adjusted acc=100
+2: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100
+4: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=273 transitions=13226 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2304,value=10491,clear=1975,ko=329 2:n=2304,value=10347,clear=1952,ko=352 4:n=768,value=8704,clear=558,ko=210 5:n=768,value=5569,clear=377,ko=391
+Alternative: move2
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 16444
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild VENOMOTH L5: flee or spend medicine; HP 13/18 status=00
+item0: id=20 heal=999
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 16656
+wild VENOMOTH L5: flee or spend medicine; HP 13/18 status=00
+item0: id=20 heal=999
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 17306
+wild NIDORINO L5: flee or spend medicine; HP 13/18 status=00
+item0: id=20 heal=999
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 17594
+wild NIDORINO L5: flee or spend medicine; HP 3/18 status=00
+item0: id=20 heal=999
+legal: flee item0
+Alternative: flee
+commit	6	item0	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=27872 wins=1 status=n: lead fainted in field or wild encounter
