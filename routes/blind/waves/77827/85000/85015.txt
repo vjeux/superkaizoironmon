@@ -1,0 +1,83 @@
+#1 frame 9764
+Bedroom PC withdrawn; bag IDs [43]
+battle lab wins=0 map=4003 | SHROOMISH L5 HP 19/19 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[19, 12, 9, 8, 12, 12] status=00
+vs STARYU L8 bar 48/48 public types=[11, 11] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: EGG BOMB power=100 acc=75 type=0 prio=0 PP 10 physical ability-adjusted acc=75
+4: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2960 transitions=16371 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=-181,clear=189,ko=2882 3:n=3072,value=-130,clear=201,ko=2871
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10107
+battle lab wins=0 map=4003 | SHROOMISH L5 HP 19/19 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[19, 12, 9, 8, 12, 12] status=00
+vs STARYU L8 bar 28/48 public types=[11, 11] BST=340
+Exposure: since previous prompt HP 19 -> 19, opposing bar 48 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: EGG BOMB power=100 acc=75 type=0 prio=0 PP 9 physical ability-adjusted acc=75
+4: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=359 transitions=11716 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=4642,clear=1294,ko=1778 3:n=3072,value=4590,clear=1282,ko=1790
+Alternative: move3
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11023
+level-up: SHOCK WAVE power=60 acc=0 type=13 prio=0
+1: CAMOUFLAGE power=0 acc=100 type=0 prio=0
+2: SLASH power=70 acc=100 type=0 prio=0 contact
+3: EGG BOMB power=100 acc=75 type=0 prio=0
+4: PSYCH UP power=0 acc=0 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26876
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MANTINE L5: flee or spend medicine; HP 20/23 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 36658
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SHROOMISH L7 RAIN DISH [23, 14, 12, 9, 15, 14] ["SHOCK WAVE", "SLASH", "EGG BOMB", "PSYCH UP"] strength=5724
+Checkpoint: crossing-v1 estimated scout minus keep value +0.024273; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 23/23 status 00 bag [43, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 37497
+Forest: MANTINE L6; commit on capture, without checking its stats | map 1000 level 7 HP 23/23 status 00 bag [43, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 465, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 38217
+wild MANTINE L6: flee or spend medicine; HP 14/23 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 38930
+Forest: MANTINE L5; commit on capture, without checking its stats | map 1000 level 7 HP 14/23 status 00 bag [43, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 465, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 38930
+wild MANTINE L5: flee or spend medicine; HP 14/23 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 39295
+wild MANTINE L5: flee or spend medicine; HP 6/23 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	10	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=39903 wins=1 status=lead fainted in field or wild encounter

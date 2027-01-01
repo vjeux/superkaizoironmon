@@ -1,0 +1,39 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [181]
+battle lab wins=0 map=4003 | SUNKERN L5 HP 18/18 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[18, 7, 7, 9, 10, 8] status=00
+vs BAYLEEF L8 bar 48/48 public types=[12, 12] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1575 transitions=11856 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=-131,clear=69,ko=987 3:n=2592,value=622,clear=315,ko=2277 4:n=2592,value=545,clear=300,ko=2292
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10539
+level-up: BIDE power=1 acc=100 type=0 prio=0 contact
+1: MIRROR MOVE power=0 acc=0 type=2 prio=0
+2: GROWL power=0 acc=100 type=0 prio=0
+3: BLIZZARD power=120 acc=70 type=15 prio=0
+4: FIRE BLAST power=120 acc=85 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36040
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SUNKERN L8 EFFECT SPORE [23, 8, 9, 11, 13, 10] ["MIRROR MOVE", "GROWL", "BLIZZARD", "FIRE BLAST"] strength=3861
+Checkpoint: crossing-v1 estimated scout minus keep value +0.049406; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 23/23 status 00 bag [181, 185, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36945
+Forest: VENOMOTH L8; commit on capture, without checking its stats | map 1000 level 8 HP 23/23 status 00 bag [181, 185, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 450, encounter 1. Compare potential to capture exposure without seeing stats.
+ended: frames=37169 wins=1 status=lead fainted in field or wild encounter

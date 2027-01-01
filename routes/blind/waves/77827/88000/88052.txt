@@ -1,0 +1,61 @@
+#1 frame 9740
+Bedroom PC withdrawn; bag IDs [27]
+battle lab wins=0 map=4003 | SLOWBRO L5 HP 31/31 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[31, 13, 22, 9, 9, 10] status=00
+vs RATTATA L8 bar 48/48 public types=[0, 0] BST=253
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=4 slower=37. Not observed enemy speed.
+1: SUPER FANG power=1 acc=90 type=0 prio=0 contact PP 10 physical ability-adjusted acc=90
+2: FRUSTRATION power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: LEECH SEED power=0 acc=90 type=12 prio=0 PP 10 status ability-adjusted acc=90 unavailable
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=3497 transitions=22721 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=9050,clear=1955,ko=637 2:n=1056,value=7636,clear=686,ko=370 4:n=2592,value=7855,clear=1726,ko=866
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10069
+battle lab wins=0 map=4003 | SLOWBRO L5 HP 29/31 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[31, 13, 22, 9, 9, 10] status=00
+vs RATTATA L8 bar 24/48 public types=[0, 0] BST=253
+Exposure: since previous prompt HP 31 -> 29, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=4 slower=37. Not observed enemy speed.
+1: SUPER FANG power=1 acc=90 type=0 prio=0 contact PP 9 physical ability-adjusted acc=90
+2: FRUSTRATION power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: LEECH SEED power=0 acc=90 type=12 prio=0 PP 10 status ability-adjusted acc=90 unavailable
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4 item0
+Tree: nodes=572 transitions=16577 predictor=pressure reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=768,value=12053,clear=750,ko=18 2:n=2304,value=12103,clear=2258,ko=46 4:n=2304,value=12179,clear=2271,ko=33 5:n=768,value=11685,clear=731,ko=37
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10536
+level-up: SLUDGE power=65 acc=100 type=3 prio=0
+1: SUPER FANG power=1 acc=90 type=0 prio=0 contact
+2: FRUSTRATION power=1 acc=100 type=0 prio=0 contact
+3: LEECH SEED power=0 acc=90 type=12 prio=0
+4: MIST BALL power=70 acc=100 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 14556
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild VENOMOTH L5: flee or spend medicine; HP 31/35 status=00
+item0: id=27 heal=60
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 14823
+wild VENOMOTH L5: flee or spend medicine; HP 27/35 status=00
+item0: id=27 heal=60
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 15037
+wild VENOMOTH L5: flee or spend medicine; HP 27/35 status=00
+item0: id=27 heal=60
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+Checkpoint: trapped after rejected Run. Ball types [], bag [27], available medicines [(0, 27, 60)].
+ended: frames=15054 wins=1 status=n: confirmed wild escape lock: review remaining legal resources

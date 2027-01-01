@@ -1,0 +1,101 @@
+#1 frame 10108
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | POLIWHIRL L5 HP 23/23 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[23, 14, 13, 12, 7, 11] status=00
+vs TYROGUE L8 bar 48/48 public types=[1, 1] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=9 slower=9. Not observed enemy speed.
+1: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=3215 transitions=20596 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=8221,clear=1798,ko=794 2:n=2592,value=8730,clear=1888,ko=704 4:n=1056,value=7315,clear=659,ko=397
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10765
+battle lab wins=0 map=4003 | POLIWHIRL L5 HP 17/23 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[23, 14, 13, 12, 7, 11] status=00
+vs TYROGUE L8 bar 20/48 public types=[1, 1] BST=210
+Exposure: since previous prompt HP 23 -> 17, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=9 slower=9. Not observed enemy speed.
+1: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 9 physical ability-adjusted acc=100
+3: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=321 transitions=14225 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=12159,clear=2555,ko=37 2:n=2592,value=12277,clear=2564,ko=28 4:n=1056,value=12116,clear=1035,ko=21
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11433
+level-up: MEAN LOOK power=0 acc=100 type=0 prio=0
+1: COSMIC POWER power=0 acc=0 type=14 prio=0
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0
+3: SLACK OFF power=0 acc=100 type=0 prio=0
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36781
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: POLIWHIRL L7 SHED SKIN [28, 18, 17, 15, 7, 13] ["COSMIC POWER", "SLUDGE BOMB", "SLACK OFF", "ROCK SLIDE"] strength=11505
+Checkpoint: crossing-v1 estimated scout minus keep value +0.022822; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 28/28 status 00 bag [70, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37697
+Forest: CRADILY L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [70, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 495, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37697
+wild capture: 4 throws in budget, HP 28/28; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38926
+wild capture: 3 throws in budget, HP 25/28; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 3 HP loss repeats: failed throw or failed escape -> 22 HP; heal 20 then take a hit -> 25 HP; heal then two hits -> 22 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39753
+wild capture: 2 throws in budget, HP 8/28; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 17 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 11 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	8	item1	Survive another observed hit before risking a throw.
+#9 frame 40490
+wild capture: 2 throws in budget, HP 23/28; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 41201
+wild capture: 1 throws in budget, HP 14/28; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 42341
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 12/28 status 00 bag [70]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 50669
+battle trainer wins=1 map=1000 | POLIWHIRL L7 HP 28/28 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[28, 18, 17, 15, 7, 13] status=00
+vs GULPIN L9 bar 48/48 public types=[3, 3] BST=302
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=5 slower=18. Not observed enemy speed.
+1: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=15490 transitions=61647 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11400,clear=4064,ko=946 2:n=2064,value=10404,clear=1527,ko=505 4:n=5136,value=11002,clear=3979,ko=1091
+Alternative: move4
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=51090 wins=1 status=t47,45: lead fainted

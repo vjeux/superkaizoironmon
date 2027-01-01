@@ -1,0 +1,126 @@
+#1 frame 9847
+Bedroom PC withdrawn; bag IDs [13]
+battle lab wins=0 map=4003 | ABSOL L5 HP 23/23 PLUS effective [hp,atk,def,spe,spa,spd]=[23, 11, 20, 24, 7, 7] status=00
+vs VENUSAUR L8 bar 48/48 public types=[12, 3] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=4700 transitions=18508 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=474,clear=112,ko=931 3:n=2592,value=661,clear=313,ko=2251 4:n=2592,value=1121,clear=408,ko=2170
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10262
+battle lab wins=0 map=4003 | ABSOL L5 HP 13/23 PLUS effective [hp,atk,def,spe,spa,spd]=[23, 11, 20, 24, 7, 7] status=00
+vs VENUSAUR L8 bar 24/48 public types=[12, 3] BST=525
+Exposure: since previous prompt HP 23 -> 13, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4 item0
+Tree: nodes=309 transitions=13044 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=768,value=8094,clear=523,ko=245 3:n=2304,value=8358,clear=1614,ko=690 4:n=2304,value=10112,clear=1906,ko=398 5:n=768,value=7685,clear=498,ko=270
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11429
+level-up: ACID ARMOR power=0 acc=0 type=3 prio=0
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0
+2: SHOCK WAVE power=60 acc=0 type=13 prio=0
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+4: HEAT WAVE power=100 acc=90 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36440
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ABSOL L9 PLUS [33, 16, 32, 38, 9, 9] ["PAIN SPLIT", "SHOCK WAVE", "THUNDERPUNCH", "HEAT WAVE"] strength=15732
+Checkpoint: crossing-v1 estimated scout minus keep value +0.055166; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 33/33 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37337
+Forest: PORYGON2 L8; commit on capture, without checking its stats | map 1000 level 9 HP 33/33 status 00 bag [13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 515, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37337
+wild capture: 4 throws in budget, HP 33/33; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38178
+wild capture: 3 throws in budget, HP 19/33; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+Exposure: item0: If the observed 14 HP loss repeats: failed throw or failed escape -> 5 HP; heal 20 then take a hit -> 19 HP; heal then two hits -> 5 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 50927
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | PORYGON2 L8 HP 23/23 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[23, 22, 28, 21, 9, 30] status=00
+vs SNORLAX L9 bar 48/48 public types=[0, 0] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 10 special ability-adjusted acc=85
+3: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=11481 transitions=51924 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10890,clear=1163,ko=341 2:n=4608,value=11111,clear=3560,ko=958 3:n=1536,value=10933,clear=1169,ko=335 4:n=4608,value=12110,clear=3821,ko=695
+Alternative: move2
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 51446
+battle trainer wins=1 map=1000 | PORYGON2 L8 HP 14/23 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[23, 22, 28, 21, 9, 30] status=00
+vs SNORLAX L9 bar 48/48 public types=[0, 0] BST=540
+Exposure: since previous prompt HP 23 -> 14, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 10 special ability-adjusted acc=85
+3: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 9 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=4300 transitions=34715 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=1202,clear=225,ko=1311 2:n=4608,value=1317,clear=706,ko=3901 3:n=1536,value=1361,clear=241,ko=1295 4:n=4608,value=2239,clear=987,ko=3621
+Alternative: move2
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 51729
+battle trainer wins=1 map=1000 | PORYGON2 L8 HP 6/23 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[23, 22, 28, 21, 9, 30] status=00
+vs SNORLAX L9 bar 18/48 public types=[0, 0] BST=540
+Exposure: since previous prompt HP 14 -> 6, opposing bar 48 -> 18. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 10 special ability-adjusted acc=85
+3: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 8 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=199 transitions=17701 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=-433,clear=33,ko=831 2:n=2256,value=-335,clear=101,ko=2155 3:n=864,value=-437,clear=33,ko=831 4:n=4320,value=132,clear=332,ko=3988 5:n=4320,value=6977,clear=2331,ko=1989
+Alternative: move4
+commit	10	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 52487
+battle trainer wins=1 map=1000 | PORYGON2 L8 HP 14/23 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[23, 22, 28, 21, 9, 30] status=00
+vs SNORLAX L9 bar 12/48 public types=[0, 0] BST=540
+Exposure: since previous prompt HP 6 -> 14, opposing bar 18 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 10 special ability-adjusted acc=85
+3: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 8 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=126 transitions=19198 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=5595,clear=671,ko=865 2:n=4608,value=5785,clear=2071,ko=2537 3:n=1536,value=5462,clear=658,ko=878 4:n=4608,value=13106,clear=4309,ko=299
+Alternative: move2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=52628 wins=1 status=t47,45: lead fainted

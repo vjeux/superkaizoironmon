@@ -1,0 +1,292 @@
+#1 frame 9748
+Bedroom PC withdrawn; bag IDs [45]
+battle lab wins=0 map=4003 | CARVANHA L5 HP 23/23 BLAZE effective [hp,atk,def,spe,spa,spd]=[23, 8, 12, 11, 8, 11] status=00
+vs GOLEM L8 bar 48/48 public types=[5, 4] BST=485
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=824 transitions=12074 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=8432,clear=1822,ko=770 2:n=2592,value=5415,clear=1243,ko=1349 4:n=1056,value=4863,clear=463,ko=593
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10746
+level-up: METRONOME power=0 acc=0 type=0 prio=0
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact
+3: MINIMIZE power=0 acc=0 type=0 prio=0
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36271
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CARVANHA L8 BLAZE [31, 10, 16, 15, 10, 15] ["HYDRO CANNON", "MACH PUNCH", "MINIMIZE", "SPIKE CANNON"] strength=9450
+Checkpoint: crossing-v1 estimated scout minus keep value +0.007177; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 31/31 status 00 bag [45, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37178
+Forest: SHROOMISH L8; commit on capture, without checking its stats | map 1000 level 8 HP 31/31 status 00 bag [45, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 295, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37935
+Forest: KANGASKHAN L8; commit on capture, without checking its stats | map 1000 level 8 HP 31/31 status 00 bag [45, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 490, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 37935
+wild capture: 4 throws in budget, HP 31/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38644
+wild capture: 3 throws in budget, HP 23/31; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 8 HP loss repeats: failed throw or failed escape -> 15 HP; heal 20 then take a hit -> 23 HP; heal then two hits -> 15 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39329
+wild capture: 2 throws in budget, HP 16/31; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 8 HP loss repeats: failed throw or failed escape -> 8 HP; heal 20 then take a hit -> 23 HP; heal then two hits -> 15 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40174
+wild capture: 1 throws in budget, HP 16/31; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 8 HP loss repeats: failed throw or failed escape -> 8 HP; heal 20 then take a hit -> 23 HP; heal then two hits -> 15 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40949
+wild KANGASKHAN L8: flee or spend medicine; HP 16/31 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 41244
+wild KANGASKHAN L8: flee or spend medicine; HP 16/31 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 41454
+wild KANGASKHAN L8: flee or spend medicine; HP 5/31 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	12	item1	Treat urgent damage or status in battle before attempting another escape.
+#13 frame 42286
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 8 HP 14/31 status 00 bag [45]
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#14 frame 50781
+battle trainer wins=1 map=1000 | CARVANHA L8 HP 31/31 BLAZE effective [hp,atk,def,spe,spa,spd]=[31, 10, 16, 15, 10, 15] status=00
+vs DUSCLOPS L9 bar 48/48 public types=[7, 7] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=7539 transitions=57546 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=12288,value=7311,clear=6804,ko=4844
+Alternative: move2
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 51058
+battle trainer wins=1 map=1000 | CARVANHA L8 HP 31/31 BLAZE effective [hp,atk,def,spe,spa,spd]=[31, 10, 16, 3, 10, 15] status=40
+vs DUSCLOPS L9 bar 48/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=12999 transitions=62929 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=12288,value=6344,clear=5516,ko=4952
+Alternative: move2
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 51532
+battle trainer wins=1 map=1000 | CARVANHA L8 HP 31/31 BLAZE effective [hp,atk,def,spe,spa,spd]=[31, 10, 16, 3, 10, 15] status=40
+vs DUSCLOPS L9 bar 32/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=3626 transitions=52590 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=12288,value=11013,clear=9515,ko=1609
+Alternative: move2
+commit	16	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 52008
+battle trainer wins=1 map=1000 | CARVANHA L8 HP 31/31 BLAZE effective [hp,atk,def,spe,spa,spd]=[31, 10, 16, 3, 10, 15] status=40
+vs DUSCLOPS L9 bar 17/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 31 -> 31, opposing bar 32 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=1266 transitions=41864 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=12288,value=11217,clear=9217,ko=1076
+Alternative: move2
+commit	17	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 52482
+battle trainer wins=1 map=1000 | CARVANHA L8 HP 31/31 BLAZE effective [hp,atk,def,spe,spa,spd]=[31, 10, 16, 3, 10, 15] status=40
+vs DUSCLOPS L9 bar 2/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 31 -> 31, opposing bar 17 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 1 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=129 transitions=16336 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=12288,value=13056,clear=10880,ko=176
+Alternative: move2
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 53809
+battle trainer wins=1 map=1000 | CARVANHA L10 HP 31/36 BLAZE effective [hp,atk,def,spe,spa,spd]=[36, 11, 20, 4, 12, 17] status=40
+vs BAGON L9 bar 48/48 public types=[16, 16] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 0 special ability-adjusted acc=90 unavailable
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move4
+Tree: nodes=31219 transitions=76503 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=7505,clear=3123,ko=2004 4:n=6144,value=8127,clear=3426,ko=1844
+Alternative: move2
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 54243
+battle trainer wins=1 map=1000 | CARVANHA L10 HP 26/36 BLAZE effective [hp,atk,def,spe,spa,spd]=[36, 11, 20, 4, 12, 17] status=40
+vs BAGON L9 bar 41/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 31 -> 26, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 0 special ability-adjusted acc=90 unavailable
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 14 physical ability-adjusted acc=100 unavailable
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2
+Tree: nodes=21056 transitions=76878 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=6763,clear=5829,ko=4665
+Alternative: forced
+commit	20	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 54471
+battle trainer wins=1 map=1000 | CARVANHA L10 HP 26/36 BLAZE effective [hp,atk,def,spe,spa,spd]=[36, 11, 20, 4, 12, 17] status=40
+vs BAGON L9 bar 41/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 26 -> 26, opposing bar 41 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 0 special ability-adjusted acc=90 unavailable
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 14 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move4
+Tree: nodes=24672 transitions=69607 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=7906,clear=3502,ko=2038 4:n=6144,value=8506,clear=3774,ko=1869
+Alternative: move2
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 54913
+battle trainer wins=1 map=1000 | CARVANHA L10 HP 26/36 BLAZE effective [hp,atk,def,spe,spa,spd]=[36, 11, 20, 4, 12, 17] status=40
+vs BAGON L9 bar 35/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 26 -> 26, opposing bar 41 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 0 special ability-adjusted acc=90 unavailable
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 13 physical ability-adjusted acc=100 unavailable
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2
+Tree: nodes=16752 transitions=71612 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=7903,clear=7002,ko=4131
+Alternative: forced
+commit	22	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 55155
+battle trainer wins=1 map=1000 | CARVANHA L10 HP 21/36 BLAZE effective [hp,atk,def,spe,spa,spd]=[36, 11, 20, 4, 12, 17] status=40
+vs BAGON L9 bar 28/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 26 -> 21, opposing bar 35 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 0 special ability-adjusted acc=90 unavailable
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100 unavailable
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 13 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move4
+Tree: nodes=3796 transitions=40988 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=9761,clear=9043,ko=3221
+Alternative: forced
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 55687
+battle trainer wins=1 map=1000 | CARVANHA L10 HP 16/36 BLAZE effective [hp,atk,def,spe,spa,spd]=[36, 11, 20, 4, 12, 17] status=40
+vs BAGON L9 bar 19/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 21 -> 16, opposing bar 28 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 0 special ability-adjusted acc=90 unavailable
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 12 physical ability-adjusted acc=100 unavailable
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2
+Tree: nodes=2646 transitions=45422 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=7875,clear=7598,ko=4680
+Alternative: forced
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 55927
+battle trainer wins=1 map=1000 | CARVANHA L10 HP 11/36 BLAZE effective [hp,atk,def,spe,spa,spd]=[36, 11, 20, 4, 12, 17] status=40
+vs BAGON L9 bar 14/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 16 -> 11, opposing bar 19 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 0 special ability-adjusted acc=90 unavailable
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 28 physical ability-adjusted acc=100 unavailable
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 12 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move4
+Tree: nodes=340 transitions=24094 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=8247,clear=7972,ko=4316
+Alternative: forced
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 56458
+battle trainer wins=1 map=1000 | CARVANHA L10 HP 6/36 BLAZE effective [hp,atk,def,spe,spa,spd]=[36, 11, 20, 4, 12, 17] status=40
+vs BAGON L9 bar 4/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 11 -> 6, opposing bar 14 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 0 special ability-adjusted acc=90 unavailable
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 28 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 11 physical ability-adjusted acc=100 unavailable
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2
+Tree: nodes=16 transitions=16484 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=9514,clear=9139,ko=3149
+Alternative: forced
+commit	26	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=56656 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,101 @@
+#1 frame 9766
+Bedroom PC withdrawn; bag IDs [25]
+battle lab wins=0 map=4003 | LAIRON L5 HP 22/22 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[22, 10, 18, 9, 14, 13] status=00
+vs RHYDON L8 bar 48/48 public types=[4, 5] BST=485
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+2: ACID power=40 acc=100 type=3 prio=0 PP 30 physical ability-adjusted acc=100
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1170 transitions=12410 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=6755,clear=1336,ko=968 2:n=768,value=5613,clear=380,ko=388 3:n=768,value=6353,clear=422,ko=346 4:n=2304,value=9619,clear=1822,ko=482
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10724
+level-up: TRI ATTACK power=80 acc=100 type=0 prio=0
+1: POWDER SNOW power=40 acc=100 type=15 prio=0
+2: ACID power=40 acc=100 type=3 prio=0
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36624
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LAIRON L9 LIGHTNINGROD [31, 15, 29, 12, 22, 19] ["POWDER SNOW", "TRI ATTACK", "JUMP KICK", "FRENZY PLANT"] strength=18924
+Checkpoint: crossing-v1 estimated scout minus keep value -0.114220; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 31/31 status 00 bag [25, 37, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39354
+battle trainer wins=1 map=1000 | LAIRON L9 HP 31/31 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[31, 15, 29, 12, 22, 19] status=00
+vs AERODACTYL L9 bar 48/48 public types=[5, 2] BST=515
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+2: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=12025 transitions=54122 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11564,clear=3880,ko=689 2:n=1536,value=10464,clear=1182,ko=322 3:n=1536,value=10671,clear=1208,ko=312 4:n=4608,value=10981,clear=3699,ko=825
+Alternative: move4
+commit	4	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 39693
+battle trainer wins=1 map=1000 | LAIRON L9 HP 17/31 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[31, 15, 29, 12, 22, 19] status=00
+vs AERODACTYL L9 bar 31/48 public types=[5, 2] BST=515
+Exposure: since previous prompt HP 31 -> 17, opposing bar 48 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 24 special ability-adjusted acc=100
+2: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=600 transitions=25162 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=6527,clear=2342,ko=2266 2:n=1536,value=3838,clear=511,ko=1025 3:n=1536,value=3689,clear=500,ko=1036 4:n=4608,value=4600,clear=1791,ko=2817
+Alternative: move4
+commit	5	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40030
+battle trainer wins=1 map=1000 | LAIRON L9 HP 3/31 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[31, 15, 29, 12, 22, 19] status=00
+vs AERODACTYL L9 bar 14/48 public types=[5, 2] BST=515
+Exposure: since previous prompt HP 17 -> 3, opposing bar 31 -> 14. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 23 special ability-adjusted acc=100
+2: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=109 transitions=16923 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4320,value=-214,clear=237,ko=4083 2:n=864,value=-921,clear=5,ko=859 3:n=864,value=-805,clear=12,ko=852 4:n=2256,value=-459,clear=91,ko=2165 5:n=4320,value=1774,clear=838,ko=3482
+Alternative: move1
+commit	6	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40645
+battle trainer wins=1 map=1000 | LAIRON L9 HP 9/31 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[31, 15, 29, 12, 22, 19] status=00
+vs AERODACTYL L9 bar 14/48 public types=[5, 2] BST=515
+Exposure: since previous prompt HP 3 -> 9, opposing bar 14 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 23 special ability-adjusted acc=100
+2: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=17 transitions=12536 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-176,clear=257,ko=4351 2:n=1536,value=-918,clear=9,ko=1527 3:n=1536,value=-837,clear=17,ko=1519 4:n=4608,value=-447,clear=184,ko=4424
+Alternative: move4
+commit	7	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40769 wins=1 status=t47,45: lead fainted
