@@ -677,6 +677,8 @@ impl Intel {
         }
         let copied = self.replica.attacks();
         let ctx = Context {
+            #[cfg(test)]
+            omit_crash: false,
             replica: self.replica.form(),
             last_physical: self.strongest_physical,
             priority_hit: self.tells.priority,

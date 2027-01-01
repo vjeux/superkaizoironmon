@@ -1,5 +1,13 @@
 # Measure the stretch, not just the duel
 
+## Kick misses during the Rock Tunnel crossing
+
+[Game 216,534](waves/212995/216500/216534.txt) exposed a forecast error independent of the Forest experiment. A 38-column Hi Jump Kick left Registeel at ten columns. Gengar missed next, crashed, took Metal Claw and had 30/105 HP left. The planner chose the kick again and a second crash ended the game. It had treated a miss as a wasted turn, even though the first crash had already been displayed.
+
+The [FireRed script](https://github.com/pret/pokefirered/blob/master/data/battle_scripts_1.s#L848-L871) handles missed Jump Kick and Hi Jump Kick separately from ordinary recoil. Rock Head does not suppress this branch. [The cap](https://github.com/pret/pokefirered/blob/master/src/battle_script_commands.c#L6465-L6471) is half the **target's maximum** HP, not half the ten remaining bar columns or half the runner's HP. The new [estimator](../../tools/tas/src/player/tree/crash.rs) uses synthetic target HP, prior clean bar damage when available and a fresh hypothetical damage roll. It never reads an opposing HP value. This models ordinary accuracy misses, not every exception such as Endure and Focus Band.
+
+`cargo test --bin skim rock_head_does_not_save -- --nocapture` holds the public menu and synthetic draws fixed. With crash damage omitted, the Hi Jump Kick forecast reproduces 5,112/5,136 clears. Charging for misses reduces that to 1,873/2,064 and the search switches to Facade (4,947/5,136). Sequential halving gives the actions different sample counts. This is a synthetic regression, not evidence that Facade would have saved Gengar. **Not in the frozen Forest trial**: this change is for later policies only.
+
 ## What does a boosted Facade tell us about Double-Edge?
 
 In [game 180,176](waves/176131/180100/180176.txt), Porygon2 was already badly poisoned. Facade took 22 columns from Kangaskhan. The planner knew to double Facade's power under poison, but excluded variable-power hits from the evidence it shared with other attacks. It then projected that Double-Edge would usually finish the remaining **26** columns. Both attacks are Normal, hit the same defense, and get the same type bonus. Double-Edge has 120 power, **less** than boosted Facade's effective 140, plus recoil. This forecast needed a check against the hit we just saw.

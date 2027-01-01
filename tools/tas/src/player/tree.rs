@@ -9,6 +9,7 @@ use crate::{
     scout::Actor,
 };
 mod calibration;
+mod crash;
 mod delayed;
 pub(crate) use delayed::{Clock, Delayed};
 mod gym;
@@ -86,6 +87,8 @@ fn transform_copies_stats_but_neither_hp_nor_level() {
 }
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Context {
+    #[cfg(test)]
+    pub omit_crash: bool,
     pub replica: Option<Replica>,
     pub heal: u32,
     pub stages: Stages,
@@ -1437,6 +1440,10 @@ impl Tree<'_> {
                         }
                     }
                 }
+            } else if matches!(m.id, 26 | 136) {
+                // Accuracy failure, not a denied action. Rock Head blocks
+                // normal recoil but not the distinct crash damage script.
+                self.kick_miss(p, w, a, r.at(t, 12), t);
             }
             if p.hp > 0 && p.enemy > 0 && first && !avoid {
                 self.reply(p, w, r, t)
