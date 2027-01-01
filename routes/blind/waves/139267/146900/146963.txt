@@ -1,0 +1,497 @@
+#1 frame 9881
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | MACHAMP L5 HP 28/28 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[28, 13, 12, 13, 16, 9] status=00
+vs SHELLDER L8 bar 48/48 public types=[11, 11] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=4 slower=22. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=279 transitions=9972 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1056,value=9598,clear=836,ko=220 2:n=2592,value=12195,clear=2543,ko=49 4:n=2592,value=10109,clear=2149,ko=443
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11064
+level-up: BLAZE KICK power=85 acc=90 type=10 prio=0 contact
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0
+3: SLACK OFF power=0 acc=100 type=0 prio=0
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 27073
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild AZUMARILL L5: flee or spend medicine; HP 22/35 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 28041
+wild GENGAR L5: flee or spend medicine; HP 22/35 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 37624
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MACHAMP L7 SAND STREAM [35, 16, 15, 17, 21, 10] ["PSYCHO BOOST", "DRAGON RAGE", "BLAZE KICK", "SUPERPOWER"] strength=24990
+Checkpoint: crossing-v1 estimated scout minus keep value -0.032417; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 35/35 status 00 bag [219, 13]
+legal: keep scout
+Alternative: scout
+commit	5	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#6 frame 40462
+battle trainer wins=1 map=1000 | MACHAMP L7 HP 35/35 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[35, 16, 15, 17, 21, 10] status=00
+vs SHELLDER L9 bar 48/48 public types=[11, 11] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=3 slower=9. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=322 transitions=20015 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=13401,clear=1448,ko=88 2:n=4608,value=15375,clear=4603,ko=5 3:n=4608,value=14253,clear=4391,ko=217 4:n=1536,value=13991,clear=1459,ko=77
+Alternative: move3
+commit	6	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 41255
+battle trainer wins=1 map=1000 | MACHAMP L7 HP 20/35 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[35, 16, 15, 17, 21, 10] status=00
+vs SHELLDER L9 bar 3/48 public types=[11, 11] BST=305
+Exposure: since previous prompt HP 35 -> 20, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=3 slower=9. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=13 transitions=12741 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=13575,clear=1516,ko=20 2:n=4608,value=14300,clear=4608,ko=0 3:n=4608,value=14032,clear=4543,ko=65 4:n=1536,value=14022,clear=1536,ko=0
+Alternative: move3
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 42506
+battle trainer wins=1 map=1000 | MACHAMP L9 HP 26/43 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[43, 18, 18, 20, 25, 12] status=00
+vs SKITTY L9 bar 45/48 public types=[0, 0] BST=260
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=82 transitions=14548 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=13086,clear=1471,ko=65 2:n=4608,value=14512,clear=4608,ko=0 3:n=1536,value=13293,clear=1455,ko=81 4:n=4608,value=14228,clear=4608,ko=0
+Alternative: move4
+commit	8	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 43417
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 30/47 status 00 bag [219, 13]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 51480
+battle trainer wins=2 map=1000 | MACHAMP L10 HP 47/47 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[47, 20, 20, 23, 28, 13] status=00
+vs ARIADOS L11 bar 48/48 public types=[6, 3] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=359 transitions=19930 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=14492,clear=1506,ko=30 2:n=4608,value=14913,clear=4514,ko=94 3:n=4608,value=14740,clear=4501,ko=107 4:n=1536,value=14072,clear=1475,ko=61
+Alternative: move3
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 52589
+battle trainer wins=2 map=1000 | MACHAMP L11 HP 47/50 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[50, 22, 21, 25, 30, 14] status=00
+vs POLIWHIRL L11 bar 45/48 public types=[11, 11] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=1 slower=8. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=224 transitions=18974 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=13925,clear=1517,ko=19 2:n=4608,value=14917,clear=4576,ko=32 3:n=1536,value=14371,clear=1513,ko=23 4:n=4608,value=14357,clear=4576,ko=32
+Alternative: move4
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53677
+battle trainer wins=2 map=1000 | MACHAMP L12 HP 48/54 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[54, 24, 23, 27, 32, 15] status=00
+vs TAUROS L11 bar 46/48 public types=[0, 0] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=4 slower=14. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=233 transitions=18298 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=13329,clear=1465,ko=71 2:n=4608,value=14323,clear=4440,ko=168 3:n=1536,value=13787,clear=1457,ko=79 4:n=4608,value=14398,clear=4523,ko=85
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54469
+level-up: FOCUS ENERGY power=0 acc=0 type=0 prio=0
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	13	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#14 frame 55051
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 55/61 status 00 bag [219, 13]
+legal: press center
+Alternative: center
+commit	14	press	Preserve high health and avoid extra wild encounters on the return trip.
+#15 frame 56905
+battle trainer wins=3 map=1000 | MACHAMP L14 HP 55/61 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[61, 27, 26, 30, 37, 16] status=00
+vs FURRET L11 bar 48/48 public types=[0, 0] BST=415
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 4 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=159 transitions=16825 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=14209,clear=1534,ko=2 2:n=4608,value=14929,clear=4606,ko=2 3:n=1536,value=14556,clear=1532,ko=4 4:n=4608,value=14887,clear=4608,ko=0
+Alternative: move4
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 57673
+battle trainer wins=3 map=1000 | MACHAMP L14 HP 52/61 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[61, 27, 26, 30, 37, 16] status=00
+vs WHISCASH L12 bar 48/48 public types=[11, 4] BST=468
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 7 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 4 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=466 transitions=22083 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=13589,clear=1515,ko=21 2:n=4608,value=14458,clear=4580,ko=28 3:n=1536,value=13455,clear=1462,ko=74 4:n=4608,value=14186,clear=4588,ko=20
+Alternative: move4
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 58235
+battle trainer wins=3 map=1000 | MACHAMP L14 HP 49/61 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[61, 27, 26, 30, 37, 16] status=00
+vs WHISCASH L12 bar 14/48 public types=[11, 4] BST=468
+Exposure: since previous prompt HP 52 -> 49, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 6 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 4 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=57 transitions=13740 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=14425,clear=1536,ko=0 2:n=4608,value=14937,clear=4608,ko=0 3:n=1536,value=14340,clear=1532,ko=4 4:n=4608,value=14675,clear=4608,ko=0
+Alternative: move4
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 58980
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 53/65 status 00 bag [219, 13]
+legal: press center
+Alternative: press
+commit	18	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#19 frame 70653
+battle trainer wins=4 map=1000 | MACHAMP L15 HP 65/65 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[65, 28, 27, 32, 39, 17] status=00
+vs MEOWTH L11 bar 48/48 public types=[0, 0] BST=290
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=57 transitions=13838 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=14900,clear=1536,ko=0 2:n=4608,value=15435,clear=4608,ko=0 3:n=1536,value=15153,clear=1536,ko=0 4:n=4608,value=15188,clear=4608,ko=0
+Alternative: move4
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 71704
+battle trainer wins=4 map=1000 | MACHAMP L16 HP 65/69 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[69, 30, 29, 34, 41, 18] status=00
+vs SEEL L11 bar 45/48 public types=[11, 11] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=70 transitions=14493 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=14622,clear=1536,ko=0 2:n=4608,value=15151,clear=4608,ko=0 3:n=1536,value=14657,clear=1536,ko=0 4:n=4608,value=14877,clear=4608,ko=0
+Alternative: move4
+commit	20	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 72228
+battle trainer wins=4 map=1000 | MACHAMP L16 HP 58/69 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[69, 30, 29, 34, 41, 18] status=00
+vs SEEL L11 bar 42/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 65 -> 58, opposing bar 45 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=44 transitions=14024 predictor=pressure reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=14403,clear=1536,ko=0 2:n=4608,value=14937,clear=4608,ko=0 3:n=1536,value=14528,clear=1536,ko=0 4:n=4608,value=14654,clear=4608,ko=0
+Alternative: move4
+commit	21	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 73103
+battle trainer wins=4 map=1000 | MACHAMP L16 HP 54/69 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[69, 30, 29, 34, 41, 18] status=00
+vs VILEPLUME L11 bar 45/48 public types=[12, 3] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=199 transitions=17209 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=14362,clear=1536,ko=0 2:n=4608,value=14621,clear=4600,ko=8 3:n=4608,value=14683,clear=4603,ko=5 4:n=1536,value=14079,clear=1532,ko=4
+Alternative: move2
+commit	22	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 73925
+battle trainer wins=4 map=1000 | MACHAMP L16 HP 50/69 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[69, 30, 29, 34, 61, 18] status=00
+vs VILEPLUME L11 bar 6/48 public types=[12, 3] BST=480
+Exposure: since previous prompt HP 54 -> 50, opposing bar 45 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=266 transitions=18325 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=13117,clear=1439,ko=97 2:n=4608,value=13500,clear=4325,ko=283 3:n=4608,value=13384,clear=4306,ko=302 4:n=1536,value=13375,clear=1447,ko=89
+Alternative: move3
+commit	23	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 74663
+battle trainer wins=4 map=1000 | MACHAMP L16 HP 40/69 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[69, 30, 29, 34, 61, 18] status=00
+vs VILEPLUME L11 bar 4/48 public types=[12, 3] BST=480
+Exposure: since previous prompt HP 50 -> 40, opposing bar 6 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=184 transitions=18854 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=11847,clear=1339,ko=197 2:n=4608,value=12183,clear=4044,ko=564 3:n=1536,value=12087,clear=1340,ko=196 4:n=4608,value=12048,clear=4045,ko=563
+Alternative: move4
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 75450
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 44/73 status 00 bag [219, 13]
+legal: press center
+Alternative: press
+commit	25	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#26 frame 76862
+wild WOBBUFFET L5: flee or spend medicine; HP 44/73 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	26	flee	Avoid exposure and preserve medicine on a wild encounter.
+#27 frame 89546
+battle trainer wins=5 map=1000 | MACHAMP L17 HP 73/73 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[73, 20, 30, 36, 44, 19] status=00
+vs NINETALES L14 bar 48/48 public types=[10, 10] BST=505
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=1 slower=11. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=607 transitions=25296 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=14034,clear=1521,ko=15 2:n=4608,value=14859,clear=4595,ko=13 3:n=1536,value=14320,clear=1500,ko=36 4:n=4608,value=14464,clear=4576,ko=32
+Alternative: move4
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 90219
+battle trainer wins=5 map=1000 | MACHAMP L17 HP 57/73 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[73, 20, 30, 36, 44, 19] status=00
+vs NINETALES L14 bar 6/48 public types=[10, 10] BST=505
+Exposure: since previous prompt HP 73 -> 57, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=1 slower=11. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=20 transitions=13012 predictor=pressure reply-window-loss=Some(12) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=14076,clear=1536,ko=0 2:n=4608,value=14615,clear=4608,ko=0 3:n=4608,value=14513,clear=4608,ko=0 4:n=1536,value=14338,clear=1536,ko=0
+Alternative: move3
+commit	28	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 91545
+wild WOBBUFFET L5: flee or spend medicine; HP 47/73 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	29	flee	Avoid exposure and preserve medicine on a wild encounter.
+#30 frame 92534
+wild WOBBUFFET L5: flee or spend medicine; HP 47/73 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	30	flee	Avoid exposure and preserve medicine on a wild encounter.
+#31 frame 93594
+wild ONIX L8: flee or spend medicine; HP 47/73 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	31	flee	Avoid exposure and preserve medicine on a wild encounter.
+#32 frame 95220
+wild SLOWBRO L5: flee or spend medicine; HP 47/73 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	32	flee	Avoid exposure and preserve medicine on a wild encounter.
+#33 frame 95932
+wild MILTANK L8: flee or spend medicine; HP 47/73 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	33	flee	Avoid exposure and preserve medicine on a wild encounter.
+#34 frame 96737
+wild ONIX L6: flee or spend medicine; HP 47/73 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	34	flee	Avoid exposure and preserve medicine on a wild encounter.
+#35 frame 101492
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 17 HP 73/73 status 00 bag [219, 13, 85]
+legal: rival skip
+Alternative: skip
+commit	35	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#36 frame 103881
+battle trainer wins=6 map=3041 | MACHAMP L17 HP 73/73 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[73, 31, 30, 36, 44, 19] status=00
+vs DUSTOX L14 bar 48/48 public types=[6, 3] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=408 transitions=20087 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=14852,clear=1536,ko=0 2:n=4608,value=15057,clear=4608,ko=0 3:n=4608,value=15153,clear=4608,ko=0 4:n=1536,value=14341,clear=1536,ko=0
+Alternative: move2
+commit	36	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 105077
+battle trainer wins=6 map=3041 | MACHAMP L18 HP 72/76 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[76, 33, 32, 38, 46, 20] status=00
+vs SHELLDER L14 bar 45/48 public types=[11, 11] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=108 transitions=16215 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=14715,clear=1536,ko=0 2:n=4608,value=15085,clear=4608,ko=0 3:n=1536,value=14685,clear=1536,ko=0 4:n=4608,value=14971,clear=4608,ko=0
+Alternative: move4
+commit	37	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 105666
+battle trainer wins=6 map=3041 | MACHAMP L18 HP 65/76 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[76, 33, 32, 38, 46, 20] status=00
+vs SHELLDER L14 bar 12/48 public types=[11, 11] BST=305
+Exposure: since previous prompt HP 72 -> 65, opposing bar 45 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=14 transitions=12940 predictor=pressure reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=14591,clear=1536,ko=0 2:n=4608,value=15118,clear=4608,ko=0 3:n=4608,value=15060,clear=4608,ko=0 4:n=1536,value=14840,clear=1536,ko=0
+Alternative: move3
+commit	38	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 122679
+battle trainer wins=7 map=6002 | MACHAMP L18 HP 76/76 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[76, 33, 32, 38, 46, 20] status=00
+vs TYRANITAR L15 bar 48/48 public types=[5, 17] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=147 transitions=18992 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=5136,value=14937,clear=5088,ko=48 3:n=2064,value=14258,clear=2001,ko=63 4:n=5136,value=15254,clear=5132,ko=4
+Alternative: move2
+commit	39	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#40 frame 123155
+battle trainer wins=7 map=6002 | MACHAMP L18 HP 49/76 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[76, 33, 32, 38, 46, 20] status=00
+vs TYRANITAR L15 bar 48/48 public types=[5, 17] BST=600
+Exposure: since previous prompt HP 76 -> 49, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 4 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+item3: bag id=19 heal=999
+Exposure: observed weather damage, estimate 4 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4 item1 item3
+Tree: nodes=192 transitions=20544 predictor=pressure reply-window-loss=Some(23) next-order-hint=Some(true) asleep=false reflect=false heal=Some(3) cure=None weather=Some(0) 2:n=4608,value=13935,clear=4502,ko=106 3:n=1536,value=13345,clear=1488,ko=48 4:n=4608,value=14598,clear=4607,ko=1 5:n=1536,value=13779,clear=1533,ko=3
+Alternative: move2
+commit	40	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#41 frame 123944
+level-up: CRUNCH power=80 acc=100 type=17 prio=0 contact
+1: PSYCHO BOOST power=140 acc=90 type=14 prio=0
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	41	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#42 frame 124997
+battle trainer wins=7 map=6002 | MACHAMP L19 HP 48/80 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[80, 23, 22, 40, 48, 21] status=00
+vs HAUNTER L17 bar 45/48 public types=[7, 3] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 3 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+item3: bag id=19 heal=999
+Exposure: observed weather damage, estimate 5 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4 item1 item3
+Tree: nodes=566 transitions=23863 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=Some(0) 1:n=4608,value=13909,clear=4381,ko=227 2:n=4608,value=13958,clear=4441,ko=167 3:n=1536,value=13282,clear=1419,ko=117 5:n=1536,value=13289,clear=1444,ko=92
+Alternative: move1
+commit	42	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#43 frame 125684
+battle trainer wins=7 map=6002 | MACHAMP L19 HP 7/80 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[80, 23, 22, 40, 48, 21] status=00
+vs HAUNTER L17 bar 15/48 public types=[7, 3] BST=405
+Exposure: since previous prompt HP 48 -> 7, opposing bar 45 -> 15. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 3 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+item3: bag id=19 heal=999
+Exposure: observed weather damage, estimate 5 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4 item1 item3
+Tree: nodes=31 transitions=16899 predictor=pressure reply-window-loss=Some(36) next-order-hint=Some(true) asleep=false reflect=false heal=Some(3) cure=None weather=Some(0) 1:n=4608,value=13836,clear=4608,ko=0 2:n=1536,value=13836,clear=1536,ko=0 3:n=1536,value=10519,clear=1193,ko=343 5:n=4608,value=13986,clear=4557,ko=51
+Alternative: move1
+commit	43	item3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=126673 wins=7 status=done: lead fainted

@@ -1,0 +1,69 @@
+#1 frame 9746
+Bedroom PC withdrawn; bag IDs [23]
+battle lab wins=0 map=4003 | SPOINK L5 HP 21/21 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[21, 15, 11, 13, 8, 8] status=00
+vs NINJASK L8 bar 48/48 public types=[6, 2] BST=456
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=5 slower=32. Not observed enemy speed.
+1: TRICK power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1127 transitions=12373 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=3179,clear=810,ko=1782 3:n=1056,value=1829,clear=224,ko=832 4:n=2592,value=3855,clear=940,ko=1652
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10157
+battle lab wins=0 map=4003 | SPOINK L5 HP 21/21 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[21, 15, 11, 13, 8, 8] status=00
+vs NINJASK L8 bar 20/48 public types=[6, 2] BST=456
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=5 slower=32. Not observed enemy speed.
+1: TRICK power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=164 transitions=8530 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=10683,clear=2256,ko=336 3:n=1056,value=8057,clear=714,ko=342 4:n=2592,value=11969,clear=2500,ko=92
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10837
+level-up: TELEPORT power=0 acc=0 type=14 prio=0
+1: TRICK power=0 acc=100 type=14 prio=0
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact
+3: RETURN power=1 acc=100 type=0 prio=0 contact
+4: ROCK THROW power=50 acc=90 type=5 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36107
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SPOINK L8 HYPER CUTTER [28, 21, 15, 17, 11, 10] ["TRICK", "ROLLOUT", "RETURN", "ROCK THROW"] strength=11560
+Checkpoint: crossing-v1 estimated scout minus keep value +0.029483; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 28/28 status 00 bag [23, 104, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37005
+Forest: CHARIZARD L6; commit on capture, without checking its stats | map 1000 level 8 HP 28/28 status 00 bag [23, 104, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 534, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37771
+Forest: SPHEAL L5; commit on capture, without checking its stats | map 1000 level 8 HP 28/28 status 00 bag [23, 104, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 290, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38526
+Forest: CHARIZARD L8; commit on capture, without checking its stats | map 1000 level 8 HP 28/28 status 00 bag [23, 104, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 534, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 38526
+wild capture: 4 throws in budget, HP 28/28; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=39311 wins=1 status=lead fainted during capture

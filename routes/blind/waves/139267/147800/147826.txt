@@ -1,0 +1,129 @@
+#1 frame 9838
+Bedroom PC withdrawn; bag IDs [195]
+battle lab wins=0 map=4003 | SEAKING L5 HP 26/26 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[26, 10, 11, 12, 13, 15] status=00
+vs WEEDLE L8 bar 48/48 public types=[6, 3] BST=195
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=5 slower=7. Not observed enemy speed.
+1: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=567 transitions=11517 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2304,value=11853,clear=2212,ko=92 2:n=768,value=9030,clear=576,ko=192 3:n=768,value=10108,clear=637,ko=131 4:n=2304,value=11800,clear=2194,ko=110
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10476
+battle lab wins=0 map=4003 | SEAKING L5 HP 18/26 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[26, 10, 11, 12, 13, 15] status=00
+vs WEEDLE L8 bar 45/48 public types=[6, 3] BST=195
+Exposure: since previous prompt HP 26 -> 18, opposing bar 48 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=5 slower=7. Not observed enemy speed.
+1: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 19 physical ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=411 transitions=14018 predictor=pressure reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=768,value=5072,clear=349,ko=419 2:n=768,value=4739,clear=330,ko=438 3:n=2304,value=9284,clear=1771,ko=533 4:n=2304,value=11484,clear=2144,ko=160
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36086
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SEAKING L6 ROCK HEAD [30, 11, 12, 14, 15, 17] ["COUNTER", "LEAF BLADE", "ICE PUNCH", "ERUPTION"] strength=16632
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 30/30 status 00 bag [195, 71, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36981
+Forest: MEDICHAM L5; commit on capture, without checking its stats | map 1000 level 6 HP 30/30 status 00 bag [195, 71, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 5, public BST 410, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37773
+Forest: VILEPLUME L8; commit on capture, without checking its stats | map 1000 level 6 HP 30/30 status 00 bag [195, 71, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 480, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 37773
+wild capture: 4 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38614
+wild capture: 3 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39357
+wild capture: 2 throws in budget, HP 29/30; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 1 HP loss repeats: failed throw or failed escape -> 28 HP; heal 20 then take a hit -> 29 HP; heal then two hits -> 28 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40104
+wild capture: 1 throws in budget, HP 26/30; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 3 HP loss repeats: failed throw or failed escape -> 23 HP; heal 20 then take a hit -> 27 HP; heal then two hits -> 24 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40853
+wild VILEPLUME L8: flee or spend medicine; HP 26/30 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 41003
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 26/30 status 00 bag [195, 71, 13]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 49325
+battle trainer wins=1 map=1000 | SEAKING L6 HP 30/30 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[30, 11, 12, 14, 15, 17] status=00
+vs RATTATA L9 bar 48/48 public types=[0, 0] BST=253
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=8 slower=12. Not observed enemy speed.
+1: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4362 transitions=38444 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11381,clear=3634,ko=974 2:n=1536,value=10900,clear=1154,ko=382 3:n=1536,value=11059,clear=1168,ko=368 4:n=4608,value=12107,clear=3808,ko=800
+Alternative: move1
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 49670
+battle trainer wins=1 map=1000 | SEAKING L6 HP 19/30 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[30, 11, 12, 14, 15, 17] status=00
+vs RATTATA L9 bar 17/48 public types=[0, 0] BST=253
+Exposure: since previous prompt HP 30 -> 19, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=8 slower=12. Not observed enemy speed.
+1: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ERUPTION power=150 acc=100 type=10 prio=0 PP 4 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=161 transitions=22223 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9715,clear=1091,ko=445 2:n=1536,value=12504,clear=1361,ko=175 3:n=4608,value=12612,clear=4111,ko=497 4:n=4608,value=13424,clear=4356,ko=252
+Alternative: move3
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 50825
+battle trainer wins=1 map=1000 | SEAKING L7 HP 20/33 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[33, 12, 14, 15, 16, 19] status=00
+vs FARFETCH'D L9 bar 46/48 public types=[0, 2] BST=352
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=3 slower=23. Not observed enemy speed.
+1: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ERUPTION power=150 acc=100 type=10 prio=0 PP 3 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1457 transitions=31645 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=8469,clear=2970,ko=1638 2:n=1536,value=7311,clear=864,ko=672 3:n=4608,value=9356,clear=3206,ko=1402 4:n=1536,value=8022,clear=936,ko=600
+Alternative: move1
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=50961 wins=1 status=t47,45: lead fainted

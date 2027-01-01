@@ -1,0 +1,86 @@
+#1 frame 9783
+Bedroom PC withdrawn; bag IDs [35]
+battle lab wins=0 map=4003 | SKARMORY L5 HP 24/24 GUTS effective [hp,atk,def,spe,spa,spd]=[24, 9, 13, 16, 8, 17] status=00
+vs FEEBAS L8 bar 48/48 public types=[11, 11] BST=200
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+2: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=75
+3: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7523 transitions=25305 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=5606,clear=519,ko=518 2:n=2592,value=6948,clear=1543,ko=1029 4:n=2592,value=7745,clear=1695,ko=875
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10425
+battle lab wins=0 map=4003 | SKARMORY L5 HP 24/24 GUTS effective [hp,atk,def,spe,spa,spd]=[24, 9, 13, 16, 8, 17] status=00
+vs FEEBAS L8 bar 20/48 public types=[11, 11] BST=200
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+2: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=75
+3: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2148 transitions=16498 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=10599,clear=917,ko=137 2:n=2592,value=11077,clear=2344,ko=247 4:n=2592,value=11499,clear=2417,ko=173
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36273
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SKARMORY L6 GUTS [27, 10, 14, 18, 9, 20] ["STRING SHOT", "IRON TAIL", "HELPING HAND", "ZAP CANNON"] strength=7056
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 27/27 status 00 bag [35, 75, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37200
+Forest: OMASTAR L5; commit on capture, without checking its stats | map 1000 level 6 HP 27/27 status 00 bag [35, 75, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 5, public BST 495, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37992
+Forest: SNORLAX L8; commit on capture, without checking its stats | map 1000 level 6 HP 27/27 status 00 bag [35, 75, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 540, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 37992
+wild capture: 4 throws in budget, HP 27/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38701
+wild capture: 3 throws in budget, HP 21/27; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 6 HP loss repeats: failed throw or failed escape -> 15 HP; heal 20 then take a hit -> 21 HP; heal then two hits -> 15 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39394
+wild capture: 2 throws in budget, HP 21/27; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 6 HP loss repeats: failed throw or failed escape -> 15 HP; heal 20 then take a hit -> 21 HP; heal then two hits -> 15 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40079
+wild capture: 1 throws in budget, HP 15/27; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 6 HP loss repeats: failed throw or failed escape -> 9 HP; heal 20 then take a hit -> 21 HP; heal then two hits -> 15 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40762
+wild SNORLAX L8: flee or spend medicine; HP 10/27 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 41034
+wild SNORLAX L8: flee or spend medicine; HP 6/27 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	11	item2	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=42071 wins=1 status=lead fainted in field or wild encounter

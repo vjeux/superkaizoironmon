@@ -1,0 +1,325 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [71]
+battle lab wins=0 map=4003 | BRELOOM L5 HP 23/23 STATIC effective [hp,atk,def,spe,spa,spd]=[23, 16, 12, 17, 10, 9] status=00
+vs SHUPPET L8 bar 48/48 public types=[7, 7] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: HYPER FANG power=80 acc=90 type=0 prio=0 contact PP 15 physical ability-adjusted acc=90
+4: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1 transitions=6144 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=12406,clear=6124,ko=20
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10560
+level-up: ROLE PLAY power=0 acc=100 type=14 prio=0
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+3: HYPER FANG power=80 acc=90 type=0 prio=0 contact
+4: DRAGON RAGE power=1 acc=100 type=16 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 35697
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BRELOOM L7 STATIC [28, 20, 15, 21, 12, 11] ["ODOR SLEUTH", "EXTREMESPEED", "HYPER FANG", "DRAGON RAGE"] strength=14784
+Checkpoint: crossing-v1 estimated scout minus keep value +0.026953; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 28/28 status 00 bag [71, 68, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36613
+Forest: GIRAFARIG L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [71, 68, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 455, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37396
+Forest: URSARING L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [71, 68, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 500, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 37396
+wild capture: 4 throws in budget, HP 28/28; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38245
+wild capture: 3 throws in budget, HP 8/28; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 20 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 8 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	7	item2	Survive another observed hit before risking a throw.
+#8 frame 38991
+wild capture: 3 throws in budget, HP 24/28; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 51885
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | URSARING L8 HP 38/38 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[38, 9, 31, 13, 18, 20] status=00
+vs ESPEON L9 bar 48/48 public types=[14, 14] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=1 slower=39. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=2377 transitions=34534 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14267,clear=4960,ko=176 3:n=5136,value=14083,clear=4912,ko=224 4:n=2064,value=13577,clear=1915,ko=149
+Alternative: move3
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52389
+battle trainer wins=1 map=1000 | URSARING L8 HP 38/38 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[38, 9, 31, 13, 18, 20] status=00
+vs ESPEON L9 bar 30/48 public types=[14, 14] BST=525
+Exposure: since previous prompt HP 38 -> 38, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=1 slower=39. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+2: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=764 transitions=26341 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14870,clear=5081,ko=55 3:n=5136,value=14773,clear=5064,ko=72 4:n=2064,value=14554,clear=2018,ko=46
+Alternative: move3
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53594
+battle trainer wins=1 map=1000 | URSARING L10 HP 45/45 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[45, 10, 38, 15, 20, 24] status=00
+vs MEGANIUM L9 bar 48/48 public types=[12, 12] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=3 slower=34. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 18 physical ability-adjusted acc=90
+2: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=2325 transitions=36754 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14864,clear=5111,ko=25 3:n=5136,value=14633,clear=5061,ko=75 4:n=2064,value=14556,clear=2033,ko=31
+Alternative: move3
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53990
+battle trainer wins=1 map=1000 | URSARING L10 HP 30/45 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[45, 10, 38, 15, 20, 24] status=00
+vs MEGANIUM L9 bar 30/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 45 -> 30, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=3 slower=34. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 17 physical ability-adjusted acc=90
+2: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1013 transitions=28736 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13711,clear=5027,ko=109 3:n=5136,value=13259,clear=4908,ko=228 4:n=2064,value=12619,clear=1901,ko=163
+Alternative: move3
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54384
+battle trainer wins=1 map=1000 | URSARING L10 HP 17/45 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[45, 10, 38, 15, 20, 24] status=00
+vs MEGANIUM L9 bar 12/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 30 -> 17, opposing bar 30 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=3 slower=34. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 16 physical ability-adjusted acc=90
+2: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=162 transitions=19064 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12710,clear=4814,ko=322 3:n=5136,value=11622,clear=4474,ko=662 4:n=2064,value=10740,clear=1679,ko=385
+Alternative: move3
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 55684
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 12 HP 17/52 status 00 bag [71, 68, 183]
+legal: press center
+Alternative: press
+commit	14	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#15 frame 63689
+battle trainer wins=2 map=1000 | URSARING L12 HP 52/52 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[52, 11, 45, 17, 24, 27] status=00
+vs LOUDRED L11 bar 48/48 public types=[0, 0] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=1930 transitions=35337 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14962,clear=5115,ko=21 3:n=5136,value=14828,clear=5095,ko=41 4:n=2064,value=14816,clear=2052,ko=12
+Alternative: move3
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 64012
+battle trainer wins=2 map=1000 | URSARING L12 HP 47/52 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[52, 11, 45, 17, 24, 27] status=00
+vs LOUDRED L11 bar 25/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 52 -> 47, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+2: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=396 transitions=23524 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14895,clear=5129,ko=7 3:n=5136,value=14815,clear=5132,ko=4 4:n=2064,value=14771,clear=2060,ko=4
+Alternative: move3
+commit	16	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 64461
+battle trainer wins=2 map=1000 | URSARING L12 HP 42/52 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[52, 11, 45, 17, 24, 27] status=00
+vs LOUDRED L11 bar 2/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 47 -> 42, opposing bar 25 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 18 physical ability-adjusted acc=90
+2: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=48 transitions=13385 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14787,clear=5136,ko=0 3:n=5136,value=14811,clear=5136,ko=0 4:n=2064,value=14761,clear=2064,ko=0
+Alternative: move1
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 65011
+level-up: EARTHQUAKE power=100 acc=100 type=4 prio=0
+1: SONICBOOM power=1 acc=90 type=0 prio=0
+2: MIMIC power=0 acc=100 type=0 prio=0
+3: BITE power=60 acc=100 type=17 prio=0 contact
+4: BONE RUSH power=25 acc=80 type=4 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	18	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#19 frame 65746
+battle trainer wins=2 map=1000 | URSARING L13 HP 46/56 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[56, 12, 48, 18, 26, 29] status=00
+vs VOLTORB L11 bar 48/48 public types=[13, 13] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 18 physical ability-adjusted acc=90
+2: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=698 transitions=28111 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14877,clear=4608,ko=0 2:n=4608,value=14902,clear=4608,ko=0 3:n=1536,value=14861,clear=1536,ko=0 4:n=1536,value=14865,clear=1536,ko=0
+Alternative: move1
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 66259
+battle trainer wins=2 map=1000 | URSARING L13 HP 46/56 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[56, 12, 48, 18, 26, 29] status=00
+vs VOLTORB L11 bar 1/48 public types=[13, 13] BST=330
+Exposure: since previous prompt HP 46 -> 46, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 18 physical ability-adjusted acc=90
+2: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 9 physical ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=275 transitions=17047 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14968,clear=1536,ko=0 2:n=4608,value=14981,clear=4608,ko=0 3:n=4608,value=14982,clear=4608,ko=0 4:n=1536,value=14958,clear=1536,ko=0
+Alternative: move2
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 67287
+battle trainer wins=2 map=1000 | URSARING L14 HP 46/60 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[60, 13, 51, 19, 27, 31] status=00
+vs VILEPLUME L11 bar 48/48 public types=[12, 3] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 18 physical ability-adjusted acc=90
+2: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 9 physical ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=8511 transitions=50095 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14116,clear=4485,ko=96 2:n=1536,value=13977,clear=1486,ko=39 3:n=4608,value=13924,clear=4440,ko=135 4:n=1536,value=13876,clear=1478,ko=47
+Alternative: move3
+commit	21	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 67838
+battle trainer wins=2 map=1000 | URSARING L14 HP 46/60 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[60, 13, 51, 19, 27, 31] status=00
+vs URSARING L11 bar 9/48 public types=[0, 0] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 17 physical ability-adjusted acc=90
+2: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 9 physical ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=645 transitions=21958 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14751,clear=4593,ko=15 2:n=4608,value=14714,clear=4593,ko=15 3:n=1536,value=14735,clear=1530,ko=6 4:n=1536,value=14701,clear=1532,ko=4
+Alternative: move2
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 68101
+battle trainer wins=2 map=1000 | URSARING L14 HP 26/60 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[60, 13, 51, 19, 27, 31] status=00
+vs URSARING L11 bar 9/48 public types=[0, 0] BST=500
+Exposure: since previous prompt HP 46 -> 26, opposing bar 9 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 16 physical ability-adjusted acc=90
+2: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 9 physical ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 23 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=723 transitions=20243 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13481,clear=4435,ko=173 2:n=1536,value=13206,clear=1458,ko=78 3:n=4608,value=13380,clear=4412,ko=196 4:n=1536,value=12936,clear=1434,ko=102
+Alternative: move3
+commit	23	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 68979
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 9/63 status 00 bag [71, 68, 183]
+legal: press center
+Alternative: press
+commit	24	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#25 frame 78514
+battle trainer wins=3 map=1000 | URSARING L15 HP 63/63 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[63, 13, 55, 19, 29, 33] status=00
+vs NIDORINO L11 bar 48/48 public types=[3, 3] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=705 transitions=27274 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15150,clear=1536,ko=0 2:n=4608,value=15204,clear=4608,ko=0 3:n=4608,value=15169,clear=4608,ko=0 4:n=1536,value=15152,clear=1536,ko=0
+Alternative: move3
+commit	25	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 79007
+battle trainer wins=3 map=1000 | URSARING L15 HP 46/63 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[63, 6, 55, 19, 29, 33] status=10
+vs NIDORINO L11 bar 31/48 public types=[3, 3] BST=365
+Exposure: since previous prompt HP 63 -> 46, opposing bar 48 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 9 physical ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=411 transitions=24799 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12837,clear=4302,ko=306 2:n=4608,value=13271,clear=4458,ko=150 3:n=1536,value=12828,clear=1435,ko=101 4:n=1536,value=11453,clear=1295,ko=241
+Alternative: move1
+commit	26	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 79423
+battle trainer wins=3 map=1000 | URSARING L15 HP 29/63 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[63, 6, 55, 19, 29, 33] status=10
+vs NIDORINO L11 bar 14/48 public types=[3, 3] BST=365
+Exposure: since previous prompt HP 46 -> 29, opposing bar 31 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 8 physical ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=43 transitions=13873 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12625,clear=4281,ko=327 2:n=4608,value=13679,clear=4608,ko=0 3:n=1536,value=12096,clear=1374,ko=162 4:n=1536,value=9470,clear=1101,ko=435
+Alternative: move1
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 80277
+battle trainer wins=3 map=1000 | URSARING L15 HP 13/63 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[63, 6, 55, 19, 29, 33] status=10
+vs WAILORD L12 bar 48/48 public types=[11, 11] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=2 slower=32. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 7 physical ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=23 transitions=18522 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=38,clear=337,ko=4271 2:n=1536,value=-1000,clear=0,ko=1536 3:n=4608,value=-476,clear=169,ko=4439 4:n=1536,value=-981,clear=2,ko=1534
+Alternative: move3
+commit	28	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=80674 wins=3 status=t43,6: lead fainted

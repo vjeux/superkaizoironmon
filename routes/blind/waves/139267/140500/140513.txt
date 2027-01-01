@@ -1,0 +1,67 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | NOCTOWL L5 HP 25/25 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[25, 17, 8, 9, 8, 16] status=00
+vs LUVDISC L8 bar 48/48 public types=[11, 11] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=4320 transitions=18654 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=3095,clear=324,ko=730 3:n=2592,value=3862,clear=948,ko=1643 4:n=2592,value=4607,clear=1089,ko=1502
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10318
+battle lab wins=0 map=4003 | NOCTOWL L5 HP 25/25 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[25, 17, 8, 9, 8, 16] status=00
+vs LUVDISC L8 bar 24/48 public types=[11, 11] BST=330
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=447 transitions=10704 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=7001,clear=631,ko=425 3:n=2592,value=8021,clear=1746,ko=846 4:n=2592,value=9756,clear=2075,ko=517
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10842
+level-up: SKULL BASH power=100 acc=100 type=0 prio=0 contact
+1: RETURN power=1 acc=100 type=0 prio=0 contact
+2: SLACK OFF power=0 acc=100 type=0 prio=0
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 25700
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild LUDICOLO L6: flee or spend medicine; HP 18/31 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26905
+wild VOLBEAT L3: flee or spend medicine; HP 18/31 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 36496
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: NOCTOWL L7 ROUGH SKIN [31, 22, 9, 12, 10, 22] ["RETURN", "SLACK OFF", "DRAGONBREATH", "MEGAHORN"] strength=13716
+Checkpoint: crossing-v1 estimated scout minus keep value +0.008956; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 31/31 status 00 bag [67, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 37786
+wild METAGROSS L8: flee or spend medicine; HP 19/31 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=37987 wins=1 status=lead fainted in field or wild encounter

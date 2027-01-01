@@ -1,0 +1,112 @@
+#1 frame 9857
+Bedroom PC withdrawn; bag IDs [185]
+battle lab wins=0 map=4003 | ARMALDO L5 HP 23/23 PICKUP effective [hp,atk,def,spe,spa,spd]=[23, 19, 13, 9, 11, 14] status=00
+vs VULPIX L8 bar 48/48 public types=[10, 10] BST=299
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: HEAL BELL power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move4
+Tree: nodes=292 transitions=10257 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=10135,clear=5099,ko=1045
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10481
+battle lab wins=0 map=4003 | ARMALDO L5 HP 23/23 PICKUP effective [hp,atk,def,spe,spa,spd]=[23, 19, 13, 9, 11, 14] status=00
+vs VULPIX L8 bar 3/48 public types=[10, 10] BST=299
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: HEAL BELL power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move4
+Tree: nodes=41 transitions=6815 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=11336,clear=5637,ko=507
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 27031
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild TORCHIC L5: flee or spend medicine; HP 13/26 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27941
+wild MISDREAVUS L5: flee or spend medicine; HP 13/26 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 37460
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ARMALDO L6 PICKUP [26, 22, 15, 10, 12, 16] ["FOCUS PUNCH", "HEAL BELL", "SYNTHESIS", "BONEMERANG"] strength=7950
+Checkpoint: replacement required; no voluntary comparison.
+Restricted ability: a new runner is required before the next trainer. | map 1000 level 6 HP 26/26 status 00 bag [185, 215, 13]
+legal: scout
+Alternative: forced
+commit	5	scout	A restricted starter needs a legal replacement before another trainer.
+#6 frame 38395
+Forest: ANORITH L6; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [185, 215, 13]
+legal: catch pass
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 355, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 39201
+Forest: DEWGONG L8; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [185, 215, 13]
+legal: catch pass
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 475, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 39201
+wild capture: 4 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40002
+wild capture: 3 throws in budget, HP 12/26; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 14 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 12 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	9	item2	Survive another observed hit before risking a throw.
+#10 frame 40704
+wild capture: 3 throws in budget, HP 11/26; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	10	flee	Break off a catch when another observed hit would knock out the lead.
+#11 frame 40854
+Replacement still needed. Low health before the next catch; consider returning to the Center. | map 1000 level 6 HP 11/26 status 40 bag [185, 215]
+legal: center scout
+Alternative: scout
+commit	11	center	Recover before risking another catch; replacement still required.
+#12 frame 47510
+Forest: ANORITH L6; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [185, 215]
+legal: catch pass
+Alternative: catch
+commit	12	pass	Forest candidate: level 6, public BST 355, encounter 3. Compare potential to capture exposure without seeing stats.
+#13 frame 48330
+Forest: ARCANINE L8; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [185, 215]
+legal: catch pass
+Alternative: pass
+commit	13	catch	Forest candidate: level 8, public BST 555, encounter 4. Compare potential to capture exposure without seeing stats.
+#14 frame 48330
+wild capture: 3 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	14	ball	Spend one reserved capture attempt without attacking the wild target.
+#15 frame 49217
+wild capture: 2 throws in budget, HP 19/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	15	ball	Spend one reserved capture attempt without attacking the wild target.
+#16 frame 49856
+wild capture: 1 throws in budget, HP 6/26; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: flee
+commit	16	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=50519 wins=1 status=lead fainted during capture
