@@ -1,0 +1,79 @@
+#1 frame 9783
+Bedroom PC withdrawn; bag IDs [190]
+battle lab wins=0 map=4003 | GLALIE L5 HP 26/26 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[26, 7, 11, 10, 14, 20] status=00
+vs CACNEA L8 bar 48/48 public types=[12, 12] BST=335
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=4 slower=37. Not observed enemy speed.
+1: BIDE power=1 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+2: EXPLOSION power=250 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+3: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=2502 transitions=18707 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=7439,clear=1943,ko=1129 4:n=3072,value=6991,clear=1844,ko=1228
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10277
+battle lab wins=0 map=4003 | GLALIE L5 HP 25/26 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[26, 7, 11, 10, 14, 20] status=00
+vs CACNEA L8 bar 16/48 public types=[12, 12] BST=335
+Exposure: since previous prompt HP 26 -> 25, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=4 slower=37. Not observed enemy speed.
+1: BIDE power=1 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+2: EXPLOSION power=250 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+3: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 24 special ability-adjusted acc=100
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=92 transitions=9121 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=11499,clear=2855,ko=217 4:n=3072,value=9812,clear=2479,ko=593
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11193
+level-up: POWDER SNOW power=40 acc=100 type=15 prio=0
+1: BIDE power=1 acc=100 type=0 prio=0 contact
+2: EXPLOSION power=250 acc=100 type=0 prio=0
+3: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26776
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild AMPHAROS L5: flee or spend medicine; HP 22/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27779
+wild SQUIRTLE L5: flee or spend medicine; HP 22/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37299
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GLALIE L7 MAGMA ARMOR [33, 8, 13, 13, 18, 26] ["POWDER SNOW", "EXPLOSION", "FLAME WHEEL", "DRAGONBREATH"] strength=12844
+Checkpoint: crossing-v1 estimated scout minus keep value -0.001998; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 33/33 status 00 bag [190, 13]
+legal: keep scout
+Alternative: scout
+commit	6	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#7 frame 39040
+wild CORSOLA L8: flee or spend medicine; HP 25/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 39317
+wild CORSOLA L8: flee or spend medicine; HP 17/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 39592
+wild CORSOLA L8: flee or spend medicine; HP 9/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	9	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=40195 wins=1 status=t47,45: lead fainted in field or wild encounter

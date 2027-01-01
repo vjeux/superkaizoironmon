@@ -13,6 +13,10 @@ All 6,912 games have a matching pair of independent power-on replays, including 
 
 Blissey in [9,927](7171/09900/9927.route) was the original starter. It finished the ship rival and all three Vermilion gym trainers, reaching the leader with 37/130 HP and 48 trainer wins. In the first exchange Slash took 23 of Golem's 48 bar columns, then Air Cutter took 34 HP. With 3 HP, no offered medicine and no priority, the planner valued another Slash ahead of Bite. Slash went first but didn't finish; Air Cutter ended the run. [Decision review](7171/09900/9927.tsv). The tie in trainer wins with Snorlax does **not** mean three badges: Snorlax won Surge and Blissey didn't. We need to measure what medicine and damage coverage survive the entire locked gym, not just how many trainers a runner beats entering it.
 
+## Wave 13,315: status persists across the knockout
+
+[Games 13,315–19,458](13315/README.md) added 6,144 draws with 51,653 decisions, 13 Boulder Badges and two more trips to Vermilion gym. [Glalie](13315/15800/15840.txt) was paralyzed and fell to Crobat's Blast Burn after 46 trainer wins. [Venusaur](13315/15100/15128.txt) reached the leader at 154/154 with 48 wins. Xatu burned it with Flame Wheel and crit on a subsequent hit. The last Aurora Beam defeated Xatu, but when Octillery came in Venusaur fainted to burn damage before the next menu. The recorded tree had predicted 4,608 clears in 4,608 samples for that attack: it stopped charging burn damage as soon as Xatu fainted. This is a case where winning the immediate duel did **not** mean reaching another decision. There was no offered medicine at 13/154; merely correcting the forecast cannot prove the run was salvageable. [Tape](13315/15100/15128.route) · [review](13315/15100/15128.tsv).
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

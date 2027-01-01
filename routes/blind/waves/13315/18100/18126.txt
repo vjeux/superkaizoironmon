@@ -1,0 +1,237 @@
+#1 frame 9942
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | POLIWAG L5 HP 18/18 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[18, 12, 7, 9, 14, 11] status=00
+vs GEODUDE L8 bar 48/48 public types=[5, 4] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: DREAM EATER power=100 acc=100 type=14 prio=0 PP 15 special ability-adjusted acc=100
+2: FAKE TEARS power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+3: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=610 transitions=11843 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=2592,value=4102,clear=988,ko=1604 3:n=1056,value=2031,clear=240,ko=816 4:n=2592,value=4814,clear=1125,ko=1467
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10513
+battle lab wins=0 map=4003 | POLIWAG L5 HP 18/18 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[18, 12, 7, 9, 14, 11] status=00
+vs GEODUDE L8 bar 1/48 public types=[5, 4] BST=300
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: DREAM EATER power=100 acc=100 type=14 prio=0 PP 15 special ability-adjusted acc=100
+2: FAKE TEARS power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+3: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=14 transitions=6964 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=1056,value=4431,clear=428,ko=628 3:n=2592,value=8309,clear=1794,ko=798 4:n=2592,value=8309,clear=1794,ko=798
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11374
+level-up: FURY SWIPES power=18 acc=80 type=0 prio=0 contact
+1: DREAM EATER power=100 acc=100 type=14 prio=0
+2: FAKE TEARS power=0 acc=100 type=17 prio=0
+3: CONSTRICT power=10 acc=100 type=0 prio=0 contact
+4: ICE BEAM power=95 acc=100 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 25083
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild BLAZIKEN L5: flee or spend medicine; HP 13/21 status=00
+item0: id=21 heal=200
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 25294
+wild BLAZIKEN L5: flee or spend medicine; HP 5/21 status=00
+item0: id=21 heal=200
+legal: flee item0
+Alternative: flee
+commit	5	item0	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 27517
+wild KAKUNA L5: flee or spend medicine; HP 10/21 status=08
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 28455
+wild KAKUNA L5: flee or spend medicine; HP 8/21 status=08
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 37999
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: POLIWAG L7 LIQUID OOZE [21, 14, 8, 11, 18, 13] ["FURY SWIPES", "FAKE TEARS", "CONSTRICT", "ICE BEAM"] strength=7392
+Checkpoint: crossing-v1 estimated scout minus keep value +0.037959; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 21/21 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	8	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#9 frame 38896
+Forest: SUDOWOODO L6; commit on capture, without checking its stats | map 1000 level 7 HP 21/21 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 410, encounter 1. Compare potential to capture exposure without seeing stats.
+#10 frame 39292
+wild SUDOWOODO L6: flee or spend medicine; HP 15/21 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 40035
+Forest: PHANPY L6; commit on capture, without checking its stats | map 1000 level 7 HP 15/21 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 6, public BST 330, encounter 2. Compare potential to capture exposure without seeing stats.
+#12 frame 40035
+wild PHANPY L6: flee or spend medicine; HP 15/21 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	12	flee	Avoid exposure and preserve medicine on a wild encounter.
+#13 frame 40790
+Forest: PHANPY L6; commit on capture, without checking its stats | map 1000 level 7 HP 15/21 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 6, public BST 330, encounter 3. Compare potential to capture exposure without seeing stats.
+#14 frame 40790
+wild PHANPY L6: flee or spend medicine; HP 15/21 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	14	flee	Avoid exposure and preserve medicine on a wild encounter.
+#15 frame 41546
+Forest: SUDOWOODO L5; commit on capture, without checking its stats | map 1000 level 7 HP 15/21 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 5, public BST 410, encounter 4. Compare potential to capture exposure without seeing stats.
+#16 frame 41546
+wild SUDOWOODO L5: flee or spend medicine; HP 15/21 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	16	flee	Avoid exposure and preserve medicine on a wild encounter.
+#17 frame 41790
+wild SUDOWOODO L5: flee or spend medicine; HP 15/21 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	17	flee	Avoid exposure and preserve medicine on a wild encounter.
+#18 frame 42032
+wild SUDOWOODO L5: flee or spend medicine; HP 15/21 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	18	flee	Avoid exposure and preserve medicine on a wild encounter.
+#19 frame 43121
+Forest: SUDOWOODO L8; commit on capture, without checking its stats | map 1000 level 7 HP 15/21 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	19	pass	Forest candidate: level 8, public BST 410, encounter 5. Compare potential to capture exposure without seeing stats.
+#20 frame 43121
+wild SUDOWOODO L8: flee or spend medicine; HP 15/21 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	20	flee	Avoid exposure and preserve medicine on a wild encounter.
+#21 frame 43330
+wild SUDOWOODO L8: flee or spend medicine; HP 15/21 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	21	flee	Avoid exposure and preserve medicine on a wild encounter.
+#22 frame 44105
+Forest: PHANPY L5; commit on capture, without checking its stats | map 1000 level 7 HP 15/21 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	22	pass	Forest candidate: level 5, public BST 330, encounter 6. Compare potential to capture exposure without seeing stats.
+#23 frame 44105
+wild PHANPY L5: flee or spend medicine; HP 15/21 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	23	flee	Avoid exposure and preserve medicine on a wild encounter.
+#24 frame 44912
+Forest: KANGASKHAN L8; commit on capture, without checking its stats | map 1000 level 7 HP 15/21 status 00 bag [13]
+legal: catch pass keep
+Alternative: pass
+commit	24	catch	Forest candidate: level 8, public BST 490, encounter 7. Compare potential to capture exposure without seeing stats.
+#25 frame 44912
+wild capture: 4 throws in budget, HP 15/21; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+legal: ball flee item0
+Alternative: flee
+commit	25	ball	Spend one reserved capture attempt without attacking the wild target.
+#26 frame 45703
+wild capture: 3 throws in budget, HP 1/21; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+Exposure: item0: If the observed 14 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 7 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0
+Alternative: ball
+commit	26	item0	Survive another observed hit before risking a throw.
+#27 frame 46369
+wild capture: 3 throws in budget, HP 16/21; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	27	ball	Spend one reserved capture attempt without attacking the wild target.
+#28 frame 47138
+wild capture: 2 throws in budget, HP 13/21; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	28	flee	Break off a catch when another observed hit would knock out the lead.
+#29 frame 47288
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 13/21 status 00 bag []
+legal: press center
+Alternative: press
+commit	29	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#30 frame 55626
+battle trainer wins=1 map=1000 | POLIWAG L7 HP 21/21 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[21, 14, 8, 11, 18, 13] status=00
+vs DUNSPARCE L9 bar 48/48 public types=[0, 0] BST=415
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+2: FAKE TEARS power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+3: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5329 transitions=34689 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=3649,clear=462,ko=1068 2:n=4608,value=4322,clear=1583,ko=3025 3:n=1536,value=3822,clear=481,ko=1054 4:n=4608,value=4472,clear=1625,ko=2982
+Alternative: move2
+commit	30	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 56070
+battle trainer wins=1 map=1000 | POLIWAG L7 HP 6/21 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[21, 14, 8, 11, 18, 13] status=00
+vs DUNSPARCE L9 bar 38/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 21 -> 6, opposing bar 48 -> 38. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+2: FAKE TEARS power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+3: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=29 heal=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=707 transitions=18707 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=-981,clear=1,ko=863 2:n=2256,value=-940,clear=9,ko=2247 3:n=864,value=-966,clear=2,ko=862 4:n=4320,value=-860,clear=39,ko=4281 5:n=4320,value=-521,clear=136,ko=4184
+Alternative: move4
+commit	31	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 56918
+battle trainer wins=1 map=1000 | POLIWAG L7 HP 14/21 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[21, 14, 8, 11, 18, 13] status=00
+vs DUNSPARCE L9 bar 38/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 6 -> 14, opposing bar 38 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+2: FAKE TEARS power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+3: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3387 transitions=29849 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=2426,clear=353,ko=1183 2:n=4608,value=3454,clear=1374,ko=3234 3:n=1536,value=2291,clear=339,ko=1197 4:n=4608,value=3285,clear=1321,ko=3287
+Alternative: move4
+commit	32	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=57230 wins=1 status=t47,45: lead fainted

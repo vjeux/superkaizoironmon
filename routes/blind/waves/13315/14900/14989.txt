@@ -1,0 +1,51 @@
+#1 frame 9857
+Bedroom PC withdrawn; bag IDs [103]
+battle lab wins=0 map=4003 | NINCADA L5 HP 19/19 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[19, 8, 11, 6, 11, 12] status=00
+vs SKARMORY L8 bar 48/48 public types=[8, 2] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+2: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=2769 transitions=16215 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=1109,clear=409,ko=2183 3:n=1056,value=-41,clear=76,ko=980 4:n=2592,value=261,clear=242,ko=2340
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10575
+battle lab wins=0 map=4003 | NINCADA L5 HP 11/19 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[19, 8, 11, 6, 11, 6] status=00
+vs SKARMORY L8 bar 20/48 public types=[8, 2] BST=465
+Exposure: since previous prompt HP 19 -> 11, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+2: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=80 transitions=9761 predictor=pressure reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=9419,clear=2008,ko=584 3:n=1056,value=-366,clear=50,ko=1006 4:n=2592,value=1748,clear=532,ko=2060
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 27610
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild VENONAT L5: flee or spend medicine; HP 3/24 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	3	item2	Treat urgent damage or status in battle before attempting another escape.
+#4 frame 40147
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: NINCADA L8 WATER VEIL [24, 11, 15, 7, 16, 17] ["BLAST BURN", "SPIT UP", "UPROAR", "GROWL"] strength=4095
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 24/24 status 00 bag [103, 213]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 41036
+Forest: GRANBULL L6; commit on capture, without checking its stats | map 1000 level 8 HP 24/24 status 00 bag [103, 213]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 450, encounter 1. Compare potential to capture exposure without seeing stats.
+ended: frames=41987 wins=1 status=lead fainted in field or wild encounter
