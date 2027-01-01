@@ -203,6 +203,59 @@ pub fn fixture(clean: &str, game: &str, from: &str, case: &str, out: &str) -> Re
             p.frames(0, 1);
             p.ball_quote(1)
         }
+        "rock-east" | "rock-west" | "rock-last" => {
+            p.fixed("badge:07")?;
+            p.expect_party(2)?;
+            let path = include_str!("../../../routes/blind/erika.inputs");
+            let (_, route) = path
+                .split_once("v8,19 map:1.81\n")
+                .ok_or("missing Rock Tunnel entrance")?;
+            let (east, rest) = route
+                .split_once("v20,13 map:1.82 ")
+                .ok_or("missing west leg")?;
+            let (west, rest) = rest.split_once("\ng44,26 ").ok_or("missing exit leg")?;
+            let (last, _) = rest
+                .split_once("\ns map:3.4 ")
+                .ok_or("missing Rock Tunnel exit")?;
+            match (case, p.map(), p.pos()) {
+                ("rock-east", 1081, (17, 2)) => p.fixed(east)?,
+                ("rock-west", 1082, (27, 12)) => p.fixed(west)?,
+                ("rock-last", 1081, (45, 21)) => p.fixed(&format!("g44,26 {last}"))?,
+                _ => return Err("wrong Rock Tunnel leg entrance".into()),
+            }
+            let expected = match case {
+                "rock-east" => (1081, (4, 2)),
+                "rock-west" => (1081, (45, 21)),
+                _ => (3028, (8, 58)),
+            };
+            if (p.map(), p.pos()) != expected {
+                return Err("wrong Rock Tunnel leg exit".into());
+            }
+            p.expect_party(2)
+        }
+        "rock-before" | "rock-after" => {
+            p.fixed("badge:07 map:1.81")?;
+            if p.pos() != (17, 2) {
+                return Err("not at the Rock Tunnel entrance".into());
+            }
+            p.expect_party(2)?;
+            if case == "rock-before" {
+                p.fixed("v45,2 v33,3 v20,13 v2,3 v18,37 map:3.28")?;
+            } else {
+                let (_, tail) = include_str!("../../../routes/blind/erika.inputs")
+                    .split_once("v8,19 map:1.81\n")
+                    .ok_or("missing Rock Tunnel entrance")?;
+                let (segment, _) = tail
+                    .split_once("\ns map:3.4 ")
+                    .ok_or("missing Rock Tunnel exit")?;
+                p.fixed(segment)?;
+            }
+            p.fixed("badge:07 map:3.28")?;
+            if !matches!(p.pos(), (8, 57) | (8, 58)) {
+                return Err("not at the south exit".into());
+            }
+            p.expect_party(2)
+        }
         "bill-road" | "bill-trainers" => {
             p.fixed("map:3.44")?;
             if case == "bill-trainers" {
