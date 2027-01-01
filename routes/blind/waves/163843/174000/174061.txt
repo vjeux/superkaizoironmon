@@ -1,0 +1,50 @@
+#1 frame 9748
+Bedroom PC withdrawn; bag IDs [104]
+battle lab wins=0 map=4003 | MACHOP L5 HP 18/18 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[18, 14, 7, 8, 14, 11] status=00
+vs MARILL L8 bar 48/48 public types=[11, 11] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: TWISTER power=40 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+2: ASSIST power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1756 transitions=14320 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=740,clear=138,ko=918 3:n=2592,value=1305,clear=448,ko=2144 4:n=2592,value=1833,clear=550,ko=2042
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10098
+battle lab wins=0 map=4003 | MACHOP L5 HP 18/18 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[18, 14, 7, 8, 14, 11] status=00
+vs MARILL L8 bar 16/48 public types=[11, 11] BST=250
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: TWISTER power=40 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+2: ASSIST power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 24 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=63 transitions=7326 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=4672,clear=447,ko=609 3:n=2592,value=8561,clear=1843,ko=749 4:n=2592,value=8811,clear=1891,ko=701
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 25326
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild HITMONLEE L6: flee or spend medicine; HP 14/20 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26355
+wild VULPIX L5: flee or spend medicine; HP 14/20 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26580
+wild VULPIX L5: flee or spend medicine; HP 2/20 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	5	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=28714 wins=1 status=n: lead fainted in field or wild encounter

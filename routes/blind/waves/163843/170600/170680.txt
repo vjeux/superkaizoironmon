@@ -1,0 +1,605 @@
+#1 frame 9905
+Bedroom PC withdrawn; bag IDs [25]
+battle lab wins=0 map=4003 | QUILAVA L5 HP 26/26 DROUGHT effective [hp,atk,def,spe,spa,spd]=[26, 7, 11, 8, 18, 10] status=00
+vs BAGON L8 bar 48/48 public types=[16, 16] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1143 transitions=14627 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1056,value=5107,clear=483,ko=573 3:n=2592,value=5663,clear=1293,ko=1299 4:n=2592,value=7988,clear=1739,ko=853
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10440
+battle lab wins=0 map=4003 | QUILAVA L5 HP 16/26 DROUGHT effective [hp,atk,def,spe,spa,spd]=[26, 7, 11, 8, 18, 10] status=00
+vs BAGON L8 bar 10/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 26 -> 16, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=38 transitions=8500 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1056,value=2900,clear=307,ko=749 3:n=2592,value=6770,clear=1499,ko=1093 4:n=2592,value=11645,clear=2437,ko=155
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11222
+level-up: SACRED FIRE power=100 acc=95 type=10 prio=0
+1: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact
+2: BELLY DRUM power=0 acc=0 type=0 prio=0
+3: CONFUSION power=50 acc=100 type=14 prio=0
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37495
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: QUILAVA L7 DROUGHT [33, 8, 14, 9, 24, 12] ["SACRED FIRE", "BELLY DRUM", "CONFUSION", "ICE PUNCH"] strength=19656
+Checkpoint: crossing-v1 estimated scout minus keep value -0.066854; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 33/33 status 00 bag [25, 65, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 39427
+wild CLEFFA L6: flee or spend medicine; HP 28/33 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 40843
+battle trainer wins=1 map=1000 | QUILAVA L7 HP 28/33 DROUGHT effective [hp,atk,def,spe,spa,spd]=[33, 8, 14, 9, 24, 12] status=00
+vs TENTACRUEL L9 bar 48/48 public types=[11, 3] BST=515
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=6857 transitions=42005 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=8667,clear=3266,ko=1870 3:n=5136,value=8999,clear=3368,ko=1768 4:n=2064,value=7622,clear=1175,ko=889
+Alternative: move1
+commit	6	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 41607
+battle trainer wins=1 map=1000 | QUILAVA L7 HP 9/33 DROUGHT effective [hp,atk,def,spe,spa,spd]=[33, 8, 14, 9, 24, 12] status=00
+vs TENTACRUEL L9 bar 37/48 public types=[11, 3] BST=515
+Exposure: since previous prompt HP 28 -> 9, opposing bar 48 -> 37. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 24 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item2
+Tree: nodes=1929 transitions=27591 predictor=smart-partial reply-window-loss=Some(19) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=Some(70) 1:n=4608,value=1397,clear=745,ko=3863 3:n=1536,value=1075,clear=215,ko=1321 4:n=1536,value=710,clear=177,ko=1359 5:n=4608,value=3365,clear=1349,ko=3259
+Alternative: move1
+commit	7	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 42398
+battle trainer wins=1 map=1000 | QUILAVA L7 HP 29/33 DROUGHT effective [hp,atk,def,spe,spa,spd]=[33, 8, 14, 9, 24, 12] status=00
+vs TENTACRUEL L9 bar 32/48 public types=[11, 3] BST=515
+Exposure: since previous prompt HP 9 -> 29, opposing bar 37 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 24 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=1485 transitions=31726 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=8399,clear=3111,ko=2025 3:n=5136,value=7916,clear=2957,ko=2179 4:n=2064,value=6670,clear=1024,ko=1040
+Alternative: move3
+commit	8	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 43456
+battle trainer wins=1 map=1000 | QUILAVA L7 HP 12/33 DROUGHT effective [hp,atk,def,spe,spa,spd]=[33, 8, 14, 9, 24, 12] status=00
+vs TENTACRUEL L9 bar 39/48 public types=[11, 3] BST=515
+Exposure: since previous prompt HP 29 -> 12, opposing bar 32 -> 39. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 24 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item2
+Tree: nodes=2493 transitions=29667 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=Some(70) 1:n=1536,value=1096,clear=217,ko=1319 3:n=4608,value=1468,clear=760,ko=3848 4:n=1536,value=617,clear=167,ko=1369 5:n=4608,value=3538,clear=1401,ko=3207
+Alternative: move3
+commit	9	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 44310
+battle trainer wins=1 map=1000 | QUILAVA L7 HP 32/33 DROUGHT effective [hp,atk,def,spe,spa,spd]=[33, 8, 14, 9, 24, 12] status=00
+vs TENTACRUEL L9 bar 30/48 public types=[11, 3] BST=515
+Exposure: since previous prompt HP 12 -> 32, opposing bar 39 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 24 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=1643 transitions=31133 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=9818,clear=3553,ko=1583 3:n=5136,value=9333,clear=3396,ko=1740 4:n=2064,value=7984,clear=1191,ko=873
+Alternative: move3
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 44900
+battle trainer wins=1 map=1000 | QUILAVA L7 HP 32/33 DROUGHT effective [hp,atk,def,spe,spa,spd]=[33, 8, 14, 9, 24, 12] status=00
+vs TENTACRUEL L9 bar 10/48 public types=[11, 3] BST=515
+Exposure: since previous prompt HP 32 -> 32, opposing bar 30 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 24 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=120 transitions=15576 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=13391,clear=4668,ko=468 3:n=5136,value=13756,clear=4771,ko=365 4:n=2064,value=11472,clear=1635,ko=429
+Alternative: move1
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 46621
+battle trainer wins=1 map=1000 | QUILAVA L10 HP 42/43 DROUGHT effective [hp,atk,def,spe,spa,spd]=[43, 9, 18, 11, 32, 7] status=00
+vs IVYSAUR L9 bar 48/48 public types=[12, 3] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 23 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=207 transitions=16951 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=14756,clear=5088,ko=48 3:n=2064,value=13571,clear=1905,ko=159 4:n=5136,value=14291,clear=4958,ko=178
+Alternative: move4
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 47815
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 27/46 status 00 bag [25, 65, 193]
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#14 frame 55896
+battle trainer wins=2 map=1000 | QUILAVA L11 HP 46/46 DROUGHT effective [hp,atk,def,spe,spa,spd]=[46, 10, 19, 11, 35, 16] status=00
+vs TYRANITAR L11 bar 48/48 public types=[5, 17] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=5233 transitions=40878 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=6144,value=11755,clear=5061,ko=1083 4:n=6144,value=11534,clear=4982,ko=1162
+Alternative: move4
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 56574
+battle trainer wins=2 map=1000 | QUILAVA L11 HP 46/46 DROUGHT effective [hp,atk,def,spe,spa,spd]=[46, 10, 19, 11, 35, 16] status=00
+vs TYRANITAR L11 bar 21/48 public types=[5, 17] BST=600
+Exposure: since previous prompt HP 46 -> 46, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=2637 transitions=31331 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=6144,value=13305,clear=5563,ko=576 4:n=6144,value=13207,clear=5533,ko=607
+Alternative: move4
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 57107
+battle trainer wins=2 map=1000 | QUILAVA L11 HP 46/46 DROUGHT effective [hp,atk,def,spe,spa,spd]=[46, 10, 19, 11, 35, 16] status=00
+vs TYRANITAR L11 bar 17/48 public types=[5, 17] BST=600
+Exposure: since previous prompt HP 46 -> 46, opposing bar 21 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=3364 transitions=33382 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=6144,value=13309,clear=5568,ko=551 4:n=6144,value=13141,clear=5512,ko=607
+Alternative: move4
+commit	16	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 57820
+level-up: DETECT power=0 acc=0 type=1 prio=3
+1: SACRED FIRE power=100 acc=95 type=10 prio=0
+2: BELLY DRUM power=0 acc=0 type=0 prio=0
+3: CONFUSION power=50 acc=100 type=14 prio=0
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	17	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#18 frame 58490
+battle trainer wins=2 map=1000 | QUILAVA L13 HP 45/53 DROUGHT effective [hp,atk,def,spe,spa,spd]=[53, 11, 22, 12, 40, 18] status=00
+vs SWINUB L11 bar 48/48 public types=[15, 4] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=6 slower=30. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 2 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=204 transitions=18395 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=14719,clear=5130,ko=6 3:n=2064,value=14425,clear=2041,ko=23 4:n=5136,value=14500,clear=5085,ko=51
+Alternative: move4
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 59195
+battle trainer wins=2 map=1000 | QUILAVA L13 HP 45/53 DROUGHT effective [hp,atk,def,spe,spa,spd]=[53, 11, 22, 12, 40, 18] status=00
+vs ELEKID L11 bar 48/48 public types=[13, 13] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 1 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=538 transitions=20657 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=14586,clear=5117,ko=19 3:n=2064,value=14167,clear=2024,ko=40 4:n=5136,value=14226,clear=5046,ko=90
+Alternative: move4
+commit	19	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 60131
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 44/56 status 00 bag [25, 65, 193]
+legal: press center
+Alternative: press
+commit	20	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#21 frame 69700
+battle trainer wins=3 map=1000 | QUILAVA L14 HP 56/56 DROUGHT effective [hp,atk,def,spe,spa,spd]=[56, 11, 24, 13, 43, 19] status=00
+vs SLAKING L11 bar 48/48 public types=[0, 0] BST=670
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=1174 transitions=25440 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=13670,clear=4864,ko=272 3:n=2064,value=12054,clear=1766,ko=298 4:n=5136,value=12260,clear=4461,ko=675
+Alternative: move4
+commit	21	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 70066
+battle trainer wins=3 map=1000 | QUILAVA L14 HP 56/56 DROUGHT effective [hp,atk,def,spe,spa,spd]=[56, 11, 24, 13, 43, 19] status=00
+vs SLAKING L11 bar 48/48 public types=[0, 0] BST=670
+Exposure: since previous prompt HP 56 -> 56, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=1175 transitions=25443 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=13644,clear=4864,ko=272 3:n=2064,value=12037,clear=1767,ko=297 4:n=5136,value=12233,clear=4460,ko=676
+Alternative: move4
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 71044
+battle trainer wins=3 map=1000 | QUILAVA L15 HP 59/59 DROUGHT effective [hp,atk,def,spe,spa,spd]=[59, 12, 25, 14, 46, 20] status=00
+vs VILEPLUME L12 bar 48/48 public types=[12, 3] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=215 transitions=16847 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=14761,clear=5117,ko=19 3:n=2064,value=14314,clear=2033,ko=31 4:n=5136,value=14439,clear=5059,ko=77
+Alternative: move4
+commit	23	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 72093
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 48/63 status 40 bag [25, 65, 214, 193]
+legal: press center
+Alternative: press
+commit	24	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#25 frame 83567
+battle trainer wins=4 map=1000 | QUILAVA L16 HP 63/63 DROUGHT effective [hp,atk,def,spe,spa,spd]=[63, 12, 26, 14, 49, 21] status=00
+vs SPEAROW L11 bar 48/48 public types=[0, 2] BST=262
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=62 transitions=14226 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=15119,clear=5136,ko=0 3:n=2064,value=14932,clear=2064,ko=0 4:n=5136,value=15163,clear=5136,ko=0
+Alternative: move1
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 84252
+battle trainer wins=4 map=1000 | QUILAVA L16 HP 63/63 DROUGHT effective [hp,atk,def,spe,spa,spd]=[63, 12, 26, 14, 49, 21] status=00
+vs SPOINK L11 bar 48/48 public types=[14, 14] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=259 transitions=18297 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=15055,clear=5135,ko=1 3:n=2064,value=14703,clear=2062,ko=2 4:n=5136,value=14890,clear=5136,ko=0
+Alternative: move4
+commit	26	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 85205
+battle trainer wins=4 map=1000 | QUILAVA L17 HP 46/66 DROUGHT effective [hp,atk,def,spe,spa,spd]=[66, 13, 28, 15, 51, 22] status=00
+vs CHARMELEON L11 bar 48/48 public types=[10, 10] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=2 slower=34. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=585 transitions=23191 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=14111,clear=5119,ko=17 3:n=5136,value=13661,clear=5033,ko=103 4:n=2064,value=13576,clear=2016,ko=48
+Alternative: move3
+commit	27	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 85821
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 46/66 status 00 bag [25, 65, 214, 193]
+legal: press center
+Alternative: press
+commit	28	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#29 frame 100687
+battle trainer wins=5 map=1000 | QUILAVA L17 HP 61/66 DROUGHT effective [hp,atk,def,spe,spa,spd]=[66, 13, 28, 15, 51, 22] status=00
+vs GYARADOS L14 bar 48/48 public types=[11, 2] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item4: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4 item4
+Tree: nodes=4422 transitions=35517 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(4) cure=None weather=Some(70) 1:n=4608,value=12822,clear=4220,ko=388 3:n=1536,value=11861,clear=1323,ko=213 4:n=4608,value=12192,clear=4048,ko=560 5:n=1536,value=10080,clear=1166,ko=370
+Alternative: move4
+commit	29	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 101144
+battle trainer wins=5 map=1000 | QUILAVA L17 HP 34/66 DROUGHT effective [hp,atk,def,spe,spa,spd]=[66, 13, 28, 15, 51, 22] status=00
+vs GYARADOS L14 bar 18/48 public types=[11, 2] BST=540
+Exposure: since previous prompt HP 61 -> 34, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item4: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4 item4
+Tree: nodes=342 transitions=20683 predictor=pressure reply-window-loss=Some(27) next-order-hint=Some(false) asleep=false reflect=false heal=Some(4) cure=None weather=Some(70) 1:n=4608,value=12905,clear=4419,ko=189 3:n=1536,value=12051,clear=1386,ko=150 4:n=1536,value=12395,clear=1420,ko=116 5:n=4608,value=12573,clear=4279,ko=329
+Alternative: item4
+commit	30	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 103111
+wild SLOWBRO L6: flee or spend medicine; HP 9/69 status=00
+item4: id=27 heal=60
+legal: flee item4
+Alternative: flee
+commit	31	item4	Treat urgent damage or status in battle before attempting another escape.
+#32 frame 112560
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 18 HP 69/69 status 00 bag [25, 65, 214, 193]
+legal: rival skip
+Alternative: skip
+commit	32	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#33 frame 115608
+battle trainer wins=6 map=3041 | QUILAVA L18 HP 69/69 DROUGHT effective [hp,atk,def,spe,spa,spd]=[69, 13, 29, 15, 54, 23] status=00
+vs HOUNDOOM L14 bar 48/48 public types=[17, 10] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=1438 transitions=29455 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=6144,value=14059,clear=5975,ko=169 4:n=6144,value=13125,clear=5695,ko=449
+Alternative: move4
+commit	33	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 116055
+battle trainer wins=6 map=3041 | QUILAVA L18 HP 69/69 DROUGHT effective [hp,atk,def,spe,spa,spd]=[69, 13, 29, 15, 54, 23] status=00
+vs HOUNDOOM L14 bar 29/48 public types=[17, 10] BST=500
+Exposure: since previous prompt HP 69 -> 69, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=496 transitions=27532 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=6144,value=13729,clear=5892,ko=252 4:n=6144,value=13511,clear=5829,ko=315
+Alternative: move4
+commit	34	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 116568
+battle trainer wins=6 map=3041 | QUILAVA L18 HP 58/69 DROUGHT effective [hp,atk,def,spe,spa,spd]=[69, 13, 29, 3, 54, 23] status=40
+vs HOUNDOOM L14 bar 12/48 public types=[17, 10] BST=500
+Exposure: since previous prompt HP 69 -> 58, opposing bar 29 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=544 transitions=21277 predictor=pressure reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=6144,value=14503,clear=6123,ko=21 4:n=6144,value=14323,clear=6099,ko=45
+Alternative: move4
+commit	35	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 117636
+battle trainer wins=6 map=3041 | QUILAVA L19 HP 62/73 DROUGHT effective [hp,atk,def,spe,spa,spd]=[73, 14, 30, 4, 57, 24] status=40
+vs BAGON L14 bar 48/48 public types=[16, 16] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 2 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=1031 transitions=20206 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=14269,clear=5093,ko=43 3:n=2064,value=13913,clear=2022,ko=42 4:n=5136,value=14367,clear=5097,ko=39
+Alternative: move1
+commit	36	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 117965
+battle trainer wins=6 map=3041 | QUILAVA L19 HP 53/73 DROUGHT effective [hp,atk,def,spe,spa,spd]=[73, 14, 30, 4, 57, 24] status=40
+vs BAGON L14 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 62 -> 53, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 2 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=802 transitions=20321 predictor=pressure reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=14105,clear=5126,ko=10 3:n=2064,value=13907,clear=2057,ko=7 4:n=5136,value=14198,clear=5129,ko=7
+Alternative: move1
+commit	37	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 118291
+battle trainer wins=6 map=3041 | QUILAVA L19 HP 45/73 DROUGHT effective [hp,atk,def,spe,spa,spd]=[73, 14, 30, 4, 57, 24] status=40
+vs BAGON L14 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 53 -> 45, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 2 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=929 transitions=20252 predictor=pressure reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=13884,clear=5118,ko=18 3:n=2064,value=13710,clear=2052,ko=12 4:n=5136,value=13995,clear=5129,ko=7
+Alternative: move1
+commit	38	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 137909
+battle trainer wins=7 map=6002 | QUILAVA L19 HP 73/73 DROUGHT effective [hp,atk,def,spe,spa,spd]=[73, 14, 30, 16, 57, 24] status=00
+vs ELECTABUZZ L15 bar 48/48 public types=[13, 13] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=510 transitions=21153 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=15106,clear=5107,ko=29 3:n=2064,value=14054,clear=1958,ko=106 4:n=5136,value=14250,clear=4927,ko=209
+Alternative: move4
+commit	39	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#40 frame 138299
+battle trainer wins=7 map=6002 | QUILAVA L19 HP 66/73 DROUGHT effective [hp,atk,def,spe,spa,spd]=[73, 14, 30, 16, 57, 24] status=00
+vs ELECTABUZZ L15 bar 9/48 public types=[13, 13] BST=490
+Exposure: since previous prompt HP 73 -> 66, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=20 transitions=12954 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2064,value=15219,clear=2064,ko=0 3:n=5136,value=15268,clear=5136,ko=0 4:n=5136,value=15293,clear=5136,ko=0
+Alternative: move3
+commit	40	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#41 frame 138622
+battle trainer wins=7 map=6002 | QUILAVA L19 HP 59/73 DROUGHT effective [hp,atk,def,spe,spa,spd]=[73, 14, 30, 16, 57, 24] status=00
+vs ELECTABUZZ L15 bar 9/48 public types=[13, 13] BST=490
+Exposure: since previous prompt HP 66 -> 59, opposing bar 9 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=20 transitions=12953 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2064,value=14990,clear=2064,ko=0 3:n=5136,value=15038,clear=5136,ko=0 4:n=5136,value=15063,clear=5136,ko=0
+Alternative: move3
+commit	41	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#42 frame 138940
+battle trainer wins=7 map=6002 | QUILAVA L19 HP 53/73 DROUGHT effective [hp,atk,def,spe,spa,spd]=[73, 14, 30, 16, 57, 24] status=00
+vs ELECTABUZZ L15 bar 9/48 public types=[13, 13] BST=490
+Exposure: since previous prompt HP 59 -> 53, opposing bar 9 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=21 transitions=12953 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2064,value=14824,clear=2064,ko=0 3:n=5136,value=14874,clear=5136,ko=0 4:n=5136,value=14896,clear=5136,ko=0
+Alternative: move3
+commit	42	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#43 frame 139259
+battle trainer wins=7 map=6002 | QUILAVA L19 HP 46/73 DROUGHT effective [hp,atk,def,spe,spa,spd]=[73, 14, 30, 16, 57, 24] status=00
+vs ELECTABUZZ L15 bar 9/48 public types=[13, 13] BST=490
+Exposure: since previous prompt HP 53 -> 46, opposing bar 9 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=18 transitions=12950 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2064,value=14542,clear=2061,ko=3 3:n=5136,value=14595,clear=5130,ko=6 4:n=5136,value=14619,clear=5130,ko=6
+Alternative: move3
+commit	43	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#44 frame 139578
+battle trainer wins=7 map=6002 | QUILAVA L19 HP 39/73 DROUGHT effective [hp,atk,def,spe,spa,spd]=[73, 14, 30, 16, 57, 24] status=00
+vs ELECTABUZZ L15 bar 9/48 public types=[13, 13] BST=490
+Exposure: since previous prompt HP 46 -> 39, opposing bar 9 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=18 transitions=12949 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2064,value=14292,clear=2058,ko=6 3:n=5136,value=14353,clear=5126,ko=10 4:n=5136,value=14378,clear=5126,ko=10
+Alternative: move3
+commit	44	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#45 frame 140510
+battle trainer wins=7 map=6002 | QUILAVA L20 HP 35/76 DROUGHT effective [hp,atk,def,spe,spa,spd]=[76, 15, 32, 17, 60, 25] status=00
+vs DODRIO L17 bar 48/48 public types=[0, 2] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=338 transitions=18466 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=12269,clear=4545,ko=591 3:n=2064,value=8912,clear=1376,ko=688 4:n=5136,value=11065,clear=4130,ko=1006
+Alternative: move4
+commit	45	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#46 frame 142254
+battle trainer wins=8 map=6002 | QUILAVA L20 HP 15/76 DROUGHT effective [hp,atk,def,spe,spa,spd]=[76, 15, 32, 17, 60, 25] status=00
+vs LUDICOLO L18 bar 48/48 public types=[11, 12] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move3 move4
+Tree: nodes=238 transitions=17491 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=5442,clear=2281,ko=2855 3:n=2064,value=2421,clear=491,ko=1573 4:n=5136,value=2702,clear=1319,ko=3817
+Alternative: move4
+commit	46	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#47 frame 142884
+level-up: THIEF power=40 acc=100 type=17 prio=0 contact
+1: SACRED FIRE power=100 acc=95 type=10 prio=0
+2: BELLY DRUM power=0 acc=0 type=0 prio=0
+3: CONFUSION power=50 acc=100 type=14 prio=0
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	47	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#48 frame 143703
+battle trainer wins=8 map=6002 | QUILAVA L21 HP 18/79 DROUGHT effective [hp,atk,def,spe,spa,spd]=[79, 15, 33, 17, 62, 26] status=00
+vs FORRETRESS L21 bar 48/48 public types=[6, 8] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=1 slower=43. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 2 special ability-adjusted acc=95
+2: THIEF power=40 acc=100 type=17 prio=0 contact PP 10 special ability-adjusted acc=100
+3: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=231 transitions=16496 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=6246,clear=2244,ko=2364 2:n=1536,value=2540,clear=369,ko=1167 3:n=4608,value=2699,clear=1158,ko=3450 4:n=1536,value=2476,clear=363,ko=1173
+Alternative: move3
+commit	48	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=143825 wins=8 status=done: lead fainted

@@ -1,0 +1,363 @@
+#1 frame 9907
+Bedroom PC withdrawn; bag IDs [14]
+battle lab wins=0 map=4003 | CROBAT L5 HP 24/24 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[24, 7, 12, 14, 20, 14] status=00
+vs IGGLYBUFF L8 bar 48/48 public types=[0, 0] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=562 transitions=11333 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=768,value=11783,clear=733,ko=35 2:n=768,value=11703,clear=729,ko=39 3:n=2304,value=11863,clear=2213,ko=91 4:n=2304,value=12277,clear=2277,ko=27
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10469
+level-up: OCTAZOOKA power=65 acc=85 type=11 prio=0
+1: BULLET SEED power=10 acc=100 type=12 prio=0
+2: CONSTRICT power=10 acc=100 type=0 prio=0 contact
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 27945
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild GOLEM L6: flee or spend medicine; HP 23/27 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 37568
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CROBAT L6 DRIZZLE [27, 8, 14, 17, 23, 16] ["BULLET SEED", "OCTAZOOKA", "CRUNCH", "HYDRO CANNON"] strength=24038
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 27/27 status 00 bag [14, 216, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 40452
+battle trainer wins=1 map=1000 | CROBAT L6 HP 27/27 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[27, 8, 14, 17, 23, 16] status=00
+vs LICKITUNG L9 bar 48/48 public types=[0, 0] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3795 transitions=33687 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=9087,clear=1043,ko=493 2:n=4608,value=9877,clear=3362,ko=1246 3:n=1536,value=9780,clear=1114,ko=422 4:n=4608,value=10440,clear=3517,ko=1091
+Alternative: move2
+commit	5	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 42331
+battle trainer wins=1 map=1000 | CROBAT L8 HP 32/33 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[33, 9, 17, 20, 45, 20] status=00
+vs VENUSAUR L9 bar 48/48 public types=[12, 3] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=13064 transitions=46286 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=9992,clear=1155,ko=375 2:n=1536,value=9992,clear=1150,ko=378 3:n=4608,value=10725,clear=3622,ko=965 4:n=4608,value=10346,clear=3540,ko=1033
+Alternative: move4
+commit	6	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 42822
+battle trainer wins=1 map=1000 | CROBAT L8 HP 31/33 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[33, 9, 17, 20, 45, 20] status=00
+vs VENUSAUR L9 bar 29/48 public types=[12, 3] BST=525
+Exposure: since previous prompt HP 32 -> 31, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=4874 transitions=34476 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=11542,clear=1308,ko=228 2:n=1536,value=11788,clear=1322,ko=214 3:n=4608,value=12663,clear=4122,ko=486 4:n=4608,value=12201,clear=4070,ko=537
+Alternative: move4
+commit	7	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 43336
+battle trainer wins=1 map=1000 | CROBAT L8 HP 16/33 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[33, 9, 17, 20, 45, 20] status=00
+vs VENUSAUR L9 bar 9/48 public types=[12, 3] BST=525
+Exposure: since previous prompt HP 31 -> 16, opposing bar 29 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=125 transitions=18321 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=864,value=11228,clear=721,ko=143 2:n=864,value=13013,clear=805,ko=59 3:n=4320,value=14229,clear=4320,ko=0 4:n=2256,value=13098,clear=2219,ko=37 5:n=4320,value=14035,clear=4253,ko=67
+Alternative: item2
+commit	8	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 44298
+level-up: WISH power=0 acc=100 type=0 prio=0
+1: BULLET SEED power=10 acc=100 type=12 prio=0
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	9	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#10 frame 44759
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 25/42 status 00 bag [14, 216, 13, 219, 217]
+legal: press center
+Alternative: press
+commit	10	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#11 frame 52924
+battle trainer wins=2 map=1000 | CROBAT L11 HP 42/42 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[42, 10, 21, 27, 39, 26] status=00
+vs WAILORD L11 bar 48/48 public types=[11, 11] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=7380 transitions=41097 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=12208,clear=4033,ko=573 2:n=1536,value=11243,clear=1270,ko=266 3:n=4608,value=12084,clear=4011,ko=595 4:n=1536,value=10897,clear=1233,ko=303
+Alternative: move3
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53993
+battle trainer wins=2 map=1000 | CROBAT L11 HP 29/42 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[42, 10, 21, 6, 39, 26] status=40
+vs WAILORD L11 bar 10/48 public types=[11, 11] BST=500
+Exposure: since previous prompt HP 42 -> 29, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 28 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=694 transitions=18779 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=4320,value=12941,clear=3953,ko=367 2:n=864,value=11393,clear=716,ko=148 3:n=4320,value=12951,clear=3955,ko=365 4:n=2256,value=12225,clear=2051,ko=205 5:n=864,value=12020,clear=756,ko=108
+Alternative: move1
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 55185
+battle trainer wins=2 map=1000 | CROBAT L13 HP 35/48 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[48, 11, 25, 7, 45, 30] status=40
+vs DUSCLOPS L11 bar 48/48 public types=[7, 7] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 28 special ability-adjusted acc=100 Disable unavailable
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2
+Tree: nodes=2229 transitions=27673 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 2:n=1536,value=12830,clear=1383,ko=152 3:n=4608,value=13436,clear=4298,ko=309 4:n=1536,value=13092,clear=1451,ko=84 5:n=4608,value=13575,clear=4341,ko=264
+Alternative: move3
+commit	13	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 55893
+battle trainer wins=2 map=1000 | CROBAT L13 HP 43/48 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[48, 11, 25, 7, 45, 30] status=40
+vs DUSCLOPS L11 bar 48/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 35 -> 43, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 28 special ability-adjusted acc=100 Disable unavailable
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=1630 transitions=25207 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=5136,value=13876,clear=4870,ko=265 3:n=5136,value=14304,clear=4964,ko=171 4:n=2064,value=13680,clear=1983,ko=80
+Alternative: move2
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 56948
+battle trainer wins=2 map=1000 | CROBAT L14 HP 39/51 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[51, 12, 26, 8, 48, 31] status=40
+vs IGGLYBUFF L11 bar 48/48 public types=[0, 0] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 28 special ability-adjusted acc=100 Disable unavailable
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 12 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=726 transitions=19269 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=5136,value=14512,clear=5087,ko=49 3:n=5136,value=14514,clear=5091,ko=45 4:n=2064,value=13920,clear=2047,ko=17
+Alternative: move2
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 57480
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 39/51 status 40 bag [14, 216, 219, 217]
+legal: press center
+Alternative: press
+commit	16	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#17 frame 67082
+battle trainer wins=3 map=1000 | CROBAT L14 HP 51/51 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[51, 12, 26, 33, 48, 31] status=00
+vs CHINCHOU L11 bar 48/48 public types=[11, 13] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=736 transitions=22532 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=14863,clear=4607,ko=1 2:n=1536,value=14170,clear=1532,ko=4 3:n=4608,value=14995,clear=4607,ko=1 4:n=1536,value=14265,clear=1529,ko=7
+Alternative: move1
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 67600
+battle trainer wins=3 map=1000 | CROBAT L14 HP 37/51 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[51, 12, 26, 33, 48, 31] status=00
+vs CHINCHOU L11 bar 10/48 public types=[11, 13] BST=330
+Exposure: since previous prompt HP 51 -> 37, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=33 transitions=12695 predictor=pressure reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=14835,clear=4608,ko=0 2:n=1536,value=14748,clear=1536,ko=0 3:n=4608,value=14835,clear=4608,ko=0 4:n=1536,value=13939,clear=1536,ko=0
+Alternative: move1
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 68403
+battle trainer wins=3 map=1000 | CROBAT L15 HP 40/54 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[54, 12, 28, 36, 51, 34] status=00
+vs TRAPINCH L12 bar 48/48 public types=[4, 4] BST=290
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=257 transitions=16897 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=14364,clear=1533,ko=3 2:n=4608,value=14737,clear=4604,ko=4 3:n=4608,value=14605,clear=4604,ko=4 4:n=1536,value=13898,clear=1534,ko=2
+Alternative: move3
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 69051
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 40/54 status 00 bag [14, 216, 15, 219, 217]
+legal: press center
+Alternative: press
+commit	20	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#21 frame 80567
+battle trainer wins=4 map=1000 | CROBAT L15 HP 54/54 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[54, 12, 28, 36, 51, 34] status=00
+vs KINGDRA L11 bar 48/48 public types=[11, 16] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1909 transitions=33015 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=14463,clear=4520,ko=88 2:n=1536,value=14368,clear=1504,ko=32 3:n=4608,value=14797,clear=4552,ko=56 4:n=1536,value=13435,clear=1435,ko=101
+Alternative: move1
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 81526
+battle trainer wins=4 map=1000 | CROBAT L15 HP 18/54 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[54, 12, 28, 36, 51, 34] status=00
+vs KINGDRA L11 bar 19/48 public types=[11, 16] BST=540
+Exposure: since previous prompt HP 54 -> 18, opposing bar 48 -> 19. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=80 transitions=15850 predictor=pressure reply-window-loss=Some(36) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=11586,clear=3966,ko=642 2:n=1536,value=10643,clear=1234,ko=302 3:n=4608,value=13894,clear=4608,ko=0 4:n=1536,value=11650,clear=1383,ko=153
+Alternative: move1
+commit	22	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 82017
+level-up: DREAM EATER power=100 acc=100 type=14 prio=0
+1: BULLET SEED power=10 acc=100 type=12 prio=0
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	23	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#24 frame 82480
+battle trainer wins=4 map=1000 | CROBAT L16 HP 21/57 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[57, 13, 29, 37, 55, 36] status=00
+vs MEWTWO L11 bar 48/48 public types=[14, 14] BST=680
+Tempo prior (equal priority, 48 hypothetical spreads): faster=34 tied=2 slower=12. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=603 transitions=20794 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=9820,clear=1172,ko=364 2:n=1536,value=10477,clear=1229,ko=307 3:n=4608,value=11772,clear=4016,ko=592 4:n=4608,value=11486,clear=4110,ko=498
+Alternative: move4
+commit	24	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 83400
+battle trainer wins=4 map=1000 | CROBAT L17 HP 24/60 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[60, 13, 31, 39, 58, 38] status=00
+vs SANDSLASH L11 bar 48/48 public types=[4, 4] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 12 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=332 transitions=17963 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=13082,clear=1493,ko=43 2:n=4608,value=13822,clear=4572,ko=36 3:n=4608,value=13394,clear=4514,ko=94 4:n=1536,value=13052,clear=1529,ko=7
+Alternative: move3
+commit	25	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 84028
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 24/60 status 00 bag [14, 216, 15, 219, 217]
+legal: press center
+Alternative: press
+commit	26	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#27 frame 97977
+battle trainer wins=5 map=1000 | CROBAT L17 HP 60/60 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[60, 13, 31, 39, 58, 38] status=00
+vs MOLTRES L14 bar 48/48 public types=[10, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=2 slower=13. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=606 transitions=19356 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=13543,clear=1487,ko=49 2:n=4608,value=14588,clear=4566,ko=42 3:n=1536,value=13708,clear=1501,ko=35 4:n=4608,value=14310,clear=4587,ko=21
+Alternative: move4
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 98425
+battle trainer wins=5 map=1000 | CROBAT L17 HP 33/60 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[60, 13, 31, 39, 58, 38] status=00
+vs MOLTRES L14 bar 48/48 public types=[10, 2] BST=580
+Exposure: since previous prompt HP 60 -> 33, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=2 slower=13. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=851 transitions=28976 predictor=pressure reply-window-loss=Some(27) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=6144,value=3261,clear=1793,ko=4351 3:n=6144,value=6411,clear=3098,ko=3046
+Alternative: move1
+commit	28	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 99019
+battle trainer wins=5 map=1000 | CROBAT L17 HP 9/60 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[60, 13, 31, 39, 38, 38] status=00
+vs MOLTRES L14 bar 30/48 public types=[10, 2] BST=580
+Exposure: since previous prompt HP 33 -> 9, opposing bar 48 -> 30. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=2 slower=13. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, -1, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=213 transitions=18444 predictor=pressure reply-window-loss=Some(24) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=6144,value=232,clear=532,ko=5612 3:n=6144,value=2258,clear=1396,ko=4748
+Alternative: move1
+commit	29	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=99407 wins=5 status=t7,22: lead fainted

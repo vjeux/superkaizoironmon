@@ -1,0 +1,69 @@
+#1 frame 9746
+Bedroom PC withdrawn; bag IDs [219]
+battle lab wins=0 map=4003 | SLOWBRO L5 HP 30/30 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[30, 8, 9, 9, 24, 11] status=00
+vs LARVITAR L8 bar 48/48 public types=[5, 4] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+2: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+3: STEEL WING power=70 acc=90 type=8 prio=0 contact PP 25 physical ability-adjusted acc=90
+4: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1465 transitions=13531 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=7489,clear=489,ko=279 2:n=2304,value=9897,clear=1871,ko=433 3:n=2304,value=7721,clear=1502,ko=802 4:n=768,value=6994,clear=459,ko=309
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10500
+level-up: ROCK TOMB power=50 acc=80 type=5 prio=0
+1: DIG power=60 acc=100 type=4 prio=0 contact
+2: BLIZZARD power=120 acc=70 type=15 prio=0
+3: STEEL WING power=70 acc=90 type=8 prio=0 contact
+4: ERUPTION power=150 acc=100 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36258
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SLOWBRO L7 HUGE POWER [38, 9, 12, 10, 32, 14] ["DIG", "BLIZZARD", "STEEL WING", "ERUPTION"] strength=14280
+Checkpoint: crossing-v1 estimated scout minus keep value -0.123997; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 38/38 status 00 bag [219, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 37791
+wild SNORUNT L6: flee or spend medicine; HP 32/38 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 37992
+wild SNORUNT L6: flee or spend medicine; HP 26/38 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 38647
+wild SNORUNT L6: flee or spend medicine; HP 20/38 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 40057
+battle trainer wins=1 map=1000 | SLOWBRO L7 HP 20/38 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[38, 9, 12, 10, 32, 14] status=00
+vs CORPHISH L9 bar 48/48 public types=[11, 11] BST=308
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100 unavailable
+2: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+3: STEEL WING power=70 acc=90 type=8 prio=0 contact PP 25 physical ability-adjusted acc=90 unavailable
+4: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move4 item1
+Tree: nodes=11298 transitions=48926 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=5689,clear=2728,ko=3263 4:n=6144,value=5257,clear=2570,ko=3457
+Alternative: move4
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40192 wins=1 status=t47,45: lead fainted

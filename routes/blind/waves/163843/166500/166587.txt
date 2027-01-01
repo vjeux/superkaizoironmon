@@ -1,0 +1,163 @@
+#1 frame 9892
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | SQUIRTLE L5 HP 22/22 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[22, 13, 10, 9, 8, 12] status=00
+vs KOFFING L8 bar 48/48 public types=[3, 3] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: FRUSTRATION power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=3805 transitions=19460 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=3072,value=-48,clear=221,ko=2851 3:n=3072,value=-439,clear=130,ko=2941
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10330
+battle lab wins=0 map=4003 | SQUIRTLE L5 HP 16/22 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[22, 13, 10, 9, 8, 12] status=00
+vs KOFFING L8 bar 31/48 public types=[3, 3] BST=340
+Exposure: since previous prompt HP 22 -> 16, opposing bar 48 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: FRUSTRATION power=1 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+2: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=276 transitions=15233 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=3072,value=10997,clear=2751,ko=321 3:n=3072,value=7758,clear=2015,ko=1057
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11152
+level-up: MACH PUNCH power=40 acc=100 type=1 prio=1 contact
+1: FRUSTRATION power=1 acc=100 type=0 prio=0 contact
+2: SPIDER WEB power=0 acc=100 type=6 prio=0
+3: FIRE BLAST power=120 acc=85 type=10 prio=0
+4: MIMIC power=0 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 30024
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MARSHTOMP L5: flee or spend medicine; HP 10/29 status=20
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 30394
+wild MARSHTOMP L5: flee or spend medicine; HP 9/29 status=20
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	5	item0	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 43274
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SQUIRTLE L9 DRIZZLE [32, 19, 14, 13, 10, 18] ["FRUSTRATION", "MACH PUNCH", "FIRE BLAST", "MIMIC"] strength=10192
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 32/32 status 00 bag []
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 44253
+Forest: WEEDLE L6; commit on capture, without checking its stats | map 1000 level 9 HP 32/32 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 195, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 45085
+Forest: SNORUNT L6; commit on capture, without checking its stats | map 1000 level 9 HP 32/32 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 300, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 46408
+Forest: SNORUNT L6; commit on capture, without checking its stats | map 1000 level 9 HP 27/32 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 300, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 47277
+Forest: CASTFORM L6; commit on capture, without checking its stats | map 1000 level 9 HP 27/32 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 420, encounter 4. Compare potential to capture exposure without seeing stats.
+#11 frame 48446
+Forest: WEEDLE L6; commit on capture, without checking its stats | map 1000 level 9 HP 27/32 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 6, public BST 195, encounter 5. Compare potential to capture exposure without seeing stats.
+#12 frame 49117
+Forest: SNORUNT L8; commit on capture, without checking its stats | map 1000 level 9 HP 27/32 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 8, public BST 300, encounter 6. Compare potential to capture exposure without seeing stats.
+#13 frame 49884
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 9 HP 15/32 status 00 bag []
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#14 frame 58358
+battle trainer wins=1 map=1000 | SQUIRTLE L9 HP 32/32 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[32, 19, 14, 13, 10, 18] status=00
+vs NUZLEAF L9 bar 48/48 public types=[12, 17] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: FRUSTRATION power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=3465 transitions=39833 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2064,value=11759,clear=1687,ko=377 2:n=5136,value=12696,clear=4466,ko=670 3:n=5136,value=12063,clear=4293,ko=843
+Alternative: move3
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 59185
+battle trainer wins=1 map=1000 | SQUIRTLE L9 HP 17/32 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[32, 19, 14, 13, 10, 18] status=00
+vs NUZLEAF L9 bar 29/48 public types=[12, 17] BST=340
+Exposure: since previous prompt HP 32 -> 17, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: FRUSTRATION power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 29 physical ability-adjusted acc=100
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=240 transitions=26610 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2064,value=9741,clear=1513,ko=551 2:n=5136,value=12661,clear=4754,ko=382 3:n=5136,value=11307,clear=4285,ko=851
+Alternative: move3
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 59875
+level-up: SLASH power=70 acc=100 type=0 prio=0 contact
+1: FRUSTRATION power=1 acc=100 type=0 prio=0 contact
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact
+3: FIRE BLAST power=120 acc=85 type=10 prio=0
+4: MIMIC power=0 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	16	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#17 frame 60961
+battle trainer wins=1 map=1000 | SQUIRTLE L11 HP 20/37 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[37, 23, 16, 15, 11, 21] status=00
+vs EXPLOUD L9 bar 48/48 public types=[0, 0] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 28 physical ability-adjusted acc=100
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=3139 transitions=36370 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=8945,clear=3460,ko=1676 2:n=5136,value=9593,clear=3677,ko=1457 3:n=2064,value=7479,clear=1189,ko=872
+Alternative: move1
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 61389
+battle trainer wins=1 map=1000 | SQUIRTLE L11 HP 5/37 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[37, 23, 16, 15, 11, 21] status=00
+vs EXPLOUD L9 bar 37/48 public types=[0, 0] BST=480
+Exposure: since previous prompt HP 20 -> 5, opposing bar 48 -> 37. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 27 physical ability-adjusted acc=100
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=39 transitions=12680 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=-994,clear=2,ko=5134 2:n=5136,value=-994,clear=2,ko=5134 3:n=2064,value=-993,clear=1,ko=2063
+Alternative: move1
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=61677 wins=1 status=t47,45: lead fainted

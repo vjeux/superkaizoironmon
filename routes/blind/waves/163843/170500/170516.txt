@@ -1,0 +1,224 @@
+#1 frame 9827
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | TROPIUS L5 HP 25/25 POISON POINT effective [hp,atk,def,spe,spa,spd]=[25, 17, 6, 9, 10, 19] status=00
+vs BAYLEEF L8 bar 48/48 public types=[12, 12] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: STUN SPORE power=0 acc=75 type=12 prio=0 PP 30 status ability-adjusted acc=75
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2289 transitions=14269 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=6415,clear=1276,ko=1028 2:n=2304,value=6064,clear=1221,ko=1083 3:n=768,value=4505,clear=317,ko=451 4:n=768,value=5170,clear=355,ko=413
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10306
+battle lab wins=0 map=4003 | TROPIUS L5 HP 11/25 POISON POINT effective [hp,atk,def,spe,spa,spd]=[25, 17, 6, 9, 10, 19] status=00
+vs BAYLEEF L8 bar 24/48 public types=[12, 12] BST=405
+Exposure: since previous prompt HP 25 -> 11, opposing bar 48 -> 24. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+2: STUN SPORE power=0 acc=75 type=12 prio=0 PP 30 status ability-adjusted acc=75
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=150 transitions=8036 predictor=pressure reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=9073,clear=1726,ko=578 2:n=768,value=3027,clear=231,ko=537 3:n=2304,value=4349,clear=920,ko=1384 4:n=768,value=3254,clear=244,ko=524
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10994
+level-up: LEAF BLADE power=70 acc=100 type=12 prio=0 contact
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+2: STUN SPORE power=0 acc=75 type=12 prio=0
+3: BITE power=60 acc=100 type=17 prio=0 contact
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37036
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: TROPIUS L8 POISON POINT [34, 25, 8, 11, 14, 29] ["MEGAHORN", "LEAF BLADE", "BITE", "DYNAMICPUNCH"] strength=10032
+Checkpoint: crossing-v1 estimated scout minus keep value +0.006890; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 34/34 status 00 bag [93, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38009
+Forest: LOMBRE L8; commit on capture, without checking its stats | map 1000 level 8 HP 34/34 status 00 bag [93, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 8, public BST 340, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38837
+Forest: CHINCHOU L6; commit on capture, without checking its stats | map 1000 level 8 HP 34/34 status 00 bag [93, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 330, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 39655
+Forest: CHINCHOU L5; commit on capture, without checking its stats | map 1000 level 8 HP 34/34 status 00 bag [93, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 330, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 40586
+Forest: GLIGAR L8; commit on capture, without checking its stats | map 1000 level 8 HP 34/34 status 00 bag [93, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 8, public BST 430, encounter 4. Compare potential to capture exposure without seeing stats.
+#9 frame 41176
+wild GLIGAR L8: flee or spend medicine; HP 13/34 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 41323
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 8 HP 13/34 status 00 bag [93, 13]
+legal: press center
+Alternative: press
+commit	10	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#11 frame 49126
+battle trainer wins=1 map=1000 | TROPIUS L8 HP 34/34 POISON POINT effective [hp,atk,def,spe,spa,spd]=[34, 25, 8, 11, 14, 29] status=00
+vs TROPIUS L9 bar 48/48 public types=[12, 2] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=7289 transitions=39368 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10727,clear=3405,ko=1185 2:n=1536,value=9307,clear=1000,ko=523 3:n=1536,value=9771,clear=1047,ko=486 4:n=4608,value=9797,clear=3144,ko=1437
+Alternative: move4
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 50132
+battle trainer wins=1 map=1000 | TROPIUS L10 HP 41/41 POISON POINT effective [hp,atk,def,spe,spa,spd]=[41, 29, 8, 13, 16, 35] status=00
+vs ZAPDOS L9 bar 48/48 public types=[13, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=21398 transitions=59341 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=7978,clear=2568,ko=1818 2:n=1536,value=7587,clear=818,ko=641 3:n=1536,value=7760,clear=837,ko=629 4:n=4608,value=8084,clear=2588,ko=1771
+Alternative: move1
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 50665
+battle trainer wins=1 map=1000 | TROPIUS L10 HP 32/41 POISON POINT effective [hp,atk,def,spe,spa,spd]=[41, 29, 8, 13, 16, 35] status=00
+vs ZAPDOS L9 bar 36/48 public types=[13, 2] BST=580
+Exposure: since previous prompt HP 41 -> 32, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=6476 transitions=40300 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12105,clear=3908,ko=700 2:n=1536,value=11349,clear=1232,ko=304 3:n=4608,value=11948,clear=3863,ko=745 4:n=1536,value=11400,clear=1238,ko=298
+Alternative: move3
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 51064
+battle trainer wins=1 map=1000 | TROPIUS L10 HP 32/41 POISON POINT effective [hp,atk,def,spe,spa,spd]=[41, 29, 8, 13, 16, 35] status=00
+vs ZAPDOS L9 bar 20/48 public types=[13, 2] BST=580
+Exposure: since previous prompt HP 32 -> 32, opposing bar 36 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1026 transitions=25272 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13664,clear=4303,ko=305 2:n=1536,value=13318,clear=1406,ko=130 3:n=4608,value=13763,clear=4330,ko=278 4:n=1536,value=13039,clear=1383,ko=153
+Alternative: move1
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 51276
+battle trainer wins=1 map=1000 | TROPIUS L10 HP 32/41 POISON POINT effective [hp,atk,def,spe,spa,spd]=[41, 29, 8, 13, 16, 35] status=00
+vs ZAPDOS L9 bar 16/48 public types=[13, 2] BST=580
+Exposure: since previous prompt HP 32 -> 32, opposing bar 20 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1248 transitions=24223 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14279,clear=4442,ko=166 2:n=1536,value=13171,clear=1392,ko=144 3:n=4608,value=13593,clear=4289,ko=319 4:n=1536,value=13336,clear=1410,ko=126
+Alternative: move3
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 51615
+battle trainer wins=1 map=1000 | TROPIUS L10 HP 32/41 POISON POINT effective [hp,atk,def,spe,spa,spd]=[41, 29, 8, 13, 16, 35] status=00
+vs ZAPDOS L9 bar 16/48 public types=[13, 2] BST=580
+Exposure: since previous prompt HP 32 -> 32, opposing bar 16 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 7 physical ability-adjusted acc=85
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1249 transitions=24224 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14275,clear=4442,ko=166 2:n=1536,value=13170,clear=1392,ko=144 3:n=4608,value=13592,clear=4289,ko=319 4:n=1536,value=13335,clear=1410,ko=126
+Alternative: move3
+commit	16	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 52011
+battle trainer wins=1 map=1000 | TROPIUS L10 HP 23/41 POISON POINT effective [hp,atk,def,spe,spa,spd]=[41, 29, 8, 13, 16, 35] status=00
+vs ZAPDOS L9 bar 16/48 public types=[13, 2] BST=580
+Exposure: since previous prompt HP 32 -> 23, opposing bar 16 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 6 physical ability-adjusted acc=85
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=582 transitions=22857 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13096,clear=4259,ko=349 2:n=1536,value=11203,clear=1248,ko=288 3:n=4608,value=12169,clear=4011,ko=597 4:n=1536,value=11827,clear=1306,ko=230
+Alternative: move3
+commit	17	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 52334
+battle trainer wins=1 map=1000 | TROPIUS L10 HP 8/41 POISON POINT effective [hp,atk,def,spe,spa,spd]=[41, 29, 8, 13, 16, 35] status=00
+vs ZAPDOS L9 bar 16/48 public types=[13, 2] BST=580
+Exposure: since previous prompt HP 23 -> 8, opposing bar 16 -> 16. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 5 physical ability-adjusted acc=85
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=166 transitions=18840 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=7801,clear=2627,ko=1693 2:n=864,value=656,clear=99,ko=765 3:n=2256,value=3661,clear=730,ko=1526 4:n=864,value=2789,clear=226,ko=638 5:n=4320,value=8543,clear=2860,ko=1460
+Alternative: move1
+commit	18	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 53009
+battle trainer wins=1 map=1000 | TROPIUS L10 HP 1/41 POISON POINT effective [hp,atk,def,spe,spa,spd]=[41, 29, 8, 13, 16, 35] status=00
+vs ZAPDOS L9 bar 16/48 public types=[13, 2] BST=580
+Exposure: since previous prompt HP 8 -> 1, opposing bar 16 -> 16. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 5 physical ability-adjusted acc=85
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: BITE power=60 acc=100 type=17 prio=0 contact PP 24 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=22 transitions=14354 predictor=smart-partial reply-window-loss=Some(27) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=7369,clear=2742,ko=1866 2:n=1536,value=600,clear=175,ko=1361 3:n=4608,value=3194,clear=1379,ko=3229 4:n=1536,value=2420,clear=374,ko=1162
+Alternative: move3
+commit	19	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=53293 wins=1 status=t47,45: lead fainted

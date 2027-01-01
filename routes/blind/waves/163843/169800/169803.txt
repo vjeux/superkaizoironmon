@@ -1,0 +1,171 @@
+#1 frame 9870
+Bedroom PC withdrawn; bag IDs [85]
+battle lab wins=0 map=4003 | BARBOACH L5 HP 22/22 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[22, 12, 10, 7, 10, 9] status=00
+vs SLAKOTH L8 bar 48/48 public types=[0, 0] BST=280
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: DOOM DESIRE power=120 acc=85 type=8 prio=0 PP 5 physical ability-adjusted acc=85
+2: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1080 transitions=13625 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=1056,value=3263,clear=337,ko=719 3:n=2592,value=5536,clear=1265,ko=1327 4:n=2592,value=4767,clear=1116,ko=1476
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10643
+battle lab wins=0 map=4003 | BARBOACH L5 HP 22/22 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[22, 12, 10, 7, 10, 9] status=00
+vs SLAKOTH L8 bar 30/48 public types=[0, 0] BST=280
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: DOOM DESIRE power=120 acc=85 type=8 prio=0 PP 5 physical ability-adjusted acc=85
+2: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=358 transitions=10206 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=1056,value=5620,clear=522,ko=534 3:n=2592,value=7556,clear=1653,ko=939 4:n=2592,value=9511,clear=2028,ko=564
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11237
+level-up: SACRED FIRE power=100 acc=95 type=10 prio=0
+1: DOOM DESIRE power=120 acc=85 type=8 prio=0
+2: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 11695
+level-up: SLUDGE BOMB power=90 acc=100 type=3 prio=0
+1: SACRED FIRE power=100 acc=95 type=10 prio=0
+2: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 30499
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild DROWZEE L3: flee or spend medicine; HP 4/27 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	5	item2	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 41817
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BARBOACH L7 DRIZZLE [27, 15, 13, 8, 12, 11] ["SACRED FIRE", "SLUDGE BOMB", "ARM THRUST", "HYDRO CANNON"] strength=7128
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 27/27 status 00 bag [85, 185]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 42854
+Forest: DONPHAN L6; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [85, 185]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 43681
+Forest: UMBREON L6; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [85, 185]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 525, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 44553
+Forest: DONPHAN L5; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [85, 185]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 5, public BST 500, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 46078
+Forest: DONPHAN L6; commit on capture, without checking its stats | map 1000 level 7 HP 25/27 status 00 bag [85, 185]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 500, encounter 4. Compare potential to capture exposure without seeing stats.
+#11 frame 46777
+Forest: ROSELIA L8; commit on capture, without checking its stats | map 1000 level 7 HP 25/27 status 00 bag [85, 185]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 8, public BST 400, encounter 5. Compare potential to capture exposure without seeing stats.
+#12 frame 47718
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 1/27 status 00 bag [85, 185]
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 55477
+battle trainer wins=1 map=1000 | BARBOACH L7 HP 27/27 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[27, 15, 13, 8, 12, 11] status=00
+vs BEAUTIFLY L9 bar 48/48 public types=[6, 2] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5101 transitions=34902 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=7071,clear=844,ko=692 2:n=4608,value=7870,clear=2752,ko=1856 3:n=1536,value=6740,clear=811,ko=725 4:n=4608,value=7787,clear=2739,ko=1869
+Alternative: move4
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 55934
+battle trainer wins=1 map=1000 | BARBOACH L7 HP 27/27 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[27, 15, 13, 8, 12, 11] status=00
+vs BEAUTIFLY L9 bar 25/48 public types=[6, 2] BST=385
+Exposure: since previous prompt HP 27 -> 27, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 9 physical ability-adjusted acc=100
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2133 transitions=26002 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=10061,clear=1121,ko=415 2:n=4608,value=11228,clear=3574,ko=1033 3:n=1536,value=10225,clear=1122,ko=414 4:n=4608,value=10898,clear=3592,ko=1015
+Alternative: move4
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 57302
+battle trainer wins=1 map=1000 | BARBOACH L9 HP 22/31 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[31, 17, 15, 9, 14, 13] status=00
+vs DUSTOX L9 bar 48/48 public types=[6, 3] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 8 physical ability-adjusted acc=100
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2739 transitions=30535 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=7869,clear=2869,ko=1739 2:n=1536,value=7616,clear=930,ko=606 3:n=1536,value=7223,clear=891,ko=645 4:n=4608,value=8637,clear=3090,ko=1518
+Alternative: move1
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 58178
+level-up: SWORDS DANCE power=0 acc=0 type=0 prio=0
+1: SACRED FIRE power=100 acc=95 type=10 prio=0
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	16	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#17 frame 58658
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 27/36 status 00 bag [85, 185, 103, 32]
+legal: press center
+Alternative: press
+commit	17	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#18 frame 66711
+battle trainer wins=2 map=1000 | BARBOACH L11 HP 36/36 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[36, 20, 17, 9, 16, 15] status=00
+vs LOMBRE L11 bar 48/48 public types=[11, 12] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=2 slower=45. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1611 transitions=26499 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=9905,clear=1058,ko=478 2:n=4608,value=11203,clear=3513,ko=1095 3:n=4608,value=10195,clear=3251,ko=1357 4:n=1536,value=9351,clear=1013,ko=523
+Alternative: move3
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=66866 wins=2 status=done: lead fainted

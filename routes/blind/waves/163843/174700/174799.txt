@@ -1,0 +1,102 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [194]
+battle lab wins=0 map=4003 | GEODUDE L5 HP 19/19 BATTLE ARMOR effective [hp,atk,def,spe,spa,spd]=[19, 8, 14, 8, 9, 15] status=00
+vs WURMPLE L8 bar 48/48 public types=[6, 6] BST=195
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=7 slower=39. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5550 transitions=22048 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=3786,clear=829,ko=1475 2:n=768,value=2040,clear=176,ko=592 3:n=768,value=2298,clear=191,ko=577 4:n=2304,value=2976,clear=689,ko=1614
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10298
+battle lab wins=0 map=4003 | GEODUDE L5 HP 19/19 BATTLE ARMOR effective [hp,atk,def,spe,spa,spd]=[19, 8, 14, 8, 9, 15] status=00
+vs WURMPLE L8 bar 33/48 public types=[11, 11] BST=195
+Exposure: since previous prompt HP 19 -> 19, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=7 slower=39. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 4 special ability-adjusted acc=80
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1672 transitions=17320 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=5304,clear=363,ko=405 2:n=2304,value=7427,clear=1452,ko=852 3:n=768,value=5531,clear=376,ko=392 4:n=2304,value=5823,clear=1178,ko=1126
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11220
+level-up: AMNESIA power=0 acc=0 type=14 prio=0
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact
+3: TACKLE power=35 acc=95 type=0 prio=0 contact
+4: MIST BALL power=70 acc=100 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27622
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MANKEY L5: flee or spend medicine; HP 13/20 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27931
+wild MANKEY L5: flee or spend medicine; HP 13/20 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37709
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GEODUDE L6 BATTLE ARMOR [20, 9, 16, 9, 10, 17] ["HYDRO PUMP", "LEAF BLADE", "TACKLE", "MIST BALL"] strength=7200
+Checkpoint: replacement required; no voluntary comparison.
+Restricted ability: a new runner is required before the next trainer. | map 1000 level 6 HP 20/20 status 00 bag [194, 13]
+legal: scout
+Alternative: forced
+commit	6	scout	A restricted starter needs a legal replacement before another trainer.
+#7 frame 38752
+Forest: NUZLEAF L6; commit on capture, without checking its stats | map 1000 level 6 HP 20/20 status 00 bag [194, 13]
+legal: catch pass
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 340, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 39576
+Forest: NUZLEAF L5; commit on capture, without checking its stats | map 1000 level 6 HP 20/20 status 00 bag [194, 13]
+legal: catch pass
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 340, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 40391
+Forest: DONPHAN L8; commit on capture, without checking its stats | map 1000 level 6 HP 20/20 status 00 bag [194, 13]
+legal: catch pass
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 500, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 40391
+wild capture: 4 throws in budget, HP 20/20; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 41582
+wild capture: 3 throws in budget, HP 17/20; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 3 HP loss repeats: failed throw or failed escape -> 14 HP; heal 20 then take a hit -> 17 HP; heal then two hits -> 14 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 42557
+wild capture: 2 throws in budget, HP 14/20; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 3 HP loss repeats: failed throw or failed escape -> 11 HP; heal 20 then take a hit -> 17 HP; heal then two hits -> 14 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 43652
+wild capture: 1 throws in budget, HP 11/20; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 3 HP loss repeats: failed throw or failed escape -> 8 HP; heal 20 then take a hit -> 17 HP; heal then two hits -> 14 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=44281 wins=1 status=lead fainted during capture

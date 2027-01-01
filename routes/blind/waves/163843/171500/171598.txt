@@ -1,0 +1,150 @@
+#1 frame 9750
+Bedroom PC withdrawn; bag IDs [69]
+battle lab wins=0 map=4003 | HUNTAIL L5 HP 19/19 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[19, 16, 15, 11, 16, 14] status=00
+vs KABUTOPS L8 bar 48/48 public types=[5, 11] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYPER FANG power=80 acc=90 type=0 prio=0 contact PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=693 transitions=11392 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=9021,clear=1934,ko=658 2:n=1056,value=5231,clear=492,ko=564 4:n=2592,value=5638,clear=1286,ko=1306
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10883
+level-up: SLAM power=80 acc=75 type=0 prio=0 contact
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0
+2: FLAIL power=1 acc=100 type=0 prio=0 contact
+3: MIRROR MOVE power=0 acc=0 type=2 prio=0
+4: HYPER FANG power=80 acc=90 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36513
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HUNTAIL L9 STICKY HOLD [27, 25, 23, 18, 26, 21] ["FRENZY PLANT", "SLAM", "MIRROR MOVE", "HYPER FANG"] strength=32886
+Checkpoint: crossing-v1 estimated scout minus keep value -0.156658; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 27/27 status 00 bag [69, 21, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 38074
+wild DUNSPARCE L8: flee or spend medicine; HP 24/27 status=00
+item1: id=21 heal=200
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 38278
+wild DUNSPARCE L8: flee or spend medicine; HP 18/27 status=00
+item1: id=21 heal=200
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39579
+battle trainer wins=1 map=1000 | HUNTAIL L9 HP 18/27 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[27, 25, 23, 18, 26, 21] status=00
+vs MANTINE L9 bar 48/48 public types=[11, 2] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYPER FANG power=80 acc=90 type=0 prio=0 contact PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=21 heal=200
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item1 item2
+Tree: nodes=8906 transitions=45779 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=1536,value=9573,clear=1153,ko=381 2:n=1536,value=9814,clear=1179,ko=354 4:n=4608,value=10326,clear=3681,ko=923 5:n=4608,value=10052,clear=3591,ko=1006
+Alternative: item2
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40072
+battle trainer wins=1 map=1000 | HUNTAIL L9 HP 2/27 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[27, 25, 23, 18, 26, 21] status=00
+vs MANTINE L9 bar 48/48 public types=[11, 2] BST=465
+Exposure: since previous prompt HP 18 -> 2, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYPER FANG power=80 acc=90 type=0 prio=0 contact PP 14 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=21 heal=200
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item1 item2
+Tree: nodes=4060 transitions=28661 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=-665,clear=38,ko=1498 2:n=1536,value=-106,clear=99,ko=1437 4:n=4608,value=-84,clear=305,ko=4301 5:n=4608,value=7718,clear=2925,ko=1680
+Alternative: move4
+commit	7	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40664
+battle trainer wins=1 map=1000 | HUNTAIL L9 HP 20/27 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[27, 25, 23, 18, 26, 21] status=00
+vs MANTINE L9 bar 48/48 public types=[11, 2] BST=465
+Exposure: since previous prompt HP 2 -> 20, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYPER FANG power=80 acc=90 type=0 prio=0 contact PP 14 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item1
+Tree: nodes=6580 transitions=40574 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8592,clear=1413,ko=650 2:n=5136,value=8799,clear=3588,ko=1547 4:n=5136,value=9184,clear=3724,ko=1411
+Alternative: move2
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 40933
+battle trainer wins=1 map=1000 | HUNTAIL L9 HP 12/27 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[27, 25, 23, 18, 26, 21] status=00
+vs MANTINE L9 bar 24/48 public types=[11, 2] BST=465
+Exposure: since previous prompt HP 20 -> 12, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYPER FANG power=80 acc=90 type=0 prio=0 contact PP 13 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item1
+Tree: nodes=187 transitions=17734 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=7527,clear=3182,ko=1954 2:n=2064,value=6576,clear=1080,ko=984 4:n=5136,value=10549,clear=4073,ko=1063
+Alternative: move1
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 41819
+battle trainer wins=1 map=1000 | HUNTAIL L10 HP 6/29 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[29, 27, 25, 19, 28, 23] status=00
+vs PILOSWINE L9 bar 48/48 public types=[15, 4] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=2 slower=21. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYPER FANG power=80 acc=90 type=0 prio=0 contact PP 12 physical ability-adjusted acc=90
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4 item1
+Tree: nodes=852 transitions=23719 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=9054,clear=3426,ko=1182 2:n=1536,value=5817,clear=744,ko=792 4:n=1536,value=6229,clear=791,ko=745 5:n=4608,value=11987,clear=4229,ko=379
+Alternative: move1
+commit	10	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 42554
+battle trainer wins=1 map=1000 | HUNTAIL L10 HP 11/29 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[29, 27, 25, 19, 28, 23] status=00
+vs PILOSWINE L9 bar 48/48 public types=[15, 4] BST=450
+Exposure: since previous prompt HP 6 -> 11, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=2 slower=21. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: HYPER FANG power=80 acc=90 type=0 prio=0 contact PP 12 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=25 transitions=12627 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=4600,clear=2069,ko=3067 2:n=2064,value=-814,clear=26,ko=2038 4:n=5136,value=-211,clear=288,ko=4848
+Alternative: move4
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=42679 wins=1 status=t47,45: lead fainted
