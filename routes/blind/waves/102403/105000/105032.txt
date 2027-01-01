@@ -1,0 +1,57 @@
+#1 frame 9843
+Bedroom PC withdrawn; bag IDs [42]
+battle lab wins=0 map=4003 | LAPRAS L5 HP 25/25 PURE POWER effective [hp,atk,def,spe,spa,spd]=[25, 13, 14, 12, 15, 14] status=00
+vs STARYU L8 bar 48/48 public types=[11, 11] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+2: CLAMP power=35 acc=75 type=11 prio=0 contact PP 10 special ability-adjusted acc=75
+3: RAZOR WIND power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: RAZOR WIND requires a charging turn under ordinary conditions.
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2597 transitions=17196 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=6677,clear=1326,ko=978 2:n=768,value=5588,clear=380,ko=388 3:n=768,value=5572,clear=379,ko=389 4:n=2304,value=8290,clear=1601,ko=703
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10414
+battle lab wins=0 map=4003 | LAPRAS L5 HP 25/25 PURE POWER effective [hp,atk,def,spe,spa,spd]=[25, 8, 9, 12, 15, 14] status=00
+vs STARYU L8 bar 17/48 public types=[11, 11] BST=340
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+2: CLAMP power=35 acc=75 type=11 prio=0 contact PP 10 special ability-adjusted acc=75
+3: RAZOR WIND power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: RAZOR WIND requires a charging turn under ordinary conditions.
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=323 transitions=10382 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=7632,clear=1484,ko=820 2:n=768,value=6779,clear=446,ko=322 3:n=768,value=5419,clear=369,ko=399 4:n=2304,value=11042,clear=2064,ko=240
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11226
+level-up: HYPER FANG power=80 acc=90 type=0 prio=0 contact
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0
+2: CLAMP power=35 acc=75 type=11 prio=0 contact
+3: RAZOR WIND power=80 acc=100 type=0 prio=0
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36323
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LAPRAS L7 PURE POWER [32, 16, 18, 15, 19, 18] ["HYDRO PUMP", "CLAMP", "RAZOR WIND", "THUNDERPUNCH"] strength=28350
+Checkpoint: crossing-v1 estimated scout minus keep value -0.105972; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 32/32 status 00 bag [42, 181, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38410
+wild KANGASKHAN L8: flee or spend medicine; HP 6/32 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	5	item2	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=39024 wins=1 status=t47,45: lead fainted in field or wild encounter

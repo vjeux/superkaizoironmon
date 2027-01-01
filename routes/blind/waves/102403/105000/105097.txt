@@ -1,0 +1,136 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [30]
+battle lab wins=0 map=4003 | MANECTRIC L5 HP 31/31 MINUS effective [hp,atk,def,spe,spa,spd]=[31, 23, 15, 5, 8, 6] status=00
+vs TORCHIC L8 bar 48/48 public types=[10, 10] BST=310
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+3: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: CLAMP power=35 acc=75 type=11 prio=0 contact PP 10 special ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2849 transitions=16156 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=4839,clear=336,ko=432 2:n=2304,value=6487,clear=1290,ko=1014 3:n=2304,value=6042,clear=1214,ko=1090 4:n=768,value=4102,clear=294,ko=474
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10131
+battle lab wins=0 map=4003 | MANECTRIC L5 HP 20/31 MINUS effective [hp,atk,def,spe,spa,spd]=[31, 23, 15, 5, 8, 6] status=00
+vs TORCHIC L8 bar 20/48 public types=[10, 10] BST=310
+Exposure: since previous prompt HP 31 -> 20, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 4 physical ability-adjusted acc=80
+3: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: CLAMP power=35 acc=75 type=11 prio=0 contact PP 10 special ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=30 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=381 transitions=12751 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=432,value=10360,clear=367,ko=65 2:n=2208,value=11130,clear=1994,ko=214 3:n=2208,value=11006,clear=1980,ko=228 4:n=432,value=10225,clear=363,ko=69 5:n=1152,value=10575,clear=996,ko=156
+Alternative: move3
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 15832
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild EXPLOUD L5: flee or spend medicine; HP 27/36 status=40
+item0: id=30 heal=50
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 16048
+wild EXPLOUD L5: flee or spend medicine; HP 11/36 status=40
+item0: id=30 heal=50
+legal: flee item0
+Alternative: flee
+commit	4	item0	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 27312
+wild EXPLOUD L5: flee or spend medicine; HP 28/36 status=40
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27518
+wild EXPLOUD L5: flee or spend medicine; HP 28/36 status=40
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 28352
+wild EXPLOUD L5: flee or spend medicine; HP 28/36 status=40
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 38001
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MANECTRIC L6 MINUS [36, 27, 18, 6, 9, 6] ["BUBBLEBEAM", "CROSS CHOP", "SLASH", "CLAMP"] strength=3996
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 36/36 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	8	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#9 frame 39018
+Forest: CLAYDOL L5; commit on capture, without checking its stats | map 1000 level 6 HP 36/36 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 5, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#10 frame 39705
+wild CLAYDOL L5: flee or spend medicine; HP 32/36 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 40598
+Forest: CLAYDOL L6; commit on capture, without checking its stats | map 1000 level 6 HP 32/36 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 6, public BST 500, encounter 2. Compare potential to capture exposure without seeing stats.
+#12 frame 40598
+wild CLAYDOL L6: flee or spend medicine; HP 32/36 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	12	flee	Avoid exposure and preserve medicine on a wild encounter.
+#13 frame 40972
+wild CLAYDOL L6: flee or spend medicine; HP 27/36 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	13	flee	Avoid exposure and preserve medicine on a wild encounter.
+#14 frame 41286
+wild CLAYDOL L6: flee or spend medicine; HP 27/36 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	14	flee	Avoid exposure and preserve medicine on a wild encounter.
+#15 frame 41597
+wild CLAYDOL L6: flee or spend medicine; HP 17/36 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	15	flee	Avoid exposure and preserve medicine on a wild encounter.
+#16 frame 41909
+wild CLAYDOL L6: flee or spend medicine; HP 6/36 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	16	item0	Treat urgent damage or status in battle before attempting another escape.
+#17 frame 42748
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 16/36 status 00 bag []
+legal: press center
+Alternative: press
+commit	17	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#18 frame 52279
+battle trainer wins=1 map=1000 | MANECTRIC L6 HP 9/36 MINUS effective [hp,atk,def,spe,spa,spd]=[36, 27, 18, 6, 9, 6] status=00
+vs HITMONTOP L9 bar 48/48 public types=[1, 1] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+3: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: CLAMP power=35 acc=75 type=11 prio=0 contact PP 10 special ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2218 transitions=20198 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=207,clear=130,ko=1406 2:n=4608,value=561,clear=503,ko=4105 3:n=4608,value=403,clear=452,ko=4156 4:n=1536,value=270,clear=137,ko=1399
+Alternative: move3
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=52395 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,142 @@
+#1 frame 10116
+Bedroom PC withdrawn; bag IDs [29]
+battle lab wins=0 map=4003 | TENTACOOL L5 HP 28/28 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[28, 15, 8, 10, 8, 8] status=00
+vs TAILLOW L8 bar 48/48 public types=[0, 2] BST=270
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=7 slower=31. Not observed enemy speed.
+1: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: STEEL WING power=70 acc=90 type=8 prio=0 contact PP 25 physical ability-adjusted acc=90
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2380 transitions=15814 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=3374,clear=754,ko=1550 2:n=768,value=2143,clear=181,ko=587 3:n=2304,value=2676,clear=635,ko=1669 4:n=768,value=2368,clear=194,ko=574
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10553
+battle lab wins=0 map=4003 | TENTACOOL L5 HP 23/28 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[28, 15, 8, 10, 8, 8] status=00
+vs TAILLOW L8 bar 16/48 public types=[0, 2] BST=270
+Exposure: since previous prompt HP 28 -> 23, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=7 slower=31. Not observed enemy speed.
+1: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+2: STEEL WING power=70 acc=90 type=8 prio=0 contact PP 25 physical ability-adjusted acc=90
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=29 heal=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=86 transitions=8204 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2208,value=12450,clear=2208,ko=0 2:n=2208,value=11891,clear=2118,ko=90 3:n=432,value=10203,clear=360,ko=72 4:n=432,value=10188,clear=360,ko=72 5:n=1152,value=11083,clear=1039,ko=113
+Alternative: move2
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11094
+level-up: WEATHER BALL power=50 acc=100 type=0 prio=0
+1: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact
+2: STEEL WING power=70 acc=90 type=8 prio=0 contact
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 16907
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild FURRET L6: flee or spend medicine; HP 31/32 status=00
+item0: id=29 heal=100
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 17172
+wild FURRET L6: flee or spend medicine; HP 29/32 status=00
+item0: id=29 heal=100
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 24660
+wild LICKITUNG L5: flee or spend medicine; HP 29/32 status=00
+item0: id=29 heal=100
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 25934
+wild FURRET L5: flee or spend medicine; HP 29/32 status=00
+item0: id=29 heal=100
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 26996
+wild LICKITUNG L5: flee or spend medicine; HP 29/32 status=00
+item0: id=29 heal=100
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 36749
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: TENTACOOL L6 SWIFT SWIM [32, 17, 9, 11, 9, 9] ["DOUBLE-EDGE", "STEEL WING", "VITAL THROW", "REVENGE"] strength=10098
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 32/32 status 00 bag [29, 73, 13]
+legal: keep scout
+Alternative: keep
+commit	9	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#10 frame 37558
+Forest: TYPHLOSION L6; commit on capture, without checking its stats | map 1000 level 6 HP 32/32 status 00 bag [29, 73, 13]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 534, encounter 1. Compare potential to capture exposure without seeing stats.
+#11 frame 37828
+wild TYPHLOSION L6: flee or spend medicine; HP 26/32 status=00
+item0: id=29 heal=100
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 38586
+Forest: HOUNDOOM L5; commit on capture, without checking its stats | map 1000 level 6 HP 26/32 status 00 bag [29, 73, 13]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 5, public BST 500, encounter 2. Compare potential to capture exposure without seeing stats.
+#13 frame 38586
+wild HOUNDOOM L5: flee or spend medicine; HP 26/32 status=00
+item0: id=29 heal=100
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	13	flee	Avoid exposure and preserve medicine on a wild encounter.
+#14 frame 39367
+Forest: EKANS L6; commit on capture, without checking its stats | map 1000 level 6 HP 26/32 status 00 bag [29, 73, 13]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 6, public BST 288, encounter 3. Compare potential to capture exposure without seeing stats.
+#15 frame 39367
+wild EKANS L6: flee or spend medicine; HP 26/32 status=00
+item0: id=29 heal=100
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	15	flee	Avoid exposure and preserve medicine on a wild encounter.
+#16 frame 39586
+wild EKANS L6: flee or spend medicine; HP 26/32 status=00
+item0: id=29 heal=100
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	16	flee	Avoid exposure and preserve medicine on a wild encounter.
+#17 frame 39602
+wild capture: 11 throws in budget, HP 26/32; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	17	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#18 frame 40321
+wild EKANS L6: flee or spend medicine; HP 13/32 status=00
+item0: id=29 heal=100
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	18	flee	Avoid exposure and preserve medicine on a wild encounter.
+#19 frame 40340
+wild capture: 10 throws in budget, HP 13/32; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	19	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+ended: frames=41071 wins=1 status=lead fainted during capture

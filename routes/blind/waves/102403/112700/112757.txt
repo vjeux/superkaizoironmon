@@ -1,0 +1,142 @@
+#1 frame 9760
+Bedroom PC withdrawn; bag IDs [179]
+battle lab wins=0 map=4003 | FERALIGATR L5 HP 27/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 15, 13, 19, 15, 7] status=00
+vs SNORUNT L8 bar 48/48 public types=[15, 15] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: RECOVER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1576 transitions=16002 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=8084,clear=1762,ko=830 3:n=1056,value=6568,clear=599,ko=457 4:n=2592,value=7788,clear=1705,ko=887
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10172
+battle lab wins=0 map=4003 | FERALIGATR L5 HP 16/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 15, 13, 19, 15, 7] status=00
+vs SNORUNT L8 bar 23/48 public types=[15, 15] BST=300
+Exposure: since previous prompt HP 27 -> 16, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: RECOVER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=42 transitions=8958 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=12407,clear=2584,ko=8 3:n=1056,value=11272,clear=967,ko=89 4:n=2592,value=11478,clear=2411,ko=181
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10902
+level-up: TACKLE power=35 acc=95 type=0 prio=0 contact
+1: RECOVER power=0 acc=0 type=0 prio=0
+2: LOW KICK power=1 acc=100 type=1 prio=0 contact
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact
+4: ROCK THROW power=50 acc=90 type=5 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36578
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: FERALIGATR L7 SERENE GRACE [34, 19, 16, 24, 19, 9] ["TACKLE", "LOW KICK", "PETAL DANCE", "ROCK THROW"] strength=15120
+Checkpoint: crossing-v1 estimated scout minus keep value +0.024518; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 34/34 status 00 bag [179, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37530
+Forest: GOLEM L8; commit on capture, without checking its stats | map 1000 level 7 HP 34/34 status 00 bag [179, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 485, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37530
+wild capture: 4 throws in budget, HP 34/34; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38399
+wild capture: 3 throws in budget, HP 34/34; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39084
+wild capture: 2 throws in budget, HP 28/34; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 6 HP loss repeats: failed throw or failed escape -> 22 HP; heal 20 then take a hit -> 28 HP; heal then two hits -> 22 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39873
+wild capture: 1 throws in budget, HP 28/34; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 6 HP loss repeats: failed throw or failed escape -> 22 HP; heal 20 then take a hit -> 28 HP; heal then two hits -> 22 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40500
+wild GOLEM L8: flee or spend medicine; HP 22/34 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 40651
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 22/34 status 00 bag [179, 13]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 49105
+battle trainer wins=1 map=1000 | FERALIGATR L7 HP 34/34 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[34, 19, 16, 24, 19, 9] status=00
+vs DROWZEE L9 bar 48/48 public types=[14, 14] BST=328
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=11567 transitions=53201 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9725,clear=1056,ko=480 2:n=1536,value=9435,clear=1030,ko=506 3:n=4608,value=10164,clear=3284,ko=1324 4:n=4608,value=9851,clear=3203,ko=1405
+Alternative: move4
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 50742
+battle trainer wins=1 map=1000 | FERALIGATR L8 HP 37/37 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[37, 21, 18, 27, 21, 9] status=00
+vs PRIMEAPE L9 bar 48/48 public types=[1, 1] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=21805 transitions=56106 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=6898,clear=781,ko=728 2:n=4608,value=7084,clear=2401,ko=2148 3:n=4608,value=7243,clear=2439,ko=2097 4:n=1536,value=6781,clear=769,ko=738
+Alternative: move2
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 51348
+battle trainer wins=1 map=1000 | FERALIGATR L8 HP 14/37 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[37, 21, 18, 27, 14, 9] status=00
+vs PRIMEAPE L9 bar 48/48 public types=[1, 1] BST=455
+Exposure: since previous prompt HP 37 -> 14, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, -1, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=480 transitions=18080 predictor=smart-partial reply-window-loss=Some(18) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=Some(2) 1:n=2256,value=-993,clear=1,ko=2255 2:n=4320,value=-982,clear=5,ko=4315 3:n=864,value=-1000,clear=0,ko=864 4:n=864,value=-1000,clear=0,ko=864 5:n=4320,value=-899,clear=30,ko=4290
+Alternative: move2
+commit	14	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 52143
+battle trainer wins=1 map=1000 | FERALIGATR L8 HP 16/37 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[37, 21, 18, 27, 14, 9] status=00
+vs PRIMEAPE L9 bar 48/48 public types=[1, 1] BST=455
+Exposure: since previous prompt HP 14 -> 16, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -1, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=21 transitions=12350 predictor=smart-partial reply-window-loss=Some(18) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=-1000,clear=0,ko=1536 2:n=4608,value=-983,clear=5,ko=4603 3:n=4608,value=-1000,clear=0,ko=4608 4:n=1536,value=-1000,clear=0,ko=1536
+Alternative: move3
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=52469 wins=1 status=t47,45: lead fainted

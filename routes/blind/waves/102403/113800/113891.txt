@@ -1,0 +1,83 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [30]
+battle lab wins=0 map=4003 | KECLEON L5 HP 25/25 PICKUP effective [hp,atk,def,spe,spa,spd]=[25, 13, 9, 12, 12, 15] status=00
+vs NUZLEAF L8 bar 48/48 public types=[12, 17] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+2: IMPRISON power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1581 transitions=15383 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=8086,clear=1758,ko=832 3:n=2592,value=6707,clear=1496,ko=1094 4:n=1056,value=6198,clear=569,ko=487
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10461
+battle lab wins=0 map=4003 | KECLEON L5 HP 25/25 PICKUP effective [hp,atk,def,spe,spa,spd]=[25, 8, 6, 12, 12, 15] status=00
+vs NUZLEAF L8 bar 17/48 public types=[12, 17] BST=340
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 4 physical ability-adjusted acc=100
+2: IMPRISON power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=966 transitions=11670 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=7815,clear=1702,ko=890 3:n=2592,value=6917,clear=1534,ko=1058 4:n=1056,value=5309,clear=498,ko=558
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11515
+level-up: FAKE OUT power=40 acc=100 type=0 prio=1
+1: SUPERPOWER power=120 acc=100 type=1 prio=0 contact
+2: IMPRISON power=0 acc=100 type=14 prio=0
+3: MUD SHOT power=55 acc=95 type=4 prio=0
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37160
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: KECLEON L8 PICKUP [35, 18, 11, 17, 17, 22] ["SUPERPOWER", "FAKE OUT", "MUD SHOT", "METEOR MASH"] strength=23188
+Checkpoint: replacement required; no voluntary comparison.
+Restricted ability: a new runner is required before the next trainer. | map 1000 level 8 HP 35/35 status 00 bag [30, 13]
+legal: scout
+Alternative: forced
+commit	4	scout	A restricted starter needs a legal replacement before another trainer.
+#5 frame 38806
+Forest: RELICANTH L5; commit on capture, without checking its stats | map 1000 level 8 HP 35/35 status 00 bag [30, 13]
+legal: catch pass
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 485, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 39544
+Forest: RELICANTH L8; commit on capture, without checking its stats | map 1000 level 8 HP 35/35 status 00 bag [30, 13]
+legal: catch pass
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 485, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 39544
+wild capture: 4 throws in budget, HP 35/35; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 40323
+wild capture: 3 throws in budget, HP 21/35; a failed throw gives the opponent a turn.
+item0: id=30 heal=50
+item1: id=13 heal=20
+Exposure: item0: If the observed 14 HP loss repeats: failed throw or failed escape -> 7 HP; heal 50 then take a hit -> 21 HP; heal then two hits -> 7 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 14 HP loss repeats: failed throw or failed escape -> 7 HP; heal 20 then take a hit -> 21 HP; heal then two hits -> 7 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0 item1
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40966
+wild capture: 2 throws in budget, HP 3/35; a failed throw gives the opponent a turn.
+item0: id=30 heal=50
+item1: id=13 heal=20
+Exposure: item0: If the observed 18 HP loss repeats: failed throw or failed escape -> 0 HP; heal 50 then take a hit -> 17 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 18 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 5 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0 item1
+Alternative: ball
+commit	9	item1	Survive another observed hit before risking a throw.
+ended: frames=41745 wins=1 status=lead fainted during capture

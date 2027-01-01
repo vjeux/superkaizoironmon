@@ -1,0 +1,291 @@
+#1 frame 9940
+Bedroom PC withdrawn; bag IDs [66]
+battle lab wins=0 map=4003 | PIDGEOT L5 HP 21/21 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[21, 8, 20, 6, 14, 17] status=00
+vs ARTICUNO L8 bar 48/48 public types=[15, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 30 physical ability-adjusted acc=100
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=7631 transitions=23414 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 3:n=3072,value=1496,clear=507,ko=2376 4:n=3072,value=502,clear=284,ko=2616
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10628
+battle lab wins=0 map=4003 | PIDGEOT L5 HP 21/21 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[21, 8, 20, 6, 14, 17] status=00
+vs ARTICUNO L8 bar 5/48 public types=[15, 2] BST=580
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 30 physical ability-adjusted acc=100
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=410 transitions=10356 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 3:n=3072,value=10746,clear=2690,ko=382 4:n=3072,value=11411,clear=2841,ko=231
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11648
+level-up: SONICBOOM power=1 acc=90 type=0 prio=0
+1: MAGNITUDE power=1 acc=100 type=4 prio=0
+2: SWALLOW power=0 acc=0 type=0 prio=0
+3: ZAP CANNON power=100 acc=50 type=13 prio=0
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37127
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PIDGEOT L9 STICKY HOLD [30, 11, 33, 8, 22, 27] ["SONICBOOM", "SWALLOW", "ZAP CANNON", "MAGICAL LEAF"] strength=14040
+Checkpoint: crossing-v1 estimated scout minus keep value -0.063414; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 30/30 status 00 bag [66, 83, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38970
+wild TEDDIURSA L6: flee or spend medicine; HP 24/30 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 40505
+battle trainer wins=1 map=1000 | PIDGEOT L9 HP 24/30 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[30, 11, 33, 8, 22, 27] status=00
+vs MANTINE L9 bar 48/48 public types=[11, 2] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=2083 transitions=30435 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13221,clear=4738,ko=398 3:n=5136,value=13436,clear=4801,ko=335 4:n=2064,value=12806,clear=1858,ko=206
+Alternative: move1
+commit	6	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40766
+battle trainer wins=1 map=1000 | PIDGEOT L9 HP 18/30 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[30, 11, 33, 8, 22, 27] status=00
+vs MANTINE L9 bar 48/48 public types=[11, 2] BST=465
+Exposure: since previous prompt HP 24 -> 18, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=1773 transitions=29578 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11827,clear=4443,ko=693 3:n=5136,value=12308,clear=4591,ko=545 4:n=2064,value=11044,clear=1686,ko=378
+Alternative: move1
+commit	7	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41091
+battle trainer wins=1 map=1000 | PIDGEOT L9 HP 12/30 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[30, 11, 33, 8, 22, 27] status=00
+vs MANTINE L9 bar 48/48 public types=[11, 2] BST=465
+Exposure: since previous prompt HP 18 -> 12, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 3 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=1969 transitions=27883 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10998,clear=4244,ko=892 3:n=5136,value=11264,clear=4331,ko=805 4:n=2064,value=9683,clear=1523,ko=541
+Alternative: move1
+commit	8	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 42370
+battle trainer wins=1 map=1000 | PIDGEOT L11 HP 17/35 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[35, 13, 39, 9, 25, 33] status=00
+vs WOBBUFFET L9 bar 48/48 public types=[14, 14] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 2 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=1411 transitions=33350 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12365,clear=4664,ko=472 3:n=5136,value=12485,clear=4723,ko=413 4:n=2064,value=12231,clear=1859,ko=205
+Alternative: move1
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 42714
+battle trainer wins=1 map=1000 | PIDGEOT L11 HP 17/35 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[35, 13, 39, 9, 25, 33] status=00
+vs WOBBUFFET L9 bar 24/48 public types=[14, 14] BST=405
+Exposure: since previous prompt HP 17 -> 17, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 1 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=160 transitions=20808 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13913,clear=5124,ko=12 3:n=2064,value=13763,clear=2050,ko=14 4:n=5136,value=13789,clear=5114,ko=22
+Alternative: move4
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 43641
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 12 HP 19/37 status 00 bag [66, 83, 13, 199, 218]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 51619
+battle trainer wins=2 map=1000 | PIDGEOT L12 HP 37/37 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[37, 13, 43, 9, 27, 35] status=00
+vs SPINARAK L11 bar 48/48 public types=[6, 3] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=1298 transitions=31999 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14960,clear=5119,ko=17 3:n=5136,value=14871,clear=5102,ko=34 4:n=2064,value=14627,clear=2030,ko=34
+Alternative: move3
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 51865
+battle trainer wins=2 map=1000 | PIDGEOT L12 HP 34/37 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[37, 13, 43, 9, 27, 35] status=00
+vs SPINARAK L11 bar 48/48 public types=[6, 3] BST=250
+Exposure: since previous prompt HP 37 -> 34, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=1305 transitions=32441 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14659,clear=5095,ko=41 3:n=5136,value=14575,clear=5073,ko=63 4:n=2064,value=14203,clear=2002,ko=62
+Alternative: move3
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 52126
+battle trainer wins=2 map=1000 | PIDGEOT L12 HP 31/37 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[37, 13, 43, 9, 27, 35] status=00
+vs SPINARAK L11 bar 19/48 public types=[6, 3] BST=250
+Exposure: since previous prompt HP 34 -> 31, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 18 physical ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=159 transitions=18679 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14765,clear=5127,ko=9 3:n=5136,value=14552,clear=5092,ko=44 4:n=2064,value=14375,clear=2032,ko=32
+Alternative: move3
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 52487
+battle trainer wins=2 map=1000 | PIDGEOT L12 HP 31/37 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[37, 13, 43, 9, 27, 35] status=00
+vs LILEEP L11 bar 48/48 public types=[5, 12] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=2 slower=45. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 17 physical ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=2272 transitions=36628 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13950,clear=4938,ko=198 3:n=5136,value=13742,clear=4894,ko=242 4:n=2064,value=13688,clear=1955,ko=109
+Alternative: move3
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 52757
+battle trainer wins=2 map=1000 | PIDGEOT L12 HP 16/37 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[37, 13, 43, 9, 27, 35] status=00
+vs LILEEP L11 bar 23/48 public types=[5, 12] BST=355
+Exposure: since previous prompt HP 31 -> 16, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=2 slower=45. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 16 physical ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item2
+Tree: nodes=682 transitions=24708 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=13121,clear=4388,ko=220 3:n=1536,value=12911,clear=1442,ko=94 4:n=1536,value=12799,clear=1435,ko=101 5:n=4608,value=13555,clear=4409,ko=199
+Alternative: move1
+commit	16	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 53437
+battle trainer wins=2 map=1000 | PIDGEOT L12 HP 19/37 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[37, 13, 43, 9, 27, 35] status=00
+vs LILEEP L11 bar 23/48 public types=[5, 12] BST=355
+Exposure: since previous prompt HP 16 -> 19, opposing bar 23 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=2 slower=45. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 16 physical ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=258 transitions=21273 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11841,clear=4467,ko=669 3:n=5136,value=10024,clear=3862,ko=1274 4:n=2064,value=8483,clear=1336,ko=728
+Alternative: move3
+commit	17	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 54049
+level-up: MIRROR COAT power=1 acc=100 type=14 prio=-5
+1: SONICBOOM power=1 acc=90 type=0 prio=0
+2: SWALLOW power=0 acc=0 type=0 prio=0
+3: ZAP CANNON power=100 acc=50 type=13 prio=0
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	18	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#19 frame 54370
+battle trainer wins=2 map=1000 | PIDGEOT L13 HP 22/40 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[40, 14, 46, 10, 29, 38] status=00
+vs MUK L11 bar 48/48 public types=[3, 3] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 15 physical ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=3568 transitions=40609 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12339,clear=4611,ko=525 3:n=5136,value=12379,clear=4638,ko=497 4:n=2064,value=11657,clear=1769,ko=295
+Alternative: move1
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 54696
+battle trainer wins=2 map=1000 | PIDGEOT L13 HP 15/40 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[40, 14, 46, 10, 29, 38] status=00
+vs MUK L11 bar 48/48 public types=[3, 3] BST=500
+Exposure: since previous prompt HP 22 -> 15, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 15 physical ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=2964 transitions=37461 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9451,clear=3730,ko=1406 3:n=5136,value=9300,clear=3679,ko=1457 4:n=2064,value=7819,clear=1271,ko=793
+Alternative: move3
+commit	20	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 55026
+battle trainer wins=2 map=1000 | PIDGEOT L13 HP 2/40 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[40, 14, 46, 10, 29, 38] status=00
+vs MUK L11 bar 25/48 public types=[3, 3] BST=500
+Exposure: since previous prompt HP 15 -> 2, opposing bar 48 -> 25. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 14 physical ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=40 transitions=13291 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=-536,clear=170,ko=4966 3:n=5136,value=-456,clear=200,ko=4936 4:n=2064,value=-919,clear=12,ko=2052
+Alternative: move1
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=55132 wins=2 status=done: lead fainted

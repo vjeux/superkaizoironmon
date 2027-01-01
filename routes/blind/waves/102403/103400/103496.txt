@@ -1,0 +1,82 @@
+#1 frame 9752
+Bedroom PC withdrawn; bag IDs [75]
+battle lab wins=0 map=4003 | IVYSAUR L5 HP 18/18 GUTS effective [hp,atk,def,spe,spa,spd]=[18, 11, 8, 13, 20, 14] status=00
+vs MAROWAK L8 bar 48/48 public types=[4, 4] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+2: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: DOOM DESIRE power=120 acc=85 type=8 prio=0 PP 5 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=212 transitions=9673 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=6753,clear=1776,ko=1296 3:n=3072,value=6595,clear=1740,ko=1332
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10165
+battle lab wins=0 map=4003 | IVYSAUR L5 HP 18/18 GUTS effective [hp,atk,def,spe,spa,spd]=[18, 11, 8, 13, 20, 14] status=00
+vs MAROWAK L8 bar 18/48 public types=[4, 4] BST=425
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+2: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: DOOM DESIRE power=120 acc=85 type=8 prio=0 PP 5 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1 transitions=6144 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=12450,clear=3072,ko=0 3:n=3072,value=12450,clear=3072,ko=0
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10921
+level-up: TWINEEDLE power=25 acc=100 type=6 prio=0
+1: LEAF BLADE power=70 acc=100 type=12 prio=0 contact
+2: INGRAIN power=0 acc=100 type=12 prio=0
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact
+4: DOOM DESIRE power=120 acc=85 type=8 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36007
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: IVYSAUR L8 GUTS [23, 15, 9, 18, 29, 19] ["LEAF BLADE", "TWINEEDLE", "PETAL DANCE", "DOOM DESIRE"] strength=25434
+Checkpoint: crossing-v1 estimated scout minus keep value +0.006739; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 23/23 status 00 bag [75, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 36910
+Forest: PIKACHU L6; commit on capture, without checking its stats | map 1000 level 8 HP 23/23 status 00 bag [75, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 300, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37628
+Forest: PIKACHU L6; commit on capture, without checking its stats | map 1000 level 8 HP 23/23 status 00 bag [75, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 300, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38423
+Forest: HARIYAMA L8; commit on capture, without checking its stats | map 1000 level 8 HP 23/23 status 00 bag [75, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 474, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 38423
+wild capture: 4 throws in budget, HP 23/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39220
+wild capture: 3 throws in budget, HP 23/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40109
+wild capture: 2 throws in budget, HP 8/23; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 15 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 8 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	10	item1	Survive another observed hit before risking a throw.
+ended: frames=40798 wins=1 status=lead fainted during capture

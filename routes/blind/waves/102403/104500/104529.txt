@@ -1,0 +1,67 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [21]
+battle lab wins=0 map=4003 | CLAYDOL L5 HP 27/27 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[27, 14, 14, 8, 19, 8] status=00
+vs FEEBAS L8 bar 48/48 public types=[11, 11] BST=200
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=7 slower=39. Not observed enemy speed.
+1: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+4: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1080 transitions=14719 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=8486,clear=546,ko=222 2:n=2304,value=10214,clear=1932,ko=372 3:n=768,value=10088,clear=637,ko=131 4:n=2304,value=11238,clear=2105,ko=199
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10251
+battle lab wins=0 map=4003 | CLAYDOL L5 HP 27/27 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[27, 14, 14, 8, 19, 8] status=00
+vs FEEBAS L8 bar 9/48 public types=[11, 11] BST=200
+Exposure: since previous prompt HP 27 -> 27, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=7 slower=39. Not observed enemy speed.
+1: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+4: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=16 transitions=6518 predictor=pressure reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=1547,clear=146,ko=622 2:n=2304,value=12361,clear=2289,ko=15 3:n=768,value=1547,clear=146,ko=622 4:n=2304,value=1562,clear=439,ko=1865
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 14312
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild NIDORINA L5: flee or spend medicine; HP 8/30 status=00
+item0: id=21 heal=200
+legal: flee item0
+Alternative: flee
+commit	3	item0	Treat urgent damage or status in battle before attempting another escape.
+#4 frame 27629
+wild PICHU L5: flee or spend medicine; HP 3/30 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	4	item0	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 38626
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CLAYDOL L6 SYNCHRONIZE [30, 16, 16, 9, 22, 8] ["GROWL", "EXTREMESPEED", "CALM MIND", "RAZOR LEAF"] strength=3888
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 30/30 status 00 bag []
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 39562
+Forest: SNUBBULL L6; commit on capture, without checking its stats | map 1000 level 6 HP 30/30 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 300, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 40349
+Forest: GRANBULL L5; commit on capture, without checking its stats | map 1000 level 6 HP 30/30 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 450, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 41323
+Forest: RHYDON L5; commit on capture, without checking its stats | map 1000 level 6 HP 30/30 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 485, encounter 3. Compare potential to capture exposure without seeing stats.
+ended: frames=42624 wins=1 status=lead fainted in field or wild encounter
