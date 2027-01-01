@@ -1,0 +1,117 @@
+#1 frame 9893
+Bedroom PC withdrawn; bag IDs [86]
+battle lab wins=0 map=4003 | HARIYAMA L5 HP 19/19 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[19, 16, 7, 16, 16, 14] status=00
+vs GLALIE L8 bar 48/48 public types=[15, 15] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: LICK power=20 acc=100 type=7 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: AMNESIA power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+4: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5409 transitions=18830 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1056,value=-26,clear=74,ko=973 2:n=2592,value=649,clear=288,ko=2219 3:n=2592,value=153,clear=213,ko=2350
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10797
+battle lab wins=0 map=4003 | HARIYAMA L5 HP 8/19 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[19, 8, 7, 16, 16, 28] status=10
+vs GLALIE L8 bar 45/48 public types=[15, 15] BST=480
+Exposure: since previous prompt HP 19 -> 8, opposing bar 48 -> 45. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: LICK power=20 acc=100 type=7 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: AMNESIA power=0 acc=0 type=14 prio=0 PP 19 status ability-adjusted acc=100
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+4: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=61 transitions=7019 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2592,value=-1000,clear=0,ko=2592 2:n=1056,value=-1000,clear=0,ko=1056 3:n=2592,value=-989,clear=2,ko=2590
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 37660
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HARIYAMA L8 SAND STREAM [24, 23, 9, 22, 22, 19] ["LICK", "AMNESIA", "PSYCHIC", "CONVERSION"] strength=15246
+Checkpoint: crossing-v1 estimated scout minus keep value +0.025803; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 24/24 status 00 bag [86, 40, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 38649
+Forest: ELECTRODE L6; commit on capture, without checking its stats | map 1000 level 8 HP 24/24 status 00 bag [86, 40, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 480, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 39521
+Forest: SHIFTRY L8; commit on capture, without checking its stats | map 1000 level 8 HP 24/24 status 00 bag [86, 40, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 480, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 39521
+wild capture: 4 throws in budget, HP 24/24; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 40618
+wild capture: 3 throws in budget, HP 8/24; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 16 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 8 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	7	item2	Survive another observed hit before risking a throw.
+#8 frame 41622
+wild capture: 3 throws in budget, HP 23/24; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 54428
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | SHIFTRY L8 HP 38/38 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[38, 18, 23, 13, 15, 14] status=00
+vs DRATINI L9 bar 48/48 public types=[16, 16] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=6039 transitions=44844 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13521,clear=4231,ko=375 2:n=1536,value=12921,clear=1340,ko=192 3:n=4608,value=13546,clear=4240,ko=367 4:n=1536,value=12466,clear=1324,ko=211
+Alternative: move1
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 54751
+battle trainer wins=1 map=1000 | SHIFTRY L8 HP 25/38 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[38, 18, 23, 13, 15, 14] status=00
+vs DRATINI L9 bar 37/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 38 -> 25, opposing bar 48 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2347 transitions=36517 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=4329,clear=1651,ko=2957 2:n=1536,value=2318,clear=341,ko=1195 3:n=4608,value=3939,clear=1532,ko=3076 4:n=1536,value=2265,clear=340,ko=1196
+Alternative: move3
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 55079
+battle trainer wins=1 map=1000 | SHIFTRY L8 HP 12/38 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[38, 18, 23, 13, 15, 14] status=00
+vs DRATINI L9 bar 22/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 25 -> 12, opposing bar 37 -> 22. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 14 physical ability-adjusted acc=90
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=67 transitions=14690 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=802,clear=578,ko=4030 2:n=1536,value=-689,clear=34,ko=1502 3:n=4608,value=3862,clear=1540,ko=3068 4:n=1536,value=-434,clear=63,ko=1473
+Alternative: move1
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=55202 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,477 @@
+#1 frame 9881
+Bedroom PC withdrawn; bag IDs [196]
+battle lab wins=0 map=4003 | SANDSLASH L5 HP 24/24 GUTS effective [hp,atk,def,spe,spa,spd]=[24, 13, 8, 18, 7, 13] status=00
+vs REGICE L8 bar 48/48 public types=[15, 15] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=236 transitions=9673 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=5832,clear=392,ko=376 2:n=2304,value=6389,clear=1271,ko=1033 3:n=2304,value=9212,clear=1751,ko=553 4:n=768,value=5992,clear=401,ko=367
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10450
+level-up: LOVELY KISS power=0 acc=75 type=0 prio=0
+1: BLIZZARD power=120 acc=70 type=15 prio=0
+2: LOW KICK power=1 acc=100 type=1 prio=0 contact
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36160
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SANDSLASH L9 GUTS [35, 19, 11, 31, 9, 21] ["BLIZZARD", "LOW KICK", "DRAGON RAGE", "CRUSH CLAW"] strength=15345
+Checkpoint: crossing-v1 estimated scout minus keep value +0.039070; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 35/35 status 00 bag [196, 23, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37066
+Forest: MUDKIP L6; commit on capture, without checking its stats | map 1000 level 9 HP 35/35 status 00 bag [196, 23, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 310, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37842
+Forest: KABUTOPS L5; commit on capture, without checking its stats | map 1000 level 9 HP 35/35 status 00 bag [196, 23, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 495, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38608
+Forest: KABUTOPS L6; commit on capture, without checking its stats | map 1000 level 9 HP 35/35 status 00 bag [196, 23, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 495, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 39391
+Forest: KABUTOPS L5; commit on capture, without checking its stats | map 1000 level 9 HP 35/35 status 00 bag [196, 23, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 495, encounter 4. Compare potential to capture exposure without seeing stats.
+#8 frame 40478
+Forest: GOLDUCK L8; commit on capture, without checking its stats | map 1000 level 9 HP 35/35 status 00 bag [196, 23, 13]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 500, encounter 5. Compare potential to capture exposure without seeing stats.
+#9 frame 40478
+wild capture: 4 throws in budget, HP 35/35; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 41207
+wild capture: 3 throws in budget, HP 35/35; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 41894
+wild capture: 2 throws in budget, HP 27/35; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 8 HP loss repeats: failed throw or failed escape -> 19 HP; heal 20 then take a hit -> 27 HP; heal then two hits -> 19 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 42599
+wild capture: 1 throws in budget, HP 27/35; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 8 HP loss repeats: failed throw or failed escape -> 19 HP; heal 20 then take a hit -> 27 HP; heal then two hits -> 19 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 43356
+wild GOLDUCK L8: flee or spend medicine; HP 27/35 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	13	flee	Avoid exposure and preserve medicine on a wild encounter.
+#14 frame 43507
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 9 HP 27/35 status 00 bag [196, 23, 13]
+legal: press center
+Alternative: press
+commit	14	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#15 frame 44040
+wild MUDKIP L6: flee or spend medicine; HP 27/35 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	15	flee	Avoid exposure and preserve medicine on a wild encounter.
+#16 frame 51835
+battle trainer wins=1 map=1000 | SANDSLASH L9 HP 35/35 GUTS effective [hp,atk,def,spe,spa,spd]=[35, 19, 11, 31, 9, 21] status=00
+vs PINECO L9 bar 48/48 public types=[6, 6] BST=290
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=148 transitions=19877 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15006,clear=1524,ko=12 2:n=1536,value=15024,clear=1524,ko=12 3:n=4608,value=15487,clear=4608,ko=0 4:n=4608,value=15048,clear=4575,ko=33
+Alternative: move4
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 52725
+battle trainer wins=1 map=1000 | SANDSLASH L10 HP 38/38 GUTS effective [hp,atk,def,spe,spa,spd]=[38, 20, 12, 34, 10, 22] status=00
+vs MANECTRIC L9 bar 48/48 public types=[13, 13] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=276 transitions=21108 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14593,clear=1490,ko=46 2:n=1536,value=14671,clear=1495,ko=41 3:n=4608,value=15283,clear=4569,ko=39 4:n=4608,value=14689,clear=4486,ko=122
+Alternative: move4
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 53264
+level-up: BONE CLUB power=65 acc=85 type=4 prio=0
+1: BLIZZARD power=120 acc=70 type=15 prio=0
+2: LOW KICK power=1 acc=100 type=1 prio=0 contact
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	18	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#19 frame 54150
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 41/41 status 00 bag [196, 23, 13, 195, 216]
+legal: press center
+Alternative: center
+commit	19	press	Preserve high health and avoid extra wild encounters on the return trip.
+#20 frame 55155
+battle trainer wins=2 map=1000 | SANDSLASH L11 HP 41/41 GUTS effective [hp,atk,def,spe,spa,spd]=[41, 23, 13, 37, 11, 24] status=00
+vs MAREEP L11 bar 48/48 public types=[13, 13] BST=280
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=243 transitions=18114 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14983,clear=1521,ko=15 2:n=4608,value=15326,clear=4604,ko=4 3:n=4608,value=15391,clear=4584,ko=24 4:n=1536,value=15038,clear=1524,ko=12
+Alternative: move2
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 55926
+battle trainer wins=2 map=1000 | SANDSLASH L12 HP 44/44 GUTS effective [hp,atk,def,spe,spa,spd]=[44, 24, 13, 40, 11, 26] status=00
+vs NINETALES L11 bar 48/48 public types=[10, 10] BST=505
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 7 special ability-adjusted acc=100
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=532 transitions=23028 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14018,clear=1451,ko=85 2:n=4608,value=14707,clear=4478,ko=130 3:n=4608,value=15168,clear=4579,ko=29 4:n=1536,value=14348,clear=1471,ko=65
+Alternative: move2
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 56718
+battle trainer wins=2 map=1000 | SANDSLASH L13 HP 47/47 GUTS effective [hp,atk,def,spe,spa,spd]=[47, 26, 14, 44, 12, 28] status=00
+vs MAGIKARP L11 bar 48/48 public types=[11, 11] BST=200
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 6 special ability-adjusted acc=100
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=198 transitions=18364 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15176,clear=1536,ko=0 2:n=4608,value=15308,clear=4607,ko=1 3:n=4608,value=15461,clear=4608,ko=0 4:n=1536,value=15233,clear=1536,ko=0
+Alternative: move2
+commit	22	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 57248
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 13 HP 47/47 status 00 bag [196, 23, 13, 195, 216]
+legal: press center
+Alternative: center
+commit	23	press	Preserve high health and avoid extra wild encounters on the return trip.
+#24 frame 59119
+battle trainer wins=3 map=1000 | SANDSLASH L13 HP 47/47 GUTS effective [hp,atk,def,spe,spa,spd]=[47, 26, 14, 44, 12, 28] status=00
+vs FLAAFFY L11 bar 48/48 public types=[13, 13] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 4 special ability-adjusted acc=100
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=358 transitions=19548 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14550,clear=1515,ko=21 2:n=4608,value=15099,clear=4584,ko=24 3:n=4608,value=15213,clear=4599,ko=9 4:n=1536,value=14690,clear=1521,ko=15
+Alternative: move2
+commit	24	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 59872
+battle trainer wins=3 map=1000 | SANDSLASH L14 HP 50/50 GUTS effective [hp,atk,def,spe,spa,spd]=[50, 27, 15, 46, 12, 30] status=00
+vs LUDICOLO L12 bar 48/48 public types=[11, 12] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 3 special ability-adjusted acc=100
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=546 transitions=25032 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13591,clear=1436,ko=100 2:n=4608,value=13868,clear=4370,ko=238 3:n=4608,value=14996,clear=4597,ko=11 4:n=1536,value=13912,clear=1457,ko=79
+Alternative: move2
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 60646
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 53/53 status 00 bag [196, 23, 13, 195, 216, 220]
+legal: press center
+Alternative: center
+commit	26	press	Preserve high health and avoid extra wild encounters on the return trip.
+#27 frame 63472
+battle trainer wins=4 map=1000 | SANDSLASH L15 HP 53/53 GUTS effective [hp,atk,def,spe,spa,spd]=[53, 29, 16, 50, 13, 31] status=00
+vs LEDYBA L11 bar 48/48 public types=[6, 2] BST=265
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 2 special ability-adjusted acc=100
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=208 transitions=18184 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15028,clear=5129,ko=7 3:n=5136,value=15341,clear=5136,ko=0 4:n=2064,value=15018,clear=2061,ko=3
+Alternative: move1
+commit	27	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 63988
+battle trainer wins=4 map=1000 | SANDSLASH L15 HP 53/53 GUTS effective [hp,atk,def,spe,spa,spd]=[53, 29, 16, 50, 13, 31] status=00
+vs WHISMUR L11 bar 48/48 public types=[0, 0] BST=240
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 1 special ability-adjusted acc=100
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=203 transitions=17703 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14909,clear=1534,ko=2 2:n=4608,value=15164,clear=4608,ko=0 3:n=4608,value=15320,clear=4608,ko=0 4:n=1536,value=15032,clear=1534,ko=2
+Alternative: move2
+commit	28	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 64706
+battle trainer wins=4 map=1000 | SANDSLASH L16 HP 55/55 GUTS effective [hp,atk,def,spe,spa,spd]=[55, 30, 16, 53, 13, 33] status=00
+vs CACNEA L11 bar 48/48 public types=[12, 12] BST=335
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 0 special ability-adjusted acc=100 unavailable
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1966 transitions=29093 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14583,clear=5055,ko=81 2:n=2064,value=14483,clear=2038,ko=26 4:n=5136,value=14713,clear=5098,ko=38
+Alternative: move1
+commit	29	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 65250
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 55/55 status 00 bag [196, 23, 13, 195, 216, 220]
+legal: press center
+Alternative: center
+commit	30	press	Preserve high health and avoid extra wild encounters on the return trip.
+#31 frame 68764
+battle trainer wins=5 map=1000 | SANDSLASH L16 HP 55/55 GUTS effective [hp,atk,def,spe,spa,spd]=[55, 30, 16, 53, 13, 33] status=00
+vs MASQUERAIN L14 bar 48/48 public types=[6, 2] BST=414
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 0 special ability-adjusted acc=100 unavailable
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 9 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=6654 transitions=40619 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=11961,clear=5206,ko=928 4:n=6144,value=12057,clear=5256,ko=864
+Alternative: move1
+commit	31	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 69202
+battle trainer wins=5 map=1000 | SANDSLASH L16 HP 55/55 GUTS effective [hp,atk,def,spe,spa,spd]=[55, 30, 16, 53, 13, 33] status=01
+vs MASQUERAIN L14 bar 25/48 public types=[6, 2] BST=414
+Exposure: since previous prompt HP 55 -> 55, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 0 special ability-adjusted acc=100 unavailable
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 8 physical ability-adjusted acc=95
+item1: bag id=23 heal=0
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4 item1
+Tree: nodes=1643 transitions=35636 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=Some(1) weather=None 1:n=2064,value=11172,clear=1638,ko=426 4:n=5136,value=11271,clear=4102,ko=1034 6:n=5136,value=12316,clear=4433,ko=703
+Alternative: move4
+commit	32	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 69881
+battle trainer wins=5 map=1000 | SANDSLASH L16 HP 44/55 GUTS effective [hp,atk,def,spe,spa,spd]=[55, 30, 16, 53, 13, 33] status=00
+vs MASQUERAIN L14 bar 25/48 public types=[6, 2] BST=414
+Exposure: since previous prompt HP 55 -> 44, opposing bar 25 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 0 special ability-adjusted acc=100 unavailable
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 8 physical ability-adjusted acc=95
+item1: bag id=13 heal=20
+item5: bag id=31 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4 item1 item5
+Tree: nodes=404 transitions=26405 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=5136,value=14319,clear=5131,ko=5 4:n=5136,value=14442,clear=5136,ko=0 5:n=2064,value=14081,clear=2064,ko=0
+Alternative: move1
+commit	33	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 70394
+level-up: HYDRO CANNON power=150 acc=90 type=11 prio=0
+1: BLIZZARD power=120 acc=70 type=15 prio=0
+2: BONE CLUB power=65 acc=85 type=4 prio=0
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	34	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#35 frame 71661
+wild MUDKIP L6: flee or spend medicine; HP 47/58 status=00
+item1: id=13 heal=20
+item5: id=31 heal=200
+legal: flee item1 item5
+Alternative: item1
+commit	35	flee	Avoid exposure and preserve medicine on a wild encounter.
+#36 frame 72561
+wild KABUTOPS L8: flee or spend medicine; HP 47/58 status=00
+item1: id=13 heal=20
+item5: id=31 heal=200
+legal: flee item1 item5
+Alternative: item1
+commit	36	flee	Avoid exposure and preserve medicine on a wild encounter.
+#37 frame 73424
+wild MUDKIP L5: flee or spend medicine; HP 47/58 status=00
+item1: id=13 heal=20
+item5: id=31 heal=200
+legal: flee item1 item5
+Alternative: item1
+commit	37	flee	Avoid exposure and preserve medicine on a wild encounter.
+#38 frame 74980
+wild MUDKIP L6: flee or spend medicine; HP 47/58 status=00
+item1: id=13 heal=20
+item5: id=31 heal=200
+legal: flee item1 item5
+Alternative: item1
+commit	38	flee	Avoid exposure and preserve medicine on a wild encounter.
+#39 frame 79859
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 17 HP 58/58 status 00 bag [196, 13, 195, 216, 220, 31]
+legal: rival skip
+Alternative: skip
+commit	39	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#40 frame 82202
+battle trainer wins=6 map=3041 | SANDSLASH L17 HP 58/58 GUTS effective [hp,atk,def,spe,spa,spd]=[58, 33, 17, 55, 14, 35] status=00
+vs EXPLOUD L14 bar 48/48 public types=[0, 0] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+legal: move1 move2 move3 move4
+Tree: nodes=9671 transitions=43243 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11022,clear=1198,ko=319 2:n=4608,value=12445,clear=3956,ko=573 3:n=1536,value=9318,clear=1038,ko=471 4:n=4608,value=11918,clear=3827,ko=700
+Alternative: move4
+commit	40	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 82543
+battle trainer wins=6 map=3041 | SANDSLASH L17 HP 58/58 GUTS effective [hp,atk,def,spe,spa,spd]=[58, 33, 17, 55, 14, 35] status=00
+vs EXPLOUD L14 bar 31/48 public types=[0, 0] BST=480
+Exposure: since previous prompt HP 58 -> 58, opposing bar 48 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 19 physical ability-adjusted acc=85
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+legal: move1 move2 move3 move4
+Tree: nodes=2127 transitions=31769 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12209,clear=1303,ko=233 2:n=4608,value=13676,clear=4272,ko=336 3:n=1536,value=10578,clear=1157,ko=379 4:n=4608,value=12517,clear=3998,ko=610
+Alternative: move4
+commit	41	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 82797
+battle trainer wins=6 map=3041 | SANDSLASH L17 HP 58/58 GUTS effective [hp,atk,def,spe,spa,spd]=[58, 33, 17, 55, 14, 35] status=00
+vs EXPLOUD L14 bar 16/48 public types=[0, 0] BST=480
+Exposure: since previous prompt HP 58 -> 58, opposing bar 31 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 18 physical ability-adjusted acc=85
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+legal: move1 move2 move3 move4
+Tree: nodes=754 transitions=24755 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13964,clear=1452,ko=84 2:n=4608,value=14258,clear=4395,ko=213 3:n=1536,value=13039,clear=1389,ko=147 4:n=4608,value=14042,clear=4394,ko=214
+Alternative: move4
+commit	42	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 83373
+battle trainer wins=6 map=3041 | SANDSLASH L17 HP 58/58 GUTS effective [hp,atk,def,spe,spa,spd]=[58, 33, 17, 55, 14, 35] status=00
+vs REGICE L14 bar 48/48 public types=[15, 15] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 17 physical ability-adjusted acc=85
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+legal: move1 move2 move3 move4
+Tree: nodes=14919 transitions=49220 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=7786,clear=885,ko=612 2:n=4608,value=10220,clear=3343,ko=1167 3:n=1536,value=6986,clear=807,ko=689 4:n=4608,value=9349,clear=3103,ko=1397
+Alternative: move4
+commit	43	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 83735
+battle trainer wins=6 map=3041 | SANDSLASH L17 HP 58/58 GUTS effective [hp,atk,def,spe,spa,spd]=[58, 16, 17, 55, 14, 35] status=00
+vs REGICE L14 bar 48/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 58 -> 58, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 16 physical ability-adjusted acc=85
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+legal: move1 move2 move3 move4
+Tree: nodes=26878 transitions=65529 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=1713,clear=240,ko=1357 3:n=5136,value=2054,clear=748,ko=3315 4:n=5136,value=2082,clear=735,ko=3300
+Alternative: move3
+commit	44	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 84170
+battle trainer wins=6 map=3041 | SANDSLASH L17 HP 32/58 GUTS effective [hp,atk,def,spe,spa,spd]=[58, 16, 17, 55, 14, 35] status=00
+vs REGICE L14 bar 44/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 58 -> 32, opposing bar 48 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 16 physical ability-adjusted acc=85
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 9 physical ability-adjusted acc=95
+item1: bag id=13 heal=20
+item5: bag id=31 heal=200
+legal: move1 move2 move3 move4 item1 item5
+Tree: nodes=14432 transitions=46495 predictor=pressure reply-window-loss=Some(26) next-order-hint=Some(true) asleep=false reflect=false heal=Some(5) cure=None weather=None 1:n=4608,value=295,clear=127,ko=3664 3:n=4608,value=285,clear=113,ko=3683 4:n=1536,value=159,clear=22,ko=1237 5:n=1536,value=-38,clear=28,ko=1293
+Alternative: move3
+commit	45	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#46 frame 84451
+battle trainer wins=6 map=3041 | SANDSLASH L17 HP 6/58 GUTS effective [hp,atk,def,spe,spa,spd]=[58, 16, 17, 55, 14, 35] status=00
+vs REGICE L14 bar 44/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 32 -> 6, opposing bar 44 -> 44. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 16 physical ability-adjusted acc=85
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 9 physical ability-adjusted acc=95
+item1: bag id=13 heal=20
+item5: bag id=31 heal=200
+legal: move1 move2 move3 move4 item1 item5
+Tree: nodes=6007 transitions=29162 predictor=pressure reply-window-loss=Some(26) next-order-hint=Some(true) asleep=false reflect=false heal=Some(5) cure=None weather=None 1:n=1536,value=-863,clear=1,ko=1495 3:n=1536,value=-921,clear=5,ko=1520 4:n=4608,value=-807,clear=12,ko=4454 5:n=4608,value=33,clear=123,ko=3877
+Alternative: move4
+commit	46	item5	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 85094
+battle trainer wins=6 map=3041 | SANDSLASH L17 HP 32/58 GUTS effective [hp,atk,def,spe,spa,spd]=[58, 16, 17, 55, 14, 35] status=00
+vs REGICE L14 bar 44/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 6 -> 32, opposing bar 44 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 16 physical ability-adjusted acc=85
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 9 physical ability-adjusted acc=95
+item1: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=6696 transitions=35235 predictor=pressure reply-window-loss=Some(26) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=-626,clear=127,ko=4971 3:n=5136,value=-676,clear=106,ko=4994 4:n=2064,value=-872,clear=13,ko=2035
+Alternative: move3
+commit	47	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#48 frame 85412
+battle trainer wins=6 map=3041 | SANDSLASH L17 HP 32/58 GUTS effective [hp,atk,def,spe,spa,spd]=[58, 16, 17, 55, 14, 35] status=00
+vs REGICE L14 bar 40/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 32 -> 32, opposing bar 44 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 3 special ability-adjusted acc=70
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 16 physical ability-adjusted acc=85
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 9 physical ability-adjusted acc=95
+item1: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=6324 transitions=35199 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=-843,clear=17,ko=2031 3:n=5136,value=-556,clear=153,ko=4955 4:n=5136,value=-684,clear=107,ko=5000
+Alternative: move4
+commit	48	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=85863 wins=6 status=g33,5: lead fainted

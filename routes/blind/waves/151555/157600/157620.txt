@@ -1,0 +1,223 @@
+#1 frame 9783
+Bedroom PC withdrawn; bag IDs [68]
+battle lab wins=0 map=4003 | PIKACHU L5 HP 25/25 LEVITATE effective [hp,atk,def,spe,spa,spd]=[25, 7, 9, 12, 9, 7] status=00
+vs SPOINK L8 bar 48/48 public types=[14, 14] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=4 slower=28. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=897 transitions=14271 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=6130,clear=1380,ko=1212 2:n=2592,value=4739,clear=1115,ko=1477 4:n=1056,value=2903,clear=309,ko=747
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10236
+battle lab wins=0 map=4003 | PIKACHU L5 HP 25/25 LEVITATE effective [hp,atk,def,spe,spa,spd]=[25, 7, 9, 12, 9, 7] status=00
+vs SPOINK L8 bar 6/48 public types=[14, 14] BST=330
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=4 slower=28. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+2: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=197 transitions=10097 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=12175,clear=2540,ko=52 2:n=2592,value=10525,clear=2231,ko=361 4:n=1056,value=10475,clear=904,ko=152
+Alternative: move2
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10684
+level-up: SOLARBEAM power=120 acc=100 type=12 prio=0
+1: SONICBOOM power=1 acc=90 type=0 prio=0
+2: LIGHT SCREEN power=0 acc=0 type=14 prio=0
+3: INGRAIN power=0 acc=100 type=12 prio=0
+4: TRI ATTACK power=80 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36381
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PIKACHU L7 LEVITATE [31, 7, 10, 15, 11, 8] ["SONICBOOM", "SOLARBEAM", "INGRAIN", "TRI ATTACK"] strength=4440
+Checkpoint: crossing-v1 estimated scout minus keep value +0.061930; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 31/31 status 00 bag [68, 71, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37292
+Forest: SHIFTRY L6; commit on capture, without checking its stats | map 1000 level 7 HP 31/31 status 00 bag [68, 71, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 480, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38088
+Forest: SHIFTRY L8; commit on capture, without checking its stats | map 1000 level 7 HP 31/31 status 00 bag [68, 71, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 480, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38088
+wild capture: 4 throws in budget, HP 31/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 38799
+wild capture: 3 throws in budget, HP 31/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39442
+wild capture: 2 throws in budget, HP 13/31; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 18 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 13 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	9	item2	Survive another observed hit before risking a throw.
+#10 frame 40144
+wild capture: 2 throws in budget, HP 14/31; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	10	flee	Break off a catch when another observed hit would knock out the lead.
+#11 frame 40295
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 14/31 status 00 bag [68, 71]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 48627
+battle trainer wins=1 map=1000 | PIKACHU L7 HP 31/31 LEVITATE effective [hp,atk,def,spe,spa,spd]=[31, 7, 10, 15, 11, 8] status=00
+vs SEVIPER L9 bar 48/48 public types=[3, 3] BST=458
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=2182 transitions=33249 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11053,clear=3951,ko=1185 2:n=2064,value=6806,clear=1048,ko=1016 4:n=5136,value=8863,clear=3260,ko=1876
+Alternative: move4
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 48968
+battle trainer wins=1 map=1000 | PIKACHU L7 HP 31/31 LEVITATE effective [hp,atk,def,spe,spa,spd]=[31, 7, 10, 15, 11, 8] status=00
+vs SEVIPER L9 bar 48/48 public types=[3, 3] BST=458
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+2: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=5757 transitions=42705 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10189,clear=3658,ko=1474 2:n=2064,value=7821,clear=1171,ko=877 4:n=5136,value=8981,clear=3286,ko=1841
+Alternative: move4
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 49308
+battle trainer wins=1 map=1000 | PIKACHU L7 HP 31/31 LEVITATE effective [hp,atk,def,spe,spa,spd]=[31, 7, 10, 15, 11, 8] status=00
+vs SEVIPER L9 bar 48/48 public types=[3, 3] BST=458
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 18 physical ability-adjusted acc=90
+2: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -2, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=8682 transitions=48432 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9231,clear=3343,ko=1753 2:n=2064,value=6946,clear=1045,ko=966 4:n=5136,value=8031,clear=2961,ko=2096
+Alternative: move4
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 49794
+battle trainer wins=1 map=1000 | PIKACHU L7 HP 31/31 LEVITATE effective [hp,atk,def,spe,spa,spd]=[31, 7, 10, 15, 11, 8] status=00
+vs SEVIPER L9 bar 32/48 public types=[3, 3] BST=458
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 17 physical ability-adjusted acc=90
+2: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -3, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=8412 transitions=47493 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9520,clear=3410,ko=1623 2:n=2064,value=7203,clear=1064,ko=921 4:n=5136,value=8406,clear=3057,ko=1957
+Alternative: move4
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 50061
+battle trainer wins=1 map=1000 | PIKACHU L7 HP 25/31 LEVITATE effective [hp,atk,def,spe,spa,spd]=[31, 7, 10, 15, 11, 8] status=00
+vs SEVIPER L9 bar 1/48 public types=[3, 3] BST=458
+Exposure: since previous prompt HP 31 -> 25, opposing bar 32 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 16 physical ability-adjusted acc=90
+2: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -3, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=1336 transitions=25526 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11451,clear=4133,ko=996 2:n=2064,value=9842,clear=1458,ko=600 4:n=5136,value=11649,clear=4193,ko=937
+Alternative: move1
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 50636
+level-up: HYDRO PUMP power=120 acc=80 type=11 prio=0
+1: SONICBOOM power=1 acc=90 type=0 prio=0
+2: SOLARBEAM power=120 acc=100 type=12 prio=0
+3: INGRAIN power=0 acc=100 type=12 prio=0
+4: TRI ATTACK power=80 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	17	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#18 frame 51628
+battle trainer wins=1 map=1000 | PIKACHU L9 HP 24/38 LEVITATE effective [hp,atk,def,spe,spa,spd]=[38, 8, 12, 18, 12, 9] status=00
+vs CLEFABLE L9 bar 48/48 public types=[0, 0] BST=473
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 16 physical ability-adjusted acc=90
+2: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+3: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -3, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=10061 transitions=43143 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=4442,clear=1645,ko=2878 2:n=1536,value=2562,clear=352,ko=1134 3:n=4608,value=3368,clear=1318,ko=3184 4:n=1536,value=3164,clear=416,ko=1080
+Alternative: move3
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 51984
+battle trainer wins=1 map=1000 | PIKACHU L9 HP 24/38 LEVITATE effective [hp,atk,def,spe,spa,spd]=[38, 8, 12, 18, 12, 9] status=00
+vs CLEFABLE L9 bar 48/48 public types=[0, 0] BST=473
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 15 physical ability-adjusted acc=90
+2: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+3: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -3, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=11840 transitions=50370 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=7176,clear=2441,ko=1999 2:n=1536,value=5265,clear=610,ko=833 3:n=4608,value=6449,clear=2225,ko=2196 4:n=1536,value=5969,clear=689,ko=772
+Alternative: move3
+commit	19	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 52270
+battle trainer wins=1 map=1000 | PIKACHU L9 HP 8/38 LEVITATE effective [hp,atk,def,spe,spa,spd]=[38, 8, 12, 18, 12, 9] status=00
+vs CLEFABLE L9 bar 11/48 public types=[0, 0] BST=473
+Exposure: since previous prompt HP 24 -> 8, opposing bar 48 -> 11. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 14 physical ability-adjusted acc=90
+2: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+3: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -3, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=17 transitions=12456 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=5526,clear=2060,ko=2548 2:n=1536,value=-943,clear=6,ko=1530 3:n=4608,value=1364,clear=748,ko=3860 4:n=1536,value=-895,clear=11,ko=1525
+Alternative: move3
+commit	20	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=52502 wins=1 status=t47,45: lead fainted

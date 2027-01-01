@@ -1,0 +1,476 @@
+#1 frame 9766
+Bedroom PC withdrawn; bag IDs [213]
+battle lab wins=0 map=4003 | VIGOROTH L5 HP 25/25 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[25, 14, 10, 11, 13, 13] status=00
+vs MAGNEMITE L8 bar 48/48 public types=[13, 8] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=6 slower=31. Not observed enemy speed.
+1: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+2: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100
+3: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=100
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2235 transitions=16850 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=6084,clear=1375,ko=1217 3:n=2592,value=7156,clear=1582,ko=1010 4:n=1056,value=5011,clear=476,ko=580
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10120
+battle lab wins=0 map=4003 | VIGOROTH L5 HP 14/25 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[25, 14, 10, 11, 13, 13] status=00
+vs MAGNEMITE L8 bar 15/48 public types=[13, 8] BST=325
+Exposure: since previous prompt HP 25 -> 14, opposing bar 48 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=6 slower=31. Not observed enemy speed.
+1: MUD-SLAP power=20 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+2: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100
+3: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 19 physical ability-adjusted acc=100
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=71 transitions=7861 predictor=pressure reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=11911,clear=2489,ko=103 3:n=2592,value=11238,clear=2361,ko=231 4:n=1056,value=7987,clear=707,ko=349
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10962
+level-up: MIRROR COAT power=1 acc=100 type=14 prio=-5
+1: MUD-SLAP power=20 acc=100 type=4 prio=0
+2: FOLLOW ME power=0 acc=100 type=0 prio=3
+3: COUNTER power=1 acc=100 type=1 prio=-5 contact
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36023
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: VIGOROTH L7 FLASH FIRE [31, 17, 13, 14, 16, 16] ["MUD-SLAP", "FOLLOW ME", "COUNTER", "HYDRO PUMP"] strength=7280
+Checkpoint: crossing-v1 estimated scout minus keep value +0.014342; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 31/31 status 00 bag [213, 185, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 36904
+Forest: WALREIN L6; commit on capture, without checking its stats | map 1000 level 7 HP 31/31 status 00 bag [213, 185, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 530, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38098
+Forest: WALREIN L8; commit on capture, without checking its stats | map 1000 level 7 HP 31/31 status 00 bag [213, 185, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 530, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38098
+wild capture: 4 throws in budget, HP 31/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 38867
+wild capture: 3 throws in budget, HP 31/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39508
+wild capture: 2 throws in budget, HP 15/31; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 16 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 15 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	9	item2	Survive another observed hit before risking a throw.
+#10 frame 40202
+wild capture: 2 throws in budget, HP 31/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 40977
+wild capture: 1 throws in budget, HP 31/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 53794
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | WALREIN L8 HP 26/26 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[26, 9, 16, 27, 27, 28] status=00
+vs WEEDLE L9 bar 48/48 public types=[6, 3] BST=195
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3
+Tree: nodes=104 transitions=17279 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=15052,clear=6128,ko=16 3:n=6144,value=15268,clear=6141,ko=3
+Alternative: move2
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54456
+battle trainer wins=1 map=1000 | WALREIN L8 HP 26/26 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[26, 9, 16, 27, 27, 28] status=00
+vs UNOWN L9 bar 48/48 public types=[14, 14] BST=336
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3
+Tree: nodes=742 transitions=28173 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=14334,clear=5936,ko=208 3:n=6144,value=14185,clear=5893,ko=251
+Alternative: move3
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 55444
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 9 HP 28/28 status 00 bag [213, 185, 63, 83, 207]
+legal: press center
+Alternative: center
+commit	14	press	Preserve high health and avoid extra wild encounters on the return trip.
+#15 frame 56526
+battle trainer wins=2 map=1000 | WALREIN L9 HP 28/28 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[28, 9, 17, 30, 30, 31] status=00
+vs CUBONE L11 bar 48/48 public types=[4, 4] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move2 move3
+Tree: nodes=263 transitions=21907 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=15003,clear=6100,ko=44 3:n=6144,value=14226,clear=5896,ko=248
+Alternative: move3
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 57366
+battle trainer wins=2 map=1000 | WALREIN L10 HP 31/31 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[31, 10, 18, 33, 32, 34] status=00
+vs VENUSAUR L11 bar 48/48 public types=[12, 3] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 18 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3
+Tree: nodes=469 transitions=22624 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=13819,clear=5717,ko=427 3:n=6144,value=13664,clear=5673,ko=471
+Alternative: move3
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 58086
+battle trainer wins=2 map=1000 | WALREIN L10 HP 22/31 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[31, 10, 18, 33, 32, 34] status=00
+vs VENUSAUR L11 bar 6/48 public types=[12, 3] BST=525
+Exposure: since previous prompt HP 31 -> 22, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 17 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3
+Tree: nodes=17 transitions=12594 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=14601,clear=6144,ko=0 3:n=6144,value=14481,clear=6114,ko=30
+Alternative: move3
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 59185
+battle trainer wins=2 map=1000 | WALREIN L12 HP 26/35 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[35, 12, 21, 38, 38, 40] status=00
+vs CASCOON L11 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 16 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3
+Tree: nodes=70 transitions=15361 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=14534,clear=6128,ko=16 3:n=6144,value=14628,clear=6142,ko=2
+Alternative: move2
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 59749
+level-up: FACADE power=70 acc=100 type=0 prio=0 contact
+1: SOFTBOILED power=0 acc=100 type=0 prio=0
+2: AURORA BEAM power=65 acc=100 type=15 prio=0
+3: SACRED FIRE power=100 acc=95 type=10 prio=0
+4: SPIT UP power=100 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	19	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#20 frame 60457
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 13 HP 28/37 status 00 bag [213, 185, 63, 83, 207]
+legal: press center
+Alternative: press
+commit	20	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#21 frame 69984
+battle trainer wins=3 map=1000 | WALREIN L13 HP 37/37 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[37, 12, 23, 41, 41, 43] status=00
+vs WARTORTLE L11 bar 48/48 public types=[11, 11] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=4514 transitions=42574 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12502,clear=1814,ko=250 2:n=5136,value=12856,clear=4584,ko=552 3:n=5136,value=12737,clear=4557,ko=579
+Alternative: move3
+commit	21	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 70379
+battle trainer wins=3 map=1000 | WALREIN L13 HP 22/37 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[37, 12, 23, 41, 41, 43] status=00
+vs WARTORTLE L11 bar 31/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 37 -> 22, opposing bar 48 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=234 transitions=25065 predictor=pressure reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=7237,clear=1151,ko=913 2:n=5136,value=12999,clear=4846,ko=290 3:n=5136,value=10084,clear=3830,ko=1306
+Alternative: move3
+commit	22	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 70779
+battle trainer wins=3 map=1000 | WALREIN L13 HP 22/37 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[37, 12, 23, 41, 41, 43] status=00
+vs WALREIN L11 bar 16/48 public types=[15, 11] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 18 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=184 transitions=20504 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12812,clear=4801,ko=335 2:n=2064,value=12532,clear=1891,ko=173 3:n=5136,value=14224,clear=5083,ko=53
+Alternative: move1
+commit	23	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 71721
+battle trainer wins=3 map=1000 | WALREIN L14 HP 24/39 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[39, 8, 24, 45, 44, 46] status=00
+vs BELLSPROUT L12 bar 48/48 public types=[12, 3] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 18 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=59 transitions=14687 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13617,clear=1996,ko=68 2:n=5136,value=14541,clear=5136,ko=0 3:n=5136,value=14471,clear=5129,ko=7
+Alternative: move3
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 72537
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 26/41 status 00 bag [213, 185, 63, 83, 207, 85]
+legal: press center
+Alternative: press
+commit	25	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#26 frame 83976
+battle trainer wins=4 map=1000 | WALREIN L15 HP 41/41 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[41, 14, 25, 47, 46, 49] status=00
+vs PORYGON2 L11 bar 48/48 public types=[0, 0] BST=515
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3
+Tree: nodes=858 transitions=26091 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14393,clear=2021,ko=43 2:n=5136,value=15036,clear=5128,ko=8 3:n=5136,value=14968,clear=5121,ko=15
+Alternative: move3
+commit	26	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 84545
+battle trainer wins=4 map=1000 | WALREIN L15 HP 41/41 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[41, 14, 25, 47, 46, 49] status=00
+vs AMPHAROS L11 bar 48/48 public types=[13, 13] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=760 transitions=25645 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14440,clear=2023,ko=41 2:n=5136,value=15068,clear=5131,ko=5 3:n=5136,value=15005,clear=5124,ko=12
+Alternative: move3
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 85303
+battle trainer wins=4 map=1000 | WALREIN L16 HP 43/43 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[43, 15, 27, 50, 49, 52] status=00
+vs CARVANHA L11 bar 48/48 public types=[11, 17] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 18 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=610 transitions=27078 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14879,clear=2051,ko=13 2:n=5136,value=15034,clear=5109,ko=27 3:n=5136,value=14988,clear=5107,ko=29
+Alternative: move3
+commit	28	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 85702
+battle trainer wins=4 map=1000 | WALREIN L16 HP 33/43 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[43, 15, 27, 50, 49, 52] status=00
+vs CARVANHA L11 bar 19/48 public types=[11, 17] BST=305
+Exposure: since previous prompt HP 43 -> 33, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 17 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=29 transitions=14495 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14585,clear=2064,ko=0 2:n=5136,value=14935,clear=5136,ko=0 3:n=5136,value=14857,clear=5136,ko=0
+Alternative: move3
+commit	29	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 86476
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 35/45 status 00 bag [213, 185, 63, 83, 207, 85]
+legal: press center
+Alternative: press
+commit	30	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#31 frame 100390
+battle trainer wins=5 map=1000 | WALREIN L17 HP 45/45 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[45, 15, 28, 52, 52, 55] status=00
+vs CRADILY L14 bar 48/48 public types=[5, 12] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=327 transitions=21724 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14537,clear=2028,ko=36 2:n=5136,value=15237,clear=5105,ko=31 3:n=5136,value=14813,clear=5085,ko=51
+Alternative: move3
+commit	31	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 110673
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 17 HP 45/45 status 00 bag [213, 185, 63, 83, 207, 85]
+legal: rival skip
+Alternative: skip
+commit	32	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#33 frame 113032
+battle trainer wins=6 map=3041 | WALREIN L17 HP 45/45 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[45, 15, 28, 52, 52, 55] status=00
+vs RALTS L14 bar 48/48 public types=[14, 14] BST=198
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+legal: move1 move2 move3
+Tree: nodes=79 transitions=15159 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=15134,clear=2064,ko=0 2:n=5136,value=15484,clear=5136,ko=0 3:n=5136,value=15438,clear=5136,ko=0
+Alternative: move3
+commit	33	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 113770
+battle trainer wins=6 map=3041 | WALREIN L18 HP 47/47 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[47, 16, 30, 56, 55, 58] status=00
+vs MAGNEMITE L14 bar 48/48 public types=[13, 8] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+legal: move1 move2 move3
+Tree: nodes=238 transitions=19675 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14994,clear=2058,ko=6 2:n=5136,value=15027,clear=5121,ko=15 3:n=5136,value=15438,clear=5135,ko=1
+Alternative: move2
+commit	34	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 114040
+battle trainer wins=6 map=3041 | WALREIN L18 HP 47/47 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[47, 16, 30, 56, 55, 58] status=00
+vs MAGNEMITE L14 bar 48/48 public types=[13, 8] BST=325
+Exposure: since previous prompt HP 47 -> 47, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+legal: move1 move2 move3
+Tree: nodes=238 transitions=19675 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14966,clear=2058,ko=6 2:n=5136,value=15000,clear=5121,ko=15 3:n=5136,value=15410,clear=5135,ko=1
+Alternative: move2
+commit	35	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 131041
+battle trainer wins=7 map=6002 | WALREIN L18 HP 47/47 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[47, 16, 30, 56, 55, 58] status=00
+vs SWINUB L15 bar 48/48 public types=[15, 4] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+legal: move1 move2 move3
+Tree: nodes=155 transitions=16164 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=15625,clear=2059,ko=5 2:n=5136,value=16032,clear=5132,ko=4 3:n=5136,value=16052,clear=5135,ko=1
+Alternative: move2
+commit	36	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#37 frame 131642
+battle trainer wins=7 map=6002 | WALREIN L18 HP 47/47 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[47, 16, 30, 56, 55, 58] status=00
+vs GLALIE L17 bar 48/48 public types=[15, 15] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+legal: move1 move2 move3
+Tree: nodes=786 transitions=24517 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14415,clear=1957,ko=107 2:n=5136,value=14546,clear=4905,ko=231 3:n=5136,value=15351,clear=5026,ko=110
+Alternative: move2
+commit	37	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#38 frame 132180
+battle trainer wins=7 map=6002 | WALREIN L18 HP 34/47 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[47, 16, 30, 56, 55, 58] status=00
+vs GLALIE L17 bar 5/48 public types=[15, 15] BST=480
+Exposure: since previous prompt HP 47 -> 34, opposing bar 48 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+item6: bag id=13 heal=20
+Exposure: Pewter continuation with 6 foes after this one. Price the remaining Potion against HP carried forward.
+legal: move1 move2 move3 item6
+Tree: nodes=70 transitions=14827 predictor=pressure reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=Some(6) cure=None weather=None 1:n=1536,value=11029,clear=1536,ko=0 2:n=4608,value=11885,clear=4608,ko=0 3:n=4608,value=11723,clear=4606,ko=2 5:n=1536,value=10665,clear=1535,ko=1
+Alternative: move3
+commit	38	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#39 frame 132706
+level-up: METAL SOUND power=0 acc=85 type=8 prio=0
+1: FACADE power=70 acc=100 type=0 prio=0 contact
+2: AURORA BEAM power=65 acc=100 type=15 prio=0
+3: SACRED FIRE power=100 acc=95 type=10 prio=0
+4: SPIT UP power=100 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	39	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#40 frame 134043
+battle trainer wins=8 map=6002 | WALREIN L19 HP 37/50 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[50, 17, 31, 59, 58, 61] status=00
+vs ABRA L18 bar 48/48 public types=[14, 14] BST=310
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+item6: bag id=13 heal=20
+Exposure: Pewter continuation with 5 foes after this one. Price the remaining Potion against HP carried forward.
+legal: move1 move2 move3 item6
+Tree: nodes=1309 transitions=25479 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(6) cure=None weather=None 1:n=1536,value=9141,clear=1404,ko=132 2:n=4608,value=10789,clear=4505,ko=103 3:n=4608,value=10685,clear=4490,ko=118 5:n=1536,value=10202,clear=1476,ko=60
+Alternative: move3
+commit	40	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#41 frame 134399
+battle trainer wins=8 map=6002 | WALREIN L19 HP 14/50 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[50, 17, 31, 59, 58, 61] status=00
+vs ABRA L18 bar 15/48 public types=[14, 14] BST=310
+Exposure: since previous prompt HP 37 -> 14, opposing bar 48 -> 15. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 18 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+item6: bag id=13 heal=20
+Exposure: Pewter continuation with 5 foes after this one. Price the remaining Potion against HP carried forward.
+legal: move1 move2 move3 item6
+Tree: nodes=82 transitions=14615 predictor=pressure reply-window-loss=Some(23) next-order-hint=Some(true) asleep=false reflect=false heal=Some(6) cure=None weather=None 1:n=1536,value=2895,clear=655,ko=881 2:n=4608,value=8260,clear=4608,ko=0 3:n=4608,value=7891,clear=4440,ko=168 5:n=1536,value=7413,clear=1465,ko=71
+Alternative: move3
+commit	41	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#42 frame 134969
+battle trainer wins=8 map=6002 | WALREIN L19 HP 14/50 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[50, 17, 31, 59, 58, 61] status=00
+vs ARBOK L18 bar 48/48 public types=[3, 3] BST=438
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 17 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+item6: bag id=13 heal=20
+Exposure: Pewter continuation with 4 foes after this one. Price the remaining Potion against HP carried forward.
+legal: move1 move2 move3 item6
+Tree: nodes=4025 transitions=32754 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(6) cure=None weather=None 1:n=1536,value=3382,clear=761,ko=775 2:n=4608,value=4588,clear=2827,ko=1781 3:n=1536,value=4509,clear=932,ko=604 5:n=4608,value=5275,clear=3194,ko=1414
+Alternative: move2
+commit	42	item6	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#43 frame 135835
+battle trainer wins=8 map=6002 | WALREIN L19 HP 9/50 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[50, 17, 31, 14, 58, 61] status=40
+vs ARBOK L18 bar 48/48 public types=[3, 3] BST=438
+Exposure: since previous prompt HP 14 -> 9, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=3 tied=1 slower=44. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 17 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3
+Tree: nodes=1102 transitions=21946 predictor=pressure reply-window-loss=Some(25) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=498,clear=208,ko=1856 2:n=5136,value=1750,clear=948,ko=4188 3:n=5136,value=1691,clear=930,ko=4206
+Alternative: move3
+commit	43	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#44 frame 136112
+battle trainer wins=8 map=6002 | WALREIN L19 HP 9/50 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[50, 17, 31, 14, 58, 61] status=40
+vs ARBOK L18 bar 29/48 public types=[3, 3] BST=438
+Exposure: since previous prompt HP 9 -> 9, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=3 tied=1 slower=44. Not observed enemy speed.
+1: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 16 special ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+4: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3
+Tree: nodes=285 transitions=20124 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=5225,clear=862,ko=1202 2:n=5136,value=5762,clear=2328,ko=2808 3:n=5136,value=7285,clear=2853,ko=2283
+Alternative: move2
+commit	44	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=136432 wins=8 status=done: lead fainted

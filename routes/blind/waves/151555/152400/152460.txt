@@ -1,0 +1,120 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [83]
+battle lab wins=0 map=4003 | MACHAMP L5 HP 29/29 GUTS effective [hp,atk,def,spe,spa,spd]=[29, 7, 8, 14, 15, 16] status=00
+vs SNEASEL L8 bar 48/48 public types=[17, 15] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+2: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4160 transitions=17543 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=7202,clear=1412,ko=889 2:n=768,value=4186,clear=299,ko=468 3:n=2304,value=4530,clear=956,ko=1346 4:n=768,value=4118,clear=295,ko=472
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10709
+level-up: BULLET SEED power=10 acc=100 type=12 prio=0
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact
+2: COVET power=40 acc=100 type=0 prio=0
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 27652
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild CHANSEY L6: flee or spend medicine; HP 38/41 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 37168
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MACHAMP L8 GUTS [41, 9, 10, 20, 22, 23] ["BULLET SEED", "COVET", "EXTREMESPEED", "HYDRO CANNON"] strength=12600
+Checkpoint: crossing-v1 estimated scout minus keep value -0.006702; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 41/41 status 00 bag [83, 85, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 39820
+battle trainer wins=1 map=1000 | MACHAMP L8 HP 41/41 GUTS effective [hp,atk,def,spe,spa,spd]=[41, 9, 10, 20, 22, 23] status=00
+vs SWABLU L9 bar 48/48 public types=[0, 2] BST=310
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4587 transitions=40100 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12522,clear=1370,ko=166 2:n=1536,value=12513,clear=1368,ko=168 3:n=4608,value=12868,clear=4204,ko=404 4:n=4608,value=13175,clear=4282,ko=326
+Alternative: move3
+commit	5	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40619
+battle trainer wins=1 map=1000 | MACHAMP L8 HP 31/41 GUTS effective [hp,atk,def,spe,spa,spd]=[41, 9, 10, 20, 22, 23] status=00
+vs SWABLU L9 bar 29/48 public types=[0, 2] BST=310
+Exposure: since previous prompt HP 41 -> 31, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=2270 transitions=41329 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12577,clear=1396,ko=140 2:n=1536,value=12524,clear=1387,ko=149 3:n=4608,value=13212,clear=4415,ko=193 4:n=4608,value=12933,clear=4279,ko=329
+Alternative: move4
+commit	6	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40998
+battle trainer wins=1 map=1000 | MACHAMP L8 HP 19/41 GUTS effective [hp,atk,def,spe,spa,spd]=[41, 9, 10, 20, 22, 23] status=00
+vs SWABLU L9 bar 29/48 public types=[0, 2] BST=310
+Exposure: since previous prompt HP 31 -> 19, opposing bar 29 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=751 transitions=32586 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=7054,clear=882,ko=654 2:n=1536,value=6954,clear=870,ko=666 3:n=4608,value=8941,clear=3270,ko=1338 4:n=4608,value=7646,clear=2801,ko=1807
+Alternative: move4
+commit	7	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41376
+battle trainer wins=1 map=1000 | MACHAMP L8 HP 6/41 GUTS effective [hp,atk,def,spe,spa,spd]=[41, 9, 10, 20, 22, 23] status=00
+vs SWABLU L9 bar 29/48 public types=[0, 2] BST=310
+Exposure: since previous prompt HP 19 -> 6, opposing bar 29 -> 29. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 3 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=515 transitions=24137 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2064,value=-419,clear=91,ko=1973 4:n=5136,value=-200,clear=307,ko=4829 5:n=5136,value=4307,clear=2064,ko=3072
+Alternative: move4
+commit	8	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 42114
+battle trainer wins=1 map=1000 | MACHAMP L8 HP 13/41 GUTS effective [hp,atk,def,spe,spa,spd]=[41, 9, 10, 20, 22, 23] status=00
+vs SWABLU L9 bar 37/48 public types=[0, 2] BST=310
+Exposure: since previous prompt HP 6 -> 13, opposing bar 29 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 3 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=213 transitions=22452 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=212,clear=558,ko=5586 4:n=6144,value=1497,clear=1142,ko=5002
+Alternative: move1
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=43197 wins=1 status=t47,45: lead fainted

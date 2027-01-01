@@ -1,0 +1,138 @@
+#1 frame 9833
+Bedroom PC withdrawn; bag IDs [40]
+battle lab wins=0 map=4003 | BARBOACH L5 HP 22/22 STATIC effective [hp,atk,def,spe,spa,spd]=[22, 6, 10, 9, 12, 9] status=00
+vs SQUIRTLE L8 bar 48/48 public types=[11, 11] BST=314
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: SKILL SWAP power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1948 transitions=15436 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=2467,clear=674,ko=1918 3:n=1056,value=2077,clear=244,ko=812 4:n=2592,value=4046,clear=979,ko=1613
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10336
+battle lab wins=0 map=4003 | BARBOACH L5 HP 22/22 STATIC effective [hp,atk,def,spe,spa,spd]=[22, 6, 10, 9, 12, 9] status=00
+vs SQUIRTLE L8 bar 12/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: SKILL SWAP power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=42 transitions=7371 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=10232,clear=2165,ko=427 3:n=1056,value=5522,clear=514,ko=542 4:n=2592,value=10701,clear=2255,ko=337
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10979
+level-up: BONE RUSH power=25 acc=80 type=4 prio=0
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact
+2: SKILL SWAP power=0 acc=100 type=14 prio=0
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 11449
+level-up: BONEMERANG power=50 acc=90 type=4 prio=0
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact
+2: BONE RUSH power=25 acc=80 type=4 prio=0
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 28717
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MIGHTYENA L5: flee or spend medicine; HP 1/24 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	5	item1	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 39861
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BARBOACH L6 STATIC [24, 7, 11, 9, 14, 11] ["DRAGON CLAW", "BONEMERANG", "ARM THRUST", "THUNDERPUNCH"] strength=7227
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 24/24 status 00 bag [40]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 40768
+Forest: LARVITAR L8; commit on capture, without checking its stats | map 1000 level 6 HP 24/24 status 00 bag [40]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 300, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 41733
+Forest: LARVITAR L6; commit on capture, without checking its stats | map 1000 level 6 HP 14/24 status 00 bag [40]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 300, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 42960
+Forest: CROCONAW L5; commit on capture, without checking its stats | map 1000 level 6 HP 13/24 status 01 bag [40]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 5, public BST 405, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 44154
+Forest: ELECTRIKE L8; commit on capture, without checking its stats | map 1000 level 6 HP 13/24 status 01 bag [40]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 8, public BST 295, encounter 4. Compare potential to capture exposure without seeing stats.
+#11 frame 45221
+Forest: CROCONAW L6; commit on capture, without checking its stats | map 1000 level 6 HP 13/24 status 01 bag [40]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 6, public BST 405, encounter 5. Compare potential to capture exposure without seeing stats.
+#12 frame 46093
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 8/24 status 01 bag [40]
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 54318
+battle trainer wins=1 map=1000 | BARBOACH L6 HP 24/24 STATIC effective [hp,atk,def,spe,spa,spd]=[24, 7, 11, 9, 14, 11] status=00
+vs LOUDRED L9 bar 48/48 public types=[0, 0] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=10161 transitions=41216 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=4948,clear=589,ko=945 2:n=1536,value=4947,clear=587,ko=945 3:n=4608,value=5648,clear=1963,ko=2636 4:n=4608,value=5196,clear=1836,ko=2762
+Alternative: move4
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54831
+battle trainer wins=1 map=1000 | BARBOACH L6 HP 24/24 STATIC effective [hp,atk,def,spe,spa,spd]=[24, 7, 11, 9, 14, 11] status=00
+vs LOUDRED L9 bar 34/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4147 transitions=35982 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=8047,clear=877,ko=659 2:n=4608,value=8367,clear=2725,ko=1883 3:n=4608,value=8803,clear=2840,ko=1768 4:n=1536,value=8075,clear=879,ko=657
+Alternative: move2
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55452
+battle trainer wins=1 map=1000 | BARBOACH L6 HP 13/24 STATIC effective [hp,atk,def,spe,spa,spd]=[24, 7, 11, 9, 14, 11] status=00
+vs LOUDRED L9 bar 12/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 24 -> 13, opposing bar 34 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=93 transitions=17128 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=6430,clear=759,ko=777 2:n=4608,value=7397,clear=2569,ko=2039 3:n=4608,value=8212,clear=2817,ko=1791 4:n=1536,value=6684,clear=785,ko=751
+Alternative: move2
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=55581 wins=1 status=t47,45: lead fainted

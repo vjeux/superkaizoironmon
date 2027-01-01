@@ -1,0 +1,67 @@
+#1 frame 9754
+Bedroom PC withdrawn; bag IDs [93]
+battle lab wins=0 map=4003 | DUGTRIO L5 HP 22/22 NATURAL CURE effective [hp,atk,def,spe,spa,spd]=[22, 17, 7, 18, 7, 10] status=00
+vs TYROGUE L8 bar 48/48 public types=[1, 1] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+2: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+4: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 5 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1818 transitions=19867 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=7806,clear=699,ko=356 3:n=2592,value=9795,clear=2097,ko=495 4:n=2592,value=10907,clear=2311,ko=272
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10448
+battle lab wins=0 map=4003 | DUGTRIO L5 HP 22/22 NATURAL CURE effective [hp,atk,def,spe,spa,spd]=[22, 17, 7, 18, 7, 10] status=00
+vs TYROGUE L8 bar 3/48 public types=[1, 1] BST=210
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+2: MIND READER power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+4: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 3 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=196 transitions=9766 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=8967,clear=784,ko=272 3:n=2592,value=10266,clear=2172,ko=420 4:n=2592,value=10021,clear=2133,ko=459
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36496
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: DUGTRIO L7 NATURAL CURE [26, 22, 8, 24, 8, 13] ["ABSORB", "MIND READER", "PSYCHO BOOST", "BOUNCE"] strength=9216
+Checkpoint: crossing-v1 estimated scout minus keep value +0.059476; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 26/26 status 00 bag [93, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37415
+Forest: ONIX L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [93, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 385, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38186
+Forest: KINGLER L5; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [93, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 475, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38980
+Forest: KINGLER L8; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [93, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 475, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 38980
+wild capture: 4 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39749
+wild capture: 3 throws in budget, HP 19/26; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 7 HP loss repeats: failed throw or failed escape -> 12 HP; heal 20 then take a hit -> 19 HP; heal then two hits -> 12 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=40556 wins=1 status=lead fainted during capture

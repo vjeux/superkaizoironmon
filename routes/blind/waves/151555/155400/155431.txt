@@ -1,0 +1,45 @@
+#1 frame 9883
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | GOLDUCK L5 HP 22/22 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[22, 7, 8, 7, 20, 25] status=00
+vs YANMA L8 bar 48/48 public types=[6, 2] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+2: METAL SOUND power=0 acc=85 type=8 prio=0 PP 40 status ability-adjusted acc=85
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4392 transitions=18981 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2592,value=4705,clear=1109,ko=1482 2:n=2592,value=3019,clear=783,ko=1804 3:n=1056,value=3119,clear=327,ko=727
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10892
+battle lab wins=0 map=4003 | GOLDUCK L5 HP 11/22 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[22, 7, 8, 7, 20, 25] status=00
+vs YANMA L8 bar 22/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 22 -> 11, opposing bar 48 -> 22. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 9 physical ability-adjusted acc=80
+2: METAL SOUND power=0 acc=85 type=8 prio=0 PP 40 status ability-adjusted acc=85
+3: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=231 transitions=11133 predictor=pressure reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2592,value=7011,clear=1546,ko=1046 2:n=1056,value=596,clear=126,ko=930 3:n=2592,value=1020,clear=391,ko=2201
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 27611
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild BRELOOM L5: flee or spend medicine; HP 17/30 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 28319
+wild BRELOOM L5: flee or spend medicine; HP 8/30 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	4	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=28921 wins=1 status=n: lead fainted in field or wild encounter
