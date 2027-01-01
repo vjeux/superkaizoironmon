@@ -133,6 +133,14 @@ Three other runners each stopped at 48 wins in Vermilion Gym. [Scizor](114691/12
 
 Two controller failures remain holds, not defeats. [Metang](151555/153100/153167.txt) won the lab with forced Struggle. The old controller carried an unused move selection into a new fight. [Goldeen](151555/161200/161241.txt) had only one listed action, rejected by Taunt. The frozen controller's menu cap counted rejected confirmations, **not battle turns**. Later controllers discard stale selections after forced Struggle, the end of Encore or a new trainer, and stop when a sole status move is rejected at confirmation. The conservative Huge Power filter also still needs review for low-BST runners.
 
+## Wave 163,843: poison on Route 9
+
+[Games 163,843–176,130](163843/README.md) added 12,288 checked draws, 105,251 reviews and 15 Boulder Badges. Two reached Route 25 and one beat Surge. Of the 174 flagged results, 136 were holds and four had no eligible starter.
+
+[Altaria, 164,888](163843/164800/164888.txt), was poisoned and down to 7/116 HP on Route 9. It chose Mega Drain over the more powerful Water Pulse to recover HP while attacking Marowak. Mega Drain hit super effectively. A critical Horn Attack followed, and **poison** ended the game at 50 trainer victories. Neither the comparison nor the result shows whether Water Pulse would have been better. [Tape](163843/164800/164888.route) · [225 reviews](163843/164800/164888.tsv) · [third badge at 334,408](163843/164800/164888.badges.tsv). The extra stock replay matched at frame 359,138 with expanded little-endian u16 input SHA-256 `065e940d1dce57af6a5d9aa672eb47d797aa643e54dd03610d30753deb875e96`.
+
+[Feraligatr, 174,443](163843/174400/174443.txt), met a Tauros with Transform in Vermilion Gym. The copied Slam remained available even though Feraligatr's own Slam was empty. At 21/166 HP the only remaining attack was resisted Powder Snow into a five-column bar. All 12,288 samples predicted a clear, yet Tauros survived and used Slam. This was a forecast error, not a missed selection of an available stronger move.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.
