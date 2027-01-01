@@ -1,0 +1,87 @@
+#1 frame 9940
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | SNUBBULL L5 HP 19/19 BLAZE effective [hp,atk,def,spe,spa,spd]=[19, 13, 12, 9, 7, 11] status=00
+vs SUDOWOODO L8 bar 48/48 public types=[5, 5] BST=410
+Tempo prior (equal priority, 48 hypothetical spreads): faster=3 tied=4 slower=41. Not observed enemy speed.
+1: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80
+3: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=215 transitions=9567 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=5105,clear=350,ko=418 2:n=2304,value=5946,clear=1195,ko=1109 3:n=768,value=5122,clear=351,ko=417 4:n=2304,value=9610,clear=1818,ko=486
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11040
+level-up: KNOCK OFF power=20 acc=100 type=17 prio=0 contact
+1: WING ATTACK power=60 acc=100 type=2 prio=0 contact
+2: KINESIS power=0 acc=80 type=14 prio=0
+3: SWIFT power=60 acc=0 type=0 prio=0
+4: DRAGON RAGE power=1 acc=100 type=16 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 26359
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild HAUNTER L3: flee or spend medicine; HP 18/25 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26563
+wild HAUNTER L3: flee or spend medicine; HP 15/25 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26770
+wild HAUNTER L3: flee or spend medicine; HP 15/25 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27776
+wild JUMPLUFF L5: flee or spend medicine; HP 15/25 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 37344
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SNUBBULL L8 BLAZE [25, 18, 17, 12, 8, 14] ["WING ATTACK", "KNOCK OFF", "SWIFT", "DRAGON RAGE"] strength=13104
+Checkpoint: crossing-v1 estimated scout minus keep value +0.007183; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 25/25 status 00 bag [25, 13]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 38243
+Forest: MEGANIUM L6; commit on capture, without checking its stats | map 1000 level 8 HP 25/25 status 00 bag [25, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 525, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 38987
+Forest: MEGANIUM L8; commit on capture, without checking its stats | map 1000 level 8 HP 25/25 status 00 bag [25, 13]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 525, encounter 2. Compare potential to capture exposure without seeing stats.
+#10 frame 38987
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 39778
+wild capture: 3 throws in budget, HP 6/25; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 19 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 6 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	11	item1	Survive another observed hit before risking a throw.
+#12 frame 40453
+wild capture: 3 throws in budget, HP 18/25; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	12	flee	Break off a catch when another observed hit would knock out the lead.
+ended: frames=40663 wins=1 status=lead fainted in field or wild encounter

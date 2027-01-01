@@ -1,0 +1,67 @@
+#1 frame 9827
+Bedroom PC withdrawn; bag IDs [221]
+battle lab wins=0 map=4003 | CARVANHA L5 HP 20/20 BATTLE ARMOR effective [hp,atk,def,spe,spa,spd]=[20, 13, 10, 9, 9, 10] status=00
+vs OMANYTE L8 bar 48/48 public types=[5, 11] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+2: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+3: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1153 transitions=14317 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=5562,clear=1134,ko=1170 2:n=2304,value=7074,clear=1390,ko=914 3:n=768,value=3808,clear=277,ko=491 4:n=768,value=3775,clear=275,ko=493
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10327
+battle lab wins=0 map=4003 | CARVANHA L5 HP 20/20 BATTLE ARMOR effective [hp,atk,def,spe,spa,spd]=[20, 13, 10, 9, 9, 10] status=00
+vs OMANYTE L8 bar 10/48 public types=[5, 11] BST=355
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+2: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+3: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=112 transitions=9370 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=6495,clear=1289,ko=1015 2:n=2304,value=9980,clear=1881,ko=423 3:n=768,value=5350,clear=364,ko=404 4:n=768,value=5421,clear=368,ko=400
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11205
+level-up: BIND power=15 acc=75 type=0 prio=0 contact
+1: ACID ARMOR power=0 acc=0 type=3 prio=0
+2: GIGA DRAIN power=60 acc=100 type=12 prio=0
+3: TAIL WHIP power=0 acc=100 type=0 prio=0
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36652
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CARVANHA L7 BATTLE ARMOR [25, 16, 12, 11, 10, 13] ["BIND", "GIGA DRAIN", "TAIL WHIP", "SPIKE CANNON"] strength=4620
+Checkpoint: replacement required; no voluntary comparison.
+Restricted ability: a new runner is required before the next trainer. | map 1000 level 7 HP 25/25 status 00 bag [221, 30, 13]
+legal: scout
+Alternative: forced
+commit	4	scout	A restricted starter needs a legal replacement before another trainer.
+#5 frame 37541
+Forest: AGGRON L6; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [221, 30, 13]
+legal: catch pass
+Alternative: pass
+commit	5	catch	Forest candidate: level 6, public BST 530, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37541
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 49583
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MEDICHAM L8: flee or spend medicine; HP 19/30 status=00
+item1: id=30 heal=50
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=49784 wins=1 status=t47,45: lead fainted in field or wild encounter

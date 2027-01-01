@@ -1,0 +1,419 @@
+#1 frame 9752
+Bedroom PC withdrawn; bag IDs [41]
+battle lab wins=0 map=4003 | SCYTHER L5 HP 18/18 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[18, 19, 8, 12, 25, 10] status=00
+vs CHARMANDER L8 bar 48/48 public types=[10, 10] BST=309
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=4 slower=26. Not observed enemy speed.
+1: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: STUN SPORE power=0 acc=75 type=12 prio=0 PP 30 status ability-adjusted acc=75
+3: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=689 transitions=11354 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=5415,clear=1244,ko=1348 3:n=2592,value=6927,clear=1531,ko=1061 4:n=1056,value=4184,clear=409,ko=647
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10352
+battle lab wins=0 map=4003 | SCYTHER L5 HP 14/18 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[18, 19, 8, 12, 25, 10] status=00
+vs CHARMANDER L8 bar 16/48 public types=[10, 10] BST=309
+Exposure: since previous prompt HP 18 -> 14, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=4 slower=26. Not observed enemy speed.
+1: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: STUN SPORE power=0 acc=75 type=12 prio=0 PP 30 status ability-adjusted acc=75
+3: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=139 transitions=8859 predictor=pressure reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=11847,clear=1013,ko=43 3:n=2592,value=12361,clear=2576,ko=16 4:n=2592,value=11899,clear=2490,ko=102
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10968
+level-up: SUPER FANG power=1 acc=90 type=0 prio=0 contact
+1: MOONLIGHT power=0 acc=0 type=0 prio=0
+2: STUN SPORE power=0 acc=75 type=12 prio=0
+3: BONEMERANG power=50 acc=90 type=4 prio=0
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 35558
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SCYTHER L6 CLEAR BODY [19, 22, 9, 14, 29, 11] ["MOONLIGHT", "STUN SPORE", "BONEMERANG", "HI JUMP KICK"] strength=12726
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 19/19 status 00 bag [41, 38, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 36357
+Forest: HUNTAIL L6; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [41, 38, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 485, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37070
+Forest: HUNTAIL L8; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [41, 38, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 485, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 37070
+wild capture: 4 throws in budget, HP 19/19; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 37841
+wild capture: 3 throws in budget, HP 12/19; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 7 HP loss repeats: failed throw or failed escape -> 5 HP; heal 20 then take a hit -> 12 HP; heal then two hits -> 5 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 50569
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | HUNTAIL L8 HP 25/25 THICK FAT effective [hp,atk,def,spe,spa,spd]=[25, 9, 19, 30, 13, 28] status=00
+vs DODRIO L9 bar 48/48 public types=[0, 2] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=18006 transitions=64548 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=7846,clear=854,ko=624 2:n=1536,value=7964,clear=871,ko=616 3:n=4608,value=8395,clear=2763,ko=1771 4:n=4608,value=8026,clear=2636,ko=1838
+Alternative: move4
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 50834
+battle trainer wins=1 map=1000 | HUNTAIL L8 HP 25/25 THICK FAT effective [hp,atk,def,spe,spa,spd]=[25, 9, 19, 30, 13, 28] status=00
+vs DODRIO L9 bar 31/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 29 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=705 transitions=28355 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12803,clear=1327,ko=209 2:n=1536,value=12399,clear=1291,ko=245 3:n=4608,value=13514,clear=4159,ko=449 4:n=4608,value=13140,clear=4067,ko=541
+Alternative: move4
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 51415
+battle trainer wins=1 map=1000 | HUNTAIL L8 HP 24/25 THICK FAT effective [hp,atk,def,spe,spa,spd]=[25, 9, 19, 30, 13, 28] status=00
+vs DODRIO L9 bar 10/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 25 -> 24, opposing bar 31 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 28 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 1 HP per turn, up to 4 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=89 transitions=20163 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=14104,clear=1456,ko=80 2:n=1536,value=14023,clear=1450,ko=86 3:n=4608,value=14321,clear=4413,ko=195 4:n=4608,value=14179,clear=4391,ko=217
+Alternative: move4
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 52886
+battle trainer wins=1 map=1000 | HUNTAIL L10 HP 22/29 THICK FAT effective [hp,atk,def,spe,spa,spd]=[29, 11, 23, 36, 16, 34] status=00
+vs MEDITITE L9 bar 48/48 public types=[1, 14] BST=280
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 27 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=2191 transitions=39560 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=13818,clear=1476,ko=60 2:n=1536,value=13787,clear=1475,ko=61 3:n=4608,value=14027,clear=4464,ko=144 4:n=4608,value=13861,clear=4434,ko=174
+Alternative: move4
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53369
+battle trainer wins=1 map=1000 | HUNTAIL L10 HP 15/29 THICK FAT effective [hp,atk,def,spe,spa,spd]=[29, 11, 23, 36, 16, 34] status=00
+vs MEDITITE L9 bar 44/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 22 -> 15, opposing bar 48 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 26 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1905 transitions=35480 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=10810,clear=1224,ko=312 2:n=1536,value=10674,clear=1213,ko=323 3:n=4608,value=12062,clear=4051,ko=557 4:n=4608,value=11471,clear=3879,ko=729
+Alternative: move4
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 53793
+battle trainer wins=1 map=1000 | HUNTAIL L10 HP 15/29 THICK FAT effective [hp,atk,def,spe,spa,spd]=[29, 11, 23, 36, 16, 34] status=00
+vs MEDITITE L9 bar 18/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 15 -> 15, opposing bar 44 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=73 transitions=15121 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=13769,clear=1501,ko=35 2:n=1536,value=13562,clear=1488,ko=48 3:n=4608,value=14335,clear=4608,ko=0 4:n=4608,value=14292,clear=4608,ko=0
+Alternative: move4
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54689
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 17/31 status 00 bag [41, 38, 13, 220, 179]
+legal: press center
+Alternative: press
+commit	15	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#16 frame 62678
+battle trainer wins=2 map=1000 | HUNTAIL L11 HP 31/31 THICK FAT effective [hp,atk,def,spe,spa,spd]=[31, 11, 25, 39, 17, 37] status=00
+vs HARIYAMA L11 bar 48/48 public types=[1, 1] BST=474
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=3543 transitions=39619 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13273,clear=1389,ko=147 2:n=1536,value=13261,clear=1388,ko=148 3:n=4608,value=14220,clear=4395,ko=213 4:n=4608,value=14087,clear=4377,ko=231
+Alternative: move4
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 63013
+battle trainer wins=2 map=1000 | HUNTAIL L11 HP 24/31 THICK FAT effective [hp,atk,def,spe,spa,spd]=[31, 11, 25, 39, 17, 37] status=00
+vs HARIYAMA L11 bar 20/48 public types=[1, 1] BST=474
+Exposure: since previous prompt HP 31 -> 24, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 29 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=76 transitions=15492 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13765,clear=1450,ko=86 2:n=1536,value=13744,clear=1449,ko=87 3:n=4608,value=14952,clear=4608,ko=0 4:n=4608,value=14909,clear=4608,ko=0
+Alternative: move4
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 63843
+battle trainer wins=2 map=1000 | HUNTAIL L12 HP 26/33 THICK FAT effective [hp,atk,def,spe,spa,spd]=[33, 12, 26, 42, 18, 40] status=00
+vs SURSKIT L11 bar 48/48 public types=[6, 11] BST=269
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 28 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=3173 transitions=44133 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13791,clear=1473,ko=63 2:n=1536,value=13810,clear=1476,ko=60 3:n=4608,value=14017,clear=4467,ko=141 4:n=4608,value=13899,clear=4448,ko=160
+Alternative: move4
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 64242
+battle trainer wins=2 map=1000 | HUNTAIL L12 HP 21/33 THICK FAT effective [hp,atk,def,spe,spa,spd]=[33, 12, 26, 42, 18, 40] status=00
+vs SURSKIT L11 bar 15/48 public types=[6, 11] BST=269
+Exposure: since previous prompt HP 26 -> 21, opposing bar 48 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 27 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=68 transitions=17415 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14314,clear=1530,ko=6 2:n=1536,value=14293,clear=1530,ko=6 3:n=4608,value=14621,clear=4608,ko=0 4:n=4608,value=14437,clear=4607,ko=1
+Alternative: move4
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 64941
+battle trainer wins=2 map=1000 | HUNTAIL L13 HP 23/35 THICK FAT effective [hp,atk,def,spe,spa,spd]=[35, 12, 28, 45, 19, 43] status=00
+vs BELLSPROUT L11 bar 48/48 public types=[12, 3] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 26 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=471 transitions=24898 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13690,clear=1472,ko=64 2:n=1536,value=13631,clear=1468,ko=68 3:n=4608,value=14254,clear=4538,ko=70 4:n=4608,value=13907,clear=4457,ko=151
+Alternative: move4
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 65283
+battle trainer wins=2 map=1000 | HUNTAIL L13 HP 18/35 THICK FAT effective [hp,atk,def,spe,spa,spd]=[35, 12, 28, 45, 19, 43] status=00
+vs BELLSPROUT L11 bar 8/48 public types=[12, 3] BST=300
+Exposure: since previous prompt HP 23 -> 18, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=26 transitions=13639 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13904,clear=1503,ko=33 2:n=1536,value=14014,clear=1515,ko=21 3:n=4608,value=14328,clear=4608,ko=0 4:n=4608,value=14300,clear=4608,ko=0
+Alternative: move4
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 65934
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 13 HP 18/35 status 00 bag [41, 38, 13, 220, 179]
+legal: press center
+Alternative: press
+commit	22	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#23 frame 75457
+battle trainer wins=3 map=1000 | HUNTAIL L13 HP 35/35 THICK FAT effective [hp,atk,def,spe,spa,spd]=[35, 12, 28, 45, 19, 43] status=00
+vs DODRIO L11 bar 48/48 public types=[0, 2] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=15213 transitions=56340 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10138,clear=1117,ko=389 2:n=1536,value=10039,clear=1118,ko=406 3:n=4608,value=11056,clear=3618,ko=933 4:n=4608,value=10707,clear=3540,ko=1021
+Alternative: move4
+commit	23	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 76054
+battle trainer wins=3 map=1000 | HUNTAIL L13 HP 33/35 THICK FAT effective [hp,atk,def,spe,spa,spd]=[35, 12, 28, 45, 19, 43] status=00
+vs DODRIO L11 bar 17/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 35 -> 33, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 29 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+item5: bag id=20 heal=999
+Exposure: observed weather damage, estimate 2 HP per turn, up to 4 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item5
+Tree: nodes=463 transitions=24855 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(0) 1:n=864,value=14031,clear=836,ko=28 2:n=2256,value=14082,clear=2202,ko=54 3:n=4320,value=14560,clear=4280,ko=40 4:n=4320,value=14370,clear=4269,ko=51 5:n=864,value=12896,clear=801,ko=63
+Alternative: move4
+commit	24	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 77137
+battle trainer wins=3 map=1000 | HUNTAIL L14 HP 33/37 THICK FAT effective [hp,atk,def,spe,spa,spd]=[37, 13, 30, 49, 20, 46] status=00
+vs SALAMENCE L12 bar 45/48 public types=[16, 2] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 28 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+item5: bag id=20 heal=999
+Exposure: observed weather damage, estimate 2 HP per turn, up to 3 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2 item5
+Tree: nodes=24559 transitions=64941 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(0) 1:n=2256,value=7163,clear=1151,ko=885 2:n=864,value=6741,clear=417,ko=358 3:n=4320,value=7631,clear=2342,ko=1582 4:n=4320,value=7395,clear=2276,ko=1624 5:n=864,value=4812,clear=325,ko=479
+Alternative: move4
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 77699
+battle trainer wins=3 map=1000 | HUNTAIL L14 HP 21/37 THICK FAT effective [hp,atk,def,spe,spa,spd]=[37, 13, 30, 49, 20, 46] status=00
+vs SALAMENCE L12 bar 36/48 public types=[16, 2] BST=600
+Exposure: since previous prompt HP 33 -> 21, opposing bar 45 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 27 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+item5: bag id=20 heal=999
+Exposure: observed weather damage, estimate 2 HP per turn, up to 2 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2 item5
+Tree: nodes=10179 transitions=59466 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(0) 1:n=2256,value=6299,clear=1120,ko=1076 2:n=864,value=5516,clear=386,ko=463 3:n=4320,value=7398,clear=2474,ko=1753 4:n=4320,value=7078,clear=2393,ko=1838 5:n=864,value=4914,clear=344,ko=500
+Alternative: move4
+commit	26	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 78259
+battle trainer wins=3 map=1000 | HUNTAIL L14 HP 9/37 THICK FAT effective [hp,atk,def,spe,spa,spd]=[37, 13, 30, 49, 20, 46] status=00
+vs SALAMENCE L12 bar 27/48 public types=[16, 2] BST=600
+Exposure: since previous prompt HP 21 -> 9, opposing bar 36 -> 27. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 26 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+item5: bag id=20 heal=999
+Exposure: observed weather damage, estimate 2 HP per turn, up to 1 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2 item5
+Tree: nodes=4481 transitions=35648 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=Some(5) cure=None weather=Some(0) 1:n=2256,value=2496,clear=522,ko=1731 2:n=864,value=2092,clear=176,ko=687 3:n=4320,value=3550,clear=1306,ko=3013 4:n=864,value=2278,clear=187,ko=677 5:n=4320,value=8077,clear=2698,ko=1622
+Alternative: move3
+commit	27	item5	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 79049
+battle trainer wins=3 map=1000 | HUNTAIL L14 HP 27/37 THICK FAT effective [hp,atk,def,spe,spa,spd]=[37, 13, 30, 49, 20, 46] status=00
+vs SALAMENCE L12 bar 27/48 public types=[16, 2] BST=600
+Exposure: since previous prompt HP 9 -> 27, opposing bar 27 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 26 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=5140 transitions=44046 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=6727,clear=805,ko=731 2:n=1536,value=6868,clear=825,ko=711 3:n=4608,value=8121,clear=2837,ko=1771 4:n=4608,value=7553,clear=2680,ko=1928
+Alternative: move4
+commit	28	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 79302
+battle trainer wins=3 map=1000 | HUNTAIL L14 HP 15/37 THICK FAT effective [hp,atk,def,spe,spa,spd]=[37, 13, 30, 49, 20, 46] status=00
+vs SALAMENCE L12 bar 21/48 public types=[16, 2] BST=600
+Exposure: since previous prompt HP 27 -> 15, opposing bar 27 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1304 transitions=29378 predictor=pressure reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=2552,clear=1133,ko=3475 2:n=1536,value=2237,clear=346,ko=1190 3:n=4608,value=2495,clear=1121,ko=3487 4:n=1536,value=2339,clear=357,ko=1179
+Alternative: move3
+commit	29	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 79611
+battle trainer wins=3 map=1000 | HUNTAIL L14 HP 5/37 THICK FAT effective [hp,atk,def,spe,spa,spd]=[37, 13, 30, 49, 20, 46] status=00
+vs SALAMENCE L12 bar 19/48 public types=[16, 2] BST=600
+Exposure: since previous prompt HP 15 -> 5, opposing bar 21 -> 19. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 14 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1862 transitions=34642 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(0) 1:n=864,value=2009,clear=183,ko=681 2:n=864,value=2395,clear=205,ko=659 3:n=4320,value=3142,clear=1255,ko=3065 4:n=2256,value=2521,clear=555,ko=1701 5:n=4320,value=4867,clear=1792,ko=2528
+Alternative: move3
+commit	30	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 80213
+battle trainer wins=3 map=1000 | HUNTAIL L14 HP 16/37 THICK FAT effective [hp,atk,def,spe,spa,spd]=[37, 13, 30, 49, 20, 46] status=00
+vs SALAMENCE L12 bar 19/48 public types=[16, 2] BST=600
+Exposure: since previous prompt HP 5 -> 16, opposing bar 19 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 14 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1406 transitions=33124 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=2544,clear=380,ko=1156 2:n=1536,value=3929,clear=525,ko=1011 3:n=4608,value=4355,clear=1711,ko=2897 4:n=4608,value=4317,clear=1700,ko=2908
+Alternative: move4
+commit	31	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 80462
+battle trainer wins=3 map=1000 | HUNTAIL L14 HP 6/37 THICK FAT effective [hp,atk,def,spe,spa,spd]=[37, 13, 30, 49, 20, 46] status=00
+vs SALAMENCE L12 bar 13/48 public types=[16, 2] BST=600
+Exposure: since previous prompt HP 16 -> 6, opposing bar 19 -> 13. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 14 unknown type and power ability-adjusted acc=100
+2: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 24 special ability-adjusted acc=100
+4: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=177 transitions=18050 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=119,clear=121,ko=1415 2:n=1536,value=1583,clear=277,ko=1259 3:n=4608,value=1602,clear=840,ko=3768 4:n=4608,value=1615,clear=844,ko=3764
+Alternative: move3
+commit	32	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=80684 wins=3 status=t43,6: lead fainted

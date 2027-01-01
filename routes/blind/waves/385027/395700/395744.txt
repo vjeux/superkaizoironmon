@@ -1,0 +1,58 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [198]
+battle lab wins=0 map=4003 | ELECTRIKE L5 HP 19/19 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[19, 7, 13, 7, 16, 9] status=00
+vs GRIMER L8 bar 48/48 public types=[3, 3] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+2: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4287 transitions=17014 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=-185,clear=46,ko=720 2:n=2304,value=-142,clear=146,ko=2153 3:n=2304,value=71,clear=182,ko=2116 4:n=768,value=-432,clear=31,ko=733
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10352
+battle lab wins=0 map=4003 | ELECTRIKE L5 HP 11/19 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[19, 7, 13, 7, 8, 9] status=00
+vs GRIMER L8 bar 8/48 public types=[3, 3] BST=325
+Exposure: since previous prompt HP 19 -> 11, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+2: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+4: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=139 transitions=9983 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=2786,clear=650,ko=1654 2:n=768,value=1286,clear=131,ko=637 3:n=2304,value=9084,clear=1728,ko=576 4:n=768,value=1182,clear=125,ko=643
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 27359
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild URSARING L5: flee or spend medicine; HP 12/23 status=01
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 28236
+wild JYNX L5: flee or spend medicine; HP 12/23 status=01
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28452
+wild JYNX L5: flee or spend medicine; HP 2/23 status=01
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	5	item1	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 38695
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ELECTRIKE L7 INNER FOCUS [23, 7, 18, 8, 20, 10] ["ICICLE SPEAR", "EMBER", "OVERHEAT", "CROSS CHOP"] strength=6560
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 23/23 status 00 bag [198]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+ended: frames=40575 wins=1 status=lead fainted in field or wild encounter

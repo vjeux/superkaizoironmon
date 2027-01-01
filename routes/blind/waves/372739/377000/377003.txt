@@ -1,0 +1,195 @@
+#1 frame 10013
+Bedroom PC withdrawn; bag IDs [192]
+battle lab wins=0 map=4003 | TORKOAL L5 HP 24/24 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[24, 10, 13, 15, 14, 12] status=00
+vs PINSIR L8 bar 48/48 public types=[6, 6] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+2: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1839 transitions=14694 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=6360,clear=1266,ko=1038 2:n=2304,value=5599,clear=1137,ko=1167 3:n=768,value=4423,clear=312,ko=456 4:n=768,value=4466,clear=315,ko=453
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10792
+level-up: FACADE power=70 acc=100 type=0 prio=0 contact
+1: BLAST BURN power=150 acc=90 type=10 prio=0
+2: COUNTER power=1 acc=100 type=1 prio=-5 contact
+3: SECRET POWER power=70 acc=100 type=0 prio=0
+4: ACID ARMOR power=0 acc=0 type=3 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 39824
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: TORKOAL L9 ILLUMINATE [35, 14, 21, 23, 22, 19] ["BLAST BURN", "FACADE", "SECRET POWER", "ACID ARMOR"] strength=40641
+Checkpoint: crossing-v1 estimated scout minus keep value -0.227912; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 35/35 status 00 bag [192, 18, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 43599
+battle trainer wins=1 map=1000 | TORKOAL L9 HP 35/35 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[35, 14, 21, 23, 22, 19] status=00
+vs HAUNTER L9 bar 48/48 public types=[7, 3] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+2: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2628 transitions=37993 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=13143,clear=5808,ko=332 4:n=6144,value=13404,clear=5898,ko=243
+Alternative: move1
+commit	4	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 44275
+battle trainer wins=1 map=1000 | TORKOAL L9 HP 33/35 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[35, 14, 42, 23, 22, 19] status=00
+vs HAUNTER L9 bar 46/48 public types=[7, 3] BST=405
+Exposure: since previous prompt HP 35 -> 33, opposing bar 48 -> 46. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+2: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 39 status ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 4 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1647 transitions=35615 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=6144,value=13305,clear=6001,ko=142 4:n=6144,value=13267,clear=5968,ko=175
+Alternative: move4
+commit	5	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 46110
+battle trainer wins=1 map=1000 | TORKOAL L10 HP 29/38 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[38, 15, 46, 25, 24, 20] status=00
+vs NIDOKING L9 bar 48/48 public types=[3, 4] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=1 slower=10. Not observed enemy speed.
+1: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+2: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 39 status ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 2 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=3118 transitions=35770 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=12115,clear=1405,ko=130 2:n=4608,value=12267,clear=4299,ko=309 3:n=4608,value=12267,clear=4299,ko=309 4:n=1536,value=11709,clear=1383,ko=153
+Alternative: move3
+commit	6	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 46839
+battle trainer wins=1 map=1000 | TORKOAL L10 HP 17/38 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[38, 15, 46, 25, 24, 20] status=00
+vs NIDOKING L9 bar 39/48 public types=[3, 4] BST=495
+Exposure: since previous prompt HP 29 -> 17, opposing bar 48 -> 39. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=1 slower=10. Not observed enemy speed.
+1: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+2: FACADE power=70 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 39 status ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 1 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=447 transitions=23951 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=9705,clear=3551,ko=1057 2:n=1536,value=8357,clear=1062,ko=474 3:n=4608,value=8631,clear=3278,ko=1330 4:n=1536,value=7255,clear=940,ko=596
+Alternative: move3
+commit	7	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 47986
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 12 HP 22/43 status 00 bag [192, 18, 13, 41, 188]
+legal: press center
+Alternative: press
+commit	8	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#9 frame 55944
+battle trainer wins=2 map=1000 | TORKOAL L12 HP 43/43 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[43, 18, 27, 29, 28, 23] status=00
+vs CHIMECHO L11 bar 48/48 public types=[14, 14] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+2: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=3031 transitions=35135 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13496,clear=1483,ko=53 2:n=4608,value=13485,clear=4475,ko=133 3:n=4608,value=13485,clear=4475,ko=133 4:n=1536,value=13582,clear=1471,ko=65
+Alternative: move3
+commit	9	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 56345
+battle trainer wins=2 map=1000 | TORKOAL L12 HP 36/43 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[43, 18, 27, 29, 28, 23] status=80
+vs CHIMECHO L11 bar 36/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 43 -> 36, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+2: FACADE power=70 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1619 transitions=28667 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4320,value=12506,clear=4085,ko=235 2:n=864,value=11572,clear=786,ko=78 3:n=4320,value=11872,clear=4012,ko=308 4:n=2256,value=11779,clear=2057,ko=199 5:n=864,value=11416,clear=791,ko=73
+Alternative: move3
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 57465
+battle trainer wins=2 map=1000 | TORKOAL L13 HP 25/46 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[46, 19, 28, 31, 29, 25] status=80
+vs MILTANK L11 bar 48/48 public types=[0, 0] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+2: FACADE power=70 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=3167 transitions=37126 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=2256,value=9241,clear=1707,ko=549 2:n=4320,value=10176,clear=3563,ko=757 3:n=864,value=8734,clear=631,ko=233 4:n=864,value=8322,clear=603,ko=261 5:n=4320,value=10944,clear=3808,ko=512
+Alternative: move2
+commit	11	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 58147
+battle trainer wins=2 map=1000 | TORKOAL L13 HP 33/46 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[46, 19, 28, 31, 29, 25] status=80
+vs MILTANK L11 bar 48/48 public types=[0, 0] BST=490
+Exposure: since previous prompt HP 25 -> 33, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+2: FACADE power=70 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1763 transitions=30326 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10813,clear=3902,ko=706 2:n=4608,value=11337,clear=4095,ko=513 3:n=1536,value=9974,clear=1235,ko=301 4:n=1536,value=9467,clear=1172,ko=364
+Alternative: move1
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 58646
+battle trainer wins=2 map=1000 | TORKOAL L13 HP 4/46 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[46, 19, 28, 31, 29, 25] status=80
+vs MILTANK L11 bar 34/48 public types=[0, 0] BST=490
+Exposure: since previous prompt HP 33 -> 4, opposing bar 48 -> 34. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+2: FACADE power=70 acc=100 type=0 prio=0 contact PP 18 physical ability-adjusted acc=100
+3: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1 transitions=12288 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-1000,clear=0,ko=4608 2:n=4608,value=-1000,clear=0,ko=4608 3:n=1536,value=-1000,clear=0,ko=1536 4:n=1536,value=-1000,clear=0,ko=1536
+Alternative: move2
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 59223
+level-up: AIR CUTTER power=55 acc=95 type=2 prio=0
+1: BLAST BURN power=150 acc=90 type=10 prio=0
+2: FACADE power=70 acc=100 type=0 prio=0 contact
+3: SECRET POWER power=70 acc=100 type=0 prio=0
+4: ACID ARMOR power=0 acc=0 type=3 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	14	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+ended: frames=60058 wins=2 status=done: lead fainted

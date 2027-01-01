@@ -1,0 +1,57 @@
+#1 frame 9801
+Bedroom PC withdrawn; bag IDs [44]
+battle lab wins=0 map=4003 | LOUDRED L5 HP 22/22 NATURAL CURE effective [hp,atk,def,spe,spa,spd]=[22, 9, 16, 6, 13, 10] status=00
+vs MARSHTOMP L8 bar 48/48 public types=[11, 4] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+2: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SMOKESCREEN power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=800 transitions=13547 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=4556,clear=439,ko=617 3:n=2592,value=7952,clear=1730,ko=862 4:n=2592,value=5713,clear=1303,ko=1289
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10228
+battle lab wins=0 map=4003 | LOUDRED L5 HP 12/22 NATURAL CURE effective [hp,atk,def,spe,spa,spd]=[22, 9, 16, 6, 13, 10] status=00
+vs MARSHTOMP L8 bar 10/48 public types=[11, 4] BST=405
+Exposure: since previous prompt HP 22 -> 12, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+2: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100
+3: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SMOKESCREEN power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=123 transitions=10702 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=768,value=10296,clear=648,ko=120 3:n=2304,value=11440,clear=2131,ko=173 4:n=768,value=10603,clear=667,ko=101 5:n=2304,value=11055,clear=2073,ko=231
+Alternative: item0
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 14898
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild HERACROSS L5: flee or spend medicine; HP 24/29 status=00
+item0: id=44 heal=20
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 15939
+wild HERACROSS L5: flee or spend medicine; HP 24/29 status=00
+item0: id=44 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 16217
+wild HERACROSS L5: flee or spend medicine; HP 13/29 status=00
+item0: id=44 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 16418
+wild HERACROSS L5: flee or spend medicine; HP 9/29 status=00
+item0: id=44 heal=20
+legal: flee item0
+Alternative: flee
+commit	6	item0	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=18672 wins=1 status=n: lead fainted in field or wild encounter

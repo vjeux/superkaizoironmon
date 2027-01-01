@@ -1,0 +1,251 @@
+#1 frame 9872
+Bedroom PC withdrawn; bag IDs [203]
+battle lab wins=0 map=4003 | SWALOT L5 HP 24/24 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[24, 17, 14, 11, 13, 8] status=00
+vs ZIGZAGOON L8 bar 48/48 public types=[0, 0] BST=240
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=6 slower=23. Not observed enemy speed.
+1: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 15 physical ability-adjusted acc=85
+2: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=100
+3: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2311 transitions=15626 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2304,value=8153,clear=1576,ko=728 2:n=2304,value=7363,clear=1441,ko=863 3:n=768,value=5758,clear=389,ko=379 4:n=768,value=7003,clear=460,ko=308
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10611
+battle lab wins=0 map=4003 | SWALOT L5 HP 7/24 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[24, 17, 14, 11, 13, 8] status=00
+vs ZIGZAGOON L8 bar 17/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 24 -> 7, opposing bar 48 -> 17. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=6 slower=23. Not observed enemy speed.
+1: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 14 physical ability-adjusted acc=85
+2: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=100
+3: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=46 transitions=6870 predictor=pressure reply-window-loss=Some(16) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2304,value=10633,clear=1993,ko=311 2:n=768,value=2037,clear=174,ko=594 3:n=768,value=2719,clear=213,ko=555 4:n=2304,value=7120,clear=1392,ko=912
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11137
+level-up: GRUDGE power=0 acc=100 type=7 prio=0
+1: ROLLING KICK power=60 acc=85 type=1 prio=0 contact
+2: COUNTER power=1 acc=100 type=1 prio=-5 contact
+3: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact
+4: BLIZZARD power=120 acc=70 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26289
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SEEDOT L5: flee or spend medicine; HP 15/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27129
+wild SEEDOT L3: flee or spend medicine; HP 15/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 36782
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SWALOT L6 FLAME BODY [26, 19, 15, 13, 15, 9] ["ROLLING KICK", "COUNTER", "FLAME WHEEL", "BLIZZARD"] strength=8073
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 26/26 status 00 bag [203, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 37712
+Forest: CHANSEY L8; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [203, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 450, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 37914
+wild CHANSEY L8: flee or spend medicine; HP 23/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 38286
+wild CHANSEY L8: flee or spend medicine; HP 14/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 39064
+Forest: SLOWKING L5; commit on capture, without checking its stats | map 1000 level 6 HP 14/26 status 00 bag [203, 13]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 5, public BST 490, encounter 2. Compare potential to capture exposure without seeing stats.
+#11 frame 39064
+wild SLOWKING L5: flee or spend medicine; HP 14/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 39837
+Forest: DUSCLOPS L5; commit on capture, without checking its stats | map 1000 level 6 HP 14/26 status 00 bag [203, 13]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 5, public BST 455, encounter 3. Compare potential to capture exposure without seeing stats.
+#13 frame 39837
+wild DUSCLOPS L5: flee or spend medicine; HP 14/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	13	flee	Avoid exposure and preserve medicine on a wild encounter.
+#14 frame 40644
+Forest: DUSCLOPS L8; commit on capture, without checking its stats | map 1000 level 6 HP 14/26 status 00 bag [203, 13]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 8, public BST 455, encounter 4. Compare potential to capture exposure without seeing stats.
+#15 frame 40644
+wild DUSCLOPS L8: flee or spend medicine; HP 14/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	15	flee	Avoid exposure and preserve medicine on a wild encounter.
+#16 frame 41754
+Forest: SLOWKING L8; commit on capture, without checking its stats | map 1000 level 6 HP 14/26 status 00 bag [203, 13]
+legal: catch pass keep
+Alternative: pass
+commit	16	catch	Forest candidate: level 8, public BST 490, encounter 5. Compare potential to capture exposure without seeing stats.
+#17 frame 41754
+wild capture: 4 throws in budget, HP 14/26; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+legal: ball flee item1
+Alternative: flee
+commit	17	ball	Spend one reserved capture attempt without attacking the wild target.
+#18 frame 42641
+wild capture: 3 throws in budget, HP 14/26; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+legal: ball flee item1
+Alternative: flee
+commit	18	ball	Spend one reserved capture attempt without attacking the wild target.
+#19 frame 55419
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | SLOWKING L8 HP 34/34 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[34, 24, 13, 22, 18, 13] status=00
+vs SNEASEL L9 bar 48/48 public types=[17, 15] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: STOCKPILE power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+4: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3
+Tree: nodes=189 transitions=20627 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=11843,clear=5073,ko=1071 3:n=6144,value=13234,clear=5547,ko=597
+Alternative: move2
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 56568
+battle trainer wins=1 map=1000 | SLOWKING L9 HP 38/38 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[38, 27, 14, 24, 19, 14] status=00
+vs MUK L9 bar 48/48 public types=[3, 3] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: STOCKPILE power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+4: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3
+Tree: nodes=23510 transitions=71222 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=4338,clear=1748,ko=3239 3:n=6144,value=4726,clear=1945,ko=3148
+Alternative: move2
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 56893
+battle trainer wins=1 map=1000 | SLOWKING L9 HP 24/38 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[38, 27, 14, 24, 19, 14] status=00
+vs MUK L9 bar 30/48 public types=[3, 3] BST=500
+Exposure: since previous prompt HP 38 -> 24, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: STOCKPILE power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 8 physical ability-adjusted acc=100
+4: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+item1: bag id=13 heal=20
+item4: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 item1 item4
+Tree: nodes=653 transitions=32070 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=2064,value=7723,clear=1246,ko=818 3:n=5136,value=10502,clear=4048,ko=1088 5:n=5136,value=8911,clear=3423,ko=1713
+Alternative: item1
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 57221
+battle trainer wins=1 map=1000 | SLOWKING L9 HP 9/38 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[38, 27, 14, 24, 19, 14] status=00
+vs MUK L9 bar 12/48 public types=[3, 3] BST=500
+Exposure: since previous prompt HP 24 -> 9, opposing bar 30 -> 12. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: STOCKPILE power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 7 physical ability-adjusted acc=100
+4: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+item1: bag id=13 heal=20
+item4: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 item1 item4
+Tree: nodes=51 transitions=17457 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=None asleep=false reflect=false heal=Some(4) cure=None weather=None 2:n=5136,value=-846,clear=55,ko=5081 3:n=2064,value=-848,clear=22,ko=2042 5:n=5136,value=10814,clear=4191,ko=945
+Alternative: move2
+commit	22	item4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 57936
+battle trainer wins=1 map=1000 | SLOWKING L9 HP 22/38 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[38, 27, 14, 24, 19, 14] status=00
+vs MUK L9 bar 12/48 public types=[3, 3] BST=500
+Exposure: since previous prompt HP 9 -> 22, opposing bar 12 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: STOCKPILE power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 7 physical ability-adjusted acc=100
+4: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 item1
+Tree: nodes=31 transitions=17646 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=6559,clear=3156,ko=2988 3:n=6144,value=11925,clear=5384,ko=760
+Alternative: move2
+commit	23	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 59238
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 13/44 status 00 bag [203, 13, 219, 200]
+legal: press center
+Alternative: press
+commit	24	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#25 frame 67234
+battle trainer wins=2 map=1000 | SLOWKING L11 HP 44/44 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[44, 32, 16, 29, 24, 17] status=00
+vs POLIWHIRL L11 bar 48/48 public types=[11, 11] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=1 slower=3. Not observed enemy speed.
+1: STOCKPILE power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+4: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move2 move3
+Tree: nodes=3422 transitions=42911 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=10110,clear=4441,ko=1703 3:n=6144,value=11315,clear=4894,ko=1250
+Alternative: move2
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 67574
+battle trainer wins=2 map=1000 | SLOWKING L11 HP 28/44 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[44, 32, 16, 29, 24, 17] status=00
+vs POLIWHIRL L11 bar 24/48 public types=[11, 11] BST=385
+Exposure: since previous prompt HP 44 -> 28, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=1 slower=3. Not observed enemy speed.
+1: STOCKPILE power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+4: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move3 item1
+Tree: nodes=51 transitions=18946 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=3663,clear=1953,ko=4191 3:n=6144,value=11501,clear=5211,ko=933
+Alternative: move2
+commit	26	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 68099
+battle trainer wins=2 map=1000 | SLOWKING L11 HP 11/44 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[44, 32, 16, 29, 24, 17] status=00
+vs POLIWHIRL L11 bar 2/48 public types=[11, 11] BST=385
+Exposure: since previous prompt HP 28 -> 11, opposing bar 24 -> 2. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=1 slower=3. Not observed enemy speed.
+1: STOCKPILE power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 8 physical ability-adjusted acc=100
+4: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move2 move3 item1
+Tree: nodes=35 transitions=17740 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=5136,value=4009,clear=1789,ko=3347 3:n=2064,value=-262,clear=106,ko=1958 5:n=5136,value=4572,clear=2025,ko=3111
+Alternative: move2
+commit	27	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=68716 wins=2 status=done: lead fainted

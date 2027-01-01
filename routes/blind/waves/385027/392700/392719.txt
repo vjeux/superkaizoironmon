@@ -1,0 +1,51 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [13]
+battle lab wins=0 map=4003 | TANGELA L5 HP 30/30 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[30, 20, 6, 6, 7, 15] status=00
+vs SHUPPET L8 bar 48/48 public types=[7, 7] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+4: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1008 transitions=14770 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=6633,clear=3485,ko=2601
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10129
+battle lab wins=0 map=4003 | TANGELA L5 HP 20/30 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[30, 20, 6, 6, 7, 15] status=00
+vs SHUPPET L8 bar 22/48 public types=[7, 7] BST=295
+Exposure: since previous prompt HP 30 -> 20, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+3: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+4: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=53 transitions=9540 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=3072,value=12302,clear=3039,ko=33 5:n=3072,value=12132,clear=3011,ko=61
+Alternative: item0
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 14484
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild TYRANITAR L5: flee or spend medicine; HP 27/39 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 14685
+wild TYRANITAR L5: flee or spend medicine; HP 19/39 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 14959
+wild TYRANITAR L5: flee or spend medicine; HP 6/39 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	5	item0	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=24216 wins=1 status=n: field timeout, callback 8011115

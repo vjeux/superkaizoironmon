@@ -1,0 +1,69 @@
+#1 frame 9740
+Bedroom PC withdrawn; bag IDs [83]
+battle lab wins=0 map=4003 | CACTURNE L5 HP 28/28 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[28, 17, 12, 16, 10, 7] status=00
+vs DITTO L8 bar 48/48 public types=[0, 0] BST=288
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+4: IRON DEFENSE power=0 acc=0 type=8 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4308 transitions=20935 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=4241,clear=303,ko=465 2:n=2304,value=6309,clear=1264,ko=1040 3:n=768,value=5115,clear=353,ko=415 4:n=2304,value=5843,clear=1189,ko=1115
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10498
+battle lab wins=0 map=4003 | CACTURNE L5 HP 12/28 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[28, 17, 12, 24, 10, 7] status=00
+vs DITTO L8 bar 22/48 public types=[0, 0] BST=288
+Exposure: since previous prompt HP 28 -> 12, opposing bar 48 -> 22. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+3: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+4: IRON DEFENSE power=0 acc=0 type=8 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=33 transitions=8561 predictor=pressure reply-window-loss=Some(16) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=1652,clear=152,ko=616 2:n=2304,value=12450,clear=2304,ko=0 3:n=768,value=1809,clear=161,ko=607 4:n=2304,value=11020,clear=2067,ko=237
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36201
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CACTURNE L6 SPEED BOOST [32, 20, 14, 18, 11, 8] ["SHOCK WAVE", "SIGNAL BEAM", "OUTRAGE", "IRON DEFENSE"] strength=9504
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 32/32 status 00 bag [83, 204, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37140
+Forest: SWAMPERT L8; commit on capture, without checking its stats | map 1000 level 6 HP 32/32 status 00 bag [83, 204, 13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 8, public BST 535, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37140
+wild capture: 4 throws in budget, HP 32/32; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 38065
+wild capture: 3 throws in budget, HP 24/32; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 8 HP loss repeats: failed throw or failed escape -> 16 HP; heal 20 then take a hit -> 24 HP; heal then two hits -> 16 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 39306
+wild capture: 2 throws in budget, HP 4/32; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 20 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 4 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	7	item2	Survive another observed hit before risking a throw.
+#8 frame 40500
+wild capture: 2 throws in budget, HP 9/32; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	8	flee	Break off a catch when another observed hit would knock out the lead.
+ended: frames=41201 wins=1 status=lead fainted in field or wild encounter

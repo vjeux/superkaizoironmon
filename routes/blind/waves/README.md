@@ -283,6 +283,26 @@ A [paired experiment](../FOREST-CARRY.md) tested putting a higher value on remai
 
 The [new opening review](../FOREST-OPENING.md) counts games with a genuine choice between scored moves before the first trainer turn. It distinguishes those from games lost in travel. It will run automatically on subsequent collections. The live policy remains unchanged in this batch.
 
+## Wave 372,739: opening opportunities and a second Blaziken
+
+[Games 372,739–385,026](372739/README.md): 12,288 originals, 105,330 reviews, 184 flagged runs, 140 holds and four no-starter records. 452 beat the first two Forest trainers, 261 reached Pewter Gym, 32 beat Brock, six reached Route 25 and one beat Surge.
+
+[Blaziken 376,064](372739/376000/376064.txt) reached Flygon with 4/111 HP in Rock Tunnel. Neither Electric attack could damage a Ground type, Mud Shot had 76% effective accuracy with Hustle, and Flamethrower was resisted. Blaziken used Flamethrower but did not get the KO. Wing Attack ended the run after 56 wins. [Stock audit](372739/376000/376064.badges.tsv): 375,473 masks, SHA-256 of LE16 `066a0fb68ecb07c3cd93fcfff88ce82434836e204e78ea85d885572a2da163bd`. [Blaziken 377,007](372739/377000/377007.txt) was still in Vermilion Gym: paralyzed, with 15/163 HP, it chose Aurora Beam against Meganium. Egg Bomb landed first. Neither tape was branched.
+
+The [rolling analysis](372739/STRATEGY.md) now includes first-turn alternatives. Multiple scored choices were available for 14,960 of 72,488 observed starts, but the stronger opening group produced 178 of 205 badges. [Eight move-set samples per spread](../FOREST-SETS.md) gave small gains in synthetic badge totals, with mixed results on disadvantaged starts and medicine retention. No live policy change from this comparison.
+
+The first **export**, not gameplay, hit a time limit. The [collector](../../../tools/tas/src/bin/review-round/wave.rs) now validates ordinary sealed games in up to twelve concurrent ranges and assembles the index in original order. All 28,077 files produced by the interrupted export matched the new output by checksum. No draws were lost or repeated.
+
+## Wave 385,027: the first complete post-trial comparison window
+
+[Games 385,027–397,314](385027/README.md): 12,288 originals, 104,486 reviewed decisions, 158 flags, 134 holds and one no-starter record. 436 beat the first two Forest trainers, 236 reached the Pewter battle menu, 23 beat Brock, six reached Route 25, and one beat Surge.
+
+[Kingdra 390,898](385027/390800/390898.txt) had 23/126 HP when Slaking appeared. Hydro Pump won the model comparison over a Potion, 3,183 versus 3,133 simulated duel clears in 4,320 each. It hit, but Slaking survived and used Slash. [Stock audit](385027/390800/390898.badges.tsv): 54 trainer victories, 363,990 masks, LE16 SHA-256 `65d8466e361059799e8ed41558a97f2451a1a980770232e1f8404479d6115cd7`. Neither the modeled margin nor the observed loss establishes what a Potion would have done.
+
+[Venusaur 395,636](385027/395600/395636.txt) was held, not defeated. Girafarig used Imprison. The only move offered by the frozen picker was Metal Claw, which the game explicitly refused. The external guard confirmed only the same rejected slot while the menu stayed identical until the old input bound stopped the controller. The replacement guard, starting at 409,603, records the hold at the first explicit rejection of a singleton slot. It does not treat the other moves as game-impossible or claim a tactical fix.
+
+The [six post-trial waves](385027/STRATEGY.md) now cover 73,728 observed starts: 2,609 first-two clears, 1,432 Pewter arrivals, 200 Boulder Badges and 28 Route 25 menus. The preceding window is incomplete. Even here 4,570 confirmed faints came after the lab but before the first trainer menu. A better battle selector alone cannot reach those games.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

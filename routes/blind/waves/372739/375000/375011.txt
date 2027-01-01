@@ -1,0 +1,566 @@
+#1 frame 9841
+Bedroom PC withdrawn; bag IDs [80]
+battle lab wins=0 map=4003 | VIGOROTH L5 HP 24/24 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[24, 9, 7, 17, 17, 9] status=00
+vs WARTORTLE L8 bar 48/48 public types=[11, 11] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=4 slower=18. Not observed enemy speed.
+1: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+3: SUBMISSION power=80 acc=80 type=1 prio=0 contact PP 25 physical ability-adjusted acc=80
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1333 transitions=13063 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=3554,clear=884,ko=1708 3:n=1056,value=2959,clear=313,ko=743 4:n=2592,value=5311,clear=1221,ko=1371
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10894
+level-up: GUILLOTINE power=1 acc=30 type=0 prio=0 contact
+1: CAMOUFLAGE power=0 acc=100 type=0 prio=0
+2: ROCK TOMB power=50 acc=80 type=5 prio=0
+3: SUBMISSION power=80 acc=80 type=1 prio=0 contact
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36145
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: VIGOROTH L8 EFFECT SPORE [32, 13, 9, 25, 24, 11] ["CAMOUFLAGE", "ROCK TOMB", "SUBMISSION", "FRENZY PLANT"] strength=13500
+Checkpoint: crossing-v1 estimated scout minus keep value +0.027657; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 32/32 status 00 bag [80, 71, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37054
+Forest: MARILL L6; commit on capture, without checking its stats | map 1000 level 8 HP 32/32 status 00 bag [80, 71, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 250, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37826
+Forest: NIDOQUEEN L8; commit on capture, without checking its stats | map 1000 level 8 HP 32/32 status 00 bag [80, 71, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 495, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 37826
+wild capture: 4 throws in budget, HP 32/32; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38671
+wild capture: 3 throws in budget, HP 28/32; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 4 HP loss repeats: failed throw or failed escape -> 24 HP; heal 20 then take a hit -> 28 HP; heal then two hits -> 24 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 51438
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | NIDOQUEEN L8 HP 38/38 STURDY effective [hp,atk,def,spe,spa,spd]=[38, 15, 19, 14, 30, 11] status=00
+vs LINOONE L9 bar 48/48 public types=[0, 0] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3161 transitions=39639 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=9343,clear=1367,ko=697 3:n=5136,value=9609,clear=3541,ko=1595 4:n=5136,value=11009,clear=3983,ko=1153
+Alternative: move3
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 51786
+battle trainer wins=1 map=1000 | NIDOQUEEN L8 HP 38/38 STURDY effective [hp,atk,def,spe,spa,spd]=[38, 15, 19, 14, 30, 11] status=00
+vs LINOONE L9 bar 33/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 38 -> 38, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=6758 transitions=47104 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10470,clear=1500,ko=560 3:n=5136,value=10854,clear=3909,ko=1216 4:n=5136,value=11515,clear=4115,ko=1016
+Alternative: move3
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52132
+battle trainer wins=1 map=1000 | NIDOQUEEN L8 HP 26/38 STURDY effective [hp,atk,def,spe,spa,spd]=[38, 15, 19, 14, 30, 11] status=00
+vs LINOONE L9 bar 25/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 38 -> 26, opposing bar 33 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=6068 transitions=47838 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=4099,clear=709,ko=1352 3:n=5136,value=5101,clear=2146,ko=2985 4:n=5136,value=5767,clear=2375,ko=2755
+Alternative: move3
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 52472
+battle trainer wins=1 map=1000 | NIDOQUEEN L8 HP 15/38 STURDY effective [hp,atk,def,spe,spa,spd]=[38, 15, 19, 14, 30, 11] status=00
+vs LINOONE L9 bar 18/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 26 -> 15, opposing bar 25 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 12 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1340 transitions=31415 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=1542,clear=359,ko=1705 3:n=5136,value=2118,clear=1115,ko=4021 4:n=5136,value=3327,clear=1546,ko=3589
+Alternative: move3
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 52814
+battle trainer wins=1 map=1000 | NIDOQUEEN L8 HP 5/38 STURDY effective [hp,atk,def,spe,spa,spd]=[38, 15, 19, 14, 30, 11] status=00
+vs LINOONE L9 bar 9/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 15 -> 5, opposing bar 18 -> 9. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 11 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=340 transitions=20695 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=1536,value=-869,clear=14,ko=1522 3:n=1536,value=-624,clear=41,ko=1495 4:n=4608,value=860,clear=608,ko=4000 5:n=4608,value=7301,clear=2704,ko=1904
+Alternative: move4
+commit	12	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53583
+battle trainer wins=1 map=1000 | NIDOQUEEN L8 HP 17/38 STURDY effective [hp,atk,def,spe,spa,spd]=[38, 15, 19, 14, 30, 11] status=00
+vs LINOONE L9 bar 6/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 5 -> 17, opposing bar 9 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 11 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=231 transitions=20971 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10205,clear=1564,ko=500 3:n=5136,value=10704,clear=4124,ko=1012 4:n=5136,value=12891,clear=4823,ko=313
+Alternative: move3
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54361
+battle trainer wins=1 map=1000 | NIDOQUEEN L9 HP 21/42 STURDY effective [hp,atk,def,spe,spa,spd]=[42, 16, 21, 15, 34, 12] status=00
+vs DUNSPARCE L9 bar 48/48 public types=[0, 0] BST=415
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5938 transitions=37664 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=5147,clear=876,ko=1180 3:n=5136,value=5575,clear=2334,ko=2794 4:n=5136,value=6429,clear=2631,ko=2502
+Alternative: move3
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54552
+battle trainer wins=1 map=1000 | NIDOQUEEN L9 HP 21/42 STURDY effective [hp,atk,def,spe,spa,spd]=[42, 16, 21, 15, 34, 12] status=00
+vs DUNSPARCE L9 bar 48/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6149 transitions=40667 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=7344,clear=1185,ko=873 3:n=5136,value=7737,clear=3083,ko=2042 4:n=5136,value=8757,clear=3433,ko=1695
+Alternative: move3
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55166
+battle trainer wins=1 map=1000 | NIDOQUEEN L9 HP 21/42 STURDY effective [hp,atk,def,spe,spa,spd]=[42, 16, 21, 15, 34, 12] status=00
+vs DUNSPARCE L9 bar 48/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 8 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2669 transitions=32703 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8893,clear=1400,ko=663 3:n=5136,value=9043,clear=3531,ko=1603 4:n=5136,value=10313,clear=3949,ko=1185
+Alternative: move3
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 55570
+battle trainer wins=1 map=1000 | NIDOQUEEN L9 HP 21/42 STURDY effective [hp,atk,def,spe,spa,spd]=[42, 16, 21, 15, 34, 12] status=00
+vs DUNSPARCE L9 bar 13/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 7 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -2, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=766 transitions=27102 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11586,clear=1765,ko=298 3:n=5136,value=11550,clear=4375,ko=756 4:n=5136,value=12976,clear=4822,ko=312
+Alternative: move3
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 55957
+battle trainer wins=1 map=1000 | NIDOQUEEN L9 HP 21/42 STURDY effective [hp,atk,def,spe,spa,spd]=[42, 16, 21, 15, 34, 12] status=00
+vs DUNSPARCE L9 bar 13/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 21 -> 21, opposing bar 13 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 6 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -3, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1142 transitions=30122 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11105,clear=1693,ko=347 3:n=5136,value=11175,clear=4239,ko=852 4:n=5136,value=12494,clear=4660,ko=434
+Alternative: move3
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 56278
+battle trainer wins=1 map=1000 | NIDOQUEEN L9 HP 10/42 STURDY effective [hp,atk,def,spe,spa,spd]=[42, 16, 21, 15, 34, 12] status=00
+vs DUNSPARCE L9 bar 13/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 21 -> 10, opposing bar 13 -> 13. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -3, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=350 transitions=28882 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10047,clear=4008,ko=1114 3:n=2064,value=9688,clear=1559,ko=500 4:n=5136,value=11478,clear=4506,ko=620
+Alternative: move1
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 57150
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 14/46 status 00 bag [80, 71, 194]
+legal: press center
+Alternative: press
+commit	20	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#21 frame 65164
+battle trainer wins=2 map=1000 | NIDOQUEEN L10 HP 46/46 STURDY effective [hp,atk,def,spe,spa,spd]=[46, 18, 23, 16, 37, 13] status=00
+vs KINGLER L11 bar 48/48 public types=[11, 11] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=3581 transitions=40412 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8961,clear=3193,ko=1943 3:n=2064,value=8782,clear=1306,ko=758 4:n=5136,value=10278,clear=3726,ko=1410
+Alternative: move1
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 65657
+battle trainer wins=2 map=1000 | NIDOQUEEN L10 HP 33/46 STURDY effective [hp,atk,def,spe,spa,spd]=[46, 18, 23, 16, 37, 13] status=00
+vs KINGLER L11 bar 32/48 public types=[11, 11] BST=475
+Exposure: since previous prompt HP 46 -> 33, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=543 transitions=29978 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8738,clear=1307,ko=757 3:n=5136,value=8826,clear=3383,ko=1753 4:n=5136,value=9575,clear=3607,ko=1529
+Alternative: move3
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 66075
+battle trainer wins=2 map=1000 | NIDOQUEEN L10 HP 26/46 STURDY effective [hp,atk,def,spe,spa,spd]=[46, 18, 23, 16, 37, 13] status=00
+vs KINGLER L11 bar 11/48 public types=[11, 11] BST=475
+Exposure: since previous prompt HP 33 -> 26, opposing bar 32 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=69 transitions=18029 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8975,clear=3357,ko=1779 3:n=2064,value=8572,clear=1340,ko=724 4:n=5136,value=10099,clear=3821,ko=1315
+Alternative: move1
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 67151
+battle trainer wins=2 map=1000 | NIDOQUEEN L12 HP 26/53 STURDY effective [hp,atk,def,spe,spa,spd]=[53, 20, 27, 19, 42, 14] status=00
+vs ZIGZAGOON L11 bar 48/48 public types=[0, 0] BST=240
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=2 slower=3. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 12 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=260 transitions=26436 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11292,clear=1706,ko=358 3:n=5136,value=11603,clear=4425,ko=711 4:n=5136,value=12697,clear=4758,ko=378
+Alternative: move3
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 67906
+battle trainer wins=2 map=1000 | NIDOQUEEN L13 HP 29/56 STURDY effective [hp,atk,def,spe,spa,spd]=[56, 22, 29, 20, 46, 15] status=00
+vs VOLTORB L11 bar 48/48 public types=[13, 13] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 11 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=479 transitions=27222 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10860,clear=1670,ko=394 3:n=5136,value=11438,clear=4355,ko=781 4:n=5136,value=12677,clear=4741,ko=395
+Alternative: move3
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 68539
+battle trainer wins=2 map=1000 | NIDOQUEEN L13 HP 23/56 STURDY effective [hp,atk,def,spe,spa,spd]=[56, 22, 29, 20, 46, 15] status=00
+vs VOLTORB L11 bar 22/48 public types=[13, 13] BST=330
+Exposure: since previous prompt HP 29 -> 23, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 9 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=68 transitions=19993 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12037,clear=1847,ko=217 3:n=5136,value=12031,clear=4593,ko=543 4:n=5136,value=13771,clear=5136,ko=0
+Alternative: move3
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 69077
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 13 HP 23/56 status 00 bag [80, 71, 194]
+legal: press center
+Alternative: press
+commit	27	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#28 frame 78618
+battle trainer wins=3 map=1000 | NIDOQUEEN L13 HP 56/56 STURDY effective [hp,atk,def,spe,spa,spd]=[56, 22, 29, 20, 46, 15] status=00
+vs GARDEVOIR L11 bar 48/48 public types=[14, 14] BST=518
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=475 transitions=25435 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13045,clear=1870,ko=194 3:n=5136,value=13096,clear=4734,ko=402 4:n=5136,value=14464,clear=5088,ko=48
+Alternative: move3
+commit	28	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 79073
+battle trainer wins=3 map=1000 | NIDOQUEEN L13 HP 56/56 STURDY effective [hp,atk,def,spe,spa,spd]=[56, 22, 29, 20, 46, 7] status=00
+vs GARDEVOIR L11 bar 6/48 public types=[14, 14] BST=518
+Exposure: since previous prompt HP 56 -> 56, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=79 transitions=18829 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11750,clear=1710,ko=354 3:n=5136,value=11808,clear=4325,ko=811 4:n=5136,value=13846,clear=4901,ko=235
+Alternative: move3
+commit	29	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 80454
+battle trainer wins=3 map=1000 | NIDOQUEEN L15 HP 37/64 STURDY effective [hp,atk,def,spe,spa,spd]=[64, 25, 32, 23, 52, 8] status=00
+vs REGICE L12 bar 48/48 public types=[15, 15] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2214 transitions=31965 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=4523,clear=794,ko=1270 3:n=5136,value=4908,clear=2111,ko=3025 4:n=5136,value=7320,clear=2949,ko=2187
+Alternative: move3
+commit	30	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 80870
+battle trainer wins=3 map=1000 | NIDOQUEEN L15 HP 37/64 STURDY effective [hp,atk,def,spe,spa,spd]=[64, 25, 32, 23, 52, 8] status=00
+vs REGICE L12 bar 26/48 public types=[15, 15] BST=580
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 12 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=161 transitions=25347 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8175,clear=1311,ko=753 3:n=5136,value=10494,clear=4041,ko=1095 4:n=5136,value=11840,clear=4492,ko=644
+Alternative: move3
+commit	31	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 81658
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 40/67 status 00 bag [80, 71, 194]
+legal: press center
+Alternative: press
+commit	32	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#33 frame 92990
+battle trainer wins=4 map=1000 | NIDOQUEEN L16 HP 67/67 STURDY effective [hp,atk,def,spe,spa,spd]=[67, 26, 34, 24, 56, 17] status=00
+vs SUICUNE L11 bar 48/48 public types=[11, 11] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1447 transitions=34235 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13866,clear=4872,ko=264 3:n=2064,value=13686,clear=1993,ko=71 4:n=5136,value=14425,clear=5111,ko=25
+Alternative: move1
+commit	33	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 93345
+battle trainer wins=4 map=1000 | NIDOQUEEN L16 HP 49/67 STURDY effective [hp,atk,def,spe,spa,spd]=[67, 26, 34, 24, 56, 17] status=00
+vs SUICUNE L11 bar 14/48 public types=[11, 11] BST=580
+Exposure: since previous prompt HP 67 -> 49, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=43 transitions=19566 predictor=pressure reply-window-loss=Some(18) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12654,clear=4678,ko=458 3:n=2064,value=12247,clear=1888,ko=176 4:n=5136,value=13993,clear=5136,ko=0
+Alternative: move1
+commit	34	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 94279
+battle trainer wins=4 map=1000 | NIDOQUEEN L17 HP 33/71 STURDY effective [hp,atk,def,spe,spa,spd]=[71, 27, 36, 25, 59, 18] status=00
+vs MAGNEMITE L11 bar 48/48 public types=[13, 8] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1034 transitions=34962 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12230,clear=4658,ko=478 3:n=2064,value=12177,clear=1894,ko=170 4:n=5136,value=13292,clear=5049,ko=87
+Alternative: move1
+commit	35	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 94719
+battle trainer wins=4 map=1000 | NIDOQUEEN L17 HP 33/71 STURDY effective [hp,atk,def,spe,spa,spd]=[71, 27, 36, 25, 59, 18] status=00
+vs MAGNEMITE L11 bar 12/48 public types=[13, 8] BST=325
+Exposure: since previous prompt HP 33 -> 33, opposing bar 48 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 11 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=80 transitions=21451 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13754,clear=5111,ko=25 3:n=2064,value=13485,clear=2055,ko=9 4:n=5136,value=13888,clear=5136,ko=0
+Alternative: move1
+commit	36	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 95473
+battle trainer wins=4 map=1000 | NIDOQUEEN L17 HP 28/71 STURDY effective [hp,atk,def,spe,spa,spd]=[71, 27, 36, 25, 59, 18] status=00
+vs FEEBAS L11 bar 48/48 public types=[11, 11] BST=200
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 9 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=115 transitions=21985 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13381,clear=2056,ko=8 3:n=5136,value=13384,clear=5122,ko=14 4:n=5136,value=13732,clear=5136,ko=0
+Alternative: move3
+commit	37	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 96005
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 28/71 status 00 bag [80, 71, 194]
+legal: press center
+Alternative: press
+commit	38	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#39 frame 109665
+battle trainer wins=5 map=1000 | NIDOQUEEN L17 HP 71/71 STURDY effective [hp,atk,def,spe,spa,spd]=[71, 27, 36, 25, 59, 18] status=00
+vs CRADILY L14 bar 48/48 public types=[5, 12] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2385 transitions=37287 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12133,clear=1801,ko=263 3:n=5136,value=12335,clear=4547,ko=589 4:n=5136,value=13581,clear=4874,ko=262
+Alternative: move3
+commit	39	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 110025
+battle trainer wins=5 map=1000 | NIDOQUEEN L17 HP 71/71 STURDY effective [hp,atk,def,spe,spa,spd]=[71, 27, 36, 25, 59, 18] status=00
+vs CRADILY L14 bar 15/48 public types=[5, 12] BST=495
+Exposure: since previous prompt HP 71 -> 71, opposing bar 48 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=61 transitions=19610 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13852,clear=4971,ko=165 3:n=2064,value=13863,clear=1999,ko=65 4:n=5136,value=14731,clear=5125,ko=11
+Alternative: move1
+commit	40	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 120211
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 18 HP 74/74 status 00 bag [80, 71, 180, 194]
+legal: rival skip
+Alternative: skip
+commit	41	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#42 frame 122530
+battle trainer wins=6 map=3041 | NIDOQUEEN L18 HP 74/74 STURDY effective [hp,atk,def,spe,spa,spd]=[74, 28, 38, 26, 62, 19] status=00
+vs TYROGUE L14 bar 48/48 public types=[1, 1] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+legal: move2 move3 move4
+Tree: nodes=322 transitions=28703 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=14720,clear=6144,ko=0 4:n=6144,value=14950,clear=6144,ko=0
+Alternative: move3
+commit	42	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 123198
+battle trainer wins=6 map=3041 | NIDOQUEEN L18 HP 74/74 STURDY effective [hp,atk,def,spe,spa,spd]=[74, 28, 38, 26, 62, 19] status=00
+vs WARTORTLE L14 bar 48/48 public types=[11, 11] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=3 slower=19. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+legal: move2 move3 move4
+Tree: nodes=545 transitions=28439 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=14321,clear=6110,ko=34 4:n=6144,value=14734,clear=6143,ko=1
+Alternative: move3
+commit	43	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 140201
+battle trainer wins=7 map=6002 | NIDOQUEEN L19 HP 78/78 STURDY effective [hp,atk,def,spe,spa,spd]=[78, 30, 40, 27, 66, 20] status=00
+vs KADABRA L15 bar 48/48 public types=[14, 14] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+legal: move2 move3 move4
+Tree: nodes=84 transitions=19761 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=14906,clear=6129,ko=15 4:n=6144,value=15323,clear=6144,ko=0
+Alternative: move3
+commit	44	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#45 frame 140822
+battle trainer wins=7 map=6002 | NIDOQUEEN L19 HP 78/78 STURDY effective [hp,atk,def,spe,spa,spd]=[78, 30, 40, 27, 66, 20] status=00
+vs MEDITITE L17 bar 48/48 public types=[1, 14] BST=280
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+legal: move2 move3 move4
+Tree: nodes=260 transitions=25618 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=14937,clear=6139,ko=5 4:n=6144,value=15244,clear=6144,ko=0
+Alternative: move3
+commit	45	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#46 frame 142481
+battle trainer wins=8 map=6002 | NIDOQUEEN L20 HP 82/82 STURDY effective [hp,atk,def,spe,spa,spd]=[82, 32, 42, 29, 69, 21] status=00
+vs SUICUNE L18 bar 48/48 public types=[11, 11] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=2 slower=32. Not observed enemy speed.
+1: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move2 move3 move4
+Tree: nodes=3956 transitions=41664 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=9609,clear=4298,ko=1846 4:n=6144,value=11662,clear=5058,ko=1086
+Alternative: move3
+commit	46	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=142672 wins=8 status=done: lead fainted

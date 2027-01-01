@@ -1,0 +1,478 @@
+#1 frame 9789
+Bedroom PC withdrawn; bag IDs [33]
+battle lab wins=0 map=4003 | MAGMAR L5 HP 30/30 DAMP effective [hp,atk,def,spe,spa,spd]=[30, 12, 6, 11, 20, 9] status=00
+vs PELIPPER L8 bar 48/48 public types=[11, 2] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: SNATCH power=0 acc=100 type=17 prio=4 PP 10 status ability-adjusted acc=100 unavailable
+3: MILK DRINK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move4
+Tree: nodes=299 transitions=9905 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=7219,clear=1878,ko=1194 4:n=3072,value=3038,clear=928,ko=2144
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10666
+level-up: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact
+2: SNATCH power=0 acc=100 type=17 prio=4
+3: MILK DRINK power=0 acc=0 type=0 prio=0
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36664
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MAGMAR L8 DAMP [42, 17, 7, 16, 29, 12] ["VOLT TACKLE", "FIRE PUNCH", "MILK DRINK", "FRENZY PLANT"] strength=23072
+Checkpoint: crossing-v1 estimated scout minus keep value -0.031969; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 42/42 status 00 bag [33, 182, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39372
+battle trainer wins=1 map=1000 | MAGMAR L8 HP 42/42 DAMP effective [hp,atk,def,spe,spa,spd]=[42, 17, 7, 16, 29, 12] status=00
+vs SCEPTILE L9 bar 48/48 public types=[12, 12] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=3 slower=31. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: MILK DRINK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=857 transitions=25968 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10613,clear=3822,ko=1314 2:n=5136,value=12319,clear=4305,ko=831 4:n=2064,value=9263,clear=1358,ko=706
+Alternative: move1
+commit	4	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 39591
+battle trainer wins=1 map=1000 | MAGMAR L8 HP 33/42 DAMP effective [hp,atk,def,spe,spa,spd]=[42, 17, 7, 16, 29, 12] status=00
+vs SCEPTILE L9 bar 48/48 public types=[12, 12] BST=530
+Exposure: since previous prompt HP 42 -> 33, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=3 slower=31. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: MILK DRINK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=595 transitions=25194 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9195,clear=3437,ko=1699 2:n=5136,value=11270,clear=4081,ko=1055 4:n=2064,value=7997,clear=1215,ko=849
+Alternative: move1
+commit	5	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40783
+battle trainer wins=1 map=1000 | MAGMAR L10 HP 41/50 DAMP effective [hp,atk,def,spe,spa,spd]=[50, 20, 8, 18, 35, 14] status=00
+vs NIDORAN♀ L9 bar 48/48 public types=[3, 3] BST=275
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 14 special ability-adjusted acc=100
+3: MILK DRINK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=222 transitions=18229 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14281,clear=5111,ko=25 2:n=5136,value=14699,clear=5115,ko=21 4:n=2064,value=12942,clear=1897,ko=167
+Alternative: move1
+commit	6	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 41687
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 45/54 status 00 bag [33, 182, 13, 216]
+legal: press center
+Alternative: press
+commit	7	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#8 frame 49662
+battle trainer wins=2 map=1000 | MAGMAR L11 HP 54/54 DAMP effective [hp,atk,def,spe,spa,spd]=[54, 21, 8, 20, 38, 15] status=00
+vs TORKOAL L11 bar 48/48 public types=[10, 10] BST=470
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: MILK DRINK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move4
+Tree: nodes=2182 transitions=31631 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11248,clear=4101,ko=1035 2:n=5136,value=10538,clear=3854,ko=1282 4:n=2064,value=9527,clear=1426,ko=638
+Alternative: move2
+commit	8	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 50027
+battle trainer wins=2 map=1000 | MAGMAR L11 HP 45/54 DAMP effective [hp,atk,def,spe,spa,spd]=[54, 21, 8, 20, 38, 15] status=00
+vs TORKOAL L11 bar 18/48 public types=[10, 10] BST=470
+Exposure: since previous prompt HP 54 -> 45, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: MILK DRINK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item2
+Tree: nodes=98 transitions=18480 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14703,clear=5136,ko=0 2:n=5136,value=13375,clear=4729,ko=407 4:n=2064,value=13074,clear=1910,ko=154
+Alternative: move2
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 50970
+level-up: EXTRASENSORY power=80 acc=100 type=14 prio=0
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+3: MILK DRINK power=0 acc=0 type=0 prio=0
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	10	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#11 frame 51662
+battle trainer wins=2 map=1000 | MAGMAR L13 HP 38/62 DAMP effective [hp,atk,def,spe,spa,spd]=[62, 25, 9, 23, 44, 17] status=00
+vs BANETTE L11 bar 48/48 public types=[7, 7] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=719 transitions=22847 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10571,clear=1206,ko=330 2:n=4608,value=11533,clear=3818,ko=790 3:n=4608,value=11219,clear=3764,ko=844 4:n=1536,value=10611,clear=1226,ko=310
+Alternative: move3
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 52521
+battle trainer wins=2 map=1000 | MAGMAR L14 HP 42/66 DAMP effective [hp,atk,def,spe,spa,spd]=[66, 26, 10, 25, 47, 17] status=00
+vs STARYU L11 bar 48/48 public types=[11, 11] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 14 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=132 transitions=15222 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13826,clear=4502,ko=106 2:n=1536,value=12695,clear=1388,ko=148 3:n=1536,value=13115,clear=1417,ko=119 4:n=4608,value=13387,clear=4518,ko=90
+Alternative: move4
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53244
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 31/66 status 00 bag [33, 182, 13, 216]
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#14 frame 62702
+battle trainer wins=3 map=1000 | MAGMAR L14 HP 66/66 DAMP effective [hp,atk,def,spe,spa,spd]=[66, 26, 10, 25, 47, 17] status=00
+vs CHARMELEON L11 bar 48/48 public types=[10, 10] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=3 slower=9. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=616 transitions=23076 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13708,clear=4322,ko=286 2:n=1536,value=13374,clear=1416,ko=120 3:n=4608,value=14259,clear=4451,ko=157 4:n=1536,value=11727,clear=1282,ko=254
+Alternative: move1
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 63462
+battle trainer wins=3 map=1000 | MAGMAR L15 HP 70/70 DAMP effective [hp,atk,def,spe,spa,spd]=[70, 28, 10, 27, 50, 18] status=00
+vs NIDOQUEEN L12 bar 48/48 public types=[3, 4] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=27 tied=2 slower=19. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 29 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=338 transitions=19760 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=13577,clear=4733,ko=403 3:n=5136,value=14353,clear=4916,ko=220 4:n=2064,value=12352,clear=1790,ko=274
+Alternative: move2
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 64297
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 74/74 status 00 bag [33, 182, 13, 216]
+legal: press center
+Alternative: center
+commit	16	press	Preserve high health and avoid extra wild encounters on the return trip.
+#17 frame 67152
+battle trainer wins=4 map=1000 | MAGMAR L16 HP 74/74 DAMP effective [hp,atk,def,spe,spa,spd]=[74, 29, 10, 28, 53, 19] status=00
+vs DELCATTY L11 bar 48/48 public types=[0, 0] BST=380
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 28 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=140 transitions=17026 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14991,clear=1535,ko=1 2:n=4608,value=15326,clear=4603,ko=5 3:n=4608,value=15054,clear=4595,ko=13 4:n=1536,value=14533,clear=1534,ko=2
+Alternative: move3
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 67530
+battle trainer wins=4 map=1000 | MAGMAR L16 HP 69/74 DAMP effective [hp,atk,def,spe,spa,spd]=[74, 29, 10, 28, 53, 19] status=00
+vs DELCATTY L11 bar 13/48 public types=[0, 0] BST=380
+Exposure: since previous prompt HP 74 -> 69, opposing bar 48 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 14 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 28 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=4 transitions=12434 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15227,clear=1536,ko=0 2:n=4608,value=15331,clear=4608,ko=0 3:n=4608,value=15331,clear=4608,ko=0 4:n=1536,value=14461,clear=1536,ko=0
+Alternative: move3
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 68271
+battle trainer wins=4 map=1000 | MAGMAR L17 HP 73/78 DAMP effective [hp,atk,def,spe,spa,spd]=[78, 31, 11, 29, 56, 20] status=00
+vs PARAS L11 bar 48/48 public types=[6, 12] BST=285
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 13 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 28 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=218 transitions=16824 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14801,clear=1534,ko=2 2:n=4608,value=15340,clear=4608,ko=0 3:n=4608,value=15265,clear=4607,ko=1 4:n=1536,value=13921,clear=1472,ko=64
+Alternative: move3
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 68850
+battle trainer wins=4 map=1000 | MAGMAR L17 HP 73/78 DAMP effective [hp,atk,def,spe,spa,spd]=[78, 31, 11, 29, 56, 20] status=00
+vs SLAKING L11 bar 48/48 public types=[0, 0] BST=670
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 12 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 28 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1579 transitions=25306 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11993,clear=3963,ko=645 2:n=4608,value=12567,clear=4073,ko=535 3:n=1536,value=11437,clear=1275,ko=261 4:n=1536,value=11143,clear=1246,ko=290
+Alternative: move1
+commit	20	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 69293
+battle trainer wins=4 map=1000 | MAGMAR L17 HP 28/78 DAMP effective [hp,atk,def,spe,spa,spd]=[78, 31, 11, 29, 56, 20] status=00
+vs SLAKING L11 bar 32/48 public types=[0, 0] BST=670
+Exposure: since previous prompt HP 73 -> 28, opposing bar 48 -> 32. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 11 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 28 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=219 transitions=15650 predictor=pressure reply-window-loss=Some(45) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4320,value=9262,clear=3041,ko=1279 2:n=2256,value=9255,clear=1562,ko=694 3:n=864,value=6884,clear=466,ko=398 4:n=4320,value=9801,clear=3322,ko=998 5:n=864,value=8428,clear=612,ko=252
+Alternative: move1
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 69848
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 28/78 status 00 bag [33, 182, 13, 216]
+legal: press center
+Alternative: press
+commit	22	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#23 frame 71129
+wild BARBOACH L8: flee or spend medicine; HP 28/78 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	23	flee	Avoid exposure and preserve medicine on a wild encounter.
+#24 frame 83468
+battle trainer wins=5 map=1000 | MAGMAR L17 HP 78/78 DAMP effective [hp,atk,def,spe,spa,spd]=[78, 31, 11, 29, 56, 20] status=00
+vs FEAROW L14 bar 48/48 public types=[0, 2] BST=442
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=403 transitions=19609 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14375,clear=4489,ko=119 2:n=4608,value=13632,clear=4259,ko=349 3:n=1536,value=13047,clear=1376,ko=160 4:n=1536,value=10725,clear=1183,ko=353
+Alternative: move2
+commit	24	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 84991
+wild SPINARAK L6: flee or spend medicine; HP 66/83 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	25	flee	Avoid exposure and preserve medicine on a wild encounter.
+#26 frame 85627
+wild SPINARAK L6: flee or spend medicine; HP 66/83 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	26	flee	Avoid exposure and preserve medicine on a wild encounter.
+#27 frame 86662
+wild RAICHU L8: flee or spend medicine; HP 66/83 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	27	flee	Avoid exposure and preserve medicine on a wild encounter.
+#28 frame 87796
+wild RAICHU L6: flee or spend medicine; HP 66/83 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	28	flee	Avoid exposure and preserve medicine on a wild encounter.
+#29 frame 88931
+wild RAICHU L6: flee or spend medicine; HP 66/83 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	29	flee	Avoid exposure and preserve medicine on a wild encounter.
+#30 frame 93710
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 18 HP 83/83 status 00 bag [33, 182, 13, 216]
+legal: rival skip
+Alternative: skip
+commit	30	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#31 frame 96044
+battle trainer wins=6 map=3041 | MAGMAR L18 HP 83/83 DAMP effective [hp,atk,def,spe,spa,spd]=[83, 32, 11, 31, 59, 22] status=00
+vs SHARPEDO L14 bar 48/48 public types=[11, 17] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+legal: move1 move2 move3 move4
+Tree: nodes=113 transitions=14918 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14498,clear=5022,ko=114 2:n=2064,value=13060,clear=1874,ko=190 4:n=5136,value=13956,clear=4997,ko=139
+Alternative: move4
+commit	31	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 96280
+battle trainer wins=6 map=3041 | MAGMAR L18 HP 83/83 DAMP effective [hp,atk,def,spe,spa,spd]=[83, 32, 11, 31, 59, 22] status=01
+vs SHARPEDO L14 bar 48/48 public types=[11, 17] BST=460
+Exposure: since previous prompt HP 83 -> 83, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+legal: move1 move2 move3 move4
+Tree: nodes=6611 transitions=37923 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9401,clear=3495,ko=1529 2:n=2064,value=8878,clear=1344,ko=676 4:n=5136,value=9285,clear=3495,ko=1529
+Alternative: move4
+commit	32	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 96573
+battle trainer wins=6 map=3041 | MAGMAR L18 HP 64/83 DAMP effective [hp,atk,def,spe,spa,spd]=[83, 32, 11, 31, 59, 22] status=01
+vs SHARPEDO L14 bar 48/48 public types=[11, 17] BST=460
+Exposure: since previous prompt HP 83 -> 64, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+legal: move1 move2 move3 move4 item2
+Tree: nodes=4622 transitions=41219 predictor=pressure reply-window-loss=Some(19) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=8494,clear=2985,ko=1595 2:n=4608,value=8352,clear=2969,ko=1611 4:n=1536,value=7931,clear=944,ko=582 5:n=1536,value=7923,clear=949,ko=562
+Alternative: move2
+commit	33	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 96828
+battle trainer wins=6 map=3041 | MAGMAR L18 HP 64/83 DAMP effective [hp,atk,def,spe,spa,spd]=[83, 32, 11, 31, 59, 22] status=01
+vs SHARPEDO L14 bar 48/48 public types=[11, 17] BST=460
+Exposure: since previous prompt HP 64 -> 64, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+legal: move1 move2 move3 move4 item2
+Tree: nodes=4622 transitions=41219 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=8494,clear=2985,ko=1595 2:n=4608,value=8352,clear=2969,ko=1611 4:n=1536,value=7931,clear=944,ko=582 5:n=1536,value=7923,clear=949,ko=562
+Alternative: move2
+commit	34	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 97915
+level-up: GUILLOTINE power=1 acc=30 type=0 prio=0 contact
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	35	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#36 frame 98216
+battle trainer wins=6 map=3041 | MAGMAR L19 HP 12/87 DAMP effective [hp,atk,def,spe,spa,spd]=[87, 34, 12, 33, 62, 23] status=00
+vs PELIPPER L14 bar 48/48 public types=[11, 2] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+legal: move1 move2 move3 move4 item2
+Tree: nodes=256 transitions=19808 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=325,clear=81,ko=783 2:n=864,value=4148,clear=321,ko=543 3:n=2256,value=6855,clear=1263,ko=993 4:n=4320,value=8357,clear=2993,ko=1327 5:n=4320,value=8078,clear=2869,ko=1451
+Alternative: item2
+commit	36	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 99706
+wild SKARMORY L8: flee or spend medicine; HP 12/87 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	37	item2	Treat urgent damage or status in battle before attempting another escape.
+#38 frame 116055
+battle trainer wins=7 map=6002 | MAGMAR L19 HP 87/87 DAMP effective [hp,atk,def,spe,spa,spd]=[87, 34, 12, 33, 62, 23] status=00
+vs SLOWBRO L15 bar 48/48 public types=[11, 14] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=1 slower=19. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+legal: move1 move2 move3 move4
+Tree: nodes=230 transitions=16508 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14869,clear=4472,ko=136 2:n=1536,value=12516,clear=1295,ko=241 3:n=1536,value=12533,clear=1299,ko=237 4:n=4608,value=13542,clear=4433,ko=175
+Alternative: move4
+commit	38	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#39 frame 117160
+battle trainer wins=7 map=6002 | MAGMAR L20 HP 35/91 DAMP effective [hp,atk,def,spe,spa,spd]=[91, 36, 12, 35, 65, 24] status=00
+vs MURKROW L17 bar 48/48 public types=[17, 2] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=1 slower=11. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+legal: move1 move2 move3 move4
+Tree: nodes=148 transitions=17051 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12318,clear=4511,ko=625 2:n=5136,value=10950,clear=3994,ko=1142 4:n=2064,value=6519,clear=1064,ko=1000
+Alternative: move2
+commit	39	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#40 frame 118815
+battle trainer wins=8 map=6002 | MAGMAR L20 HP 17/91 DAMP effective [hp,atk,def,spe,spa,spd]=[91, 36, 12, 35, 65, 24] status=00
+vs KADABRA L18 bar 48/48 public types=[14, 14] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+legal: move1 move2 move3 move4
+Tree: nodes=151 transitions=16872 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=1680,clear=285,ko=1251 2:n=4608,value=6957,clear=2461,ko=2147 3:n=1536,value=3112,clear=448,ko=1088 4:n=4608,value=6477,clear=2569,ko=2039
+Alternative: move4
+commit	40	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#41 frame 119574
+battle trainer wins=8 map=6002 | MAGMAR L21 HP 21/95 DAMP effective [hp,atk,def,spe,spa,spd]=[95, 37, 12, 36, 68, 24] status=00
+vs VICTREEBEL L18 bar 48/48 public types=[12, 3] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=0 slower=22. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 14 special ability-adjusted acc=100
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+legal: move1 move2 move3 move4
+Tree: nodes=168 transitions=16205 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=2026,clear=312,ko=1224 2:n=4608,value=9881,clear=3311,ko=1297 3:n=4608,value=7877,clear=2705,ko=1903 4:n=1536,value=1200,clear=229,ko=1307
+Alternative: move3
+commit	41	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=119806 wins=8 status=done: lead fainted
