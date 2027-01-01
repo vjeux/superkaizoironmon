@@ -10,8 +10,10 @@ use std::{
     time::Duration,
 };
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let prompts = env::args().any(|arg| arg == "--prompts");
     let args: Vec<usize> = env::args()
         .skip(1)
+        .filter(|s| s != "--prompts")
         .map(|s| s.parse())
         .collect::<Result<_, _>>()?;
     let [first, count, part, parts] = args[..] else {
@@ -35,6 +37,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let d = format!("coached{n:02}");
         let p = Path::new(&d);
         if let Some(row) = table.get(&n) {
+            if prompts {
+                continue;
+            }
             if matches!(*row, "ERROR" | "REVIEW") {
                 let result = fs::read_to_string(p.join("000001.result"))
                     .unwrap_or_else(|_| "no receipt".into());
@@ -67,12 +72,20 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         .collect::<Vec<_>>()
                         .join(" | ")
                 );
-            } else {
+            } else if !prompts {
                 println!("{n} in play");
             }
-        } else {
+        } else if !prompts {
             println!("{n} {}", if p.exists() { "started" } else { "not started" });
         }
+    }
+    if prompts {
+        println!(
+            "{} of {} jobs without terminal receipts",
+            count.div_ceil(parts) - table.len(),
+            count.div_ceil(parts)
+        );
+        return Ok(());
     }
     println!(
         "{} recorded, {} exceptions, >=[1,2,3,6,8,9] wins (ordinary receipts): {hist:?}",
