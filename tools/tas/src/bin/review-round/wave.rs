@@ -18,6 +18,9 @@ use std::{
     time::Instant,
 };
 
+#[path = "wave/interruption.rs"]
+pub(super) mod interruption;
+
 #[derive(Clone, Debug)]
 struct Job {
     n: usize,
@@ -281,7 +284,7 @@ pub(super) fn run(
     workers: usize,
     alert: &str,
 ) -> Result<()> {
-    if first == 262147 && part == 1 {
+    if (first == 262147 && part == 1) || (first == interruption::FIRST && part == 2) {
         return Err("lost trial partition: never replay or replace its assignments".into());
     }
     let input = fs::read_to_string(manifest)?;
@@ -397,6 +400,17 @@ pub(super) fn archive_interrupted_trial(manifest: &str, dest: &str, history: &Pa
     }
     collect_inner(manifest, INTERRUPTION, 262147, 3, dest, Some(history), true)
 }
+pub(super) fn archive_banked_trial(manifest: &str, dest: &str, history: &Path) -> Result<()> {
+    collect_inner(
+        manifest,
+        interruption::SHA,
+        interruption::FIRST,
+        3,
+        dest,
+        Some(history),
+        true,
+    )
+}
 fn collect_inner(
     manifest: &str,
     digest: &str,
@@ -406,7 +420,8 @@ fn collect_inner(
     history: Option<&Path>,
     interrupted: bool,
 ) -> Result<()> {
-    if interrupted && (first != 262147 || digest != INTERRUPTION || parts != 3) {
+    let bank = interrupted && first == interruption::FIRST && digest == interruption::SHA;
+    if interrupted && (parts != 3 || !(bank || first == 262147 && digest == INTERRUPTION)) {
         return Err("unrecognized interruption".into());
     }
     if first >= 212995 && history.is_none() {
@@ -423,7 +438,11 @@ fn collect_inner(
     let mut jobs = Vec::new();
     for part in 0..parts {
         let group = parse(&contents, first, part, parts)?;
-        if interrupted && part == 1 {
+        if bank && part == 2 {
+            jobs.extend(interruption::surviving(group)?);
+            continue;
+        }
+        if interrupted && !bank && part == 1 {
             if group.len() != 4096 {
                 return Err("wrong assignment count".into());
             }
@@ -462,7 +481,8 @@ fn collect_inner(
             return Err("missing game number".into());
         }
         let d = PathBuf::from(format!("coached{n:02}"));
-        if interrupted && i % 3 == 1 {
+        let streamed = bank && i % 3 == 2;
+        if interrupted && ((!bank && i % 3 == 1) || (streamed && receipt.is_empty())) {
             if !receipt.is_empty() || d.try_exists()? || d.with_extension("tsv").try_exists()? {
                 return Err("preserve existing evidence, cannot mark missing".into());
             }
@@ -501,9 +521,14 @@ fn collect_inner(
             .last()
             .and_then(|l| l.strip_prefix(&format!("end {frames} ")))
             .ok_or("no end frame")?;
+        let native = if streamed && n == interruption::FRAGMENT {
+            PathBuf::from(interruption::RECHECK)
+        } else {
+            d.join("native.check")
+        };
         if last.len() != 64
             || !last.bytes().all(|b| b.is_ascii_hexdigit())
-            || checks != fs::read_to_string(d.join("native.check"))?
+            || checks != fs::read_to_string(native)?
         {
             return Err(format!("game {n}: replay mismatch").into());
         }
@@ -524,7 +549,7 @@ fn collect_inner(
             return Err(format!("game {n}: export changed").into());
         }
         let no_starter = end.ends_with(" wins=0 status=all three starters banned")
-            && matches!(receipt.as_str(), "REVIEW" | "ERROR")
+            && (streamed || matches!(receipt.as_str(), "REVIEW" | "ERROR"))
             && !public
                 .lines()
                 .any(|l| l.starts_with('#') || l.starts_with("commit\t"));
@@ -560,7 +585,22 @@ fn collect_inner(
             held.push(n);
             "hold"
         };
-        let phase = if matches!(receipt.as_str(), "REVIEW" | "ERROR") {
+        let phase = if streamed {
+            if receipt != "BANKED" {
+                return Err("non-banked game in recovery".into());
+            }
+            if d.join("wave-sign.txt").is_file() {
+                if state!="faint" || !d.join("wave-review.tsv").is_file() || !fs::read_to_string(d.join("wave-sign.txt"))?.contains(&format!("All {choices} decisions reviewed. Independent native and stock replays matched through {frames} frames.")) {return Err(format!("game {n}: torn sign-off").into());}
+                "banked"
+            } else {
+                manual += 1;
+                if n == interruption::FRAGMENT {
+                    "banked-rechecked"
+                } else {
+                    "banked-flagged"
+                }
+            }
+        } else if matches!(receipt.as_str(), "REVIEW" | "ERROR") {
             manual += 1;
             "flagged"
         } else {
@@ -592,7 +632,9 @@ fn collect_inner(
         decisions += choices;
     }
     write_new(&stage.join("index.tsv"), &index)?;
-    let gap = if interrupted {
+    let gap = if bank {
+        "\n\n**Incomplete:** 11,048 preserved outcomes or prefixes, including 2,855 banked pairs and one complete tape independently rechecked after a truncated copy. 1,240 unavailable assignments in partition 2 of 3. These are not losses or replacements. See [the bank inventory and the second interruption](../../FOREST-INTERRUPTION.md#the-second-interruption)."
+    } else if interrupted {
         "\n\n**Incomplete:** 8,192 preserved outcomes; 4,096 unavailable on partition 1 of 3. Rows marked `unavailable` have no outcome, replay or journal. Neither a loss nor a retry. [Incident and analysis rule](../../FOREST-INTERRUPTION.md)."
     } else {
         ""

@@ -167,6 +167,7 @@ fn visit(
             .ok_or("missing Boulder count")?,
     )?;
     let index = fs::read_to_string(dir.join("index.tsv"))?;
+    let mut paired_ids = String::new();
     let mut rows = index.lines();
     if rows.next()
         != Some("game\tseed\torder\tframes\twins\tdecisions\tstate\treview\tlast_fingerprint")
@@ -182,9 +183,8 @@ fn visit(
         let n = id.parse::<usize>()?;
         if state == "unavailable" {
             if n != first + i
-                || first != forest_trial::START
+                || !matches!((first, i % 3), (forest_trial::START, 1) | (311299, 2))
                 || i >= N
-                || i % 3 != 1
                 || !frames.is_empty()
                 || !wins.is_empty()
                 || !values[5].is_empty()
@@ -196,6 +196,9 @@ fn visit(
             }
             c.missing[usize::from(Arm::assigned(n) == Arm::Scout)] += 1;
             continue;
+        }
+        if first == 311299 && i % 3 == 2 && n != super::wave::interruption::FRAGMENT {
+            writeln!(paired_ids, "{n}")?;
         }
         let w = wins.parse::<usize>()?;
         if n != first + i || fp.len() != 64 || i >= N {
@@ -221,7 +224,14 @@ fn visit(
     }
     if !winners.is_empty()
         || c.gates[0] + c.missing.iter().sum::<usize>() != N
-        || !(c.missing == [0; 2] || first == forest_trial::START && c.missing == [2048; 2])
+        || match first {
+            forest_trial::START => c.missing != [2048; 2],
+            311299 => {
+                c.missing != [615, 625]
+                    || super::bank_ids_digest(&paired_ids)? != super::wave::interruption::PAIRED
+            }
+            _ => c.missing != [0; 2],
+        }
         || c.paths.iter().map(|p| p[0]).sum::<usize>() != c.gates[1]
     {
         return Err("incomplete wave review".into());

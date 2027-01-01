@@ -69,20 +69,29 @@ pub(super) fn append(
         return Ok(());
     }
     let expected = (last + 1 - forest_trial::START) / 2;
-    if t.iter().zip(missing).any(|(r, m)| r[0] + m != expected)
-        || !matches!(missing, [0, 0] | [2048, 2048])
-    {
+    let second_loss = last >= 311299;
+    let required = if second_loss {
+        [2663, 2673]
+    } else {
+        [2048, 2048]
+    };
+    if t.iter().zip(missing).any(|(r, m)| r[0] + m != expected) || missing != required {
         return Err("missing assigned trial games".into());
     }
     if missing != [0; 2] {
         let d = t[1][3] as i64 - t[0][3] as i64;
+        let gap = if second_loss {
+            "2,663 control and 2,673 scout assignments unavailable"
+        } else {
+            "2,048 per arm unavailable"
+        };
         writeln!(
             out,
-            "\n## Incomplete Forest trial: {}–{}\n\n**No promotion.** {expected} assigned per arm; 2,048 per arm unavailable. Observed totals only, no replacement draws. The assigned difference in Boulder counts (scout minus control) could be anywhere from {} to {}. See [loss record](../../FOREST-INTERRUPTION.md).\n",
+            "\n## Incomplete Forest trial: {}–{}\n\n**No promotion.** {expected} assigned per arm; {gap}. Observed totals only, no replacement draws. The assigned difference in Boulder counts (scout minus control) could be anywhere from {} to {}. See [loss record](../../FOREST-INTERRUPTION.md).\n",
             forest_trial::START,
             last,
-            d - 2048,
-            d + 2048
+            d - missing[0] as i64,
+            d + missing[1] as i64
         )?;
         for (name, r) in ["Control", "Scout more"].into_iter().zip(t) {
             writeln!(
@@ -168,6 +177,19 @@ fn wrong_and_missing_arms_fail_closed() {
     record(&mut t, n + 1, 0, "", false, true).unwrap();
     assert_eq!(t, [[1, 1, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 1, 0, 0]]);
     assert!(append(&mut String::new(), t, [0; 2], n + 3).is_err());
+}
+#[test]
+fn two_losses_use_directional_bounds_and_never_promote() {
+    let mut t = [[0; 8]; 2];
+    t[0][0] = 36864 - 2663;
+    t[1][0] = 36864 - 2673;
+    t[1][3] = 15;
+    let last = forest_trial::END - 1;
+    let mut out = String::new();
+    append(&mut out, t, [2663, 2673], last).unwrap();
+    assert!(out.contains("-2648 to 2688") && out.contains("No promotion"));
+    assert!(append(&mut out, t, [2673, 2663], last).is_err());
+    assert!(append(&mut out, [[36864; 8]; 2], [0; 2], last).is_err());
 }
 #[test]
 fn missing_data_blocks_promotion_even_with_large_apparent_gain() {

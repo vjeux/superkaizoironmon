@@ -301,9 +301,33 @@ mod forest_trial;
 mod strategy;
 #[path = "review-round/wave.rs"]
 mod wave;
+fn bank_ids_digest(ids: &str) -> Result<String> {
+    use std::process::Stdio;
+    let mut child = Command::new("sha256sum")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()?;
+    child
+        .stdin
+        .take()
+        .ok_or("digest pipe")?
+        .write_all(ids.as_bytes())?;
+    let o = child.wait_with_output()?;
+    if !o.status.success() {
+        return Err("digest failed".into());
+    }
+    Ok(String::from_utf8(o.stdout)?
+        .split_whitespace()
+        .next()
+        .ok_or("no hash")?
+        .to_owned())
+}
 fn main() -> Result<()> {
     let args = env::args().skip(1).collect::<Vec<_>>();
     match args.as_slice(){
+    [mode] if mode=="rebuild-fragment-318738"=>wave::interruption::rebuild_fragment(),
+    [mode,file] if mode=="bank-inventory-311299"=>wave::interruption::inventory(file),
+    [mode,file,dest,root] if mode=="archive-bank-311299"=>wave::archive_banked_trial(file,dest,Path::new(root)),
     [mode,file,dest,root] if mode=="archive-loss-262147"=>wave::archive_interrupted_trial(file,dest,Path::new(root)),
     [mode,num,dest] if mode=="extension"=>extension::export(num.parse()?,dest),
     [mode,root] if mode=="forest-design"=>{print!("{}",strategy::design::run(Path::new(root))?);Ok(())},
