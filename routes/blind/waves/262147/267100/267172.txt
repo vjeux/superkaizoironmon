@@ -1,0 +1,218 @@
+#1 frame 9791
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | DONPHAN L5 HP 32/32 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[32, 14, 13, 7, 8, 16] status=00
+vs WYNAUT L8 bar 48/48 public types=[14, 14] BST=260
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7805 transitions=26342 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=7298,clear=1441,ko=859 2:n=768,value=5367,clear=368,ko=398 3:n=768,value=5655,clear=385,ko=382 4:n=2304,value=7536,clear=1477,ko=827
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10230
+battle lab wins=0 map=4003 | DONPHAN L5 HP 18/32 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[32, 14, 13, 7, 8, 16] status=00
+vs WYNAUT L8 bar 11/48 public types=[14, 14] BST=260
+Exposure: since previous prompt HP 32 -> 18, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 9 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=221 transitions=10764 predictor=pressure reply-window-loss=Some(14) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=1628,clear=151,ko=617 2:n=768,value=1628,clear=151,ko=617 3:n=2304,value=1798,clear=482,ko=1822 4:n=2304,value=10047,clear=1893,ko=411
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26944
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild GYARADOS L5: flee or spend medicine; HP 13/36 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27834
+wild BRELOOM L5: flee or spend medicine; HP 13/36 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 37331
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: DONPHAN L6 WATER VEIL [36, 15, 14, 8, 9, 18] ["BARRIER", "GROWTH", "ICE BALL", "METEOR MASH"] strength=3024
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 36/36 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 38234
+Forest: EXEGGUTOR L5; commit on capture, without checking its stats | map 1000 level 6 HP 36/36 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 520, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 39003
+Forest: LANTURN L8; commit on capture, without checking its stats | map 1000 level 6 HP 36/36 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 460, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 40095
+Forest: EXEGGUTOR L8; commit on capture, without checking its stats | map 1000 level 6 HP 36/36 status 00 bag [13]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 520, encounter 3. Compare potential to capture exposure without seeing stats.
+#9 frame 40095
+wild capture: 4 throws in budget, HP 36/36; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 41334
+wild capture: 3 throws in budget, HP 3/36; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+Exposure: item0: If the observed 33 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 0 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0
+Alternative: ball
+commit	10	flee	Break off a catch when another observed hit would knock out the lead.
+#11 frame 41334
+wild EXEGGUTOR L8: flee or spend medicine; HP 3/36 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	11	item0	Treat urgent damage or status in battle before attempting another escape.
+#12 frame 42368
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 23/36 status 00 bag []
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 50733
+battle trainer wins=1 map=1000 | DONPHAN L6 HP 36/36 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[36, 15, 14, 8, 9, 18] status=00
+vs WOBBUFFET L9 bar 48/48 public types=[14, 14] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=24841 transitions=68010 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=7466,clear=2316,ko=1748 2:n=1536,value=6966,clear=741,ko=652 3:n=1536,value=7004,clear=764,ko=652 4:n=4608,value=7834,clear=2586,ko=1782
+Alternative: move1
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 51357
+battle trainer wins=1 map=1000 | DONPHAN L6 HP 22/36 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[36, 22, 14, 8, 9, 18] status=00
+vs WOBBUFFET L9 bar 33/48 public types=[14, 14] BST=405
+Exposure: since previous prompt HP 36 -> 22, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 9 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1569 transitions=30282 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=2453,clear=354,ko=1182 2:n=1536,value=2600,clear=368,ko=1168 3:n=4608,value=2870,clear=1206,ko=3402 4:n=4608,value=4435,clear=1690,ko=2918
+Alternative: move3
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 51896
+battle trainer wins=1 map=1000 | DONPHAN L6 HP 22/36 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[36, 22, 14, 8, 9, 18] status=00
+vs WOBBUFFET L9 bar 31/48 public types=[14, 14] BST=405
+Exposure: since previous prompt HP 22 -> 22, opposing bar 33 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 8 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2271 transitions=34143 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=2951,clear=405,ko=1131 2:n=1536,value=2627,clear=369,ko=1166 3:n=4608,value=3196,clear=1304,ko=3303 4:n=4608,value=4542,clear=1720,ko=2888
+Alternative: move3
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 52356
+battle trainer wins=1 map=1000 | DONPHAN L6 HP 22/36 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[36, 22, 14, 8, 9, 18] status=00
+vs WOBBUFFET L9 bar 14/48 public types=[14, 14] BST=405
+Exposure: since previous prompt HP 22 -> 22, opposing bar 31 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: BARRIER power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 7 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=496 transitions=27196 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=7568,clear=2616,ko=1992 2:n=1536,value=6844,clear=792,ko=744 3:n=1536,value=7472,clear=871,ko=665 4:n=4608,value=10739,clear=3615,ko=993
+Alternative: move1
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 53487
+level-up: MUDDY WATER power=95 acc=85 type=11 prio=0
+1: BARRIER power=0 acc=0 type=14 prio=0
+2: GROWTH power=0 acc=0 type=0 prio=0
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	17	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#18 frame 54409
+battle trainer wins=1 map=1000 | DONPHAN L9 HP 35/49 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[49, 31, 19, 10, 11, 25] status=00
+vs MR. MIME L9 bar 45/48 public types=[14, 14] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 0 physical ability-adjusted acc=85 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=14112 transitions=61257 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=9884,clear=3800,ko=1326 2:n=5136,value=9937,clear=3816,ko=1314 3:n=2064,value=9397,clear=1463,ko=597
+Alternative: move1
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 54943
+battle trainer wins=1 map=1000 | DONPHAN L9 HP 23/49 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[49, 31, 19, 10, 16, 25] status=00
+vs MR. MIME L9 bar 42/48 public types=[14, 14] BST=460
+Exposure: since previous prompt HP 35 -> 23, opposing bar 45 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 39 status ability-adjusted acc=100
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 0 physical ability-adjusted acc=85 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [1, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=6166 transitions=46999 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=7598,clear=3076,ko=2060 2:n=5136,value=7174,clear=2927,ko=2209 3:n=2064,value=6751,clear=1116,ko=947
+Alternative: move2
+commit	19	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 55485
+battle trainer wins=1 map=1000 | DONPHAN L9 HP 23/49 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[49, 31, 19, 10, 22, 25] status=00
+vs MR. MIME L9 bar 40/48 public types=[14, 14] BST=460
+Exposure: since previous prompt HP 23 -> 23, opposing bar 42 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 38 status ability-adjusted acc=100
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 0 physical ability-adjusted acc=85 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [1, 0, 0, 2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=4099 transitions=42276 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=10247,clear=3986,ko=1150 2:n=2064,value=9028,clear=1435,ko=629 3:n=5136,value=9239,clear=3642,ko=1494
+Alternative: move3
+commit	20	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 57391
+battle trainer wins=1 map=1000 | DONPHAN L9 HP 2/49 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[49, 52, 19, 10, 33, 25] status=00
+vs MR. MIME L9 bar 32/48 public types=[14, 14] BST=460
+Exposure: since previous prompt HP 23 -> 2, opposing bar 40 -> 32. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 36 status ability-adjusted acc=100
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 0 physical ability-adjusted acc=85 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [3, 0, 0, 4, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=24 transitions=12417 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=-975,clear=9,ko=5127 2:n=2064,value=-1000,clear=0,ko=2064 3:n=5136,value=-1000,clear=0,ko=5136
+Alternative: move3
+commit	21	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=57497 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,58 @@
+#1 frame 9847
+Bedroom PC withdrawn; bag IDs [26]
+battle lab wins=0 map=4003 | MANKEY L5 HP 20/20 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[20, 14, 12, 9, 8, 10] status=00
+vs RHYHORN L8 bar 48/48 public types=[4, 5] BST=345
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+3: TWISTER power=40 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1087 transitions=12982 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=768,value=2320,clear=191,ko=577 2:n=2304,value=4846,clear=1006,ko=1298 3:n=768,value=2423,clear=197,ko=571 4:n=2304,value=5214,clear=1069,ko=1235
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10449
+battle lab wins=0 map=4003 | MANKEY L5 HP 20/20 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[20, 7, 12, 9, 8, 10] status=00
+vs RHYHORN L8 bar 34/48 public types=[4, 5] BST=345
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+3: TWISTER power=40 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 9 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-2, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1006 transitions=12602 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=768,value=3053,clear=233,ko=535 2:n=2304,value=6074,clear=1216,ko=1088 3:n=768,value=2668,clear=211,ko=557 4:n=2304,value=4933,clear=1021,ko=1283
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11169
+level-up: UPROAR power=50 acc=100 type=0 prio=0
+1: SLUDGE power=65 acc=100 type=3 prio=0
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0
+3: TWISTER power=40 acc=100 type=16 prio=0
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37278
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MANKEY L8 DRIZZLE [26, 20, 17, 12, 10, 13] ["SLUDGE", "RAZOR LEAF", "TWISTER", "REVENGE"] strength=16068
+Checkpoint: crossing-v1 estimated scout minus keep value -0.005343; synthetic estimate, before any Forest scouting.
+Checkpoint: Forest trial v1 control gain=-0.005343037931336312 margin=true seek=false
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 26/26 status 00 bag [26, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 39061
+wild TROPIUS L8: flee or spend medicine; HP 15/26 status=00
+item0: id=26 heal=50
+item1: id=13 heal=20
+item2: id=20 heal=999
+legal: flee item0 item1 item2
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=39261 wins=1 status=t47,45: lead fainted in field or wild encounter

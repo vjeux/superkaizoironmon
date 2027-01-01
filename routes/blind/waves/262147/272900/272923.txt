@@ -1,0 +1,128 @@
+#1 frame 9861
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | POLIWHIRL L5 HP 19/19 STATIC effective [hp,atk,def,spe,spa,spd]=[19, 17, 16, 7, 11, 10] status=00
+vs MAGNETON L8 bar 48/48 public types=[13, 8] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: RAGE power=20 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1221 transitions=13258 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=1638,clear=152,ko=616 2:n=2304,value=4088,clear=876,ko=1428 3:n=768,value=3055,clear=233,ko=535 4:n=2304,value=3253,clear=733,ko=1571
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10379
+battle lab wins=0 map=4003 | POLIWHIRL L5 HP 10/19 STATIC effective [hp,atk,def,spe,spa,spd]=[19, 17, 16, 7, 11, 10] status=00
+vs MAGNETON L8 bar 17/48 public types=[0, 0] BST=465
+Exposure: since previous prompt HP 19 -> 10, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: RAGE power=20 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=82 transitions=8710 predictor=pressure reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=203,clear=69,ko=699 2:n=2304,value=9857,clear=1860,ko=444 3:n=768,value=939,clear=111,ko=657 4:n=2304,value=6129,clear=1222,ko=1082
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10995
+level-up: RAZOR LEAF power=55 acc=95 type=12 prio=0
+1: RAGE power=20 acc=100 type=0 prio=0 contact
+2: SONICBOOM power=1 acc=90 type=0 prio=0
+3: SACRED FIRE power=100 acc=95 type=10 prio=0
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 25926
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SLOWPOKE L5: flee or spend medicine; HP 20/24 status=10
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26218
+wild SLOWPOKE L5: flee or spend medicine; HP 17/24 status=10
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27479
+wild SLOWPOKE L5: flee or spend medicine; HP 17/24 status=10
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 27979
+wild SLOWPOKE L5: flee or spend medicine; HP 13/24 status=10
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 28422
+wild SLOWPOKE L5: flee or spend medicine; HP 10/24 status=10
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 28865
+wild SLOWPOKE L5: flee or spend medicine; HP 7/24 status=10
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	9	item1	Treat urgent damage or status in battle before attempting another escape.
+#10 frame 39311
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: POLIWHIRL L8 STATIC [24, 25, 23, 9, 16, 13] ["RAZOR LEAF", "SONICBOOM", "SACRED FIRE", "REVENGE"] strength=12285
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 24/24 status 00 bag [205]
+legal: keep scout
+Alternative: keep
+commit	10	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#11 frame 40214
+Forest: MACHAMP L5; commit on capture, without checking its stats | map 1000 level 8 HP 24/24 status 00 bag [205]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 5, public BST 505, encounter 1. Compare potential to capture exposure without seeing stats.
+#12 frame 40866
+Forest: ELECTRODE L8; commit on capture, without checking its stats | map 1000 level 8 HP 24/24 status 00 bag [205]
+legal: catch pass keep
+Alternative: pass
+commit	12	catch	Forest candidate: level 8, public BST 480, encounter 2. Compare potential to capture exposure without seeing stats.
+#13 frame 40866
+wild capture: 4 throws in budget, HP 24/24; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 53675
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | ELECTRODE L8 HP 30/30 IMMUNITY effective [hp,atk,def,spe,spa,spd]=[30, 24, 18, 19, 14, 19] status=00
+vs DODRIO L9 bar 48/48 public types=[0, 2] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=2 slower=22. Not observed enemy speed.
+1: DOOM DESIRE power=120 acc=85 type=8 prio=0 PP 5 physical ability-adjusted acc=85
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=14170 transitions=65565 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=8781,clear=3889,ko=2187 4:n=6144,value=8564,clear=3804,ko=2248
+Alternative: move4
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54016
+battle trainer wins=1 map=1000 | ELECTRODE L8 HP 8/30 IMMUNITY effective [hp,atk,def,spe,spa,spd]=[30, 24, 18, 19, 14, 19] status=00
+vs DODRIO L9 bar 39/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 30 -> 8, opposing bar 48 -> 39. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=2 slower=22. Not observed enemy speed.
+1: DOOM DESIRE power=120 acc=85 type=8 prio=0 PP 5 physical ability-adjusted acc=85
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 14 special ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=90 transitions=14261 predictor=smart-partial reply-window-loss=Some(22) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-952,clear=20,ko=6124 4:n=6144,value=-917,clear=35,ko=6109
+Alternative: move2
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=54248 wins=1 status=t47,45: lead fainted

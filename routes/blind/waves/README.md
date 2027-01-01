@@ -204,6 +204,14 @@ Lapras beat the eighth Route 3 trainer, got past Misty and made it to the third 
 
 [Pre-trial design check](../FOREST-DESIGN.md): the proposed Forest change would touch only 4.43% of all starts in the preceding 12 waves. Even a half percentage point benefit among those runners would translate to only about eight extra badges in a 36,864-draw arm. That is a sizing example, not a measured gain.
 
+## Wave 262,147: incomplete Forest experiment
+
+[Games 262,147–274,434](262147/README.md) have 12,288 assignments, **8,192 verified outcomes or prefixes and 4,096 unavailable**. The [incident record](../FOREST-INTERRUPTION.md) explains why. We checked 72,685 decisions in the two preserved partitions. There were 107 holds, one no-starter and 18 Boulder Badges among those records. No replacement worlds were drawn. New batches now copy [completed replay evidence](../../../tools/tas/src/bin/wave-report/bank.rs) to a second machine as each receipt arrives, independently of the final ordered export.
+
+The [observed counts](262147/STRATEGY.md) were 6 and 12 badges respectively for control and additional scouting. Most of that gap came from **unaffected games**: among the 172 and 175 marginal choices there were zero and two badges. This is neither a complete experiment nor evidence for rollout. The [sensitivity calculation](../FOREST-DESIGN.md) also rules out relying on a short test of the fourth throw alone. [Matched catch tests](../FOREST-CATCH.md) show why scoring captures instead of badges can even point in the wrong direction.
+
+[Forretress 269,196](262147/269100/269196.txt) was assigned the additional-scouting arm but had score −0.16677. Either policy would have kept the starter. A separate [stock replay](262147/269100/269196.badges.tsv) verified three badges and all 385,930 masks (LE16 SHA-256 `3ca5f7bfb429620eeec0a13f6939ac5ce839e43ac32b196b2c07b5f2cae60391`). After 52 trainer wins, Forretress met a Gyarados in Rock Tunnel that survived Megahorn and used Ember against the Bug/Steel runner. The prior turn it had loafed around and restored health with Berry Juice. There was no offered medicine. [Tape](262147/269100/269196.route) · [what-if review](262147/269100/269196.tsv).
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

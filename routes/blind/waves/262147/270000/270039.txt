@@ -1,0 +1,76 @@
+#1 frame 9801
+Bedroom PC withdrawn; bag IDs [68]
+battle lab wins=0 map=4003 | MARSHTOMP L5 HP 24/24 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[24, 14, 11, 11, 13, 8] status=00
+vs BULBASAUR L8 bar 48/48 public types=[12, 3] BST=318
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=6 slower=30. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: TRICK power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=2246 transitions=15621 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=5831,clear=1323,ko=1268 3:n=1056,value=3107,clear=325,ko=730 4:n=2592,value=3449,clear=864,ko=1727
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10563
+level-up: POISON FANG power=50 acc=100 type=3 prio=0 contact
+1: BLIZZARD power=120 acc=70 type=15 prio=0
+2: TRICK power=0 acc=100 type=14 prio=0
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36141
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MARSHTOMP L6 OWN TEMPO [26, 16, 12, 13, 14, 8] ["BLIZZARD", "POISON FANG", "RAPID SPIN", "SUPERPOWER"] strength=10816
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 26/26 status 00 bag [68, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37142
+Forest: MAGNEMITE L5; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [68, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 5, public BST 325, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37453
+wild MAGNEMITE L5: flee or spend medicine; HP 21/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37761
+wild MAGNEMITE L5: flee or spend medicine; HP 15/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 38071
+wild MAGNEMITE L5: flee or spend medicine; HP 9/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 38221
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 9/26 status 00 bag [68, 13]
+legal: press center
+Alternative: press
+commit	8	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#9 frame 46577
+battle trainer wins=1 map=1000 | MARSHTOMP L6 HP 26/26 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[26, 16, 12, 13, 14, 8] status=00
+vs KABUTO L9 bar 48/48 public types=[5, 11] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2151 transitions=28322 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=8152,clear=2767,ko=1841 2:n=1536,value=7755,clear=885,ko=651 3:n=1536,value=7694,clear=879,ko=657 4:n=4608,value=9369,clear=3116,ko=1492
+Alternative: move1
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=46737 wins=1 status=t47,45: lead fainted
