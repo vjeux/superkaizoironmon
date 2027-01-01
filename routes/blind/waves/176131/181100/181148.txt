@@ -1,0 +1,206 @@
+#1 frame 9948
+Bedroom PC withdrawn; bag IDs [73]
+battle lab wins=0 map=4003 | SWELLOW L5 HP 21/21 STENCH effective [hp,atk,def,spe,spa,spd]=[21, 26, 8, 6, 13, 11] status=00
+vs OCTILLERY L8 bar 48/48 public types=[11, 11] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2236 transitions=13730 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2304,value=1189,clear=378,ko=1926 2:n=768,value=682,clear=97,ko=671 3:n=2304,value=1218,clear=383,ko=1921 4:n=768,value=247,clear=72,ko=696
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10487
+battle lab wins=0 map=4003 | SWELLOW L5 HP 4/21 STENCH effective [hp,atk,def,spe,spa,spd]=[21, 26, 8, 6, 13, 11] status=00
+vs OCTILLERY L8 bar 22/48 public types=[11, 11] BST=480
+Exposure: since previous prompt HP 21 -> 4, opposing bar 48 -> 22. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=18 transitions=6332 predictor=pressure reply-window-loss=Some(17) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=768,value=-860,clear=8,ko=760 2:n=2304,value=-837,clear=28,ko=2276 3:n=2304,value=-322,clear=116,ko=2188 4:n=768,value=-912,clear=5,ko=763
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11412
+level-up: WEATHER BALL power=50 acc=100 type=0 prio=0
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact
+2: MUD SHOT power=55 acc=95 type=4 prio=0
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 25322
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild TAUROS L5: flee or spend medicine; HP 27/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 25603
+wild TAUROS L5: flee or spend medicine; HP 15/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 25806
+wild TAUROS L5: flee or spend medicine; HP 9/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	6	item1	Treat urgent damage or status in battle before attempting another escape.
+#7 frame 36251
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SWELLOW L8 STENCH [28, 39, 10, 8, 17, 15] ["WEATHER BALL", "MUD SHOT", "WING ATTACK", "CRUNCH"] strength=16800
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 28/28 status 00 bag [73]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 37264
+Forest: STARMIE L5; commit on capture, without checking its stats | map 1000 level 8 HP 28/28 status 00 bag [73]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 520, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 37868
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 8 HP 9/28 status 00 bag [73]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 45507
+battle trainer wins=1 map=1000 | SWELLOW L8 HP 28/28 STENCH effective [hp,atk,def,spe,spa,spd]=[28, 39, 10, 8, 17, 15] status=00
+vs GRIMER L9 bar 48/48 public types=[3, 3] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=618 transitions=21398 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13209,clear=1365,ko=171 2:n=4608,value=14045,clear=4311,ko=297 3:n=4608,value=13579,clear=4193,ko=415 4:n=1536,value=12827,clear=1333,ko=203
+Alternative: move3
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 46550
+battle trainer wins=1 map=1000 | SWELLOW L9 HP 30/30 STENCH effective [hp,atk,def,spe,spa,spd]=[30, 44, 11, 9, 19, 17] status=00
+vs SHIFTRY L9 bar 48/48 public types=[12, 17] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 13 physical ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=537 transitions=21593 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12961,clear=4023,ko=585 2:n=1536,value=12897,clear=1336,ko=200 3:n=4608,value=14311,clear=4380,ko=228 4:n=1536,value=12440,clear=1295,ko=241
+Alternative: move1
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 47898
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 34/34 status 00 bag [73, 85, 216]
+legal: press center
+Alternative: center
+commit	12	press	Preserve high health and avoid extra wild encounters on the return trip.
+#13 frame 48901
+battle trainer wins=2 map=1000 | SWELLOW L11 HP 34/34 STENCH effective [hp,atk,def,spe,spa,spd]=[34, 52, 12, 9, 22, 19] status=00
+vs POOCHYENA L11 bar 48/48 public types=[17, 17] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 13 physical ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=199 transitions=17244 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14796,clear=4494,ko=114 2:n=1536,value=14786,clear=1500,ko=36 3:n=4608,value=14958,clear=4527,ko=81 4:n=1536,value=13842,clear=1420,ko=116
+Alternative: move1
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 49751
+battle trainer wins=2 map=1000 | SWELLOW L12 HP 25/37 STENCH effective [hp,atk,def,spe,spa,spd]=[37, 57, 13, 9, 24, 21] status=00
+vs KABUTO L11 bar 48/48 public types=[5, 11] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=2 slower=45. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 13 physical ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=652 transitions=22071 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10794,clear=1184,ko=352 2:n=4608,value=12758,clear=4115,ko=493 3:n=4608,value=11095,clear=3645,ko=963 4:n=1536,value=10552,clear=1160,ko=376
+Alternative: move3
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 50161
+battle trainer wins=2 map=1000 | SWELLOW L12 HP 25/37 STENCH effective [hp,atk,def,spe,spa,spd]=[37, 57, 13, 9, 24, 21] status=00
+vs KABUTO L11 bar 48/48 public types=[5, 11] BST=355
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=2 slower=45. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 12 physical ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1186 transitions=27439 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12582,clear=1356,ko=180 2:n=4608,value=13477,clear=4305,ko=303 3:n=4608,value=12583,clear=4074,ko=534 4:n=1536,value=12605,clear=1357,ko=179
+Alternative: move3
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 50808
+battle trainer wins=2 map=1000 | SWELLOW L12 HP 25/37 STENCH effective [hp,atk,def,spe,spa,spd]=[37, 57, 13, 9, 24, 21] status=00
+vs KABUTO L11 bar 1/48 public types=[5, 11] BST=355
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=2 slower=45. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 11 physical ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=8 transitions=12361 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14323,clear=1498,ko=38 2:n=1536,value=14272,clear=1494,ko=42 3:n=4608,value=14340,clear=4499,ko=109 4:n=4608,value=14340,clear=4499,ko=109
+Alternative: move3
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 51201
+battle trainer wins=2 map=1000 | SWELLOW L12 HP 3/37 STENCH effective [hp,atk,def,spe,spa,spd]=[37, 57, 13, 9, 24, 21] status=00
+vs KABUTO L11 bar 1/48 public types=[5, 11] BST=355
+Exposure: since previous prompt HP 25 -> 3, opposing bar 1 -> 1. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=2 slower=45. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 11 physical ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3 transitions=12293 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=6940,clear=852,ko=684 2:n=1536,value=6595,clear=815,ko=721 3:n=4608,value=6934,clear=2554,ko=2054 4:n=4608,value=6934,clear=2554,ko=2054
+Alternative: move3
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 51778
+level-up: DRAGON RAGE power=1 acc=100 type=16 prio=0
+1: WEATHER BALL power=50 acc=100 type=0 prio=0
+2: MUD SHOT power=55 acc=95 type=4 prio=0
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	18	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#19 frame 52074
+battle trainer wins=2 map=1000 | SWELLOW L13 HP 5/39 STENCH effective [hp,atk,def,spe,spa,spd]=[39, 61, 13, 10, 25, 22] status=00
+vs BUTTERFREE L11 bar 48/48 public types=[6, 2] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: MUD SHOT power=55 acc=95 type=4 prio=0 PP 11 physical ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=48 transitions=12906 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12,clear=362,ko=4774 3:n=5136,value=912,clear=682,ko=4454 4:n=2064,value=-409,clear=85,ko=1979
+Alternative: move1
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=52389 wins=2 status=done: lead fainted

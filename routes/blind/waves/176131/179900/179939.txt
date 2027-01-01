@@ -1,0 +1,213 @@
+#1 frame 9807
+Bedroom PC withdrawn; bag IDs [68]
+battle lab wins=0 map=4003 | MURKROW L5 HP 26/26 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[26, 14, 7, 11, 13, 9] status=00
+vs DIGLETT L8 bar 48/48 public types=[4, 4] BST=265
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=4 slower=26. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+2: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+3: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1185 transitions=14414 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=6530,clear=1460,ko=1132 2:n=1056,value=5247,clear=494,ko=562 4:n=2592,value=6476,clear=1449,ko=1143
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10223
+battle lab wins=0 map=4003 | MURKROW L5 HP 26/26 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[26, 14, 7, 11, 13, 9] status=00
+vs DIGLETT L8 bar 16/48 public types=[4, 4] BST=265
+Exposure: since previous prompt HP 26 -> 26, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=4 slower=26. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+2: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+3: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+4: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=39 transitions=7392 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=10986,clear=2310,ko=282 2:n=1056,value=8581,clear=754,ko=302 4:n=2592,value=10491,clear=2216,ko=376
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26033
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild PINECO L5: flee or spend medicine; HP 25/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26920
+wild NIDORINA L5: flee or spend medicine; HP 25/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 36501
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MURKROW L7 HUGE POWER [33, 17, 8, 15, 16, 11] ["AURORA BEAM", "COVET", "GUILLOTINE", "SPIKE CANNON"] strength=4320
+Checkpoint: crossing-v1 estimated scout minus keep value +0.040444; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 33/33 status 00 bag [68, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 37430
+Forest: HOPPIP L8; commit on capture, without checking its stats | map 1000 level 7 HP 33/33 status 00 bag [68, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 250, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 38208
+Forest: DUSCLOPS L6; commit on capture, without checking its stats | map 1000 level 7 HP 33/33 status 00 bag [68, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 455, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 38959
+Forest: CORPHISH L5; commit on capture, without checking its stats | map 1000 level 7 HP 33/33 status 00 bag [68, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 308, encounter 3. Compare potential to capture exposure without seeing stats.
+#9 frame 39764
+Forest: KABUTOPS L8; commit on capture, without checking its stats | map 1000 level 7 HP 33/33 status 00 bag [68, 13]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 495, encounter 4. Compare potential to capture exposure without seeing stats.
+#10 frame 39764
+wild capture: 4 throws in budget, HP 33/33; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 40651
+wild capture: 3 throws in budget, HP 28/33; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 5 HP loss repeats: failed throw or failed escape -> 23 HP; heal 20 then take a hit -> 28 HP; heal then two hits -> 23 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 52730
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | KABUTOPS L8 HP 47/47 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[47, 14, 25, 9, 20, 13] status=00
+vs CAMERUPT L9 bar 48/48 public types=[10, 4] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move4
+Tree: nodes=39750 transitions=84408 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=1998,clear=278,ko=2446 4:n=6144,value=2070,clear=336,ko=2445
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53285
+battle trainer wins=1 map=1000 | KABUTOPS L8 HP 41/47 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[47, 14, 25, 9, 10, 13] status=00
+vs CAMERUPT L9 bar 28/48 public types=[10, 4] BST=460
+Exposure: since previous prompt HP 47 -> 41, opposing bar 48 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move4 item1
+Tree: nodes=36348 transitions=85082 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=3099,clear=752,ko=2702 4:n=6144,value=2971,clear=693,ko=2701
+Alternative: move4
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 53687
+battle trainer wins=1 map=1000 | KABUTOPS L8 HP 32/47 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[47, 14, 25, 9, 10, 13] status=00
+vs CAMERUPT L9 bar 28/48 public types=[10, 4] BST=460
+Exposure: since previous prompt HP 41 -> 32, opposing bar 28 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move4 item1
+Tree: nodes=35671 transitions=75313 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=1436,clear=384,ko=3874 4:n=6144,value=1365,clear=340,ko=3875
+Alternative: move4
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54180
+battle trainer wins=1 map=1000 | KABUTOPS L8 HP 26/47 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[47, 14, 25, 9, 10, 13] status=00
+vs CAMERUPT L9 bar 22/48 public types=[10, 4] BST=460
+Exposure: since previous prompt HP 32 -> 26, opposing bar 28 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 19 physical ability-adjusted acc=85
+3: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move4 item1
+Tree: nodes=21412 transitions=68729 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=3035,clear=1422,ko=3748 4:n=6144,value=2930,clear=1396,ko=3734
+Alternative: move4
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 54746
+battle trainer wins=1 map=1000 | KABUTOPS L8 HP 13/47 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[47, 14, 25, 9, 10, 13] status=00
+vs CAMERUPT L9 bar 43/48 public types=[10, 4] BST=460
+Exposure: since previous prompt HP 26 -> 13, opposing bar 22 -> 43. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+3: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move2 move4 item1
+Tree: nodes=8677 transitions=43521 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-729,clear=32,ko=5787 4:n=6144,value=-742,clear=25,ko=5790
+Alternative: move4
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 55263
+battle trainer wins=1 map=1000 | KABUTOPS L8 HP 4/47 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[47, 14, 25, 9, 10, 13] status=00
+vs CAMERUPT L9 bar 40/48 public types=[10, 4] BST=460
+Exposure: since previous prompt HP 13 -> 4, opposing bar 43 -> 40. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+3: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move4 item1
+Tree: nodes=8452 transitions=32396 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=2064,value=-987,clear=1,ko=2059 4:n=5136,value=-994,clear=1,ko=5130 5:n=5136,value=-510,clear=16,ko=4488
+Alternative: move4
+commit	17	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 56050
+battle trainer wins=1 map=1000 | KABUTOPS L8 HP 17/47 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[47, 14, 25, 9, 10, 13] status=00
+vs CAMERUPT L9 bar 38/48 public types=[10, 4] BST=460
+Exposure: since previous prompt HP 4 -> 17, opposing bar 40 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+3: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move4
+Tree: nodes=12068 transitions=44599 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-711,clear=34,ko=5800 4:n=6144,value=-712,clear=33,ko=5799
+Alternative: move4
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 56456
+battle trainer wins=1 map=1000 | KABUTOPS L8 HP 8/47 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[47, 14, 25, 9, 10, 13] status=00
+vs CAMERUPT L9 bar 38/48 public types=[10, 4] BST=460
+Exposure: since previous prompt HP 17 -> 8, opposing bar 38 -> 38. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: MIMIC power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+3: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move4
+Tree: nodes=2118 transitions=23017 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-955,clear=10,ko=6101 4:n=6144,value=-956,clear=10,ko=6101
+Alternative: move4
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=56769 wins=1 status=t47,45: lead fainted

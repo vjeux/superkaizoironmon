@@ -143,6 +143,16 @@ Two controller failures were originally holds, not defeats. [Metang](151555/1531
 
 [Feraligatr, 174,443](163843/174400/174443.txt), met a Tauros with Transform in Vermilion Gym. The copied Slam remained available even though Feraligatr's own Slam was empty. At 21/166 HP the only remaining attack was resisted Powder Snow into a five-column bar. All 12,288 samples predicted a clear, yet Tauros survived and used Slam. This was a forecast error, not a missed selection of an available stronger move.
 
+## Wave 176,131: a second Feraligatr faces Transform
+
+[Games 176,131–188,418](176131/README.md) added 12,288 draws and 104,585 reviews. Thirty-four beat Brock, four reached Route 25 and two beat Surge. There were 170 flagged records, including 130 holds and three with no legal starter.
+
+[Feraligatr, 180,112](176131/180100/180112.txt), was the first Forest encounter. The player committed before inspection and caught it on the first throw, replacing Seadra. It entered Celadon Gym with 65 wins and 212/212 HP, then beat **six** ordinary trainers. Dodrio's Thunder Wave in the fifth fight cut effective Speed from 157 to 39. In the seventh fight, only DragonBreath still had PP. Regice made a Substitute and healed Feraligatr with Present, then used Transform. Our DragonBreath broke the Substitute. Regice could now use Giga Drain despite our empty slot. It took 99 HP, leaving 20/222. The player chose a Potion over DragonBreath. Regice's copied DragonBreath ended the run before Erika, with 71 wins. [Tape](176131/180100/180112.route) · [277 reviews](176131/180100/180112.tsv) · [third badge at 322,735](176131/180100/180112.badges.tsv). Stock replay verified 443,599 frames; expanded little-endian u16 SHA-256 `99c078cff7737703eb3c596b87d12578f9299a4b66e903948ace79f7139f050f`.
+
+[Porygon2, 180,176](176131/180100/180176.txt), reached Rock Tunnel with Speed Boost. After Facade, Jump Kick and poison, it had 32/153 HP against Kangaskhan's 26/48 bar. The planner chose Double-Edge over Rolling Kick. Recoil and a second Jump Kick ended the run at 56 wins. The model projected 4,215 clears in 4,608 samples for Double-Edge, but its alternative was not tested on the cartridge. [Tape](176131/180100/180176.route) · [240 reviews](176131/180100/180176.tsv) · [third badge at 330,684](176131/180100/180176.badges.tsv). Extra stock replay matched at frame 372,756; expanded little-endian u16 SHA-256 `205ac5e0bb61590ee9a2944669b54ca1d5f803c486ec1716d157739c59c931eb`.
+
+[Bulbasaur, 176,972](176131/176900/176972.txt), remains a hold. Taunt blocked Destiny Bond, the only slot the old controller offered. The other positive-PP moves were Swallow and Explosion. Repeated refusals reached the old menu cap; they did not advance battle turns or record a faint.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

@@ -1,0 +1,224 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [20]
+battle lab wins=0 map=4003 | SLOWKING L5 HP 22/22 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[22, 22, 15, 9, 9, 13] status=00
+vs SWINUB L8 bar 48/48 public types=[15, 4] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=5 slower=36. Not observed enemy speed.
+1: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: METAL SOUND power=0 acc=85 type=8 prio=0 PP 40 status ability-adjusted acc=85
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=833 transitions=12528 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=9157,clear=1966,ko=626 3:n=1056,value=8467,clear=747,ko=309 4:n=2592,value=10716,clear=2263,ko=329
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10621
+level-up: STUN SPORE power=0 acc=75 type=12 prio=0
+1: SLEEP TALK power=0 acc=0 type=0 prio=0
+2: METAL SOUND power=0 acc=85 type=8 prio=0
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36045
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SLOWKING L7 OBLIVIOUS [27, 29, 19, 12, 11, 17] ["SLEEP TALK", "METAL SOUND", "OVERHEAT", "HYDRO CANNON"] strength=6936
+Checkpoint: crossing-v1 estimated scout minus keep value -0.028974; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 27/27 status 00 bag [20, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 37829
+wild BAGON L8: flee or spend medicine; HP 24/27 status=00
+item0: id=20 heal=999
+item1: id=13 heal=20
+item2: id=44 heal=20
+legal: flee item0 item1 item2
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 37845
+wild capture: 11 throws in budget, HP 24/27; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	5	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#6 frame 38886
+wild BAGON L8: flee or spend medicine; HP 23/27 status=00
+item0: id=20 heal=999
+item1: id=13 heal=20
+item2: id=44 heal=20
+legal: flee item0 item1 item2
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 38904
+wild capture: 10 throws in budget, HP 23/27; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	7	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#8 frame 41308
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+battle trainer wins=1 map=1000 | SLOWKING L7 HP 23/27 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[27, 29, 19, 12, 11, 17] status=00
+vs WAILMER L9 bar 48/48 public types=[11, 11] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: METAL SOUND power=0 acc=85 type=8 prio=0 PP 40 status ability-adjusted acc=85
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=20 heal=999
+item1: bag id=13 heal=20
+item2: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item0 item1 item2
+Tree: nodes=24645 transitions=72819 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=4608,value=6018,clear=2096,ko=1921 3:n=1536,value=1939,clear=160,ko=745 4:n=1536,value=4289,clear=451,ko=712 5:n=4608,value=4654,clear=1635,ko=2284
+Alternative: item2
+commit	8	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41910
+battle trainer wins=1 map=1000 | SLOWKING L7 HP 15/27 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[27, 29, 19, 12, 11, 17] status=00
+vs WAILMER L9 bar 48/48 public types=[11, 11] BST=400
+Exposure: since previous prompt HP 23 -> 15, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: METAL SOUND power=0 acc=85 type=8 prio=0 PP 39 status ability-adjusted acc=85
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=20 heal=999
+item1: bag id=13 heal=20
+item2: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item0 item1 item2
+Tree: nodes=16956 transitions=54482 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=4608,value=5284,clear=2086,ko=2403 3:n=1536,value=2245,clear=316,ko=1053 4:n=1536,value=3383,clear=467,ko=993 5:n=4608,value=4493,clear=1836,ko=2702
+Alternative: item2
+commit	9	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 42433
+battle trainer wins=1 map=1000 | SLOWKING L7 HP 15/27 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[27, 29, 19, 12, 11, 17] status=00
+vs WAILMER L9 bar 48/48 public types=[11, 11] BST=400
+Exposure: since previous prompt HP 15 -> 15, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: METAL SOUND power=0 acc=85 type=8 prio=0 PP 38 status ability-adjusted acc=85
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=20 heal=999
+item1: bag id=13 heal=20
+item2: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item0 item1 item2
+Tree: nodes=14781 transitions=54179 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=4608,value=8519,clear=3164,ko=1400 3:n=1536,value=5764,clear=737,ko=702 4:n=4608,value=7748,clear=2917,ko=1621 5:n=1536,value=7250,clear=919,ko=596
+Alternative: move4
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 42928
+battle trainer wins=1 map=1000 | SLOWKING L7 HP 6/27 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[27, 29, 19, 12, 11, 17] status=00
+vs WAILMER L9 bar 48/48 public types=[11, 11] BST=400
+Exposure: since previous prompt HP 15 -> 6, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: METAL SOUND power=0 acc=85 type=8 prio=0 PP 37 status ability-adjusted acc=85
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=20 heal=999
+item1: bag id=13 heal=20
+item2: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item0 item1 item2
+Tree: nodes=1847 transitions=24582 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1536,value=-947,clear=6,ko=1530 3:n=1536,value=-706,clear=33,ko=1503 4:n=4608,value=912,clear=661,ko=3947 5:n=4608,value=6586,clear=2597,ko=2007
+Alternative: move4
+commit	11	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 43663
+battle trainer wins=1 map=1000 | SLOWKING L7 HP 18/27 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[27, 29, 19, 12, 11, 17] status=00
+vs WAILMER L9 bar 48/48 public types=[11, 11] BST=400
+Exposure: since previous prompt HP 6 -> 18, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: METAL SOUND power=0 acc=85 type=8 prio=0 PP 37 status ability-adjusted acc=85
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+item1: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item0 item1
+Tree: nodes=8732 transitions=43756 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=4608,value=9134,clear=3367,ko=1229 3:n=1536,value=7198,clear=936,ko=585 4:n=4608,value=8882,clear=3289,ko=1311 5:n=1536,value=8174,clear=1018,ko=517
+Alternative: move4
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 44188
+battle trainer wins=1 map=1000 | SLOWKING L7 HP 18/27 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[27, 29, 19, 12, 11, 17] status=00
+vs WAILMER L9 bar 48/48 public types=[11, 11] BST=400
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: METAL SOUND power=0 acc=85 type=8 prio=0 PP 36 status ability-adjusted acc=85
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+item1: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item0 item1
+Tree: nodes=4450 transitions=39646 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=4608,value=11829,clear=4202,ko=405 3:n=1536,value=9361,clear=1179,ko=342 4:n=1536,value=10913,clear=1311,ko=225 5:n=4608,value=11281,clear=4037,ko=569
+Alternative: item1
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 44588
+battle trainer wins=1 map=1000 | SLOWKING L7 HP 9/27 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[27, 29, 19, 12, 11, 17] status=00
+vs WAILMER L9 bar 48/48 public types=[11, 11] BST=400
+Exposure: since previous prompt HP 18 -> 9, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: METAL SOUND power=0 acc=85 type=8 prio=0 PP 35 status ability-adjusted acc=85
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+item1: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item0 item1
+Tree: nodes=5809 transitions=39904 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=4608,value=6300,clear=2444,ko=2161 3:n=1536,value=4495,clear=634,ko=893 4:n=1536,value=4790,clear=659,ko=876 5:n=4608,value=8064,clear=3032,ko=1570
+Alternative: move2
+commit	14	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 45332
+battle trainer wins=1 map=1000 | SLOWKING L7 HP 8/27 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[27, 29, 19, 12, 11, 17] status=00
+vs WAILMER L9 bar 48/48 public types=[11, 11] BST=400
+Exposure: since previous prompt HP 9 -> 8, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: METAL SOUND power=0 acc=85 type=8 prio=0 PP 35 status ability-adjusted acc=85
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item0
+Tree: nodes=1427 transitions=23487 predictor=smart-partial reply-window-loss=Some(19) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1536,value=-956,clear=5,ko=1531 3:n=1536,value=-694,clear=34,ko=1502 4:n=4608,value=935,clear=660,ko=3948 5:n=4608,value=6199,clear=2468,ko=2135
+Alternative: move4
+commit	15	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 46174
+battle trainer wins=1 map=1000 | SLOWKING L7 HP 8/27 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[27, 29, 19, 12, 11, 17] status=00
+vs WAILMER L9 bar 48/48 public types=[11, 11] BST=400
+Exposure: since previous prompt HP 8 -> 8, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: SLEEP TALK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: METAL SOUND power=0 acc=85 type=8 prio=0 PP 35 status ability-adjusted acc=85
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=26 transitions=12392 predictor=smart-partial reply-window-loss=Some(19) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=-967,clear=5,ko=2059 3:n=5136,value=-683,clear=117,ko=5019 4:n=5136,value=957,clear=744,ko=4392
+Alternative: move3
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=46561 wins=1 status=t47,45: lead fainted

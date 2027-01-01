@@ -1,0 +1,230 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [24]
+battle lab wins=0 map=4003 | HITMONLEE L5 HP 25/25 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[25, 13, 12, 15, 9, 13] status=00
+vs SHROOMISH L8 bar 48/48 public types=[12, 12] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=5 slower=10. Not observed enemy speed.
+1: CLAMP power=35 acc=75 type=11 prio=0 contact PP 10 special ability-adjusted acc=75
+2: GRASSWHISTLE power=0 acc=55 type=12 prio=0 PP 15 status ability-adjusted acc=55
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3936 transitions=20125 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3971,clear=287,ko=481 2:n=2304,value=6752,clear=1344,ko=960 3:n=2304,value=7295,clear=1432,ko=872 4:n=768,value=5707,clear=386,ko=382
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10243
+battle lab wins=0 map=4003 | HITMONLEE L5 HP 18/25 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[25, 13, 12, 15, 9, 13] status=00
+vs SHROOMISH L8 bar 10/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 25 -> 18, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=5 slower=10. Not observed enemy speed.
+1: CLAMP power=35 acc=75 type=11 prio=0 contact PP 10 special ability-adjusted acc=75
+2: GRASSWHISTLE power=0 acc=55 type=12 prio=0 PP 15 status ability-adjusted acc=55
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=87 transitions=8814 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=12130,clear=753,ko=15 2:n=768,value=12262,clear=761,ko=7 3:n=2304,value=12387,clear=2296,ko=8 4:n=2304,value=12443,clear=2303,ko=1
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10773
+level-up: SPIKES power=0 acc=0 type=4 prio=0
+1: CLAMP power=35 acc=75 type=11 prio=0 contact
+2: GRASSWHISTLE power=0 acc=55 type=12 prio=0
+3: BLIZZARD power=120 acc=70 type=15 prio=0
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 35943
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HITMONLEE L6 SWIFT SWIM [28, 14, 13, 17, 10, 15] ["CLAMP", "GRASSWHISTLE", "BLIZZARD", "DOUBLE-EDGE"] strength=13481
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 28/28 status 00 bag [24, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 36878
+Forest: NINETALES L6; commit on capture, without checking its stats | map 1000 level 6 HP 28/28 status 00 bag [24, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 505, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37681
+Forest: NINETALES L6; commit on capture, without checking its stats | map 1000 level 6 HP 28/28 status 00 bag [24, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 505, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38456
+Forest: NINETALES L8; commit on capture, without checking its stats | map 1000 level 6 HP 28/28 status 00 bag [24, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 505, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 38456
+wild capture: 4 throws in budget, HP 28/28; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39175
+wild capture: 3 throws in budget, HP 16/28; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 12 HP loss repeats: failed throw or failed escape -> 4 HP; heal 20 then take a hit -> 16 HP; heal then two hits -> 4 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 51871
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | NINETALES L8 HP 30/30 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[30, 11, 14, 22, 28, 20] status=00
+vs CLEFFA L9 bar 48/48 public types=[0, 0] BST=218
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100 unavailable
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=816 transitions=35028 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=14120,clear=5982,ko=162 4:n=6144,value=14194,clear=5971,ko=173
+Alternative: move1
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 52139
+battle trainer wins=1 map=1000 | NINETALES L8 HP 25/30 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[30, 11, 14, 22, 28, 20] status=00
+vs CLEFFA L9 bar 22/48 public types=[0, 0] BST=218
+Exposure: since previous prompt HP 30 -> 25, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100 unavailable
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=17 transitions=19376 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=14284,clear=6086,ko=58 4:n=6144,value=14617,clear=6144,ko=0
+Alternative: move1
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 52700
+battle trainer wins=1 map=1000 | NINETALES L8 HP 25/30 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[30, 11, 14, 22, 28, 20] status=00
+vs MIGHTYENA L9 bar 48/48 public types=[17, 17] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100 unavailable
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 18 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=5577 transitions=49421 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=9979,clear=4553,ko=1588 4:n=6144,value=10281,clear=4635,ko=1509
+Alternative: move1
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53169
+battle trainer wins=1 map=1000 | NINETALES L8 HP 17/30 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[30, 11, 14, 22, 28, 20] status=00
+vs MIGHTYENA L9 bar 48/48 public types=[17, 17] BST=420
+Exposure: since previous prompt HP 25 -> 17, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100 unavailable
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 18 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=8109 transitions=45066 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=5059,clear=2606,ko=3520 4:n=6144,value=5168,clear=2646,ko=3494
+Alternative: move1
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 53474
+battle trainer wins=1 map=1000 | NINETALES L8 HP 17/30 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[30, 11, 14, 22, 28, 20] status=00
+vs MIGHTYENA L9 bar 19/48 public types=[17, 17] BST=420
+Exposure: since previous prompt HP 17 -> 17, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100 unavailable
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 17 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=159 transitions=21906 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=9749,clear=4546,ko=1598 4:n=6144,value=11461,clear=5188,ko=956
+Alternative: move1
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54838
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 18/35 status 00 bag [24, 13, 67, 35]
+legal: press center
+Alternative: press
+commit	15	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#16 frame 62839
+battle trainer wins=2 map=1000 | NINETALES L10 HP 35/35 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[35, 13, 17, 26, 34, 24] status=00
+vs UNOWN L11 bar 48/48 public types=[14, 14] BST=336
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100 unavailable
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=2190 transitions=42137 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=13085,clear=5580,ko=564 4:n=6144,value=13478,clear=5756,ko=388
+Alternative: move1
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 63536
+battle trainer wins=2 map=1000 | NINETALES L10 HP 25/35 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[35, 13, 17, 26, 34, 24] status=00
+vs UNOWN L11 bar 8/48 public types=[14, 14] BST=336
+Exposure: since previous prompt HP 35 -> 25, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100 unavailable
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=16 transitions=18947 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=13923,clear=6058,ko=86 4:n=6144,value=14332,clear=6144,ko=0
+Alternative: move1
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 64060
+battle trainer wins=2 map=1000 | NINETALES L10 HP 25/35 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[35, 13, 17, 26, 34, 24] status=00
+vs GROVYLE L11 bar 48/48 public types=[12, 12] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=1 slower=8. Not observed enemy speed.
+1: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100 unavailable
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 18 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=465 transitions=28369 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=11570,clear=5160,ko=984 4:n=6144,value=12216,clear=5397,ko=747
+Alternative: move1
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 65105
+battle trainer wins=2 map=1000 | NINETALES L12 HP 30/40 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[40, 15, 19, 30, 40, 28] status=00
+vs SCYTHER L11 bar 48/48 public types=[6, 2] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100 unavailable
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 17 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=500 transitions=29714 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=12116,clear=5387,ko=757 4:n=6144,value=12650,clear=5549,ko=595
+Alternative: move1
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 65449
+battle trainer wins=2 map=1000 | NINETALES L12 HP 2/40 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[40, 15, 19, 30, 40, 28] status=00
+vs SCYTHER L11 bar 27/48 public types=[6, 2] BST=500
+Exposure: since previous prompt HP 30 -> 2, opposing bar 48 -> 27. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100 unavailable
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 16 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4 item1
+Tree: nodes=63 transitions=15202 predictor=smart-partial reply-window-loss=Some(28) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2064,value=-780,clear=33,ko=2031 4:n=5136,value=436,clear=538,ko=4598 5:n=5136,value=-338,clear=245,ko=4891
+Alternative: item1
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=65742 wins=2 status=done: lead fainted

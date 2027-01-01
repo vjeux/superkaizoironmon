@@ -1,0 +1,64 @@
+#1 frame 9835
+Bedroom PC withdrawn; bag IDs [70]
+battle lab wins=0 map=4003 | NUMEL L5 HP 23/23 THICK FAT effective [hp,atk,def,spe,spa,spd]=[23, 14, 7, 9, 10, 7] status=00
+vs DROWZEE L8 bar 48/48 public types=[14, 14] BST=328
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=3 slower=40. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 5 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+3: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4442 transitions=18260 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=322,clear=230,ko=2073 2:n=2304,value=516,clear=263,ko=2037 3:n=768,value=-20,clear=57,ko=711 4:n=768,value=-121,clear=51,ko=717
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11184
+battle lab wins=0 map=4003 | NUMEL L5 HP 21/23 THICK FAT effective [hp,atk,def,spe,spa,spd]=[23, 14, 7, 9, 10, 7] status=00
+vs DROWZEE L8 bar 14/48 public types=[14, 14] BST=328
+Exposure: since previous prompt HP 23 -> 21, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=3 slower=40. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 4 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+3: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+4: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 3 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=427 transitions=10871 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=768,value=3942,clear=283,ko=485 2:n=2304,value=5631,clear=1142,ko=1162 3:n=768,value=4047,clear=290,ko=478 4:n=2304,value=4690,clear=977,ko=1327
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 27940
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild GLALIE L5: flee or spend medicine; HP 18/28 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 28227
+wild GLALIE L5: flee or spend medicine; HP 10/28 status=40
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28433
+wild GLALIE L5: flee or spend medicine; HP 2/28 status=40
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	5	item2	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 29270
+wild capture: 5 throws in budget, HP 13/28; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	6	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#7 frame 30056
+wild capture: 4 throws in budget, HP 6/28; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	7	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+ended: frames=32781 wins=1 status=n: lead fainted in field or wild encounter

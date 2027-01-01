@@ -1,0 +1,194 @@
+#1 frame 9917
+Bedroom PC withdrawn; bag IDs [180]
+battle lab wins=0 map=4003 | MACHAMP L5 HP 18/18 DROUGHT effective [hp,atk,def,spe,spa,spd]=[18, 19, 17, 14, 14, 10] status=00
+vs VENONAT L8 bar 48/48 public types=[6, 3] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=4 slower=18. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=885 transitions=13222 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=3072,value=6407,clear=1702,ko=1370 4:n=3072,value=8338,clear=2141,ko=931
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10453
+battle lab wins=0 map=4003 | MACHAMP L5 HP 9/18 DROUGHT effective [hp,atk,def,spe,spa,spd]=[18, 19, 17, 14, 14, 10] status=00
+vs VENONAT L8 bar 12/48 public types=[6, 3] BST=305
+Exposure: since previous prompt HP 18 -> 9, opposing bar 48 -> 12. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=4 slower=18. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=44 transitions=7361 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=3072,value=11437,clear=2844,ko=228 4:n=3072,value=12170,clear=3009,ko=63
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11178
+level-up: SACRED FIRE power=100 acc=95 type=10 prio=0
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact
+2: HORN DRILL power=1 acc=30 type=0 prio=0 contact
+3: GUILLOTINE power=1 acc=30 type=0 prio=0 contact
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37398
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MACHAMP L7 DROUGHT [21, 25, 22, 18, 17, 12] ["SACRED FIRE", "HORN DRILL", "GUILLOTINE", "ROCK SLIDE"] strength=14688
+Checkpoint: crossing-v1 estimated scout minus keep value +0.018096; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 21/21 status 00 bag [180, 30, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38410
+Forest: GOREBYSS L8; commit on capture, without checking its stats | map 1000 level 7 HP 21/21 status 00 bag [180, 30, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 485, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38410
+wild capture: 4 throws in budget, HP 21/21; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 51382
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | GOREBYSS L8 HP 32/32 PURE POWER effective [hp,atk,def,spe,spa,spd]=[32, 31, 8, 22, 18, 17] status=00
+vs VENUSAUR L9 bar 48/48 public types=[12, 3] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50 unavailable
+2: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3
+Tree: nodes=2654 transitions=44933 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 3:n=12288,value=104,clear=0,ko=7049
+Alternative: move2
+commit	7	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 51958
+battle trainer wins=1 map=1000 | GOREBYSS L8 HP 32/32 PURE POWER effective [hp,atk,def,spe,spa,spd]=[32, 31, 8, 22, 18, 17] status=00
+vs VENUSAUR L9 bar 45/48 public types=[12, 3] BST=525
+Exposure: since previous prompt HP 32 -> 32, opposing bar 48 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50 unavailable
+2: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3
+Tree: nodes=1865 transitions=42092 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(70) 3:n=12288,value=1108,clear=0,ko=4276
+Alternative: move2
+commit	8	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 52449
+battle trainer wins=1 map=1000 | GOREBYSS L8 HP 22/32 PURE POWER effective [hp,atk,def,spe,spa,spd]=[32, 31, 8, 22, 18, 17] status=00
+vs VENUSAUR L9 bar 44/48 public types=[12, 3] BST=525
+Exposure: since previous prompt HP 32 -> 22, opposing bar 45 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50 unavailable
+2: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 3 special ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100 unavailable
+item1: bag id=30 heal=50
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 item1 item2
+Tree: nodes=2069 transitions=42936 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(70) 3:n=6144,value=788,clear=0,ko=1748 5:n=6144,value=653,clear=0,ko=1977
+Alternative: item2
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 53024
+battle trainer wins=1 map=1000 | GOREBYSS L8 HP 23/32 PURE POWER effective [hp,atk,def,spe,spa,spd]=[32, 31, 8, 22, 18, 17] status=00
+vs VENUSAUR L9 bar 43/48 public types=[12, 3] BST=525
+Exposure: since previous prompt HP 22 -> 23, opposing bar 44 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50 unavailable
+2: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 2 special ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100 unavailable
+item1: bag id=30 heal=50
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 item1 item2
+Tree: nodes=550 transitions=33769 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(70) 3:n=6144,value=971,clear=0,ko=1281 5:n=6144,value=846,clear=0,ko=1452
+Alternative: item2
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53600
+battle trainer wins=1 map=1000 | GOREBYSS L8 HP 24/32 PURE POWER effective [hp,atk,def,spe,spa,spd]=[32, 31, 8, 22, 18, 17] status=00
+vs VENUSAUR L9 bar 41/48 public types=[12, 3] BST=525
+Exposure: since previous prompt HP 23 -> 24, opposing bar 43 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50 unavailable
+2: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 1 special ability-adjusted acc=100
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100 unavailable
+item1: bag id=30 heal=50
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 item1 item2
+Tree: nodes=137 transitions=23573 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(70) 3:n=6144,value=1259,clear=0,ko=790 5:n=6144,value=1122,clear=0,ko=1021
+Alternative: item2
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 54103
+battle trainer wins=1 map=1000 | GOREBYSS L8 HP 9/32 PURE POWER effective [hp,atk,def,spe,spa,spd]=[32, 31, 8, 22, 18, 17] status=00
+vs VENUSAUR L9 bar 40/48 public types=[12, 3] BST=525
+Exposure: since previous prompt HP 24 -> 9, opposing bar 41 -> 40. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50 unavailable
+2: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 0 special ability-adjusted acc=100 unavailable
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100 unavailable
+item1: bag id=30 heal=50
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 item1 item2
+Tree: nodes=10 transitions=12288 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=Some(70) 5:n=12288,value=1189,clear=0,ko=581
+Alternative: move2
+commit	12	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54895
+battle trainer wins=1 map=1000 | GOREBYSS L8 HP 18/32 PURE POWER effective [hp,atk,def,spe,spa,spd]=[32, 31, 8, 22, 18, 17] status=00
+vs VENUSAUR L9 bar 40/48 public types=[12, 3] BST=525
+Exposure: since previous prompt HP 9 -> 18, opposing bar 40 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50 unavailable
+2: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 0 special ability-adjusted acc=100 unavailable
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100 unavailable
+item1: bag id=30 heal=50
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 item1 item2
+Tree: nodes=12 transitions=12288 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(70) 5:n=12288,value=1351,clear=0,ko=686
+Alternative: move2
+commit	13	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 55702
+battle trainer wins=1 map=1000 | GOREBYSS L8 HP 16/32 PURE POWER effective [hp,atk,def,spe,spa,spd]=[32, 31, 8, 22, 18, 17] status=00
+vs VENUSAUR L9 bar 40/48 public types=[12, 3] BST=525
+Exposure: since previous prompt HP 18 -> 16, opposing bar 40 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50 unavailable
+2: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 0 special ability-adjusted acc=100 unavailable
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100 unavailable
+item1: bag id=30 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 item1
+Tree: nodes=12 transitions=12288 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=Some(70) 5:n=12288,value=1263,clear=0,ko=705
+Alternative: move2
+commit	14	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 56591
+battle trainer wins=1 map=1000 | GOREBYSS L8 HP 4/32 PURE POWER effective [hp,atk,def,spe,spa,spd]=[32, 31, 8, 22, 18, 17] status=00
+vs VENUSAUR L9 bar 40/48 public types=[12, 3] BST=525
+Exposure: since previous prompt HP 16 -> 4, opposing bar 40 -> 40. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50 unavailable
+2: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 0 special ability-adjusted acc=100 unavailable
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2
+Tree: fallback=legal-pp
+Alternative: forced
+commit	15	move2	Use a legal fallback from the original attack selector or remaining PP when the tree cannot model a turn.
+ended: frames=57056 wins=1 status=t47,45: lead fainted

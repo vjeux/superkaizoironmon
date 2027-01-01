@@ -1,0 +1,111 @@
+#1 frame 9827
+Bedroom PC withdrawn; bag IDs [76]
+battle lab wins=0 map=4003 | SWALOT L5 HP 27/27 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[27, 10, 9, 9, 22, 9] status=00
+vs WHISMUR L8 bar 48/48 public types=[0, 0] BST=240
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=6 slower=35. Not observed enemy speed.
+1: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+3: LEECH SEED power=0 acc=90 type=12 prio=0 PP 10 status ability-adjusted acc=90 unavailable
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2024 transitions=17773 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2592,value=3631,clear=901,ko=1691 2:n=2592,value=4742,clear=1115,ko=1477 4:n=1056,value=3277,clear=339,ko=717
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10667
+level-up: PAY DAY power=40 acc=100 type=0 prio=0
+1: MUD SHOT power=55 acc=95 type=4 prio=0
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact
+3: LEECH SEED power=0 acc=90 type=12 prio=0
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36494
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SWALOT L7 INNER FOCUS [34, 12, 11, 11, 29, 12] ["MUD SHOT", "REVENGE", "PAY DAY", "FIRE PUNCH"] strength=13794
+Checkpoint: crossing-v1 estimated scout minus keep value -0.030999; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 34/34 status 00 bag [76, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39271
+battle trainer wins=1 map=1000 | SWALOT L7 HP 34/34 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[34, 12, 11, 11, 29, 12] status=00
+vs PRIMEAPE L9 bar 48/48 public types=[1, 1] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+3: PAY DAY power=40 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=10681 transitions=49150 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=8597,clear=2857,ko=1751 2:n=1536,value=8473,clear=939,ko=597 3:n=1536,value=8335,clear=927,ko=609 4:n=4608,value=9142,clear=3003,ko=1605
+Alternative: move1
+commit	4	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 39596
+battle trainer wins=1 map=1000 | SWALOT L7 HP 24/34 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[34, 12, 11, 11, 29, 12] status=00
+vs PRIMEAPE L9 bar 33/48 public types=[1, 1] BST=455
+Exposure: since previous prompt HP 34 -> 24, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+3: PAY DAY power=40 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1484 transitions=33586 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=8522,clear=2892,ko=1716 2:n=1536,value=7429,clear=854,ko=682 3:n=1536,value=7297,clear=841,ko=695 4:n=4608,value=8653,clear=2934,ko=1674
+Alternative: move1
+commit	5	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40177
+battle trainer wins=1 map=1000 | SWALOT L7 HP 5/34 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[34, 12, 11, 11, 29, 12] status=00
+vs PRIMEAPE L9 bar 19/48 public types=[1, 1] BST=455
+Exposure: since previous prompt HP 24 -> 5, opposing bar 33 -> 19. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+3: PAY DAY power=40 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=421 transitions=21729 predictor=smart-partial reply-window-loss=Some(19) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=-154,clear=131,ko=2125 2:n=864,value=-373,clear=37,ko=827 3:n=864,value=-341,clear=39,ko=825 4:n=4320,value=-33,clear=286,ko=4034 5:n=4320,value=6251,clear=2149,ko=2171
+Alternative: move4
+commit	6	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40832
+battle trainer wins=1 map=1000 | SWALOT L7 HP 17/34 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[34, 12, 11, 11, 29, 12] status=00
+vs PRIMEAPE L9 bar 19/48 public types=[1, 1] BST=455
+Exposure: since previous prompt HP 5 -> 17, opposing bar 19 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+3: PAY DAY power=40 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=472 transitions=25553 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=8283,clear=2874,ko=1734 2:n=1536,value=7495,clear=877,ko=659 3:n=1536,value=6921,clear=819,ko=717 4:n=4608,value=8603,clear=2965,ko=1643
+Alternative: move1
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41153
+battle trainer wins=1 map=1000 | SWALOT L7 HP 8/34 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[34, 12, 11, 11, 29, 12] status=00
+vs PRIMEAPE L9 bar 4/48 public types=[1, 1] BST=455
+Exposure: since previous prompt HP 17 -> 8, opposing bar 19 -> 4. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+3: PAY DAY power=40 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 12 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=20 transitions=13057 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=2914,clear=1250,ko=3358 2:n=1536,value=2886,clear=413,ko=1123 3:n=1536,value=1616,clear=278,ko=1258 4:n=4608,value=3481,clear=1430,ko=3178
+Alternative: move1
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=41267 wins=1 status=t47,45: lead fainted

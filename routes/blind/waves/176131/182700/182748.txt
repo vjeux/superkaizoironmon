@@ -1,0 +1,654 @@
+#1 frame 10164
+Bedroom PC withdrawn; bag IDs [97]
+battle lab wins=0 map=4003 | AZUMARILL L5 HP 29/29 DROUGHT effective [hp,atk,def,spe,spa,spd]=[29, 4, 12, 13, 11, 7] status=00
+vs TROPIUS L8 bar 48/48 public types=[12, 2] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=4 slower=33. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+2: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2647 transitions=15629 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1056,value=2903,clear=309,ko=746 2:n=2592,value=3632,clear=900,ko=1691 3:n=2592,value=5952,clear=1346,ko=1245
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10974
+battle lab wins=0 map=4003 | AZUMARILL L5 HP 16/29 DROUGHT effective [hp,atk,def,spe,spa,spd]=[29, 4, 12, 13, 4, 7] status=00
+vs TROPIUS L8 bar 35/48 public types=[12, 2] BST=460
+Exposure: since previous prompt HP 29 -> 16, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=4 slower=33. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+2: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+4: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [-1, 0, 0, -3, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1161 transitions=13659 predictor=pressure reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1056,value=-748,clear=20,ko=1036 2:n=2592,value=-639,clear=70,ko=2522 3:n=2592,value=-60,clear=182,ko=2410
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 12021
+level-up: EXTRASENSORY power=80 acc=100 type=14 prio=0
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+2: OUTRAGE power=90 acc=100 type=16 prio=0 contact
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+4: WHIRLWIND power=0 acc=100 type=0 prio=-6
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 38517
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: AZUMARILL L8 DROUGHT [41, 9, 16, 19, 15, 8] ["EXTREMESPEED", "EXTRASENSORY", "OVERHEAT", "WHIRLWIND"] strength=10184
+Checkpoint: crossing-v1 estimated scout minus keep value +0.037264; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 41/41 status 00 bag [97, 213, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 39517
+Forest: PIDGEY L5; commit on capture, without checking its stats | map 1000 level 8 HP 41/41 status 00 bag [97, 213, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 251, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 40385
+Forest: EXEGGUTOR L6; commit on capture, without checking its stats | map 1000 level 8 HP 41/41 status 00 bag [97, 213, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 520, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 41241
+Forest: PORYGON2 L8; commit on capture, without checking its stats | map 1000 level 8 HP 41/41 status 00 bag [97, 213, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 515, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 41241
+wild capture: 4 throws in budget, HP 41/41; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 42120
+wild capture: 3 throws in budget, HP 27/41; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 14 HP loss repeats: failed throw or failed escape -> 13 HP; heal 20 then take a hit -> 27 HP; heal then two hits -> 13 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 54787
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | PORYGON2 L8 HP 34/34 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[34, 17, 19, 29, 15, 14] status=00
+vs RAPIDASH L9 bar 48/48 public types=[10, 10] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=42 tied=1 slower=5. Not observed enemy speed.
+1: THIEF power=40 acc=100 type=17 prio=0 contact PP 10 special ability-adjusted acc=100
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=10498 transitions=47108 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12163,clear=3842,ko=682 2:n=4608,value=13644,clear=4235,ko=286 3:n=1536,value=12138,clear=1276,ko=228 4:n=1536,value=11808,clear=1282,ko=226
+Alternative: move1
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 55049
+battle trainer wins=1 map=1000 | PORYGON2 L8 HP 25/34 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[34, 17, 19, 29, 15, 14] status=00
+vs RAPIDASH L9 bar 27/48 public types=[10, 10] BST=500
+Exposure: since previous prompt HP 34 -> 25, opposing bar 48 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=42 tied=1 slower=5. Not observed enemy speed.
+1: THIEF power=40 acc=100 type=17 prio=0 contact PP 10 special ability-adjusted acc=100
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=461 transitions=26408 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12556,clear=1359,ko=177 2:n=4608,value=13588,clear=4345,ko=263 3:n=4608,value=13262,clear=4256,ko=352 4:n=1536,value=12359,clear=1378,ko=158
+Alternative: move3
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 55372
+battle trainer wins=1 map=1000 | PORYGON2 L8 HP 17/34 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[34, 17, 19, 29, 15, 14] status=00
+vs RAPIDASH L9 bar 8/48 public types=[10, 10] BST=500
+Exposure: since previous prompt HP 25 -> 17, opposing bar 27 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=42 tied=1 slower=5. Not observed enemy speed.
+1: THIEF power=40 acc=100 type=17 prio=0 contact PP 10 special ability-adjusted acc=100
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=79 transitions=18366 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12899,clear=4270,ko=338 2:n=4608,value=14282,clear=4606,ko=2 3:n=1536,value=12719,clear=1402,ko=134 4:n=1536,value=12504,clear=1423,ko=113
+Alternative: move1
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 55850
+level-up: HEAT WAVE power=100 acc=90 type=10 prio=0
+1: THIEF power=40 acc=100 type=17 prio=0 contact
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	13	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#14 frame 56799
+battle trainer wins=1 map=1000 | PORYGON2 L10 HP 24/41 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[41, 20, 22, 35, 18, 17] status=00
+vs OMASTAR L9 bar 48/48 public types=[5, 11] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=7588 transitions=43467 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10154,clear=1143,ko=379 2:n=4608,value=11483,clear=3822,ko=746 3:n=4608,value=11892,clear=3934,ko=634 4:n=1536,value=9882,clear=1151,ko=370
+Alternative: move2
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 57065
+battle trainer wins=1 map=1000 | PORYGON2 L10 HP 24/41 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[41, 20, 22, 35, 18, 17] status=00
+vs OMASTAR L9 bar 31/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=2030 transitions=35795 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11956,clear=1320,ko=216 2:n=4608,value=12691,clear=4166,ko=442 3:n=4608,value=13542,clear=4399,ko=209 4:n=1536,value=11692,clear=1332,ko=204
+Alternative: move2
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 57440
+battle trainer wins=1 map=1000 | PORYGON2 L10 HP 17/41 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[41, 20, 22, 35, 18, 17] status=00
+vs OMASTAR L9 bar 28/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 24 -> 17, opposing bar 31 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1598 transitions=33007 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=8292,clear=992,ko=544 2:n=4608,value=10582,clear=3647,ko=961 3:n=4608,value=12046,clear=4072,ko=536 4:n=1536,value=8533,clear=1038,ko=498
+Alternative: move2
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 57765
+battle trainer wins=1 map=1000 | PORYGON2 L10 HP 3/41 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[41, 20, 22, 35, 18, 17] status=00
+vs OMASTAR L9 bar 28/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 17 -> 3, opposing bar 28 -> 28. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 7 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=723 transitions=23559 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=-918,clear=5,ko=859 2:n=4320,value=136,clear=340,ko=3980 3:n=2256,value=-74,clear=146,ko=2110 4:n=864,value=-920,clear=5,ko=859 5:n=4320,value=10767,clear=3561,ko=759
+Alternative: move2
+commit	17	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 58453
+battle trainer wins=1 map=1000 | PORYGON2 L10 HP 16/41 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[41, 20, 22, 35, 18, 17] status=00
+vs OMASTAR L9 bar 28/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 3 -> 16, opposing bar 28 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 7 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1450 transitions=32540 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=8162,clear=981,ko=555 2:n=4608,value=10180,clear=3529,ko=1079 3:n=4608,value=11748,clear=4005,ko=603 4:n=1536,value=8488,clear=1037,ko=499
+Alternative: move2
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 58698
+battle trainer wins=1 map=1000 | PORYGON2 L10 HP 10/41 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[41, 20, 22, 35, 18, 17] status=00
+vs OMASTAR L9 bar 12/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 16 -> 10, opposing bar 28 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 6 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=122 transitions=18600 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=8276,clear=987,ko=549 2:n=4608,value=9712,clear=3408,ko=1200 3:n=4608,value=12839,clear=4361,ko=247 4:n=1536,value=8245,clear=1017,ko=519
+Alternative: move2
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 59429
+level-up: CAMOUFLAGE power=0 acc=100 type=0 prio=0
+1: HEAT WAVE power=100 acc=90 type=10 prio=0
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	20	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#21 frame 59899
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 12 HP 16/47 status 00 bag [97, 213, 212, 15]
+legal: press center
+Alternative: press
+commit	21	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#22 frame 67861
+battle trainer wins=2 map=1000 | PORYGON2 L12 HP 47/47 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[47, 23, 26, 42, 20, 19] status=00
+vs NUMEL L11 bar 48/48 public types=[10, 4] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1623 transitions=30078 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15052,clear=1530,ko=6 2:n=4608,value=15289,clear=4608,ko=0 3:n=4608,value=15135,clear=4606,ko=2 4:n=1536,value=14614,clear=1531,ko=5
+Alternative: move3
+commit	22	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 68677
+battle trainer wins=2 map=1000 | PORYGON2 L13 HP 50/50 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[50, 24, 27, 45, 22, 20] status=00
+vs CARVANHA L11 bar 48/48 public types=[11, 17] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=791 transitions=21299 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15231,clear=1535,ko=1 2:n=4608,value=15327,clear=4607,ko=1 3:n=4608,value=15426,clear=4607,ko=1 4:n=1536,value=14756,clear=1535,ko=1
+Alternative: move2
+commit	23	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 69286
+battle trainer wins=2 map=1000 | PORYGON2 L13 HP 50/50 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[50, 24, 27, 45, 22, 20] status=00
+vs LUVDISC L11 bar 48/48 public types=[11, 11] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1225 transitions=26533 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15132,clear=1533,ko=3 2:n=4608,value=15308,clear=4608,ko=0 3:n=4608,value=15245,clear=4606,ko=2 4:n=1536,value=14700,clear=1535,ko=1
+Alternative: move3
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 70104
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 53/53 status 00 bag [97, 213, 212, 15]
+legal: press center
+Alternative: center
+commit	25	press	Preserve high health and avoid extra wild encounters on the return trip.
+#26 frame 71873
+battle trainer wins=3 map=1000 | PORYGON2 L14 HP 53/53 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[53, 26, 29, 48, 23, 21] status=00
+vs NIDORAN♀ L11 bar 48/48 public types=[3, 3] BST=275
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=565 transitions=22840 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15109,clear=4608,ko=0 2:n=4608,value=15287,clear=4608,ko=0 3:n=1536,value=15079,clear=1536,ko=0 4:n=1536,value=14760,clear=1536,ko=0
+Alternative: move1
+commit	26	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 72421
+battle trainer wins=3 map=1000 | PORYGON2 L14 HP 53/53 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[53, 26, 29, 48, 23, 21] status=00
+vs WEEZING L12 bar 48/48 public types=[3, 3] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4988 transitions=36330 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14215,clear=4494,ko=113 2:n=4608,value=14694,clear=4577,ko=31 3:n=1536,value=13914,clear=1475,ko=60 4:n=1536,value=14020,clear=1514,ko=21
+Alternative: move1
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 72794
+battle trainer wins=3 map=1000 | PORYGON2 L14 HP 53/53 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[53, 26, 29, 48, 23, 21] status=00
+vs WEEZING L12 bar 30/48 public types=[3, 3] BST=490
+Exposure: since previous prompt HP 53 -> 53, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 11 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1046 transitions=27479 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14467,clear=1523,ko=13 2:n=4608,value=14886,clear=4598,ko=10 3:n=1536,value=14158,clear=1519,ko=17 4:n=4608,value=14550,clear=4597,ko=11
+Alternative: move4
+commit	28	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 73114
+battle trainer wins=3 map=1000 | PORYGON2 L14 HP 42/53 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[53, 26, 29, 48, 23, 21] status=00
+vs WEEZING L12 bar 13/48 public types=[3, 3] BST=490
+Exposure: since previous prompt HP 53 -> 42, opposing bar 30 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=176 transitions=16942 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14725,clear=4608,ko=0 2:n=4608,value=14995,clear=4608,ko=0 3:n=1536,value=14499,clear=1536,ko=0 4:n=1536,value=14373,clear=1536,ko=0
+Alternative: move1
+commit	29	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 73854
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 45/56 status 00 bag [97, 213, 32, 212, 15]
+legal: press center
+Alternative: press
+commit	30	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#31 frame 84598
+battle trainer wins=4 map=1000 | PORYGON2 L15 HP 56/56 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[56, 27, 31, 51, 24, 23] status=00
+vs AIPOM L11 bar 48/48 public types=[0, 0] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=694 transitions=22309 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15133,clear=1536,ko=0 2:n=4608,value=15299,clear=4608,ko=0 3:n=4608,value=15183,clear=4608,ko=0 4:n=1536,value=14735,clear=1536,ko=0
+Alternative: move3
+commit	31	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 85031
+battle trainer wins=4 map=1000 | PORYGON2 L15 HP 53/56 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[56, 27, 31, 51, 24, 23] status=00
+vs AIPOM L11 bar 21/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 56 -> 53, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=148 transitions=14506 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15127,clear=4608,ko=0 2:n=4608,value=15236,clear=4608,ko=0 3:n=1536,value=15081,clear=1536,ko=0 4:n=1536,value=14655,clear=1536,ko=0
+Alternative: move1
+commit	32	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 85815
+battle trainer wins=4 map=1000 | PORYGON2 L16 HP 53/59 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[59, 29, 33, 54, 26, 24] status=00
+vs VIGOROTH L11 bar 48/48 public types=[0, 0] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1141 transitions=24880 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14834,clear=1536,ko=0 2:n=4608,value=14961,clear=4607,ko=1 3:n=4608,value=14846,clear=4606,ko=2 4:n=1536,value=14448,clear=1536,ko=0
+Alternative: move3
+commit	33	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 86413
+battle trainer wins=4 map=1000 | PORYGON2 L16 HP 53/59 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[59, 29, 33, 54, 26, 24] status=00
+vs NIDORINO L11 bar 48/48 public types=[3, 3] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=665 transitions=23199 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14859,clear=4608,ko=0 2:n=4608,value=15048,clear=4608,ko=0 3:n=1536,value=14838,clear=1536,ko=0 4:n=1536,value=14527,clear=1536,ko=0
+Alternative: move1
+commit	34	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 87161
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 56/62 status 00 bag [97, 213, 32, 212, 15]
+legal: press center
+Alternative: center
+commit	35	press	Preserve high health and avoid extra wild encounters on the return trip.
+#36 frame 89544
+battle trainer wins=5 map=1000 | PORYGON2 L17 HP 56/62 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[62, 30, 34, 57, 27, 25] status=00
+vs HUNTAIL L14 bar 48/48 public types=[11, 11] BST=485
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 11 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5150 transitions=35924 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13606,clear=1461,ko=75 2:n=4608,value=14419,clear=4541,ko=66 3:n=4608,value=14150,clear=4496,ko=112 4:n=1536,value=13345,clear=1477,ko=59
+Alternative: move3
+commit	36	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 89905
+battle trainer wins=5 map=1000 | PORYGON2 L17 HP 56/62 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[62, 30, 34, 57, 27, 25] status=00
+vs HUNTAIL L14 bar 18/48 public types=[11, 11] BST=485
+Exposure: since previous prompt HP 56 -> 56, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=98 transitions=15888 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14740,clear=1530,ko=6 2:n=4608,value=15261,clear=4608,ko=0 3:n=4608,value=15172,clear=4606,ko=2 4:n=1536,value=14330,clear=1532,ko=4
+Alternative: move3
+commit	37	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 100425
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 17 HP 62/62 status 00 bag [97, 213, 32, 212, 15, 183]
+legal: rival skip
+Alternative: skip
+commit	38	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#39 frame 102739
+battle trainer wins=6 map=3041 | PORYGON2 L17 HP 62/62 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[62, 30, 34, 57, 27, 25] status=00
+vs DUNSPARCE L14 bar 48/48 public types=[0, 0] BST=415
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=2480 transitions=29814 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14842,clear=1533,ko=3 2:n=4608,value=15031,clear=4604,ko=4 3:n=4608,value=14906,clear=4597,ko=11 4:n=1536,value=14456,clear=1534,ko=2
+Alternative: move3
+commit	39	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 103325
+battle trainer wins=6 map=3041 | PORYGON2 L17 HP 59/62 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[62, 30, 34, 57, 27, 25] status=00
+vs DUNSPARCE L14 bar 25/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 62 -> 59, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: observed weather damage, estimate 3 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4
+Tree: nodes=308 transitions=18776 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=14894,clear=1534,ko=2 2:n=4608,value=15159,clear=4608,ko=0 3:n=4608,value=15036,clear=4606,ko=2 4:n=1536,value=14551,clear=1534,ko=2
+Alternative: move3
+commit	40	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 104812
+battle trainer wins=6 map=3041 | PORYGON2 L18 HP 58/65 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[65, 21, 36, 60, 28, 26] status=00
+vs TROPIUS L14 bar 45/48 public types=[12, 2] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: observed weather damage, estimate 4 HP per turn, up to 3 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4
+Tree: nodes=740 transitions=21232 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=14494,clear=4587,ko=21 2:n=1536,value=14172,clear=1532,ko=4 3:n=1536,value=14069,clear=1529,ko=7 4:n=4608,value=14383,clear=4590,ko=18
+Alternative: move4
+commit	41	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 105542
+battle trainer wins=6 map=3041 | PORYGON2 L18 HP 54/65 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[65, 21, 36, 60, 28, 26] status=00
+vs TROPIUS L14 bar 43/48 public types=[12, 2] BST=460
+Exposure: since previous prompt HP 58 -> 54, opposing bar 45 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: observed weather damage, estimate 4 HP per turn, up to 2 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4
+Tree: nodes=653 transitions=20784 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=14375,clear=4582,ko=26 2:n=1536,value=13994,clear=1528,ko=8 3:n=1536,value=13845,clear=1520,ko=16 4:n=4608,value=14228,clear=4588,ko=20
+Alternative: move4
+commit	42	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 106350
+battle trainer wins=6 map=3041 | PORYGON2 L18 HP 42/65 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[65, 21, 36, 60, 18, 26] status=00
+vs TROPIUS L14 bar 18/48 public types=[12, 2] BST=460
+Exposure: since previous prompt HP 54 -> 42, opposing bar 43 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 8 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: observed weather damage, estimate 4 HP per turn, up to 1 more ticks. Another send-out expected after KO: false.
+legal: move1 move2 move3 move4
+Tree: nodes=163 transitions=15951 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=14452,clear=4606,ko=2 2:n=4608,value=14389,clear=4605,ko=3 3:n=1536,value=14221,clear=1535,ko=1 4:n=1536,value=14052,clear=1536,ko=0
+Alternative: move2
+commit	43	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 106900
+battle trainer wins=6 map=3041 | PORYGON2 L18 HP 42/65 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[65, 21, 36, 60, 18, 26] status=00
+vs TROPIUS L14 bar 4/48 public types=[12, 2] BST=460
+Exposure: since previous prompt HP 42 -> 42, opposing bar 18 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 7 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=48 transitions=13240 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=14486,clear=4608,ko=0 2:n=4608,value=14540,clear=4608,ko=0 3:n=1536,value=14450,clear=1535,ko=1 4:n=1536,value=14004,clear=1536,ko=0
+Alternative: move1
+commit	44	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 123350
+battle trainer wins=7 map=6002 | PORYGON2 L18 HP 65/65 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[65, 32, 36, 60, 28, 26] status=00
+vs WIGGLYTUFF L15 bar 48/48 public types=[0, 0] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=2537 transitions=29571 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15351,clear=1524,ko=12 2:n=4608,value=15606,clear=4598,ko=10 3:n=4608,value=15432,clear=4577,ko=31 4:n=1536,value=14517,clear=1527,ko=9
+Alternative: move3
+commit	45	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#46 frame 123777
+battle trainer wins=7 map=6002 | PORYGON2 L18 HP 63/65 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[65, 32, 36, 60, 28, 26] status=00
+vs WIGGLYTUFF L15 bar 32/48 public types=[0, 0] BST=425
+Exposure: since previous prompt HP 65 -> 63, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=554 transitions=27683 predictor=pressure reply-window-loss=Some(2) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15225,clear=4606,ko=2 2:n=4608,value=15533,clear=4607,ko=1 3:n=1536,value=14906,clear=1535,ko=1 4:n=1536,value=14873,clear=1536,ko=0
+Alternative: move1
+commit	46	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#47 frame 124040
+battle trainer wins=7 map=6002 | PORYGON2 L18 HP 63/65 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[65, 32, 36, 60, 28, 26] status=00
+vs WIGGLYTUFF L15 bar 16/48 public types=[0, 0] BST=425
+Exposure: since previous prompt HP 63 -> 63, opposing bar 32 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=133 transitions=17443 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15776,clear=4608,ko=0 2:n=4608,value=15971,clear=4608,ko=0 3:n=1536,value=15617,clear=1536,ko=0 4:n=1536,value=14967,clear=1536,ko=0
+Alternative: move1
+commit	47	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#48 frame 124731
+battle trainer wins=7 map=6002 | PORYGON2 L19 HP 67/69 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[69, 33, 38, 63, 30, 27] status=00
+vs NIDORINO L17 bar 48/48 public types=[3, 3] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=2256 transitions=30019 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15461,clear=4601,ko=7 2:n=4608,value=15615,clear=4606,ko=2 3:n=1536,value=15267,clear=1528,ko=8 4:n=1536,value=14580,clear=1534,ko=2
+Alternative: move1
+commit	48	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#49 frame 126264
+battle trainer wins=8 map=6002 | PORYGON2 L19 HP 67/69 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[69, 33, 38, 63, 30, 27] status=00
+vs SLUGMA L18 bar 48/48 public types=[10, 10] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 11 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=1052 transitions=26467 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15546,clear=4607,ko=1 2:n=4608,value=15813,clear=4608,ko=0 3:n=1536,value=15543,clear=1536,ko=0 4:n=1536,value=14640,clear=1536,ko=0
+Alternative: move1
+commit	49	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#50 frame 126814
+battle trainer wins=8 map=6002 | PORYGON2 L19 HP 67/69 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[69, 33, 38, 63, 30, 27] status=00
+vs DIGLETT L18 bar 48/48 public types=[4, 4] BST=265
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=905 transitions=24501 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15620,clear=1536,ko=0 2:n=4608,value=15769,clear=4608,ko=0 3:n=4608,value=15634,clear=4606,ko=2 4:n=1536,value=14749,clear=1536,ko=0
+Alternative: move3
+commit	50	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#51 frame 127198
+battle trainer wins=8 map=6002 | PORYGON2 L19 HP 61/69 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[69, 33, 38, 63, 30, 27] status=00
+vs DIGLETT L18 bar 6/48 public types=[4, 4] BST=265
+Exposure: since previous prompt HP 67 -> 61, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=34 transitions=13159 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15813,clear=4608,ko=0 2:n=4608,value=15859,clear=4608,ko=0 3:n=1536,value=15803,clear=1536,ko=0 4:n=1536,value=14861,clear=1536,ko=0
+Alternative: move1
+commit	51	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#52 frame 127652
+level-up: FLAMETHROWER power=95 acc=100 type=10 prio=0
+1: HEAT WAVE power=100 acc=90 type=10 prio=0
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	52	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#53 frame 128383
+battle trainer wins=8 map=6002 | PORYGON2 L20 HP 64/72 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[72, 35, 40, 67, 31, 29] status=00
+vs BELLOSSOM L18 bar 48/48 public types=[12, 12] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+4: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=1630 transitions=25211 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15132,clear=1510,ko=26 2:n=1536,value=15080,clear=1512,ko=24 3:n=4608,value=15336,clear=4553,ko=55 4:n=4608,value=15208,clear=4548,ko=60
+Alternative: move4
+commit	53	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#54 frame 128752
+battle trainer wins=8 map=6002 | PORYGON2 L20 HP 37/72 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[72, 35, 40, 67, 31, 29] status=00
+vs BELLOSSOM L18 bar 20/48 public types=[12, 12] BST=480
+Exposure: since previous prompt HP 64 -> 37, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+4: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=98 transitions=15997 predictor=pressure reply-window-loss=Some(27) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14654,clear=1513,ko=23 2:n=1536,value=14006,clear=1483,ko=53 3:n=4608,value=14689,clear=4534,ko=74 4:n=4608,value=14757,clear=4565,ko=43
+Alternative: move3
+commit	54	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#55 frame 129306
+battle trainer wins=8 map=6002 | PORYGON2 L20 HP 11/72 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[72, 35, 40, 67, 31, 29] status=00
+vs BELLOSSOM L18 bar 4/48 public types=[12, 12] BST=480
+Exposure: since previous prompt HP 37 -> 11, opposing bar 20 -> 4. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+4: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 14 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=5 transitions=12430 predictor=pressure reply-window-loss=Some(26) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13274,clear=1447,ko=89 2:n=4608,value=14160,clear=4608,ko=0 3:n=1536,value=12749,clear=1394,ko=142 4:n=4608,value=14160,clear=4608,ko=0
+Alternative: move2
+commit	55	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#56 frame 129881
+battle trainer wins=8 map=6002 | PORYGON2 L20 HP 11/72 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[72, 35, 40, 67, 31, 29] status=00
+vs PLUSLE L21 bar 48/48 public types=[13, 13] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+2: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+3: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+4: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 13 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=852 transitions=18590 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=1331,clear=240,ko=1296 2:n=4608,value=3428,clear=1359,ko=3249 3:n=4608,value=2327,clear=1022,ko=3586 4:n=1536,value=1390,clear=246,ko=1290
+Alternative: move3
+commit	56	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=130134 wins=8 status=done: lead fainted
