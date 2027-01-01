@@ -470,7 +470,26 @@ pub(super) fn collect(
         {
             return Err(format!("game {n}: export changed").into());
         }
-        let review = decision::review(&public).map_err(|e| format!("game {n}: {e}"))?;
+        let no_starter = end.ends_with(" wins=0 status=all three starters banned")
+            && matches!(receipt.as_str(), "REVIEW" | "ERROR")
+            && !public
+                .lines()
+                .any(|l| l.starts_with('#') || l.starts_with("commit\t"));
+        let review = if no_starter {
+            let log = fs::read_to_string(d.join("000001.log"))?;
+            let order = j.row.trim_end().rsplit('\t').next().ok_or("order")?;
+            let shown = log
+                .lines()
+                .filter(|l| l.starts_with("preview\t"))
+                .map(|l| l.split('\t').nth(2).unwrap_or("?"))
+                .collect::<String>();
+            if shown != order || !fs::read(d.join("committed.keys"))?.is_empty() {
+                return Err(format!("game {n}: starter preview mismatch").into());
+            }
+            decision::Review::default()
+        } else {
+            decision::review(&public).map_err(|e| format!("game {n}: {e}"))?
+        };
         let choices = reflect::validate(&public, &review.rows)?;
         if choices != review.choices {
             return Err("review count".into());
@@ -480,7 +499,9 @@ pub(super) fn collect(
         {
             return Err(format!("game {n}: prior review differs").into());
         }
-        let state = if classify(&end).is_ok() {
+        let state = if no_starter {
+            "no-starter"
+        } else if classify(&end).is_ok() {
             "faint"
         } else {
             held.push(n);
