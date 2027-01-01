@@ -771,6 +771,93 @@ fn memento_is_not_a_reason_to_save_the_last_potion() {
     assert!(plan(&[]).is_none());
     assert_eq!(plan(&[(1, 13, 20)]).unwrap().action, "item1");
 }
+// Spit Up is not an attack option without Stockpile. However, spending
+// its PP changes the last selected move under Torment. If Memento is the
+// only other command, paying that turn can restore a usable attack. Check
+// this again at the actual picker; do not carry permission across a switch.
+fn torment_bridge(v: &player::View, map: u32, bst: u16) -> Option<usize> {
+    if v.lab || map != 1000 || matches!(v.last_forbidden, 0 | 255 | 262) || v.disabled != 0 {
+        return None;
+    }
+    let mut slot = None;
+    let mut attack = false;
+    let mut memento = false;
+    for (i, m) in v.moves.iter().enumerate() {
+        if v.pp[i] == 0 || m.id == 0 {
+            continue;
+        }
+        match m.id {
+            255 if player::legal_for(m, v.mine.ability, false, bst) => slot = Some(i),
+            262 => memento = true,
+            id if id == v.last_forbidden
+                && m.power > 0
+                && enabled_for(m, v.mine.ability, false, map, v.mine.types, bst) =>
+            {
+                attack = true
+            }
+            _ => return None,
+        }
+    }
+    slot.filter(|_| attack && memento)
+}
+#[test]
+fn use_pp_to_reopen_a_tormented_attack_but_never_price_spit_up_as_damage() {
+    let mut v = player::View {
+        mine: crate::scout::Actor {
+            level: 8,
+            stats: [32, 10, 18, 28, 24, 12],
+            ability: 27,
+            types: [14, 14],
+        },
+        hp: 32,
+        lab: false,
+        long_window: false,
+        disabled: 0,
+        last_forbidden: 2,
+        foe: crate::rom::Species {
+            types: [3, 3],
+            ..Default::default()
+        },
+        level: 9,
+        pixels: 48,
+        moves: [(262, 0, 17), (255, 100, 0), (223, 100, 1), (2, 50, 1)].map(|(id, power, kind)| {
+            Move {
+                id,
+                power,
+                kind,
+                ..Default::default()
+            }
+        }),
+        pp: [10, 10, 0, 24],
+    };
+    let option = |v: &player::View| torment_bridge(v, 1000, 470);
+    assert_eq!(option(&v), Some(1));
+    assert!(!enabled_for(
+        &v.moves[1],
+        27,
+        false,
+        1000,
+        v.mine.types,
+        470
+    ));
+    assert_eq!(torment_bridge(&v, 6002, 470), None);
+    v.mine.ability = 74;
+    assert_eq!(option(&v), None);
+    v.mine.ability = 27;
+    v.disabled = 255;
+    assert_eq!(option(&v), None);
+    v.disabled = 0;
+    v.pp[2] = 1;
+    assert_eq!(option(&v), None);
+    v.pp[2] = 0;
+    v.pp[1] = 0;
+    assert_eq!(option(&v), None);
+    v.pp[1] = 10;
+    v.last_forbidden = 255;
+    assert_eq!(option(&v), None);
+    v.last_forbidden = 0;
+    assert_eq!(option(&v), None);
+}
 fn describe(m: &Move) -> String {
     format!(
         "{} power={} acc={} type={} prio={}{}",
@@ -958,6 +1045,7 @@ impl Play {
                 "Exposure: Choice Band announced only slot {slot}; PP 0."
             )?;
         }
+        let bridge = torment_bridge(&v, self.map(), runner_bst);
         for (i, m) in v.moves.iter().enumerate() {
             if m.id == 0 {
                 continue;
@@ -967,14 +1055,15 @@ impl Play {
                 && (m.id != 173 || asleep)
                 && m.id != v.disabled
                 && m.id != v.last_forbidden
-                && enabled_for(
-                    m,
-                    v.mine.ability,
-                    v.lab,
-                    self.map(),
-                    v.mine.types,
-                    runner_bst,
-                );
+                && (bridge == Some(i)
+                    || enabled_for(
+                        m,
+                        v.mine.ability,
+                        v.lab,
+                        self.map(),
+                        v.mine.types,
+                        runner_bst,
+                    ));
             writeln!(
                 info,
                 "{}: {} PP {} {} ability-adjusted acc={}{}",
@@ -1166,12 +1255,18 @@ impl Play {
                     meds.clear();info.push_str("Exposure: conserve the only Potion above quarter HP without observed lethal pressure.\n");
                 }
                 s.planned = s.intel.plan(&v, notes, &chart, &actions, &meds, status);
+                if let Some(i)=bridge && s.planned.is_none() && s.intel.rejected.is_empty() && notes.choice_band.is_none() && actions.contains(&format!("move{}",i+1)) {
+                    let mut plan=engine::Plan::simple(&format!("move{}",i+1),"Spit Up has no stockpiled damage. Spend one PP to change the last move under Torment instead of fainting to Memento. Recheck the next menu.");
+                    plan.analysis="Tree: fallback=legal-pp".into();
+                    notes.previous=None;
+                    s.planned=Some(plan);
+                }
                 if s.planned.is_none() && s.intel.rejected.len()<=3 {
                     // Use the historical selector when search is out of
                     // modeled actions, never outside the actual legal list.
                     let mut masked=v.clone();
                     for (i,m) in v.moves.iter().enumerate(){
-                        if !actions.contains(&format!("move{}",i+1)) || (m.power==0 && s.intel.rejected.iter().any(|l|l.contains("TAUNT"))) || matches!(m.id,120|153|262) {masked.pp[i]=0;}
+                        if !actions.contains(&format!("move{}",i+1)) || (m.power==0 && s.intel.rejected.iter().any(|l|l.contains("TAUNT"))) || matches!(m.id,120|153|255|262) {masked.pp[i]=0;}
                     }
                     let mut copy=*notes;
                     copy.previous=None;
@@ -1318,7 +1413,10 @@ impl Play {
         // public reference. A permit must not carry through evolution.
         let species = Rom::open(&self.cart)?.species(self.r(MON, 2) as usize)?;
         let bst = species.base.iter().map(|&n| u16::from(n)).sum();
-        if !enabled_for(m, v.mine.ability, v.lab, self.map(), v.mine.types, bst) || v.pp[i] == 0 {
+        if v.pp[i] == 0
+            || (!enabled_for(m, v.mine.ability, v.lab, self.map(), v.mine.types, bst)
+                && torment_bridge(&v, self.map(), bst) != Some(i))
+        {
             return Err("move unavailable at confirmation".into());
         }
         println!("decision\t{}\t{}\t{}", self.inputs.len(), i + 1, m.name);
