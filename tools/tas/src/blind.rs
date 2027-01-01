@@ -9,6 +9,7 @@ use crate::{
     straight::Policy,
 };
 pub(crate) mod altaria;
+pub(crate) mod goldeen;
 pub(crate) mod hypno;
 pub(crate) mod porygon;
 pub(crate) mod umbreon;

@@ -106,6 +106,13 @@ pub(super) fn export(n: usize, dest: &str) -> Result<()> {
             "3e974329d078975e29ad8dedd6f90f262a9aa177c22efb9030dc6e9720ec4729",
             288,
         ),
+        161241 => (
+            Path::new("coached161241"),
+            Path::new("extended161241"),
+            "frames=65952 wins=1 status=t47,45: too many turns",
+            "ab74f6761d0a73c69675564dceecf6271f9cc87cfca462c04bdc04ebd44192e8",
+            344,
+        ),
         _ => return Err("unsupported extension".into()),
     };
     let out = Path::new(dest);

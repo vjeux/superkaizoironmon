@@ -269,6 +269,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
             | "torment84548"
             | "restock100286"
             | "celadon141709"
+            | "power161241"
             | "block120"
             | "pickup151"
             | "thief192"
@@ -295,7 +296,15 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         if game != "adapter/game.gba" || out != "000001" {
             return Err("only the pinned field interruption can be extended".into());
         }
-        let (prior, log_sha, keys_sha, count, explanation) = if order == "celadon141709" {
+        let (prior, log_sha, keys_sha, count, explanation) = if order == "power161241" {
+            (
+                "../coached161241",
+                "464434ea5063bfc5fa9e6b88f29d53bbd4c694ab3554778611db718b37116657",
+                "796d5b0db2af7704de655375f755557f80393683702a719a0c28ea65793f8f75",
+                344,
+                "Checkpoint: kept all 65952 frames. The active Goldeen has 320 BST. Bonemerang, Lick and DoubleSlap are legal under the unconditional exception; Taunt was refused. Bulbasaur made a Substitute.\n",
+            )
+        } else if order == "celadon141709" {
             (
                 "../coached141709",
                 "1fa1117112645bcc1940eeb47a455900a09d41f2128b58c131ebfbb787b21b02",
@@ -392,7 +401,12 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
     }
     let mirror = if matches!(
         order,
-        "helper34786" | "road57093" | "torment84548" | "restock100286" | "celadon141709"
+        "helper34786"
+            | "road57093"
+            | "torment84548"
+            | "restock100286"
+            | "celadon141709"
+            | "power161241"
     ) {
         let stock = "../core.so";
         if crate::digest(&fs::read(stock)?)
@@ -410,7 +424,10 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
     }
     SEAT.set(Some(seat));
-    let result = if order == "celadon141709" {
+    let result = if order == "power161241" {
+        SEAT.with_borrow_mut(|s| s.as_mut().unwrap().intel.carry_goldeen());
+        blind::goldeen::resume(clean)
+    } else if order == "celadon141709" {
         blind::porygon::resume(clean)
     } else if order == "restock100286" {
         blind::umbreon::resume(clean)

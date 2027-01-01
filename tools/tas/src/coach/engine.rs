@@ -371,6 +371,20 @@ impl Intel {
     pub(super) fn storm_ticks(&self) -> [u8; 2] {
         self.storm.ticks()
     }
+    pub(super) fn carry_goldeen(&mut self) {
+        // The fixed journal shows 12 turns (including the Potion), not 320.
+        // Mimic was replaced by Taunt. The last Mud Shot took five HP.
+        self.sent = 1;
+        self.turns = 12;
+        self.last_speed = 4;
+        self.tempo = Some(false);
+        self.stages = crate::player::setup::Stages([0, 0, -6, 0, 0]);
+        for id in [341, 186, 269, 164] {
+            self.tells.record(id);
+        }
+        self.tells.last = Some((341, 5));
+        self.strongest_physical = Some(true);
+    }
     pub(super) fn carry_hypno(&mut self) {
         // All six send-outs and both moves were in the fixed journal.
         self.sent = 6;
