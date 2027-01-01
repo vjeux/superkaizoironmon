@@ -58,6 +58,19 @@ fn score(tree: &str, a: &str) -> Option<Eval> {
         ko,
     })
 }
+/// Number of modeled opening moves and the largest *duel* clear fraction.
+/// Count neither bags nor zero-visit candidates as alternate attacks.
+pub(super) fn opening_choices(tree: &str) -> Option<(usize, bool)> {
+    let mut count = 0;
+    let mut favored = false;
+    for a in ["move1", "move2", "move3", "move4"] {
+        if let Some(e) = score(tree, a) {
+            count += 1;
+            favored |= i64::from(e.clear) * 5 >= i64::from(e.n) * 4;
+        }
+    }
+    (count > 0).then_some((count, favored))
+}
 fn name(prompt: &str, a: &str) -> String {
     if let Some(n) = a.strip_prefix("move").or_else(|| a.strip_prefix("replace"))
         && let Some(line) = prompt

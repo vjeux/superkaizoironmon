@@ -8,6 +8,8 @@ use std::{collections::BTreeMap, fmt::Write, fs, path::Path};
 
 #[path = "strategy/design.rs"]
 pub(super) mod design;
+#[path = "strategy/opening.rs"]
+mod opening;
 #[path = "strategy/trial.rs"]
 mod trial;
 const N: usize = 12_288;
@@ -32,6 +34,7 @@ struct Counts {
     banned: usize,
     // [starters kept, elective scouts, compulsory scouts, other] × [started, two wins in Forest, Brock]
     paths: [[usize; 3]; 4],
+    opening: opening::Profile,
     trial: [[usize; 8]; 2],
     missing: [usize; 2],
 }
@@ -92,6 +95,7 @@ impl Counts {
             *n += usize::from(entered);
         }
         if wins >= 1 {
+            self.opening.record(wins, state, log, brock);
             let p = &mut self.paths[path(log)];
             p[0] += 1;
             p[1] += usize::from(wins >= 3);
@@ -107,6 +111,7 @@ impl Counts {
             *a += b;
         }
         self.held += s.held;
+        self.opening.merge(s.opening);
         for (a, b) in self.missing.iter_mut().zip(s.missing) {
             *a += b;
         }
@@ -269,12 +274,13 @@ fn report(first: usize, a: Counts, b: Counts, current: Counts) -> Result<String>
         }
         writeln!(
             out,
-            "\nLatest wave: {} holds, {} no-starter records, {} unavailable. Confirmed faints before the first win, after one and after two: {:?}.\n\n**Review priority:** retain verified evidence as individual games finish. Complete the preassigned draws without replacements. Evaluate the keep/scout hypothesis in a fresh independent trial before any adoption.\n\n**Design check:** [the pre-trial analysis](../../FOREST-DESIGN.md) found that only 4.43% of assignments could change near the cutoff. Another trial of the same size would have little sensitivity. Before testing a new policy, measure how often its first different decision is available, project the number of observable badge events, and count all outcomes from that point. A fourth-throw change alone reaches only 1.18% of historical starts. Prioritize a broader decision, such as the first trainer battle, and verify that a change survives through Brock rather than selecting on opening wins.",
+            "\nLatest wave: {} holds, {} no-starter records, {} unavailable. Confirmed faints before the first win, after one and after two: {:?}.\n\n**Review priority:** retain verified evidence as individual games finish. Complete the preassigned draws without replacements. Keep the original scouting rule. The interrupted study did not justify changing it.\n\n**Design check:** [the pre-trial analysis](../../FOREST-DESIGN.md) found that only 4.43% of assignments could change near the cutoff. Another trial of the same size would have little sensitivity. Before testing a new policy, measure how often its first different decision is available, project the number of observable badge events, and count all outcomes from that point. A fourth-throw change alone reaches only 1.18% of historical starts. Prioritize a broader decision, such as the first trainer battle, and verify that a change survives through Brock rather than selecting on opening wins.",
             current.held,
             current.banned,
             current.missing.iter().sum::<usize>(),
             current.stopped
         )?;
+        b.opening.append(&mut out, b.gates[1], b.gates[0])?;
         trial::append(&mut out, b.trial, b.missing, first + N - 1)?;
         return Ok(out);
     }
@@ -361,12 +367,12 @@ fn report(first: usize, a: Counts, b: Counts, current: Counts) -> Result<String>
     } else if b.gates[5] > a.gates[5] && b.gates[6] <= a.gates[6] {
         (
             "getting stronger runners through Pewter",
-            "more gym arrivals did not yield more badges. Compare marginal elective keeps versus scouts through Brock, not just the first two Forest wins. If that fails, test conserving resources across the two Pewter battles",
+            "more gym arrivals did not yield more badges. Compare carrying scarce coverage and medicine across the two Pewter battles rather than optimizing just the camper",
         )
     } else if b.gates[3] * 2 < b.gates[1] && b.paths[0][0] > 0 && b.paths[1][0] > 0 {
         (
-            "starter retention and scouting",
-            "vary only the elective keep/scout decision near its cutoff; count failed scouts, travel deaths and missed catches against the assigned arm",
+            "the opening route and trainer battles",
+            "use the opening profile below to distinguish decisions with tactical alternatives from losses where only the approach can change. Do not rerun the narrow scouting comparison without a new mechanism and adequate reach",
         )
     } else if b.gates[5] * 2 < b.gates[3] {
         (
@@ -388,6 +394,7 @@ fn report(first: usize, a: Counts, b: Counts, current: Counts) -> Result<String>
         out,
         "Next experiment: **{focus}**: {test}. Screen on matched synthetic scenarios, then freeze one challenger and a control. Assign independent games before play. Measure the first two Forest wins per draw for fast feedback, Boulder per draw as the primary early milestone, and Route 25 per draw as a downstream check. Do not ship on a simulated gain, a record, or an underpowered tie. Preserve every draw and every hold."
     )?;
+    b.opening.append(&mut out, b.gates[1], b.gates[0])?;
     trial::append(&mut out, b.trial, b.missing, first + N - 1)?;
     Ok(out)
 }
