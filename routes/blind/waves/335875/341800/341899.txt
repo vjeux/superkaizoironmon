@@ -1,0 +1,63 @@
+#1 frame 9924
+Bedroom PC withdrawn; bag IDs [96]
+battle lab wins=0 map=4003 | SHUPPET L5 HP 19/19 IMMUNITY effective [hp,atk,def,spe,spa,spd]=[19, 10, 8, 11, 9, 12] status=00
+vs WHISCASH L8 bar 48/48 public types=[11, 4] BST=468
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+3: RAIN DANCE power=0 acc=0 type=11 prio=0 PP 5 status ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1288 transitions=12493 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2592,value=3563,clear=883,ko=1709 2:n=1056,value=2262,clear=258,ko=798 4:n=2592,value=2303,clear=641,ko=1951
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11240
+level-up: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0
+2: ICY WIND power=55 acc=95 type=15 prio=0
+3: RAIN DANCE power=0 acc=0 type=11 prio=0
+4: BLIZZARD power=120 acc=70 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 26911
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild DELIBIRD L5: flee or spend medicine; HP 10/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27783
+wild DELIBIRD L3: flee or spend medicine; HP 10/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 37279
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SHUPPET L8 IMMUNITY [25, 13, 11, 14, 13, 16] ["FRENZY PLANT", "ICY WIND", "SKY UPPERCUT", "BLIZZARD"] strength=9856
+Checkpoint: crossing-v1 estimated scout minus keep value +0.034463; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 25/25 status 00 bag [96, 213, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 38177
+Forest: MUK L6; commit on capture, without checking its stats | map 1000 level 8 HP 25/25 status 00 bag [96, 213, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 38961
+Forest: NIDORINO L8; commit on capture, without checking its stats | map 1000 level 8 HP 25/25 status 00 bag [96, 213, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 365, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 39177
+wild NIDORINO L8: flee or spend medicine; HP 15/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=39376 wins=1 status=lead fainted in field or wild encounter

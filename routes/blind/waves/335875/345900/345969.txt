@@ -1,0 +1,57 @@
+#1 frame 9839
+Bedroom PC withdrawn; bag IDs [22]
+battle lab wins=0 map=4003 | WAILMER L5 HP 20/20 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[20, 11, 14, 7, 18, 11] status=00
+vs SNORUNT L8 bar 48/48 public types=[15, 15] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: IRON DEFENSE power=0 acc=0 type=8 prio=0 PP 15 status ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+4: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6426 transitions=22901 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=1424,clear=459,ko=2088 2:n=1056,value=287,clear=99,ko=946 3:n=2592,value=780,clear=341,ko=2233
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10372
+battle lab wins=0 map=4003 | WAILMER L5 HP 14/20 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[20, 11, 28, 7, 18, 11] status=00
+vs SNORUNT L8 bar 48/48 public types=[15, 15] BST=300
+Exposure: since previous prompt HP 20 -> 14, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: IRON DEFENSE power=0 acc=0 type=8 prio=0 PP 14 status ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+4: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=4697 transitions=31633 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2304,value=9351,clear=1804,ko=492 2:n=768,value=8356,clear=544,ko=224 3:n=2304,value=9363,clear=1801,ko=503 5:n=768,value=2654,clear=212,ko=556
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 15341
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild KRABBY L5: flee or spend medicine; HP 22/24 status=00
+item0: id=22 heal=50
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 16858
+wild SENTRET L5: flee or spend medicine; HP 22/24 status=00
+item0: id=22 heal=50
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 17293
+wild SENTRET L5: flee or spend medicine; HP 16/24 status=08
+item0: id=22 heal=50
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 17731
+wild SENTRET L5: flee or spend medicine; HP 2/24 status=08
+item0: id=22 heal=50
+legal: flee item0
+Alternative: flee
+commit	6	item0	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=22524 wins=1 status=s: lead fainted in field or wild encounter

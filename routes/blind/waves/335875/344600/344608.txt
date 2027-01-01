@@ -1,0 +1,40 @@
+#1 frame 9831
+Bedroom PC withdrawn; bag IDs [212]
+battle lab wins=0 map=4003 | FERALIGATR L5 HP 20/20 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[20, 15, 9, 18, 9, 21] status=00
+vs PARAS L8 bar 48/48 public types=[6, 12] BST=285
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100
+3: NIGHT SHADE power=1 acc=100 type=7 prio=0 PP 15 physical ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=420 transitions=10571 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=9827,clear=2095,ko=497 3:n=1056,value=9611,clear=837,ko=219 4:n=2592,value=11896,clear=2488,ko=104
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10664
+level-up: HELPING HAND power=0 acc=100 type=0 prio=5
+1: EMBER power=40 acc=100 type=10 prio=0
+2: SPIKES power=0 acc=0 type=4 prio=0
+3: NIGHT SHADE power=1 acc=100 type=7 prio=0
+4: BLAST BURN power=150 acc=90 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36101
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: FERALIGATR L7 OBLIVIOUS [25, 18, 10, 25, 11, 28] ["EMBER", "SPIKES", "NIGHT SHADE", "BLAST BURN"] strength=14000
+Checkpoint: crossing-v1 estimated scout minus keep value +0.051704; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 25/25 status 00 bag [212, 216, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 44723
+wild TYRANITAR L8: flee or spend medicine; HP 3/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	4	item2	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=45338 wins=1 status=lead fainted in field or wild encounter

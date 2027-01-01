@@ -1,0 +1,77 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [69]
+battle lab wins=0 map=4003 | CRADILY L5 HP 26/26 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[26, 8, 21, 22, 9, 6] status=00
+vs POOCHYENA L8 bar 48/48 public types=[17, 17] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+3: REST power=0 acc=0 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: PSYBEAM power=65 acc=100 type=14 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=711 transitions=15616 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=8739,clear=2244,ko=828 2:n=3072,value=11241,clear=2808,ko=264
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10104
+battle lab wins=0 map=4003 | CRADILY L5 HP 18/26 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[26, 8, 21, 22, 9, 6] status=00
+vs POOCHYENA L8 bar 9/48 public types=[17, 17] BST=220
+Exposure: since previous prompt HP 26 -> 18, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+3: REST power=0 acc=0 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: PSYBEAM power=65 acc=100 type=14 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=48 transitions=9765 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=11675,clear=2907,ko=165 2:n=3072,value=12361,clear=3053,ko=19
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 35912
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CRADILY L6 SWIFT SWIM [29, 8, 24, 25, 10, 6] ["GROWL", "SONICBOOM", "REST", "PSYBEAM"] strength=4800
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 29/29 status 00 bag [69, 103, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36949
+Forest: RAPIDASH L6; commit on capture, without checking its stats | map 1000 level 6 HP 29/29 status 00 bag [69, 103, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37769
+Forest: GASTLY L6; commit on capture, without checking its stats | map 1000 level 6 HP 29/29 status 00 bag [69, 103, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 310, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38588
+Forest: GASTLY L6; commit on capture, without checking its stats | map 1000 level 6 HP 29/29 status 00 bag [69, 103, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 310, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 39511
+Forest: RAPIDASH L8; commit on capture, without checking its stats | map 1000 level 6 HP 29/29 status 00 bag [69, 103, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 500, encounter 4. Compare potential to capture exposure without seeing stats.
+#8 frame 39511
+wild capture: 4 throws in budget, HP 29/29; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40356
+wild capture: 3 throws in budget, HP 3/29; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 26 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 0 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	9	flee	Break off a catch when another observed hit would knock out the lead.
+#10 frame 40356
+wild RAPIDASH L8: flee or spend medicine; HP 3/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	10	item2	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=41046 wins=1 status=lead fainted in field or wild encounter

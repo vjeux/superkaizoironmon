@@ -1,0 +1,129 @@
+#1 frame 9783
+Bedroom PC withdrawn; bag IDs [106]
+battle lab wins=0 map=4003 | GROWLITHE L5 HP 21/21 OVERGROW effective [hp,atk,def,spe,spa,spd]=[21, 12, 12, 10, 10, 10] status=00
+vs SMEARGLE L8 bar 48/48 public types=[0, 0] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=7 slower=29. Not observed enemy speed.
+1: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2282 transitions=17240 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=3757,clear=377,ko=679 2:n=2592,value=4373,clear=1044,ko=1548 4:n=2592,value=4301,clear=1030,ko=1562
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10207
+battle lab wins=0 map=4003 | GROWLITHE L5 HP 1/21 OVERGROW effective [hp,atk,def,spe,spa,spd]=[21, 12, 12, 10, 10, 10] status=00
+vs SMEARGLE L8 bar 38/48 public types=[0, 0] BST=250
+Exposure: since previous prompt HP 21 -> 1, opposing bar 48 -> 38. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=7 slower=29. Not observed enemy speed.
+1: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 19 physical ability-adjusted acc=100
+3: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=38 transitions=6607 predictor=pressure reply-window-loss=Some(20) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=-809,clear=15,ko=1041 2:n=2592,value=-705,clear=57,ko=2535 4:n=2592,value=1167,clear=418,ko=2174
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10858
+level-up: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact
+1: TWINEEDLE power=25 acc=100 type=6 prio=0
+2: SLUDGE power=65 acc=100 type=3 prio=0
+3: PSYCH UP power=0 acc=0 type=0 prio=0
+4: BLAST BURN power=150 acc=90 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 35943
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GROWLITHE L7 OVERGROW [26, 14, 14, 13, 12, 12] ["TWINEEDLE", "SLUDGE", "PSYCH UP", "BLAST BURN"] strength=9360
+Checkpoint: crossing-v1 estimated scout minus keep value +0.022221; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 26/26 status 00 bag [106, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 36840
+Forest: QUILAVA L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [106, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 405, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37620
+Forest: WAILMER L8; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [106, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 400, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38883
+Forest: QUILAVA L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [106, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 405, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 39667
+Forest: PLUSLE L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [106, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 405, encounter 4. Compare potential to capture exposure without seeing stats.
+#9 frame 40015
+wild PLUSLE L6: flee or spend medicine; HP 21/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 40287
+wild PLUSLE L6: flee or spend medicine; HP 17/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 40558
+wild PLUSLE L6: flee or spend medicine; HP 13/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 40766
+wild PLUSLE L6: flee or spend medicine; HP 13/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	12	flee	Avoid exposure and preserve medicine on a wild encounter.
+#13 frame 40975
+wild PLUSLE L6: flee or spend medicine; HP 13/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	13	flee	Avoid exposure and preserve medicine on a wild encounter.
+#14 frame 42059
+Forest: PLUSLE L5; commit on capture, without checking its stats | map 1000 level 7 HP 13/26 status 00 bag [106, 13]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 5, public BST 405, encounter 5. Compare potential to capture exposure without seeing stats.
+#15 frame 42059
+wild PLUSLE L5: flee or spend medicine; HP 13/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	15	flee	Avoid exposure and preserve medicine on a wild encounter.
+#16 frame 42778
+Forest: WAILMER L8; commit on capture, without checking its stats | map 1000 level 7 HP 13/26 status 00 bag [106, 13]
+legal: catch pass keep
+Alternative: catch
+commit	16	pass	Forest candidate: level 8, public BST 400, encounter 6. Compare potential to capture exposure without seeing stats.
+#17 frame 42778
+wild WAILMER L8: flee or spend medicine; HP 13/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	17	flee	Avoid exposure and preserve medicine on a wild encounter.
+#18 frame 43044
+wild WAILMER L8: flee or spend medicine; HP 11/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	18	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=43238 wins=1 status=lead fainted in field or wild encounter

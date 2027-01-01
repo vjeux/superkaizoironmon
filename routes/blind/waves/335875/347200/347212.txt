@@ -1,0 +1,66 @@
+#1 frame 9909
+Bedroom PC withdrawn; bag IDs [20]
+battle lab wins=0 map=4003 | CLOYSTER L5 HP 21/21 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[21, 15, 11, 20, 16, 10] status=00
+vs LOTAD L8 bar 48/48 public types=[11, 12] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SWEET SCENT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: SHARPEN power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: PIN MISSILE power=14 acc=85 type=6 prio=0 PP 20 physical ability-adjusted acc=85
+4: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1684 transitions=15936 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=2592,value=6671,clear=1490,ko=1102 3:n=2592,value=9307,clear=1996,ko=596 4:n=1056,value=5922,clear=548,ko=508
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11012
+battle lab wins=0 map=4003 | CLOYSTER L5 HP 11/21 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[21, 15, 11, 20, 16, 10] status=00
+vs LOTAD L8 bar 1/48 public types=[11, 12] BST=220
+Exposure: since previous prompt HP 21 -> 11, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SWEET SCENT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: SHARPEN power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: PIN MISSILE power=14 acc=85 type=6 prio=0 PP 19 physical ability-adjusted acc=85
+4: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+item0: bag id=20 heal=999
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=1 transitions=6144 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 2:n=768,value=11329,clear=704,ko=64 3:n=768,value=12344,clear=762,ko=6 4:n=2304,value=12450,clear=2304,ko=0 5:n=2304,value=12403,clear=2296,ko=8
+Alternative: item0
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 37039
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CLOYSTER L7 FLASH FIRE [25, 19, 14, 26, 20, 13] ["SWEET SCENT", "SHARPEN", "PIN MISSILE", "BUBBLEBEAM"] strength=31772
+Checkpoint: crossing-v1 estimated scout minus keep value -0.016549; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 25/25 status 00 bag [20, 26, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 38684
+wild AGGRON L6: flee or spend medicine; HP 22/25 status=00
+item0: id=20 heal=999
+item1: id=26 heal=50
+item2: id=13 heal=20
+item4: id=31 heal=200
+legal: flee item0 item1 item2 item4
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 39985
+battle trainer wins=1 map=1000 | CLOYSTER L7 HP 22/25 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[25, 19, 14, 26, 20, 13] status=00
+vs LATIAS L9 bar 48/48 public types=[16, 14] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: SWEET SCENT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: SHARPEN power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: PIN MISSILE power=14 acc=85 type=6 prio=0 PP 20 physical ability-adjusted acc=85
+4: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+item0: bag id=20 heal=999
+item1: bag id=26 heal=50
+item2: bag id=13 heal=20
+item4: bag id=31 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1 item2 item4
+Tree: nodes=14288 transitions=45510 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=4608,value=4929,clear=1703,ko=2745 3:n=4608,value=5178,clear=1822,ko=2657 4:n=1536,value=4419,clear=523,ko=950 5:n=1536,value=3686,clear=464,ko=1032
+Alternative: move2
+commit	5	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40135 wins=1 status=t47,45: lead fainted

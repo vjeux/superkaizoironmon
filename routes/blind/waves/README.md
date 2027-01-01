@@ -258,6 +258,12 @@ There are 94,926 reviewed decisions, 118 holds and five no-starter records among
 
 [Gyarados 334,225](323587/334200/334225.txt) had 39/84 HP on Route 9. Air Cutter scored higher overall, but AncientPower, with only three PP left, had four more projected clears in 4,320 samples. Air Cutter hit, Pinsir survived and Egg Bomb ended the run. The projected difference is too small to conclude that the alternative was better. [Stock replay](323587/334200/334225.badges.tsv): 333,774 masks, LE16 SHA-256 `55b80573c8a5f7100f16252f97c31a54acf6fba4604be9e1de9df9f622da21e8`.
 
+## Wave 335,875: back to the original Forest choice
+
+[Games 335,875–348,162](335875/README.md) added 12,288 verified originals, 105,900 decisions, 124 holds and two no-starter records. The trial ended before this wave. There were 470 clears of the first two Forest trainers, 273 Pewter arrivals and 47 Boulder Badges. Only five reached Route 25 and one beat Surge. The [rolling analysis](335875/STRATEGY.md) still spans two incomplete waves. A strong individual batch is not proof of a better policy.
+
+[Swampert 347,353](335875/347300/347353.txt) made it into Rock Tunnel with three badges. Against Houndoom, Hydro Pump missed on the turn Houndoom charged SolarBeam. The observed move order overturned the initial speed estimate. No priority or medicine was offered at the next prompt. Houndoom released SolarBeam before Swampert could use its final Hydro Pump. A loss at that point does not show that choosing a different attack on the second turn could have saved the run. [Independent stock badge audit](335875/347300/347353.badges.tsv): 382,895 input masks, LE16 SHA-256 `ef5a341827d523213b34fdb4b326f6d1c462b9f614a61d0efcf32d3b4213f090`.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

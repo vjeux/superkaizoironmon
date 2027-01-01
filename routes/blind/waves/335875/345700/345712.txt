@@ -1,0 +1,329 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [74]
+battle lab wins=0 map=4003 | EXEGGCUTE L5 HP 19/19 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[19, 13, 11, 11, 9, 9] status=00
+vs VOLBEAT L8 bar 48/48 public types=[6, 6] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: WISH power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+3: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=2100 transitions=14506 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=1085,clear=405,ko=2187 3:n=1056,value=499,clear=119,ko=937 4:n=2592,value=1261,clear=439,ko=2153
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10454
+battle lab wins=0 map=4003 | EXEGGCUTE L5 HP 17/19 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[19, 13, 11, 11, 9, 9] status=08
+vs VOLBEAT L8 bar 24/48 public types=[6, 6] BST=400
+Exposure: since previous prompt HP 19 -> 17, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: WISH power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+3: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=283 transitions=9751 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=3840,clear=934,ko=1658 3:n=1056,value=1739,clear=216,ko=840 4:n=2592,value=3581,clear=885,ko=1707
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11220
+level-up: MEMENTO power=0 acc=100 type=17 prio=0
+1: WISH power=0 acc=100 type=0 prio=0
+2: BLAST BURN power=150 acc=90 type=10 prio=0
+3: TWINEEDLE power=25 acc=100 type=6 prio=0
+4: SACRED FIRE power=100 acc=95 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26526
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SALAMENCE L5: flee or spend medicine; HP 20/25 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26802
+wild SALAMENCE L5: flee or spend medicine; HP 15/25 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 36582
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: EXEGGCUTE L8 FLAME BODY [25, 18, 14, 15, 13, 12] ["WISH", "BLAST BURN", "TWINEEDLE", "SACRED FIRE"] strength=10980
+Checkpoint: crossing-v1 estimated scout minus keep value +0.022747; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 25/25 status 00 bag [74, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 37423
+Forest: CYNDAQUIL L6; commit on capture, without checking its stats | map 1000 level 8 HP 25/25 status 00 bag [74, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 309, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 38142
+Forest: CYNDAQUIL L6; commit on capture, without checking its stats | map 1000 level 8 HP 25/25 status 00 bag [74, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 309, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 38935
+Forest: OMASTAR L8; commit on capture, without checking its stats | map 1000 level 8 HP 25/25 status 00 bag [74, 13]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 495, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 38935
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 51727
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | OMASTAR L8 HP 40/40 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[40, 27, 17, 19, 11, 13] status=00
+vs ZANGOOSE L9 bar 48/48 public types=[0, 0] BST=458
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=2 slower=22. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 10 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=13274 transitions=59353 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8300,clear=1237,ko=763 2:n=5136,value=8978,clear=3273,ko=1687 4:n=5136,value=8672,clear=3192,ko=1802
+Alternative: move4
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 52098
+battle trainer wins=1 map=1000 | OMASTAR L8 HP 40/40 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[40, 27, 17, 19, 11, 13] status=00
+vs ZANGOOSE L9 bar 26/48 public types=[0, 0] BST=458
+Exposure: since previous prompt HP 40 -> 40, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=2 slower=22. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 9 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4058 transitions=39583 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11763,clear=4190,ko=945 2:n=2064,value=11125,clear=1605,ko=455 4:n=5136,value=12418,clear=4387,ko=749
+Alternative: move1
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 52407
+battle trainer wins=1 map=1000 | OMASTAR L8 HP 40/40 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[40, 27, 17, 19, 11, 13] status=01
+vs ZANGOOSE L9 bar 26/48 public types=[0, 0] BST=458
+Exposure: since previous prompt HP 40 -> 40, opposing bar 26 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=2 slower=22. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 9 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=17437 transitions=60078 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10020,clear=3495,ko=1227 2:n=2064,value=9966,clear=1401,ko=499 4:n=5136,value=10147,clear=3533,ko=1190
+Alternative: move1
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54060
+battle trainer wins=1 map=1000 | OMASTAR L10 HP 48/48 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[48, 32, 30, 24, 14, 15] status=00
+vs LOMBRE L9 bar 48/48 public types=[11, 12] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 9 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3726 transitions=43378 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12026,clear=1717,ko=347 2:n=5136,value=12386,clear=4384,ko=751 4:n=5136,value=12404,clear=4381,ko=755
+Alternative: move2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54874
+battle trainer wins=1 map=1000 | OMASTAR L10 HP 34/48 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[48, 32, 40, 24, 14, 15] status=00
+vs LOMBRE L9 bar 9/48 public types=[11, 12] BST=340
+Exposure: since previous prompt HP 48 -> 34, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 9 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=191 transitions=22466 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12480,clear=4553,ko=583 2:n=2064,value=12080,clear=1795,ko=269 4:n=5136,value=12247,clear=4507,ko=629
+Alternative: move4
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55851
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 38/52 status 00 bag [74, 13, 41]
+legal: press center
+Alternative: press
+commit	16	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#17 frame 63816
+battle trainer wins=2 map=1000 | OMASTAR L11 HP 52/52 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[52, 35, 22, 25, 15, 16] status=00
+vs RALTS L11 bar 48/48 public types=[14, 14] BST=198
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 10 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1347 transitions=35428 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13340,clear=4685,ko=451 2:n=2064,value=13308,clear=1875,ko=189 4:n=5136,value=13746,clear=4802,ko=334
+Alternative: move1
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 65192
+battle trainer wins=2 map=1000 | OMASTAR L12 HP 56/56 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[56, 38, 34, 27, 16, 17] status=00
+vs YANMA L11 bar 48/48 public types=[6, 2] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 10 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 1, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4170 transitions=42015 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=13628,clear=4767,ko=369 2:n=5136,value=12933,clear=4560,ko=566 4:n=2064,value=12439,clear=1777,ko=282
+Alternative: move2
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 65780
+battle trainer wins=2 map=1000 | OMASTAR L12 HP 56/56 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[56, 38, 34, 6, 16, 17] status=40
+vs YANMA L11 bar 30/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 56 -> 56, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 24 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 10 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 1, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=9698 transitions=43798 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=12784,clear=4470,ko=578 2:n=2064,value=11724,clear=1649,ko=310 4:n=5136,value=11934,clear=4193,ko=771
+Alternative: move4
+commit	19	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 66360
+battle trainer wins=2 map=1000 | OMASTAR L12 HP 37/56 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[56, 38, 34, 6, 16, 17] status=40
+vs YANMA L11 bar 30/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 56 -> 37, opposing bar 30 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 24 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 10 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 1, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=19431 transitions=55249 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=Some(70) 1:n=4608,value=9052,clear=3094,ko=1360 2:n=1536,value=7820,clear=903,ko=549 4:n=1536,value=7544,clear=876,ko=579 5:n=4608,value=9086,clear=3057,ko=1276
+Alternative: move1
+commit	20	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 67179
+battle trainer wins=2 map=1000 | OMASTAR L12 HP 40/56 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[56, 38, 34, 6, 16, 17] status=40
+vs YANMA L11 bar 30/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 37 -> 40, opposing bar 30 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 24 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 10 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 1, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=16556 transitions=52118 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=6899,clear=2727,ko=2327 2:n=5136,value=6337,clear=2526,ko=2488 4:n=2064,value=6104,clear=986,ko=1035
+Alternative: move2
+commit	21	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 67645
+battle trainer wins=2 map=1000 | OMASTAR L12 HP 25/56 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[56, 38, 34, 6, 16, 17] status=40
+vs YANMA L11 bar 13/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 40 -> 25, opposing bar 30 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 23 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 10 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 1, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1846 transitions=26889 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=8872,clear=3484,ko=1652 2:n=5136,value=6796,clear=2773,ko=2360 4:n=2064,value=6314,clear=1047,ko=1015
+Alternative: move2
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 68394
+level-up: NATURE POWER power=0 acc=0 type=0 prio=0
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0
+3: MEMENTO power=0 acc=100 type=17 prio=0
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	23	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#24 frame 68708
+battle trainer wins=2 map=1000 | OMASTAR L13 HP 29/60 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[60, 40, 37, 7, 17, 18] status=40
+vs FURRET L11 bar 48/48 public types=[0, 0] BST=415
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 22 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 10 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=18278 transitions=54723 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=4472,clear=745,ko=1182 2:n=5136,value=4606,clear=1886,ko=2863 4:n=5136,value=4563,clear=1870,ko=2897
+Alternative: move4
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 69227
+battle trainer wins=2 map=1000 | OMASTAR L13 HP 19/60 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[60, 40, 37, 7, 17, 18] status=40
+vs FURRET L11 bar 48/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 29 -> 19, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 22 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 9 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=10247 transitions=41078 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=1939,clear=1063,ko=4047 2:n=2064,value=1837,clear=412,ko=1638 4:n=5136,value=2270,clear=1182,ko=3933
+Alternative: move1
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 69538
+battle trainer wins=2 map=1000 | OMASTAR L13 HP 19/60 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[60, 40, 37, 7, 17, 18] status=40
+vs FURRET L11 bar 41/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 19 -> 19, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 22 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 9 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=9012 transitions=39587 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=2413,clear=1240,ko=3885 2:n=2064,value=2207,clear=466,ko=1586 4:n=5136,value=2812,clear=1379,ko=3742
+Alternative: move1
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 70621
+battle trainer wins=2 map=1000 | OMASTAR L13 HP 9/60 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[60, 40, 50, 7, 17, 18] status=40
+vs FURRET L11 bar 3/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 19 -> 9, opposing bar 41 -> 3. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 22 special ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 9 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=113 transitions=14803 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=1253,clear=830,ko=4306 2:n=5136,value=-36,clear=356,ko=4780 4:n=2064,value=-770,clear=34,ko=2030
+Alternative: move2
+commit	27	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=70847 wins=2 status=done: lead fainted

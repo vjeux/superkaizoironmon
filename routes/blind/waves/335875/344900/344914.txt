@@ -1,0 +1,92 @@
+#1 frame 9776
+Bedroom PC withdrawn; bag IDs [97]
+battle lab wins=0 map=4003 | DONPHAN L5 HP 29/29 THICK FAT effective [hp,atk,def,spe,spa,spd]=[29, 12, 13, 13, 9, 15] status=00
+vs MOLTRES L8 bar 48/48 public types=[10, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+2: AMNESIA power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2904 transitions=17114 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=4026,clear=290,ko=478 2:n=2304,value=5621,clear=1147,ko=1157 3:n=768,value=5155,clear=354,ko=414 4:n=2304,value=7242,clear=1420,ko=884
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11096
+level-up: DRAGONBREATH power=60 acc=100 type=16 prio=0
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact
+2: AMNESIA power=0 acc=0 type=14 prio=0
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36749
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: DONPHAN L9 THICK FAT [45, 19, 20, 20, 13, 24] ["PETAL DANCE", "DRAGONBREATH", "VOLT TACKLE", "ROCK SLIDE"] strength=36800
+Checkpoint: crossing-v1 estimated scout minus keep value -0.102022; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 45/45 status 00 bag [97, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39550
+battle trainer wins=1 map=1000 | DONPHAN L9 HP 45/45 THICK FAT effective [hp,atk,def,spe,spa,spd]=[45, 19, 20, 20, 13, 24] status=00
+vs AGGRON L9 bar 48/48 public types=[8, 5] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=1 slower=24. Not observed enemy speed.
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+2: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=21724 transitions=68290 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10310,clear=3348,ko=1051 2:n=1536,value=9983,clear=1069,ko=359 3:n=4608,value=10489,clear=3421,ko=1008 4:n=1536,value=10028,clear=1093,ko=377
+Alternative: move1
+commit	4	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 39813
+battle trainer wins=1 map=1000 | DONPHAN L9 HP 31/45 THICK FAT effective [hp,atk,def,spe,spa,spd]=[45, 19, 20, 20, 13, 24] status=00
+vs AGGRON L9 bar 48/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 45 -> 31, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=1 slower=24. Not observed enemy speed.
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+2: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=18954 transitions=62412 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=2578,clear=1156,ko=3782 2:n=2064,value=2484,clear=425,ko=1489 4:n=5136,value=2483,clear=1111,ko=3793
+Alternative: move4
+commit	5	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40448
+battle trainer wins=1 map=1000 | DONPHAN L9 HP 3/45 THICK FAT effective [hp,atk,def,spe,spa,spd]=[45, 19, 20, 20, 13, 24] status=00
+vs AGGRON L9 bar 24/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 31 -> 3, opposing bar 48 -> 24. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=1 slower=24. Not observed enemy speed.
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+2: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=639 transitions=20193 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=-562,clear=47,ko=1489 2:n=1536,value=-662,clear=36,ko=1500 4:n=4608,value=-411,clear=191,ko=4417 5:n=4608,value=718,clear=556,ko=4052
+Alternative: move4
+commit	6	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 41100
+battle trainer wins=1 map=1000 | DONPHAN L9 HP 18/45 THICK FAT effective [hp,atk,def,spe,spa,spd]=[45, 19, 20, 20, 13, 24] status=00
+vs AGGRON L9 bar 24/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 3 -> 18, opposing bar 24 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=1 slower=24. Not observed enemy speed.
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+2: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+3: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2171 transitions=31752 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=6711,clear=2703,ko=2433 2:n=2064,value=5190,clear=877,ko=1187 4:n=5136,value=5336,clear=2231,ko=2905
+Alternative: move4
+commit	7	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=41418 wins=1 status=t47,45: lead fainted

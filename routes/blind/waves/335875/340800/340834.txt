@@ -1,0 +1,439 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [198]
+battle lab wins=0 map=4003 | MEGANIUM L5 HP 17/17 BATTLE ARMOR effective [hp,atk,def,spe,spa,spd]=[17, 8, 17, 19, 17, 15] status=00
+vs SENTRET L8 bar 48/48 public types=[0, 0] BST=215
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1819 transitions=16452 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=10238,clear=1938,ko=366 2:n=768,value=8925,clear=571,ko=197 3:n=768,value=7558,clear=493,ko=275 4:n=2304,value=10994,clear=2066,ko=238
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10347
+battle lab wins=0 map=4003 | MEGANIUM L5 HP 17/17 BATTLE ARMOR effective [hp,atk,def,spe,spa,spd]=[17, 8, 17, 19, 17, 15] status=00
+vs SENTRET L8 bar 18/48 public types=[0, 0] BST=215
+Exposure: since previous prompt HP 17 -> 17, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: MACH PUNCH power=40 acc=100 type=1 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=269 transitions=10038 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=12337,clear=2291,ko=13 2:n=768,value=11972,clear=744,ko=24 3:n=768,value=11868,clear=738,ko=30 4:n=2304,value=12371,clear=2292,ko=12
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36536
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MEGANIUM L6 BATTLE ARMOR [19, 8, 20, 22, 20, 17] ["MIST BALL", "MACH PUNCH", "LEECH LIFE", "FIRE BLAST"] strength=39270
+Checkpoint: replacement required; no voluntary comparison.
+Restricted ability: a new runner is required before the next trainer. | map 1000 level 6 HP 19/19 status 00 bag [198, 13]
+legal: scout
+Alternative: forced
+commit	3	scout	A restricted starter needs a legal replacement before another trainer.
+#4 frame 37601
+Forest: COMBUSKEN L6; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [198, 13]
+legal: catch pass
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 405, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38386
+Forest: EXEGGUTOR L6; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [198, 13]
+legal: catch pass
+Alternative: pass
+commit	5	catch	Forest candidate: level 6, public BST 520, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38386
+wild capture: 4 throws in budget, HP 19/19; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 39225
+wild capture: 3 throws in budget, HP 9/19; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 10 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 9 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	7	item1	Survive another observed hit before risking a throw.
+#8 frame 40036
+wild capture: 3 throws in budget, HP 17/19; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40815
+wild capture: 2 throws in budget, HP 8/19; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	9	flee	Break off a catch when another observed hit would knock out the lead.
+#10 frame 40966
+Replacement still needed. Low health before the next catch; consider returning to the Center. | map 1000 level 6 HP 8/19 status 00 bag [198]
+legal: center scout
+Alternative: scout
+commit	10	center	Recover before risking another catch; replacement still required.
+#11 frame 47705
+Forest: COMBUSKEN L6; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [198]
+legal: catch pass
+Alternative: catch
+commit	11	pass	Forest candidate: level 6, public BST 405, encounter 3. Compare potential to capture exposure without seeing stats.
+#12 frame 48812
+Forest: EXEGGUTOR L6; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [198]
+legal: catch pass
+Alternative: pass
+commit	12	catch	Forest candidate: level 6, public BST 520, encounter 4. Compare potential to capture exposure without seeing stats.
+#13 frame 48812
+wild capture: 2 throws in budget, HP 19/19; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 49799
+wild capture: 1 throws in budget, HP 16/19; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	14	ball	Spend one reserved capture attempt without attacking the wild target.
+#15 frame 62482
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | EXEGGUTOR L6 HP 30/30 GUTS effective [hp,atk,def,spe,spa,spd]=[30, 16, 15, 12, 13, 18] status=00
+vs PLUSLE L9 bar 48/48 public types=[13, 13] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2170 transitions=32817 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12809,clear=3980,ko=628 2:n=1536,value=11934,clear=1251,ko=285 3:n=1536,value=11465,clear=1210,ko=326 4:n=4608,value=11992,clear=3765,ko=843
+Alternative: move4
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 62757
+battle trainer wins=1 map=1000 | EXEGGUTOR L6 HP 30/30 GUTS effective [hp,atk,def,spe,spa,spd]=[30, 16, 15, 12, 13, 18] status=00
+vs PLUSLE L9 bar 18/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 30 -> 30, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=464 transitions=20454 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13656,clear=4296,ko=312 2:n=1536,value=10607,clear=1154,ko=382 3:n=1536,value=9598,clear=1061,ko=475 4:n=4608,value=10827,clear=3538,ko=1070
+Alternative: move4
+commit	16	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 63014
+battle trainer wins=1 map=1000 | EXEGGUTOR L6 HP 30/30 GUTS effective [hp,atk,def,spe,spa,spd]=[30, 16, 15, 12, 13, 18] status=00
+vs PLUSLE L9 bar 18/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 30 -> 30, opposing bar 18 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 18 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=508 transitions=20526 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13787,clear=4317,ko=291 2:n=1536,value=11209,clear=1211,ko=325 3:n=1536,value=9254,clear=1030,ko=506 4:n=4608,value=11269,clear=3663,ko=945
+Alternative: move4
+commit	17	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 64065
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 37/37 GUTS effective [hp,atk,def,spe,spa,spd]=[37, 20, 19, 15, 17, 22] status=00
+vs KADABRA L9 bar 48/48 public types=[14, 14] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=4 slower=26. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 17 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1835 transitions=32787 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14552,clear=4455,ko=153 2:n=1536,value=13875,clear=1429,ko=107 3:n=1536,value=13575,clear=1403,ko=133 4:n=4608,value=14183,clear=4362,ko=246
+Alternative: move4
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 64349
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 37/37 GUTS effective [hp,atk,def,spe,spa,spd]=[37, 20, 19, 3, 17, 22] status=40
+vs KADABRA L9 bar 27/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 16 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1837 transitions=28602 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14549,clear=4441,ko=166 2:n=1536,value=13985,clear=1436,ko=100 3:n=1536,value=13794,clear=1419,ko=117 4:n=4608,value=14260,clear=4374,ko=234
+Alternative: move4
+commit	19	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 64561
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 30/37 GUTS effective [hp,atk,def,spe,spa,spd]=[37, 20, 19, 3, 17, 22] status=40
+vs KADABRA L9 bar 27/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 37 -> 30, opposing bar 27 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 16 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2055 transitions=28853 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13492,clear=4307,ko=301 2:n=1536,value=12723,clear=1374,ko=162 3:n=1536,value=12525,clear=1357,ko=179 4:n=4608,value=13154,clear=4191,ko=417
+Alternative: move4
+commit	20	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 64770
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 24/37 GUTS effective [hp,atk,def,spe,spa,spd]=[37, 20, 19, 3, 17, 22] status=40
+vs KADABRA L9 bar 27/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 30 -> 24, opposing bar 27 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 16 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2167 transitions=28700 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12890,clear=4210,ko=398 2:n=1536,value=11973,clear=1323,ko=213 3:n=1536,value=11735,clear=1301,ko=235 4:n=4608,value=12450,clear=4055,ko=553
+Alternative: move4
+commit	21	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 65313
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 22/37 GUTS effective [hp,atk,def,spe,spa,spd]=[37, 20, 19, 3, 17, 22] status=40
+vs KADABRA L9 bar 25/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 24 -> 22, opposing bar 27 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 16 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 2 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1293 transitions=25933 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=13324,clear=4340,ko=268 2:n=1536,value=12748,clear=1411,ko=125 3:n=1536,value=12335,clear=1372,ko=164 4:n=4608,value=13150,clear=4291,ko=317
+Alternative: move4
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 66085
+battle trainer wins=1 map=1000 | EXEGGUTOR L8 HP 15/37 GUTS effective [hp,atk,def,spe,spa,spd]=[37, 20, 19, 3, 17, 22] status=40
+vs KADABRA L9 bar 2/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 22 -> 15, opposing bar 25 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 15 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 2 HP per turn, up to 3 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=15 transitions=13404 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=13186,clear=1464,ko=72 2:n=4608,value=13226,clear=4400,ko=208 3:n=1536,value=13141,clear=1462,ko=74 4:n=4608,value=13248,clear=4400,ko=208
+Alternative: move2
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 67479
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 16/44 status 40 bag [198, 41, 17]
+legal: press center
+Alternative: press
+commit	24	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#25 frame 75502
+battle trainer wins=2 map=1000 | EXEGGUTOR L10 HP 44/44 GUTS effective [hp,atk,def,spe,spa,spd]=[44, 25, 23, 17, 20, 27] status=00
+vs GOLEM L11 bar 48/48 public types=[5, 4] BST=485
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=400 transitions=23390 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14775,clear=1493,ko=43 2:n=4608,value=14813,clear=4487,ko=121 3:n=1536,value=14582,clear=1471,ko=65 4:n=4608,value=15163,clear=4553,ko=55
+Alternative: move2
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 76062
+battle trainer wins=2 map=1000 | EXEGGUTOR L10 HP 44/44 GUTS effective [hp,atk,def,spe,spa,spd]=[44, 25, 23, 17, 20, 27] status=00
+vs GOLEM L11 bar 43/48 public types=[5, 4] BST=485
+Exposure: since previous prompt HP 44 -> 44, opposing bar 48 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=373 transitions=22818 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15198,clear=4580,ko=28 2:n=1536,value=15212,clear=1528,ko=8 3:n=1536,value=15065,clear=1515,ko=21 4:n=4608,value=15337,clear=4598,ko=10
+Alternative: move1
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 77360
+battle trainer wins=2 map=1000 | EXEGGUTOR L12 HP 51/51 GUTS effective [hp,atk,def,spe,spa,spd]=[51, 28, 26, 20, 23, 31] status=00
+vs OMASTAR L11 bar 48/48 public types=[5, 11] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=1 slower=28. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 3 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=385 transitions=23006 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15060,clear=1520,ko=16 2:n=4608,value=15068,clear=4566,ko=42 3:n=1536,value=14918,clear=1506,ko=30 4:n=4608,value=15295,clear=4599,ko=9
+Alternative: move2
+commit	27	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 78285
+battle trainer wins=2 map=1000 | EXEGGUTOR L13 HP 55/55 GUTS effective [hp,atk,def,spe,spa,spd]=[55, 30, 28, 21, 25, 33] status=00
+vs UMBREON L11 bar 48/48 public types=[17, 17] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=2 slower=27. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 2 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2795 transitions=37749 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14403,clear=4956,ko=180 3:n=2064,value=13624,clear=1905,ko=159 4:n=5136,value=14307,clear=4932,ko=204
+Alternative: move4
+commit	28	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 78631
+battle trainer wins=2 map=1000 | EXEGGUTOR L13 HP 55/55 GUTS effective [hp,atk,def,spe,spa,spd]=[55, 30, 18, 21, 25, 33] status=00
+vs UMBREON L11 bar 48/48 public types=[17, 17] BST=525
+Exposure: since previous prompt HP 55 -> 55, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=2 slower=27. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 2 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2650 transitions=38162 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14067,clear=4831,ko=305 3:n=2064,value=13489,clear=1878,ko=186 4:n=5136,value=14140,clear=4860,ko=276
+Alternative: move1
+commit	29	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 79032
+battle trainer wins=2 map=1000 | EXEGGUTOR L13 HP 49/55 GUTS effective [hp,atk,def,spe,spa,spd]=[55, 30, 18, 21, 25, 33] status=00
+vs UMBREON L11 bar 34/48 public types=[17, 17] BST=525
+Exposure: since previous prompt HP 55 -> 49, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=2 slower=27. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 1 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=946 transitions=29846 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13966,clear=4885,ko=251 3:n=2064,value=13430,clear=1918,ko=146 4:n=5136,value=14192,clear=4924,ko=212
+Alternative: move1
+commit	30	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 79456
+battle trainer wins=2 map=1000 | EXEGGUTOR L13 HP 55/55 GUTS effective [hp,atk,def,spe,spa,spd]=[55, 30, 14, 21, 25, 33] status=00
+vs UMBREON L11 bar 19/48 public types=[17, 17] BST=525
+Exposure: since previous prompt HP 49 -> 55, opposing bar 34 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=2 slower=27. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 0 special ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=313 transitions=21666 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=14521,clear=5932,ko=212 3:n=6144,value=14044,clear=5821,ko=323
+Alternative: move3
+commit	31	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 80630
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 33/62 status 00 bag [198, 41, 17]
+legal: press center
+Alternative: press
+commit	32	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#33 frame 90256
+battle trainer wins=3 map=1000 | EXEGGUTOR L15 HP 62/62 GUTS effective [hp,atk,def,spe,spa,spd]=[62, 35, 32, 24, 28, 38] status=00
+vs REMORAID L11 bar 48/48 public types=[11, 11] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=127 transitions=18260 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=15319,clear=1536,ko=0 2:n=4608,value=15376,clear=4608,ko=0 3:n=1536,value=15349,clear=1536,ko=0 4:n=4608,value=15449,clear=4608,ko=0
+Alternative: move2
+commit	33	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 91241
+battle trainer wins=3 map=1000 | EXEGGUTOR L15 HP 59/62 GUTS effective [hp,atk,def,spe,spa,spd]=[62, 35, 32, 24, 28, 38] status=00
+vs FEEBAS L12 bar 45/48 public types=[11, 11] BST=200
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=63 transitions=15494 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=15104,clear=1536,ko=0 2:n=4608,value=15334,clear=4608,ko=0 3:n=1536,value=15269,clear=1536,ko=0 4:n=4608,value=15438,clear=4608,ko=0
+Alternative: move2
+commit	34	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 91946
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 62/62 status 00 bag [198, 41, 17, 184]
+legal: press center
+Alternative: center
+commit	35	press	Preserve high health and avoid extra wild encounters on the return trip.
+#36 frame 95093
+battle trainer wins=4 map=1000 | EXEGGUTOR L15 HP 62/62 GUTS effective [hp,atk,def,spe,spa,spd]=[62, 35, 32, 24, 28, 38] status=00
+vs MEWTWO L11 bar 48/48 public types=[14, 14] BST=680
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 3 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=4878 transitions=41861 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=13743,clear=4378,ko=230 2:n=1536,value=13205,clear=1418,ko=118 3:n=1536,value=12642,clear=1368,ko=168 4:n=4608,value=14051,clear=4470,ko=138
+Alternative: move1
+commit	36	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 95770
+battle trainer wins=4 map=1000 | EXEGGUTOR L15 HP 46/62 GUTS effective [hp,atk,def,spe,spa,spd]=[62, 35, 32, 24, 28, 38] status=08
+vs MEWTWO L11 bar 36/48 public types=[14, 14] BST=680
+Exposure: since previous prompt HP 62 -> 46, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 2 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1078 transitions=32628 predictor=pressure reply-window-loss=Some(16) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=6955,clear=2563,ko=2045 2:n=1536,value=3180,clear=446,ko=1090 3:n=1536,value=2665,clear=391,ko=1145 4:n=4608,value=5559,clear=2085,ko=2523
+Alternative: move4
+commit	37	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 96296
+battle trainer wins=4 map=1000 | EXEGGUTOR L15 HP 24/62 GUTS effective [hp,atk,def,spe,spa,spd]=[62, 35, 32, 24, 28, 38] status=08
+vs MEWTWO L11 bar 19/48 public types=[14, 14] BST=680
+Exposure: since previous prompt HP 46 -> 24, opposing bar 36 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 2 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=152 transitions=21829 predictor=pressure reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=7563,clear=2769,ko=1839 2:n=1536,value=2759,clear=405,ko=1131 3:n=1536,value=860,clear=202,ko=1334 4:n=4608,value=5608,clear=2126,ko=2482
+Alternative: move4
+commit	38	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 96818
+battle trainer wins=4 map=1000 | EXEGGUTOR L15 HP 2/62 GUTS effective [hp,atk,def,spe,spa,spd]=[62, 35, 32, 24, 28, 38] status=08
+vs MEWTWO L11 bar 2/48 public types=[14, 14] BST=680
+Exposure: since previous prompt HP 24 -> 2, opposing bar 19 -> 2. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 18 physical ability-adjusted acc=90
+2: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+3: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 2 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1 transitions=12288 predictor=pressure reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=-1000,clear=0,ko=4608 2:n=1536,value=-1000,clear=0,ko=1536 3:n=1536,value=-1000,clear=0,ko=1536 4:n=4608,value=-1000,clear=0,ko=4608
+Alternative: move4
+commit	39	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=96925 wins=4 status=done: lead fainted

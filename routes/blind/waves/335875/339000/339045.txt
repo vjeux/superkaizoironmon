@@ -1,0 +1,62 @@
+#1 frame 9803
+Bedroom PC withdrawn; bag IDs [195]
+battle lab wins=0 map=4003 | ODDISH L5 HP 18/18 SWARM effective [hp,atk,def,spe,spa,spd]=[18, 7, 13, 11, 13, 9] status=00
+vs SEEL L8 bar 48/48 public types=[11, 11] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=6 slower=31. Not observed enemy speed.
+1: LOCK-ON power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=779 transitions=13873 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=5007,clear=1383,ko=1689 4:n=3072,value=7317,clear=1909,ko=1163
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10378
+battle lab wins=0 map=4003 | ODDISH L5 HP 18/18 SWARM effective [hp,atk,def,spe,spa,spd]=[18, 7, 13, 11, 13, 9] status=00
+vs SEEL L8 bar 14/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=6 slower=31. Not observed enemy speed.
+1: LOCK-ON power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=269 transitions=9845 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=4384,clear=1235,ko=1837 4:n=3072,value=8744,clear=2227,ko=845
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10915
+battle lab wins=0 map=4003 | ODDISH L5 HP 18/18 SWARM effective [hp,atk,def,spe,spa,spd]=[18, 7, 13, 11, 13, 9] status=00
+vs ODDISH L8 bar 4/48 public types=[12, 3] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=7 slower=30. Not observed enemy speed.
+1: LOCK-ON power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 3 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: successful Transform. Override the species speed prior with our copied stats; our empty slots can still be used against us. HP and level do not copy.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=8 transitions=8557 predictor=observed-transform reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=12450,clear=3072,ko=0 4:n=3072,value=12410,clear=3072,ko=0
+Alternative: move4
+commit	3	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 11563
+level-up: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact
+1: LOCK-ON power=0 acc=100 type=0 prio=0
+2: SOFTBOILED power=0 acc=100 type=0 prio=0
+3: THRASH power=90 acc=100 type=0 prio=0 contact
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 27954
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SNORLAX L5: flee or spend medicine; HP 6/21 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	5	item2	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=28974 wins=1 status=n: lead fainted in field or wild encounter

@@ -1,0 +1,71 @@
+#1 frame 9815
+Bedroom PC withdrawn; bag IDs [17]
+battle lab wins=0 map=4003 | YANMA L5 HP 23/23 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[23, 14, 14, 13, 5, 12] status=00
+vs MANECTRIC L8 bar 48/48 public types=[13, 13] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=3 slower=34. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=30
+3: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1461 transitions=15305 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=5575,clear=1510,ko=1562 4:n=3072,value=3610,clear=1062,ko=2010
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10420
+battle lab wins=0 map=4003 | YANMA L5 HP 12/23 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[23, 14, 14, 13, 5, 12] status=00
+vs MANECTRIC L8 bar 20/48 public types=[13, 13] BST=475
+Exposure: since previous prompt HP 23 -> 12, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=3 slower=34. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+2: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=30
+3: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=116 transitions=10087 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=8250,clear=2114,ko=958 4:n=3072,value=2578,clear=820,ko=2252
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11265
+level-up: FURY ATTACK power=15 acc=85 type=0 prio=0 contact
+1: BONEMERANG power=50 acc=90 type=4 prio=0
+2: FISSURE power=1 acc=30 type=4 prio=0
+3: SPIDER WEB power=0 acc=100 type=6 prio=0
+4: TRI ATTACK power=80 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36889
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: YANMA L8 HYPER CUTTER [31, 19, 19, 18, 6, 16] ["BONEMERANG", "FURY ATTACK", "SPIDER WEB", "TRI ATTACK"] strength=27936
+Checkpoint: crossing-v1 estimated scout minus keep value -0.023146; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 31/31 status 00 bag [17, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38529
+wild SCYTHER L8: flee or spend medicine; HP 16/31 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39953
+battle trainer wins=1 map=1000 | YANMA L8 HP 16/31 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[31, 19, 19, 18, 6, 16] status=00
+vs STARMIE L9 bar 48/48 public types=[11, 14] BST=520
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=7572 transitions=39085 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=4604,clear=1956,ko=3162 2:n=2064,value=4196,clear=730,ko=1325 4:n=5136,value=4519,clear=1930,ko=3190
+Alternative: move4
+commit	6	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40084 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,112 @@
+#1 frame 9831
+Bedroom PC withdrawn; bag IDs [15]
+battle lab wins=0 map=4003 | NOCTOWL L5 HP 22/22 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[22, 8, 18, 10, 12, 13] status=00
+vs ODDISH L8 bar 48/48 public types=[12, 3] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=3 slower=37. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+2: SWEET KISS power=0 acc=75 type=0 prio=0 PP 10 status ability-adjusted acc=75
+3: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1807 transitions=15959 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=7383,clear=1928,ko=1144 4:n=3072,value=7995,clear=2066,ko=1006
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10650
+level-up: DRAGONBREATH power=60 acc=100 type=16 prio=0
+1: AURORA BEAM power=65 acc=100 type=15 prio=0
+2: SWEET KISS power=0 acc=75 type=0 prio=0
+3: HORN DRILL power=1 acc=30 type=0 prio=0 contact
+4: BLIZZARD power=120 acc=70 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36436
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: NOCTOWL L7 FLAME BODY [28, 10, 23, 13, 14, 16] ["AURORA BEAM", "DRAGONBREATH", "HORN DRILL", "BLIZZARD"] strength=11648
+Checkpoint: crossing-v1 estimated scout minus keep value +0.019350; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 28/28 status 00 bag [15, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37375
+Forest: MUK L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [15, 13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 8, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37375
+wild capture: 4 throws in budget, HP 28/28; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 38304
+wild capture: 3 throws in budget, HP 22/28; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 6 HP loss repeats: failed throw or failed escape -> 16 HP; heal 20 then take a hit -> 22 HP; heal then two hits -> 16 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 51035
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | MUK L8 HP 25/25 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[25, 27, 31, 12, 10, 19] status=00
+vs SLAKING L9 bar 48/48 public types=[0, 0] BST=670
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: THIEF power=40 acc=100 type=17 prio=0 contact PP 10 special ability-adjusted acc=100
+2: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=7876 transitions=42493 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9070,clear=979,ko=530 2:n=4608,value=10184,clear=3240,ko=1304 3:n=1536,value=9107,clear=981,ko=528 4:n=4608,value=9718,clear=3111,ko=1413
+Alternative: move4
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 51443
+battle trainer wins=1 map=1000 | MUK L8 HP 25/25 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[25, 27, 31, 12, 10, 19] status=00
+vs SLAKING L9 bar 31/48 public types=[0, 0] BST=670
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: THIEF power=40 acc=100 type=17 prio=0 contact PP 10 special ability-adjusted acc=100
+2: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 24 physical ability-adjusted acc=100
+3: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=712 transitions=30687 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12059,clear=1256,ko=280 2:n=4608,value=12730,clear=3929,ko=679 3:n=1536,value=12036,clear=1256,ko=280 4:n=4608,value=12444,clear=3861,ko=747
+Alternative: move4
+commit	8	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 51855
+battle trainer wins=1 map=1000 | MUK L8 HP 12/25 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[25, 27, 31, 12, 10, 19] status=00
+vs SLAKING L9 bar 12/48 public types=[0, 0] BST=670
+Exposure: since previous prompt HP 25 -> 12, opposing bar 31 -> 12. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: THIEF power=40 acc=100 type=17 prio=0 contact PP 10 special ability-adjusted acc=100
+2: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 23 physical ability-adjusted acc=100
+3: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=88 transitions=17149 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=-931,clear=4,ko=860 2:n=4320,value=315,clear=388,ko=3932 3:n=864,value=-779,clear=13,ko=851 4:n=2256,value=-299,clear=108,ko=2148 5:n=4320,value=3534,clear=1351,ko=2969
+Alternative: move2
+commit	9	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52629
+battle trainer wins=1 map=1000 | MUK L8 HP 9/25 ROUGH SKIN effective [hp,atk,def,spe,spa,spd]=[25, 27, 31, 12, 10, 19] status=00
+vs SLAKING L9 bar 9/48 public types=[0, 0] BST=670
+Exposure: since previous prompt HP 12 -> 9, opposing bar 12 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: THIEF power=40 acc=100 type=17 prio=0 contact PP 10 special ability-adjusted acc=100
+2: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 23 physical ability-adjusted acc=100
+3: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=9 transitions=12334 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-1000,clear=0,ko=1536 2:n=4608,value=-869,clear=41,ko=4567 3:n=1536,value=-960,clear=4,ko=1532 4:n=4608,value=-942,clear=18,ko=4590
+Alternative: move4
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=52753 wins=1 status=t47,45: lead fainted

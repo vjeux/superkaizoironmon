@@ -1,0 +1,262 @@
+#1 frame 9754
+Bedroom PC withdrawn; bag IDs [16]
+battle lab wins=0 map=4003 | AGGRON L5 HP 32/32 POISON POINT effective [hp,atk,def,spe,spa,spd]=[32, 18, 13, 11, 11, 11] status=00
+vs DELIBIRD L8 bar 48/48 public types=[15, 2] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=5 slower=32. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2640 transitions=18017 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=5123,clear=485,ko=571 3:n=2592,value=7825,clear=1709,ko=883 4:n=2592,value=5502,clear=1264,ko=1328
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10173
+battle lab wins=0 map=4003 | AGGRON L5 HP 22/32 POISON POINT effective [hp,atk,def,spe,spa,spd]=[32, 18, 13, 11, 11, 11] status=00
+vs DELIBIRD L8 bar 14/48 public types=[15, 2] BST=330
+Exposure: since previous prompt HP 32 -> 22, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=5 slower=32. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 4 special ability-adjusted acc=100
+4: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=124 transitions=10549 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=9297,clear=811,ko=245 3:n=2592,value=11216,clear=2357,ko=235 4:n=2592,value=10536,clear=2230,ko=362
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10963
+level-up: CRUNCH power=80 acc=100 type=17 prio=0 contact
+1: MUDDY WATER power=95 acc=85 type=11 prio=0
+2: MEAN LOOK power=0 acc=100 type=0 prio=0
+3: ERUPTION power=150 acc=100 type=10 prio=0
+4: LOW KICK power=1 acc=100 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36848
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: AGGRON L8 POISON POINT [46, 26, 18, 15, 14, 15] ["MUDDY WATER", "CRUNCH", "ERUPTION", "LOW KICK"] strength=19125
+Checkpoint: crossing-v1 estimated scout minus keep value -0.092771; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 46/46 status 00 bag [16, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38710
+wild TYRANITAR L8: flee or spend medicine; HP 42/46 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 40051
+battle trainer wins=1 map=1000 | AGGRON L8 HP 42/46 POISON POINT effective [hp,atk,def,spe,spa,spd]=[46, 26, 18, 15, 14, 15] status=00
+vs STARMIE L9 bar 48/48 public types=[11, 14] BST=520
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=2 slower=34. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=5548 transitions=45546 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11488,clear=1228,ko=308 2:n=4608,value=12397,clear=3930,ko=678 3:n=4608,value=11606,clear=3722,ko=886 4:n=1536,value=11547,clear=1232,ko=304
+Alternative: move3
+commit	6	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40364
+battle trainer wins=1 map=1000 | AGGRON L8 HP 37/46 POISON POINT effective [hp,atk,def,spe,spa,spd]=[46, 26, 18, 15, 14, 15] status=00
+vs STARMIE L9 bar 35/48 public types=[11, 14] BST=520
+Exposure: since previous prompt HP 42 -> 37, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=2 slower=34. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1747 transitions=40261 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11526,clear=1243,ko=293 2:n=4608,value=12272,clear=3929,ko=679 3:n=4608,value=11661,clear=3776,ko=832 4:n=1536,value=11396,clear=1229,ko=307
+Alternative: move3
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40599
+battle trainer wins=1 map=1000 | AGGRON L8 HP 37/46 POISON POINT effective [hp,atk,def,spe,spa,spd]=[46, 26, 18, 15, 14, 15] status=01
+vs STARMIE L9 bar 35/48 public types=[11, 14] BST=520
+Exposure: since previous prompt HP 37 -> 37, opposing bar 35 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=2 slower=34. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=16422 transitions=64332 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=10117,clear=1574,ko=473 2:n=4320,value=10186,clear=3026,ko=884 3:n=4320,value=10090,clear=3006,ko=904 4:n=864,value=10067,clear=602,ko=187 5:n=864,value=9958,clear=590,ko=175
+Alternative: move3
+commit	8	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 40984
+battle trainer wins=1 map=1000 | AGGRON L8 HP 31/46 POISON POINT effective [hp,atk,def,spe,spa,spd]=[46, 26, 18, 15, 14, 15] status=00
+vs STARMIE L9 bar 22/48 public types=[11, 14] BST=520
+Exposure: since previous prompt HP 37 -> 31, opposing bar 35 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=2 slower=34. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 13 special ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=599 transitions=30495 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11064,clear=1213,ko=323 2:n=4608,value=11750,clear=3816,ko=792 3:n=1536,value=11042,clear=1213,ko=323 4:n=4608,value=10896,clear=3592,ko=1016
+Alternative: move4
+commit	9	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 41522
+battle trainer wins=1 map=1000 | AGGRON L8 HP 31/46 POISON POINT effective [hp,atk,def,spe,spa,spd]=[46, 26, 18, 15, 14, 15] status=01
+vs STARMIE L9 bar 10/48 public types=[11, 14] BST=520
+Exposure: since previous prompt HP 31 -> 31, opposing bar 22 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=2 slower=34. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 12 special ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=6686 transitions=47627 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=10972,clear=664,ko=165 2:n=4320,value=11338,clear=3409,ko=740 3:n=2256,value=11052,clear=1752,ko=426 4:n=864,value=10887,clear=659,ko=170 5:n=4320,value=11308,clear=3331,ko=716
+Alternative: item1
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 41802
+battle trainer wins=1 map=1000 | AGGRON L8 HP 26/46 POISON POINT effective [hp,atk,def,spe,spa,spd]=[46, 26, 18, 15, 14, 15] status=01
+vs STARMIE L9 bar 10/48 public types=[11, 14] BST=520
+Exposure: since previous prompt HP 31 -> 26, opposing bar 10 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=2 slower=34. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 12 special ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=8799 transitions=50051 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=11184,clear=687,ko=144 2:n=4320,value=11511,clear=3513,ko=637 3:n=864,value=11160,clear=686,ko=145 4:n=2256,value=11273,clear=1811,ko=365 5:n=4320,value=12172,clear=3584,ko=443
+Alternative: move2
+commit	11	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 42554
+battle trainer wins=1 map=1000 | AGGRON L8 HP 41/46 POISON POINT effective [hp,atk,def,spe,spa,spd]=[46, 26, 18, 15, 14, 15] status=01
+vs STARMIE L9 bar 5/48 public types=[11, 14] BST=520
+Exposure: since previous prompt HP 26 -> 41, opposing bar 10 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=2 slower=34. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 12 special ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5388 transitions=45131 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13265,clear=1353,ko=101 2:n=4608,value=13296,clear=4047,ko=299 3:n=4608,value=13256,clear=4043,ko=303 4:n=1536,value=13270,clear=1353,ko=101
+Alternative: move3
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 43475
+level-up: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact
+1: MUDDY WATER power=95 acc=85 type=11 prio=0
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact
+3: ERUPTION power=150 acc=100 type=10 prio=0
+4: LOW KICK power=1 acc=100 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	13	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#14 frame 44458
+battle trainer wins=1 map=1000 | AGGRON L11 HP 50/60 POISON POINT effective [hp,atk,def,spe,spa,spd]=[60, 33, 24, 18, 18, 19] status=01
+vs MEOWTH L9 bar 48/48 public types=[0, 0] BST=290
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 12 special ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7087 transitions=49470 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13002,clear=1363,ko=84 2:n=1536,value=13001,clear=1363,ko=84 3:n=4608,value=12959,clear=4075,ko=257 4:n=4608,value=13007,clear=4079,ko=253
+Alternative: move3
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 45304
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 50/60 status 00 bag [16, 39]
+legal: press center
+Alternative: press
+commit	15	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#16 frame 53341
+battle trainer wins=2 map=1000 | AGGRON L11 HP 60/60 POISON POINT effective [hp,atk,def,spe,spa,spd]=[60, 33, 24, 18, 18, 19] status=00
+vs AERODACTYL L11 bar 48/48 public types=[5, 2] BST=515
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=6401 transitions=41364 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13918,clear=4300,ko=304 2:n=1536,value=13388,clear=1386,ko=148 3:n=1536,value=13164,clear=1367,ko=167 4:n=4608,value=13770,clear=4257,ko=350
+Alternative: move4
+commit	16	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 53674
+battle trainer wins=2 map=1000 | AGGRON L11 HP 47/60 POISON POINT effective [hp,atk,def,spe,spa,spd]=[60, 33, 24, 18, 18, 19] status=00
+vs AERODACTYL L11 bar 25/48 public types=[5, 2] BST=515
+Exposure: since previous prompt HP 60 -> 47, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=841 transitions=25396 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12878,clear=1376,ko=160 2:n=4608,value=13093,clear=4213,ko=395 3:n=1536,value=12743,clear=1370,ko=166 4:n=4608,value=13034,clear=4184,ko=424
+Alternative: move4
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 53929
+battle trainer wins=2 map=1000 | AGGRON L11 HP 35/60 POISON POINT effective [hp,atk,def,spe,spa,spd]=[60, 33, 24, 18, 18, 19] status=00
+vs AERODACTYL L11 bar 15/48 public types=[5, 2] BST=515
+Exposure: since previous prompt HP 47 -> 35, opposing bar 25 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=293 transitions=18473 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12778,clear=4168,ko=440 2:n=1536,value=11411,clear=1264,ko=272 3:n=1536,value=11013,clear=1228,ko=308 4:n=4608,value=12137,clear=3995,ko=613
+Alternative: move4
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 54909
+level-up: SLACK OFF power=0 acc=100 type=0 prio=0
+1: MUDDY WATER power=95 acc=85 type=11 prio=0
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact
+3: ERUPTION power=150 acc=100 type=10 prio=0
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	19	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#20 frame 55235
+battle trainer wins=2 map=1000 | AGGRON L13 HP 31/69 POISON POINT effective [hp,atk,def,spe,spa,spd]=[69, 39, 27, 21, 20, 21] status=00
+vs PIDGEOT L11 bar 48/48 public types=[0, 2] BST=469
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 8 special ability-adjusted acc=85
+2: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3179 transitions=34707 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10815,clear=3673,ko=935 2:n=1536,value=10816,clear=1224,ko=312 3:n=1536,value=10569,clear=1202,ko=334 4:n=4608,value=11296,clear=3807,ko=801
+Alternative: move1
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=55494 wins=2 status=done: lead fainted
