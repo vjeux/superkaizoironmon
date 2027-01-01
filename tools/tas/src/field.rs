@@ -67,7 +67,7 @@ fn avoid_repeated_residual_damage_before_a_throw() {
     assert!(!helper_detour(20, 151, 0, 3));
 }
 fn helper_budget(bought: u32, earlier: u32) -> Result<u32> {
-    if !matches!(bought, 0 | 6) {
+    if !matches!(bought, 0 | 6 | 12) {
         return Err("unknown ball purchase".into());
     }
     (5 + bought)
@@ -82,6 +82,8 @@ fn reserve_is_available_for_the_only_field_partner() {
     assert_eq!(helper_budget(6, 11).unwrap(), 0);
     assert!(helper_budget(6, 12).is_err());
     assert!(helper_budget(7, 0).is_err());
+    assert_eq!(helper_budget(12, 2).unwrap() - 9, 6);
+    assert!(helper_budget(18, 2).is_err());
 }
 impl Play {
     pub(crate) fn watch_capture(&mut self, text: &mut crate::dialogue::Dialogue) -> Result<()> {
@@ -313,6 +315,12 @@ impl Play {
                 return Err("lead fainted in capture".into());
             }
             i += 1;
+        }
+        if crate::coach::active() && self.blind_mut().bought_balls == 6 {
+            // Return on foot once. The ledger now permits six more throws,
+            // not six plus the ones already spent. A second stop is a hold.
+            self.restock_helper(i)?;
+            return self.helper_remaining(i);
         }
         Err("field partner ball budget spent".into())
     }

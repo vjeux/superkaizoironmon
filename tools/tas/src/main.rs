@@ -268,6 +268,9 @@ fn run() -> Result<()> {
         ["resume-block-120", clean] => {
             coach::serve(clean, "adapter/game.gba", "block120", "000001")
         }
+        ["resume-restock-100286", clean] => {
+            coach::serve(clean, "adapter/game.gba", "restock100286", "000001")
+        }
         ["resume-torment-84548", clean] => {
             coach::serve(clean, "adapter/game.gba", "torment84548", "000001")
         }

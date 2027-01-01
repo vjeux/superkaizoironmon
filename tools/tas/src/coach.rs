@@ -222,6 +222,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         order,
         "trap45"
             | "torment84548"
+            | "restock100286"
             | "block120"
             | "pickup151"
             | "thief192"
@@ -248,7 +249,15 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         if game != "adapter/game.gba" || out != "000001" {
             return Err("only the pinned field interruption can be extended".into());
         }
-        let (prior, log_sha, keys_sha, count, explanation) = if order == "torment84548" {
+        let (prior, log_sha, keys_sha, count, explanation) = if order == "restock100286" {
+            (
+                "../coached100286",
+                "98ebe63413c8c338d07d84c3d677e98f9b46a34e8c04a4b624697d01376517b0",
+                "9de522a6dffd7aa7b2eaaf0b82d112c2ec416decff25f8808f90222bcdbeee78",
+                193,
+                "Checkpoint: preserved all 320055 frames, including two throws for Umbreon and nine failed throws on Route 6. Run, walk to Vermilion for more balls, and return for a field partner only.\n",
+            )
+        } else if order == "torment84548" {
             (
                 "../coached84548",
                 "0739e8ecafe53e4ba010be3dff1e4ef0dc23a07dc8fcb0af7b6647dc2920356d",
@@ -327,7 +336,10 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         seat.masks.sync_all()?;
         seat.events = explanation.into();
     }
-    let mirror = if matches!(order, "helper34786" | "road57093" | "torment84548") {
+    let mirror = if matches!(
+        order,
+        "helper34786" | "road57093" | "torment84548" | "restock100286"
+    ) {
         let stock = "../core.so";
         if crate::digest(&fs::read(stock)?)
             != "8603e0c957d126e710aa43618e8f79dc678b1e4145a2c20efdf36ec63918dc95"
@@ -344,7 +356,9 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
     }
     SEAT.set(Some(seat));
-    let result = if order == "torment84548" {
+    let result = if order == "restock100286" {
+        blind::umbreon::resume(clean)
+    } else if order == "torment84548" {
         SEAT.with_borrow_mut(|s| s.as_mut().unwrap().intel.carry_hypno());
         blind::hypno::resume(clean)
     } else if order == "road57093" {

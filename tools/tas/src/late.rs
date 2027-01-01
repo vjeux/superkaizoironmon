@@ -199,6 +199,19 @@ pub fn fixture(clean: &str, game: &str, from: &str, case: &str, out: &str) -> Re
             p.buy_reserve()?;
             p.fixed("g20,8 done")
         }
+        "restock" => {
+            p.blind_mut().bought_balls = 6;
+            p.blind_mut().rescue_throws = 2;
+            p.blind_mut().route_balls = true;
+            p.restock_helper(9)?;
+            if p.blind_mut().bought_balls != 12
+                || p.blind_mut().rescue_throws != 2
+                || !p.ball_types().contains(&4)
+            {
+                return Err("unverified restock".into());
+            }
+            p.expect_party(1)
+        }
         "ball-quote" => {
             p.frames(0, 1);
             p.ball_quote(1)
