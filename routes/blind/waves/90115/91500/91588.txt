@@ -1,0 +1,168 @@
+#1 frame 9748
+Bedroom PC withdrawn; bag IDs [219]
+battle lab wins=0 map=4003 | SLOWBRO L5 HP 25/25 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[25, 12, 8, 15, 16, 14] status=00
+vs NIDORINA L8 bar 48/48 public types=[3, 3] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=4 slower=20. Not observed enemy speed.
+1: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=934 transitions=13726 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=6719,clear=1498,ko=1094 2:n=1056,value=5025,clear=477,ko=579 4:n=2592,value=8906,clear=1916,ko=676
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10175
+battle lab wins=0 map=4003 | SLOWBRO L5 HP 14/25 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[25, 12, 8, 15, 16, 14] status=00
+vs NIDORINA L8 bar 12/48 public types=[3, 3] BST=365
+Exposure: since previous prompt HP 25 -> 14, opposing bar 48 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=4 slower=20. Not observed enemy speed.
+1: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=26 transitions=7291 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=3426,clear=348,ko=708 2:n=2592,value=10379,clear=2193,ko=399 4:n=2592,value=11650,clear=2438,ko=154
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10818
+level-up: MUD SHOT power=55 acc=95 type=4 prio=0
+1: SLASH power=70 acc=100 type=0 prio=0 contact
+2: BLAST BURN power=150 acc=90 type=10 prio=0
+3: SELFDESTRUCT power=200 acc=100 type=0 prio=0
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36557
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SLOWBRO L7 SAND VEIL [32, 15, 10, 18, 20, 18] ["SLASH", "BLAST BURN", "MUD SHOT", "LUSTER PURGE"] strength=19620
+Checkpoint: crossing-v1 estimated scout minus keep value -0.002642; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 32/32 status 00 bag [219, 107, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 39332
+battle trainer wins=1 map=1000 | SLOWBRO L7 HP 32/32 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[32, 15, 10, 18, 20, 18] status=00
+vs NINETALES L9 bar 48/48 public types=[10, 10] BST=505
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=9560 transitions=47674 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=8243,clear=918,ko=618 2:n=1536,value=6982,clear=795,ko=734 3:n=4608,value=9135,clear=3012,ko=1595 4:n=4608,value=8764,clear=2906,ko=1702
+Alternative: move4
+commit	5	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 39803
+battle trainer wins=1 map=1000 | SLOWBRO L7 HP 32/32 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[32, 15, 10, 18, 20, 18] status=00
+vs NINETALES L9 bar 34/48 public types=[10, 10] BST=505
+Exposure: since previous prompt HP 32 -> 32, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 14 physical ability-adjusted acc=95
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3077 transitions=38928 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11618,clear=1226,ko=310 2:n=1536,value=10532,clear=1133,ko=403 3:n=4608,value=12567,clear=3927,ko=681 4:n=4608,value=12304,clear=3862,ko=746
+Alternative: move4
+commit	6	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40546
+battle trainer wins=1 map=1000 | SLOWBRO L7 HP 30/32 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[32, 15, 10, 12, 20, 18] status=00
+vs NINETALES L9 bar 10/48 public types=[10, 10] BST=505
+Exposure: since previous prompt HP 32 -> 30, opposing bar 34 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 13 physical ability-adjusted acc=95
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=130 transitions=17796 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14333,clear=1467,ko=69 2:n=1536,value=13465,clear=1411,ko=125 3:n=4608,value=15163,clear=4584,ko=24 4:n=4608,value=14951,clear=4552,ko=56
+Alternative: move4
+commit	7	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41005
+battle trainer wins=1 map=1000 | SLOWBRO L7 HP 28/32 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[32, 15, 10, 9, 20, 18] status=00
+vs NINETALES L9 bar 10/48 public types=[10, 10] BST=505
+Exposure: since previous prompt HP 30 -> 28, opposing bar 10 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 12 physical ability-adjusted acc=95
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=133 transitions=17733 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13938,clear=1445,ko=91 2:n=1536,value=13102,clear=1390,ko=146 3:n=4608,value=14674,clear=4493,ko=115 4:n=4608,value=14347,clear=4424,ko=184
+Alternative: move4
+commit	8	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 42246
+battle trainer wins=1 map=1000 | SLOWBRO L10 HP 37/41 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[41, 19, 12, 13, 27, 24] status=00
+vs SILCOON L9 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=35 tied=5 slower=8. Not observed enemy speed.
+1: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 11 physical ability-adjusted acc=95
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=273 transitions=21771 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14781,clear=1526,ko=10 2:n=1536,value=14300,clear=1535,ko=1 3:n=4608,value=14771,clear=4591,ko=17 4:n=4608,value=15002,clear=4600,ko=8
+Alternative: move3
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 42863
+battle trainer wins=1 map=1000 | SLOWBRO L10 HP 26/41 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[41, 19, 12, 13, 27, 24] status=00
+vs SILCOON L9 bar 8/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 37 -> 26, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=35 tied=5 slower=8. Not observed enemy speed.
+1: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 11 physical ability-adjusted acc=95
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=28 transitions=12989 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14500,clear=4606,ko=2 2:n=1536,value=13592,clear=1532,ko=4 3:n=1536,value=14333,clear=1532,ko=4 4:n=4608,value=14472,clear=4606,ko=2
+Alternative: move4
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 43537
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 26/41 status 00 bag [219, 107, 13, 78]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 51518
+battle trainer wins=2 map=1000 | SLOWBRO L10 HP 41/41 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[41, 19, 12, 26, 27, 24] status=00
+vs NIDOQUEEN L11 bar 48/48 public types=[3, 4] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+3: MUD SHOT power=55 acc=95 type=4 prio=0 PP 15 physical ability-adjusted acc=95
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1203 transitions=27412 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12095,clear=1272,ko=264 2:n=1536,value=11197,clear=1196,ko=340 3:n=4608,value=13565,clear=4227,ko=381 4:n=4608,value=14025,clear=4333,ko=275
+Alternative: move3
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=51888 wins=2 status=done: lead fainted

@@ -1,0 +1,105 @@
+#1 frame 10027
+Bedroom PC withdrawn; bag IDs [13]
+battle lab wins=0 map=4003 | SLOWBRO L5 HP 29/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 16, 9, 7, 16, 13] status=00
+vs TEDDIURSA L8 bar 48/48 public types=[0, 0] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5962 transitions=21311 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3355,clear=252,ko=516 2:n=2304,value=4308,clear=923,ko=1381 3:n=768,value=3478,clear=259,ko=509 4:n=2304,value=4952,clear=1030,ko=1274
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10369
+battle lab wins=0 map=4003 | SLOWBRO L5 HP 15/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 16, 9, 7, 16, 13] status=00
+vs TEDDIURSA L8 bar 35/48 public types=[0, 0] BST=330
+Exposure: since previous prompt HP 29 -> 15, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=1462 transitions=16718 predictor=pressure reply-window-loss=Some(14) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2208,value=4301,clear=875,ko=1333 2:n=432,value=2040,clear=99,ko=333 3:n=432,value=1368,clear=77,ko=355 4:n=1152,value=2180,clear=275,ko=877 5:n=2208,value=3218,clear=698,ko=1510
+Alternative: item0
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10981
+level-up: DRILL PECK power=80 acc=100 type=2 prio=0 contact
+1: FLAIL power=1 acc=100 type=0 prio=0 contact
+2: KINESIS power=0 acc=80 type=14 prio=0
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact
+4: ICE BEAM power=95 acc=100 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36773
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SLOWBRO L8 CHLOROPHYLL [40, 23, 12, 8, 23, 18] ["DRILL PECK", "KINESIS", "FURY ATTACK", "ICE BEAM"] strength=12864
+Checkpoint: crossing-v1 estimated scout minus keep value -0.070938; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 40/40 status 00 bag [13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38378
+wild KADABRA L5: flee or spend medicine; HP 30/40 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39701
+battle trainer wins=1 map=1000 | SLOWBRO L8 HP 30/40 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[40, 23, 12, 8, 23, 18] status=00
+vs ZUBAT L9 bar 48/48 public types=[3, 2] BST=245
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item0
+Tree: nodes=231 transitions=21376 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13199,clear=4753,ko=383 3:n=2064,value=13094,clear=1898,ko=166 4:n=5136,value=14330,clear=5077,ko=59
+Alternative: move1
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40123
+battle trainer wins=1 map=1000 | SLOWBRO L8 HP 25/40 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[40, 23, 12, 8, 23, 18] status=00
+vs ZUBAT L9 bar 4/48 public types=[3, 2] BST=245
+Exposure: since previous prompt HP 30 -> 25, opposing bar 48 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item0
+Tree: nodes=9 transitions=12636 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14359,clear=5119,ko=17 3:n=2064,value=14344,clear=2057,ko=7 4:n=5136,value=14359,clear=5119,ko=17
+Alternative: move1
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40854
+battle trainer wins=1 map=1000 | SLOWBRO L8 HP 25/40 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[40, 23, 12, 8, 23, 18] status=00
+vs RAICHU L9 bar 48/48 public types=[13, 13] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item0
+Tree: nodes=5587 transitions=40575 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=7023,clear=2769,ko=2367 3:n=2064,value=7056,clear=1116,ko=948 4:n=5136,value=7942,clear=3074,ko=2062
+Alternative: move1
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40991 wins=1 status=t47,45: lead fainted

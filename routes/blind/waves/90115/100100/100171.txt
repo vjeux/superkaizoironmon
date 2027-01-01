@@ -1,0 +1,65 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [204]
+battle lab wins=0 map=4003 | SLOWPOKE L5 HP 23/23 STENCH effective [hp,atk,def,spe,spa,spd]=[23, 14, 10, 6, 11, 9] status=00
+vs SHROOMISH L8 bar 48/48 public types=[12, 12] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: COMET PUNCH power=18 acc=85 type=0 prio=0 contact PP 15 physical ability-adjusted acc=85
+2: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2198 transitions=15784 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=2156,clear=250,ko=806 3:n=2592,value=3931,clear=956,ko=1636 4:n=2592,value=2878,clear=753,ko=1839
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10248
+battle lab wins=0 map=4003 | SLOWPOKE L5 HP 23/23 STENCH effective [hp,atk,def,spe,spa,spd]=[23, 14, 10, 6, 11, 9] status=00
+vs SHROOMISH L8 bar 10/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: COMET PUNCH power=18 acc=85 type=0 prio=0 contact PP 15 physical ability-adjusted acc=85
+2: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=45 transitions=6824 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=10380,clear=894,ko=162 3:n=2592,value=11298,clear=2370,ko=222 4:n=2592,value=10603,clear=2237,ko=355
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11034
+level-up: FOCUS ENERGY power=0 acc=0 type=0 prio=0
+1: COMET PUNCH power=18 acc=85 type=0 prio=0 contact
+2: ENCORE power=0 acc=100 type=0 prio=0
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 25942
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild PINECO L5: flee or spend medicine; HP 16/26 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26207
+wild PINECO L5: flee or spend medicine; HP 14/26 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 26474
+wild PINECO L5: flee or spend medicine; HP 10/26 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 26675
+wild PINECO L5: flee or spend medicine; HP 6/26 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	7	item2	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=29048 wins=1 status=n: lead fainted in field or wild encounter
