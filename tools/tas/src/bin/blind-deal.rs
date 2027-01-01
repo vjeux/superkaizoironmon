@@ -50,9 +50,28 @@ fn deal(n: usize, manifest: &str, prior: &[String]) -> Result<()> {
 fn main() -> Result<()> {
     let mut a = env::args().skip(1).collect::<Vec<_>>();
     // One sealed draw. Only the launcher sees seed + log, never the coach.
-    let engine = a.first().is_some_and(|s| s == "engine");
+    // A pool worker gets only one row of an already committed manifest.
+    // This path never draws a game, retries an outcome or runs the batch bot.
+    let sealed = a.first().is_some_and(|s| s == "sealed");
+    if sealed {
+        if a.len() != 5
+            || env::var_os("SKIM_MIRROR_STOCK").is_none()
+            || a[3] != format!("{}.tsv", a[4])
+            || fs::read_to_string(&a[3])?.lines().count() != 1
+        {
+            return Err("expected one sealed draw and independent mirrors".into());
+        }
+        a = vec![
+            a[1].clone(),
+            a[2].clone(),
+            a[3].clone(),
+            a[4].clone(),
+            "1".into(),
+        ];
+    }
+    let engine = sealed || a.first().is_some_and(|s| s == "engine");
     let coach = engine || a.first().is_some_and(|s| s == "coach");
-    if coach {
+    if coach && !sealed {
         if a.len() < 5 {
             return Err("blind-deal coach ZX_DIR STOCK NEW_DIR PRIOR_LEDGER...".into());
         }
