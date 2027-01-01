@@ -1,0 +1,277 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [188]
+battle lab wins=0 map=4003 | GLOOM L5 HP 21/21 POISON POINT effective [hp,atk,def,spe,spa,spd]=[21, 16, 12, 9, 15, 6] status=00
+vs LOTAD L8 bar 48/48 public types=[11, 12] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=9 slower=32. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+3: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2109 transitions=15434 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=4252,clear=906,ko=1398 2:n=768,value=3069,clear=235,ko=533 3:n=768,value=3638,clear=267,ko=501 4:n=2304,value=3894,clear=845,ko=1459
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10066
+battle lab wins=0 map=4003 | GLOOM L5 HP 21/21 POISON POINT effective [hp,atk,def,spe,spa,spd]=[21, 16, 12, 9, 15, 6] status=00
+vs LOTAD L8 bar 15/48 public types=[11, 12] BST=220
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=9 slower=32. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: WITHDRAW power=0 acc=0 type=11 prio=0 PP 40 status ability-adjusted acc=100
+3: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=144 transitions=8320 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=10580,clear=1984,ko=320 2:n=768,value=5921,clear=397,ko=371 3:n=768,value=8145,clear=523,ko=245 4:n=2304,value=8813,clear=1683,ko=621
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10846
+level-up: BUBBLE power=20 acc=100 type=11 prio=0
+1: SACRED FIRE power=100 acc=95 type=10 prio=0
+2: WITHDRAW power=0 acc=0 type=11 prio=0
+3: BULLET SEED power=10 acc=100 type=12 prio=0
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 35864
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GLOOM L7 POISON POINT [26, 20, 15, 12, 19, 7] ["SACRED FIRE", "WITHDRAW", "BULLET SEED", "EXTRASENSORY"] strength=9072
+Checkpoint: crossing-v1 estimated scout minus keep value +0.025725; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 26/26 status 00 bag [188, 204, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 36764
+Forest: TAUROS L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [188, 204, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 490, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37497
+Forest: TAUROS L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [188, 204, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 490, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 37761
+wild TAUROS L6: flee or spend medicine; HP 25/26 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 38149
+wild TAUROS L6: flee or spend medicine; HP 21/26 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 38900
+Forest: MUK L8; commit on capture, without checking its stats | map 1000 level 7 HP 21/26 status 00 bag [188, 204, 13]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 500, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 38900
+wild capture: 4 throws in budget, HP 21/26; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+legal: ball flee item2
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 39765
+wild capture: 3 throws in budget, HP 21/26; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+legal: ball flee item2
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 40604
+wild capture: 2 throws in budget, HP 21/26; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+legal: ball flee item2
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 41503
+wild capture: 1 throws in budget, HP 21/26; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+legal: ball flee item2
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 54130
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | MUK L8 HP 24/24 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[24, 20, 29, 20, 8, 29] status=00
+vs SHARPEDO L9 bar 48/48 public types=[11, 17] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=3 slower=19. Not observed enemy speed.
+1: BUBBLE power=20 acc=100 type=11 prio=0 PP 30 special ability-adjusted acc=100
+2: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=7650 transitions=47196 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9511,clear=1077,ko=449 2:n=4608,value=10627,clear=3580,ko=1004 3:n=1536,value=9417,clear=1071,ko=457 4:n=4608,value=10414,clear=3457,ko=1112
+Alternative: move4
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54609
+battle trainer wins=1 map=1000 | MUK L8 HP 13/24 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[24, 20, 29, 20, 8, 29] status=00
+vs SHARPEDO L9 bar 36/48 public types=[11, 17] BST=460
+Exposure: since previous prompt HP 24 -> 13, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=3 slower=19. Not observed enemy speed.
+1: BUBBLE power=20 acc=100 type=11 prio=0 PP 30 special ability-adjusted acc=100
+2: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=2412 transitions=33090 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=4150,clear=556,ko=980 2:n=4608,value=6945,clear=2565,ko=2043 3:n=4608,value=5049,clear=1963,ko=2645 4:n=1536,value=4273,clear=557,ko=979
+Alternative: move3
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55032
+battle trainer wins=1 map=1000 | MUK L8 HP 3/24 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[24, 20, 29, 5, 8, 29] status=40
+vs SHARPEDO L9 bar 12/48 public types=[11, 17] BST=460
+Exposure: since previous prompt HP 13 -> 3, opposing bar 36 -> 12. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BUBBLE power=20 acc=100 type=11 prio=0 PP 30 special ability-adjusted acc=100
+2: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=370 transitions=18710 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=-982,clear=1,ko=863 2:n=864,value=-983,clear=1,ko=863 3:n=2256,value=-922,clear=12,ko=2244 4:n=4320,value=-865,clear=39,ko=4281 5:n=4320,value=12257,clear=3878,ko=442
+Alternative: move4
+commit	16	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 55720
+battle trainer wins=1 map=1000 | MUK L8 HP 18/24 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[24, 20, 29, 5, 8, 29] status=40
+vs SHARPEDO L9 bar 12/48 public types=[11, 17] BST=460
+Exposure: since previous prompt HP 3 -> 18, opposing bar 12 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BUBBLE power=20 acc=100 type=11 prio=0 PP 30 special ability-adjusted acc=100
+2: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=794 transitions=24304 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11741,clear=1310,ko=226 2:n=4608,value=13006,clear=4261,ko=347 3:n=1536,value=11633,clear=1302,ko=234 4:n=4608,value=12257,clear=4024,ko=584
+Alternative: move4
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 56898
+battle trainer wins=1 map=1000 | MUK L10 HP 13/27 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[27, 24, 35, 6, 9, 36] status=40
+vs KAKUNA L9 bar 48/48 public types=[6, 3] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BUBBLE power=20 acc=100 type=11 prio=0 PP 30 special ability-adjusted acc=100
+2: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1912 transitions=32846 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10113,clear=1192,ko=344 2:n=1536,value=10664,clear=1256,ko=280 3:n=4608,value=12093,clear=4123,ko=485 4:n=4608,value=11493,clear=3952,ko=655
+Alternative: move4
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 57111
+battle trainer wins=1 map=1000 | MUK L10 HP 11/27 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[27, 24, 35, 6, 9, 36] status=40
+vs KAKUNA L9 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 13 -> 11, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BUBBLE power=20 acc=100 type=11 prio=0 PP 30 special ability-adjusted acc=100
+2: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2179 transitions=33576 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10158,clear=1197,ko=339 2:n=1536,value=9523,clear=1141,ko=395 3:n=4608,value=11867,clear=4092,ko=516 4:n=4608,value=11507,clear=3974,ko=634
+Alternative: move4
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 58207
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 13/29 status 40 bag [188, 204, 24, 207]
+legal: press center
+Alternative: press
+commit	20	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#21 frame 66175
+battle trainer wins=2 map=1000 | MUK L11 HP 29/29 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[29, 26, 38, 26, 9, 39] status=00
+vs MEDITITE L11 bar 48/48 public types=[1, 14] BST=280
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLE power=20 acc=100 type=11 prio=0 PP 30 special ability-adjusted acc=100
+2: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1052 transitions=30916 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13229,clear=1439,ko=97 2:n=4608,value=14085,clear=4558,ko=50 3:n=1536,value=13561,clear=1461,ko=75 4:n=4608,value=14372,clear=4473,ko=135
+Alternative: move2
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 66580
+battle trainer wins=2 map=1000 | MUK L11 HP 25/29 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[29, 26, 38, 26, 13, 58] status=00
+vs MEDITITE L11 bar 48/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 29 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLE power=20 acc=100 type=11 prio=0 PP 30 special ability-adjusted acc=100
+2: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: CALM MIND power=0 acc=0 type=14 prio=0 PP 19 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 1, 1] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1185 transitions=31681 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13406,clear=1489,ko=47 2:n=4608,value=13795,clear=4560,ko=48 3:n=1536,value=13741,clear=1502,ko=34 4:n=4608,value=14037,clear=4442,ko=166
+Alternative: move2
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 66980
+battle trainer wins=2 map=1000 | MUK L11 HP 21/29 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[29, 26, 38, 26, 18, 78] status=00
+vs MEDITITE L11 bar 48/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 25 -> 21, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLE power=20 acc=100 type=11 prio=0 PP 30 special ability-adjusted acc=100
+2: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: CALM MIND power=0 acc=0 type=14 prio=0 PP 18 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 2, 2] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1259 transitions=32759 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12836,clear=1453,ko=83 2:n=1536,value=13270,clear=1498,ko=38 3:n=4608,value=13658,clear=4526,ko=82 4:n=4608,value=13496,clear=4331,ko=277
+Alternative: move4
+commit	23	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 67243
+battle trainer wins=2 map=1000 | MUK L11 HP 21/29 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[29, 26, 38, 26, 18, 78] status=00
+vs MEDITITE L11 bar 48/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BUBBLE power=20 acc=100 type=11 prio=0 PP 30 special ability-adjusted acc=100
+2: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: CALM MIND power=0 acc=0 type=14 prio=0 PP 18 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 2, 2] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1335 transitions=32840 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12899,clear=1456,ko=80 2:n=1536,value=13323,clear=1504,ko=32 3:n=4608,value=13602,clear=4504,ko=104 4:n=4608,value=13441,clear=4314,ko=294
+Alternative: move4
+commit	24	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 67912
+battle trainer wins=2 map=1000 | MUK L11 HP 21/29 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[29, 26, 38, 26, 18, 78] status=00
+vs AERODACTYL L11 bar 48/48 public types=[5, 2] BST=515
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=1 slower=19. Not observed enemy speed.
+1: BUBBLE power=20 acc=100 type=11 prio=0 PP 30 special ability-adjusted acc=100
+2: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+4: CALM MIND power=0 acc=0 type=14 prio=0 PP 18 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 2, 2] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=24529 transitions=71483 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=6771,clear=2398,ko=1971 2:n=1536,value=6159,clear=736,ko=716 3:n=1536,value=5966,clear=716,ko=734 4:n=4608,value=6422,clear=2190,ko=2050
+Alternative: move4
+commit	25	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 68232
+battle trainer wins=2 map=1000 | MUK L11 HP 10/29 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[29, 26, 38, 26, 18, 78] status=00
+vs AERODACTYL L11 bar 41/48 public types=[5, 2] BST=515
+Exposure: since previous prompt HP 21 -> 10, opposing bar 48 -> 41. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=1 slower=19. Not observed enemy speed.
+1: BUBBLE power=20 acc=100 type=11 prio=0 PP 29 special ability-adjusted acc=100
+2: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+4: CALM MIND power=0 acc=0 type=14 prio=0 PP 18 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 2, 2] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=267 transitions=17364 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-981,clear=2,ko=1534 2:n=4608,value=-875,clear=41,ko=4567 3:n=4608,value=-956,clear=14,ko=4594 4:n=1536,value=-981,clear=2,ko=1534
+Alternative: move3
+commit	26	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=68613 wins=2 status=done: lead fainted

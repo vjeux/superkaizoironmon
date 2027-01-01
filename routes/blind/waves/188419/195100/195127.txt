@@ -1,0 +1,219 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | SWALOT L5 HP 24/24 LEVITATE effective [hp,atk,def,spe,spa,spd]=[24, 13, 10, 9, 17, 14] status=00
+vs BALTOY L8 bar 48/48 public types=[4, 14] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: SWEET SCENT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: PSYBEAM power=65 acc=100 type=14 prio=0 PP 20 special ability-adjusted acc=100
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=143 transitions=9745 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=8159,clear=1772,ko=820 3:n=2592,value=11521,clear=2413,ko=179 4:n=1056,value=7831,clear=696,ko=360
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10679
+level-up: MILK DRINK power=0 acc=0 type=0 prio=0
+1: SWEET SCENT power=0 acc=100 type=0 prio=0
+2: PSYBEAM power=65 acc=100 type=14 prio=0
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 26419
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild VICTREEBEL L5: flee or spend medicine; HP 10/27 status=40
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26629
+wild VICTREEBEL L5: flee or spend medicine; HP 3/27 status=40
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	4	item0	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 37604
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SWALOT L6 LEVITATE [27, 15, 12, 10, 19, 16] ["SWEET SCENT", "PSYBEAM", "DRAGON RAGE", "REVENGE"] strength=9480
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 27/27 status 00 bag []
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 38533
+Forest: ARCANINE L8; commit on capture, without checking its stats | map 1000 level 6 HP 27/27 status 00 bag []
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 555, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 38533
+wild capture: 4 throws in budget, HP 27/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39422
+wild capture: 3 throws in budget, HP 16/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 52169
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | ARCANINE L8 HP 42/42 SWARM effective [hp,atk,def,spe,spa,spd]=[42, 20, 19, 28, 15, 12] status=00
+vs SANDSLASH L9 bar 48/48 public types=[4, 4] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=2 slower=3. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=6919 transitions=61747 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=10764,clear=9293,ko=2853
+Alternative: move1
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52418
+battle trainer wins=1 map=1000 | ARCANINE L8 HP 37/42 SWARM effective [hp,atk,def,spe,spa,spd]=[42, 20, 19, 28, 15, 12] status=00
+vs SANDSLASH L9 bar 32/48 public types=[4, 4] BST=450
+Exposure: since previous prompt HP 42 -> 37, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=2 slower=3. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=55 transitions=28120 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=14187,clear=11899,ko=389
+Alternative: move1
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 52666
+battle trainer wins=1 map=1000 | ARCANINE L8 HP 31/42 SWARM effective [hp,atk,def,spe,spa,spd]=[42, 20, 19, 28, 15, 12] status=00
+vs SANDSLASH L9 bar 15/48 public types=[4, 4] BST=450
+Exposure: since previous prompt HP 37 -> 31, opposing bar 32 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=2 slower=3. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=1 transitions=12288 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=14725,clear=12288,ko=0
+Alternative: move1
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53704
+battle trainer wins=1 map=1000 | ARCANINE L10 HP 40/51 SWARM effective [hp,atk,def,spe,spa,spd]=[51, 24, 22, 34, 17, 14] status=00
+vs MEGANIUM L9 bar 48/48 public types=[12, 12] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 12 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=12114 transitions=61584 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=10179,clear=4471,ko=1466 4:n=6144,value=10538,clear=4643,ko=1382
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54037
+battle trainer wins=1 map=1000 | ARCANINE L10 HP 37/51 SWARM effective [hp,atk,def,spe,spa,spd]=[51, 24, 22, 34, 17, 14] status=00
+vs MEGANIUM L9 bar 40/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 40 -> 37, opposing bar 48 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 11 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=10801 transitions=66039 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=9428,clear=4420,ko=1722 4:n=6144,value=9391,clear=4411,ko=1733
+Alternative: move4
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54305
+battle trainer wins=1 map=1000 | ARCANINE L10 HP 37/51 SWARM effective [hp,atk,def,spe,spa,spd]=[51, 24, 22, 34, 17, 14] status=00
+vs MEGANIUM L9 bar 40/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 37 -> 37, opposing bar 40 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: THUNDER power=120 acc=70 type=13 prio=0 PP 9 special ability-adjusted acc=70
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 11 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=10802 transitions=66045 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=9428,clear=4420,ko=1722 4:n=6144,value=9395,clear=4413,ko=1731
+Alternative: move4
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54640
+battle trainer wins=1 map=1000 | ARCANINE L10 HP 37/51 SWARM effective [hp,atk,def,spe,spa,spd]=[51, 24, 22, 8, 17, 14] status=40
+vs MEGANIUM L9 bar 34/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 37 -> 37, opposing bar 40 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: THUNDER power=120 acc=70 type=13 prio=0 PP 8 special ability-adjusted acc=70
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 11 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=21355 transitions=70179 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=6190,clear=2941,ko=2911 4:n=6144,value=6124,clear=2948,ko=2985
+Alternative: move4
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55337
+battle trainer wins=1 map=1000 | ARCANINE L10 HP 27/51 SWARM effective [hp,atk,def,spe,spa,spd]=[51, 24, 22, 8, 17, 14] status=40
+vs MEGANIUM L9 bar 34/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 37 -> 27, opposing bar 34 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: THUNDER power=120 acc=70 type=13 prio=0 PP 8 special ability-adjusted acc=70
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 11 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=9231 transitions=48113 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=250,clear=530,ko=5583 4:n=6144,value=-50,clear=406,ko=5722
+Alternative: move4
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 55872
+battle trainer wins=1 map=1000 | ARCANINE L10 HP 21/51 SWARM effective [hp,atk,def,spe,spa,spd]=[51, 24, 22, 8, 17, 14] status=40
+vs MEGANIUM L9 bar 34/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 27 -> 21, opposing bar 34 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: THUNDER power=120 acc=70 type=13 prio=0 PP 7 special ability-adjusted acc=70
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 11 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=11381 transitions=50317 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=448,clear=621,ko=5481 4:n=6144,value=216,clear=527,ko=5595
+Alternative: move4
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 56340
+battle trainer wins=1 map=1000 | ARCANINE L10 HP 14/51 SWARM effective [hp,atk,def,spe,spa,spd]=[51, 24, 22, 8, 17, 14] status=40
+vs MEGANIUM L9 bar 34/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 21 -> 14, opposing bar 34 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: THUNDER power=120 acc=70 type=13 prio=0 PP 7 special ability-adjusted acc=70
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 11 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=8174 transitions=43486 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-312,clear=297,ko=5824 4:n=6144,value=-510,clear=211,ko=5916
+Alternative: move4
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 57104
+battle trainer wins=1 map=1000 | ARCANINE L10 HP 6/51 SWARM effective [hp,atk,def,spe,spa,spd]=[51, 24, 22, 8, 17, 14] status=40
+vs MEGANIUM L9 bar 28/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 14 -> 6, opposing bar 34 -> 28. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: THUNDER power=120 acc=70 type=13 prio=0 PP 6 special ability-adjusted acc=70
+3: CHARGE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 11 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=129 transitions=16569 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-993,clear=3,ko=6141 4:n=6144,value=-1000,clear=0,ko=6144
+Alternative: move4
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=57298 wins=1 status=t47,45: lead fainted

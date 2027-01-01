@@ -1,0 +1,68 @@
+#1 frame 9764
+Bedroom PC withdrawn; bag IDs [108]
+battle lab wins=0 map=4003 | TANGELA L5 HP 32/32 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[32, 16, 14, 8, 6, 7] status=00
+vs DIGLETT L8 bar 48/48 public types=[4, 4] BST=265
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=6 slower=41. Not observed enemy speed.
+1: GRASSWHISTLE power=0 acc=55 type=12 prio=0 PP 15 status ability-adjusted acc=55
+2: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6918 transitions=24669 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=5310,clear=1234,ko=1357 2:n=2592,value=5653,clear=1296,ko=1295 3:n=1056,value=4992,clear=477,ko=579
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10109
+battle lab wins=0 map=4003 | TANGELA L5 HP 23/32 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[32, 16, 14, 8, 6, 7] status=00
+vs DIGLETT L8 bar 21/48 public types=[4, 4] BST=265
+Exposure: since previous prompt HP 32 -> 23, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=6 slower=41. Not observed enemy speed.
+1: GRASSWHISTLE power=0 acc=55 type=12 prio=0 PP 15 status ability-adjusted acc=55
+2: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 14 physical ability-adjusted acc=90
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=203 transitions=10598 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=10773,clear=2278,ko=314 2:n=2592,value=12113,clear=2528,ko=64 3:n=1056,value=10581,clear=913,ko=143
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26191
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SHEDINJA L5: flee or spend medicine; HP 24/41 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26565
+wild SHEDINJA L5: flee or spend medicine; HP 20/41 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26766
+wild SHEDINJA L5: flee or spend medicine; HP 13/41 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	5	item2	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 38340
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: TANGELA L7 FLAME BODY [41, 21, 18, 9, 7, 9] ["GRASSWHISTLE", "SKY UPPERCUT", "DRAGONBREATH", "PERISH SONG"] strength=5589
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 41/41 status 00 bag [108, 24]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 39333
+Forest: POLIWRATH L5; commit on capture, without checking its stats | map 1000 level 7 HP 41/41 status 00 bag [108, 24]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 40422
+Forest: VIBRAVA L8; commit on capture, without checking its stats | map 1000 level 7 HP 41/41 status 00 bag [108, 24]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 8, public BST 340, encounter 2. Compare potential to capture exposure without seeing stats.
+ended: frames=41087 wins=1 status=lead fainted in field or wild encounter

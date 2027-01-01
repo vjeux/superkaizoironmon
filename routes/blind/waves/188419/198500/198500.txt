@@ -1,0 +1,142 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [68]
+battle lab wins=0 map=4003 | ABRA L5 HP 24/24 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[24, 9, 9, 12, 11, 8] status=00
+vs SKITTY L8 bar 48/48 public types=[0, 0] BST=260
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=4 slower=21. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 5 physical ability-adjusted acc=75
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=998 transitions=14006 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=7711,clear=1686,ko=906 3:n=1056,value=4371,clear=425,ko=631 4:n=2592,value=6197,clear=1395,ko=1197
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10184
+battle lab wins=0 map=4003 | ABRA L5 HP 7/24 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[24, 9, 9, 12, 11, 8] status=00
+vs SKITTY L8 bar 11/48 public types=[0, 0] BST=260
+Exposure: since previous prompt HP 24 -> 7, opposing bar 48 -> 11. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=4 slower=21. Not observed enemy speed.
+1: PERISH SONG power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 5 physical ability-adjusted acc=75
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=45 transitions=6632 predictor=pressure reply-window-loss=Some(17) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=587,clear=306,ko=2286 3:n=1056,value=-555,clear=35,ko=1021 4:n=2592,value=-9,clear=191,ko=2401
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 39390
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ABRA L6 ILLUMINATE [27, 10, 10, 14, 12, 8] ["PERISH SONG", "SONICBOOM", "ICE BALL", "MEGA KICK"] strength=2576
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 27/27 status 00 bag [68, 45, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 40253
+Forest: SLOWPOKE L6; commit on capture, without checking its stats | map 1000 level 6 HP 27/27 status 00 bag [68, 45, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 315, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 40929
+Forest: SILCOON L6; commit on capture, without checking its stats | map 1000 level 6 HP 27/27 status 00 bag [68, 45, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 205, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 41635
+Forest: SILCOON L5; commit on capture, without checking its stats | map 1000 level 6 HP 27/27 status 00 bag [68, 45, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 205, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 42339
+Forest: CHARIZARD L8; commit on capture, without checking its stats | map 1000 level 6 HP 27/27 status 00 bag [68, 45, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 534, encounter 4. Compare potential to capture exposure without seeing stats.
+#8 frame 42339
+wild capture: 4 throws in budget, HP 27/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 43126
+wild capture: 3 throws in budget, HP 14/27; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 13 HP loss repeats: failed throw or failed escape -> 1 HP; heal 20 then take a hit -> 14 HP; heal then two hits -> 1 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 43833
+wild capture: 2 throws in budget, HP 1/27; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 13 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 8 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	10	item2	Survive another observed hit before risking a throw.
+#11 frame 44533
+wild capture: 2 throws in budget, HP 21/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 57370
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | CHARIZARD L8 HP 23/23 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[23, 20, 22, 9, 27, 32] status=00
+vs MARSHTOMP L9 bar 48/48 public types=[11, 4] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: SWEET KISS power=0 acc=75 type=0 prio=0 PP 10 status ability-adjusted acc=75
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100 unavailable
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+4: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=2259 transitions=38814 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=12481,clear=5320,ko=824 4:n=6144,value=11515,clear=4981,ko=1163
+Alternative: move4
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 57646
+battle trainer wins=1 map=1000 | CHARIZARD L8 HP 23/23 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[23, 20, 22, 9, 27, 32] status=00
+vs MARSHTOMP L9 bar 14/48 public types=[11, 4] BST=405
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: SWEET KISS power=0 acc=75 type=0 prio=0 PP 10 status ability-adjusted acc=75
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100 unavailable
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 9 special ability-adjusted acc=100
+4: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=66 transitions=18693 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=14573,clear=5970,ko=174 4:n=6144,value=13931,clear=5786,ko=358
+Alternative: move4
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 58862
+battle trainer wins=1 map=1000 | CHARIZARD L10 HP 6/26 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[26, 24, 26, 10, 32, 39] status=00
+vs CRAWDAUNT L9 bar 48/48 public types=[11, 17] BST=468
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: SWEET KISS power=0 acc=75 type=0 prio=0 PP 10 status ability-adjusted acc=75
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100 unavailable
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 8 special ability-adjusted acc=100
+4: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1629 transitions=39653 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=803,clear=1285,ko=10253
+Alternative: move1
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 59191
+battle trainer wins=1 map=1000 | CHARIZARD L10 HP 2/26 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[26, 24, 26, 10, 32, 39] status=00
+vs CRAWDAUNT L9 bar 44/48 public types=[11, 17] BST=468
+Exposure: since previous prompt HP 6 -> 2, opposing bar 48 -> 44. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: SWEET KISS power=0 acc=75 type=0 prio=0 PP 10 status ability-adjusted acc=75
+2: HELPING HAND power=0 acc=100 type=0 prio=5 PP 20 status ability-adjusted acc=100 unavailable
+3: PSYCHIC power=90 acc=100 type=14 prio=0 PP 8 special ability-adjusted acc=100
+4: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 39 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=8 transitions=12572 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=-1000,clear=0,ko=12288
+Alternative: move1
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=59311 wins=1 status=t47,45: lead fainted

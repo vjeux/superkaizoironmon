@@ -1,0 +1,142 @@
+#1 frame 9866
+Bedroom PC withdrawn; bag IDs [79]
+battle lab wins=0 map=4003 | BELLOSSOM L5 HP 22/22 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[22, 18, 12, 8, 16, 12] status=00
+vs CLEFFA L8 bar 48/48 public types=[0, 0] BST=218
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: TELEPORT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=610 transitions=13550 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=2592,value=9565,clear=2043,ko=549 3:n=1056,value=7637,clear=682,ko=374 4:n=2592,value=10028,clear=2137,ko=455
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10532
+battle lab wins=0 map=4003 | BELLOSSOM L5 HP 22/22 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[22, 18, 12, 8, 16, 12] status=00
+vs CLEFFA L8 bar 31/48 public types=[0, 0] BST=218
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: TELEPORT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=183 transitions=10412 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=2592,value=12218,clear=2549,ko=43 3:n=1056,value=10940,clear=941,ko=115 4:n=2592,value=11764,clear=2470,ko=122
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26209
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild CLEFABLE L5: flee or spend medicine; HP 11/25 status=20
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26421
+wild CLEFABLE L5: flee or spend medicine; HP 11/25 status=20
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26628
+wild CLEFABLE L5: flee or spend medicine; HP 11/25 status=20
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27507
+wild CLEFABLE L3: flee or spend medicine; HP 11/25 status=20
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 37116
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BELLOSSOM L6 CLEAR BODY [25, 21, 13, 9, 18, 13] ["TELEPORT", "DOUBLE KICK", "SHOCK WAVE", "ICY WIND"] strength=10179
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 25/25 status 00 bag [79, 36, 13]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 38037
+Forest: EXEGGUTOR L8; commit on capture, without checking its stats | map 1000 level 6 HP 25/25 status 00 bag [79, 36, 13]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 520, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 38037
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 38926
+wild capture: 3 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 39575
+wild capture: 2 throws in budget, HP 8/25; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 17 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 8 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	11	item2	Survive another observed hit before risking a throw.
+#12 frame 40285
+wild capture: 2 throws in budget, HP 7/25; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	12	flee	Break off a catch when another observed hit would knock out the lead.
+#13 frame 40436
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 7/25 status 00 bag [79, 36]
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#14 frame 48816
+battle trainer wins=1 map=1000 | BELLOSSOM L6 HP 25/25 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[25, 21, 13, 9, 18, 13] status=00
+vs CROCONAW L9 bar 48/48 public types=[11, 11] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: TELEPORT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=3761 transitions=39351 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=8956,clear=3300,ko=1836 3:n=5136,value=9534,clear=3473,ko=1663 4:n=2064,value=8570,clear=1277,ko=787
+Alternative: move2
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 49339
+battle trainer wins=1 map=1000 | BELLOSSOM L6 HP 14/25 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[25, 21, 13, 9, 18, 13] status=00
+vs CROCONAW L9 bar 48/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 25 -> 14, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: TELEPORT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 19 special ability-adjusted acc=100
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=1760 transitions=30926 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=2583,clear=1243,ko=3893 3:n=5136,value=3403,clear=1523,ko=3613 4:n=2064,value=2064,clear=428,ko=1636
+Alternative: move2
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 49702
+battle trainer wins=1 map=1000 | BELLOSSOM L6 HP 2/25 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[25, 21, 13, 9, 18, 13] status=00
+vs CROCONAW L9 bar 3/48 public types=[11, 11] BST=405
+Exposure: since previous prompt HP 14 -> 2, opposing bar 48 -> 3. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: TELEPORT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 18 special ability-adjusted acc=100
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=3 transitions=12445 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=164,clear=423,ko=4713 3:n=5136,value=164,clear=423,ko=4713 4:n=2064,value=-199,clear=117,ko=1947
+Alternative: move2
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=49810 wins=1 status=t47,45: lead fainted

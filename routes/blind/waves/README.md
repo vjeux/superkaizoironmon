@@ -153,6 +153,14 @@ Two controller failures were originally holds, not defeats. [Metang](151555/1531
 
 [Bulbasaur, 176,972](176131/176900/176972.txt), remains a hold. Taunt blocked Destiny Bond, the only slot the old controller offered. The other positive-PP moves were Swallow and Explosion. Repeated refusals reached the old menu cap; they did not advance battle turns or record a faint.
 
+## Wave 188,419: why spend a Potion at 32/50?
+
+[Games 188,419–200,706](188419/README.md) added 12,288 draws, 104,733 reviews and 37 Boulder Badges. Three reached Route 25, none beat Surge. Of 177 flagged results, 142 were holds and six had no eligible starter. [Ampharos, 193,523](188419/193500/193523.txt), reached the sixth foe in Vermilion Gym's leader battle. At 7/149 it selected Crunch over Dragon Rage. Dragonite used Silver Wind first, ending the run at 48 trainer wins.
+
+**[Steelix, 199,374](188419/199300/199374.txt), decision 45.** The second Forest trainer's Tauros was down to six columns. Aeroblast and Stomp were empty, and Steelix was awake so Snore was unavailable. The ordinary reserve policy set aside its only Potion because Steelix was well above quarter HP and a move was still offered. But that move was Memento. Tauros had already displayed Spore twice, so the manual choice was to spend the Potion to stay alive for a chance to use Snore. No knowledge of the next move was required.
+
+Tauros used Spore. Snore knocked it out, flinched Delcatty twice, then finished it with a critical hit. Steelix returned to the Center and went on to reach Brock. After beating Golbat it chose Stomp against Mew at 28/75 HP, but Flame Wheel landed first. [161,911-frame tape](188419/199300/199374.route) · [92 reviews](188419/199300/199374.tsv). Starting at 237,571 the early Potion reserve only applies if a move other than a self-KO is offered. A synthetic menu test checks that the planner picks the Potion without being told the opponent will use Spore. It does not predict sleep or establish a survival rate.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

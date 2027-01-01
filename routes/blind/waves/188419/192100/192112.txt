@@ -1,0 +1,57 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | EXEGGCUTE L5 HP 25/25 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[25, 9, 6, 9, 9, 12] status=00
+vs BARBOACH L8 bar 48/48 public types=[11, 4] BST=288
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: SUPERSONIC power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+2: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+3: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=458 transitions=11385 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=6227,clear=415,ko=353 2:n=768,value=5972,clear=400,ko=368 3:n=2304,value=6650,clear=1318,ko=986 4:n=2304,value=9081,clear=1730,ko=574
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11061
+level-up: TACKLE power=35 acc=95 type=0 prio=0 contact
+1: SUPERSONIC power=0 acc=55 type=0 prio=0
+2: AIR CUTTER power=55 acc=95 type=2 prio=0
+3: GROWL power=0 acc=100 type=0 prio=0
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 27739
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild VULPIX L3: flee or spend medicine; HP 30/32 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 28632
+wild HITMONCHAN L6: flee or spend medicine; HP 30/32 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28924
+wild EXEGGCUTE L6: flee or spend medicine; HP 30/32 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 38440
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: EXEGGCUTE L7 WATER VEIL [32, 11, 7, 11, 11, 16] ["TACKLE", "AIR CUTTER", "GROWL", "PETAL DANCE"] strength=4235
+Checkpoint: crossing-v1 estimated scout minus keep value +0.047082; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 32/32 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 39375
+Forest: PILOSWINE L8; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 450, encounter 1. Compare potential to capture exposure without seeing stats.
+ended: frames=40022 wins=1 status=lead fainted in field or wild encounter

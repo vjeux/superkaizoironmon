@@ -1,0 +1,121 @@
+#1 frame 10062
+Bedroom PC withdrawn; bag IDs [103]
+battle lab wins=0 map=4003 | MEGANIUM L5 HP 30/30 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[30, 20, 17, 8, 12, 7] status=00
+vs MAGMAR L8 bar 48/48 public types=[10, 10] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+3: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2231 transitions=17150 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=623,clear=376,ko=2696 4:n=3072,value=1869,clear=661,ko=2411
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10584
+battle lab wins=0 map=4003 | MEGANIUM L5 HP 5/30 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[30, 20, 17, 8, 12, 7] status=00
+vs MAGMAR L8 bar 14/48 public types=[10, 10] BST=495
+Exposure: since previous prompt HP 30 -> 5, opposing bar 48 -> 14. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+3: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=20 transitions=6685 predictor=pressure reply-window-loss=Some(17) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=-873,clear=29,ko=3043 4:n=3072,value=160,clear=265,ko=2807
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11542
+level-up: EXTRASENSORY power=80 acc=100 type=14 prio=0
+1: PSYCH UP power=0 acc=0 type=0 prio=0
+2: MUD SPORT power=0 acc=100 type=4 prio=0
+3: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37069
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MEGANIUM L8 STICKY HOLD [43, 29, 24, 11, 17, 9] ["EXTRASENSORY", "MUD SPORT", "FLAME WHEEL", "DOUBLE-EDGE"] strength=14949
+Checkpoint: crossing-v1 estimated scout minus keep value -0.065318; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 43/43 status 00 bag [103, 17, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38611
+wild SHUPPET L5: flee or spend medicine; HP 41/43 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39923
+battle trainer wins=1 map=1000 | MEGANIUM L8 HP 41/43 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[43, 29, 24, 11, 17, 9] status=00
+vs SEVIPER L9 bar 48/48 public types=[3, 3] BST=458
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=1107 transitions=29251 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12499,clear=4461,ko=675 3:n=2064,value=11792,clear=1727,ko=337 4:n=5136,value=12264,clear=4451,ko=685
+Alternative: move4
+commit	6	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40424
+battle trainer wins=1 map=1000 | MEGANIUM L8 HP 29/43 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[43, 29, 24, 11, 17, 6] status=00
+vs SEVIPER L9 bar 20/48 public types=[3, 3] BST=458
+Exposure: since previous prompt HP 41 -> 29, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 29 special ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, -1] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=52 transitions=15642 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12414,clear=4522,ko=614 3:n=2064,value=10582,clear=1599,ko=465 4:n=5136,value=11496,clear=4299,ko=837
+Alternative: move4
+commit	7	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40689
+battle trainer wins=1 map=1000 | MEGANIUM L8 HP 29/43 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[43, 29, 24, 11, 17, 6] status=00
+vs SEVIPER L9 bar 20/48 public types=[3, 3] BST=458
+Exposure: since previous prompt HP 29 -> 29, opposing bar 20 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 28 special ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, -1] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=52 transitions=15647 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12518,clear=4532,ko=604 3:n=2064,value=11272,clear=1683,ko=381 4:n=5136,value=11916,clear=4419,ko=717
+Alternative: move4
+commit	8	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41844
+battle trainer wins=1 map=1000 | MEGANIUM L10 HP 37/51 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[51, 36, 29, 12, 20, 6] status=00
+vs MACHAMP L9 bar 48/48 public types=[1, 1] BST=505
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 27 special ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, -1] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=535 transitions=23397 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11040,clear=4070,ko=1066 3:n=2064,value=9893,clear=1494,ko=570 4:n=5136,value=10558,clear=3971,ko=1165
+Alternative: move4
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=41991 wins=1 status=t47,45: lead fainted

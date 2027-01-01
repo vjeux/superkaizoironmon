@@ -1,0 +1,898 @@
+#1 frame 9748
+Bedroom PC withdrawn; bag IDs [30]
+battle lab wins=0 map=4003 | IVYSAUR L5 HP 23/23 MINUS effective [hp,atk,def,spe,spa,spd]=[23, 6, 17, 17, 11, 7] status=00
+vs AIPOM L8 bar 48/48 public types=[0, 0] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=4 slower=11. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 10 special ability-adjusted acc=85
+2: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5378 transitions=19562 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=1319,clear=134,ko=633 2:n=2304,value=1415,clear=420,ko=1884 3:n=768,value=1187,clear=127,ko=641 4:n=2304,value=1567,clear=447,ko=1857
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10171
+battle lab wins=0 map=4003 | IVYSAUR L5 HP 23/23 MINUS effective [hp,atk,def,spe,spa,spd]=[23, 6, 17, 17, 11, 7] status=00
+vs AIPOM L8 bar 26/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=4 slower=11. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 10 special ability-adjusted acc=85
+2: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=288 transitions=11409 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=10900,clear=682,ko=86 2:n=2304,value=11482,clear=2145,ko=159 3:n=768,value=11055,clear=691,ko=77 4:n=2304,value=11268,clear=2109,ko=195
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10848
+level-up: EXPLOSION power=250 acc=100 type=0 prio=0
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact
+2: OUTRAGE power=90 acc=100 type=16 prio=0 contact
+3: MIST BALL power=70 acc=100 type=14 prio=0
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36582
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: IVYSAUR L7 MINUS [28, 7, 23, 23, 14, 8] ["CRABHAMMER", "OUTRAGE", "MIST BALL", "THUNDERPUNCH"] strength=11040
+Checkpoint: crossing-v1 estimated scout minus keep value +0.064895; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 28/28 status 00 bag [30, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37527
+Forest: RATTATA L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [30, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 253, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38298
+Forest: RATTATA L5; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [30, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 253, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 39094
+Forest: HYPNO L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [30, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 483, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 39094
+wild capture: 4 throws in budget, HP 28/28; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39917
+wild capture: 3 throws in budget, HP 23/28; a failed throw gives the opponent a turn.
+item0: id=30 heal=50
+item1: id=13 heal=20
+Exposure: item0: If the observed 5 HP loss repeats: failed throw or failed escape -> 18 HP; heal 50 then take a hit -> 23 HP; heal then two hits -> 18 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 5 HP loss repeats: failed throw or failed escape -> 18 HP; heal 20 then take a hit -> 23 HP; heal then two hits -> 18 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0 item1
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40660
+wild capture: 2 throws in budget, HP 23/28; a failed throw gives the opponent a turn.
+item0: id=30 heal=50
+item1: id=13 heal=20
+Exposure: item0: If the observed 5 HP loss repeats: failed throw or failed escape -> 18 HP; heal 50 then take a hit -> 23 HP; heal then two hits -> 18 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 5 HP loss repeats: failed throw or failed escape -> 18 HP; heal 20 then take a hit -> 23 HP; heal then two hits -> 18 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0 item1
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 52877
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | HYPNO L8 HP 39/39 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[39, 17, 14, 23, 10, 18] status=00
+vs METAPOD L9 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=2269 transitions=40766 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14666,clear=5064,ko=72 2:n=2064,value=14681,clear=2037,ko=27 3:n=5136,value=14836,clear=5100,ko=36
+Alternative: move1
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53155
+battle trainer wins=1 map=1000 | HYPNO L8 HP 39/39 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[39, 17, 14, 23, 10, 18] status=00
+vs METAPOD L9 bar 20/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 39 -> 39, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=69 transitions=18154 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=15160,clear=2063,ko=1 2:n=5136,value=15169,clear=5134,ko=2 3:n=5136,value=15326,clear=5136,ko=0
+Alternative: move2
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54096
+battle trainer wins=1 map=1000 | HYPNO L9 HP 43/43 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[43, 19, 16, 25, 11, 20] status=00
+vs MURKROW L9 bar 48/48 public types=[17, 2] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=11208 transitions=61674 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=13403,clear=4703,ko=326 2:n=2064,value=13309,clear=1887,ko=134 3:n=5136,value=13745,clear=4794,ko=235
+Alternative: move1
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54525
+battle trainer wins=1 map=1000 | HYPNO L9 HP 27/43 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[43, 19, 16, 25, 11, 20] status=00
+vs MURKROW L9 bar 33/48 public types=[17, 2] BST=405
+Exposure: since previous prompt HP 43 -> 27, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 17 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=30 heal=50
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 item0 item1
+Tree: nodes=1385 transitions=40192 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=Some(70) 1:n=4608,value=11369,clear=3875,ko=733 2:n=1536,value=10431,clear=1197,ko=339 3:n=4608,value=12221,clear=4106,ko=502 5:n=1536,value=10504,clear=1167,ko=369
+Alternative: move1
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55201
+battle trainer wins=1 map=1000 | HYPNO L9 HP 27/43 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[43, 19, 16, 25, 11, 20] status=00
+vs MURKROW L9 bar 8/48 public types=[17, 2] BST=405
+Exposure: since previous prompt HP 27 -> 27, opposing bar 33 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 16 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=30 heal=50
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 item0 item1
+Tree: nodes=72 transitions=16894 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=Some(70) 1:n=4608,value=13551,clear=4375,ko=233 2:n=1536,value=12437,clear=1361,ko=175 3:n=4608,value=14408,clear=4601,ko=7 5:n=1536,value=12962,clear=1374,ko=162
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 56101
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 31/47 status 00 bag [30, 13, 194, 32]
+legal: press center
+Alternative: press
+commit	16	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#17 frame 64112
+battle trainer wins=2 map=1000 | HYPNO L10 HP 47/47 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[47, 20, 17, 27, 12, 22] status=00
+vs ABSOL L11 bar 48/48 public types=[17, 17] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=34 tied=3 slower=11. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3
+Tree: nodes=17429 transitions=66552 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11299,clear=1611,ko=363 2:n=5136,value=11383,clear=4060,ko=872 3:n=5136,value=11768,clear=4156,ko=763
+Alternative: move2
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 64458
+battle trainer wins=2 map=1000 | HYPNO L10 HP 10/47 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[47, 20, 17, 27, 12, 22] status=00
+vs ABSOL L11 bar 34/48 public types=[17, 17] BST=465
+Exposure: since previous prompt HP 47 -> 10, opposing bar 48 -> 34. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=34 tied=3 slower=11. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=30 heal=50
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 item0 item1
+Tree: nodes=547 transitions=24688 predictor=smart-partial reply-window-loss=Some(37) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1536,value=-279,clear=77,ko=1459 2:n=1536,value=-220,clear=83,ko=1453 3:n=4608,value=1849,clear=912,ko=3696 5:n=4608,value=2787,clear=1194,ko=3414
+Alternative: move3
+commit	18	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 65124
+battle trainer wins=2 map=1000 | HYPNO L10 HP 47/47 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[47, 20, 17, 27, 12, 22] status=00
+vs ABSOL L11 bar 34/48 public types=[17, 17] BST=465
+Exposure: since previous prompt HP 10 -> 47, opposing bar 34 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=34 tied=3 slower=11. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3
+Tree: nodes=761 transitions=34204 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=9525,clear=1396,ko=668 2:n=5136,value=9685,clear=3534,ko=1602 3:n=5136,value=11789,clear=4210,ko=926
+Alternative: move2
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 65340
+battle trainer wins=2 map=1000 | HYPNO L10 HP 47/47 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[47, 20, 17, 27, 12, 22] status=00
+vs ABSOL L11 bar 20/48 public types=[17, 17] BST=465
+Exposure: since previous prompt HP 47 -> 47, opposing bar 34 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=34 tied=3 slower=11. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3
+Tree: nodes=209 transitions=25899 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12905,clear=4592,ko=544 2:n=2064,value=12851,clear=1831,ko=233 3:n=5136,value=14355,clear=4996,ko=140
+Alternative: move1
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 65558
+battle trainer wins=2 map=1000 | HYPNO L10 HP 47/47 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[47, 20, 17, 27, 12, 22] status=00
+vs ABSOL L11 bar 6/48 public types=[17, 17] BST=465
+Exposure: since previous prompt HP 47 -> 47, opposing bar 20 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=34 tied=3 slower=11. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 17 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3
+Tree: nodes=33 transitions=14653 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14964,clear=5093,ko=43 2:n=2064,value=14782,clear=2028,ko=36 3:n=5136,value=15326,clear=5136,ko=0
+Alternative: move1
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 66025
+level-up: TELEPORT power=0 acc=0 type=14 prio=0
+1: WEATHER BALL power=50 acc=100 type=0 prio=0
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0
+3: STOMP power=65 acc=100 type=0 prio=0 contact
+4: REFRESH power=0 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	22	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#23 frame 66666
+battle trainer wins=2 map=1000 | HYPNO L12 HP 54/54 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[54, 23, 19, 32, 13, 25] status=00
+vs WAILORD L11 bar 48/48 public types=[11, 11] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 16 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=17756 transitions=70126 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12365,clear=4314,ko=515 2:n=2064,value=12042,clear=1694,ko=235 3:n=5136,value=12602,clear=4377,ko=449
+Alternative: move1
+commit	23	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 66880
+battle trainer wins=2 map=1000 | HYPNO L12 HP 54/54 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[54, 23, 19, 32, 13, 25] status=00
+vs WAILORD L11 bar 36/48 public types=[11, 11] BST=500
+Exposure: since previous prompt HP 54 -> 54, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=2122 transitions=44638 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14285,clear=4991,ko=145 2:n=2064,value=14043,clear=1983,ko=81 3:n=5136,value=14476,clear=5032,ko=104
+Alternative: move1
+commit	24	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 67096
+battle trainer wins=2 map=1000 | HYPNO L12 HP 54/54 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[54, 23, 19, 32, 13, 25] status=00
+vs WAILORD L11 bar 24/48 public types=[11, 11] BST=500
+Exposure: since previous prompt HP 54 -> 54, opposing bar 36 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=617 transitions=33394 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14747,clear=5090,ko=46 2:n=2064,value=14587,clear=2037,ko=27 3:n=5136,value=14871,clear=5107,ko=29
+Alternative: move1
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 67311
+battle trainer wins=2 map=1000 | HYPNO L12 HP 54/54 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[54, 23, 19, 32, 13, 25] status=00
+vs WAILORD L11 bar 13/48 public types=[11, 11] BST=500
+Exposure: since previous prompt HP 54 -> 54, opposing bar 24 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=230 transitions=25771 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14982,clear=5118,ko=18 2:n=2064,value=14815,clear=2050,ko=14 3:n=5136,value=15023,clear=5119,ko=17
+Alternative: move1
+commit	26	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 67904
+battle trainer wins=2 map=1000 | HYPNO L12 HP 20/54 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[54, 23, 19, 32, 13, 25] status=00
+vs WAILORD L11 bar 1/48 public types=[11, 11] BST=500
+Exposure: since previous prompt HP 54 -> 20, opposing bar 13 -> 1. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item0
+Tree: nodes=39 transitions=14270 predictor=smart-partial reply-window-loss=Some(34) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=13814,clear=4608,ko=0 2:n=1536,value=13488,clear=1511,ko=25 3:n=4608,value=13814,clear=4608,ko=0 5:n=1536,value=13697,clear=1517,ko=19
+Alternative: move1
+commit	27	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 68637
+battle trainer wins=2 map=1000 | HYPNO L13 HP 24/58 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[58, 25, 20, 35, 14, 27] status=00
+vs MEDITITE L11 bar 48/48 public types=[1, 14] BST=280
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 11 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item0
+Tree: nodes=1346 transitions=35428 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13022,clear=4921,ko=215 2:n=2064,value=13065,clear=1983,ko=81 3:n=5136,value=13328,clear=5010,ko=126
+Alternative: move1
+commit	28	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 69062
+battle trainer wins=2 map=1000 | HYPNO L13 HP 24/58 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[58, 25, 20, 35, 14, 27] status=00
+vs MEDITITE L11 bar 20/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item0
+Tree: nodes=140 transitions=18207 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13632,clear=2044,ko=20 2:n=5136,value=13678,clear=5095,ko=41 3:n=5136,value=13919,clear=5136,ko=0
+Alternative: move2
+commit	29	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 69675
+battle trainer wins=2 map=1000 | HYPNO L13 HP 21/58 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[58, 25, 20, 23, 14, 27] status=00
+vs MEDITITE L11 bar 1/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 24 -> 21, opposing bar 20 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item0
+Tree: nodes=6 transitions=12758 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13790,clear=5136,ko=0 2:n=2064,value=13734,clear=2064,ko=0 3:n=5136,value=13790,clear=5136,ko=0
+Alternative: move1
+commit	30	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 70503
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 24/61 status 00 bag [13, 194, 32]
+legal: press center
+Alternative: press
+commit	31	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#32 frame 80016
+battle trainer wins=3 map=1000 | HYPNO L14 HP 61/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 48/48 public types=[10, 10] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=7590 transitions=43347 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12327,clear=1804,ko=254 2:n=5136,value=13038,clear=4705,ko=424 3:n=5136,value=13195,clear=4754,ko=378
+Alternative: move2
+commit	32	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 80443
+battle trainer wins=3 map=1000 | HYPNO L14 HP 33/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 41/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 61 -> 33, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=28 heal=80
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item0 item1
+Tree: nodes=4745 transitions=43215 predictor=pressure reply-window-loss=Some(28) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=9287,clear=3296,ko=1308 2:n=4608,value=10234,clear=3552,ko=1053 3:n=1536,value=8358,clear=993,ko=541 5:n=1536,value=7750,clear=930,ko=605
+Alternative: move1
+commit	33	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 81036
+battle trainer wins=3 map=1000 | HYPNO L14 HP 28/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 42/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 33 -> 28, opposing bar 41 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 4 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=28 heal=80
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item0 item1
+Tree: nodes=5434 transitions=39390 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1536,value=7151,clear=857,ko=678 2:n=4608,value=8168,clear=2877,ko=1714 3:n=1536,value=7139,clear=860,ko=675 5:n=4608,value=8575,clear=3056,ko=1547
+Alternative: move2
+commit	34	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 81797
+battle trainer wins=3 map=1000 | HYPNO L14 HP 47/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 42/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 28 -> 47, opposing bar 42 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 4 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item0
+Tree: nodes=3049 transitions=33343 predictor=pressure reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=6727,clear=1074,ko=990 2:n=5136,value=8453,clear=3247,ko=1888 3:n=5136,value=7159,clear=2810,ko=2326
+Alternative: move3
+commit	35	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 82332
+battle trainer wins=3 map=1000 | HYPNO L14 HP 36/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 25/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 47 -> 36, opposing bar 42 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 3 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item0
+Tree: nodes=859 transitions=28919 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9976,clear=3889,ko=1247 2:n=5136,value=10474,clear=4065,ko=1071 3:n=2064,value=8863,clear=1401,ko=663
+Alternative: move1
+commit	36	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 82789
+battle trainer wins=3 map=1000 | HYPNO L14 HP 31/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 7/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 36 -> 31, opposing bar 25 -> 7. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 2 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item0
+Tree: nodes=233 transitions=18462 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=13607,clear=4547,ko=61 2:n=4608,value=13461,clear=4474,ko=134 3:n=1536,value=13250,clear=1499,ko=37 5:n=1536,value=11632,clear=1323,ko=213
+Alternative: move2
+commit	37	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 83196
+battle trainer wins=3 map=1000 | HYPNO L14 HP 31/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 48/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 31 -> 31, opposing bar 7 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 2 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item0
+Tree: nodes=5676 transitions=40681 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1536,value=3775,clear=513,ko=1014 2:n=4608,value=4098,clear=1642,ko=2933 3:n=4608,value=4122,clear=1654,ko=2926 5:n=1536,value=2900,clear=413,ko=1112
+Alternative: move2
+commit	38	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 83410
+battle trainer wins=3 map=1000 | HYPNO L14 HP 31/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 41/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 2 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item0
+Tree: nodes=4655 transitions=43545 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=9351,clear=3261,ko=1328 2:n=4608,value=9724,clear=3384,ko=1208 3:n=1536,value=9173,clear=1069,ko=462 5:n=1536,value=7783,clear=905,ko=622
+Alternative: move1
+commit	39	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 83700
+battle trainer wins=3 map=1000 | HYPNO L14 HP 31/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 21/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 31 -> 31, opposing bar 41 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 1 special ability-adjusted acc=80
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item0
+Tree: nodes=1057 transitions=28543 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=Some(0) cure=None weather=None 1:n=1536,value=12541,clear=1413,ko=123 2:n=4608,value=12694,clear=4262,ko=346 3:n=4608,value=12684,clear=4275,ko=333 5:n=1536,value=11368,clear=1264,ko=272
+Alternative: move3
+commit	40	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 84252
+battle trainer wins=3 map=1000 | HYPNO L14 HP 31/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 48/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 31 -> 31, opposing bar 21 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 item0
+Tree: nodes=9785 transitions=50345 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=5136,value=2971,clear=1458,ko=3678 3:n=5136,value=2578,clear=1298,ko=3810 5:n=2064,value=2349,clear=486,ko=1566
+Alternative: move3
+commit	41	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 84463
+battle trainer wins=3 map=1000 | HYPNO L14 HP 31/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 41/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 18 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 item0
+Tree: nodes=7966 transitions=64053 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=Some(0) cure=None weather=None 1:n=5136,value=5846,clear=2436,ko=2700 3:n=5136,value=6361,clear=2615,ko=2521 5:n=2064,value=5385,clear=904,ko=1160
+Alternative: move1
+commit	42	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 84678
+battle trainer wins=3 map=1000 | HYPNO L14 HP 31/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 33/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 31 -> 31, opposing bar 41 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 17 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 item0
+Tree: nodes=3023 transitions=51947 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=Some(0) cure=None weather=None 1:n=5136,value=8046,clear=3195,ko=1941 3:n=5136,value=9096,clear=3561,ko=1575 5:n=2064,value=7030,clear=1121,ko=943
+Alternative: move1
+commit	43	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 85131
+battle trainer wins=3 map=1000 | HYPNO L14 HP 26/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 27/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 31 -> 26, opposing bar 33 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 16 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 item0
+Tree: nodes=2625 transitions=38298 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2064,value=2596,clear=523,ko=1541 3:n=5136,value=2867,clear=1398,ko=3738 5:n=5136,value=2898,clear=1410,ko=3726
+Alternative: move3
+commit	44	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 85846
+battle trainer wins=3 map=1000 | HYPNO L14 HP 46/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 48/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 26 -> 46, opposing bar 27 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 16 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=9282 transitions=51485 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=2213,clear=1364,ko=4735 3:n=6144,value=2245,clear=1362,ko=4709
+Alternative: move1
+commit	45	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#46 frame 86057
+battle trainer wins=3 map=1000 | HYPNO L14 HP 46/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 41/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 46 -> 46, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=4296 transitions=62177 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=6144,value=6778,clear=3207,ko=2937 3:n=6144,value=7330,clear=3428,ko=2716
+Alternative: move1
+commit	46	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 86267
+battle trainer wins=3 map=1000 | HYPNO L14 HP 46/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 33/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 46 -> 46, opposing bar 41 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=1682 transitions=50770 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=6144,value=9155,clear=4143,ko=2001 3:n=6144,value=10051,clear=4500,ko=1644
+Alternative: move1
+commit	47	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#48 frame 86720
+battle trainer wins=3 map=1000 | HYPNO L14 HP 41/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 27/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 46 -> 41, opposing bar 33 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=1314 transitions=42007 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=3989,clear=2115,ko=4029 3:n=6144,value=4790,clear=2450,ko=3694
+Alternative: move1
+commit	48	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#49 frame 86928
+battle trainer wins=3 map=1000 | HYPNO L14 HP 41/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 19/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 41 -> 41, opposing bar 27 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=155 transitions=31695 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=8830,clear=4132,ko=2012 3:n=6144,value=10248,clear=4698,ko=1446
+Alternative: move1
+commit	49	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#50 frame 87324
+battle trainer wins=3 map=1000 | HYPNO L14 HP 41/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 48/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 41 -> 41, opposing bar 19 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 11 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=4792 transitions=46601 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=2634,clear=1561,ko=4583 3:n=6144,value=3080,clear=1743,ko=4401
+Alternative: move1
+commit	50	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#51 frame 87534
+battle trainer wins=3 map=1000 | HYPNO L14 HP 41/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 40/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 41 -> 41, opposing bar 48 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=3352 transitions=56424 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=6144,value=7540,clear=3551,ko=2593 3:n=6144,value=8361,clear=3884,ko=2260
+Alternative: move1
+commit	51	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#52 frame 87743
+battle trainer wins=3 map=1000 | HYPNO L14 HP 41/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 33/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 41 -> 41, opposing bar 40 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=2376 transitions=54693 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=6144,value=8125,clear=3788,ko=2356 3:n=6144,value=8842,clear=4087,ko=2057
+Alternative: move1
+commit	52	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#53 frame 88196
+battle trainer wins=3 map=1000 | HYPNO L14 HP 36/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 27/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 41 -> 36, opposing bar 33 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=1058 transitions=42391 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=4108,clear=2199,ko=3945 3:n=6144,value=4759,clear=2482,ko=3662
+Alternative: move1
+commit	53	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#54 frame 88584
+battle trainer wins=3 map=1000 | HYPNO L14 HP 36/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 48/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 36 -> 36, opposing bar 27 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 7 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=8342 transitions=50197 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=1725,clear=1201,ko=4916 3:n=6144,value=1775,clear=1216,ko=4886
+Alternative: move1
+commit	54	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#55 frame 88796
+battle trainer wins=3 map=1000 | HYPNO L14 HP 36/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 40/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 36 -> 36, opposing bar 48 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 6 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=3074 transitions=56681 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=6144,value=7412,clear=3573,ko=2571 3:n=6144,value=8408,clear=3987,ko=2157
+Alternative: move1
+commit	55	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#56 frame 89009
+battle trainer wins=3 map=1000 | HYPNO L14 HP 36/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 32/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 36 -> 36, opposing bar 40 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 5 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=1514 transitions=49399 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=6144,value=8837,clear=4155,ko=1989 3:n=6144,value=9927,clear=4604,ko=1540
+Alternative: move1
+commit	56	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#57 frame 89462
+battle trainer wins=3 map=1000 | HYPNO L14 HP 31/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 27/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 36 -> 31, opposing bar 32 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 4 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=2133 transitions=42914 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=3219,clear=1860,ko=4284 3:n=6144,value=3287,clear=1892,ko=4252
+Alternative: move1
+commit	57	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#58 frame 89850
+battle trainer wins=3 map=1000 | HYPNO L14 HP 31/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 48/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 31 -> 31, opposing bar 27 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 3 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=7371 transitions=47922 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=842,clear=837,ko=5307 3:n=6144,value=903,clear=865,ko=5279
+Alternative: move1
+commit	58	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#59 frame 90059
+battle trainer wins=3 map=1000 | HYPNO L14 HP 31/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 41/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 2 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=4752 transitions=59511 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=6144,value=5274,clear=2742,ko=3402 3:n=6144,value=5360,clear=2780,ko=3364
+Alternative: move1
+commit	59	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#60 frame 90272
+battle trainer wins=3 map=1000 | HYPNO L14 HP 31/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 33/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 31 -> 31, opposing bar 41 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 1 physical ability-adjusted acc=100
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=1755 transitions=50817 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=6144,value=7183,clear=3542,ko=2602 3:n=6144,value=7207,clear=3553,ko=2591
+Alternative: move1
+commit	60	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#61 frame 90725
+battle trainer wins=3 map=1000 | HYPNO L14 HP 26/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 27/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 31 -> 26, opposing bar 33 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 0 physical ability-adjusted acc=100 unavailable
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1
+Tree: nodes=253 transitions=25831 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=12288,value=2101,clear=2757,ko=9531
+Alternative: forced
+commit	61	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#62 frame 91112
+battle trainer wins=3 map=1000 | HYPNO L14 HP 26/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 48/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 26 -> 26, opposing bar 27 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 7 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 0 physical ability-adjusted acc=100 unavailable
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1
+Tree: nodes=1326 transitions=30231 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=12288,value=-17,clear=746,ko=11211
+Alternative: forced
+commit	62	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#63 frame 91321
+battle trainer wins=3 map=1000 | HYPNO L14 HP 26/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 41/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 26 -> 26, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 6 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 0 physical ability-adjusted acc=100 unavailable
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1
+Tree: nodes=1532 transitions=46061 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=12288,value=2357,clear=2225,ko=8499
+Alternative: forced
+commit	63	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#64 frame 91533
+battle trainer wins=3 map=1000 | HYPNO L14 HP 26/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 34/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 26 -> 26, opposing bar 41 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 0 physical ability-adjusted acc=100 unavailable
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1
+Tree: nodes=797 transitions=41900 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=12288,value=3287,clear=2798,ko=7487
+Alternative: forced
+commit	64	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#65 frame 91983
+battle trainer wins=3 map=1000 | HYPNO L14 HP 21/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 30/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 26 -> 21, opposing bar 34 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 4 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 0 physical ability-adjusted acc=100 unavailable
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1
+Tree: nodes=271 transitions=22917 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=12288,value=-245,clear=0,ko=10398
+Alternative: forced
+commit	65	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#66 frame 92364
+battle trainer wins=3 map=1000 | HYPNO L14 HP 21/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 48/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 21 -> 21, opposing bar 30 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 3 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 0 physical ability-adjusted acc=100 unavailable
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1
+Tree: nodes=136 transitions=20350 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=12288,value=-480,clear=0,ko=9721
+Alternative: forced
+commit	66	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#67 frame 92572
+battle trainer wins=3 map=1000 | HYPNO L14 HP 21/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 42/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 2 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 0 physical ability-adjusted acc=100 unavailable
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1
+Tree: nodes=95 transitions=22198 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=12288,value=1269,clear=0,ko=4548
+Alternative: forced
+commit	67	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#68 frame 92781
+battle trainer wins=3 map=1000 | HYPNO L14 HP 21/61 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[61, 26, 22, 37, 15, 29] status=00
+vs ENTEI L11 bar 35/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 21 -> 21, opposing bar 42 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 1 physical ability-adjusted acc=100
+2: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 0 special ability-adjusted acc=80 unavailable
+3: STOMP power=65 acc=100 type=0 prio=0 contact PP 0 physical ability-adjusted acc=100 unavailable
+4: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1
+Tree: nodes=11 transitions=12288 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=12288,value=2162,clear=0,ko=2378
+Alternative: forced
+commit	68	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=93234 wins=3 status=done: no permitted actions

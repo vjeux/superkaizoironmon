@@ -1,0 +1,155 @@
+#1 frame 9861
+Bedroom PC withdrawn; bag IDs [26]
+battle lab wins=0 map=4003 | NIDOQUEEN L5 HP 23/23 POISON POINT effective [hp,atk,def,spe,spa,spd]=[23, 7, 13, 18, 17, 10] status=00
+vs CRAWDAUNT L8 bar 48/48 public types=[11, 17] BST=468
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+2: LEECH SEED power=0 acc=90 type=12 prio=0 PP 10 status ability-adjusted acc=90 unavailable
+3: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=5676 transitions=21070 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=1095,clear=482,ko=2577 4:n=3072,value=1127,clear=483,ko=2561
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10269
+battle lab wins=0 map=4003 | NIDOQUEEN L5 HP 18/23 POISON POINT effective [hp,atk,def,spe,spa,spd]=[23, 7, 13, 18, 17, 10] status=00
+vs CRAWDAUNT L8 bar 22/48 public types=[11, 17] BST=468
+Exposure: since previous prompt HP 23 -> 18, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+2: LEECH SEED power=0 acc=90 type=12 prio=0 PP 10 status ability-adjusted acc=90 unavailable
+3: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+item0: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4 item0
+Tree: nodes=1016 transitions=15674 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2592,value=11364,clear=2401,ko=191 4:n=2592,value=11737,clear=2461,ko=131 5:n=1056,value=10981,clear=949,ko=107
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36327
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: NIDOQUEEN L8 POISON POINT [31, 9, 18, 26, 25, 13] ["ABSORB", "LEECH SEED", "FLATTER", "BLIZZARD"] strength=20280
+Checkpoint: crossing-v1 estimated scout minus keep value +0.000333; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 31/31 status 00 bag [26, 95, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37258
+Forest: BLISSEY L8; commit on capture, without checking its stats | map 1000 level 8 HP 31/31 status 00 bag [26, 95, 13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 8, public BST 540, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37258
+wild capture: 4 throws in budget, HP 31/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 38063
+wild capture: 3 throws in budget, HP 2/31; a failed throw gives the opponent a turn.
+item0: id=26 heal=50
+item2: id=13 heal=20
+Exposure: item0: If the observed 29 HP loss repeats: failed throw or failed escape -> 0 HP; heal 50 then take a hit -> 2 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: item2: If the observed 29 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 0 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0 item2
+Alternative: ball
+commit	6	item0	Survive another observed hit before risking a throw.
+#7 frame 38897
+wild capture: 3 throws in budget, HP 19/31; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 29 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 2 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	7	item1	Survive another observed hit before risking a throw.
+#8 frame 39672
+wild capture: 3 throws in budget, HP 31/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 52517
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | BLISSEY L8 HP 31/31 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[31, 8, 18, 30, 25, 24] status=00
+vs POLITOED L9 bar 48/48 public types=[11, 11] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3111 transitions=39198 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13428,clear=1392,ko=144 2:n=4608,value=14225,clear=4438,ko=170 3:n=4608,value=14107,clear=4421,ko=187 4:n=1536,value=13889,clear=1459,ko=77
+Alternative: move3
+commit	9	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52960
+battle trainer wins=1 map=1000 | BLISSEY L8 HP 31/31 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[31, 8, 18, 30, 25, 24] status=00
+vs POLITOED L9 bar 27/48 public types=[11, 11] BST=500
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 13 special ability-adjusted acc=100
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=141 transitions=20882 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=15245,clear=4545,ko=63 2:n=1536,value=15136,clear=1526,ko=10 3:n=1536,value=15118,clear=1526,ko=10 4:n=4608,value=15255,clear=4586,ko=22
+Alternative: move1
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53788
+level-up: DRAGON DANCE power=0 acc=0 type=16 prio=0
+1: AGILITY power=0 acc=0 type=14 prio=0
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0
+4: SOLARBEAM power=120 acc=100 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	11	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#12 frame 54259
+battle trainer wins=1 map=1000 | BLISSEY L10 HP 37/37 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[37, 9, 21, 37, 29, 29] status=00
+vs MEW L9 bar 48/48 public types=[14, 14] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 13 special ability-adjusted acc=100
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2846 transitions=37446 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1536,value=13908,clear=1460,ko=76 2:n=4608,value=14358,clear=4468,ko=140 3:n=1536,value=14281,clear=1483,ko=53 4:n=4608,value=14552,clear=4506,ko=102
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54866
+battle trainer wins=1 map=1000 | BLISSEY L10 HP 16/37 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[37, 9, 21, 37, 29, 29] status=00
+vs MEW L9 bar 27/48 public types=[14, 14] BST=600
+Exposure: since previous prompt HP 37 -> 16, opposing bar 48 -> 27. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 13 special ability-adjusted acc=100
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 7 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=161 transitions=23799 predictor=smart-partial reply-window-loss=Some(21) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1536,value=6990,clear=838,ko=698 2:n=4608,value=12140,clear=4122,ko=486 3:n=4608,value=11862,clear=4042,ko=566 4:n=1536,value=11960,clear=1358,ko=178
+Alternative: move3
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 55437
+battle trainer wins=1 map=1000 | BLISSEY L10 HP 7/37 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[37, 9, 21, 37, 29, 29] status=00
+vs MEW L9 bar 12/48 public types=[14, 14] BST=600
+Exposure: since previous prompt HP 16 -> 7, opposing bar 27 -> 12. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 12 special ability-adjusted acc=100
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 7 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6 transitions=12318 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1536,value=-749,clear=27,ko=1509 2:n=4608,value=11907,clear=4128,ko=480 3:n=1536,value=8604,clear=1024,ko=512 4:n=4608,value=11907,clear=4128,ko=480
+Alternative: move2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=55550 wins=1 status=t47,45: lead fainted
