@@ -411,6 +411,61 @@ pub(super) fn archive_banked_trial(manifest: &str, dest: &str, history: &Path) -
         true,
     )
 }
+// Collection never sends a key. Each range revalidates disjoint finished
+// games and writes only their create-new files. Join in assignment order,
+// never completion order; a missing range or failure cannot publish a wave.
+#[derive(Default)]
+struct Batch {
+    index: String,
+    held: Vec<usize>,
+    decisions: usize,
+    badges: Vec<(usize, usize)>,
+    manual: usize,
+}
+fn ranges<T: Send>(
+    count: usize,
+    workers: usize,
+    dispatch: impl Fn(std::ops::Range<usize>) -> Result<T> + Sync,
+) -> Result<Vec<T>> {
+    if count == 0 || workers == 0 {
+        return Err("empty collection".into());
+    }
+    let width = count.div_ceil(workers);
+    thread::scope(|scope| {
+        let mut handles = Vec::new();
+        let run = &dispatch;
+        for lo in (0..count).step_by(width) {
+            let hi = lo.saturating_add(width).min(count);
+            handles.push(scope.spawn(move || run(lo..hi).map_err(|e| e.to_string())));
+        }
+        handles
+            .into_iter()
+            .map(|h| {
+                h.join()
+                    .map_err(|_| "collection worker panicked")?
+                    .map_err(Into::into)
+            })
+            .collect()
+    })
+}
+#[test]
+fn collect_in_manifest_order_even_on_an_uneven_split() {
+    for n in [1, 13, 4096, 12288] {
+        let jobs = ranges(n, 12, Ok).unwrap();
+        assert!(jobs.len() <= 12);
+        assert!(jobs.into_iter().flatten().eq(0..n));
+    }
+    assert!(ranges(0, 12, Ok).is_err());
+    assert!(ranges(10, 0, Ok).is_err());
+    let result = ranges(31, 8, |r| {
+        if r.contains(&13) {
+            Err("invalid game 13".into())
+        } else {
+            Ok(r)
+        }
+    });
+    assert_eq!(result.unwrap_err().to_string(), "invalid game 13");
+}
 fn collect_inner(
     manifest: &str,
     digest: &str,
@@ -470,166 +525,193 @@ fn collect_inner(
         return Err("destination exists".into());
     }
     let stage = out.with_extension("part");
-    fs::create_dir_all(&stage)?;
-    let mut held = vec![];
-    let mut decisions = 0;
-    let mut badges = vec![];
-    let mut manual = 0;
-    for (i, (j, receipt)) in jobs.iter().enumerate() {
-        let n = j.n;
-        if n != first + i {
-            return Err("missing game number".into());
-        }
-        let d = PathBuf::from(format!("coached{n:02}"));
-        let streamed = bank && i % 3 == 2;
-        if interrupted && ((!bank && i % 3 == 1) || (streamed && receipt.is_empty())) {
-            if !receipt.is_empty() || d.try_exists()? || d.with_extension("tsv").try_exists()? {
-                return Err("preserve existing evidence, cannot mark missing".into());
+    fs::create_dir(&stage)?;
+    let batches = ranges(jobs.len(), if interrupted { 1 } else { 12 }, |range| {
+        let mut index = String::new();
+        let mut held = vec![];
+        let mut decisions = 0;
+        let mut badges = vec![];
+        let mut manual = 0;
+        for i in range {
+            let (j, receipt) = &jobs[i];
+            let n = j.n;
+            if n != first + i {
+                return Err("missing game number".into());
             }
-            let identity = j
-                .row
-                .trim_end()
-                .strip_prefix("1\t")
-                .ok_or("bad lost identity")?;
-            writeln!(index, "{n}\t{identity}\t\t\t\tunavailable\tworker-loss\t-")?;
-            continue;
-        }
-        let end = fs::read_to_string(d.join("000001.result"))?;
-        let row = j.row.trim_end();
-        if fs::read_to_string(d.with_extension("tsv"))? != j.row
-            || fs::read_to_string(d.join("draws.tsv"))? != j.row
-            || fs::read_to_string(d.join("000001.start"))? != row.rsplit('\t').next().unwrap()
-            || fs::read_to_string(d.join("results.tsv"))? != format!("{row}\t{end}\n")
-        {
-            return Err(format!("game {n}: sealed input mismatch").into());
-        }
-        let frames = end
-            .strip_prefix("frames=")
-            .and_then(|s| s.split_once(' '))
-            .ok_or("frames")?
-            .0
-            .parse::<usize>()?;
-        let wins = end
-            .split_once(" wins=")
-            .and_then(|(_, s)| s.split_once(' '))
-            .ok_or("wins")?
-            .0
-            .parse::<usize>()?;
-        let checks = fs::read_to_string(d.join("reference.check"))?;
-        let last = checks
-            .lines()
-            .last()
-            .and_then(|l| l.strip_prefix(&format!("end {frames} ")))
-            .ok_or("no end frame")?;
-        let native = if streamed && n == interruption::FRAGMENT {
-            PathBuf::from(interruption::RECHECK)
-        } else {
-            d.join("native.check")
-        };
-        if last.len() != 64
-            || !last.bytes().all(|b| b.is_ascii_hexdigit())
-            || checks != fs::read_to_string(native)?
-        {
-            return Err(format!("game {n}: replay mismatch").into());
-        }
-        let bucket = stage.join(format!("{:05}", n / 100 * 100));
-        fs::create_dir_all(&bucket)?;
-        let export = bucket.join(format!("{n}.txt"));
-        let result = Command::new(exe("coach-log")?)
-            .arg(&d)
-            .arg(&export)
-            .output()?;
-        if !result.status.success() {
-            return Err(format!("game {n}: {}", String::from_utf8_lossy(&result.stderr)).into());
-        }
-        let public = fs::read_to_string(&export)?;
-        if d.join("review-input.txt").exists()
-            && fs::read_to_string(d.join("review-input.txt"))? != public
-        {
-            return Err(format!("game {n}: export changed").into());
-        }
-        let no_starter = end.ends_with(" wins=0 status=all three starters banned")
-            && (streamed || matches!(receipt.as_str(), "REVIEW" | "ERROR"))
-            && !public
-                .lines()
-                .any(|l| l.starts_with('#') || l.starts_with("commit\t"));
-        let review = if no_starter {
-            let log = fs::read_to_string(d.join("000001.log"))?;
-            let order = j.row.trim_end().rsplit('\t').next().ok_or("order")?;
-            let shown = log
-                .lines()
-                .filter(|l| l.starts_with("preview\t"))
-                .map(|l| l.split('\t').nth(2).unwrap_or("?"))
-                .collect::<String>();
-            if shown != order || !fs::read(d.join("committed.keys"))?.is_empty() {
-                return Err(format!("game {n}: starter preview mismatch").into());
-            }
-            decision::Review::default()
-        } else {
-            decision::review(&public).map_err(|e| format!("game {n}: {e}"))?
-        };
-        let choices = reflect::validate(&public, &review.rows)?;
-        if choices != review.choices {
-            return Err("review count".into());
-        }
-        if d.join("wave-review.tsv").exists()
-            && fs::read_to_string(d.join("wave-review.tsv"))? != review.rows
-        {
-            return Err(format!("game {n}: prior review differs").into());
-        }
-        let state = if no_starter {
-            "no-starter"
-        } else if classify(&end).is_ok() {
-            "faint"
-        } else {
-            held.push(n);
-            "hold"
-        };
-        let phase = if streamed {
-            if receipt != "BANKED" {
-                return Err("non-banked game in recovery".into());
-            }
-            if d.join("wave-sign.txt").is_file() {
-                if state!="faint" || !d.join("wave-review.tsv").is_file() || !fs::read_to_string(d.join("wave-sign.txt"))?.contains(&format!("All {choices} decisions reviewed. Independent native and stock replays matched through {frames} frames.")) {return Err(format!("game {n}: torn sign-off").into());}
-                "banked"
-            } else {
-                manual += 1;
-                if n == interruption::FRAGMENT {
-                    "banked-rechecked"
-                } else {
-                    "banked-flagged"
+            let d = PathBuf::from(format!("coached{n:02}"));
+            let streamed = bank && i % 3 == 2;
+            if interrupted && ((!bank && i % 3 == 1) || (streamed && receipt.is_empty())) {
+                if !receipt.is_empty() || d.try_exists()? || d.with_extension("tsv").try_exists()? {
+                    return Err("preserve existing evidence, cannot mark missing".into());
                 }
+                let identity = j
+                    .row
+                    .trim_end()
+                    .strip_prefix("1\t")
+                    .ok_or("bad lost identity")?;
+                writeln!(index, "{n}\t{identity}\t\t\t\tunavailable\tworker-loss\t-")?;
+                continue;
             }
-        } else if matches!(receipt.as_str(), "REVIEW" | "ERROR") {
-            manual += 1;
-            "flagged"
-        } else {
-            if !receipt.starts_with(&format!("{wins}\t{frames}\t{choices}\t"))
-                || state != "faint"
-                || !d.join("wave-review.tsv").is_file()
-                || !d.join("wave-sign.txt").is_file()
+            let end = fs::read_to_string(d.join("000001.result"))?;
+            let row = j.row.trim_end();
+            if fs::read_to_string(d.with_extension("tsv"))? != j.row
+                || fs::read_to_string(d.join("draws.tsv"))? != j.row
+                || fs::read_to_string(d.join("000001.start"))? != row.rsplit('\t').next().unwrap()
+                || fs::read_to_string(d.join("results.tsv"))? != format!("{row}\t{end}\n")
             {
-                return Err(format!("game {n}: incomplete automatic review").into());
+                return Err(format!("game {n}: sealed input mismatch").into());
             }
-            "auto"
-        };
-        if fs::read_to_string(d.join("000001.log"))?
-            .lines()
-            .any(|l| l.starts_with("badge\tBrock\t"))
-        {
-            badges.push((n, wins));
+            let frames = end
+                .strip_prefix("frames=")
+                .and_then(|s| s.split_once(' '))
+                .ok_or("frames")?
+                .0
+                .parse::<usize>()?;
+            let wins = end
+                .split_once(" wins=")
+                .and_then(|(_, s)| s.split_once(' '))
+                .ok_or("wins")?
+                .0
+                .parse::<usize>()?;
+            let checks = fs::read_to_string(d.join("reference.check"))?;
+            let last = checks
+                .lines()
+                .last()
+                .and_then(|l| l.strip_prefix(&format!("end {frames} ")))
+                .ok_or("no end frame")?;
+            let native = if streamed && n == interruption::FRAGMENT {
+                PathBuf::from(interruption::RECHECK)
+            } else {
+                d.join("native.check")
+            };
+            if last.len() != 64
+                || !last.bytes().all(|b| b.is_ascii_hexdigit())
+                || checks != fs::read_to_string(native)?
+            {
+                return Err(format!("game {n}: replay mismatch").into());
+            }
+            let bucket = stage.join(format!("{:05}", n / 100 * 100));
+            fs::create_dir_all(&bucket)?;
+            let export = bucket.join(format!("{n}.txt"));
+            let result = Command::new(exe("coach-log")?)
+                .arg(&d)
+                .arg(&export)
+                .output()?;
+            if !result.status.success() {
+                return Err(
+                    format!("game {n}: {}", String::from_utf8_lossy(&result.stderr)).into(),
+                );
+            }
+            let public = fs::read_to_string(&export)?;
+            if d.join("review-input.txt").exists()
+                && fs::read_to_string(d.join("review-input.txt"))? != public
+            {
+                return Err(format!("game {n}: export changed").into());
+            }
+            let no_starter = end.ends_with(" wins=0 status=all three starters banned")
+                && (streamed || matches!(receipt.as_str(), "REVIEW" | "ERROR"))
+                && !public
+                    .lines()
+                    .any(|l| l.starts_with('#') || l.starts_with("commit\t"));
+            let review = if no_starter {
+                let log = fs::read_to_string(d.join("000001.log"))?;
+                let order = j.row.trim_end().rsplit('\t').next().ok_or("order")?;
+                let shown = log
+                    .lines()
+                    .filter(|l| l.starts_with("preview\t"))
+                    .map(|l| l.split('\t').nth(2).unwrap_or("?"))
+                    .collect::<String>();
+                if shown != order || !fs::read(d.join("committed.keys"))?.is_empty() {
+                    return Err(format!("game {n}: starter preview mismatch").into());
+                }
+                decision::Review::default()
+            } else {
+                decision::review(&public).map_err(|e| format!("game {n}: {e}"))?
+            };
+            let choices = reflect::validate(&public, &review.rows)?;
+            if choices != review.choices {
+                return Err("review count".into());
+            }
+            if d.join("wave-review.tsv").exists()
+                && fs::read_to_string(d.join("wave-review.tsv"))? != review.rows
+            {
+                return Err(format!("game {n}: prior review differs").into());
+            }
+            let state = if no_starter {
+                "no-starter"
+            } else if classify(&end).is_ok() {
+                "faint"
+            } else {
+                held.push(n);
+                "hold"
+            };
+            let phase = if streamed {
+                if receipt != "BANKED" {
+                    return Err("non-banked game in recovery".into());
+                }
+                if d.join("wave-sign.txt").is_file() {
+                    if state!="faint" || !d.join("wave-review.tsv").is_file() || !fs::read_to_string(d.join("wave-sign.txt"))?.contains(&format!("All {choices} decisions reviewed. Independent native and stock replays matched through {frames} frames.")) {return Err(format!("game {n}: torn sign-off").into());}
+                    "banked"
+                } else {
+                    manual += 1;
+                    if n == interruption::FRAGMENT {
+                        "banked-rechecked"
+                    } else {
+                        "banked-flagged"
+                    }
+                }
+            } else if matches!(receipt.as_str(), "REVIEW" | "ERROR") {
+                manual += 1;
+                "flagged"
+            } else {
+                if !receipt.starts_with(&format!("{wins}\t{frames}\t{choices}\t"))
+                    || state != "faint"
+                    || !d.join("wave-review.tsv").is_file()
+                    || !d.join("wave-sign.txt").is_file()
+                {
+                    return Err(format!("game {n}: incomplete automatic review").into());
+                }
+                "auto"
+            };
+            if fs::read_to_string(d.join("000001.log"))?
+                .lines()
+                .any(|l| l.starts_with("badge\tBrock\t"))
+            {
+                badges.push((n, wins));
+            }
+            let identity = row.strip_prefix("1\t").ok_or("bad identity")?;
+            writeln!(
+                index,
+                "{n}\t{identity}\t{frames}\t{wins}\t{choices}\t{state}\t{phase}\t{last}"
+            )?;
+            write_new(&bucket.join(format!("{n}.tsv")), &review.rows)?;
+            write_new(
+                &bucket.join(format!("{n}.route")),
+                &fs::read_to_string(d.join("000001.route"))?,
+            )?;
+            decisions += choices;
         }
-        let identity = row.strip_prefix("1\t").ok_or("bad identity")?;
-        writeln!(
+        Ok(Batch {
             index,
-            "{n}\t{identity}\t{frames}\t{wins}\t{choices}\t{state}\t{phase}\t{last}"
-        )?;
-        write_new(&bucket.join(format!("{n}.tsv")), &review.rows)?;
-        write_new(
-            &bucket.join(format!("{n}.route")),
-            &fs::read_to_string(d.join("000001.route"))?,
-        )?;
-        decisions += choices;
+            held,
+            decisions,
+            badges,
+            manual,
+        })
+    })?;
+    let mut held = Vec::new();
+    let mut badges = Vec::new();
+    let mut decisions = 0;
+    let mut manual = 0;
+    for b in batches {
+        index.push_str(&b.index);
+        held.extend(b.held);
+        badges.extend(b.badges);
+        decisions += b.decisions;
+        manual += b.manual;
+    }
+    if index.lines().count() != jobs.len() + 1 {
+        return Err("incomplete ordered export".into());
     }
     write_new(&stage.join("index.tsv"), &index)?;
     let gap = if bank {
