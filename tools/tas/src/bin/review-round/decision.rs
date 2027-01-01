@@ -1,6 +1,8 @@
 //! Machine review of a single public commitment at a time. The reviewer gets
 //! only the prompt through commit, never subsequent events or any cartridge.
 //! Scores are logged model rollouts, not probabilities or alternate histories.
+#[path = "calibrate.rs"]
+pub mod calibrate;
 use std::fmt::Write;
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 #[derive(Debug, Default)]

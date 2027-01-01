@@ -274,6 +274,7 @@ fn main() -> Result<()> {
         let mut f=fs::File::create_new(Path::new(repo).join(format!("routes/blind/what-if-{n:02}.tsv")))?;
         f.write_all(r.rows.as_bytes())?;f.sync_all()?;println!("{count} actions covered. Not signed. No game drawn.");Ok(())
     },
+    [mode,repo,lo,hi] if mode=="calibrate"=>decision::calibrate::run(repo,lo.parse()?,hi.parse()?),
     [mode,repo,lo,hi] if mode=="dry"=>dry(repo,lo.parse()?,hi.parse()?),
     [mode,path] if mode=="listen"=>{let l=UnixListener::bind(path)?;let mut msg=String::new();l.accept()?.0.take(1024).read_to_string(&mut msg)?;fs::remove_file(path)?;println!("{msg}");Ok(())},
     [mode,repo,zx,fast,start,count,socket] if mode=="play"=>{
@@ -282,7 +283,7 @@ fn main() -> Result<()> {
         if !p.metadata()?.file_type().is_socket(){return Err("start the exception listener first".into());}
         let result=play(repo,zx,fast,start.parse()?,count.parse()?,&p);
         if let Ok(mut s)=UnixStream::connect(&p){let _=writeln!(s,"round ended; use the round result");}result
-    },_=>Err("review-round dry REPO FIRST LAST | listen SOCKET | play REPO ZX CORE START COUNT SOCKET".into())}
+    },_=>Err("review-round dry REPO FIRST LAST | calibrate REPO FIRST LAST | listen SOCKET | play REPO ZX CORE START COUNT SOCKET | worksheet REPO N".into())}
 }
 #[test]
 fn no_automatic_redraw_after_a_stop() {
