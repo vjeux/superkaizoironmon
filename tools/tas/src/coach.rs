@@ -693,6 +693,72 @@ fn magic_coat_cannot_finish_a_faster_opponent() {
     m.power = 40;
     assert!(priority_hit(&m));
 }
+/// Do not save a Potion on the assumption that Memento buys another turn.
+/// In game 199374, staying alive let Tauros use Spore, enabling Snore.
+/// Only count slots actually on offer (e.g. Snore is absent while awake).
+fn can_save_potion(actions: &[String], moves: &[Move; 4]) -> bool {
+    actions
+        .iter()
+        .filter_map(|a| a.strip_prefix("move"))
+        .filter_map(|i| i.parse::<usize>().ok()?.checked_sub(1))
+        .any(|i| {
+            moves
+                .get(i)
+                .is_some_and(|m| !matches!(m.id, 0 | 120 | 153 | 262))
+        })
+}
+#[test]
+fn memento_is_not_a_reason_to_save_the_last_potion() {
+    let moves = [177, 173, 23, 262].map(|id| Move {
+        id,
+        ..Default::default()
+    });
+    assert!(!can_save_potion(&options(&["move4", "item1"]), &moves));
+    assert!(!can_save_potion(&options(&["item1"]), &moves));
+    assert!(can_save_potion(
+        &options(&["move2", "move4", "item1"]),
+        &moves
+    ));
+    assert!(can_save_potion(&options(&["move3", "item1"]), &moves));
+    // Synthetic menu matching the public Steelix decision. Potion is the
+    // sole modeled action. No future Spore or random outcome is supplied.
+    let v = player::View {
+        mine: crate::scout::Actor {
+            stats: [50, 20, 37, 26, 23, 36],
+            types: [8, 4],
+            ability: 58,
+            level: 13,
+        },
+        hp: 32,
+        moves,
+        pp: [0, 15, 0, 10],
+        foe: crate::rom::Species {
+            id: 128,
+            base: [75, 100, 95, 110, 40, 70],
+            types: [0, 0],
+            ..Default::default()
+        },
+        level: 11,
+        pixels: 6,
+        lab: false,
+        disabled: 0,
+        last_forbidden: 0,
+        long_window: false,
+    };
+    let menu = options(&["move4", "item1"]);
+    let plan = |meds: &[(usize, u32, u32)]| {
+        engine::Intel::default().plan(
+            &v,
+            &mut player::Notes::default(),
+            &[[10; 18]; 18],
+            &menu,
+            meds,
+            0,
+        )
+    };
+    assert!(plan(&[]).is_none());
+    assert_eq!(plan(&[(1, 13, 20)]).unwrap().action, "item1");
+}
 fn describe(m: &Move) -> String {
     format!(
         "{} power={} acc={} type={} prio={}{}",
@@ -1084,7 +1150,7 @@ impl Play {
                 }
                 if s.intel.post_ko_residual && status&0x98!=0 {info.push_str("Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.\n");}
                 if s.intel.setup_allowed{info.push_str(&format!("Exposure: own stages {:?} accuracy {aim}, estimated remaining after this foe {}.\n",stages.0,s.intel.reserves));}
-                if reserve && actions.iter().any(|action|action.starts_with("move")) && notes.incoming*6<v.hp*5 && meds.len()==1 && meds[0].1==13{
+                if reserve && can_save_potion(&actions,&v.moves) && notes.incoming*6<v.hp*5 && meds.len()==1 && meds[0].1==13{
                     meds.clear();info.push_str("Exposure: conserve the only Potion above quarter HP without observed lethal pressure.\n");
                 }
                 s.planned = s.intel.plan(&v, notes, &chart, &actions, &meds, status);
