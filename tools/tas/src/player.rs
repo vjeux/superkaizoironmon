@@ -41,6 +41,10 @@ pub struct Notes {
     pub previous: Option<(u16, u8, u8, u8, u16)>,
     ineffective: u8,
     damage: [u8; 4],
+    // Only a clean hit committed while already poisoned or paralyzed may
+    // serve as a boosted Facade anchor. A later ailment isn't evidence.
+    pending_facade: bool,
+    boosted_facade: Option<u8>,
     pub incoming: u32,
     pub immunity: u8,
     pub reported_miss: bool,
@@ -667,6 +671,8 @@ impl Notes {
         self.destiny = false;
     }
     pub(crate) fn enemy_changed(&mut self) {
+        self.boosted_facade = None;
+        self.pending_facade = false;
         self.damage = [0; 4];
         self.previous = None;
     }
@@ -683,6 +689,10 @@ impl Notes {
                     && !self.bar_changed_elsewhere
                 {
                     if loss > 0 {
+                        if v.moves[slot].id == 263 {
+                            self.boosted_facade =
+                                (self.pending_facade && !self.critical).then_some(slot as u8);
+                        }
                         self.damage[slot] = if self.critical {
                             loss.div_ceil(2)
                         } else {
@@ -923,6 +933,10 @@ impl Notes {
         Some(pick)
     }
     pub(crate) fn remember(&mut self, v: &View, pick: usize) {
+        self.remember_status(v, pick, false);
+    }
+    pub(crate) fn remember_status(&mut self, v: &View, pick: usize, ailment: bool) {
+        self.pending_facade = ailment && v.moves[pick].id == 263;
         self.used_pp = v.pp[pick];
         self.previous = Some((
             v.foe.id as u16,

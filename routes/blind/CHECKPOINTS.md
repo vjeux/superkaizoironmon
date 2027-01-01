@@ -1,5 +1,13 @@
 # Measure the stretch, not just the duel
 
+## What does a boosted Facade tell us about Double-Edge?
+
+In [game 180,176](waves/176131/180100/180176.txt), Porygon2 was already badly poisoned. Facade took 22 columns from Kangaskhan. The planner knew to double Facade's power under poison, but excluded variable-power hits from the evidence it shared with other attacks. It then projected that Double-Edge would usually finish the remaining **26** columns. Both attacks are Normal, hit the same defense, and get the same type bonus. Double-Edge has 120 power, **less** than boosted Facade's effective 140, plus recoil. This forecast needed a check against the hit we just saw.
+
+Starting with 249,859, a clean, noncritical Facade can also constrain hypothetical physical defenses if poison or paralysis was present **before** the move was selected and is still present at the evaluation. A new condition acquired during the exchange is insufficient. Burn, healing on the opponent's bar, Reflect, changed defenses and a new opponent still block or invalidate the inference. The damage model approximates the game's [damage multiplier](https://github.com/pret/pokefirered/blob/master/data/battle_scripts_1.s#L2247-L2253) by doubling power. The result is an estimate, not a determination of the actual opponent's HP or defense.
+
+`cargo test --bin skim prior_boost_is_required -- --nocapture` compares the same synthetic decision with and without evidence of the pre-existing boost. Double-Edge goes from 4,215/4,608 projected clears to 442/1,536. The policy changes from Double-Edge to Rolling Kick (2,344/4,608). Sequential halving reallocates samples; compare fractions, not raw counts. Rolling Kick can miss. The test is a regression of the planner on public observations, **not** a second play of game 180,176, and does not establish that the other move would have saved it.
+
 ## What can a transformed opponent still use?
 
 [Game 174,443](waves/163843/174400/174443.txt) lost to a Tauros that copied Feraligatr's empty Slam. [Game 180,112](waves/176131/180100/180112.txt) lost after a Regice copied another Feraligatr's empty Giga Drain. Neither opponent was limited to our remaining PP. In [FireRed's Transform routine](https://github.com/pret/pokefirered/blob/master/src/battle_script_commands.c#L7398-L7439) copied moves start with the smaller of five PP and their base PP. The user's HP and level do not change.

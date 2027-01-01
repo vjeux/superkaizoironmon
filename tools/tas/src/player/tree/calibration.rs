@@ -70,7 +70,12 @@ pub(super) fn evidence(v: &View, notes: &Notes, ctx: Context) -> [Option<usize>;
         }
         let same = |i: usize| usize::from(v.moves[i].kind > 8) == side;
         let pick = (0..4)
-            .filter(|&i| same(i) && stable(&v.moves[i]) && notes.damage[i] >= 6)
+            .filter(|&i| {
+                let boosted = notes.boosted_facade == Some(i as u8)
+                    && v.moves[i].id == 263
+                    && (ctx.poisoned || ctx.paralyzed);
+                same(i) && (stable(&v.moves[i]) || boosted) && notes.damage[i] >= 6
+            })
             .max_by_key(|&i| notes.damage[i])?;
         (0..4)
             .any(|j| {
@@ -108,8 +113,15 @@ pub(super) fn adjust(
         let roll = 85 + r.at(0, 76 + side as u64) % 16;
         let stat = [2, 5][side];
         let m = &v.moves[i];
+        // Facade is excluded by stable(). Its sole allowed observation
+        // here is an already boosted one, with the ailment still present.
+        let power = if m.id == 263 {
+            m.power.saturating_mul(2)
+        } else {
+            m.power
+        };
         let hit =
-            |other: Actor| (field_damage(m, m.power, v.mine, other, chart, None) * roll + 42) / 85;
+            |other: Actor| (field_damage(m, power, v.mine, other, chart, None) * roll + 42) / 85;
         if hit(*foe) == 0 {
             continue;
         }
@@ -133,6 +145,127 @@ pub(super) fn adjust(
     }
 }
 
+#[test]
+fn prior_boost_is_required_to_price_recoil_from_facade() {
+    let mut v = View {
+        mine: Actor {
+            stats: [153, 117, 99, 118, 28, 82],
+            level: 44,
+            types: [0; 2],
+            ability: 3,
+        },
+        hp: 70,
+        moves: [
+            (38, 0, 120, 100),
+            (27, 1, 60, 85),
+            (263, 0, 70, 100),
+            (65, 2, 80, 100),
+        ]
+        .map(|(id, kind, power, accuracy)| Move {
+            id,
+            kind,
+            power,
+            accuracy,
+            pp: 15,
+            ..Default::default()
+        }),
+        pp: [15, 13, 16, 17],
+        foe: crate::rom::Species {
+            id: 115,
+            base: [105, 95, 80, 90, 40, 80],
+            types: [0; 2],
+            ..Default::default()
+        },
+        level: 38,
+        pixels: 48,
+        lab: false,
+        disabled: 0,
+        last_forbidden: 0,
+        long_window: true,
+    };
+    let ctx = Context {
+        mask: 15,
+        share_hits: true,
+        poisoned: true,
+        repeat_id: Some(26),
+        last_physical: Some(true),
+        seen_faster: Some(true),
+        ..Default::default()
+    };
+    let observe = |boost: bool, extra: &str| {
+        let mut n = Notes::default();
+        let mut start = v.clone();
+        start.hp = 70;
+        start.pixels = 48;
+        start.pp[2] = 16;
+        n.remember_status(&start, 2, boost);
+        n.record("PORYGON2 USED FACADE!");
+        n.record(extra);
+        n.record("FOE KANGASKHAN USED JUMP KICK!");
+        n.record("PORYGON2 IS HURT BY POISON!");
+        let mut next = start;
+        next.hp = 32;
+        next.pixels = 26;
+        next.pp[2] = 15;
+        n.observe(&next);
+        n.incoming = 29;
+        n
+    };
+    let clean = observe(true, "");
+    let late = observe(false, "");
+    let berry = observe(true, "FOE KANGASKHAN'S ORAN BERRY RESTORED HEALTH!");
+    let crit = observe(true, "A CRITICAL HIT!");
+    v.hp = 32;
+    v.mine.stats[3] = 178;
+    v.pixels = 26;
+    v.pp[2] = 15;
+    assert_eq!(evidence(&v, &clean, ctx), [Some(2), None]);
+    for n in [late, berry, crit] {
+        assert_eq!(evidence(&v, &n, ctx), [None; 2]);
+    }
+    assert_eq!(
+        evidence(
+            &v,
+            &clean,
+            Context {
+                poisoned: false,
+                ..ctx
+            }
+        ),
+        [None; 2]
+    );
+    let mut chart = [[10; 18]; 18];
+    chart[1][0] = 20; // Rolling Kick into Normal
+    let run = |n: &Notes| super::search(&v, n, &chart, ctx, 12288).unwrap();
+    let old = run(&late);
+    let new = run(&clean);
+    println!("unconditioned: {}\nconditioned: {}", old.report, new.report);
+    let rate = |s: &str| {
+        let first = s.split_whitespace().next().unwrap();
+        let count = first
+            .split_once("n=")
+            .unwrap()
+            .1
+            .split(',')
+            .next()
+            .unwrap()
+            .parse::<f64>()
+            .unwrap();
+        let clears = first
+            .split_once("clear=")
+            .unwrap()
+            .1
+            .split(',')
+            .next()
+            .unwrap()
+            .parse::<f64>()
+            .unwrap();
+        clears / count
+    };
+    assert_eq!(old.first, 0); // Double-Edge
+    assert_eq!(new.first, 1); // Rolling Kick
+    assert!(rate(&new.report) < rate(&old.report));
+}
 #[test]
 fn physical_hit_never_modifies_special_defense_or_hp() {
     let mv = |id, kind, power| Move {

@@ -800,7 +800,7 @@ impl Intel {
         };
         self.turns += 1;
         if result.first < 4 {
-            notes.remember(v, result.first)
+            notes.remember_status(v, result.first, ctx.poisoned || ctx.paralyzed)
         } else {
             notes.previous = None
         }
