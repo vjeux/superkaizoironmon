@@ -459,6 +459,60 @@ At decision 16 in game 5, using a Potion at 25/31 could recover only six HP. Onl
 
 230. **Pewter loss — Rust review.** [Tape](coach-230.route) · [choices](coach-230.txt) · [review](what-if-230.tsv). 8 trainer wins, 47 decisions, 28 own and 40 opposing move announcements. Last opposing move: CRUNCH. Escape failures: 12. Rejected: 0. Assess escape and travel cost. Close: 4; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 16. Policy held fixed.
 
+231. **Forest loss — Rust review.** [Tape](coach-231.route) · [choices](coach-231.txt) · [review](what-if-231.tsv). 7 trainer wins, 88 decisions, 69 own and 81 opposing move announcements. Last opposing move: EGG BOMB. Escape failures: 1. Rejected: 0. Assess escape and travel cost. Close: 33; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 8. Policy held fixed.
+
+232. **lab loss — Rust review.** [Tape](coach-232.route) · [choices](coach-232.txt) · [review](what-if-232.tsv). 0 trainer wins, 2 decisions, 1 own and 2 opposing move announcements. Last opposing move: TACKLE. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 1; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 2. Policy held fixed.
+
+233. **lab loss — Rust review.** [Tape](coach-233.route) · [choices](coach-233.txt) · [review](what-if-233.tsv). 0 trainer wins, 1 decisions, 1 own and 1 opposing move announcements. Last opposing move: EARTHQUAKE. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+234. **travel loss — Rust review.** [Tape](coach-234.route) · [choices](coach-234.txt) · [review](what-if-234.tsv). 1 trainer wins, 12 decisions, 1 own and 15 opposing move announcements. Last opposing move: STRING SHOT. Escape failures: 13. Rejected: 0. Assess escape and travel cost. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+235. **lab loss — Rust review.** [Tape](coach-235.route) · [choices](coach-235.txt) · [review](what-if-235.tsv). 0 trainer wins, 3 decisions, 2 own and 3 opposing move announcements. Last opposing move: FIRE SPIN. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 2; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
+
+236. **lab loss — Rust review.** [Tape](coach-236.route) · [choices](coach-236.txt) · [review](what-if-236.tsv). 0 trainer wins, 3 decisions, 2 own and 4 opposing move announcements. Last opposing move: FACADE. Escape failures: 0. Rejected: 0. Revisit weak lines and missing mechanics, not the cartridge. Close: 0; zero sampled clears: 2; alternatives without scores: 3; first flagged choice: 1. Policy held fixed.
+
+237. **travel loss — Rust review.** [Tape](coach-237.route) · [choices](coach-237.txt) · [review](what-if-237.tsv). 1 trainer wins, 27 decisions, 3 own and 16 opposing move announcements. Last opposing move: MUD-SLAP. Escape failures: 11. Rejected: 0. Assess escape and travel cost. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+238. **lab loss — Rust review.** [Tape](coach-238.route) · [choices](coach-238.txt) · [review](what-if-238.tsv). 0 trainer wins, 2 decisions, 1 own and 2 opposing move announcements. Last opposing move: OUTRAGE. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 1; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 2. Policy held fixed.
+
+239. **lab loss — Rust review.** [Tape](coach-239.route) · [choices](coach-239.txt) · [review](what-if-239.tsv). 0 trainer wins, 4 decisions, 4 own and 4 opposing move announcements. Last opposing move: CROSS CHOP. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+240. **Forest loss — Rust review.** [Tape](coach-240.route) · [choices](coach-240.txt) · [review](what-if-240.tsv). 1 trainer wins, 7 decisions, 2 own and 4 opposing move announcements. Last opposing move: ICE BEAM. Escape failures: 2. Rejected: 0. Assess escape and travel cost. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+241. **lab loss — Rust review.** [Tape](coach-241.route) · [choices](coach-241.txt) · [review](what-if-241.tsv). 0 trainer wins, 2 decisions, 1 own and 2 opposing move announcements. Last opposing move: FIRE BLAST. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+242. **lab loss — Rust review.** [Tape](coach-242.route) · [choices](coach-242.txt) · [review](what-if-242.tsv). 0 trainer wins, 5 decisions, 4 own and 2 opposing move announcements. Last opposing move: QUICK ATTACK. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 0; zero sampled clears: 0; alternatives without scores: 4; first flagged choice: 2. Policy held fixed.
+
+243. **lab loss — Rust review.** [Tape](coach-243.route) · [choices](coach-243.txt) · [review](what-if-243.tsv). 0 trainer wins, 1 decisions, 1 own and 2 opposing move announcements. Last opposing move: HYPER BEAM. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 1; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
+
+244. **lab loss — Rust review.** [Tape](coach-244.route) · [choices](coach-244.txt) · [review](what-if-244.tsv). 0 trainer wins, 4 decisions, 4 own and 4 opposing move announcements. Last opposing move: AERIAL ACE. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+245. **lab loss — Rust review.** [Tape](coach-245.route) · [choices](coach-245.txt) · [review](what-if-245.tsv). 0 trainer wins, 1 decisions, 0 own and 1 opposing move announcements. Last opposing move: THUNDERBOLT. Escape failures: 0. Rejected: 0. Check priority and action denial; do not infer attack damage. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+246. **lab loss — Rust review.** [Tape](coach-246.route) · [choices](coach-246.txt) · [review](what-if-246.tsv). 0 trainer wins, 1 decisions, 0 own and 2 opposing move announcements. Last opposing move: SACRED FIRE. Escape failures: 0. Rejected: 0. Check priority and action denial; do not infer attack damage. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+247. **lab loss — Rust review.** [Tape](coach-247.route) · [choices](coach-247.txt) · [review](what-if-247.tsv). 0 trainer wins, 7 decisions, 2 own and 7 opposing move announcements. Last opposing move: METEOR MASH. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 7; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
+
+248. **lab loss — Rust review.** [Tape](coach-248.route) · [choices](coach-248.txt) · [review](what-if-248.tsv). 0 trainer wins, 1 decisions, 1 own and 1 opposing move announcements. Last opposing move: MIRROR COAT. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+249. **lab loss — Rust review.** [Tape](coach-249.route) · [choices](coach-249.txt) · [review](what-if-249.tsv). 0 trainer wins, 2 decisions, 2 own and 3 opposing move announcements. Last opposing move: FAINT ATTACK. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+250. **lab loss — Rust review.** [Tape](coach-250.route) · [choices](coach-250.txt) · [review](what-if-250.tsv). 0 trainer wins, 7 decisions, 6 own and 10 opposing move announcements. Last opposing move: PAY DAY. Escape failures: 0. Rejected: 0. Revisit weak lines and missing mechanics, not the cartridge. Close: 7; zero sampled clears: 7; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
+
+251. **lab loss — Rust review.** [Tape](coach-251.route) · [choices](coach-251.txt) · [review](what-if-251.tsv). 0 trainer wins, 4 decisions, 4 own and 4 opposing move announcements. Last opposing move: GUILLOTINE. Escape failures: 0. Rejected: 0. Revisit weak lines and missing mechanics, not the cartridge. Close: 4; zero sampled clears: 4; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
+
+252. **lab loss — Rust review.** [Tape](coach-252.route) · [choices](coach-252.txt) · [review](what-if-252.tsv). 0 trainer wins, 5 decisions, 4 own and 5 opposing move announcements. Last opposing move: MAGNITUDE. Escape failures: 0. Rejected: 0. Revisit weak lines and missing mechanics, not the cartridge. Close: 3; zero sampled clears: 5; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
+
+253. **lab loss — Rust review.** [Tape](coach-253.route) · [choices](coach-253.txt) · [review](what-if-253.tsv). 0 trainer wins, 3 decisions, 2 own and 3 opposing move announcements. Last opposing move: SLUDGE. Escape failures: 0. Rejected: 0. Compare alternate actions across the round. Close: 1; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
+
+254. **Forest loss — Rust review.** [Tape](coach-254.route) · [choices](coach-254.txt) · [review](what-if-254.tsv). 2 trainer wins, 51 decisions, 10 own and 21 opposing move announcements. Last opposing move: PSYCHIC. Escape failures: 8. Rejected: 0. Assess escape and travel cost. Close: 2; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 2. Policy held fixed.
+
+255. **lab loss — Rust review.** [Tape](coach-255.route) · [choices](coach-255.txt) · [review](what-if-255.tsv). 0 trainer wins, 1 decisions, 0 own and 1 opposing move announcements. Last opposing move: ROCK SLIDE. Escape failures: 0. Rejected: 0. Check priority and action denial; do not infer attack damage. Close: 0; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: -. Policy held fixed.
+
+256. **lab loss — Rust review.** [Tape](coach-256.route) · [choices](coach-256.txt) · [review](what-if-256.tsv). 0 trainer wins, 3 decisions, 2 own and 3 opposing move announcements. Last opposing move: FIRE SPIN. Escape failures: 0. Rejected: 0. Revisit weak lines and missing mechanics, not the cartridge. Close: 3; zero sampled clears: 3; alternatives without scores: 0; first flagged choice: 1. Policy held fixed.
+
+257. **Forest loss — Rust review.** [Tape](coach-257.route) · [choices](coach-257.txt) · [review](what-if-257.tsv). 1 trainer wins, 15 decisions, 5 own and 14 opposing move announcements. Last opposing move: LEAF BLADE. Escape failures: 5. Rejected: 0. Assess escape and travel cost. Close: 1; zero sampled clears: 0; alternatives without scores: 0; first flagged choice: 15. Policy held fixed.
+
 ## How to interpret these records
 
 These are single, unscreened games. [Original records](coached.tsv) preserve the controller's status even where subsequent passive verification corrected the classification. A change can fix a mistake without implying the game would have been won.
