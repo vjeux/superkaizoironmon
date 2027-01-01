@@ -220,7 +220,7 @@ pub fn client(dir: &str, fields: &[&str]) -> Result<()> {
 pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
     let extending = matches!(
         order,
-        "trap45" | "block120" | "pickup151" | "thief192" | "vortex258"
+        "trap45" | "block120" | "pickup151" | "thief192" | "vortex258" | "helper34786"
     );
     let mut seat = Seat {
         engine: extending || std::env::var_os("SKIM_REVIEW_ENGINE").is_some_and(|s| s == "1"),
@@ -241,7 +241,15 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         if game != "adapter/game.gba" || out != "000001" {
             return Err("only the pinned field interruption can be extended".into());
         }
-        let (prior, log_sha, keys_sha, count, explanation) = if order == "vortex258" {
+        let (prior, log_sha, keys_sha, count, explanation) = if order == "helper34786" {
+            (
+                "../coached34786",
+                "3c28aa595a8fc72d418a248b305d93bb9ce23c17224c9a48fd301336f8297ba2",
+                "01e26924b522513cfb9596fcdf2f3ec36fd580813bb0c8706736740d797787df",
+                169,
+                "Checkpoint: original 299082 frames and five unsuccessful throws kept. Six more balls purchased in Viridian; only an uninspected field partner may be caught here.\n",
+            )
+        } else if order == "vortex258" {
             (
                 "../coached258-stop",
                 "e8d46845777200ed7604eaabb18fd1dcdb70c3428fdc45fcf46dddf5d77a7839",
@@ -296,7 +304,15 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         seat.masks.sync_all()?;
         seat.events = explanation.into();
     }
-    let mirror = if !extending && seat.engine {
+    let mirror = if order == "helper34786" {
+        let stock = "../core.so";
+        if crate::digest(&fs::read(stock)?)
+            != "8603e0c957d126e710aa43618e8f79dc678b1e4145a2c20efdf36ec63918dc95"
+        {
+            return Err("wrong stock replay core".into());
+        }
+        Some(stock.to_string())
+    } else if !extending && seat.engine {
         std::env::var("SKIM_MIRROR_STOCK").ok()
     } else {
         None
@@ -305,7 +321,9 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
     }
     SEAT.set(Some(seat));
-    let result = if order == "vortex258" {
+    let result = if order == "helper34786" {
+        blind::resume_34786(clean)
+    } else if order == "vortex258" {
         blind::resume_258(clean)
     } else if order == "thief192" {
         blind::resume_192(clean)

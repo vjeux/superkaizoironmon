@@ -1137,6 +1137,9 @@ fn finish_first_trainer(mut p: Play, source: &str, prior: &str) -> Result<()> {
         p.fixed(include_str!("../../../routes/blind/erika.inputs"))?;
         p.late_game()
     })();
+    write_extension(p, source, prior, res)
+}
+fn write_extension(mut p: Play, source: &str, prior: &str, res: Result<()>) -> Result<()> {
     let status = match res {
         Ok(()) => "Hall of Fame candidate, pending independent verification".to_owned(),
         Err(e) => e.to_string(),
@@ -1153,8 +1156,111 @@ fn finish_first_trainer(mut p: Play, source: &str, prior: &str) -> Result<()> {
         .split_once("frames=")
         .ok_or("interrupted draw identity")?;
     new_file("results.tsv", format!("{identity}{line}\n").as_bytes())?;
+    crate::speed::mirror::send(&p.inputs);
     println!("{line}");
     Ok(())
+}
+
+/// The original fixed five-throw loop stopped after the ship. No reroll:
+/// all five attempts and every mask before them must be reproduced first.
+pub(crate) fn resume_34786(clean: &str) -> Result<()> {
+    let old = "../coached34786";
+    let cart = fs::read(clean)?;
+    let source = fs::read_to_string(format!("{old}/000001.route"))?;
+    let prior = fs::read_to_string(format!("{old}/results.tsv"))?;
+    let checks = fs::read(format!("{old}/reference.check"))?;
+    if !crate::coach::active()
+        || digest(&cart) != STOCK
+        || std::env::var_os("SKIM_RUN").is_some()
+        || digest(source.as_bytes())
+            != "0c5a5f355e3cc76f6d8515b7d4bf3f9a5cd984606b3a95419800dba44060d566"
+        || digest(prior.as_bytes())
+            != "7a8c17b4fa8a5988419e49201deaabec86bbfb8235cd02a9b9c72418bb4fc1ae"
+        || digest(&checks) != "24c0feae521ec2ff37a574d7ca22e50b28cc818c3678d57841d7dde8d93742c3"
+        || fs::read(format!("{old}/native.check"))? != checks
+        || digest(&fs::read(format!("{old}/000001.log"))?)
+            != "047136153b587c4d3f9087ad37e8c8bb823781b25033e12a3bb3ca5dacf25e80"
+        || digest(&fs::read("draws.tsv")?)
+            != "b97d204bb1bff26a4a47f6bdc6539b9335b22d3d179040dce7d86df96ac35d77"
+        || fs::read(format!("{old}/000001.start"))? != b"312"
+        || fs::read_to_string(format!("{old}/000001.result"))?
+            != "frames=299082 wins=42 status=helper: five starter balls spent"
+    {
+        return Err("not the verified Route 6 interruption".into());
+    }
+    let (mut c, h) = start("./core.so", "adapter/game.gba")?;
+    if h != "SKIM1 ae3da24cf29f43e9b7bfa06f9d3e420b99078d754ac9aba0de1285a62d04a64d a6166491282a490e4a1544544616675208d493ceace4d7cc5fb987203d2280b4"
+    {
+        return Err("wrong Route 6 replay core or game".into());
+    }
+    c.forward_only();
+    let inputs = crate::tape::expand(&source)?;
+    let committed = fs::read(format!("{old}/committed.keys"))?;
+    if inputs.len() != 299082
+        || committed.len() != 286627 * 2
+        || !inputs
+            .iter()
+            .flat_map(|k| k.to_le_bytes())
+            .take(committed.len())
+            .eq(committed)
+    {
+        return Err("changed Route 6 commitments".into());
+    }
+    for (i, &key) in inputs.iter().enumerate() {
+        c.frame(key);
+        if (i + 1) % 128 == 0 {
+            crate::speed::mirror::send(&inputs[..=i]);
+        }
+        if i >= 295105 && c.read(0x20242da, 2)? == 0 {
+            return Err("already fainted during capture".into());
+        }
+    }
+    if c.fingerprint() != "833fe61591fe6d5d685b8e2ad6c20a4e4d1d0cd9bc0fa875411d6ad28ae305c4" {
+        return Err("wrong interruption fingerprint".into());
+    }
+    let mut p = Play {
+        c,
+        inputs,
+        cart,
+        straight: Some(Policy {
+            blind: Some(Blind {
+                wins: 42,
+                pewter_wins: 2,
+                cerulean_wins: 3,
+                runners: vec![160],
+                route_balls: true,
+                bought_balls: 6,
+                ..Default::default()
+            }),
+            ..Default::default()
+        }),
+    };
+    if p.map() != 3024
+        || p.cb() != 0x8011115
+        || p.control() != 0x802e44d
+        || p.r(0x2022b4c, 4) & 8 != 0
+        || p.r(0x2024029, 1) != 1
+        || p.r(p.sb() + 0xfe4, 1) != 3
+        || p.r(MY, 2) != 160
+        || p.r(MY + 42, 1) != 38
+        || p.r(MY + 40, 2) != 70
+        || p.r(MY + 44, 2) != 151
+        || p.r(MY + 76, 4) & 255 != 0x10
+        || p.ball_types() != [4, 9]
+        || Rom::open(&p.cart)?.species(p.r(MY + 88, 2) as usize)?.name != "AZUMARILL"
+    {
+        return Err("not at the live solo Route 6 prompt with balls".into());
+    }
+    new_file("000001.start", b"312")?;
+    let res = (|| -> Result<()> {
+        p.helper_remaining(5)?;
+        let (_, path) = include_str!("../../../routes/blind/erika.inputs")
+            .split_once("g14,29 helper ")
+            .ok_or("missing helper checkpoint")?;
+        p.fixed(path)?;
+        p.late_game()
+    })();
+    write_extension(p, &source, &prior, res)
 }
 pub fn run(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
     if !matches!(order, "123" | "132" | "213" | "231" | "312" | "321") {
