@@ -221,6 +221,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
     let extending = matches!(
         order,
         "trap45"
+            | "torment84548"
             | "block120"
             | "pickup151"
             | "thief192"
@@ -247,7 +248,15 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         if game != "adapter/game.gba" || out != "000001" {
             return Err("only the pinned field interruption can be extended".into());
         }
-        let (prior, log_sha, keys_sha, count, explanation) = if order == "road57093" {
+        let (prior, log_sha, keys_sha, count, explanation) = if order == "torment84548" {
+            (
+                "../coached84548",
+                "0739e8ecafe53e4ba010be3dff1e4ef0dc23a07dc8fcb0af7b6647dc2920356d",
+                "f41f46673a7eeadab598daf292dcc981cdb6c843c0ff03a8dcfa4b94b84e5399",
+                184,
+                "Checkpoint: preserved 268775 input masks. Stomp was disabled and Octazooka cannot repeat under Torment. Seadra is the leader's sixth send-out.\n",
+            )
+        } else if order == "road57093" {
             (
                 "../coached57093",
                 "6d6aaab8606a719d9158dab072ea6a1ce2b5e41c352e1d085ce3c226aca3747a",
@@ -318,7 +327,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         seat.masks.sync_all()?;
         seat.events = explanation.into();
     }
-    let mirror = if matches!(order, "helper34786" | "road57093") {
+    let mirror = if matches!(order, "helper34786" | "road57093" | "torment84548") {
         let stock = "../core.so";
         if crate::digest(&fs::read(stock)?)
             != "8603e0c957d126e710aa43618e8f79dc678b1e4145a2c20efdf36ec63918dc95"
@@ -335,7 +344,10 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
     }
     SEAT.set(Some(seat));
-    let result = if order == "road57093" {
+    let result = if order == "torment84548" {
+        SEAT.with_borrow_mut(|s| s.as_mut().unwrap().intel.carry_hypno());
+        blind::hypno::resume(clean)
+    } else if order == "road57093" {
         blind::altaria::resume(clean)
     } else if order == "helper34786" {
         blind::resume_34786(clean)
@@ -474,6 +486,25 @@ fn slowking_menu_has_setup_only_where_permitted() {
 /// medicine, exhausting *all* PP forces the game to supply Struggle.
 /// An otherwise forbidden or disabled move is not zero PP. Don't guess
 /// whether an item lock exists or allow physical attacks under Power.
+fn temporary_lock(pp: [u32; 4], ids: [usize; 4], disabled: usize, torment: usize) -> bool {
+    // Positive PP alone does not imply a move can currently be selected.
+    // Only allow specific restrictions enforced by the game; never treat
+    // a move excluded by challenge rules or strategy as a forced Struggle.
+    pp.iter().any(|&x| x != 0)
+        && pp
+            .iter()
+            .zip(ids)
+            .all(|(&x, id)| x == 0 || (id != 0 && (id == disabled || id == torment)))
+}
+#[test]
+fn disabled_and_tormented_are_not_policy_bans() {
+    let ids = [190, 82, 276, 23];
+    assert!(temporary_lock([6, 0, 0, 14], ids, 23, 190));
+    assert!(!temporary_lock([6, 0, 0, 14], ids, 0, 190));
+    assert!(!temporary_lock([6, 0, 0, 14], ids, 23, 0));
+    assert!(!temporary_lock([6, 1, 0, 14], ids, 23, 190));
+    assert!(!temporary_lock([0; 4], ids, 23, 190));
+}
 fn forced_fight(bag: bool, empty_menu: bool, pp: [u32; 4], ability: u8, lab: bool) -> bool {
     bag && empty_menu && pp == [0; 4] && (lab || !matches!(ability, 37 | 74))
 }
@@ -690,7 +721,15 @@ impl Play {
                     "special"
                 },
                 player::accuracy(m, v.mine.ability),
-                if ok { "" } else { " unavailable" }
+                if ok {
+                    ""
+                } else if v.pp[i] > 0 && m.id == v.disabled {
+                    " Disable unavailable"
+                } else if v.pp[i] > 0 && m.id == v.last_forbidden {
+                    " Torment unavailable"
+                } else {
+                    " unavailable"
+                }
             )?;
             if ok {
                 priority |= priority_hit(m);
@@ -728,18 +767,38 @@ impl Play {
                 actions.push(format!("item{j}"));
             }
         }
-        if forced_fight(bag, actions.is_empty(), v.pp, v.mine.ability, v.lab) {
+        let locked = temporary_lock(
+            v.pp,
+            v.moves.each_ref().map(|m| m.id),
+            v.disabled,
+            v.last_forbidden,
+        );
+        if forced_fight(
+            bag,
+            actions.is_empty(),
+            if locked { [0; 4] } else { v.pp },
+            v.mine.ability,
+            v.lab,
+        ) {
             actions.push("fight".into());
-            writeln!(
-                info,
-                "Exposure: all moves out of PP. Fight forces Struggle, including recoil."
-            )?;
+            let (label, reason) = if locked {
+                (
+                    "temporary-lock",
+                    "All moves with PP are disabled or blocked by Torment. Choose Fight for automatic Struggle without selecting a move slot.",
+                )
+            } else {
+                (
+                    "forced-fight",
+                    "No move PP or medicine left. Choose Fight for automatic Struggle; never select a forbidden slot.",
+                )
+            };
+            writeln!(info, "Exposure: {reason} Struggle can cause recoil.")?;
             if automatic() {
                 SEAT.with_borrow_mut(|s| {
-                    let s=s.as_mut().unwrap();
-                    let mut plan=engine::Plan::simple("fight", "No move PP or medicine left. Choose Fight for automatic Struggle; never select a forbidden slot.");
-                    plan.analysis="Tree: fallback=forced-fight".into();
-                    s.planned=Some(plan);
+                    let s = s.as_mut().unwrap();
+                    let mut plan = engine::Plan::simple("fight", reason);
+                    plan.analysis = format!("Tree: fallback={label}");
+                    s.planned = Some(plan);
                 });
             }
             return ask(self, info.trim_end(), &actions);

@@ -328,6 +328,15 @@ impl Intel {
     pub(super) fn storm_ticks(&self) -> [u8; 2] {
         self.storm.ticks()
     }
+    pub(super) fn carry_hypno(&mut self) {
+        // All six send-outs and both moves were in the fixed journal.
+        self.sent = 6;
+        self.turns = 5;
+        self.last_speed = 23;
+        self.stages = crate::player::setup::Stages([-1, -1, 0, 0, 0]);
+        self.tells.record(192); // Zap Cannon
+        self.tells.record(50); // Disable
+    }
     pub(super) fn carry_thief(&mut self) {
         self.sent = 2;
         self.turns = 1;

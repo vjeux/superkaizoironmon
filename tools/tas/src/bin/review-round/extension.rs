@@ -85,6 +85,13 @@ pub(super) fn export(n: usize, dest: &str) -> Result<()> {
             "c59d7c74aca0ad21585df146f269c1195a3dbceda34ddae9f9cf8a64ccebea04",
             149,
         ),
+        84548 => (
+            Path::new("coached84548"),
+            Path::new("extended84548"),
+            "frames=268775 wins=28 status=done: no permitted actions: battle trainer wins=28 map=7005 | HYPNO L33 HP 35/114 COMPOUNDEYES",
+            "74f38dc2b08dbb2e87491dde293b4201a2d709a2baafc82a95e96a35e9edf048",
+            184,
+        ),
         _ => return Err("unsupported extension".into()),
     };
     let out = Path::new(dest);
@@ -102,7 +109,14 @@ pub(super) fn export(n: usize, dest: &str) -> Result<()> {
     let newtxt = stage.join(format!("{n}.txt"));
     let (initial, wins0, fp0, stop) = checked(old, &oldtxt)?;
     let (frames, wins, fp, end) = checked(new, &newtxt)?;
-    if stop != expected || fp0 != fp_start || frames <= initial || wins < wins0 {
+    let stop_matches = if n == 84548 {
+        stop.starts_with(expected)
+            && stop.contains("\nvs SEADRA L27 bar 10/48 ")
+            && stop.contains("\n4: STOMP power=65 ")
+    } else {
+        stop == expected
+    };
+    if !stop_matches || fp0 != fp_start || frames <= initial || wins < wins0 {
         return Err("not the expected field extension".into());
     }
     let public = fs::read_to_string(&newtxt)?;

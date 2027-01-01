@@ -9,6 +9,7 @@ use crate::{
     straight::Policy,
 };
 pub(crate) mod altaria;
+pub(crate) mod hypno;
 use std::fs;
 /// Deny by default. Map/game UI synchronization is separate from strategy.
 /// The only reads allowed from any opponent battler are species and level.

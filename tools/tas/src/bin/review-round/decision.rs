@@ -86,6 +86,52 @@ fn line_hp(line: &str) -> Option<(u32, u32)> {
         .split_once('/')?;
     Some((x.parse().ok()?, y.parse().ok()?))
 }
+fn locked(prompt: &str) -> bool {
+    let mut found = false;
+    let mut seen = 0u8;
+    for line in prompt.lines() {
+        if line.starts_with("item") {
+            return false;
+        }
+        if let Some((slot, detail)) = line.split_once(": ")
+            && let Ok(n) = slot.parse::<u8>()
+        {
+            if !(1..=4).contains(&n) || seen & (1 << n) != 0 || !detail.ends_with(" unavailable") {
+                return false;
+            }
+            seen |= 1 << n;
+            let Some(pp) = detail
+                .split_once(" PP ")
+                .and_then(|(_, t)| t.split_whitespace().next())
+                .and_then(|x| x.parse::<u32>().ok())
+            else {
+                return false;
+            };
+            if pp > 0 {
+                found = true;
+                if !(detail.ends_with(" Disable unavailable")
+                    || detail.ends_with(" Torment unavailable"))
+                {
+                    return false;
+                }
+            }
+        }
+    }
+    found
+}
+#[test]
+fn controller_exclusions_cannot_trigger_struggle() {
+    let data = "1: OCTAZOOKA PP 6 special Torment unavailable\n2: DRAGON RAGE PP 0 special unavailable\n3: SUPERPOWER PP 0 physical unavailable\n4: STOMP PP 14 physical Disable unavailable";
+    assert!(locked(data));
+    for drift in [
+        data.replace("Disable ", ""),
+        data.replace("Torment ", ""),
+        data.replace("PP 0", "PP 2"),
+        format!("{data}\nitem2: Potion"),
+    ] {
+        assert!(!locked(&drift));
+    }
+}
 fn exhausted(prompt: &str) -> bool {
     let mut seen = 0u8;
     for line in prompt.lines() {
@@ -231,6 +277,16 @@ fn entry(r: &mut Review, prompt: &str, n: usize, a: &str) -> Result<()> {
                 "The menu listed {selected} and {other}, but zero transitions were simulated. Check for item locks or move restrictions; the alternative may be rejected."
             )?;
             check="Do not assign rollout estimates to an unscored choice. Verify what the interface actually allowed.".into();
+        } else if a == "fight"
+            && menu == ["fight"]
+            && tree == "fallback=temporary-lock"
+            && text(prompt, "Alternative: ") == Some("forced")
+            && locked(prompt)
+        {
+            r.unscored += 1;
+            issue(r);
+            effect.push_str("Every move with PP is blocked by Disable or Torment. Fight leaves the game to choose Struggle with recoil; no move slot selected.");
+            check = "Check the public restrictions again when the next turn begins.".into();
         } else if a == "fight"
             && menu == ["fight"]
             && tree == "fallback=forced-fight"
