@@ -263,6 +263,21 @@ fn first_edge_honors_ties_jumps_slides_and_blockers() {
     assert!(g.path((0, 0), (3, 0), 'g', &none).is_err());
     assert!(g.path((-1, 0), (3, 0), 'g', &none).is_err());
 }
+fn west_basement_trios(map: u32, start: Pt, target: &str) -> bool {
+    // Both routes cross the same two level-32 teams before the item or ladder.
+    map == 1082 && start == (27, 12) && matches!(target, "v2,3" | "t9,2")
+}
+#[test]
+fn tunnel_west_follows_the_actual_first_waypoint() {
+    let (_, west) = include_str!("../../../routes/blind/erika.inputs")
+        .split_once("v20,13 map:1.82 ")
+        .unwrap();
+    let target = west.split_whitespace().next().unwrap();
+    assert!(west_basement_trios(1082, (27, 12), target));
+    assert!(west_basement_trios(1082, (27, 12), "v2,3"));
+    assert!(!west_basement_trios(1082, (38, 28), target));
+    assert!(!west_basement_trios(1081, (27, 12), target));
+}
 // Keep a breadcrumb trail only for the outbound leg on Route 25. The
 // geometrically shortest path back can engage a different trainer. Refuse
 // grass, obstacles and jumps rather than inventing a safe shortcut.
@@ -770,7 +785,7 @@ impl Play {
     }
     pub fn walk(&mut self, t: &str) -> Result<()> {
         let interrupt = crate::coach::active() && self.map() == 3044 && t == "v51,4";
-        if crate::coach::active() && self.map() == 1082 && t == "v2,3" && self.pos() == (27, 12) {
+        if crate::coach::active() && west_basement_trios(self.map(), self.pos(), t) {
             self.blind_mut().tunnel_west = true;
             let out = self.walk_segment(t, false);
             self.blind_mut().tunnel_west = false;

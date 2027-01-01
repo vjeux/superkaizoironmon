@@ -214,6 +214,7 @@ fn read_weather(l: &str) -> Option<u8> {
     } else if l.contains("RAIN STOPPED")
         || l.contains("SUNLIGHT FADED")
         || l.contains("SANDSTORM BREWED")
+        || l.contains("SAND STREAM WHIPPED UP A SANDSTORM")
         || l.contains("STARTED TO HAIL")
     {
         Some(0)

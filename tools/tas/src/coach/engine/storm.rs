@@ -1,6 +1,7 @@
 //! Weather damage that a player has already seen. No engine weather flags,
-//! hidden timer or data about the next send-out. Only model a storm started
-//! by a move we can date from its public announcement.
+//! hidden timer or data about the next send-out. Distinguish five-turn moves
+//! from a publicly announced Sand Stream (persistent until superseded).
+const PERSISTENT: u8 = u8::MAX;
 #[derive(Default, Clone, Copy)]
 pub(super) struct Storm {
     remaining: u8,
@@ -16,14 +17,18 @@ impl Storm {
         {
             *self = Self::default();
         }
-        if line.contains("SANDSTORM BREWED") || line.contains("STARTED TO HAIL") {
+        if line.contains("SAND STREAM WHIPPED UP A SANDSTORM") {
+            self.remaining = PERSISTENT;
+        } else if line.contains("SANDSTORM BREWED") || line.contains("STARTED TO HAIL") {
             self.remaining = 5;
         }
         if line.contains(" SENT OUT ") {
             self.theirs = false;
         }
         if line.contains("SANDSTORM RAGES") || line.contains("HAIL CONTINUES TO FALL") {
-            self.remaining = self.remaining.saturating_sub(1);
+            if self.remaining != PERSISTENT {
+                self.remaining = self.remaining.saturating_sub(1);
+            }
             self.ours = false;
             self.theirs = false;
         }
@@ -41,6 +46,30 @@ impl Storm {
             if self.theirs { self.remaining } else { 0 },
         ]
     }
+}
+#[test]
+fn sand_stream_is_not_a_five_turn_move() {
+    let start = "FOE SOLROCK'S SAND STREAM WHIPPED UP A SANDSTORM!";
+    let mut s = Storm::default();
+    assert_eq!(super::read_weather(start), Some(0));
+    s.observe(start);
+    assert_eq!(s.ticks(), [0; 2]);
+    for _ in 0..8 {
+        s.observe("THE SANDSTORM RAGES.");
+        s.observe("BLASTOISE IS BUFFETED BY THE SANDSTORM!");
+        assert_eq!(s.ticks(), [PERSISTENT, 0]);
+    }
+    s.observe("TRAINER SENT OUT PIDGEY!");
+    assert_eq!(s.ticks(), [PERSISTENT, 0]);
+    s.observe("IT STARTED TO RAIN!");
+    assert_eq!(s.ticks(), [0, 0]);
+    s.observe(start);
+    s.observe("BLASTOISE IS BUFFETED BY THE SANDSTORM!");
+    s.observe("IT STARTED TO HAIL!");
+    assert_eq!(s.ticks(), [0, 0]);
+    s.observe("HAIL CONTINUES TO FALL.");
+    s.observe("FOE PIDGEY IS PELTED BY HAIL!");
+    assert_eq!(s.ticks(), [0, 4]);
 }
 #[test]
 fn only_count_seen_damage_during_a_known_storm() {
