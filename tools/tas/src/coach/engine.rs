@@ -288,6 +288,8 @@ pub(super) fn smart_segment(lab: bool, map: u32, wins: usize) -> bool {
 struct Tells {
     seen: [usize; 4],
     last: Option<(usize, u32)>,
+    // A stronger regular attack must not erase the threat of a faster finisher.
+    priority: Option<(usize, u32)>,
 }
 impl Tells {
     fn record(&mut self, id: usize) {
@@ -303,9 +305,30 @@ impl Tells {
             && self.seen.contains(&id)
             && loss > 0
         {
-            self.last = Some((id, loss))
+            self.last = Some((id, loss));
+            // Gen III Quick Attack, Mach Punch and ExtremeSpeed. Fake Out
+            // cannot repeat and is deliberately excluded.
+            if matches!(id, 98 | 183 | 245) {
+                self.priority = Some((id, loss));
+            }
         }
     }
+}
+#[test]
+fn normal_hit_does_not_erase_mach_punch() {
+    let mut tells = Tells::default();
+    tells.loss(Some(183), 10);
+    assert_eq!(tells.priority, None);
+    for (id, d) in [(183, 9), (183, 10), (69, 30), (69, 30)] {
+        tells.record(id);
+        tells.loss(Some(id), d);
+    }
+    assert_eq!(tells.last, Some((69, 30)));
+    assert_eq!(tells.priority, Some((183, 10)));
+    let mut fresh = Tells::default();
+    fresh.record(252);
+    fresh.loss(Some(252), 12);
+    assert!(fresh.priority.is_none());
 }
 #[test]
 fn only_first_two_forest_trainers_and_displayed_moves() {
@@ -597,6 +620,7 @@ impl Intel {
         }
         let ctx = Context {
             last_physical: self.strongest_physical,
+            priority_hit: self.tells.priority,
             share_hits: true,
             repeat_accuracy: self
                 .tells
@@ -657,6 +681,8 @@ impl Intel {
         };
         let predictor = if ctx.smart {
             "smart-partial"
+        } else if ctx.priority_hit.is_some() {
+            "pressure+seen-priority"
         } else {
             "pressure"
         };

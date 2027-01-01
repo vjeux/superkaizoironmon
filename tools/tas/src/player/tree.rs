@@ -59,6 +59,8 @@ pub struct Context {
     /// Use a prior clean bar delta to constrain hypothetical same-class bulk.
     pub share_hits: bool,
     pub repeat_id: Option<usize>,
+    /// Public move and observed direct HP loss, never an opposing stat.
+    pub priority_hit: Option<(usize, u32)>,
     pub can_setup: bool,
     pub ohko_risk: bool,
     pub last_physical: Option<bool>,
@@ -141,6 +143,90 @@ impl Draw {
         z = (z ^ (z >> 27)).wrapping_mul(0x94d049bb133111eb);
         ((z ^ (z >> 31)) >> 32) as u32
     }
+}
+// A stress mixture, not a prediction of the hidden AI action. Use only
+// repeatable priority hits the player has observed on this opponent.
+// Draw the same lane for every root action. Never look at our picked slot.
+fn priority_reply(evidence: Option<(usize, u32)>, hp: u32, roll: u32) -> Option<Attack> {
+    let (id, loss) = evidence?;
+    if !matches!(id, 98 | 183 | 245)
+        || loss == 0
+        || !roll.is_multiple_of(if hp <= loss { 2 } else { 4 })
+    {
+        return None;
+    }
+    Some(Attack {
+        id,
+        hit: (loss * 100).div_ceil(92),
+        priority: 1,
+        physical: true,
+        acc: 100,
+        ..Default::default()
+    })
+}
+#[test]
+fn known_priority_can_intercept_a_certain_finish() {
+    // A synthetic fast lead with 5 HP versus a nearly empty bar. The
+    // opponent last used an ordinary attack but previously hit for ten
+    // with Mach Punch. A normal attack does not outspeed that line.
+    let m = |id, priority, power| Move {
+        id,
+        power,
+        kind: 0,
+        accuracy: 100,
+        priority,
+        pp: 10,
+        ..Default::default()
+    };
+    let v = View {
+        mine: Actor {
+            level: 42,
+            types: [0, 0],
+            ability: 0,
+            stats: [105, 155, 82, 133, 156, 50],
+        },
+        hp: 5,
+        moves: [m(34, 0, 85), m(98, 1, 40), Move::default(), Move::default()],
+        pp: [10, 10, 0, 0],
+        foe: crate::rom::Species {
+            id: 15,
+            base: [65, 80, 40, 75, 45, 80],
+            types: [6, 3],
+            ..Default::default()
+        },
+        level: 30,
+        pixels: 1,
+        lab: false,
+        disabled: 0,
+        last_forbidden: 0,
+        long_window: false,
+    };
+    let notes = Notes {
+        incoming: 30,
+        ..Default::default()
+    };
+    let opts = Context {
+        mask: 3,
+        seen_faster: Some(true),
+        repeat_id: Some(69),
+        ..Default::default()
+    };
+    let chart = [[10; 18]; 18];
+    let run = |ctx| search(&v, &notes, &chart, ctx, 12288).unwrap();
+    let normal = run(opts);
+    let quick = run(Context {
+        priority_hit: Some((183, 10)),
+        ..opts
+    });
+    println!("ordinary: {}; priority: {}", normal.report, quick.report);
+    assert_eq!(quick.first, 1);
+    assert!(normal.report.contains("1:n=6144,"));
+    assert!(normal.report.contains("clear=6144,ko=0 2:"));
+    assert!(!quick.report.contains("clear=6144,ko=0 2:"));
+    assert!(quick.report.ends_with("clear=6144,ko=0"));
+    assert!(priority_reply(None, 5, 0).is_none());
+    assert!(priority_reply(Some((252, 20)), 5, 0).is_none());
+    assert!(priority_reply(Some((183, 10)), 5, 1).is_none());
 }
 fn sleep(id: usize) -> bool {
     matches!(id, 47 | 79 | 95 | 142 | 320)
@@ -956,6 +1042,13 @@ impl Tree<'_> {
             w.reply_acc = at.acc;
             w.physical = at.physical;
             w.selected = at;
+        } else if let Some(quick) = priority_reply(self.ctx.priority_hit, p.hp, r.at(t, 93)) {
+            // Sample the attack before resolving our action, including a
+            // possible Potion. A bag use still preempts a priority attack.
+            w.hit = quick.hit;
+            w.reply_acc = quick.acc;
+            w.physical = quick.physical;
+            w.selected = quick;
         }
         p.elapsed += 1;
         let mut avoid = false;

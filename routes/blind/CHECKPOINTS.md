@@ -2,6 +2,14 @@
 
 `skim checkpoints STOCK.gba 24000 12288 193830000` runs paired, synthetic checkpoint scenarios in [Rust](../../tools/tas/src/school/route.rs), **not** emulator attempts. Stock US 1.1 only. The policy gets the same player-facing battle view as in other offline tests, not the opposing set. Strategies face the same trainers, turn-indexed dice and spreads even if one strategy took extra turns earlier. Primary outcome: finish the forced sequence. Secondary outcome: finish with medicine. Count failed detours in the denominator. The useful comparison is a paired difference, not the nominal in-game odds.
 
+## Keep a previously observed priority attack in the forecast
+
+[Ampharos 97,392](waves/90115/97300/97392.txt) exposed a problem in the ordinary pressure model. A stronger recent attack could make a weaker priority attack disappear entirely. Beedrill had shown Mach Punch, then used Seismic Toss. When Ampharos had only five HP left, every simulation gave the ordinary attack time to finish; Mach Punch acted first instead. There was no remaining potion or priority attack on that actual turn.
+
+Keep a separate direct-hit observation for Quick Attack, Mach Punch or ExtremeSpeed. Forget it when the opponent changes. Fake Out, unannounced moves and misses are not evidence. In the pressure model, sample this line a quarter of the time, or half when a repeat could finish the lead. This is a stress assumption, not an AI probability. It is drawn before resolving our action; a potion and an attack face the same pre-turn prediction. The separate Smart model already samples announced moves and is unchanged.
+
+`cargo test --bin skim known_priority_can_intercept -- --nocapture` uses an independent synthetic case with two finishing choices, 5 HP, a previously observed ten-damage Mach Punch and a later ordinary hit of 30. At equal 6,144 samples per action the original ordinary attack and our own Quick Attack both cleared 6,144. With the earlier Mach Punch retained, the ordinary attack cleared 3,107 and lost 3,037; Quick Attack still cleared all 6,144 since the lead was faster at equal priority. This checks the failure mode, not the win rate or a counterfactual playback of Ampharos.
+
 ## Use one attack to learn about another
 
 In 34,786's continuation, Hi Jump Kick took 21 of Raichu's 48 HP columns. With Feraligatr at 1 HP the planner chose the weaker neutral AncientPower next. It applied the measurement to a repeat of Hi Jump Kick, but continued to estimate AncientPower against an unconditioned spread. Both attacks target the same defense. This inflated the apparent chance that the second attack would finish the battle. It does not establish there was a winning alternative.
