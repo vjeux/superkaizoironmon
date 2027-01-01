@@ -1,0 +1,135 @@
+#1 frame 9774
+Bedroom PC withdrawn; bag IDs [179]
+battle lab wins=0 map=4003 | LAIRON L5 HP 22/22 BLAZE effective [hp,atk,def,spe,spa,spd]=[22, 9, 15, 15, 11, 15] status=00
+vs CAMERUPT L8 bar 48/48 public types=[10, 4] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=3 slower=27. Not observed enemy speed.
+1: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=6541 transitions=22650 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=-330,clear=120,ko=2443 3:n=2592,value=-387,clear=108,ko=2452 4:n=1056,value=-435,clear=40,ko=1002
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10869
+battle lab wins=0 map=4003 | LAIRON L5 HP 19/22 BLAZE effective [hp,atk,def,spe,spa,spd]=[22, 9, 15, 15, 11, 15] status=00
+vs CAMERUPT L8 bar 16/48 public types=[10, 4] BST=460
+Exposure: since previous prompt HP 22 -> 19, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=3 slower=27. Not observed enemy speed.
+1: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=979 transitions=13415 predictor=pressure reply-window-loss=Some(1) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=11543,clear=2426,ko=166 3:n=2592,value=11502,clear=2418,ko=174 4:n=1056,value=10990,clear=947,ko=109
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 12074
+level-up: HORN ATTACK power=65 acc=100 type=0 prio=0 contact
+1: THRASH power=90 acc=100 type=0 prio=0 contact
+2: SWALLOW power=0 acc=0 type=0 prio=0
+3: HYPER BEAM power=150 acc=90 type=0 prio=0
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37846
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LAIRON L8 BLAZE [30, 11, 21, 21, 14, 21] ["HORN ATTACK", "SWALLOW", "HYPER BEAM", "SMELLINGSALT"] strength=13230
+Checkpoint: crossing-v1 estimated scout minus keep value +0.004714; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 30/30 status 00 bag [179, 44, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38769
+Forest: PERSIAN L5; commit on capture, without checking its stats | map 1000 level 8 HP 30/30 status 00 bag [179, 44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 440, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 39576
+Forest: PERSIAN L8; commit on capture, without checking its stats | map 1000 level 8 HP 30/30 status 00 bag [179, 44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 440, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 40098
+wild PERSIAN L8: flee or spend medicine; HP 27/30 status=10
+item1: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 40321
+wild PERSIAN L8: flee or spend medicine; HP 24/30 status=10
+item1: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 41104
+Forest: PERSIAN L6; commit on capture, without checking its stats | map 1000 level 8 HP 24/30 status 10 bag [179, 44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 440, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 41104
+wild PERSIAN L6: flee or spend medicine; HP 24/30 status=10
+item1: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 41908
+Forest: CORPHISH L5; commit on capture, without checking its stats | map 1000 level 8 HP 24/30 status 10 bag [179, 44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 5, public BST 308, encounter 4. Compare potential to capture exposure without seeing stats.
+#12 frame 41908
+wild CORPHISH L5: flee or spend medicine; HP 24/30 status=10
+item1: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	12	flee	Avoid exposure and preserve medicine on a wild encounter.
+#13 frame 43036
+Forest: CORPHISH L8; commit on capture, without checking its stats | map 1000 level 8 HP 24/30 status 10 bag [179, 44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 8, public BST 308, encounter 5. Compare potential to capture exposure without seeing stats.
+#14 frame 43036
+wild CORPHISH L8: flee or spend medicine; HP 24/30 status=10
+item1: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	14	flee	Avoid exposure and preserve medicine on a wild encounter.
+#15 frame 43672
+Forest: PERSIAN L8; commit on capture, without checking its stats | map 1000 level 8 HP 24/30 status 10 bag [179, 44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 8, public BST 440, encounter 6. Compare potential to capture exposure without seeing stats.
+#16 frame 43672
+wild PERSIAN L8: flee or spend medicine; HP 24/30 status=10
+item1: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	16	flee	Avoid exposure and preserve medicine on a wild encounter.
+#17 frame 44514
+Forest: PERSIAN L8; commit on capture, without checking its stats | map 1000 level 8 HP 24/30 status 10 bag [179, 44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	17	pass	Forest candidate: level 8, public BST 440, encounter 7. Compare potential to capture exposure without seeing stats.
+#18 frame 44514
+wild PERSIAN L8: flee or spend medicine; HP 24/30 status=10
+item1: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	18	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=44728 wins=1 status=lead fainted in field or wild encounter

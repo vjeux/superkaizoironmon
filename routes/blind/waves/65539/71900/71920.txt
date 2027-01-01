@@ -1,0 +1,589 @@
+#1 frame 9740
+Bedroom PC withdrawn; bag IDs [188]
+battle lab wins=0 map=4003 | PERSIAN L5 HP 21/21 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[21, 9, 16, 17, 17, 7] status=00
+vs NATU L8 bar 48/48 public types=[14, 2] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=3 slower=7. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3776 transitions=17659 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=1526,clear=564,ko=2466 4:n=3072,value=2076,clear=685,ko=2335
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10291
+battle lab wins=0 map=4003 | PERSIAN L5 HP 1/21 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[21, 9, 16, 17, 8, 7] status=00
+vs NATU L8 bar 11/48 public types=[14, 2] BST=320
+Exposure: since previous prompt HP 21 -> 1, opposing bar 48 -> 11. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=3 slower=7. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=14 transitions=6610 predictor=pressure reply-window-loss=Some(20) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=-245,clear=173,ko=2899 4:n=3072,value=5118,clear=1398,ko=1674
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36229
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PERSIAN L7 VOLT ABSORB [26, 11, 21, 22, 22, 7] ["ATTRACT", "RAZOR LEAF", "GRUDGE", "OVERHEAT"] strength=11858
+Checkpoint: crossing-v1 estimated scout minus keep value +0.066439; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 26/26 status 00 bag [188, 215, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37136
+Forest: CLEFABLE L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [188, 215, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 473, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37912
+Forest: AMPHAROS L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [188, 215, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 500, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38669
+Forest: CLEFABLE L5; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [188, 215, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 473, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 39454
+Forest: CLEFABLE L5; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [188, 215, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 473, encounter 4. Compare potential to capture exposure without seeing stats.
+#8 frame 40557
+Forest: CLEFABLE L8; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [188, 215, 13]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 473, encounter 5. Compare potential to capture exposure without seeing stats.
+#9 frame 40557
+wild capture: 4 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 41366
+wild capture: 3 throws in budget, HP 2/26; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 24 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 0 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	10	flee	Break off a catch when another observed hit would knock out the lead.
+#11 frame 41366
+wild CLEFABLE L8: flee or spend medicine; HP 2/26 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	11	item2	Treat urgent damage or status in battle before attempting another escape.
+#12 frame 42227
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 2/26 status 00 bag [188, 215]
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 50511
+battle trainer wins=1 map=1000 | PERSIAN L7 HP 26/26 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[26, 11, 21, 22, 22, 7] status=00
+vs POLIWHIRL L9 bar 48/48 public types=[11, 11] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=5512 transitions=37862 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=9341,clear=4114,ko=2029 4:n=6144,value=6403,clear=3082,ko=3059
+Alternative: move4
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 50937
+battle trainer wins=1 map=1000 | PERSIAN L7 HP 11/26 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[26, 11, 21, 22, 22, 7] status=00
+vs POLIWHIRL L9 bar 11/48 public types=[11, 11] BST=385
+Exposure: since previous prompt HP 26 -> 11, opposing bar 48 -> 11. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=7 transitions=12399 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=12984,clear=5816,ko=328 4:n=6144,value=3490,clear=1940,ko=4204
+Alternative: move4
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 51973
+battle trainer wins=1 map=1000 | PERSIAN L9 HP 15/30 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[30, 12, 25, 27, 27, 8] status=00
+vs SPOINK L9 bar 48/48 public types=[14, 14] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 23 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1308 transitions=24972 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=7588,clear=3793,ko=2351 4:n=6144,value=8842,clear=4391,ko=1753
+Alternative: move2
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 52731
+level-up: TAUNT power=0 acc=100 type=17 prio=0
+1: ATTRACT power=0 acc=100 type=0 prio=0
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0
+3: GRUDGE power=0 acc=100 type=7 prio=0
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	16	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#17 frame 53206
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 18/33 status 00 bag [188, 215, 104, 186]
+legal: press center
+Alternative: press
+commit	17	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#18 frame 61229
+battle trainer wins=2 map=1000 | PERSIAN L10 HP 33/33 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[33, 13, 27, 29, 30, 9] status=00
+vs SCEPTILE L11 bar 48/48 public types=[12, 12] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=1 slower=14. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move4
+Tree: nodes=1450 transitions=24954 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=9084,clear=4214,ko=1928 4:n=6144,value=11389,clear=5094,ko=1048
+Alternative: move2
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 61497
+battle trainer wins=2 map=1000 | PERSIAN L10 HP 33/33 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[33, 13, 27, 29, 30, 9] status=00
+vs SCEPTILE L11 bar 48/48 public types=[12, 12] BST=530
+Exposure: since previous prompt HP 33 -> 33, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=1 slower=14. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move4
+Tree: nodes=1785 transitions=26567 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=9717,clear=4448,ko=1676 4:n=6144,value=11542,clear=5141,ko=987
+Alternative: move2
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 61758
+battle trainer wins=2 map=1000 | PERSIAN L10 HP 33/33 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[33, 13, 27, 29, 30, 9] status=00
+vs SCEPTILE L11 bar 48/48 public types=[12, 12] BST=530
+Exposure: since previous prompt HP 33 -> 33, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=1 slower=14. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 3 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move4
+Tree: nodes=2823 transitions=27924 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=9504,clear=4333,ko=1726 4:n=6144,value=11317,clear=5024,ko=1039
+Alternative: move2
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 62020
+battle trainer wins=2 map=1000 | PERSIAN L10 HP 33/33 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[33, 13, 27, 29, 30, 9] status=00
+vs SCEPTILE L11 bar 48/48 public types=[12, 12] BST=530
+Exposure: since previous prompt HP 33 -> 33, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=1 slower=14. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 2 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move4
+Tree: nodes=6070 transitions=32758 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=8866,clear=3933,ko=1838 4:n=6144,value=10416,clear=4510,ko=1233
+Alternative: move2
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 62731
+battle trainer wins=2 map=1000 | PERSIAN L10 HP 33/33 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[33, 13, 27, 29, 15, 9] status=00
+vs SCEPTILE L11 bar 6/48 public types=[12, 12] BST=530
+Exposure: since previous prompt HP 33 -> 33, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=1 slower=14. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 1 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move4
+Tree: nodes=829 transitions=21384 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=12020,clear=5246,ko=890 4:n=6144,value=13984,clear=5940,ko=201
+Alternative: move2
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 63922
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=00
+vs KABUTOPS L11 bar 48/48 public types=[5, 11] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=2177 transitions=33382 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=11394,clear=9906,ko=2382
+Alternative: move1
+commit	23	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 64197
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 48/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=7603 transitions=53589 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=8703,clear=7619,ko=3909
+Alternative: move1
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 64572
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 48/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=9142 transitions=57233 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=8018,clear=7032,ko=4352
+Alternative: move1
+commit	25	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 64947
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 48/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=10441 transitions=59906 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=7516,clear=6598,ko=4655
+Alternative: move1
+commit	26	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 65320
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 48/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=12929 transitions=64263 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=6719,clear=5806,ko=4963
+Alternative: move1
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 65694
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 48/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=14285 transitions=66476 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=6228,clear=5324,ko=5178
+Alternative: move1
+commit	28	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 66232
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=00
+vs KABUTOPS L11 bar 41/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 23 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=8176 transitions=63240 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=8165,clear=7426,ko=4817
+Alternative: move1
+commit	29	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 66558
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 34/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 41 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 22 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=11711 transitions=68509 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=6192,clear=5333,ko=5436
+Alternative: move1
+commit	30	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 66932
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 34/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 34 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 22 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=10801 transitions=63038 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=7173,clear=6203,ko=4853
+Alternative: move1
+commit	31	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 67152
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 34/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 34 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 22 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=10801 transitions=63038 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=7173,clear=6203,ko=4853
+Alternative: move1
+commit	32	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 67551
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 28/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 34 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 21 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=10894 transitions=67646 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=6414,clear=5506,ko=5342
+Alternative: move1
+commit	33	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 67772
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 28/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 28 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 21 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=10894 transitions=67646 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=6414,clear=5506,ko=5342
+Alternative: move1
+commit	34	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 67993
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 28/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 28 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 21 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=10894 transitions=67646 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=6414,clear=5506,ko=5342
+Alternative: move1
+commit	35	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 68215
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 28/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 28 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 21 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=10894 transitions=67646 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=6414,clear=5506,ko=5342
+Alternative: move1
+commit	36	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 68612
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 23/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 28 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 20 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=11183 transitions=68003 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=6308,clear=5373,ko=5426
+Alternative: move1
+commit	37	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 68833
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 23/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 23 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 20 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=11183 transitions=68003 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=6308,clear=5373,ko=5426
+Alternative: move1
+commit	38	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 69232
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 16/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 23 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 19 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=4444 transitions=52873 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=8997,clear=7750,ko=3857
+Alternative: move1
+commit	39	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 69453
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 16/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 16 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 19 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=4444 transitions=52873 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=8997,clear=7750,ko=3857
+Alternative: move1
+commit	40	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 69675
+battle trainer wins=2 map=1000 | PERSIAN L12 HP 37/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 15, 32, 34, 11, 10] status=01
+vs KABUTOPS L11 bar 16/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 37 -> 37, opposing bar 16 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 19 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2
+Tree: nodes=4444 transitions=52873 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=8997,clear=7750,ko=3857
+Alternative: move1
+commit	41	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 70626
+battle trainer wins=2 map=1000 | PERSIAN L13 HP 40/40 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[40, 16, 34, 37, 12, 10] status=00
+vs QUAGSIRE L11 bar 48/48 public types=[11, 4] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 18 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2
+Tree: nodes=803 transitions=26701 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=13231,clear=11207,ko=1081
+Alternative: move1
+commit	42	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 71141
+battle trainer wins=2 map=1000 | PERSIAN L13 HP 30/40 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[40, 16, 34, 37, 12, 10] status=00
+vs QUAGSIRE L11 bar 25/48 public types=[11, 4] BST=430
+Exposure: since previous prompt HP 40 -> 30, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 17 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2
+Tree: nodes=113 transitions=20977 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=13027,clear=11399,ko=889
+Alternative: move1
+commit	43	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 71657
+battle trainer wins=2 map=1000 | PERSIAN L13 HP 20/40 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[40, 16, 34, 37, 12, 10] status=00
+vs QUAGSIRE L11 bar 1/48 public types=[11, 4] BST=430
+Exposure: since previous prompt HP 30 -> 20, opposing bar 25 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 16 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 0 special ability-adjusted acc=90 unavailable
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2
+Tree: nodes=18 transitions=12818 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=12288,value=13606,clear=12124,ko=164
+Alternative: move1
+commit	44	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 72459
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 22/42 status 00 bag [188, 215, 104, 186]
+legal: press center
+Alternative: press
+commit	45	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#46 frame 81966
+battle trainer wins=3 map=1000 | PERSIAN L14 HP 42/42 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[42, 17, 37, 39, 40, 10] status=00
+vs MAKUHITA L11 bar 48/48 public types=[1, 1] BST=237
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=295 transitions=18548 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=14353,clear=6107,ko=37 4:n=6144,value=14556,clear=6140,ko=4
+Alternative: move2
+commit	46	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 82867
+battle trainer wins=3 map=1000 | PERSIAN L15 HP 44/44 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[44, 18, 39, 42, 21, 11] status=00
+vs PORYGON2 L12 bar 48/48 public types=[0, 0] BST=515
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=16383 transitions=52261 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=5284,clear=2593,ko=3098 4:n=6144,value=4203,clear=2094,ko=3465
+Alternative: move4
+commit	47	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#48 frame 83268
+battle trainer wins=3 map=1000 | PERSIAN L15 HP 44/44 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[44, 18, 39, 42, 21, 11] status=00
+vs PORYGON2 L12 bar 40/48 public types=[0, 0] BST=515
+Exposure: since previous prompt HP 44 -> 44, opposing bar 48 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=11774 transitions=47877 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=6484,clear=3293,ko=2746 4:n=6144,value=5261,clear=2609,ko=3106
+Alternative: move4
+commit	48	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#49 frame 83678
+battle trainer wins=3 map=1000 | PERSIAN L15 HP 44/44 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[44, 18, 39, 42, 21, 11] status=00
+vs PORYGON2 L12 bar 40/48 public types=[0, 0] BST=515
+Exposure: since previous prompt HP 44 -> 44, opposing bar 40 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 23 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=11744 transitions=47860 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=6182,clear=3163,ko=2877 4:n=6144,value=5046,clear=2527,ko=3188
+Alternative: move4
+commit	49	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#50 frame 83943
+battle trainer wins=3 map=1000 | PERSIAN L15 HP 13/44 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[44, 18, 39, 42, 21, 11] status=00
+vs PORYGON2 L12 bar 33/48 public types=[0, 0] BST=515
+Exposure: since previous prompt HP 44 -> 13, opposing bar 40 -> 33. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=45 tied=1 slower=2. Not observed enemy speed.
+1: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 22 special ability-adjusted acc=95
+3: GRUDGE power=0 acc=100 type=7 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1837 transitions=22246 predictor=pressure reply-window-loss=Some(31) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=445,clear=677,ko=5460 4:n=6144,value=662,clear=754,ko=5349
+Alternative: move2
+commit	50	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=84063 wins=3 status=t43,6: lead fainted

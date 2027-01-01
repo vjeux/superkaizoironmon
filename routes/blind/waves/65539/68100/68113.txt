@@ -1,0 +1,79 @@
+#1 frame 10013
+Bedroom PC withdrawn; bag IDs [186]
+battle lab wins=0 map=4003 | ILLUMISE L5 HP 25/25 SUCTION CUPS effective [hp,atk,def,spe,spa,spd]=[25, 12, 12, 9, 14, 11] status=00
+vs DUSKULL L8 bar 48/48 public types=[7, 7] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=4884 transitions=19973 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=3247,clear=979,ko=2090 4:n=3072,value=3731,clear=1091,ko=1980
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10467
+battle lab wins=0 map=4003 | ILLUMISE L5 HP 19/25 SUCTION CUPS effective [hp,atk,def,spe,spa,spd]=[25, 12, 12, 9, 14, 11] status=00
+vs DUSKULL L8 bar 24/48 public types=[7, 7] BST=295
+Exposure: since previous prompt HP 25 -> 19, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=334 transitions=11765 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=10315,clear=2595,ko=477 4:n=3072,value=11246,clear=2802,ko=270
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26943
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild TOGEPI L5: flee or spend medicine; HP 25/31 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 28015
+wild LANTURN L5: flee or spend medicine; HP 25/31 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28381
+wild LANTURN L5: flee or spend medicine; HP 18/31 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 28812
+wild LANTURN L5: flee or spend medicine; HP 3/31 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	6	item2	Treat urgent damage or status in battle before attempting another escape.
+#7 frame 40208
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ILLUMISE L7 SUCTION CUPS [31, 14, 16, 10, 17, 14] ["BLAZE KICK", "SWALLOW", "HEADBUTT", "BLIZZARD"] strength=9240
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 31/31 status 00 bag [186, 219]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 41159
+Forest: BULBASAUR L6; commit on capture, without checking its stats | map 1000 level 7 HP 31/31 status 00 bag [186, 219]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 318, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 42568
+Forest: BULBASAUR L5; commit on capture, without checking its stats | map 1000 level 7 HP 20/31 status 00 bag [186, 219]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 5, public BST 318, encounter 2. Compare potential to capture exposure without seeing stats.
+#10 frame 43579
+Forest: GOLDUCK L6; commit on capture, without checking its stats | map 1000 level 7 HP 20/31 status 00 bag [186, 219]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 500, encounter 3. Compare potential to capture exposure without seeing stats.
+ended: frames=44362 wins=1 status=lead fainted in field or wild encounter

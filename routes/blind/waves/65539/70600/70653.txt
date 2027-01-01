@@ -1,0 +1,150 @@
+#1 frame 10062
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | GOLDEEN L5 HP 23/23 LIMBER effective [hp,atk,def,spe,spa,spd]=[23, 8, 12, 11, 12, 10] status=00
+vs CHARMANDER L8 bar 48/48 public types=[10, 10] BST=309
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: LOVELY KISS power=0 acc=75 type=0 prio=0 PP 10 status ability-adjusted acc=75
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7521 transitions=25170 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=1897,clear=231,ko=824 3:n=2592,value=3234,clear=824,ko=1752 4:n=2592,value=2364,clear=657,ko=1931
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10340
+battle lab wins=0 map=4003 | GOLDEEN L5 HP 23/23 LIMBER effective [hp,atk,def,spe,spa,spd]=[23, 8, 12, 11, 12, 10] status=00
+vs CHARMANDER L8 bar 48/48 public types=[10, 10] BST=309
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: LOVELY KISS power=0 acc=75 type=0 prio=0 PP 9 status ability-adjusted acc=75
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6965 transitions=26289 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=true reflect=false heal=None cure=None weather=None 2:n=3072,value=4773,clear=1336,ko=1731 4:n=3072,value=4806,clear=1343,ko=1724
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10804
+battle lab wins=0 map=4003 | GOLDEEN L5 HP 23/23 LIMBER effective [hp,atk,def,spe,spa,spd]=[23, 8, 12, 11, 6, 10] status=00
+vs CHARMANDER L8 bar 26/48 public types=[10, 10] BST=309
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=5 slower=30. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: LOVELY KISS power=0 acc=75 type=0 prio=0 PP 9 status ability-adjusted acc=75
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2592 transitions=20485 predictor=pressure reply-window-loss=None next-order-hint=Some(false) asleep=true reflect=false heal=None cure=None weather=None 2:n=3072,value=7353,clear=1926,ko=1146 4:n=3072,value=7252,clear=1903,ko=1169
+Alternative: move4
+commit	3	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 27597
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild TEDDIURSA L3: flee or spend medicine; HP 4/25 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	4	item0	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 40476
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GOLDEEN L6 LIMBER [25, 9, 13, 12, 14, 11] ["BATON PASS", "ROLLOUT", "LOVELY KISS", "PSYCHO BOOST"] strength=3168
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 25/25 status 00 bag []
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 41511
+Forest: GOLBAT L5; commit on capture, without checking its stats | map 1000 level 6 HP 25/25 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 455, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 42282
+Forest: AMPHAROS L6; commit on capture, without checking its stats | map 1000 level 6 HP 25/25 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 500, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 43541
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 3/25 status 10 bag []
+legal: press center
+Alternative: press
+commit	8	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#9 frame 51953
+battle trainer wins=1 map=1000 | GOLDEEN L6 HP 25/25 LIMBER effective [hp,atk,def,spe,spa,spd]=[25, 9, 13, 12, 14, 11] status=00
+vs OMASTAR L9 bar 48/48 public types=[5, 11] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: LOVELY KISS power=0 acc=75 type=0 prio=0 PP 10 status ability-adjusted acc=75
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=29609 transitions=68579 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=674,clear=60,ko=1454 3:n=5136,value=1016,clear=186,ko=3275 4:n=5136,value=878,clear=239,ko=3537
+Alternative: move4
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52322
+battle trainer wins=1 map=1000 | GOLDEEN L6 HP 25/25 LIMBER effective [hp,atk,def,spe,spa,spd]=[25, 9, 13, 12, 14, 11] status=00
+vs OMASTAR L9 bar 48/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: LOVELY KISS power=0 acc=75 type=0 prio=0 PP 9 status ability-adjusted acc=75
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=37129 transitions=84214 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=true reflect=false heal=None cure=None weather=None 2:n=6144,value=1991,clear=331,ko=3019 4:n=6144,value=2157,clear=435,ko=2990
+Alternative: move2
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 52721
+battle trainer wins=1 map=1000 | GOLDEEN L6 HP 25/25 LIMBER effective [hp,atk,def,spe,spa,spd]=[25, 9, 13, 12, 7, 11] status=00
+vs OMASTAR L9 bar 39/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 39. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: LOVELY KISS power=0 acc=75 type=0 prio=0 PP 9 status ability-adjusted acc=75
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=37673 transitions=86441 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=true reflect=false heal=None cure=None weather=None 2:n=6144,value=1501,clear=60,ko=3070 4:n=6144,value=1503,clear=64,ko=3062
+Alternative: move2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53120
+battle trainer wins=1 map=1000 | GOLDEEN L6 HP 25/25 LIMBER effective [hp,atk,def,spe,spa,spd]=[25, 9, 13, 12, 4, 11] status=00
+vs OMASTAR L9 bar 32/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 25 -> 25, opposing bar 39 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: LOVELY KISS power=0 acc=75 type=0 prio=0 PP 9 status ability-adjusted acc=75
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, -4, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=35432 transitions=86300 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=true reflect=false heal=None cure=None weather=None 2:n=6144,value=2113,clear=254,ko=3040 4:n=6144,value=1966,clear=190,ko=3043
+Alternative: move4
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53815
+battle trainer wins=1 map=1000 | GOLDEEN L6 HP 7/25 LIMBER effective [hp,atk,def,spe,spa,spd]=[25, 9, 13, 12, 4, 7] status=00
+vs OMASTAR L9 bar 29/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 25 -> 7, opposing bar 32 -> 29. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 19 physical ability-adjusted acc=90
+3: LOVELY KISS power=0 acc=75 type=0 prio=0 PP 9 status ability-adjusted acc=75
+4: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, -4, -1] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=1364 transitions=24077 predictor=smart-partial reply-window-loss=Some(18) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=-1000,clear=0,ko=2064 3:n=5136,value=-737,clear=39,ko=4948 4:n=5136,value=-995,clear=0,ko=5132
+Alternative: move4
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=53937 wins=1 status=t47,45: lead fainted

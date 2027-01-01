@@ -1,0 +1,246 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [28]
+battle lab wins=0 map=4003 | HERACROSS L5 HP 24/24 PRESSURE effective [hp,atk,def,spe,spa,spd]=[24, 7, 16, 16, 10, 18] status=00
+vs CYNDAQUIL L8 bar 48/48 public types=[10, 10] BST=309
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=4 slower=8. Not observed enemy speed.
+1: REST power=0 acc=0 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: SHARPEN power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: LOCK-ON power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=3948 transitions=21983 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=6219,clear=1671,ko=1401 4:n=3072,value=8724,clear=2242,ko=830
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10287
+battle lab wins=0 map=4003 | HERACROSS L5 HP 19/24 PRESSURE effective [hp,atk,def,spe,spa,spd]=[24, 7, 16, 16, 10, 18] status=00
+vs CYNDAQUIL L8 bar 32/48 public types=[10, 10] BST=309
+Exposure: since previous prompt HP 24 -> 19, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=4 slower=8. Not observed enemy speed.
+1: REST power=0 acc=0 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: SHARPEN power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: LOCK-ON power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 19 special ability-adjusted acc=100
+item0: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4 item0
+Tree: nodes=601 transitions=20505 predictor=pressure reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1056,value=12144,clear=1044,ko=12 4:n=2592,value=12325,clear=2584,ko=8 5:n=2592,value=12192,clear=2567,ko=25
+Alternative: item0
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10759
+battle lab wins=0 map=4003 | HERACROSS L5 HP 19/24 PRESSURE effective [hp,atk,def,spe,spa,spd]=[24, 7, 16, 16, 10, 18] status=00
+vs CYNDAQUIL L8 bar 13/48 public types=[10, 10] BST=309
+Exposure: since previous prompt HP 19 -> 19, opposing bar 32 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=4 slower=8. Not observed enemy speed.
+1: REST power=0 acc=0 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: SHARPEN power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: LOCK-ON power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 18 special ability-adjusted acc=100
+item0: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4 item0
+Tree: nodes=70 transitions=10861 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=2592,value=12366,clear=2589,ko=3 4:n=2592,value=12450,clear=2592,ko=0 5:n=1056,value=12398,clear=1056,ko=0
+Alternative: move2
+commit	3	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 11282
+level-up: ROLLING KICK power=60 acc=85 type=1 prio=0 contact
+1: REST power=0 acc=0 type=14 prio=0
+2: SHARPEN power=0 acc=0 type=0 prio=0
+3: LOCK-ON power=0 acc=100 type=0 prio=0
+4: WATER PULSE power=60 acc=100 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 36912
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HERACROSS L6 PRESSURE [26, 7, 18, 18, 11, 21] ["ROLLING KICK", "SHARPEN", "LOCK-ON", "WATER PULSE"] strength=11340
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 26/26 status 00 bag [28, 186, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 37846
+Forest: HITMONLEE L8; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [28, 186, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 455, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 38481
+wild HITMONLEE L8: flee or spend medicine; HP 17/26 status=00
+item0: id=28 heal=80
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 39263
+Forest: HITMONLEE L6; commit on capture, without checking its stats | map 1000 level 6 HP 17/26 status 00 bag [28, 186, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 455, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 39263
+wild HITMONLEE L6: flee or spend medicine; HP 17/26 status=00
+item0: id=28 heal=80
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 40122
+Forest: NUZLEAF L6; commit on capture, without checking its stats | map 1000 level 6 HP 17/26 status 00 bag [28, 186, 13]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 340, encounter 3. Compare potential to capture exposure without seeing stats.
+#11 frame 40122
+wild NUZLEAF L6: flee or spend medicine; HP 17/26 status=00
+item0: id=28 heal=80
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 40934
+Forest: HITMONLEE L8; commit on capture, without checking its stats | map 1000 level 6 HP 17/26 status 00 bag [28, 186, 13]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 8, public BST 455, encounter 4. Compare potential to capture exposure without seeing stats.
+#13 frame 40934
+wild HITMONLEE L8: flee or spend medicine; HP 17/26 status=00
+item0: id=28 heal=80
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	13	flee	Avoid exposure and preserve medicine on a wild encounter.
+#14 frame 41149
+wild HITMONLEE L8: flee or spend medicine; HP 17/26 status=00
+item0: id=28 heal=80
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	14	flee	Avoid exposure and preserve medicine on a wild encounter.
+#15 frame 41362
+wild HITMONLEE L8: flee or spend medicine; HP 17/26 status=00
+item0: id=28 heal=80
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	15	flee	Avoid exposure and preserve medicine on a wild encounter.
+#16 frame 42521
+Forest: NUZLEAF L8; commit on capture, without checking its stats | map 1000 level 6 HP 17/26 status 00 bag [28, 186, 13]
+legal: catch pass keep
+Alternative: catch
+commit	16	pass	Forest candidate: level 8, public BST 340, encounter 5. Compare potential to capture exposure without seeing stats.
+#17 frame 42521
+wild NUZLEAF L8: flee or spend medicine; HP 17/26 status=00
+item0: id=28 heal=80
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	17	flee	Avoid exposure and preserve medicine on a wild encounter.
+#18 frame 43250
+Forest: NUZLEAF L6; commit on capture, without checking its stats | map 1000 level 6 HP 17/26 status 00 bag [28, 186, 13]
+legal: catch pass keep
+Alternative: catch
+commit	18	pass	Forest candidate: level 6, public BST 340, encounter 6. Compare potential to capture exposure without seeing stats.
+#19 frame 43250
+wild NUZLEAF L6: flee or spend medicine; HP 17/26 status=00
+item0: id=28 heal=80
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	19	flee	Avoid exposure and preserve medicine on a wild encounter.
+#20 frame 44077
+Forest: WEEZING L8; commit on capture, without checking its stats | map 1000 level 6 HP 17/26 status 00 bag [28, 186, 13]
+legal: catch pass keep
+Alternative: pass
+commit	20	catch	Forest candidate: level 8, public BST 490, encounter 7. Compare potential to capture exposure without seeing stats.
+#21 frame 44077
+wild capture: 4 throws in budget, HP 17/26; a failed throw gives the opponent a turn.
+item0: id=28 heal=80
+item2: id=13 heal=20
+legal: ball flee item0 item2
+Alternative: flee
+commit	21	ball	Spend one reserved capture attempt without attacking the wild target.
+#22 frame 44970
+wild capture: 3 throws in budget, HP 7/26; a failed throw gives the opponent a turn.
+item0: id=28 heal=80
+item2: id=13 heal=20
+Exposure: item0: If the observed 10 HP loss repeats: failed throw or failed escape -> 0 HP; heal 80 then take a hit -> 16 HP; heal then two hits -> 6 HP. Success avoids that reply. No odds assumed.
+Exposure: item2: If the observed 10 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 16 HP; heal then two hits -> 6 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0 item2
+Alternative: ball
+commit	22	item2	Survive another observed hit before risking a throw.
+#23 frame 45652
+wild capture: 3 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	23	ball	Spend one reserved capture attempt without attacking the wild target.
+#24 frame 46427
+wild capture: 2 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	24	ball	Spend one reserved capture attempt without attacking the wild target.
+#25 frame 59156
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | WEEZING L8 HP 27/27 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[27, 13, 8, 13, 31, 29] status=00
+vs WYNAUT L9 bar 48/48 public types=[14, 14] BST=260
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=4 slower=21. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: BULK UP power=0 acc=0 type=1 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+4: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=7048 transitions=44955 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=9674,clear=3356,ko=1217 2:n=4608,value=11466,clear=3845,ko=760 3:n=1536,value=9144,clear=1064,ko=464 4:n=1536,value=9575,clear=1114,ko=417
+Alternative: move1
+commit	25	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 59559
+battle trainer wins=1 map=1000 | WEEZING L8 HP 22/27 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[27, 19, 12, 13, 31, 29] status=00
+vs WYNAUT L9 bar 48/48 public types=[14, 14] BST=260
+Exposure: since previous prompt HP 27 -> 22, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=4 slower=21. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: BULK UP power=0 acc=0 type=1 prio=0 PP 19 status ability-adjusted acc=100
+3: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+4: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+item0: bag id=28 heal=80
+item2: bag id=20 heal=999
+Exposure: own stages [1, 1, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=4844 transitions=38665 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4320,value=11781,clear=3843,ko=476 2:n=4320,value=12021,clear=3846,ko=474 3:n=864,value=10634,clear=711,ko=152 4:n=2256,value=11441,clear=1973,ko=283 5:n=864,value=10798,clear=723,ko=140
+Alternative: move1
+commit	26	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 59964
+battle trainer wins=1 map=1000 | WEEZING L8 HP 16/27 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[27, 26, 16, 13, 31, 29] status=00
+vs WYNAUT L9 bar 48/48 public types=[14, 14] BST=260
+Exposure: since previous prompt HP 22 -> 16, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=4 slower=21. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: BULK UP power=0 acc=0 type=1 prio=0 PP 18 status ability-adjusted acc=100
+3: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+4: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+item0: bag id=28 heal=80
+item2: bag id=20 heal=999
+Exposure: own stages [2, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=2838 transitions=36326 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2256,value=11292,clear=1980,ko=276 2:n=4320,value=11461,clear=3757,ko=563 3:n=864,value=10149,clear=698,ko=166 4:n=864,value=10759,clear=736,ko=128 5:n=4320,value=11489,clear=3829,ko=491
+Alternative: move2
+commit	27	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 60650
+battle trainer wins=1 map=1000 | WEEZING L8 HP 22/27 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[27, 26, 16, 13, 31, 29] status=00
+vs WYNAUT L9 bar 48/48 public types=[14, 14] BST=260
+Exposure: since previous prompt HP 16 -> 22, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=4 slower=21. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: BULK UP power=0 acc=0 type=1 prio=0 PP 18 status ability-adjusted acc=100
+3: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+4: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+item1: bag id=20 heal=999
+Exposure: own stages [2, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=2331 transitions=31128 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=12777,clear=4130,ko=190 2:n=4320,value=12609,clear=4035,ko=285 3:n=864,value=11401,clear=762,ko=102 4:n=2256,value=12287,clear=2102,ko=154 5:n=864,value=11693,clear=785,ko=79
+Alternative: move2
+commit	28	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=61540 wins=1 status=t47,45: lead fainted

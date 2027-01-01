@@ -1,0 +1,55 @@
+#1 frame 9837
+Bedroom PC withdrawn; bag IDs [110]
+battle lab wins=0 map=4003 | GLOOM L5 HP 22/22 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[22, 9, 11, 7, 16, 15] status=00
+vs TENTACOOL L8 bar 48/48 public types=[11, 3] BST=335
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4
+Tree: nodes=272 transitions=12097 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=8143,clear=4193,ko=1951
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10353
+battle lab wins=0 map=4003 | GLOOM L5 HP 1/22 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[22, 9, 11, 7, 16, 15] status=00
+vs TENTACOOL L8 bar 16/48 public types=[11, 3] BST=335
+Exposure: since previous prompt HP 22 -> 1, opposing bar 48 -> 16. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4
+Tree: nodes=1 transitions=6144 predictor=pressure reply-window-loss=Some(21) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=-297,clear=321,ko=5823
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11044
+level-up: CONSTRICT power=10 acc=100 type=0 prio=0 contact
+1: MIRROR MOVE power=0 acc=0 type=2 prio=0
+2: INGRAIN power=0 acc=100 type=12 prio=0
+3: MUD SPORT power=0 acc=100 type=4 prio=0
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36486
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GLOOM L7 HUGE POWER [26, 11, 14, 8, 21, 20] ["MIRROR MOVE", "INGRAIN", "MUD SPORT", "THUNDERBOLT"] strength=6048
+Checkpoint: crossing-v1 estimated scout minus keep value -0.002832; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 26/26 status 00 bag [110, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38088
+wild SNORLAX L8: flee or spend medicine; HP 3/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	5	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=38688 wins=1 status=t47,45: lead fainted in field or wild encounter

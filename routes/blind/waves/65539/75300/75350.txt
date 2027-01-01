@@ -1,0 +1,54 @@
+#1 frame 10019
+Bedroom PC withdrawn; bag IDs [219]
+battle lab wins=0 map=4003 | SCYTHER L5 HP 20/20 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[20, 22, 13, 9, 9, 17] status=00
+vs MAGBY L8 bar 48/48 public types=[10, 10] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+3: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=100
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 5 physical ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4539 transitions=19018 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3793,clear=276,ko=492 2:n=2304,value=4342,clear=926,ko=1377 3:n=2304,value=4627,clear=971,ko=1332 4:n=768,value=4271,clear=303,ko=465
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10797
+level-up: LOW KICK power=1 acc=100 type=1 prio=0 contact
+1: MUDDY WATER power=95 acc=85 type=11 prio=0
+2: SING power=0 acc=55 type=0 prio=0
+3: COUNTER power=1 acc=100 type=1 prio=-5 contact
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 35487
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SCYTHER L7 OBLIVIOUS [24, 29, 18, 11, 12, 22] ["MUDDY WATER", "SING", "COUNTER", "MEGA KICK"] strength=11286
+Checkpoint: crossing-v1 estimated scout minus keep value -0.044290; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 24/24 status 00 bag [219, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 37978
+wild SKIPLOOM L6: flee or spend medicine; HP 5/24 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	4	item1	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 39870
+battle trainer wins=1 map=1000 | SCYTHER L7 HP 6/24 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[24, 29, 18, 11, 12, 22] status=00
+vs TAILLOW L9 bar 48/48 public types=[0, 2] BST=270
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=6 slower=30. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+3: COUNTER power=1 acc=100 type=1 prio=-5 contact PP 20 physical ability-adjusted acc=100
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 5 physical ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1997 transitions=24084 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=2171,clear=343,ko=1193 2:n=4608,value=3470,clear=1447,ko=3158 3:n=1536,value=1745,clear=298,ko=1238 4:n=4608,value=3025,clear=1300,ko=3308
+Alternative: move4
+commit	5	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=39985 wins=1 status=t47,45: lead fainted

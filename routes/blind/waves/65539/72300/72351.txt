@@ -1,0 +1,91 @@
+#1 frame 9912
+Bedroom PC withdrawn; bag IDs [85]
+battle lab wins=0 map=4003 | KANGASKHAN L5 HP 25/25 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[25, 17, 12, 9, 14, 14] status=00
+vs OMANYTE L8 bar 48/48 public types=[5, 11] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: LOCK-ON power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=382 transitions=13319 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=7909,clear=2049,ko=1023 4:n=3072,value=10601,clear=2658,ko=414
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10688
+battle lab wins=0 map=4003 | KANGASKHAN L5 HP 24/25 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[25, 11, 12, 9, 14, 14] status=00
+vs OMANYTE L8 bar 16/48 public types=[5, 11] BST=355
+Exposure: since previous prompt HP 25 -> 24, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: LOCK-ON power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=57 transitions=9150 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=8328,clear=2139,ko=933 4:n=3072,value=11539,clear=2864,ko=208
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11652
+level-up: ARM THRUST power=15 acc=100 type=1 prio=0 contact
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact
+2: LOCK-ON power=0 acc=100 type=0 prio=0
+3: INGRAIN power=0 acc=100 type=12 prio=0
+4: GIGA DRAIN power=60 acc=100 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 28692
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SMOOCHUM L5: flee or spend medicine; HP 8/31 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	4	item2	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 40750
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: KANGASKHAN L7 SHIELD DUST [31, 23, 16, 10, 17, 17] ["BLAZE KICK", "ARM THRUST", "INGRAIN", "GIGA DRAIN"] strength=11360
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 31/31 status 00 bag [85, 80]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 41723
+Forest: EXEGGUTOR L5; commit on capture, without checking its stats | map 1000 level 7 HP 31/31 status 00 bag [85, 80]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 520, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 43127
+Forest: EXEGGUTOR L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/31 status 01 bag [85, 80]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 520, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 43954
+Forest: EXEGGUTOR L8; commit on capture, without checking its stats | map 1000 level 7 HP 26/31 status 01 bag [85, 80]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 520, encounter 3. Compare potential to capture exposure without seeing stats.
+#9 frame 43954
+wild capture: 4 throws in budget, HP 26/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 44785
+wild capture: 3 throws in budget, HP 15/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 45476
+wild capture: 2 throws in budget, HP 15/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 46169
+wild capture: 1 throws in budget, HP 5/31; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=47101 wins=1 status=lead fainted in field or wild encounter

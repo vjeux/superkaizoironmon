@@ -1,0 +1,90 @@
+#1 frame 9795
+Bedroom PC withdrawn; bag IDs [18]
+battle lab wins=0 map=4003 | GOLEM L5 HP 26/26 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[26, 21, 7, 9, 11, 16] status=00
+vs CUBONE L8 bar 48/48 public types=[4, 4] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=3 slower=40. Not observed enemy speed.
+1: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+3: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+4: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=2948 transitions=17211 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=3486,clear=356,ko=700 3:n=2592,value=3901,clear=954,ko=1638 4:n=2592,value=5490,clear=1260,ko=1332
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10556
+level-up: AURORA BEAM power=65 acc=100 type=15 prio=0
+1: MOONLIGHT power=0 acc=0 type=0 prio=0
+2: PURSUIT power=40 acc=100 type=17 prio=0 contact
+3: FAINT ATTACK power=60 acc=0 type=17 prio=0
+4: SLUDGE BOMB power=90 acc=100 type=3 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 26214
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild JIGGLYPUFF L8: flee or spend medicine; HP 27/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27080
+wild CACTURNE L5: flee or spend medicine; HP 27/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27308
+wild CACTURNE L5: flee or spend medicine; HP 27/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 36848
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GOLEM L7 HUGE POWER [33, 27, 8, 11, 14, 21] ["AURORA BEAM", "PURSUIT", "FAINT ATTACK", "SLUDGE BOMB"] strength=5016
+Checkpoint: crossing-v1 estimated scout minus keep value +0.016041; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 33/33 status 00 bag [18, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 37765
+Forest: HOPPIP L8; commit on capture, without checking its stats | map 1000 level 7 HP 33/33 status 00 bag [18, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 250, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 37992
+wild HOPPIP L8: flee or spend medicine; HP 13/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 38142
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 13/33 status 00 bag [18, 13]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 45488
+wild CRAWDAUNT L8: flee or spend medicine; HP 22/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 46704
+battle trainer wins=1 map=1000 | GOLEM L7 HP 22/33 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[33, 27, 8, 11, 14, 21] status=00
+vs KECLEON L9 bar 48/48 public types=[0, 0] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+2: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+3: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+4: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item1
+Tree: nodes=11404 transitions=44304 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=1473,clear=706,ko=4070 2:n=2064,value=1318,clear=261,ko=1653 3:n=5136,value=1450,clear=698,ko=4077
+Alternative: move3
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=46840 wins=1 status=t47,45: lead fainted

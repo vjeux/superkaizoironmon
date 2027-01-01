@@ -1,0 +1,486 @@
+#1 frame 9793
+Bedroom PC withdrawn; bag IDs [209]
+battle lab wins=0 map=4003 | FERALIGATR L5 HP 24/24 SWARM effective [hp,atk,def,spe,spa,spd]=[24, 8, 18, 14, 15, 14] status=00
+vs ODDISH L8 bar 48/48 public types=[12, 3] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=4 slower=19. Not observed enemy speed.
+1: BLOCK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1149 transitions=15875 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=8357,clear=1817,ko=775 3:n=2592,value=11020,clear=2326,ko=266 4:n=1056,value=8013,clear=713,ko=343
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10360
+battle lab wins=0 map=4003 | FERALIGATR L5 HP 20/24 SWARM effective [hp,atk,def,spe,spa,spd]=[24, 8, 18, 14, 15, 14] status=00
+vs ODDISH L8 bar 11/48 public types=[12, 3] BST=320
+Exposure: since previous prompt HP 24 -> 20, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=4 slower=19. Not observed enemy speed.
+1: BLOCK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=291 transitions=12578 predictor=pressure reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=12281,clear=2576,ko=16 3:n=2592,value=12447,clear=2592,ko=0 4:n=1056,value=12265,clear=1048,ko=8
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11084
+level-up: SELFDESTRUCT power=200 acc=100 type=0 prio=0
+1: BLOCK power=0 acc=100 type=0 prio=0
+2: WRAP power=15 acc=85 type=0 prio=0 contact
+3: SACRED FIRE power=100 acc=95 type=10 prio=0
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36689
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: FERALIGATR L7 SWARM [30, 9, 24, 18, 19, 18] ["BLOCK", "WRAP", "SACRED FIRE", "PETAL DANCE"] strength=33372
+Checkpoint: crossing-v1 estimated scout minus keep value -0.051849; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [209, 65, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38417
+wild DRAGONITE L6: flee or spend medicine; HP 24/30 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39989
+battle trainer wins=1 map=1000 | FERALIGATR L7 HP 24/30 SWARM effective [hp,atk,def,spe,spa,spd]=[30, 9, 24, 18, 19, 18] status=00
+vs SHIFTRY L9 bar 48/48 public types=[12, 17] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: BLOCK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item4: bag id=30 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item4
+Tree: nodes=4963 transitions=39557 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=1536,value=10675,clear=1185,ko=349 3:n=4608,value=11476,clear=3758,ko=838 4:n=4608,value=10757,clear=3576,ko=1024 5:n=1536,value=10753,clear=1191,ko=344
+Alternative: move4
+commit	6	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40751
+battle trainer wins=1 map=1000 | FERALIGATR L7 HP 24/30 SWARM effective [hp,atk,def,spe,spa,spd]=[30, 9, 24, 18, 28, 18] status=00
+vs SHIFTRY L9 bar 2/48 public types=[12, 17] BST=480
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: BLOCK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item4: bag id=30 heal=50
+Exposure: own stages [0, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item4
+Tree: nodes=852 transitions=21445 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=1536,value=12980,clear=1391,ko=145 3:n=4608,value=13647,clear=4330,ko=278 4:n=4608,value=13670,clear=4327,ko=281 5:n=1536,value=12689,clear=1365,ko=171
+Alternative: move3
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 43283
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 35/41 status 00 bag [209, 65, 13, 205, 30]
+legal: press center
+Alternative: press
+commit	8	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#9 frame 51328
+battle trainer wins=2 map=1000 | FERALIGATR L11 HP 41/41 SWARM effective [hp,atk,def,spe,spa,spd]=[41, 12, 35, 25, 28, 26] status=00
+vs PARAS L11 bar 48/48 public types=[6, 12] BST=285
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLOCK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=148 transitions=20062 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=14816,clear=2035,ko=29 3:n=5136,value=15271,clear=5133,ko=3 4:n=5136,value=14772,clear=5051,ko=85
+Alternative: move4
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52141
+battle trainer wins=2 map=1000 | FERALIGATR L12 HP 44/44 SWARM effective [hp,atk,def,spe,spa,spd]=[44, 13, 37, 27, 31, 28] status=00
+vs ARCANINE L11 bar 48/48 public types=[10, 10] BST=555
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: BLOCK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=35128 transitions=83204 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=6482,clear=690,ko=530 3:n=5136,value=7404,clear=2129,ko=1192 4:n=5136,value=7324,clear=2091,ko=1211
+Alternative: move4
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 52541
+battle trainer wins=2 map=1000 | FERALIGATR L12 HP 44/44 SWARM effective [hp,atk,def,spe,spa,spd]=[44, 13, 37, 27, 31, 28] status=00
+vs ARCANINE L11 bar 21/48 public types=[10, 10] BST=555
+Exposure: since previous prompt HP 44 -> 44, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: BLOCK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5168 transitions=50327 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=13642,clear=1932,ko=131 3:n=5136,value=14081,clear=4929,ko=205 4:n=5136,value=13791,clear=4838,ko=294
+Alternative: move4
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53036
+battle trainer wins=2 map=1000 | FERALIGATR L12 HP 33/44 SWARM effective [hp,atk,def,spe,spa,spd]=[44, 13, 37, 27, 31, 28] status=00
+vs ARCANINE L11 bar 21/48 public types=[10, 10] BST=555
+Exposure: since previous prompt HP 44 -> 33, opposing bar 21 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: BLOCK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 2 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+item4: bag id=30 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item4
+Tree: nodes=10124 transitions=56571 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=1536,value=12310,clear=1372,ko=149 3:n=4608,value=12508,clear=4155,ko=416 4:n=4608,value=12517,clear=4170,ko=409 5:n=1536,value=12190,clear=1363,ko=168
+Alternative: move3
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54370
+level-up: DRILL PECK power=80 acc=100 type=2 prio=0 contact
+1: BLOCK power=0 acc=100 type=0 prio=0
+2: WRAP power=15 acc=85 type=0 prio=0 contact
+3: SACRED FIRE power=100 acc=95 type=10 prio=0
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	13	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#14 frame 55184
+battle trainer wins=2 map=1000 | FERALIGATR L13 HP 13/47 SWARM effective [hp,atk,def,spe,spa,spd]=[47, 13, 39, 29, 33, 30] status=00
+vs MASQUERAIN L11 bar 48/48 public types=[6, 2] BST=414
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 2 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+item4: bag id=30 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2 item4
+Tree: nodes=3992 transitions=37157 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(4) cure=None weather=None 1:n=864,value=11824,clear=737,ko=126 2:n=2256,value=12340,clear=1947,ko=304 3:n=4320,value=12745,clear=3971,ko=345 4:n=864,value=11954,clear=731,ko=132 5:n=4320,value=13677,clear=4110,ko=207
+Alternative: move3
+commit	14	item4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55957
+battle trainer wins=2 map=1000 | FERALIGATR L13 HP 47/47 SWARM effective [hp,atk,def,spe,spa,spd]=[47, 13, 39, 29, 33, 30] status=00
+vs MASQUERAIN L11 bar 48/48 public types=[6, 2] BST=414
+Exposure: since previous prompt HP 13 -> 47, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 2 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3023 transitions=31945 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14723,clear=1511,ko=25 2:n=1536,value=14723,clear=1514,ko=22 3:n=4608,value=14939,clear=4558,ko=46 4:n=4608,value=14716,clear=4537,ko=68
+Alternative: move4
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 56869
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 50/50 status 00 bag [209, 65, 13, 205]
+legal: press center
+Alternative: center
+commit	16	press	Preserve high health and avoid extra wild encounters on the return trip.
+#17 frame 58712
+battle trainer wins=3 map=1000 | FERALIGATR L14 HP 50/50 SWARM effective [hp,atk,def,spe,spa,spd]=[50, 14, 42, 31, 36, 32] status=00
+vs SEEDOT L11 bar 48/48 public types=[12, 12] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 1 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=267 transitions=19939 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15181,clear=4608,ko=0 2:n=1536,value=15051,clear=1536,ko=0 3:n=4608,value=15330,clear=4608,ko=0 4:n=1536,value=15089,clear=1536,ko=0
+Alternative: move1
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 59509
+battle trainer wins=3 map=1000 | FERALIGATR L15 HP 53/53 SWARM effective [hp,atk,def,spe,spa,spd]=[53, 15, 45, 33, 37, 34] status=00
+vs LICKITUNG L12 bar 48/48 public types=[0, 0] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 0 special ability-adjusted acc=95 unavailable
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1207 transitions=35620 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14778,clear=5131,ko=5 2:n=2064,value=14527,clear=2048,ko=16 4:n=5136,value=14876,clear=5131,ko=5
+Alternative: move1
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 59815
+battle trainer wins=3 map=1000 | FERALIGATR L15 HP 53/53 SWARM effective [hp,atk,def,spe,spa,spd]=[53, 15, 45, 33, 37, 34] status=01
+vs LICKITUNG L12 bar 1/48 public types=[0, 0] BST=385
+Exposure: since previous prompt HP 53 -> 53, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 0 special ability-adjusted acc=95 unavailable
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 18 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=6864 transitions=43764 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13470,clear=4614,ko=294 2:n=2064,value=13436,clear=1853,ko=119 4:n=5136,value=13470,clear=4614,ko=294
+Alternative: move1
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 60031
+battle trainer wins=3 map=1000 | FERALIGATR L15 HP 42/53 SWARM effective [hp,atk,def,spe,spa,spd]=[53, 15, 45, 33, 37, 34] status=01
+vs LICKITUNG L12 bar 1/48 public types=[0, 0] BST=385
+Exposure: since previous prompt HP 53 -> 42, opposing bar 1 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 0 special ability-adjusted acc=95 unavailable
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 18 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4 item2
+Tree: nodes=3866 transitions=46072 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=11628,clear=3804,ko=721 2:n=1536,value=11475,clear=1255,ko=252 4:n=4608,value=11628,clear=3804,ko=721 5:n=1536,value=10799,clear=1197,ko=298
+Alternative: move1
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 60651
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 42/53 status 00 bag [209, 65, 13, 205, 77]
+legal: press center
+Alternative: press
+commit	21	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#22 frame 72118
+battle trainer wins=4 map=1000 | FERALIGATR L15 HP 53/53 SWARM effective [hp,atk,def,spe,spa,spd]=[53, 15, 45, 33, 37, 34] status=00
+vs CLAMPERL L11 bar 48/48 public types=[11, 11] BST=345
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=198 transitions=21508 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15210,clear=4608,ko=0 2:n=1536,value=15186,clear=1536,ko=0 3:n=1536,value=15190,clear=1536,ko=0 4:n=4608,value=15442,clear=4608,ko=0
+Alternative: move1
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 73240
+battle trainer wins=4 map=1000 | FERALIGATR L16 HP 51/56 SWARM effective [hp,atk,def,spe,spa,spd]=[56, 15, 48, 35, 40, 36] status=00
+vs HARIYAMA L11 bar 29/48 public types=[1, 1] BST=474
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=0 slower=4. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=3193 transitions=29539 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14531,clear=4536,ko=71 2:n=1536,value=14144,clear=1493,ko=41 3:n=4608,value=14571,clear=4540,ko=67 4:n=1536,value=14443,clear=1506,ko=29
+Alternative: move1
+commit	23	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 73568
+battle trainer wins=4 map=1000 | FERALIGATR L16 HP 43/56 SWARM effective [hp,atk,def,spe,spa,spd]=[56, 15, 48, 35, 40, 36] status=00
+vs HARIYAMA L11 bar 29/48 public types=[1, 1] BST=474
+Exposure: since previous prompt HP 51 -> 43, opposing bar 29 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=0 slower=4. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=2226 transitions=29835 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14319,clear=4557,ko=51 2:n=1536,value=14065,clear=1509,ko=26 3:n=4608,value=14360,clear=4562,ko=46 4:n=1536,value=14271,clear=1516,ko=20
+Alternative: move1
+commit	24	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 74079
+battle trainer wins=4 map=1000 | FERALIGATR L16 HP 38/56 SWARM effective [hp,atk,def,spe,spa,spd]=[56, 15, 48, 35, 40, 36] status=00
+vs HARIYAMA L11 bar 4/48 public types=[1, 1] BST=474
+Exposure: since previous prompt HP 43 -> 38, opposing bar 29 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=0 slower=4. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=17 transitions=13681 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14694,clear=4608,ko=0 2:n=1536,value=14496,clear=1536,ko=0 3:n=1536,value=14653,clear=1536,ko=0 4:n=4608,value=14694,clear=4608,ko=0
+Alternative: move4
+commit	25	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 74869
+battle trainer wins=4 map=1000 | FERALIGATR L17 HP 41/59 SWARM effective [hp,atk,def,spe,spa,spd]=[59, 16, 50, 36, 42, 38] status=00
+vs NOCTOWL L11 bar 48/48 public types=[0, 2] BST=442
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 19 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1116 transitions=29728 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14290,clear=4606,ko=2 2:n=1536,value=14169,clear=1533,ko=3 3:n=4608,value=14457,clear=4608,ko=0 4:n=1536,value=14247,clear=1533,ko=3
+Alternative: move1
+commit	26	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 75132
+battle trainer wins=4 map=1000 | FERALIGATR L17 HP 35/59 SWARM effective [hp,atk,def,spe,spa,spd]=[59, 16, 50, 36, 42, 38] status=00
+vs NOCTOWL L11 bar 18/48 public types=[0, 2] BST=442
+Exposure: since previous prompt HP 41 -> 35, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 19 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=190 transitions=20476 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14236,clear=4607,ko=1 2:n=1536,value=14136,clear=1536,ko=0 3:n=4608,value=14418,clear=4608,ko=0 4:n=1536,value=14231,clear=1536,ko=0
+Alternative: move1
+commit	27	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 75724
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 35/59 status 00 bag [209, 65, 13, 205, 77]
+legal: press center
+Alternative: press
+commit	28	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#29 frame 76669
+wild DRAGONITE L6: flee or spend medicine; HP 35/59 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	29	flee	Avoid exposure and preserve medicine on a wild encounter.
+#30 frame 89510
+battle trainer wins=5 map=1000 | FERALIGATR L17 HP 59/59 SWARM effective [hp,atk,def,spe,spa,spd]=[59, 16, 50, 36, 42, 38] status=00
+vs HARIYAMA L14 bar 48/48 public types=[1, 1] BST=474
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3046 transitions=35593 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14804,clear=4602,ko=6 2:n=1536,value=14315,clear=1516,ko=20 3:n=4608,value=14731,clear=4588,ko=20 4:n=1536,value=14653,clear=1528,ko=8
+Alternative: move3
+commit	30	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 89854
+battle trainer wins=5 map=1000 | FERALIGATR L17 HP 59/59 SWARM effective [hp,atk,def,spe,spa,spd]=[59, 16, 50, 36, 42, 38] status=00
+vs HARIYAMA L14 bar 17/48 public types=[1, 1] BST=474
+Exposure: since previous prompt HP 59 -> 59, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 19 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=170 transitions=16471 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15494,clear=4608,ko=0 2:n=1536,value=15052,clear=1536,ko=0 3:n=4608,value=15379,clear=4608,ko=0 4:n=1536,value=15291,clear=1536,ko=0
+Alternative: move3
+commit	31	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 100203
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 18 HP 62/62 status 00 bag [209, 65, 13, 205, 77, 38]
+legal: rival skip
+Alternative: skip
+commit	32	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#33 frame 102630
+battle trainer wins=6 map=3041 | FERALIGATR L18 HP 62/62 SWARM effective [hp,atk,def,spe,spa,spd]=[62, 17, 53, 38, 45, 40] status=00
+vs SLUGMA L14 bar 48/48 public types=[10, 10] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=1441 transitions=32512 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15070,clear=4607,ko=1 2:n=1536,value=14902,clear=1535,ko=1 3:n=4608,value=15086,clear=4607,ko=1 4:n=1536,value=15056,clear=1536,ko=0
+Alternative: move1
+commit	33	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 103280
+battle trainer wins=6 map=3041 | FERALIGATR L18 HP 56/62 SWARM effective [hp,atk,def,spe,spa,spd]=[62, 17, 53, 38, 45, 40] status=00
+vs SLUGMA L14 bar 4/48 public types=[10, 10] BST=250
+Exposure: since previous prompt HP 62 -> 56, opposing bar 48 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=21 transitions=13187 predictor=pressure reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15233,clear=4608,ko=0 2:n=1536,value=15150,clear=1536,ko=0 3:n=1536,value=15196,clear=1536,ko=0 4:n=4608,value=15233,clear=4608,ko=0
+Alternative: move4
+commit	34	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 104066
+battle trainer wins=6 map=3041 | FERALIGATR L18 HP 53/62 SWARM effective [hp,atk,def,spe,spa,spd]=[62, 17, 53, 38, 45, 40] status=00
+vs ODDISH L14 bar 45/48 public types=[12, 3] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 19 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=287 transitions=20444 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14875,clear=4608,ko=0 2:n=1536,value=14775,clear=1536,ko=0 3:n=4608,value=15072,clear=4608,ko=0 4:n=1536,value=14773,clear=1536,ko=0
+Alternative: move1
+commit	35	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 105580
+wild WYNAUT L5: flee or spend medicine; HP 53/62 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	36	flee	Avoid exposure and preserve medicine on a wild encounter.
+#37 frame 121394
+battle trainer wins=7 map=6002 | FERALIGATR L18 HP 62/62 SWARM effective [hp,atk,def,spe,spa,spd]=[62, 17, 53, 38, 45, 40] status=00
+vs ELECTABUZZ L15 bar 48/48 public types=[13, 13] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=3607 transitions=37257 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14783,clear=1510,ko=26 2:n=1536,value=14699,clear=1506,ko=30 3:n=4608,value=15226,clear=4583,ko=25 4:n=4608,value=15140,clear=4574,ko=34
+Alternative: move4
+commit	37	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#38 frame 122056
+battle trainer wins=7 map=6002 | FERALIGATR L18 HP 55/62 SWARM effective [hp,atk,def,spe,spa,spd]=[62, 17, 53, 38, 45, 40] status=08
+vs ELECTABUZZ L15 bar 2/48 public types=[13, 13] BST=490
+Exposure: since previous prompt HP 62 -> 55, opposing bar 48 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+item5: bag id=38 heal=0
+legal: move1 move2 move3 move4 item2 item5
+Tree: nodes=72 transitions=15120 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=Some(5) weather=None 1:n=4176,value=15666,clear=4176,ko=0 2:n=720,value=15342,clear=719,ko=1 3:n=2112,value=15642,clear=2112,ko=0 4:n=4176,value=15735,clear=4176,ko=0 5:n=720,value=14499,clear=718,ko=2 6:n=720,value=15270,clear=719,ko=1
+Alternative: move1
+commit	38	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#39 frame 123711
+battle trainer wins=7 map=6002 | FERALIGATR L19 HP 8/65 SWARM effective [hp,atk,def,spe,spa,spd]=[65, 17, 56, 40, 46, 42] status=08
+vs GROVYLE L17 bar 35/48 public types=[12, 12] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+item5: bag id=38 heal=0
+legal: move1 move2 move3 move4 item2 item5
+Tree: nodes=647 transitions=22457 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=Some(5) weather=None 1:n=720,value=-147,clear=41,ko=679 2:n=720,value=-1000,clear=0,ko=720 3:n=4176,value=6435,clear=2081,ko=2095 4:n=720,value=-937,clear=3,ko=717 5:n=4176,value=7405,clear=2491,ko=1685 6:n=2112,value=4281,clear=774,ko=1338
+Alternative: move3
+commit	39	item2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#40 frame 124566
+battle trainer wins=7 map=6002 | FERALIGATR L19 HP 9/65 SWARM effective [hp,atk,def,spe,spa,spd]=[65, 17, 56, 40, 46, 28] status=08
+vs GROVYLE L17 bar 35/48 public types=[12, 12] BST=405
+Exposure: since previous prompt HP 8 -> 9, opposing bar 35 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+item4: bag id=38 heal=0
+legal: move1 move2 move3 move4 item4
+Tree: nodes=110 transitions=14027 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=Some(4) weather=None 1:n=2256,value=176,clear=178,ko=2078 2:n=864,value=-864,clear=8,ko=856 3:n=4320,value=6545,clear=2180,ko=2140 4:n=864,value=-778,clear=13,ko=851 6:n=4320,value=584,clear=466,ko=3854
+Alternative: item4
+commit	40	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=124881 wins=7 status=done: lead fainted

@@ -1,0 +1,154 @@
+#1 frame 9826
+Bedroom PC withdrawn; bag IDs [26]
+battle lab wins=0 map=4003 | AIPOM L5 HP 22/22 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[22, 10, 8, 22, 7, 9] status=00
+vs SHEDINJA L8 bar 48/48 public types=[6, 7] BST=236
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+2: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+3: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+4: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2940 transitions=17826 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=3072,value=3238,clear=978,ko=2094 3:n=3072,value=2954,clear=914,ko=2157
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10462
+level-up: EXPLOSION power=250 acc=100 type=0 prio=0
+1: FLATTER power=0 acc=100 type=17 prio=0
+2: ROCK TOMB power=50 acc=80 type=5 prio=0
+3: ICE BEAM power=95 acc=100 type=15 prio=0
+4: HYPER VOICE power=90 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36487
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: AIPOM L7 DRIZZLE [27, 12, 9, 28, 8, 11] ["FLATTER", "ROCK TOMB", "ICE BEAM", "HYPER VOICE"] strength=15624
+Checkpoint: crossing-v1 estimated scout minus keep value +0.058981; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 27/27 status 00 bag [26, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37464
+Forest: DODRIO L6; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 460, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38306
+Forest: DODRIO L8; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 8, public BST 460, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 39167
+Forest: BELLSPROUT L8; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 300, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 40022
+Forest: DODRIO L6; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 460, encounter 4. Compare potential to capture exposure without seeing stats.
+#8 frame 41277
+Forest: GEODUDE L9; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 9, public BST 300, encounter 5. Compare potential to capture exposure without seeing stats.
+#9 frame 42060
+Forest: DODRIO L5; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 5, public BST 460, encounter 6. Compare potential to capture exposure without seeing stats.
+#10 frame 42957
+Forest: ELECTABUZZ L8; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: pass
+commit	10	catch	Forest candidate: level 8, public BST 490, encounter 7. Compare potential to capture exposure without seeing stats.
+#11 frame 42957
+wild capture: 4 throws in budget, HP 27/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 43776
+wild capture: 3 throws in budget, HP 27/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 44509
+wild capture: 2 throws in budget, HP 27/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 45332
+wild capture: 1 throws in budget, HP 1/27; a failed throw gives the opponent a turn.
+item0: id=26 heal=50
+item1: id=13 heal=20
+Exposure: item0: If the observed 26 HP loss repeats: failed throw or failed escape -> 0 HP; heal 50 then take a hit -> 1 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 26 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 0 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0 item1
+Alternative: ball
+commit	14	item0	Survive another observed hit before risking a throw.
+#15 frame 46116
+wild capture: 1 throws in budget, HP 27/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	15	ball	Spend one reserved capture attempt without attacking the wild target.
+#16 frame 50287
+battle trainer wins=1 map=1000 | AIPOM L7 HP 27/27 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[27, 12, 9, 28, 8, 11] status=00
+vs OMASTAR L9 bar 48/48 public types=[5, 11] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+2: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+3: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+4: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=18141 transitions=51750 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=5136,value=384,clear=307,ko=4317 3:n=5136,value=420,clear=267,ko=4216 4:n=2064,value=414,clear=129,ko=1739
+Alternative: move2
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 50718
+battle trainer wins=1 map=1000 | AIPOM L7 HP 14/27 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[27, 12, 9, 28, 8, 11] status=00
+vs OMASTAR L9 bar 46/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 27 -> 14, opposing bar 48 -> 46. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+2: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+3: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+4: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=9254 transitions=36803 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=Some(2) 2:n=1536,value=-507,clear=44,ko=1467 3:n=1536,value=-488,clear=33,ko=1440 4:n=4608,value=-342,clear=165,ko=4320 5:n=4608,value=-129,clear=210,ko=4202
+Alternative: move4
+commit	17	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 51497
+battle trainer wins=1 map=1000 | AIPOM L7 HP 14/27 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[27, 12, 9, 28, 8, 11] status=00
+vs OMASTAR L9 bar 46/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 14 -> 14, opposing bar 46 -> 46. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+2: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+3: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+4: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4323 transitions=28211 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=2064,value=-627,clear=48,ko=2002 3:n=5136,value=-533,clear=123,ko=4895 4:n=5136,value=-593,clear=129,ko=4963
+Alternative: move4
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 52102
+battle trainer wins=1 map=1000 | AIPOM L7 HP 2/27 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[27, 12, 9, 28, 8, 11] status=00
+vs OMASTAR L9 bar 45/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 14 -> 2, opposing bar 46 -> 45. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: FLATTER power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+2: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+3: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+4: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=674 transitions=14337 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=2064,value=-1000,clear=0,ko=2064 3:n=5136,value=-861,clear=36,ko=5054 4:n=5136,value=-997,clear=1,ko=5135
+Alternative: move4
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=52382 wins=1 status=t47,45: lead fainted
