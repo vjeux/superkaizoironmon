@@ -1,0 +1,52 @@
+#1 frame 9807
+Bedroom PC withdrawn; bag IDs [209]
+battle lab wins=0 map=4003 | TOGETIC L5 HP 21/21 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[21, 15, 19, 6, 10, 12] status=00
+vs GOLBAT L8 bar 48/48 public types=[3, 2] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: POUND power=40 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EGG BOMB power=100 acc=75 type=0 prio=0 PP 10 physical ability-adjusted acc=75
+4: SUBSTITUTE power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4565 transitions=18374 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=3263,clear=829,ko=1762 2:n=1056,value=1901,clear=230,ko=825 3:n=2592,value=3053,clear=788,ko=1803
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10239
+battle lab wins=0 map=4003 | TOGETIC L5 HP 12/21 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[21, 15, 19, 6, 10, 12] status=00
+vs GOLBAT L8 bar 1/48 public types=[3, 2] BST=455
+Exposure: since previous prompt HP 21 -> 12, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+2: POUND power=40 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EGG BOMB power=100 acc=75 type=0 prio=0 PP 10 physical ability-adjusted acc=75
+4: SUBSTITUTE power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=18 transitions=7121 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=8320,clear=732,ko=324 2:n=2592,value=11355,clear=2381,ko=211 3:n=2592,value=8862,clear=1901,ko=691
+Alternative: move3
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 25417
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild capture: 5 throws in budget, HP 13/27; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	3	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#4 frame 27748
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+wild BARBOACH L5: flee or spend medicine; HP 13/27 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28020
+wild BARBOACH L5: flee or spend medicine; HP 8/27 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	5	item2	Treat urgent damage or status in battle before attempting another escape.
+Checkpoint: keep the legal runner; the Route 1 helper is not a candidate.
+Checkpoint: trapped after rejected Run. Ball types [4], bag [209, 217, 195], available medicines [].
+ended: frames=38959 wins=1 status=t47,45: confirmed wild escape lock: review remaining legal resources

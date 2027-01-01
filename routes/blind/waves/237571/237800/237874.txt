@@ -1,0 +1,69 @@
+#1 frame 9826
+Bedroom PC withdrawn; bag IDs [207]
+battle lab wins=0 map=4003 | SPHEAL L5 HP 20/20 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[20, 9, 10, 13, 9, 9] status=00
+vs SWINUB L8 bar 48/48 public types=[15, 4] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=8 slower=11. Not observed enemy speed.
+1: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+2: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+4: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3343 transitions=17300 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2592,value=2659,clear=712,ko=1879 3:n=2592,value=4439,clear=1057,ko=1535 4:n=1056,value=2473,clear=275,ko=780
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10496
+battle lab wins=0 map=4003 | SPHEAL L5 HP 20/20 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[20, 9, 10, 13, 9, 9] status=00
+vs SWINUB L8 bar 17/48 public types=[15, 4] BST=250
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=8 slower=11. Not observed enemy speed.
+1: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+2: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+4: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=659 transitions=11747 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1056,value=6947,clear=627,ko=429 3:n=2592,value=8760,clear=1885,ko=707 4:n=2592,value=8267,clear=1792,ko=800
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11412
+level-up: SUPERPOWER power=120 acc=100 type=1 prio=0 contact
+1: SLUDGE power=65 acc=100 type=3 prio=0
+2: YAWN power=0 acc=100 type=0 prio=0
+3: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact
+4: SLASH power=70 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37375
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SPHEAL L7 DRIZZLE [24, 11, 12, 16, 11, 11] ["SLUDGE", "SUPERPOWER", "DYNAMICPUNCH", "SLASH"] strength=12672
+Checkpoint: crossing-v1 estimated scout minus keep value +0.040219; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 24/24 status 00 bag [207, 17, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38348
+Forest: LOUDRED L5; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [207, 17, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 360, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 39154
+Forest: CACTURNE L6; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [207, 17, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 475, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 39473
+wild CACTURNE L6: flee or spend medicine; HP 14/24 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 39789
+wild CACTURNE L6: flee or spend medicine; HP 4/24 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	8	item2	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=40739 wins=1 status=lead fainted in field or wild encounter

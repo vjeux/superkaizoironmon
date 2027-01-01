@@ -1,0 +1,73 @@
+#1 frame 9791
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | FLYGON L5 HP 23/23 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[23, 17, 20, 10, 12, 10] status=00
+vs PSYDUCK L8 bar 48/48 public types=[11, 11] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=3 slower=37. Not observed enemy speed.
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MIRROR COAT power=1 acc=100 type=14 prio=-5 PP 20 special ability-adjusted acc=100
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 5 physical ability-adjusted acc=97
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2934 transitions=18124 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=5647,clear=384,ko=384 2:n=768,value=5774,clear=390,ko=378 3:n=2304,value=7024,clear=1385,ko=919 4:n=2304,value=7482,clear=1462,ko=842
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10144
+battle lab wins=0 map=4003 | FLYGON L5 HP 13/23 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[23, 17, 20, 10, 12, 10] status=00
+vs PSYDUCK L8 bar 20/48 public types=[11, 11] BST=320
+Exposure: since previous prompt HP 23 -> 13, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=3 slower=37. Not observed enemy speed.
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MIRROR COAT power=1 acc=100 type=14 prio=-5 PP 20 special ability-adjusted acc=100
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 4 physical ability-adjusted acc=97
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=73 transitions=8105 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3237,clear=243,ko=525 2:n=768,value=1759,clear=158,ko=610 3:n=2304,value=11192,clear=2090,ko=214 4:n=2304,value=11025,clear=2060,ko=244
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 27610
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild WEEZING L3: flee or spend medicine; HP 27/29 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27626
+wild capture: 5 throws in budget, HP 27/29; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	4	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#5 frame 37071
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+Checkpoint: keep the legal runner; the Route 1 helper is not a candidate.
+wild DUSCLOPS L5: flee or spend medicine; HP 27/29 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37373
+wild DUSCLOPS L5: flee or spend medicine; HP 24/29 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 38710
+battle trainer wins=1 map=1000 | FLYGON L7 HP 24/29 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[29, 23, 26, 13, 15, 12] status=00
+vs DEOXYS L9 bar 48/48 public types=[14, 14] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: MIRROR COAT power=1 acc=100 type=14 prio=-5 PP 20 special ability-adjusted acc=100
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 5 physical ability-adjusted acc=97
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=13161 transitions=50931 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=6360,clear=2156,ko=2173 2:n=1536,value=6065,clear=715,ko=787 3:n=1536,value=6034,clear=702,ko=770 4:n=4608,value=6628,clear=2295,ko=2196
+Alternative: move1
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=38860 wins=1 status=t47,45: lead fainted

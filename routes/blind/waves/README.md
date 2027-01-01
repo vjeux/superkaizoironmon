@@ -180,6 +180,12 @@ Tauros used Spore. Snore knocked it out, flinched Delcatty twice, then finished 
 
 [Typhlosion, 235,349](225283/235300/235349.txt), got to the first basement of Rock Tunnel. Crunch removed 19 of Lanturn's 48 columns and Mega Kick took 50 HP. At 39/115 Typhlosion chose Crunch again over Confusion. Lanturn survived and a second Mega Kick ended the run. The model assigned 2,124 clears in 4,608 samples to Crunch versus 2,049 in 4,608 to Confusion. This was a close modeled choice, not a replay of the alternative. [Tape](225283/235300/235349.route) · [221 reviews](225283/235300/235349.tsv) · [third badge at 321,175](225283/235300/235349.badges.tsv). Extra stock replay matched at frame 352,609 with 51 wins; expanded little-endian u16 SHA-256 `4a6ada87c445560aaedd063243124c70f97d1e078449ed798b480b2a445905f5`.
 
+## Wave 237,571: converting Pewter visits
+
+[Games 237,571–249,858](237571/README.md) added 12,288 draws and 103,718 reviews. Twenty-six beat Brock, one reached Route 25, none beat Surge. Of the 173 flags, 130 are holds and six had no legal starter. The [rolling comparison](237571/STRATEGY.md) has 198 versus 181 Boulder Badges but only 18 versus 28 Route 25 arrivals in equal groups of 73,728. These mixed cohorts predate the scouting experiment. They do not demonstrate an improvement.
+
+[Snorlax, 242,886](237571/242800/242886.txt), reached Vermilion Gym with 43 trainer victories. At 14/161 HP, confused, it chose Extrasensory against Crobat over a Potion. The model gave the Potion ten more clears out of 4,320 samples but scored saving medicine higher. Snorlax hurt itself instead of attacking, and Crobat used Outrage. It is worth testing whether the player overvalues keeping a Potion while confused at low health. The counterfactual result is unknown.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

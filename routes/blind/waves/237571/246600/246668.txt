@@ -1,0 +1,53 @@
+#1 frame 9905
+Bedroom PC withdrawn; bag IDs [107]
+battle lab wins=0 map=4003 | RHYHORN L5 HP 20/20 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[20, 7, 12, 9, 12, 15] status=00
+vs PIDGEY L8 bar 48/48 public types=[0, 2] BST=251
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=5 slower=36. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+3: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4868 transitions=20775 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2592,value=726,clear=336,ko=2254 2:n=2592,value=2128,clear=607,ko=1983 3:n=1056,value=386,clear=110,ko=945
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10544
+battle lab wins=0 map=4003 | RHYHORN L5 HP 20/20 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[20, 7, 12, 9, 12, 15] status=00
+vs PIDGEY L8 bar 18/48 public types=[0, 2] BST=251
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=5 slower=36. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: ERUPTION power=150 acc=100 type=10 prio=0 PP 4 special ability-adjusted acc=100
+3: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=233 transitions=10661 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2592,value=8838,clear=1905,ko=687 2:n=2592,value=12295,clear=2563,ko=29 3:n=1056,value=8305,clear=734,ko=322
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 27557
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild EEVEE L3: flee or spend medicine; HP 17/22 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 37207
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: RHYHORN L6 SAND STREAM [22, 8, 13, 9, 14, 17] ["GIGA DRAIN", "ERUPTION", "CONSTRICT", "DIG"] strength=10764
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 22/22 status 00 bag [107, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 38216
+Forest: CHIMECHO L8; commit on capture, without checking its stats | map 1000 level 6 HP 22/22 status 00 bag [107, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 8, public BST 425, encounter 1. Compare potential to capture exposure without seeing stats.
+ended: frames=38440 wins=1 status=lead fainted in field or wild encounter

@@ -1,0 +1,173 @@
+#1 frame 9748
+Bedroom PC withdrawn; bag IDs [19]
+battle lab wins=0 map=4003 | RATICATE L5 HP 27/27 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[27, 11, 7, 7, 17, 15] status=00
+vs LARVITAR L8 bar 48/48 public types=[5, 4] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+4: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=265 transitions=11333 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=7304,clear=1907,ko=1165 3:n=3072,value=9476,clear=2397,ko=675
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10711
+level-up: WEATHER BALL power=50 acc=100 type=0 prio=0
+1: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact
+3: MAGICAL LEAF power=60 acc=0 type=12 prio=0
+4: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 27232
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild GIRAFARIG L5: flee or spend medicine; HP 20/35 status=00
+item0: id=19 heal=999
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27510
+wild GIRAFARIG L5: flee or spend medicine; HP 5/35 status=00
+item0: id=19 heal=999
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: flee
+commit	4	item2	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 28110
+wild GIRAFARIG L5: flee or spend medicine; HP 19/35 status=00
+item0: id=19 heal=999
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37652
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: RATICATE L7 VOLT ABSORB [35, 13, 8, 8, 22, 19] ["WEATHER BALL", "LEECH LIFE", "MAGICAL LEAF", "VOLT TACKLE"] strength=8256
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 35/35 status 00 bag [19, 190]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 38629
+Forest: MAROWAK L6; commit on capture, without checking its stats | map 1000 level 7 HP 35/35 status 00 bag [19, 190]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 425, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 39403
+Forest: STARMIE L8; commit on capture, without checking its stats | map 1000 level 7 HP 35/35 status 00 bag [19, 190]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 520, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 39403
+wild capture: 4 throws in budget, HP 35/35; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40292
+wild capture: 3 throws in budget, HP 35/35; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 40883
+wild capture: 2 throws in budget, HP 35/35; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 41632
+wild capture: 1 throws in budget, HP 20/35; a failed throw gives the opponent a turn.
+item0: id=19 heal=999
+Exposure: item0: If the observed 15 HP loss repeats: failed throw or failed escape -> 5 HP; heal 999 then take a hit -> 20 HP; heal then two hits -> 5 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 42223
+wild STARMIE L8: flee or spend medicine; HP 20/35 status=00
+item0: id=19 heal=999
+legal: flee item0
+Alternative: item0
+commit	13	flee	Avoid exposure and preserve medicine on a wild encounter.
+#14 frame 42373
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 20/35 status 00 bag [19, 190]
+legal: press center
+Alternative: press
+commit	14	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#15 frame 51113
+battle trainer wins=1 map=1000 | RATICATE L7 HP 35/35 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[35, 13, 8, 8, 22, 19] status=00
+vs AERODACTYL L9 bar 48/48 public types=[5, 2] BST=515
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+4: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2361 transitions=31261 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=7458,clear=853,ko=683 2:n=1536,value=7408,clear=849,ko=687 3:n=4608,value=7910,clear=2681,ko=1927 4:n=4608,value=8935,clear=2989,ko=1619
+Alternative: move3
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 51565
+battle trainer wins=1 map=1000 | RATICATE L7 HP 25/35 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[35, 13, 8, 8, 22, 19] status=00
+vs AERODACTYL L9 bar 5/48 public types=[5, 2] BST=515
+Exposure: since previous prompt HP 35 -> 25, opposing bar 48 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+4: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=19 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=109 transitions=16618 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=10633,clear=649,ko=215 2:n=864,value=10436,clear=639,ko=225 3:n=4320,value=12081,clear=3620,ko=700 4:n=4320,value=11894,clear=3580,ko=740 5:n=2256,value=11073,clear=1739,ko=517
+Alternative: move4
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 52883
+battle trainer wins=1 map=1000 | RATICATE L10 HP 35/45 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[45, 17, 9, 9, 30, 26] status=00
+vs ABSOL L9 bar 48/48 public types=[17, 17] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 19 special ability-adjusted acc=100
+4: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=19 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=2528 transitions=33677 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2256,value=11172,clear=1812,ko=444 2:n=4320,value=11405,clear=3520,ko=800 3:n=864,value=10894,clear=675,ko=189 4:n=4320,value=11976,clear=3717,ko=603 5:n=864,value=10564,clear=662,ko=202
+Alternative: move2
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 53350
+battle trainer wins=1 map=1000 | RATICATE L10 HP 25/45 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[45, 17, 9, 9, 30, 26] status=00
+vs ABSOL L9 bar 7/48 public types=[17, 17] BST=465
+Exposure: since previous prompt HP 35 -> 25, opposing bar 48 -> 7. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 19 special ability-adjusted acc=100
+4: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=19 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=103 transitions=18869 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=12833,clear=784,ko=80 2:n=864,value=12788,clear=778,ko=86 3:n=4320,value=13240,clear=4022,ko=298 4:n=2256,value=13012,clear=2076,ko=180 5:n=4320,value=13276,clear=3927,ko=393
+Alternative: move3
+commit	18	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 54039
+battle trainer wins=1 map=1000 | RATICATE L10 HP 31/45 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[45, 17, 9, 9, 30, 26] status=00
+vs ABSOL L9 bar 7/48 public types=[17, 17] BST=465
+Exposure: since previous prompt HP 25 -> 31, opposing bar 7 -> 7. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: WEATHER BALL power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+2: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 19 special ability-adjusted acc=100
+4: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=30 transitions=13972 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13294,clear=1431,ko=105 2:n=1536,value=13058,clear=1402,ko=134 3:n=4608,value=14059,clear=4487,ko=121 4:n=4608,value=13868,clear=4450,ko=158
+Alternative: move4
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=54181 wins=1 status=t47,45: lead fainted

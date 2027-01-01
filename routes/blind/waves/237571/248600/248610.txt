@@ -1,0 +1,64 @@
+#1 frame 9861
+Bedroom PC withdrawn; bag IDs [39]
+battle lab wins=0 map=4003 | QWILFISH L5 HP 23/23 CLOUD NINE effective [hp,atk,def,spe,spa,spd]=[23, 16, 11, 5, 15, 15] status=00
+vs AERODACTYL L8 bar 48/48 public types=[5, 2] BST=515
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+3: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+4: RAZOR WIND power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: RAZOR WIND requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1499 transitions=15020 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=6004,clear=1606,ko=1466 4:n=3072,value=1329,clear=538,ko=2534
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10272
+battle lab wins=0 map=4003 | QWILFISH L5 HP 15/23 CLOUD NINE effective [hp,atk,def,spe,spa,spd]=[23, 16, 11, 5, 15, 15] status=00
+vs AERODACTYL L8 bar 19/48 public types=[5, 2] BST=515
+Exposure: since previous prompt HP 23 -> 15, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+2: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+3: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 4 special ability-adjusted acc=80
+4: RAZOR WIND power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: RAZOR WIND requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=155 transitions=12798 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=11505,clear=2858,ko=214 4:n=3072,value=3322,clear=995,ko=2077
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11424
+level-up: AERIAL ACE power=60 acc=0 type=2 prio=0 contact
+1: MUD SPORT power=0 acc=100 type=4 prio=0
+2: EARTHQUAKE power=100 acc=100 type=4 prio=0
+3: HYDRO PUMP power=120 acc=80 type=11 prio=0
+4: RAZOR WIND power=80 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 11881
+level-up: CROSS CHOP power=100 acc=80 type=1 prio=0 contact
+1: AERIAL ACE power=60 acc=0 type=2 prio=0 contact
+2: EARTHQUAKE power=100 acc=100 type=4 prio=0
+3: HYDRO PUMP power=120 acc=80 type=11 prio=0
+4: RAZOR WIND power=80 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 28331
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild RATICATE L3: flee or spend medicine; HP 13/34 status=10
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 28630
+wild RATICATE L3: flee or spend medicine; HP 9/34 status=10
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	6	item2	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=32406 wins=1 status=n: lead fainted in field or wild encounter

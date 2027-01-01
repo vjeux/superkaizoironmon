@@ -1,0 +1,386 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | STARYU L5 HP 21/21 OVERGROW effective [hp,atk,def,spe,spa,spd]=[21, 14, 12, 9, 10, 9] status=00
+vs POLIWAG L8 bar 48/48 public types=[11, 11] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+3: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move4
+Tree: nodes=535 transitions=12776 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=5910,clear=1585,ko=1487 4:n=3072,value=5298,clear=1446,ko=1626
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10151
+battle lab wins=0 map=4003 | STARYU L5 HP 21/21 OVERGROW effective [hp,atk,def,spe,spa,spd]=[21, 14, 12, 9, 10, 9] status=00
+vs POLIWAG L8 bar 9/48 public types=[11, 11] BST=300
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+3: SPORE power=0 acc=100 type=12 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move4
+Tree: nodes=36 transitions=6562 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=10529,clear=2634,ko=438 4:n=3072,value=11033,clear=2749,ko=323
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10744
+level-up: CROSS CHOP power=100 acc=80 type=1 prio=0 contact
+1: SYNTHESIS power=0 acc=0 type=12 prio=0
+2: SONICBOOM power=1 acc=90 type=0 prio=0
+3: SPORE power=0 acc=100 type=12 prio=0
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26582
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild FARFETCH'D L3: flee or spend medicine; HP 15/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27565
+wild SLAKOTH L5: flee or spend medicine; HP 15/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27778
+wild SLAKOTH L5: flee or spend medicine; HP 15/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 28101
+wild SLAKOTH L5: flee or spend medicine; HP 15/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 28991
+wild FARFETCH'D L3: flee or spend medicine; HP 15/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 38489
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: STARYU L7 OVERGROW [26, 17, 15, 10, 13, 11] ["CROSS CHOP", "SONICBOOM", "SPORE", "MAGICAL LEAF"] strength=7370
+Checkpoint: crossing-v1 estimated scout minus keep value +0.019760; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 26/26 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	9	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#10 frame 39444
+Forest: GOLEM L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 485, encounter 1. Compare potential to capture exposure without seeing stats.
+#11 frame 40224
+Forest: GRIMER L5; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 5, public BST 325, encounter 2. Compare potential to capture exposure without seeing stats.
+#12 frame 40435
+wild GRIMER L5: flee or spend medicine; HP 18/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	12	flee	Avoid exposure and preserve medicine on a wild encounter.
+#13 frame 41219
+Forest: GRIMER L6; commit on capture, without checking its stats | map 1000 level 7 HP 18/26 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 6, public BST 325, encounter 3. Compare potential to capture exposure without seeing stats.
+#14 frame 41219
+wild GRIMER L6: flee or spend medicine; HP 18/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	14	flee	Avoid exposure and preserve medicine on a wild encounter.
+#15 frame 41435
+wild GRIMER L6: flee or spend medicine; HP 18/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	15	flee	Avoid exposure and preserve medicine on a wild encounter.
+#16 frame 42519
+Forest: GRIMER L8; commit on capture, without checking its stats | map 1000 level 7 HP 18/26 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	16	pass	Forest candidate: level 8, public BST 325, encounter 4. Compare potential to capture exposure without seeing stats.
+#17 frame 42519
+wild GRIMER L8: flee or spend medicine; HP 18/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	17	flee	Avoid exposure and preserve medicine on a wild encounter.
+#18 frame 42729
+wild GRIMER L8: flee or spend medicine; HP 18/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	18	flee	Avoid exposure and preserve medicine on a wild encounter.
+#19 frame 42941
+wild GRIMER L8: flee or spend medicine; HP 18/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	19	flee	Avoid exposure and preserve medicine on a wild encounter.
+#20 frame 43147
+wild GRIMER L8: flee or spend medicine; HP 18/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	20	flee	Avoid exposure and preserve medicine on a wild encounter.
+#21 frame 43874
+Forest: GRIMER L8; commit on capture, without checking its stats | map 1000 level 7 HP 18/26 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	21	pass	Forest candidate: level 8, public BST 325, encounter 5. Compare potential to capture exposure without seeing stats.
+#22 frame 43874
+wild GRIMER L8: flee or spend medicine; HP 18/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	22	flee	Avoid exposure and preserve medicine on a wild encounter.
+#23 frame 44689
+Forest: GOLEM L6; commit on capture, without checking its stats | map 1000 level 7 HP 18/26 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	23	pass	Forest candidate: level 6, public BST 485, encounter 6. Compare potential to capture exposure without seeing stats.
+#24 frame 44689
+wild GOLEM L6: flee or spend medicine; HP 18/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	24	flee	Avoid exposure and preserve medicine on a wild encounter.
+#25 frame 45485
+Forest: GOLEM L5; commit on capture, without checking its stats | map 1000 level 7 HP 18/26 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	25	pass	Forest candidate: level 5, public BST 485, encounter 7. Compare potential to capture exposure without seeing stats.
+#26 frame 45485
+wild GOLEM L5: flee or spend medicine; HP 18/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	26	flee	Avoid exposure and preserve medicine on a wild encounter.
+#27 frame 46199
+Forest: CLOYSTER L6; commit on capture, without checking its stats | map 1000 level 7 HP 18/26 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	27	pass	Forest candidate: level 6, public BST 525, encounter 8. Compare potential to capture exposure without seeing stats.
+#28 frame 46199
+wild CLOYSTER L6: flee or spend medicine; HP 18/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	28	flee	Avoid exposure and preserve medicine on a wild encounter.
+#29 frame 46971
+Forest: GRIMER L6; commit on capture, without checking its stats | map 1000 level 7 HP 18/26 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	29	pass	Forest candidate: level 6, public BST 325, encounter 9. Compare potential to capture exposure without seeing stats.
+#30 frame 46971
+wild GRIMER L6: flee or spend medicine; HP 18/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	30	flee	Avoid exposure and preserve medicine on a wild encounter.
+#31 frame 47182
+wild GRIMER L6: flee or spend medicine; HP 10/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	31	flee	Avoid exposure and preserve medicine on a wild encounter.
+#32 frame 47461
+wild GRIMER L6: flee or spend medicine; HP 2/26 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	32	item0	Treat urgent damage or status in battle before attempting another escape.
+#33 frame 48832
+Forest: GRIMER L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/26 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	33	pass	Forest candidate: level 6, public BST 325, encounter 10. Compare potential to capture exposure without seeing stats.
+#34 frame 49774
+Forest: GOLEM L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/26 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	34	pass	Forest candidate: level 6, public BST 485, encounter 11. Compare potential to capture exposure without seeing stats.
+#35 frame 50552
+Forest: GRIMER L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/26 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	35	pass	Forest candidate: level 6, public BST 325, encounter 12. Compare potential to capture exposure without seeing stats.
+#36 frame 51785
+Forest: GOLEM L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/26 status 00 bag []
+legal: catch pass keep
+Alternative: catch
+commit	36	pass	Forest candidate: level 6, public BST 485, encounter 13. Compare potential to capture exposure without seeing stats.
+#37 frame 52549
+Forest: GOLEM L8; commit on capture, without checking its stats | map 1000 level 7 HP 22/26 status 00 bag []
+legal: catch pass keep
+Alternative: pass
+commit	37	catch	Forest candidate: level 8, public BST 485, encounter 14. Compare potential to capture exposure without seeing stats.
+#38 frame 52549
+wild capture: 4 throws in budget, HP 22/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	38	ball	Spend one reserved capture attempt without attacking the wild target.
+#39 frame 65230
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | GOLEM L8 HP 29/29 LIMBER effective [hp,atk,def,spe,spa,spd]=[29, 18, 21, 7, 25, 20] status=00
+vs SHIFTRY L9 bar 48/48 public types=[12, 17] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1007 transitions=24250 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10510,clear=3350,ko=1258 2:n=1536,value=9131,clear=958,ko=578 3:n=4608,value=9561,clear=3080,ko=1528 4:n=1536,value=9403,clear=1011,ko=525
+Alternative: move3
+commit	39	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 66312
+battle trainer wins=1 map=1000 | GOLEM L10 HP 34/34 LIMBER effective [hp,atk,def,spe,spa,spd]=[34, 22, 26, 8, 30, 24] status=00
+vs TOTODILE L9 bar 48/48 public types=[11, 11] BST=314
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2270 transitions=32161 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10973,clear=3497,ko=1111 2:n=4608,value=10763,clear=3434,ko=1174 3:n=1536,value=10584,clear=1128,ko=408 4:n=1536,value=10584,clear=1126,ko=410
+Alternative: move2
+commit	40	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 66787
+battle trainer wins=1 map=1000 | GOLEM L10 HP 34/34 LIMBER effective [hp,atk,def,spe,spa,spd]=[34, 22, 26, 8, 30, 24] status=00
+vs TOTODILE L9 bar 34/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 34 -> 34, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=885 transitions=27039 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11823,clear=1234,ko=302 2:n=1536,value=11757,clear=1228,ko=308 3:n=4608,value=12049,clear=3765,ko=843 4:n=4608,value=12142,clear=3790,ko=818
+Alternative: move3
+commit	41	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 67271
+battle trainer wins=1 map=1000 | GOLEM L10 HP 34/34 LIMBER effective [hp,atk,def,spe,spa,spd]=[34, 22, 26, 8, 30, 24] status=00
+vs TOTODILE L9 bar 48/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 34 -> 34, opposing bar 34 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 24 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1925 transitions=33451 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11411,clear=3601,ko=1007 2:n=4608,value=11473,clear=3609,ko=999 3:n=1536,value=11378,clear=1197,ko=339 4:n=1536,value=11369,clear=1194,ko=342
+Alternative: move1
+commit	42	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 67779
+battle trainer wins=1 map=1000 | GOLEM L10 HP 34/34 LIMBER effective [hp,atk,def,spe,spa,spd]=[34, 44, 26, 8, 30, 24] status=00
+vs TOTODILE L9 bar 48/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 34 -> 34, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 29 status ability-adjusted acc=100
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 24 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [2, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=620 transitions=22701 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11855,clear=1237,ko=299 2:n=1536,value=11808,clear=1233,ko=303 3:n=4608,value=12603,clear=3913,ko=695 4:n=4608,value=12609,clear=3911,ko=697
+Alternative: move3
+commit	43	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 68140
+battle trainer wins=1 map=1000 | GOLEM L10 HP 34/34 LIMBER effective [hp,atk,def,spe,spa,spd]=[34, 44, 26, 8, 30, 24] status=00
+vs TOTODILE L9 bar 4/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 34 -> 34, opposing bar 48 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 29 status ability-adjusted acc=100
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 23 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [2, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=41 transitions=13826 predictor=smart-partial reply-window-loss=None next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13979,clear=4290,ko=318 2:n=1536,value=12195,clear=1266,ko=270 3:n=4608,value=13979,clear=4290,ko=318 4:n=1536,value=13962,clear=1430,ko=106
+Alternative: move1
+commit	44	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 68837
+level-up: VITAL THROW power=70 acc=100 type=1 prio=-1 contact
+1: ICE BEAM power=95 acc=100 type=15 prio=0
+2: SWORDS DANCE power=0 acc=0 type=0 prio=0
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	45	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#46 frame 69681
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 36/36 status 00 bag [97, 216]
+legal: press center
+Alternative: center
+commit	46	press	Preserve high health and avoid extra wild encounters on the return trip.
+#47 frame 70703
+battle trainer wins=2 map=1000 | GOLEM L11 HP 36/36 LIMBER effective [hp,atk,def,spe,spa,spd]=[36, 24, 28, 9, 33, 26] status=00
+vs HARIYAMA L11 bar 48/48 public types=[1, 1] BST=474
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 23 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=4625 transitions=36121 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10047,clear=3209,ko=1399 2:n=4608,value=9334,clear=3006,ko=1602 3:n=1536,value=9111,clear=979,ko=557 4:n=1536,value=9083,clear=976,ko=560
+Alternative: move2
+commit	47	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#48 frame 71282
+battle trainer wins=2 map=1000 | GOLEM L11 HP 6/36 LIMBER effective [hp,atk,def,spe,spa,spd]=[36, 24, 28, 9, 33, 26] status=00
+vs HARIYAMA L11 bar 25/48 public types=[1, 1] BST=474
+Exposure: since previous prompt HP 36 -> 6, opposing bar 48 -> 25. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: ICE BEAM power=95 acc=100 type=15 prio=0 PP 7 special ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 23 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=22 transitions=12636 predictor=smart-partial reply-window-loss=Some(30) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-780,clear=70,ko=4538 2:n=4608,value=-905,clear=30,ko=4578 3:n=1536,value=-877,clear=13,ko=1523 4:n=1536,value=-877,clear=13,ko=1523
+Alternative: move2
+commit	48	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#49 frame 71736
+battle trainer wins=2 map=1000 | GOLEM L11 HP 6/36 LIMBER effective [hp,atk,def,spe,spa,spd]=[36, 24, 28, 9, 33, 26] status=00
+vs HARIYAMA L11 bar 4/48 public types=[1, 1] BST=474
+Exposure: since previous prompt HP 6 -> 6, opposing bar 25 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: ICE BEAM power=95 acc=100 type=15 prio=0 PP 6 special ability-adjusted acc=100
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+4: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 23 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: announced Future Sight due in 2 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=2 transitions=12289 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-340,clear=70,ko=1466 2:n=4608,value=-348,clear=207,ko=4401 3:n=4608,value=-348,clear=207,ko=4401 4:n=1536,value=-348,clear=69,ko=1467
+Alternative: move3
+commit	49	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=71850 wins=2 status=done: lead fainted

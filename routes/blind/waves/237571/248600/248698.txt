@@ -1,0 +1,736 @@
+#1 frame 9740
+Bedroom PC withdrawn; bag IDs [39]
+battle lab wins=0 map=4003 | HOUNDOOM L5 HP 21/21 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[21, 11, 8, 20, 17, 16] status=00
+vs DRATINI L8 bar 48/48 public types=[16, 16] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: THUNDER WAVE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100
+2: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=955 transitions=15131 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=8017,clear=1752,ko=840 3:n=1056,value=4799,clear=460,ko=596 4:n=2592,value=9932,clear=2116,ko=476
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10170
+battle lab wins=0 map=4003 | HOUNDOOM L5 HP 12/21 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[21, 11, 8, 20, 17, 16] status=00
+vs DRATINI L8 bar 8/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 21 -> 12, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: THUNDER WAVE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100
+2: MEAN LOOK power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=43 transitions=8996 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=11784,clear=2473,ko=119 3:n=1056,value=11550,clear=986,ko=70 4:n=2592,value=12450,clear=2592,ko=0
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10886
+level-up: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact
+1: THUNDER WAVE power=0 acc=100 type=13 prio=0
+2: MEAN LOOK power=0 acc=100 type=0 prio=0
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36373
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HOUNDOOM L7 SERENE GRACE [25, 14, 9, 27, 21, 20] ["DRAGON CLAW", "MEAN LOOK", "HYDRO CANNON", "ICE PUNCH"] strength=23814
+Checkpoint: crossing-v1 estimated scout minus keep value +0.033565; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 25/25 status 00 bag [39, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37286
+Forest: EXEGGCUTE L6; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [39, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 325, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38067
+Forest: MAKUHITA L5; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [39, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 237, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38864
+Forest: KINGDRA L8; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [39, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 540, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 38864
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39885
+wild capture: 3 throws in budget, HP 23/25; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 2 HP loss repeats: failed throw or failed escape -> 21 HP; heal 20 then take a hit -> 23 HP; heal then two hits -> 21 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 52533
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | KINGDRA L8 HP 31/31 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[31, 26, 13, 25, 24, 15] status=00
+vs TANGELA L9 bar 48/48 public types=[12, 12] BST=435
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=1029 transitions=25313 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14364,clear=4936,ko=200 3:n=5136,value=14617,clear=5006,ko=130 4:n=2064,value=13409,clear=1893,ko=171
+Alternative: move1
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 52963
+battle trainer wins=1 map=1000 | KINGDRA L8 HP 31/31 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[31, 17, 13, 25, 24, 15] status=00
+vs TANGELA L9 bar 15/48 public types=[12, 12] BST=435
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=160 transitions=15667 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15277,clear=5122,ko=14 3:n=5136,value=15335,clear=5136,ko=0 4:n=2064,value=14592,clear=2004,ko=60
+Alternative: move1
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 54407
+battle trainer wins=1 map=1000 | KINGDRA L10 HP 26/36 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[36, 20, 15, 29, 29, 17] status=00
+vs MANTINE L9 bar 48/48 public types=[11, 2] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=1 slower=3. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 13 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=14037 transitions=60314 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11021,clear=1596,ko=451 3:n=5136,value=11146,clear=4004,ko=1091 4:n=5136,value=11674,clear=4158,ko=931
+Alternative: move3
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54739
+battle trainer wins=1 map=1000 | KINGDRA L10 HP 25/36 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[36, 20, 15, 29, 29, 17] status=00
+vs MANTINE L9 bar 35/48 public types=[11, 2] BST=465
+Exposure: since previous prompt HP 26 -> 25, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=1 slower=3. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 13 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 9 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=1646 transitions=40368 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13027,clear=1855,ko=209 3:n=5136,value=13165,clear=4669,ko=467 4:n=5136,value=13889,clear=4840,ko=296
+Alternative: move3
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 55073
+battle trainer wins=1 map=1000 | KINGDRA L10 HP 25/36 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[36, 20, 15, 29, 29, 17] status=00
+vs MANTINE L9 bar 20/48 public types=[11, 2] BST=465
+Exposure: since previous prompt HP 25 -> 25, opposing bar 35 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=1 slower=3. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 13 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 8 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=266 transitions=26303 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14082,clear=2002,ko=62 3:n=5136,value=14175,clear=5014,ko=122 4:n=5136,value=14445,clear=5037,ko=99
+Alternative: move3
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55403
+battle trainer wins=1 map=1000 | KINGDRA L10 HP 24/36 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[36, 20, 15, 29, 29, 17] status=00
+vs MANTINE L9 bar 7/48 public types=[11, 2] BST=465
+Exposure: since previous prompt HP 25 -> 24, opposing bar 20 -> 7. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=1 slower=3. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 13 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 7 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=44 transitions=16060 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14321,clear=2043,ko=21 3:n=5136,value=14381,clear=5125,ko=11 4:n=5136,value=14721,clear=5136,ko=0
+Alternative: move3
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 56395
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 29/39 status 00 bag [39, 13, 221, 217]
+legal: press center
+Alternative: press
+commit	16	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#17 frame 64364
+battle trainer wins=2 map=1000 | KINGDRA L11 HP 39/39 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[39, 34, 16, 33, 31, 18] status=00
+vs WINGULL L11 bar 48/48 public types=[11, 2] BST=270
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=7021 transitions=47798 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14096,clear=1988,ko=73 3:n=5136,value=14217,clear=4986,ko=150 4:n=5136,value=14196,clear=4977,ko=159
+Alternative: move4
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 64786
+battle trainer wins=2 map=1000 | KINGDRA L11 HP 39/39 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[39, 34, 16, 33, 31, 18] status=00
+vs WINGULL L11 bar 34/48 public types=[11, 2] BST=270
+Exposure: since previous prompt HP 39 -> 39, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=1026 transitions=35237 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14767,clear=5067,ko=69 3:n=5136,value=14866,clear=5094,ko=42 4:n=2064,value=14755,clear=2032,ko=32
+Alternative: move1
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 65164
+battle trainer wins=2 map=1000 | KINGDRA L11 HP 35/39 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[39, 34, 16, 33, 31, 18] status=00
+vs WINGULL L11 bar 21/48 public types=[11, 2] BST=270
+Exposure: since previous prompt HP 39 -> 35, opposing bar 34 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 13 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=179 transitions=24624 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14807,clear=2045,ko=19 3:n=5136,value=14929,clear=5111,ko=25 4:n=5136,value=15114,clear=5119,ko=17
+Alternative: move3
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 65952
+battle trainer wins=2 map=1000 | KINGDRA L12 HP 42/42 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[42, 36, 17, 35, 34, 20] status=00
+vs TRAPINCH L11 bar 48/48 public types=[4, 4] BST=290
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 13 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=514 transitions=25196 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=15147,clear=2059,ko=5 3:n=5136,value=15208,clear=5132,ko=4 4:n=5136,value=15161,clear=5126,ko=10
+Alternative: move4
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 66216
+battle trainer wins=2 map=1000 | KINGDRA L12 HP 35/42 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[42, 36, 17, 35, 34, 20] status=00
+vs TRAPINCH L11 bar 22/48 public types=[4, 4] BST=290
+Exposure: since previous prompt HP 42 -> 35, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 12 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 9 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=41 transitions=13470 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14870,clear=2056,ko=8 3:n=5136,value=14954,clear=5136,ko=0 4:n=5136,value=15304,clear=5136,ko=0
+Alternative: move3
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 67081
+battle trainer wins=2 map=1000 | KINGDRA L13 HP 44/44 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[44, 39, 18, 37, 36, 21] status=00
+vs CHIMECHO L11 bar 48/48 public types=[14, 14] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 12 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=369 transitions=21941 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14979,clear=5107,ko=29 3:n=5136,value=15238,clear=5134,ko=2 4:n=2064,value=14947,clear=2053,ko=11
+Alternative: move1
+commit	22	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 67739
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 13 HP 44/44 status 00 bag [39, 13, 221, 217]
+legal: press center
+Alternative: center
+commit	23	press	Preserve high health and avoid extra wild encounters on the return trip.
+#24 frame 69546
+battle trainer wins=3 map=1000 | KINGDRA L13 HP 44/44 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[44, 39, 18, 37, 36, 21] status=00
+vs NIDORAN♀ L11 bar 48/48 public types=[3, 3] BST=275
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 11 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=1280 transitions=27141 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14843,clear=5106,ko=30 3:n=5136,value=14662,clear=5105,ko=31 4:n=2064,value=14130,clear=2006,ko=58
+Alternative: move3
+commit	24	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 70294
+battle trainer wins=3 map=1000 | KINGDRA L14 HP 47/47 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[47, 42, 19, 40, 39, 22] status=00
+vs BEEDRILL L12 bar 48/48 public types=[6, 3] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+2: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 11 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=843 transitions=24047 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14993,clear=5101,ko=35 3:n=5136,value=14576,clear=5089,ko=47 4:n=2064,value=14219,clear=2015,ko=49
+Alternative: move3
+commit	25	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 70884
+level-up: PETAL DANCE power=70 acc=100 type=12 prio=0 contact
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact
+2: METRONOME power=0 acc=0 type=0 prio=0
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	26	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#27 frame 71631
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 50/50 status 00 bag [39, 13, 221, 217, 32]
+legal: press center
+Alternative: center
+commit	27	press	Preserve high health and avoid extra wild encounters on the return trip.
+#28 frame 73888
+battle trainer wins=4 map=1000 | KINGDRA L15 HP 50/50 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[50, 45, 21, 42, 41, 24] status=00
+vs DITTO L11 bar 48/48 public types=[0, 0] BST=288
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 11 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=307 transitions=20067 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15270,clear=4605,ko=3 2:n=1536,value=15223,clear=1534,ko=2 3:n=4608,value=15364,clear=4608,ko=0 4:n=1536,value=15085,clear=1534,ko=2
+Alternative: move1
+commit	28	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 74408
+battle trainer wins=4 map=1000 | KINGDRA L15 HP 50/50 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[50, 45, 21, 42, 41, 24] status=00
+vs BAGON L11 bar 48/48 public types=[16, 16] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 10 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=413 transitions=22931 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15068,clear=4603,ko=5 2:n=1536,value=15056,clear=1534,ko=2 3:n=4608,value=15348,clear=4608,ko=0 4:n=1536,value=14970,clear=1531,ko=5
+Alternative: move1
+commit	29	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 75140
+battle trainer wins=4 map=1000 | KINGDRA L16 HP 52/52 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[52, 47, 22, 45, 44, 25] status=00
+vs MANTINE L11 bar 48/48 public types=[11, 2] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 9 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1722 transitions=32201 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14341,clear=1501,ko=35 2:n=4608,value=14611,clear=4529,ko=79 3:n=4608,value=14556,clear=4536,ko=72 4:n=1536,value=14405,clear=1507,ko=29
+Alternative: move3
+commit	30	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 75932
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 48/52 status 00 bag [39, 13, 221, 217, 32]
+legal: press center
+Alternative: center
+commit	31	press	Preserve high health and avoid extra wild encounters on the return trip.
+#32 frame 77266
+wild EXEGGCUTE L5: flee or spend medicine; HP 48/52 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	32	flee	Avoid exposure and preserve medicine on a wild encounter.
+#33 frame 78297
+battle trainer wins=5 map=1000 | KINGDRA L16 HP 48/52 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[52, 47, 22, 45, 44, 25] status=00
+vs CASTFORM L14 bar 48/48 public types=[0, 0] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 9 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 8 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=2514 transitions=30775 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14133,clear=4476,ko=132 2:n=1536,value=14037,clear=1488,ko=48 3:n=4608,value=14310,clear=4520,ko=88 4:n=1536,value=13827,clear=1471,ko=65
+Alternative: move1
+commit	33	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 78720
+battle trainer wins=5 map=1000 | KINGDRA L16 HP 48/52 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[52, 47, 22, 11, 44, 25] status=40
+vs CASTFORM L14 bar 33/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 48 -> 48, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=1 slower=45. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 8 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 8 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item4: bag id=32 heal=0
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1 item4
+Tree: nodes=6708 transitions=36016 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=Some(4) weather=None 1:n=4176,value=12769,clear=3694,ko=480 2:n=2112,value=12355,clear=1818,ko=294 3:n=720,value=11690,clear=592,ko=128 4:n=720,value=11776,clear=593,ko=127 5:n=720,value=10767,clear=563,ko=157 6:n=4176,value=13569,clear=3913,ko=263
+Alternative: move1
+commit	34	item4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 79507
+battle trainer wins=5 map=1000 | KINGDRA L16 HP 48/52 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[52, 47, 22, 45, 44, 25] status=00
+vs CASTFORM L14 bar 33/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 48 -> 48, opposing bar 33 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 8 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 8 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=884 transitions=27720 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14445,clear=4509,ko=99 2:n=4608,value=14324,clear=4507,ko=101 3:n=1536,value=13821,clear=1479,ko=57 4:n=1536,value=13913,clear=1472,ko=64
+Alternative: move2
+commit	35	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 80060
+battle trainer wins=5 map=1000 | KINGDRA L16 HP 48/52 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[52, 47, 22, 45, 44, 25] status=00
+vs CASTFORM L14 bar 11/48 public types=[0, 0] BST=420
+Exposure: since previous prompt HP 48 -> 48, opposing bar 33 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 7 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 8 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 8 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=26 transitions=13414 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15254,clear=1533,ko=3 2:n=4608,value=15322,clear=4608,ko=0 3:n=4608,value=15337,clear=4608,ko=0 4:n=1536,value=15190,clear=1531,ko=5
+Alternative: move2
+commit	36	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 81244
+wild KINGDRA L6: flee or spend medicine; HP 51/55 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	37	flee	Avoid exposure and preserve medicine on a wild encounter.
+#38 frame 82243
+wild EXEGGCUTE L6: flee or spend medicine; HP 51/55 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	38	flee	Avoid exposure and preserve medicine on a wild encounter.
+#39 frame 83107
+wild EXEGGCUTE L8: flee or spend medicine; HP 51/55 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	39	flee	Avoid exposure and preserve medicine on a wild encounter.
+#40 frame 84124
+wild KINGDRA L6: flee or spend medicine; HP 51/55 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	40	flee	Avoid exposure and preserve medicine on a wild encounter.
+#41 frame 85257
+wild EXEGGUTOR L8: flee or spend medicine; HP 51/55 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	41	flee	Avoid exposure and preserve medicine on a wild encounter.
+#42 frame 90081
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 17 HP 55/55 status 00 bag [39, 13, 221, 217, 93]
+legal: rival skip
+Alternative: skip
+commit	42	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#43 frame 92383
+battle trainer wins=6 map=3041 | KINGDRA L17 HP 55/55 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[55, 50, 23, 47, 46, 26] status=00
+vs SNUBBULL L14 bar 48/48 public types=[0, 0] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=624 transitions=23331 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15116,clear=4598,ko=10 2:n=1536,value=15055,clear=1533,ko=3 3:n=4608,value=15186,clear=4605,ko=3 4:n=1536,value=14933,clear=1533,ko=3
+Alternative: move1
+commit	43	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 92878
+battle trainer wins=6 map=3041 | KINGDRA L17 HP 47/55 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[55, 50, 23, 47, 46, 26] status=00
+vs SNUBBULL L14 bar 48/48 public types=[0, 0] BST=300
+Exposure: since previous prompt HP 55 -> 47, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=503 transitions=25195 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14889,clear=1536,ko=0 2:n=1536,value=14850,clear=1536,ko=0 3:n=4608,value=14907,clear=4608,ko=0 4:n=4608,value=15016,clear=4608,ko=0
+Alternative: move3
+commit	44	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 93226
+battle trainer wins=6 map=3041 | KINGDRA L17 HP 54/55 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[55, 50, 23, 47, 46, 26] status=00
+vs SNUBBULL L14 bar 31/48 public types=[0, 0] BST=300
+Exposure: since previous prompt HP 47 -> 54, opposing bar 48 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 9 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=121 transitions=17581 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15398,clear=4608,ko=0 2:n=1536,value=15259,clear=1536,ko=0 3:n=4608,value=15361,clear=4608,ko=0 4:n=1536,value=15186,clear=1536,ko=0
+Alternative: move3
+commit	45	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#46 frame 93728
+battle trainer wins=6 map=3041 | KINGDRA L17 HP 54/55 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[55, 50, 23, 47, 46, 26] status=00
+vs DRATINI L14 bar 48/48 public types=[16, 16] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 9 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=853 transitions=26385 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14855,clear=4591,ko=17 2:n=1536,value=14773,clear=1525,ko=11 3:n=4608,value=15141,clear=4605,ko=3 4:n=1536,value=14747,clear=1526,ko=10
+Alternative: move1
+commit	46	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 93982
+battle trainer wins=6 map=3041 | KINGDRA L17 HP 47/55 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[55, 50, 23, 47, 46, 26] status=00
+vs DRATINI L14 bar 26/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 54 -> 47, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 13 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 9 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=136 transitions=24880 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14876,clear=1536,ko=0 2:n=1536,value=14879,clear=1536,ko=0 3:n=4608,value=14894,clear=4608,ko=0 4:n=4608,value=14947,clear=4608,ko=0
+Alternative: move3
+commit	47	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#48 frame 94533
+battle trainer wins=6 map=3041 | KINGDRA L17 HP 53/55 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[55, 50, 23, 47, 46, 26] status=00
+vs DRATINI L14 bar 48/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 47 -> 53, opposing bar 26 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 13 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 8 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=791 transitions=35838 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14863,clear=1536,ko=0 2:n=1536,value=14858,clear=1536,ko=0 3:n=4608,value=14910,clear=4608,ko=0 4:n=4608,value=14856,clear=4608,ko=0
+Alternative: move4
+commit	48	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#49 frame 94759
+battle trainer wins=6 map=3041 | KINGDRA L17 HP 53/55 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[55, 50, 23, 47, 46, 26] status=00
+vs DRATINI L14 bar 27/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 53 -> 53, opposing bar 48 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 12 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 8 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=180 transitions=25591 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=1536,value=15305,clear=1536,ko=0 2:n=1536,value=15308,clear=1536,ko=0 3:n=4608,value=15320,clear=4608,ko=0 4:n=4608,value=15337,clear=4608,ko=0
+Alternative: move3
+commit	49	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#50 frame 95121
+battle trainer wins=6 map=3041 | KINGDRA L17 HP 55/55 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[55, 50, 23, 47, 46, 26] status=00
+vs DRATINI L14 bar 13/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 53 -> 55, opposing bar 27 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 12 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 7 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=18 transitions=12865 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=1536,value=15503,clear=1536,ko=0 2:n=4608,value=15513,clear=4608,ko=0 3:n=4608,value=15522,clear=4608,ko=0 4:n=1536,value=15510,clear=1536,ko=0
+Alternative: move2
+commit	50	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#51 frame 112098
+battle trainer wins=7 map=6002 | KINGDRA L17 HP 55/55 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[55, 50, 23, 47, 46, 26] status=00
+vs PLUSLE L15 bar 48/48 public types=[13, 13] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=2525 transitions=30842 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15042,clear=4512,ko=96 2:n=1536,value=14972,clear=1504,ko=32 3:n=4608,value=15140,clear=4528,ko=80 4:n=1536,value=14232,clear=1452,ko=84
+Alternative: move1
+commit	51	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#52 frame 112378
+battle trainer wins=7 map=6002 | KINGDRA L17 HP 55/55 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[55, 50, 23, 11, 46, 26] status=40
+vs PLUSLE L15 bar 34/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 55 -> 55, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=6465 transitions=35992 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11875,clear=3705,ko=902 2:n=4608,value=11391,clear=3581,ko=1027 3:n=1536,value=10345,clear=1099,ko=436 4:n=1536,value=10236,clear=1080,ko=455
+Alternative: move2
+commit	52	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#53 frame 112808
+battle trainer wins=7 map=6002 | KINGDRA L17 HP 55/55 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[55, 50, 23, 23, 46, 26] status=00
+vs PLUSLE L15 bar 23/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 55 -> 55, opposing bar 34 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=394 transitions=23830 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13822,clear=1398,ko=138 2:n=4608,value=14880,clear=4453,ko=155 3:n=4608,value=14238,clear=4293,ko=315 4:n=1536,value=13968,clear=1406,ko=130
+Alternative: move3
+commit	53	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#54 frame 114453
+battle trainer wins=7 map=6002 | KINGDRA L18 HP 58/58 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[58, 53, 24, 16, 48, 27] status=00
+vs ZIGZAGOON L17 bar 14/48 public types=[0, 0] BST=240
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=393 transitions=18355 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13519,clear=1351,ko=185 2:n=4608,value=13701,clear=4090,ko=518 3:n=4608,value=13701,clear=4090,ko=518 4:n=1536,value=13657,clear=1359,ko=177
+Alternative: move2
+commit	54	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#55 frame 116048
+battle trainer wins=8 map=6002 | KINGDRA L18 HP 58/58 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[58, 53, 24, 50, 48, 27] status=00
+vs CATERPIE L18 bar 48/48 public types=[6, 6] BST=195
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 13 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=406 transitions=19100 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=16125,clear=4605,ko=3 2:n=1536,value=15578,clear=1529,ko=7 3:n=4608,value=15931,clear=4606,ko=2 4:n=1536,value=15558,clear=1529,ko=7
+Alternative: move3
+commit	55	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#56 frame 116638
+battle trainer wins=8 map=6002 | KINGDRA L18 HP 58/58 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[58, 53, 24, 50, 48, 27] status=00
+vs MACHOP L18 bar 48/48 public types=[1, 1] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 8 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 13 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=2374 transitions=30583 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14831,clear=4440,ko=168 2:n=4608,value=14792,clear=4451,ko=157 3:n=1536,value=14628,clear=1478,ko=58 4:n=1536,value=14216,clear=1446,ko=90
+Alternative: move2
+commit	56	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#57 frame 116913
+battle trainer wins=8 map=6002 | KINGDRA L18 HP 46/58 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[58, 53, 24, 50, 48, 27] status=00
+vs MACHOP L18 bar 15/48 public types=[1, 1] BST=305
+Exposure: since previous prompt HP 58 -> 46, opposing bar 48 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 7 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 13 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: Pewter continuation with 4 foes after this one. Price the remaining Potion against HP carried forward.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=156 transitions=17726 predictor=pressure reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=13151,clear=2256,ko=0 2:n=4320,value=13179,clear=4320,ko=0 3:n=864,value=12332,clear=864,ko=0 4:n=4320,value=13315,clear=4319,ko=1 5:n=864,value=12055,clear=864,ko=0
+Alternative: move2
+commit	57	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#58 frame 117717
+battle trainer wins=8 map=6002 | KINGDRA L19 HP 57/61 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[61, 55, 25, 52, 51, 29] status=00
+vs CHARIZARD L18 bar 48/48 public types=[10, 2] BST=534
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 7 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 13 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 9 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: Pewter continuation with 3 foes after this one. Price the remaining Potion against HP carried forward.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=29982 transitions=62982 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=1458,clear=695,ko=3017 2:n=2256,value=1099,clear=298,ko=1622 3:n=4320,value=1138,clear=557,ko=3098 4:n=864,value=960,clear=101,ko=626 5:n=864,value=538,clear=101,ko=680
+Alternative: move3
+commit	58	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#59 frame 118349
+battle trainer wins=8 map=6002 | KINGDRA L19 HP 53/61 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[61, 55, 25, 34, 51, 29] status=00
+vs CHARIZARD L18 bar 44/48 public types=[10, 2] BST=534
+Exposure: since previous prompt HP 57 -> 53, opposing bar 48 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 6 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 13 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: Pewter continuation with 3 foes after this one. Price the remaining Potion against HP carried forward.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=57987 transitions=108436 predictor=pressure reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=4737,clear=543,ko=540 2:n=2256,value=4558,clear=239,ko=277 3:n=4320,value=4908,clear=660,ko=520 4:n=864,value=4155,clear=42,ko=111 5:n=864,value=3784,clear=45,ko=146
+Alternative: move1
+commit	59	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#60 frame 118726
+battle trainer wins=8 map=6002 | KINGDRA L19 HP 46/61 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[61, 55, 25, 34, 51, 29] status=00
+vs CHARIZARD L18 bar 43/48 public types=[10, 2] BST=534
+Exposure: since previous prompt HP 53 -> 46, opposing bar 44 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 6 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 12 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: Pewter continuation with 3 foes after this one. Price the remaining Potion against HP carried forward.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=57080 transitions=94994 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=2082,clear=14,ko=1613 2:n=4320,value=2157,clear=68,ko=1640 3:n=2256,value=2060,clear=14,ko=836 4:n=864,value=2028,clear=4,ko=327 5:n=864,value=1879,clear=6,ko=356
+Alternative: move1
+commit	60	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#61 frame 119535
+battle trainer wins=8 map=6002 | KINGDRA L19 HP 46/61 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[61, 55, 25, 34, 51, 29] status=00
+vs CHARIZARD L18 bar 18/48 public types=[10, 2] BST=534
+Exposure: since previous prompt HP 46 -> 46, opposing bar 43 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 6 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 18 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 12 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: Pewter continuation with 3 foes after this one. Price the remaining Potion against HP carried forward.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=6569 transitions=34927 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=7901,clear=657,ko=203 2:n=4320,value=11156,clear=3900,ko=404 3:n=864,value=8511,clear=680,ko=176 4:n=2256,value=9183,clear=1837,ko=407 5:n=4320,value=10643,clear=3770,ko=538
+Alternative: item1
+commit	61	move2	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#62 frame 120776
+battle trainer wins=8 map=6002 | KINGDRA L19 HP 11/61 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[61, 27, 25, 20, 51, 29] status=10
+vs CHARIZARD L18 bar 17/48 public types=[10, 2] BST=534
+Exposure: since previous prompt HP 46 -> 11, opposing bar 18 -> 17. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 6 special ability-adjusted acc=90
+2: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 17 special ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 12 physical ability-adjusted acc=100
+4: MEGA DRAIN power=40 acc=100 type=12 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: Pewter continuation with 3 foes after this one. Price the remaining Potion against HP carried forward.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=118 transitions=14398 predictor=pressure reply-window-loss=Some(14) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=-1000,clear=0,ko=4320 2:n=4320,value=-1000,clear=0,ko=4320 3:n=2256,value=-1000,clear=0,ko=2256 4:n=864,value=-1000,clear=0,ko=864 5:n=864,value=-1000,clear=0,ko=864
+Alternative: move2
+commit	62	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=121091 wins=8 status=done: lead fainted
