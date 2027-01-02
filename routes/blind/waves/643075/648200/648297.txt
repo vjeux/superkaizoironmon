@@ -1,0 +1,264 @@
+#1 frame 9835
+Bedroom PC withdrawn; bag IDs [40]
+battle lab wins=0 map=4003 | IVYSAUR L5 HP 22/22 BATTLE ARMOR effective [hp,atk,def,spe,spa,spd]=[22, 13, 13, 10, 13, 8] status=00
+vs PIDGEOTTO L8 bar 48/48 public types=[0, 2] BST=349
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: SMOG power=20 acc=70 type=3 prio=0 PP 20 physical ability-adjusted acc=70
+3: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+4: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1309 transitions=13656 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=1730,clear=530,ko=2062 3:n=1056,value=1415,clear=191,ko=865 4:n=2592,value=3258,clear=824,ko=1768
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10845
+level-up: OUTRAGE power=90 acc=100 type=16 prio=0 contact
+1: MINIMIZE power=0 acc=0 type=0 prio=0
+2: SMOG power=20 acc=70 type=3 prio=0
+3: LUSTER PURGE power=70 acc=100 type=14 prio=0
+4: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36533
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: IVYSAUR L7 BATTLE ARMOR [27, 16, 16, 13, 17, 11] ["MINIMIZE", "SMOG", "LUSTER PURGE", "VOLT TACKLE"] strength=14443
+Checkpoint: replacement required; no voluntary comparison.
+Restricted ability: a new runner is required before the next trainer. | map 1000 level 7 HP 27/27 status 00 bag [40, 208, 13]
+legal: scout
+Alternative: forced
+commit	3	scout	A restricted starter needs a legal replacement before another trainer.
+#4 frame 37514
+Forest: SOLROCK L8; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [40, 208, 13]
+legal: catch pass
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 440, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38283
+Forest: DONPHAN L8; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [40, 208, 13]
+legal: catch pass
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 500, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38283
+wild capture: 4 throws in budget, HP 27/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38988
+wild capture: 3 throws in budget, HP 27/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39639
+wild capture: 2 throws in budget, HP 27/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 51668
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild WHISCASH L6: flee or spend medicine; HP 23/25 status=00
+item2: id=13 heal=20
+item3: id=28 heal=80
+legal: flee item2 item3
+Alternative: item2
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 52896
+battle trainer wins=1 map=1000 | DONPHAN L8 HP 23/25 LEVITATE effective [hp,atk,def,spe,spa,spd]=[25, 20, 23, 12, 15, 33] status=00
+vs MAGBY L9 bar 48/48 public types=[10, 10] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=3 slower=35. Not observed enemy speed.
+1: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: BIDE power=1 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item2 item3
+Tree: nodes=17659 transitions=70140 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 4:n=6144,value=12356,clear=5421,ko=707 5:n=6144,value=10152,clear=4578,ko=1409
+Alternative: item2
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53288
+battle trainer wins=1 map=1000 | DONPHAN L8 HP 20/25 LEVITATE effective [hp,atk,def,spe,spa,spd]=[25, 20, 23, 12, 15, 33] status=00
+vs MAGBY L9 bar 35/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 23 -> 20, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=3 slower=35. Not observed enemy speed.
+1: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: BIDE power=1 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item2 item3
+Tree: nodes=1507 transitions=41955 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 4:n=6144,value=12844,clear=5592,ko=552 5:n=6144,value=12327,clear=5442,ko=702
+Alternative: item2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53761
+battle trainer wins=1 map=1000 | DONPHAN L8 HP 16/25 LEVITATE effective [hp,atk,def,spe,spa,spd]=[25, 20, 23, 3, 15, 33] status=40
+vs MAGBY L9 bar 48/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 20 -> 16, opposing bar 35 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: BIDE power=1 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 18 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item2 item3
+Tree: nodes=16154 transitions=65808 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 4:n=6144,value=10244,clear=4707,ko=1345 5:n=6144,value=8177,clear=3919,ko=2168
+Alternative: item2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54184
+battle trainer wins=1 map=1000 | DONPHAN L8 HP 7/25 LEVITATE effective [hp,atk,def,spe,spa,spd]=[25, 20, 23, 3, 15, 33] status=40
+vs MAGBY L9 bar 37/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 16 -> 7, opposing bar 48 -> 37. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: BIDE power=1 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 17 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item2 item3
+Tree: nodes=2742 transitions=32894 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 4:n=6144,value=-961,clear=17,ko=6127 5:n=6144,value=1834,clear=1250,ko=4887
+Alternative: move4
+commit	13	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54955
+battle trainer wins=1 map=1000 | DONPHAN L8 HP 16/25 LEVITATE effective [hp,atk,def,spe,spa,spd]=[25, 20, 23, 12, 15, 33] status=00
+vs MAGBY L9 bar 37/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 7 -> 16, opposing bar 37 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=3 slower=35. Not observed enemy speed.
+1: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: BIDE power=1 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 17 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item2
+Tree: nodes=3530 transitions=53330 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 4:n=6144,value=9861,clear=4656,ko=1488 5:n=6144,value=6209,clear=3118,ko=3026
+Alternative: item2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55282
+battle trainer wins=1 map=1000 | DONPHAN L8 HP 12/25 LEVITATE effective [hp,atk,def,spe,spa,spd]=[25, 20, 23, 12, 15, 33] status=00
+vs MAGBY L9 bar 24/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 16 -> 12, opposing bar 37 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=3 slower=35. Not observed enemy speed.
+1: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: BIDE power=1 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 16 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item2
+Tree: nodes=318 transitions=34344 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 4:n=6144,value=13811,clear=6033,ko=111 5:n=6144,value=14007,clear=6121,ko=23
+Alternative: move4
+commit	15	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55866
+battle trainer wins=1 map=1000 | DONPHAN L8 HP 21/25 LEVITATE effective [hp,atk,def,spe,spa,spd]=[25, 20, 23, 12, 15, 33] status=00
+vs MAGBY L9 bar 24/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 12 -> 21, opposing bar 24 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=3 slower=35. Not observed enemy speed.
+1: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: BIDE power=1 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 16 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=53 transitions=25287 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=14402,clear=12280,ko=8
+Alternative: move1
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 56113
+battle trainer wins=1 map=1000 | DONPHAN L8 HP 17/25 LEVITATE effective [hp,atk,def,spe,spa,spd]=[25, 20, 23, 12, 15, 33] status=00
+vs MAGBY L9 bar 13/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 21 -> 17, opposing bar 24 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=3 slower=35. Not observed enemy speed.
+1: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: BIDE power=1 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=8 transitions=23839 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=14060,clear=12278,ko=10
+Alternative: move1
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 56367
+battle trainer wins=1 map=1000 | DONPHAN L8 HP 12/25 LEVITATE effective [hp,atk,def,spe,spa,spd]=[25, 20, 23, 12, 15, 33] status=00
+vs MAGBY L9 bar 1/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 17 -> 12, opposing bar 13 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=3 slower=35. Not observed enemy speed.
+1: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: BIDE power=1 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=1 transitions=12288 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=13938,clear=12288,ko=0
+Alternative: move1
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 56946
+level-up: BULLET SEED power=10 acc=100 type=12 prio=0
+1: FORESIGHT power=0 acc=100 type=0 prio=0
+2: MUD SPORT power=0 acc=100 type=4 prio=0
+3: BIDE power=1 acc=100 type=0 prio=0 contact
+4: SPARK power=65 acc=100 type=13 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	19	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#20 frame 57665
+battle trainer wins=1 map=1000 | DONPHAN L9 HP 13/26 LEVITATE effective [hp,atk,def,spe,spa,spd]=[26, 22, 25, 3, 16, 36] status=40
+vs LOMBRE L9 bar 48/48 public types=[11, 12] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: BIDE power=1 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=22547 transitions=60241 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=4838,clear=2271,ko=3337 4:n=6144,value=5441,clear=2557,ko=3140
+Alternative: move1
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 57916
+battle trainer wins=1 map=1000 | DONPHAN L9 HP 7/26 LEVITATE effective [hp,atk,def,spe,spa,spd]=[26, 22, 25, 3, 16, 36] status=40
+vs LOMBRE L9 bar 32/48 public types=[11, 12] BST=340
+Exposure: since previous prompt HP 13 -> 7, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: BIDE power=1 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 12 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1062 transitions=29664 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=3439,clear=1904,ko=4236 4:n=6144,value=5046,clear=2588,ko=3553
+Alternative: move1
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 58251
+battle trainer wins=1 map=1000 | DONPHAN L9 HP 7/26 LEVITATE effective [hp,atk,def,spe,spa,spd]=[26, 22, 25, 3, 16, 36] status=40
+vs LOMBRE L9 bar 15/48 public types=[11, 12] BST=340
+Exposure: since previous prompt HP 7 -> 7, opposing bar 32 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: BIDE power=1 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: SPARK power=65 acc=100 type=13 prio=0 contact PP 11 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=138 transitions=20012 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=8870,clear=4209,ko=1935 4:n=6144,value=11495,clear=5293,ko=851
+Alternative: move1
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=58451 wins=1 status=t47,45: lead fainted

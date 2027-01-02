@@ -1,0 +1,70 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [38]
+battle lab wins=0 map=4003 | PIDGEOTTO L5 HP 26/26 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[26, 6, 10, 13, 13, 9] status=00
+vs TOGETIC L8 bar 48/48 public types=[0, 2] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: POISON GAS power=0 acc=55 type=3 prio=0 PP 40 status ability-adjusted acc=55
+2: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4960 transitions=18698 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=1508,clear=486,ko=2100 3:n=1056,value=-65,clear=71,ko=977 4:n=2592,value=1094,clear=405,ko=2178
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10598
+battle lab wins=0 map=4003 | PIDGEOTTO L5 HP 26/26 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[26, 4, 10, 13, 13, 9] status=00
+vs TOGETIC L8 bar 8/48 public types=[0, 2] BST=405
+Exposure: since previous prompt HP 26 -> 26, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: POISON GAS power=0 acc=55 type=3 prio=0 PP 40 status ability-adjusted acc=55
+2: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 9 physical ability-adjusted acc=80
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=503 transitions=10352 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=11690,clear=2448,ko=144 3:n=1056,value=7975,clear=708,ko=348 4:n=2592,value=10619,clear=2246,ko=346
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36414
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PIDGEOTTO L7 CHLOROPHYLL [32, 7, 12, 17, 17, 11] ["POISON GAS", "ROCK BLAST", "FRENZY PLANT", "ROCK TOMB"] strength=5984
+Checkpoint: crossing-v1 estimated scout minus keep value +0.033999; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 32/32 status 00 bag [38, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37261
+Forest: PILOSWINE L6; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [38, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 450, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37546
+wild PILOSWINE L6: flee or spend medicine; HP 26/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37760
+wild PILOSWINE L6: flee or spend medicine; HP 13/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 37908
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 13/32 status 00 bag [38, 13]
+legal: press center
+Alternative: press
+commit	7	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#8 frame 45215
+wild MILOTIC L8: flee or spend medicine; HP 14/32 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=45407 wins=1 status=t47,45: lead fainted in field or wild encounter

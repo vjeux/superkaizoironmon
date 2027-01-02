@@ -468,6 +468,14 @@ Five of six had poison or paralysis at the last decision. With so few entrants t
 * [Blaziken #631556](630787/631500/631556.txt) earned its [third badge](630787/631500/631556.badges.tsv) at frame 286,472. At 9/127 HP and paralyzed, it faced Feraligatr in Rock Tunnel. Mud Shot ended the run at 58 wins, frame 343,743.
 * [Gyarados #637369](630787/637300/637369.txt) earned its [third badge](630787/637300/637369.badges.tsv) at frame 357,359. Steel Wing missed Weezing on the first tunnel trainer and Poison Gas landed. Six poison ticks cost 108 HP. Even after a missed Zap Cannon, a fast super-effective Signal Beam and a revealed Berry Juice left Mewtwo at 22/48 against 12/148 HP. Another Signal Beam did not finish it; Zap Cannon ended the game at 51 wins, frame 387,642. A Repel would not stop a trainer's Poison Gas.
 
+## Wave 643,075: two tunnel losses, one warning about Brock
+
+[Games 643,075–655,362](643075/README.md) contain 12,288 assignments, 100,571 decisions, 153 flagged games, 115 holds and four no-starter records. 431 beat the first two Forest trainers, 245 entered Pewter Gym, 30 beat Brock, five reached Route 25 and two beat Surge.
+
+[Grumpig #644647](643075/644600/644647.txt) and [Vaporeon #645164](643075/645100/645164.txt) each won 53 trainer battles and lost on Rock Tunnel B1F. Grumpig was paralyzed at 4/96 HP; after Berry Juice, Banette had 15/48 left and used Bonemerang first. Vaporeon was at 27/93 HP when Dunsparce used Slash. Stock audits: [Grumpig](643075/644600/644647.badges.tsv), [Vaporeon](643075/645100/645164.badges.tsv). [Blissey #650539](643075/650500/650539.txt) stopped with [two badges](643075/650500/650539.badges.tsv) at 48 wins after paralysis and Outrage in Vermilion Gym.
+
+The [rolling comparison](643075/STRATEGY.md) flagged 214 → 175 Boulder badges across adjacent windows of 73,728 draws. The first two Forest wins held steady (2,510 → 2,507) and Pewter arrivals were close (1,403 → 1,384). Most of the gap is at the gym: conversion fell from 15.25% to 12.64%. The prior window included the 49-badge wave; the later one did not. The last two waves changed the Celadon visit **after** the third badge. Neither that detour nor the later Route 11 pilot can explain earlier Pewter decisions. This is a screening warning from repeated comparisons, not proof of a policy regression.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

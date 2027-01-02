@@ -1,0 +1,266 @@
+#1 frame 9871
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | SEALEO L5 HP 20/20 OVERGROW effective [hp,atk,def,spe,spa,spd]=[20, 13, 13, 12, 9, 14] status=00
+vs PELIPPER L8 bar 48/48 public types=[11, 2] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=3 slower=35. Not observed enemy speed.
+1: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1191 transitions=15079 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 3:n=3072,value=5272,clear=1441,ko=1631 4:n=3072,value=3024,clear=927,ko=2145
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10390
+battle lab wins=0 map=4003 | SEALEO L5 HP 12/20 OVERGROW effective [hp,atk,def,spe,spa,spd]=[20, 13, 13, 12, 9, 14] status=00
+vs PELIPPER L8 bar 22/48 public types=[11, 2] BST=430
+Exposure: since previous prompt HP 20 -> 12, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=3 slower=35. Not observed enemy speed.
+1: YAWN power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 19 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=34 transitions=9004 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 3:n=3072,value=11451,clear=2844,ko=228 4:n=3072,value=1215,clear=508,ko=2564
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11343
+level-up: FRENZY PLANT power=150 acc=90 type=12 prio=0
+1: YAWN power=0 acc=100 type=0 prio=0
+2: SPIKES power=0 acc=0 type=4 prio=0
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0
+4: FIRE BLAST power=120 acc=85 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37002
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SEALEO L8 OVERGROW [27, 19, 18, 17, 11, 19] ["FRENZY PLANT", "SPIKES", "SHOCK WAVE", "FIRE BLAST"] strength=15300
+Checkpoint: crossing-v1 estimated scout minus keep value -0.000508; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 27/27 status 00 bag [95, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38584
+wild WEEPINBELL L6: flee or spend medicine; HP 23/27 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 38787
+wild WEEPINBELL L6: flee or spend medicine; HP 17/27 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 40062
+battle trainer wins=1 map=1000 | SEALEO L8 HP 17/27 OVERGROW effective [hp,atk,def,spe,spa,spd]=[27, 19, 18, 17, 11, 19] status=00
+vs SEVIPER L9 bar 48/48 public types=[3, 3] BST=458
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=15586 transitions=52602 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=2124,clear=364,ko=1501 3:n=5136,value=2706,clear=1147,ko=3607 4:n=5136,value=3114,clear=1301,ko=3480
+Alternative: move3
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40328
+battle trainer wins=1 map=1000 | SEALEO L8 HP 17/27 OVERGROW effective [hp,atk,def,spe,spa,spd]=[27, 19, 18, 17, 11, 19] status=00
+vs SEVIPER L9 bar 28/48 public types=[3, 3] BST=458
+Exposure: since previous prompt HP 17 -> 17, opposing bar 48 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=1469 transitions=31601 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=7244,clear=1148,ko=916 3:n=5136,value=8352,clear=3219,ko=1917 4:n=5136,value=9182,clear=3489,ko=1645
+Alternative: move3
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 40660
+battle trainer wins=1 map=1000 | SEALEO L8 HP 6/27 OVERGROW effective [hp,atk,def,spe,spa,spd]=[27, 19, 18, 17, 11, 19] status=00
+vs SEVIPER L9 bar 7/48 public types=[3, 3] BST=458
+Exposure: since previous prompt HP 17 -> 6, opposing bar 28 -> 7. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item1
+Tree: nodes=178 transitions=19116 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=-485,clear=57,ko=1479 3:n=1536,value=169,clear=123,ko=1413 4:n=4608,value=285,clear=413,ko=4195 5:n=4608,value=9575,clear=3335,ko=1273
+Alternative: move4
+commit	9	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 41251
+battle trainer wins=1 map=1000 | SEALEO L8 HP 19/27 OVERGROW effective [hp,atk,def,spe,spa,spd]=[27, 19, 18, 17, 11, 19] status=00
+vs SEVIPER L9 bar 7/48 public types=[3, 3] BST=458
+Exposure: since previous prompt HP 6 -> 19, opposing bar 7 -> 7. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=230 transitions=19820 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8546,clear=1354,ko=710 3:n=5136,value=10890,clear=4080,ko=1056 4:n=5136,value=12990,clear=4753,ko=383
+Alternative: move3
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 42418
+battle trainer wins=1 map=1000 | SEALEO L10 HP 12/31 OVERGROW effective [hp,atk,def,spe,spa,spd]=[31, 22, 22, 20, 13, 23] status=00
+vs SCEPTILE L9 bar 48/48 public types=[12, 12] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=1 slower=24. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 2 special ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=6500 transitions=36955 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=2514,clear=474,ko=1486 3:n=5136,value=3018,clear=1370,ko=3512 4:n=5136,value=4040,clear=1739,ko=3136
+Alternative: move3
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 42755
+battle trainer wins=1 map=1000 | SEALEO L10 HP 12/31 OVERGROW effective [hp,atk,def,spe,spa,spd]=[31, 22, 22, 20, 13, 23] status=00
+vs SCEPTILE L9 bar 18/48 public types=[12, 12] BST=530
+Exposure: since previous prompt HP 12 -> 12, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=1 slower=24. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 1 special ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1685 transitions=27468 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=true heal=None cure=None weather=None 1:n=2064,value=7358,clear=1204,ko=834 3:n=5136,value=8249,clear=3295,ko=1770 4:n=5136,value=11374,clear=4369,ko=692
+Alternative: move3
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 43949
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 12 HP 16/35 status 00 bag [95, 199, 16]
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#14 frame 51917
+battle trainer wins=2 map=1000 | SEALEO L12 HP 35/35 OVERGROW effective [hp,atk,def,spe,spa,spd]=[35, 26, 25, 23, 15, 27] status=00
+vs SILCOON L11 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=1085 transitions=26877 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14445,clear=2029,ko=35 3:n=5136,value=14883,clear=5112,ko=24 4:n=5136,value=15069,clear=5129,ko=7
+Alternative: move3
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 52524
+battle trainer wins=2 map=1000 | SEALEO L12 HP 35/35 OVERGROW effective [hp,atk,def,spe,spa,spd]=[35, 26, 25, 23, 15, 27] status=00
+vs DUSCLOPS L11 bar 48/48 public types=[7, 7] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=22096 transitions=66039 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=7394,clear=1111,ko=727 3:n=5136,value=7690,clear=2937,ko=1774 4:n=5136,value=8114,clear=3103,ko=1651
+Alternative: move3
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 52844
+battle trainer wins=2 map=1000 | SEALEO L12 HP 26/35 OVERGROW effective [hp,atk,def,spe,spa,spd]=[35, 26, 25, 23, 15, 27] status=00
+vs DUSCLOPS L11 bar 48/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 35 -> 26, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=15675 transitions=55768 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=4082,clear=735,ko=1261 3:n=5136,value=4301,clear=1925,ko=3064 4:n=5136,value=4882,clear=2149,ko=2866
+Alternative: move3
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 53367
+battle trainer wins=2 map=1000 | SEALEO L12 HP 26/35 OVERGROW effective [hp,atk,def,spe,spa,spd]=[35, 26, 25, 23, 15, 27] status=00
+vs DUSCLOPS L11 bar 36/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 26 -> 26, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 2 special ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=10086 transitions=51163 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=7891,clear=1319,ko=727 3:n=5136,value=7995,clear=3312,ko=1791 4:n=5136,value=8461,clear=3480,ko=1625
+Alternative: move3
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 53686
+battle trainer wins=2 map=1000 | SEALEO L12 HP 18/35 OVERGROW effective [hp,atk,def,spe,spa,spd]=[35, 26, 25, 23, 15, 27] status=00
+vs DUSCLOPS L11 bar 36/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 26 -> 18, opposing bar 36 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 1 special ability-adjusted acc=85
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=6302 transitions=46024 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=4993,clear=2260,ko=2853 3:n=2064,value=5026,clear=913,ko=1142 4:n=5136,value=5316,clear=2377,ko=2736
+Alternative: move1
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 54001
+battle trainer wins=2 map=1000 | SEALEO L12 HP 9/35 OVERGROW effective [hp,atk,def,spe,spa,spd]=[35, 26, 25, 23, 15, 27] status=00
+vs DUSCLOPS L11 bar 24/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 18 -> 9, opposing bar 36 -> 24. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=415 transitions=26039 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=2352,clear=1548,ko=4596 3:n=6144,value=1759,clear=1264,ko=4880
+Alternative: move3
+commit	19	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 54322
+battle trainer wins=2 map=1000 | SEALEO L12 HP 1/35 OVERGROW effective [hp,atk,def,spe,spa,spd]=[35, 26, 25, 23, 15, 27] status=00
+vs DUSCLOPS L11 bar 24/48 public types=[7, 7] BST=455
+Exposure: since previous prompt HP 9 -> 1, opposing bar 24 -> 24. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+2: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 0 special ability-adjusted acc=85 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=32 transitions=13012 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=-868,clear=63,ko=6081 3:n=6144,value=-991,clear=4,ko=6140
+Alternative: move3
+commit	20	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=54427 wins=2 status=done: lead fainted

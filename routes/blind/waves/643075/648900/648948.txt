@@ -1,0 +1,62 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [85]
+battle lab wins=0 map=4003 | MIGHTYENA L5 HP 27/27 OVERGROW effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 7, 16, 11] status=00
+vs CLEFFA L8 bar 48/48 public types=[0, 0] BST=218
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+2: MILK DRINK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: PSYBEAM power=65 acc=100 type=14 prio=0 PP 20 special ability-adjusted acc=100
+4: TAUNT power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=4660 transitions=22311 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=3529,clear=1050,ko=2022 3:n=3072,value=3771,clear=1102,ko=1970
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10423
+battle lab wins=0 map=4003 | MIGHTYENA L5 HP 13/27 OVERGROW effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 7, 16, 11] status=00
+vs CLEFFA L8 bar 26/48 public types=[0, 0] BST=218
+Exposure: since previous prompt HP 27 -> 13, opposing bar 48 -> 26. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+2: MILK DRINK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: PSYBEAM power=65 acc=100 type=14 prio=0 PP 19 special ability-adjusted acc=100
+4: TAUNT power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=123 transitions=9435 predictor=pressure reply-window-loss=Some(14) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=4377,clear=1234,ko=1838 3:n=3072,value=4674,clear=1298,ko=1774
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36164
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MIGHTYENA L6 OVERGROW [30, 16, 9, 8, 19, 12] ["ACID ARMOR", "MILK DRINK", "PSYBEAM", "TAUNT"] strength=2736
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 30/30 status 00 bag [85, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37101
+Forest: VAPOREON L6; commit on capture, without checking its stats | map 1000 level 6 HP 30/30 status 00 bag [85, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 525, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37391
+wild VAPOREON L6: flee or spend medicine; HP 11/30 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37704
+wild VAPOREON L6: flee or spend medicine; HP 8/30 status=08
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	6	item1	Treat urgent damage or status in battle before attempting another escape.
+#7 frame 38614
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 6/30 status 08 bag [85]
+legal: press center
+Alternative: press
+commit	7	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+ended: frames=39401 wins=1 status=v7,10: lead fainted in field or wild encounter

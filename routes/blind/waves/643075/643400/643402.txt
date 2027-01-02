@@ -1,0 +1,81 @@
+#1 frame 9791
+Bedroom PC withdrawn; bag IDs [68]
+battle lab wins=0 map=4003 | SURSKIT L5 HP 20/20 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[20, 12, 10, 9, 8, 9] status=00
+vs GROWLITHE L8 bar 48/48 public types=[10, 10] BST=350
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2278 transitions=14506 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=-689,clear=18,ko=750 2:n=2304,value=-549,clear=78,ko=2226 3:n=768,value=-862,clear=8,ko=760 4:n=2304,value=-491,clear=88,ko=2216
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10242
+battle lab wins=0 map=4003 | SURSKIT L5 HP 17/20 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[20, 12, 10, 9, 8, 9] status=00
+vs GROWLITHE L8 bar 11/48 public types=[10, 10] BST=350
+Exposure: since previous prompt HP 20 -> 17, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: SECRET POWER power=70 acc=100 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=99 transitions=8802 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=6379,clear=423,ko=345 2:n=2304,value=9648,clear=1829,ko=475 3:n=768,value=3889,clear=281,ko=487 4:n=2304,value=12450,clear=2304,ko=0
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10976
+level-up: COUNTER power=1 acc=100 type=1 prio=-5 contact
+1: AGILITY power=0 acc=0 type=14 prio=0
+2: SECRET POWER power=70 acc=100 type=0 prio=0
+3: BLAST BURN power=150 acc=90 type=10 prio=0
+4: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27374
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild TENTACOOL L5: flee or spend medicine; HP 9/24 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28245
+wild TENTACOOL L5: flee or spend medicine; HP 9/24 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 28478
+wild TENTACOOL L5: flee or spend medicine; HP 9/24 status=40
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 28699
+wild TENTACOOL L5: flee or spend medicine; HP 9/24 status=40
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 28967
+wild TENTACOOL L5: flee or spend medicine; HP 7/24 status=40
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	8	item2	Treat urgent damage or status in battle before attempting another escape.
+#9 frame 39081
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SURSKIT L7 EFFECT SPORE [24, 14, 12, 11, 9, 11] ["AGILITY", "SECRET POWER", "BLAST BURN", "DOUBLE-EDGE"] strength=8833
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 24/24 status 00 bag [68, 190]
+legal: keep scout
+Alternative: keep
+commit	9	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+ended: frames=42453 wins=1 status=lead fainted in field or wild encounter

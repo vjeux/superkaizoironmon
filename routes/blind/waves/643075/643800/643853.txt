@@ -1,0 +1,63 @@
+#1 frame 9768
+Bedroom PC withdrawn; bag IDs [109]
+battle lab wins=0 map=4003 | PONYTA L5 HP 27/27 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[27, 8, 13, 8, 11, 17] status=00
+vs CLOYSTER L8 bar 48/48 public types=[11, 15] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+2: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7963 transitions=23552 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=1104,clear=354,ko=1923 2:n=768,value=193,clear=66,ko=694 3:n=2304,value=903,clear=322,ko=1962 4:n=768,value=39,clear=55,ko=699
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10791
+battle lab wins=0 map=4003 | PONYTA L5 HP 15/27 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[27, 8, 13, 8, 11, 17] status=00
+vs CLOYSTER L8 bar 21/48 public types=[11, 15] BST=525
+Exposure: since previous prompt HP 27 -> 15, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+2: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=581 transitions=14655 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=11789,clear=2199,ko=105 2:n=768,value=8475,clear=545,ko=223 3:n=2304,value=9690,clear=1841,ko=463 4:n=768,value=7352,clear=479,ko=289
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 12338
+level-up: BONEMERANG power=50 acc=90 type=4 prio=0
+1: SOLARBEAM power=120 acc=100 type=12 prio=0
+2: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact
+3: BLAZE KICK power=85 acc=90 type=10 prio=0 contact
+4: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 30587
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild WAILMER L5: flee or spend medicine; HP 38/42 status=40
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 40105
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PONYTA L9 STICKY HOLD [42, 11, 20, 10, 15, 27] ["SOLARBEAM", "BONEMERANG", "BLAZE KICK", "OVERHEAT"] strength=20400
+Checkpoint: crossing-v1 estimated scout minus keep value -0.185844; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 42/42 status 00 bag [109, 13]
+legal: keep scout
+Alternative: scout
+commit	5	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#6 frame 41762
+wild SHARPEDO L8: flee or spend medicine; HP 13/42 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	6	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=42560 wins=1 status=t47,45: lead fainted in field or wild encounter
