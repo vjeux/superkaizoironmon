@@ -1,0 +1,51 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [67]
+battle lab wins=0 map=4003 | WOBBUFFET L5 HP 25/25 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[25, 18, 10, 9, 9, 9] status=00
+vs CHIKORITA L8 bar 48/48 public types=[12, 12] BST=318
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=3 slower=40. Not observed enemy speed.
+1: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: FURY CUTTER power=10 acc=95 type=6 prio=0 contact PP 20 physical ability-adjusted acc=95
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2166 transitions=15067 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=4742,clear=330,ko=438 2:n=2304,value=6592,clear=1306,ko=998 3:n=768,value=3881,clear=281,ko=487 4:n=2304,value=5191,clear=1070,ko=1234
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10400
+battle lab wins=0 map=4003 | WOBBUFFET L5 HP 25/25 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[25, 18, 10, 9, 9, 9] status=00
+vs CHIKORITA L8 bar 13/48 public types=[12, 12] BST=318
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=3 slower=40. Not observed enemy speed.
+1: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 19 physical ability-adjusted acc=100
+3: FURY CUTTER power=10 acc=95 type=6 prio=0 contact PP 20 physical ability-adjusted acc=95
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=78 transitions=7784 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=10405,clear=1955,ko=349 2:n=2304,value=11346,clear=2115,ko=189 3:n=768,value=8421,clear=539,ko=229 4:n=768,value=6887,clear=452,ko=316
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26865
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild HAUNTER L5: flee or spend medicine; HP 8/28 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	3	item2	Treat urgent damage or status in battle before attempting another escape.
+#4 frame 38575
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: WOBBUFFET L6 OWN TEMPO [28, 22, 11, 10, 10, 10] ["ROCK BLAST", "SLUDGE", "FURY CUTTER", "ZAP CANNON"] strength=6300
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 28/28 status 00 bag [67, 70]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 39514
+Forest: NIDOQUEEN L6; commit on capture, without checking its stats | map 1000 level 6 HP 28/28 status 00 bag [67, 70]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 495, encounter 1. Compare potential to capture exposure without seeing stats.
+ended: frames=40005 wins=1 status=lead fainted in field or wild encounter

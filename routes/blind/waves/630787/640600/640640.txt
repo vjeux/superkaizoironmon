@@ -1,0 +1,68 @@
+#1 frame 9890
+Bedroom PC withdrawn; bag IDs [110]
+battle lab wins=0 map=4003 | DODUO L5 HP 24/24 PLUS effective [hp,atk,def,spe,spa,spd]=[24, 9, 12, 6, 13, 8] status=00
+vs ZIGZAGOON L8 bar 48/48 public types=[0, 0] BST=240
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+2: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+3: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2702 transitions=17247 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=4085,clear=878,ko=1426 2:n=2304,value=3735,clear=818,ko=1486 3:n=768,value=3359,clear=251,ko=517 4:n=768,value=2642,clear=210,ko=558
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10249
+battle lab wins=0 map=4003 | DODUO L5 HP 14/24 PLUS effective [hp,atk,def,spe,spa,spd]=[24, 18, 12, 6, 13, 8] status=00
+vs ZIGZAGOON L8 bar 48/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 24 -> 14, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 29 status ability-adjusted acc=100
+2: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+3: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [2, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=456 transitions=12056 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=375,clear=79,ko=689 2:n=2304,value=1845,clear=489,ko=1815 3:n=2304,value=2184,clear=547,ko=1757 4:n=768,value=936,clear=111,ko=657
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 25890
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SHUPPET L5: flee or spend medicine; HP 18/27 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26763
+wild SHUPPET L3: flee or spend medicine; HP 18/27 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 36305
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: DODUO L6 PLUS [27, 11, 13, 7, 15, 8] ["SWORDS DANCE", "SPIKE CANNON", "REVENGE", "IRON TAIL"] strength=2408
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 27/27 status 00 bag [110, 214, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 37239
+Forest: MILTANK L6; commit on capture, without checking its stats | map 1000 level 6 HP 27/27 status 00 bag [110, 214, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 490, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 37894
+wild MILTANK L6: flee or spend medicine; HP 1/27 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	7	item2	Treat urgent damage or status in battle before attempting another escape.
+#8 frame 39619
+Forest: SABLEYE L8; commit on capture, without checking its stats | map 1000 level 6 HP 20/27 status 00 bag [110, 214]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 8, public BST 380, encounter 2. Compare potential to capture exposure without seeing stats.
+ended: frames=40023 wins=1 status=lead fainted in field or wild encounter

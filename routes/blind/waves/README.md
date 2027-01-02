@@ -461,6 +461,13 @@ Five of six had poison or paralysis at the last decision. With so few entrants t
 
 [Crobat #626688](618499/626600/626688.txt) earned its [third badge](618499/626600/626688.badges.tsv) on frame 348,867. In Rock Tunnel, Kyogre used Double-Edge and paralysis stopped Crobat from moving. At 16/136 HP with Thunderbolt out of PP, it chose Thunder, but Kyogre moved first again. The run ended at 60 trainer victories and 409,426 frames. Saving Thunderbolt would not by itself have solved the turn order. [Huntail #625329](618499/625300/625329.txt) was still **inside** Vermilion Gym at 48 wins. After DynamicPunch missed, Mantine used Hyper Fang first against 1/160 HP. Do not use victory counts as a badge proxy, especially once [optional training](../ROUTE11.md) begins.
 
+## Wave 630,787: two different status clocks
+
+[Games 630,787–643,074](630787/README.md) contain 12,288 assignments, 99,890 reviewed decisions, 166 flagged games and 133 holds. Every draw offered a legal starter. 409 beat the first two Forest trainers, 235 reached the Pewter Gym menu, 26 earned Boulder, two reached Route 25 and both beat Surge. [Rolling comparison](630787/STRATEGY.md).
+
+* [Blaziken #631556](630787/631500/631556.txt) earned its [third badge](630787/631500/631556.badges.tsv) at frame 286,472. At 9/127 HP and paralyzed, it faced Feraligatr in Rock Tunnel. Mud Shot ended the run at 58 wins, frame 343,743.
+* [Gyarados #637369](630787/637300/637369.txt) earned its [third badge](630787/637300/637369.badges.tsv) at frame 357,359. Steel Wing missed Weezing on the first tunnel trainer and Poison Gas landed. Six poison ticks cost 108 HP. Even after a missed Zap Cannon, a fast super-effective Signal Beam and a revealed Berry Juice left Mewtwo at 22/48 against 12/148 HP. Another Signal Beam did not finish it; Zap Cannon ended the game at 51 wins, frame 387,642. A Repel would not stop a trainer's Poison Gas.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

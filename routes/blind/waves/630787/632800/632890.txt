@@ -1,0 +1,96 @@
+#1 frame 9829
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | MAGIKARP L5 HP 18/18 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[18, 7, 10, 7, 12, 7] status=00
+vs AIPOM L8 bar 48/48 public types=[0, 0] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+2: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2401 transitions=13385 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=-931,clear=4,ko=764 2:n=2304,value=-930,clear=12,ko=2292 3:n=768,value=-948,clear=3,ko=765 4:n=2304,value=-780,clear=38,ko=2266
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10176
+battle lab wins=0 map=4003 | MAGIKARP L5 HP 18/18 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[18, 7, 10, 7, 12, 7] status=00
+vs AIPOM L8 bar 24/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: ABSORB power=20 acc=100 type=12 prio=0 PP 20 special ability-adjusted acc=100
+2: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: announced Future Sight due in 2 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=91 transitions=8963 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=3030,clear=693,ko=1611 2:n=768,value=2088,clear=177,ko=591 3:n=768,value=2489,clear=200,ko=568 4:n=2304,value=6831,clear=1342,ko=962
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26382
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MAGCARGO L3: flee or spend medicine; HP 10/21 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27280
+wild MUDKIP L5: flee or spend medicine; HP 10/21 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27591
+wild MUDKIP L5: flee or spend medicine; HP 10/21 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27797
+wild MUDKIP L5: flee or spend medicine; HP 4/21 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	6	item1	Treat urgent damage or status in battle before attempting another escape.
+#7 frame 38066
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MAGIKARP L7 FLASH FIRE [21, 8, 12, 9, 14, 8] ["ABSORB", "DOUBLE-EDGE", "FURY SWIPES", "FIRE PUNCH"] strength=4392
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 21/21 status 00 bag [207]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 39001
+Forest: NIDOQUEEN L8; commit on capture, without checking its stats | map 1000 level 7 HP 21/21 status 00 bag [207]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 495, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 39001
+wild capture: 4 throws in budget, HP 21/21; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 39836
+wild capture: 3 throws in budget, HP 11/21; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 40645
+wild capture: 2 throws in budget, HP 7/21; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	11	flee	Break off a catch when another observed hit would knock out the lead.
+#12 frame 41049
+wild capture: 9 throws in budget, HP 4/21; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	12	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#13 frame 41864
+wild capture: 8 throws in budget, HP 1/21; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	13	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+ended: frames=42523 wins=1 status=lead fainted during capture

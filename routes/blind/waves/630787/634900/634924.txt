@@ -1,0 +1,257 @@
+#1 frame 9748
+Bedroom PC withdrawn; bag IDs [66]
+battle lab wins=0 map=4003 | SEEL L5 HP 20/20 GUTS effective [hp,atk,def,spe,spa,spd]=[20, 9, 10, 10, 18, 7] status=00
+vs NOSEPASS L8 bar 48/48 public types=[5, 5] BST=375
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2949 transitions=15370 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=-268,clear=141,ko=2446 2:n=2592,value=542,clear=300,ko=2290 4:n=1056,value=-386,clear=48,ko=1006
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10096
+battle lab wins=0 map=4003 | SEEL L5 HP 20/20 GUTS effective [hp,atk,def,spe,spa,spd]=[20, 9, 10, 10, 18, 7] status=00
+vs NOSEPASS L8 bar 17/48 public types=[5, 5] BST=375
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=151 transitions=9113 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=3626,clear=895,ko=1697 2:n=2592,value=8693,clear=1868,ko=724 4:n=1056,value=2500,clear=276,ko=780
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 35910
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SEEL L7 GUTS [24, 11, 13, 12, 24, 8] ["EMBER", "ICE PUNCH", "SUNNY DAY", "BLAST BURN"] strength=10464
+Checkpoint: crossing-v1 estimated scout minus keep value +0.038817; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 24/24 status 00 bag [66, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36815
+Forest: GOLEM L5; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [66, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 5, public BST 485, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37584
+Forest: GOLEM L8; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [66, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 485, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 37584
+wild capture: 4 throws in budget, HP 24/24; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38497
+wild capture: 3 throws in budget, HP 8/24; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 16 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 8 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	7	item1	Survive another observed hit before risking a throw.
+#8 frame 39174
+wild capture: 3 throws in budget, HP 16/24; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	8	flee	Break off a catch when another observed hit would knock out the lead.
+#9 frame 39605
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 8/24 status 00 bag [66]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 47902
+battle trainer wins=1 map=1000 | SEEL L7 HP 24/24 GUTS effective [hp,atk,def,spe,spa,spd]=[24, 11, 13, 12, 24, 8] status=00
+vs GULPIN L9 bar 48/48 public types=[3, 3] BST=302
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=6 slower=29. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3385 transitions=34165 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8498,clear=1343,ko=721 2:n=5136,value=9646,clear=3713,ko=1423 4:n=5136,value=8902,clear=3463,ko=1673
+Alternative: move4
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 48242
+battle trainer wins=1 map=1000 | SEEL L7 HP 24/24 GUTS effective [hp,atk,def,spe,spa,spd]=[24, 11, 13, 8, 24, 8] status=00
+vs GULPIN L9 bar 33/48 public types=[3, 3] BST=302
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=940 transitions=26792 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10346,clear=1562,ko=502 2:n=5136,value=10646,clear=3969,ko=1167 4:n=5136,value=10544,clear=3911,ko=1225
+Alternative: move4
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 48581
+battle trainer wins=1 map=1000 | SEEL L7 HP 24/24 GUTS effective [hp,atk,def,spe,spa,spd]=[24, 11, 13, 6, 24, 8] status=00
+vs GULPIN L9 bar 18/48 public types=[3, 3] BST=302
+Exposure: since previous prompt HP 24 -> 24, opposing bar 33 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 13 special ability-adjusted acc=100
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=158 transitions=19116 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11334,clear=1623,ko=441 2:n=5136,value=11597,clear=4102,ko=1034 4:n=5136,value=12038,clear=4434,ko=702
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 49479
+level-up: CONSTRICT power=10 acc=100 type=0 prio=0 contact
+1: EMBER power=40 acc=100 type=10 prio=0
+2: ICE PUNCH power=75 acc=100 type=15 prio=0 contact
+3: SUNNY DAY power=0 acc=0 type=10 prio=0
+4: BLAST BURN power=150 acc=90 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	13	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#14 frame 49953
+battle trainer wins=1 map=1000 | SEEL L9 HP 14/28 GUTS effective [hp,atk,def,spe,spa,spd]=[28, 13, 15, 7, 29, 9] status=00
+vs SEEDOT L9 bar 48/48 public types=[12, 12] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 13 special ability-adjusted acc=100
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=82 transitions=14658 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=7972,clear=1261,ko=803 2:n=5136,value=10609,clear=4028,ko=1108 4:n=5136,value=9854,clear=3999,ko=1137
+Alternative: move4
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 50871
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 9 HP 14/28 status 00 bag [66, 23]
+legal: press center
+Alternative: press
+commit	15	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#16 frame 58845
+battle trainer wins=2 map=1000 | SEEL L9 HP 28/28 GUTS effective [hp,atk,def,spe,spa,spd]=[28, 13, 15, 14, 29, 9] status=00
+vs WHISMUR L11 bar 48/48 public types=[0, 0] BST=240
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1422 transitions=27598 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=9795,clear=1507,ko=557 2:n=5136,value=10996,clear=4126,ko=1010 4:n=5136,value=11162,clear=4167,ko=969
+Alternative: move2
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 59187
+battle trainer wins=2 map=1000 | SEEL L9 HP 28/28 GUTS effective [hp,atk,def,spe,spa,spd]=[28, 13, 15, 14, 29, 9] status=00
+vs WHISMUR L11 bar 48/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=4580 transitions=34172 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=9400,clear=1451,ko=607 2:n=5136,value=9973,clear=3782,ko=1346 4:n=5136,value=9969,clear=3770,ko=1361
+Alternative: move4
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 59545
+battle trainer wins=2 map=1000 | SEEL L9 HP 28/28 GUTS effective [hp,atk,def,spe,spa,spd]=[28, 13, 15, 14, 29, 9] status=00
+vs WHISMUR L11 bar 18/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1156 transitions=21746 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10682,clear=1576,ko=487 2:n=5136,value=12258,clear=4326,ko=809 4:n=5136,value=11584,clear=4272,ko=863
+Alternative: move4
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 59791
+battle trainer wins=2 map=1000 | SEEL L9 HP 24/28 GUTS effective [hp,atk,def,spe,spa,spd]=[28, 13, 15, 14, 29, 9] status=00
+vs WHISMUR L11 bar 18/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 28 -> 24, opposing bar 18 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 13 special ability-adjusted acc=100
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1213 transitions=22328 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11462,clear=1717,ko=345 2:n=5136,value=12824,clear=4601,ko=534 4:n=5136,value=12196,clear=4567,ko=568
+Alternative: move4
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 60038
+battle trainer wins=2 map=1000 | SEEL L9 HP 20/28 GUTS effective [hp,atk,def,spe,spa,spd]=[28, 13, 15, 14, 29, 9] status=00
+vs WHISMUR L11 bar 18/48 public types=[0, 0] BST=240
+Exposure: since previous prompt HP 24 -> 20, opposing bar 18 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 12 special ability-adjusted acc=100
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1118 transitions=21901 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10468,clear=1603,ko=461 2:n=5136,value=12019,clear=4414,ko=721 4:n=5136,value=11398,clear=4374,ko=761
+Alternative: move4
+commit	20	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 60868
+battle trainer wins=2 map=1000 | SEEL L10 HP 18/30 GUTS effective [hp,atk,def,spe,spa,spd]=[30, 14, 16, 15, 32, 10] status=00
+vs REMORAID L11 bar 48/48 public types=[11, 11] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 11 special ability-adjusted acc=100
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5454 transitions=37740 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=3976,clear=741,ko=1317 2:n=5136,value=4786,clear=2139,ko=2995 4:n=5136,value=4322,clear=1963,ko=3166
+Alternative: move4
+commit	21	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 61095
+battle trainer wins=2 map=1000 | SEEL L10 HP 6/30 GUTS effective [hp,atk,def,spe,spa,spd]=[30, 14, 16, 15, 32, 10] status=00
+vs REMORAID L11 bar 48/48 public types=[11, 11] BST=300
+Exposure: since previous prompt HP 18 -> 6, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 11 special ability-adjusted acc=100
+3: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=94 transitions=13003 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=-980,clear=3,ko=2061 2:n=5136,value=-841,clear=61,ko=5075 4:n=5136,value=-895,clear=40,ko=5096
+Alternative: move4
+commit	22	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=61209 wins=2 status=done: lead fainted

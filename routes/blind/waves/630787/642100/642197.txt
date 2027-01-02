@@ -1,0 +1,167 @@
+#1 frame 9746
+Bedroom PC withdrawn; bag IDs [95]
+battle lab wins=0 map=4003 | GLIGAR L5 HP 24/24 SWARM effective [hp,atk,def,spe,spa,spd]=[24, 17, 9, 16, 10, 9] status=00
+vs UNOWN L8 bar 48/48 public types=[14, 14] BST=336
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=6 slower=12. Not observed enemy speed.
+1: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+2: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=2099 transitions=15789 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=3432,clear=861,ko=1731 3:n=2592,value=4436,clear=1055,ko=1537 4:n=1056,value=2980,clear=315,ko=741
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10091
+battle lab wins=0 map=4003 | GLIGAR L5 HP 15/24 SWARM effective [hp,atk,def,spe,spa,spd]=[24, 17, 9, 16, 10, 9] status=00
+vs UNOWN L8 bar 19/48 public types=[14, 14] BST=336
+Exposure: since previous prompt HP 24 -> 15, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=6 slower=12. Not observed enemy speed.
+1: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+2: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=31 transitions=7314 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=11328,clear=971,ko=85 3:n=2592,value=12450,clear=2592,ko=0 4:n=2592,value=12331,clear=2570,ko=22
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10551
+level-up: THUNDERSHOCK power=40 acc=100 type=13 prio=0
+1: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+2: AROMATHERAPY power=0 acc=0 type=12 prio=0
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact
+4: HYPER BEAM power=150 acc=90 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 25901
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MILOTIC L5: flee or spend medicine; HP 25/27 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26772
+wild VIGOROTH L5: flee or spend medicine; HP 25/27 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 36267
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GLIGAR L6 SWARM [27, 20, 9, 18, 11, 10] ["OVERHEAT", "THUNDERSHOCK", "WING ATTACK", "HYPER BEAM"] strength=15714
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 27/27 status 00 bag [95, 83, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 37172
+Forest: ALAKAZAM L6; commit on capture, without checking its stats | map 1000 level 6 HP 27/27 status 00 bag [95, 83, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 490, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 37927
+Forest: ALAKAZAM L8; commit on capture, without checking its stats | map 1000 level 6 HP 27/27 status 00 bag [95, 83, 13]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 490, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 37927
+wild capture: 4 throws in budget, HP 27/27; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 50771
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | ALAKAZAM L8 HP 34/34 STATIC effective [hp,atk,def,spe,spa,spd]=[34, 27, 17, 28, 15, 10] status=00
+vs BELLSPROUT L9 bar 48/48 public types=[12, 3] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=1513 transitions=31790 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13749,clear=4822,ko=314 3:n=2064,value=13413,clear=1893,ko=171 4:n=5136,value=14511,clear=5002,ko=134
+Alternative: move1
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 52119
+battle trainer wins=1 map=1000 | ALAKAZAM L9 HP 20/37 STATIC effective [hp,atk,def,spe,spa,spd]=[37, 29, 18, 31, 16, 10] status=00
+vs AIPOM L9 bar 48/48 public types=[0, 0] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=3590 transitions=31876 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=5220,clear=874,ko=1190 3:n=5136,value=5689,clear=2330,ko=2806 4:n=5136,value=6868,clear=2729,ko=2407
+Alternative: move3
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 52624
+battle trainer wins=1 map=1000 | ALAKAZAM L9 HP 9/37 STATIC effective [hp,atk,def,spe,spa,spd]=[37, 29, 18, 31, 16, 10] status=00
+vs AIPOM L9 bar 48/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 20 -> 9, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4 item2
+Tree: nodes=4983 transitions=35058 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=1536,value=3760,clear=499,ko=1037 3:n=1536,value=4474,clear=576,ko=960 4:n=4608,value=4878,clear=1852,ko=2756 5:n=4608,value=7158,clear=2578,ko=2030
+Alternative: move4
+commit	12	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53586
+battle trainer wins=1 map=1000 | ALAKAZAM L9 HP 4/37 STATIC effective [hp,atk,def,spe,spa,spd]=[37, 29, 18, 31, 16, 10] status=00
+vs AIPOM L9 bar 48/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 9 -> 4, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=45 transitions=12665 predictor=smart-partial reply-window-loss=Some(25) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=-972,clear=4,ko=2060 3:n=5136,value=-955,clear=16,ko=5120 4:n=5136,value=-206,clear=287,ko=4849
+Alternative: move3
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54580
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 7/40 status 00 bag [95, 83]
+legal: press center
+Alternative: press
+commit	14	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#15 frame 62630
+battle trainer wins=2 map=1000 | ALAKAZAM L10 HP 40/40 STATIC effective [hp,atk,def,spe,spa,spd]=[40, 32, 20, 34, 17, 11] status=00
+vs STANTLER L11 bar 48/48 public types=[0, 0] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=4835 transitions=40012 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10376,clear=3738,ko=1349 3:n=2064,value=9876,clear=1435,ko=604 4:n=5136,value=11985,clear=4253,ko=869
+Alternative: move1
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 63732
+battle trainer wins=2 map=1000 | ALAKAZAM L10 HP 2/40 STATIC effective [hp,atk,def,spe,spa,spd]=[40, 32, 20, 8, 17, 11] status=40
+vs STANTLER L11 bar 19/48 public types=[0, 0] BST=465
+Exposure: since previous prompt HP 40 -> 2, opposing bar 48 -> 19. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=73 transitions=13672 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=-915,clear=31,ko=5105 3:n=2064,value=-958,clear=6,ko=2058 4:n=5136,value=-257,clear=271,ko=4865
+Alternative: move1
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=63841 wins=2 status=done: lead fainted

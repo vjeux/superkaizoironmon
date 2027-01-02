@@ -1,0 +1,207 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [189]
+battle lab wins=0 map=4003 | GLALIE L5 HP 24/24 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[24, 15, 15, 14, 11, 12] status=00
+vs SABLEYE L8 bar 48/48 public types=[17, 7] BST=380
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3833 transitions=22955 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-768,clear=46,ko=5929
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11094
+level-up: LUSTER PURGE power=70 acc=100 type=14 prio=0
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact
+3: CONVERSION power=0 acc=0 type=0 prio=0
+4: HYPER BEAM power=150 acc=90 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36677
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GLALIE L7 INSOMNIA [29, 19, 19, 18, 14, 15] ["QUICK ATTACK", "LUSTER PURGE", "CONVERSION", "HYPER BEAM"] strength=12960
+Checkpoint: crossing-v1 estimated scout minus keep value -0.014034; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 29/29 status 00 bag [189, 201, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39375
+battle trainer wins=1 map=1000 | GLALIE L7 HP 29/29 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[29, 19, 19, 18, 14, 15] status=00
+vs WYNAUT L9 bar 48/48 public types=[14, 14] BST=260
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+2: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=6752 transitions=46614 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12280,clear=4555,ko=577 2:n=2064,value=11432,clear=1723,ko=338 4:n=5136,value=12544,clear=4629,ko=502
+Alternative: move1
+commit	4	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 39836
+battle trainer wins=1 map=1000 | GLALIE L7 HP 19/29 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[29, 19, 19, 18, 14, 15] status=00
+vs WYNAUT L9 bar 28/48 public types=[14, 14] BST=260
+Exposure: since previous prompt HP 29 -> 19, opposing bar 48 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+2: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+item3: bag id=29 heal=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item2 item3
+Tree: nodes=3144 transitions=45455 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=11565,clear=4055,ko=553 2:n=1536,value=11219,clear=1309,ko=227 4:n=1536,value=11024,clear=1265,ko=270 5:n=4608,value=11702,clear=3976,ko=632
+Alternative: move1
+commit	5	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40440
+battle trainer wins=1 map=1000 | GLALIE L7 HP 24/29 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[29, 19, 19, 18, 14, 15] status=00
+vs WYNAUT L9 bar 28/48 public types=[14, 14] BST=260
+Exposure: since previous prompt HP 19 -> 24, opposing bar 28 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+2: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=29 heal=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item2
+Tree: nodes=2755 transitions=43280 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=12426,clear=4233,ko=375 2:n=1536,value=11935,clear=1344,ko=192 4:n=4608,value=12277,clear=4096,ko=511 5:n=1536,value=11635,clear=1313,ko=223
+Alternative: move4
+commit	6	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40684
+battle trainer wins=1 map=1000 | GLALIE L7 HP 19/29 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[29, 19, 19, 18, 14, 15] status=00
+vs WYNAUT L9 bar 22/48 public types=[14, 14] BST=260
+Exposure: since previous prompt HP 24 -> 19, opposing bar 28 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 29 physical ability-adjusted acc=100
+2: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=29 heal=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item2
+Tree: nodes=1478 transitions=32615 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=12586,clear=4378,ko=230 2:n=4608,value=12461,clear=4347,ko=261 4:n=1536,value=11849,clear=1338,ko=198 5:n=1536,value=12392,clear=1391,ko=145
+Alternative: move2
+commit	7	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40926
+battle trainer wins=1 map=1000 | GLALIE L7 HP 14/29 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[29, 19, 19, 18, 14, 15] status=00
+vs WYNAUT L9 bar 16/48 public types=[14, 14] BST=260
+Exposure: since previous prompt HP 19 -> 14, opposing bar 22 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 28 physical ability-adjusted acc=100
+2: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=29 heal=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item2
+Tree: nodes=1235 transitions=26953 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=1536,value=11299,clear=1311,ko=225 2:n=1536,value=11227,clear=1318,ko=218 4:n=4608,value=12930,clear=4556,ko=52 5:n=4608,value=13351,clear=4532,ko=76
+Alternative: move4
+commit	8	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41508
+battle trainer wins=1 map=1000 | GLALIE L7 HP 24/29 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[29, 19, 19, 18, 14, 15] status=00
+vs WYNAUT L9 bar 16/48 public types=[14, 14] BST=260
+Exposure: since previous prompt HP 14 -> 24, opposing bar 16 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 28 physical ability-adjusted acc=100
+2: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=758 transitions=25568 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13219,clear=1967,ko=97 2:n=5136,value=13271,clear=4947,ko=189 4:n=5136,value=13849,clear=5122,ko=14
+Alternative: move2
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 41762
+battle trainer wins=1 map=1000 | GLALIE L7 HP 19/29 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[29, 19, 19, 18, 14, 15] status=00
+vs WYNAUT L9 bar 16/48 public types=[14, 14] BST=260
+Exposure: since previous prompt HP 24 -> 19, opposing bar 16 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 28 physical ability-adjusted acc=100
+2: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 3 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=602 transitions=25031 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12530,clear=4814,ko=322 2:n=2064,value=12472,clear=1937,ko=127 4:n=5136,value=13328,clear=5092,ko=44
+Alternative: move1
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 42707
+battle trainer wins=1 map=1000 | GLALIE L8 HP 18/32 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[32, 21, 21, 20, 15, 17] status=00
+vs DRAGONITE L9 bar 48/48 public types=[16, 2] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 28 physical ability-adjusted acc=100
+2: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 2 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=10026 transitions=45376 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=2072,clear=429,ko=1580 2:n=5136,value=2282,clear=1164,ko=3873 4:n=5136,value=2655,clear=1295,ko=3734
+Alternative: move2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 43147
+battle trainer wins=1 map=1000 | GLALIE L8 HP 9/32 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[32, 21, 21, 20, 15, 17] status=00
+vs DRAGONITE L9 bar 39/48 public types=[16, 2] BST=600
+Exposure: since previous prompt HP 18 -> 9, opposing bar 48 -> 39. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 28 physical ability-adjusted acc=100
+2: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 1 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1246 transitions=22122 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=-977,clear=3,ko=2060 2:n=5136,value=-839,clear=59,ko=5076 4:n=5136,value=-964,clear=13,ko=5122
+Alternative: move4
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 43390
+battle trainer wins=1 map=1000 | GLALIE L8 HP 5/32 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[32, 21, 21, 20, 15, 17] status=00
+vs DRAGONITE L9 bar 33/48 public types=[16, 2] BST=600
+Exposure: since previous prompt HP 9 -> 5, opposing bar 39 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 28 physical ability-adjusted acc=100
+2: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 1 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1151 transitions=24993 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=-874,clear=19,ko=2045 2:n=5136,value=-746,clear=95,ko=5038 4:n=5136,value=-838,clear=59,ko=5073
+Alternative: move4
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 43700
+battle trainer wins=1 map=1000 | GLALIE L8 HP 1/32 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[32, 21, 21, 20, 15, 17] status=00
+vs DRAGONITE L9 bar 26/48 public types=[16, 2] BST=600
+Exposure: since previous prompt HP 5 -> 1, opposing bar 33 -> 26. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 28 physical ability-adjusted acc=100
+2: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 3 special ability-adjusted acc=100
+3: CONVERSION power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 1 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=24 transitions=12533 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=-1000,clear=0,ko=2064 2:n=5136,value=-1000,clear=0,ko=5136 4:n=5136,value=-1000,clear=0,ko=5136
+Alternative: move2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=43901 wins=1 status=t47,45: lead fainted
