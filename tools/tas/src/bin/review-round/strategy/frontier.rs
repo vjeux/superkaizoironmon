@@ -173,6 +173,99 @@ pub(crate) fn run(root: &Path, dest: &Path) -> Result<()> {
     out.sync_all()?;
     Ok(())
 }
+// Price the optional rival from a cohort recorded BEFORE resolution, not
+// the selected survivors of that battle already in the Pewter bank. Separate
+// extractor and digest so the original six-gate experiment stays reproducible.
+fn first_rival(log: &str) -> Option<&str> {
+    log.split("\nbattle trainer wins=")
+        .skip(1)
+        .find(|s| s.lines().next().is_some_and(|h| h.contains(" map=3041 | ")))
+        .map(|s| s.split_once("\ncommit\t").map_or(s, |x| x.0))
+}
+fn rival_wave(dir: &Path, first: usize) -> Result<(String, [usize; 5])> {
+    let mut bank = String::new();
+    let mut counts = [0; 5];
+    let totals = visit(dir, first, |w, state, log, _| {
+        if w == 0 {
+            return Ok(());
+        }
+        let Some(entry) = first_rival(log) else {
+            return Ok(());
+        };
+        counts[0] += 1;
+        match menu(entry) {
+            Ok(row) => writeln!(bank, "15\t{row}")?,
+            Err(_) if state == "hold" => counts[1] += 1,
+            Err(e) => return Err(format!("rival entry: {e}").into()),
+        }
+        counts[2] += usize::from(w >= 7);
+        counts[3] += usize::from(state == "hold");
+        counts[4] += usize::from(!entry.starts_with("6 map=3041 | "));
+        Ok(())
+    })?;
+    if totals.gates[0] != N || bank.lines().count() + counts[1] != counts[0] {
+        return Err("incomplete Route 22 cohort".into());
+    }
+    Ok((bank, counts))
+}
+pub(crate) fn rival_bank(root: &Path, dest: &Path) -> Result<()> {
+    let mut bank = String::new();
+    let mut totals = [0; 5];
+    // Same archive boundaries as the six-gate bank.
+    let starts: Vec<_> = (65539..262147)
+        .step_by(N)
+        .chain((335875..520195).step_by(N))
+        .collect();
+    for batch in starts.chunks(6) {
+        let tasks = std::thread::scope(|scope| {
+            let jobs = batch
+                .iter()
+                .map(|&n| {
+                    scope.spawn(move || {
+                        rival_wave(&root.join(n.to_string()), n).map_err(|e| format!("{n}: {e}"))
+                    })
+                })
+                .collect::<Vec<_>>();
+            jobs.into_iter()
+                .map(|h| h.join().expect("Route 22 worker"))
+                .collect::<Vec<_>>()
+        });
+        for task in tasks {
+            let (s, counts) = task?;
+            bank.push_str(&s);
+            for (t, c) in totals.iter_mut().zip(counts) {
+                *t += c;
+            }
+        }
+    }
+    if bank.lines().count() + totals[1] != totals[0] || totals[4] != 0 {
+        return Err(format!("unreconciled rival bank {totals:?}").into());
+    }
+    println!(
+        "Route 22: draws={} menu={} incomplete_hold={} won_seventh={} holds_anywhere={} unexpected_prior_wins={} rows={}",
+        starts.len() * N,
+        totals[0],
+        totals[1],
+        totals[2],
+        totals[3],
+        totals[4],
+        bank.lines().count()
+    );
+    use std::io::Write as _;
+    let mut out = std::fs::File::create_new(dest)?;
+    out.write_all(bank.as_bytes())?;
+    out.sync_all()?;
+    Ok(())
+}
+#[test]
+fn rival_uses_first_entry_and_stops_at_commit() {
+    let log = "game\nbattle trainer wins=5 map=1000 | EARLY\nbattle trainer wins=6 map=3041 | BEFORE\ncommit\t34\tmove1\nbattle trainer wins=6 map=3041 | AFTER";
+    assert_eq!(first_rival(log), Some("6 map=3041 | BEFORE"));
+    assert_eq!(
+        first_rival("game\nbattle trainer wins=6 map=6002 | SKIP"),
+        None
+    );
+}
 #[test]
 fn no_actual_opponent_or_action_in_training_row() {
     let row=menu("12 map=7005 | MR. MIME L30 HP 45/62 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[62, 31, 30, 42, 77, 63] status=00\nvs SECRET\n1: WATER GUN power=40 PP 7\n2: GROWL power=0 PP 4\n3: BITE power=60 PP 10\n4: ABSORB power=20 PP 2\ncommit\t2\tmove3\ttest").unwrap();

@@ -1,6 +1,7 @@
 //! Practice real *entry builds* against new synthetic parties. No input tape,
 //! opponent identity, next move, cartridge state or game RNG crosses this API.
 use super::*;
+mod rival;
 const BANK: &str = "d81705a16c0b3e259d75c67faff3804c32f15a7e2e6442c2e130be63ba4a9765";
 // Representative public level sequences. Reinitialize stages between trainers,
 // never restore HP/PP between them. Include the guard on the Hideout exit.
@@ -223,6 +224,9 @@ pub(in crate::school) fn run(
         return Err("bad frontier budget".into());
     }
     let data = std::fs::read_to_string(file)?;
+    if mode.starts_with("rival-xp-") {
+        return rival::run(t, abilities, &data, n, budget, offset, shift);
+    }
     if crate::digest(data.as_bytes()) != BANK {
         return Err("not the frozen public entry bank".into());
     }
