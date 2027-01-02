@@ -293,6 +293,8 @@ fn play(repo: &str, zx: &str, core: &str, start: usize, count: usize, path: &Pat
     }
     Ok(())
 }
+#[path = "../eleven_trial.rs"]
+mod eleven_trial;
 #[path = "review-round/extension.rs"]
 mod extension;
 #[path = "../forest_trial.rs"]

@@ -23,6 +23,23 @@ const BACK: &str = "A -:210 A -:40 A -:75 A -:190 *B:60 *A:18 *B:310";
 impl Play {
     pub(crate) fn late_token(&mut self, t: &str) -> Result<bool> {
         match t {
+            "route11-trial" => {
+                use crate::eleven_trial::{Arm, ENV};
+                let arm = match std::env::var(ENV) {
+                    Ok(s) => Arm::parse(&s).ok_or("invalid Route 11 assignment")?,
+                    Err(std::env::VarError::NotPresent) => Arm::Outside,
+                    Err(e) => return Err(e.into()),
+                };
+                if arm != Arm::Outside {
+                    crate::coach::event(&format!(
+                        "Checkpoint: Route 11 trial v1 {} before Surge.",
+                        arm.name()
+                    ));
+                    if arm == Arm::Train {
+                        self.route11_train()?;
+                    }
+                }
+            }
             "tunnel-supply" => self.tunnel_supply()?,
             "fly-saffron" => self.fly_saffron()?,
             "fly-fuchsia" => self.fly_fuchsia()?,
@@ -216,6 +233,24 @@ pub fn fixture(clean: &str, game: &str, from: &str, case: &str, out: &str) -> Re
         "ball-quote" => {
             p.frames(0, 1);
             p.ball_quote(1)
+        }
+        "route11-train" | "route11-direct" => {
+            p.fixed("badge:03 map:3.5")?;
+            let (_, route) = include_str!("../../../routes/blind/erika.inputs")
+                .split_once("teach-cut\n")
+                .ok_or("Cut exit")?;
+            let (through, _) = route.split_once(" t8,13 done").ok_or("Surge entrance")?;
+            p.fixed(through)?;
+            let expected = if case == "route11-train" { 10 } else { 0 };
+            if p.blind_mut().wins != expected
+                || p.map() != 9006
+                || p.pos() != (5, 19)
+                || p.r(0x20242da, 2) != p.r(0x20242dc, 2)
+                || p.r(0x20242d4, 4) != 0
+            {
+                return Err("unverified Route 11 trial at Surge entrance".into());
+            }
+            p.expect_party(2)
         }
         "tunnel-supply" => {
             p.fixed("badge:07 map:3.5 tunnel-supply map:3.5")?;

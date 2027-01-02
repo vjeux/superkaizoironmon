@@ -9,6 +9,7 @@ mod coach;
 mod core;
 mod dialogue;
 mod early_pivot;
+mod eleven_trial;
 mod field;
 #[cfg(test)]
 mod fixtures;

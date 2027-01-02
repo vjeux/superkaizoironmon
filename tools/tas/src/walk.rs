@@ -3,6 +3,7 @@ use crate::{Result, play::Play};
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap, HashSet};
 type Pt = (i32, i32);
+mod eleven;
 const DIR: [(i32, i32, u16); 4] = [(0, 1, 32), (0, -1, 16), (-1, 0, 64), (1, 0, 128)];
 const FIELD: u32 = 0x80565c9;
 // "Can't escape" by itself does not identify a trap: failing a slower
