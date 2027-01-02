@@ -1,0 +1,67 @@
+#1 frame 9789
+Bedroom PC withdrawn; bag IDs [26]
+battle lab wins=0 map=4003 | SPINARAK L5 HP 22/22 BLAZE effective [hp,atk,def,spe,spa,spd]=[22, 9, 9, 8, 7, 9] status=00
+vs PINECO L8 bar 48/48 public types=[6, 6] BST=290
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=6 slower=41. Not observed enemy speed.
+1: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: PIN MISSILE power=14 acc=85 type=6 prio=0 PP 20 physical ability-adjusted acc=85
+4: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4635 transitions=18110 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=-822,clear=10,ko=757 2:n=2304,value=-322,clear=117,ko=2185 3:n=2304,value=-301,clear=121,ko=2182 4:n=768,value=-510,clear=28,ko=739
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10593
+battle lab wins=0 map=4003 | SPINARAK L5 HP 22/22 BLAZE effective [hp,atk,def,spe,spa,spd]=[22, 9, 9, 8, 7, 9] status=00
+vs PINECO L8 bar 26/48 public types=[6, 6] BST=290
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=6 slower=41. Not observed enemy speed.
+1: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: PIN MISSILE power=14 acc=85 type=6 prio=0 PP 19 physical ability-adjusted acc=85
+4: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2294 transitions=15803 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=794,clear=104,ko=664 2:n=2304,value=4903,clear=1019,ko=1285 3:n=2304,value=5552,clear=1130,ko=1174 4:n=768,value=3196,clear=242,ko=526
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11152
+battle lab wins=0 map=4003 | SPINARAK L5 HP 8/22 BLAZE effective [hp,atk,def,spe,spa,spd]=[22, 9, 9, 8, 7, 9] status=00
+vs PINECO L8 bar 10/48 public types=[6, 6] BST=290
+Exposure: since previous prompt HP 22 -> 8, opposing bar 26 -> 10. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=6 slower=41. Not observed enemy speed.
+1: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: PIN MISSILE power=14 acc=85 type=6 prio=0 PP 18 physical ability-adjusted acc=85
+4: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=333 transitions=9898 predictor=pressure reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=432,value=-168,clear=27,ko=405 2:n=1152,value=5315,clear=542,ko=610 3:n=2208,value=7252,clear=1356,ko=852 4:n=432,value=1848,clear=92,ko=340 5:n=2208,value=6886,clear=1301,ko=907
+Alternative: item0
+commit	3	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 11793
+level-up: SUPERPOWER power=120 acc=100 type=1 prio=0 contact
+1: SOLARBEAM power=120 acc=100 type=12 prio=0
+2: ROLLOUT power=30 acc=90 type=5 prio=0 contact
+3: PIN MISSILE power=14 acc=85 type=6 prio=0
+4: CONFUSION power=50 acc=100 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 15996
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild NOSEPASS L5: flee or spend medicine; HP 12/25 status=00
+item0: id=26 heal=50
+item1: id=28 heal=80
+legal: flee item0 item1
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=16587 wins=1 status=n: lead fainted in field or wild encounter

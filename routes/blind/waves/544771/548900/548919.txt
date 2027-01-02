@@ -1,0 +1,96 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [67]
+battle lab wins=0 map=4003 | LEDIAN L5 HP 25/25 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[25, 9, 10, 10, 11, 14] status=00
+vs KABUTO L8 bar 48/48 public types=[5, 11] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1384 transitions=14011 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=8103,clear=1565,ko=739 2:n=768,value=5870,clear=395,ko=373 3:n=2304,value=6244,clear=1249,ko=1055 4:n=768,value=5344,clear=365,ko=403
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10458
+battle lab wins=0 map=4003 | LEDIAN L5 HP 14/25 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[25, 9, 10, 10, 11, 14] status=00
+vs KABUTO L8 bar 23/48 public types=[5, 11] BST=355
+Exposure: since previous prompt HP 25 -> 14, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 29 special ability-adjusted acc=100
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=124 transitions=10242 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=9236,clear=1754,ko=550 2:n=768,value=1110,clear=121,ko=647 3:n=2304,value=1957,clear=508,ko=1796 4:n=768,value=1110,clear=121,ko=647
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36583
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LEDIAN L7 COLOR CHANGE [31, 11, 13, 13, 13, 17] ["BULLET SEED", "SHADOW PUNCH", "KARATE CHOP", "TRI ATTACK"] strength=8281
+Checkpoint: crossing-v1 estimated scout minus keep value +0.034406; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 31/31 status 00 bag [67, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37496
+Forest: ALAKAZAM L9; commit on capture, without checking its stats | map 1000 level 7 HP 31/31 status 00 bag [67, 13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 9, public BST 490, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37496
+wild capture: 4 throws in budget, HP 31/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 38329
+wild capture: 3 throws in budget, HP 29/31; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 2 HP loss repeats: failed throw or failed escape -> 27 HP; heal 20 then take a hit -> 29 HP; heal then two hits -> 27 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38948
+wild capture: 2 throws in budget, HP 27/31; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 2 HP loss repeats: failed throw or failed escape -> 25 HP; heal 20 then take a hit -> 29 HP; heal then two hits -> 27 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39653
+wild capture: 1 throws in budget, HP 27/31; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 2 HP loss repeats: failed throw or failed escape -> 25 HP; heal 20 then take a hit -> 29 HP; heal then two hits -> 27 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40272
+wild ALAKAZAM L9: flee or spend medicine; HP 25/31 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 40423
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 25/31 status 00 bag [67, 13]
+legal: press center
+Alternative: press
+commit	10	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#11 frame 48751
+battle trainer wins=1 map=1000 | LEDIAN L7 HP 31/31 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[31, 11, 13, 13, 13, 17] status=00
+vs SEVIPER L9 bar 48/48 public types=[3, 3] BST=458
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: BULLET SEED power=10 acc=100 type=12 prio=0 PP 30 special ability-adjusted acc=100
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: KARATE CHOP power=50 acc=100 type=1 prio=0 contact PP 25 physical ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=30504 transitions=71608 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=4173,clear=404,ko=847 2:n=4608,value=4214,clear=1225,ko=2516 3:n=1536,value=3417,clear=299,ko=871 4:n=4608,value=4461,clear=1326,ko=2484
+Alternative: move2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=49169 wins=1 status=t47,45: lead fainted

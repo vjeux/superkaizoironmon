@@ -406,6 +406,12 @@ The new [entry bank and segment practice](../FRONTIER.md) separate learning from
 
 The [same practice cases with trainer XP](../FRONTIER.md) reduced the estimated advantage of two extra levels at Pewter from roughly 4× to 2×. This illustrates why a synthetic gain needs calibration before a real route change. Neither calibration run altered the live controller.
 
+## Wave 544,771: a Potion is not a free turn
+
+[Games 544,771–557,058](544771/README.md) contain 12,288 independent draws, 102,804 reviewed decisions, 148 flagged games, 115 holds and zero no-starter records. 404 beat Rick and Doug, 216 reached Pewter Gym, 30 beat Brock, two reached Route 25, and one beat Surge. [Rolling review](544771/STRATEGY.md).
+
+[Slowbro #554556](544771/554500/554556.txt#L3011-L3016) had 7/181 HP after beating a trainer in Rock Tunnel. The next encounter was a level 26 wild Crobat. Decision 252 used a Potion; Slash ended the run. The terminal label says “during capture” because the medicine animation calls the same helper used for wild throws. **No ball was thrown in that encounter.** The journal and index stay unchanged. Older reports based on that terminal string alone count some wild medicine losses as capture losses; the original totals of faints and holds do not change. Running immediately would have avoided giving up a turn if it succeeded, but the runner would still have had to survive the rest of the tunnel. [Stock badge audit](544771/554500/554556.badges.tsv), 59 victories, 398,669 masks, LE16 SHA-256 `e77657bfb89523221a4c6d2d37acbae4d8365caddee38e817433334237c085a3`.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

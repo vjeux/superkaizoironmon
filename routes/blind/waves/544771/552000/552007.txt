@@ -1,0 +1,273 @@
+#1 frame 10100
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | SCYTHER L5 HP 19/19 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[19, 8, 19, 16, 9, 17] status=00
+vs RATTATA L8 bar 48/48 public types=[0, 0] BST=253
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3528 transitions=20589 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1056,value=5491,clear=516,ko=540 3:n=2592,value=7402,clear=1636,ko=956 4:n=2592,value=8663,clear=1878,ko=714
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10525
+battle lab wins=0 map=4003 | SCYTHER L5 HP 16/19 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[19, 8, 19, 16, 9, 17] status=00
+vs RATTATA L8 bar 37/48 public types=[0, 0] BST=253
+Exposure: since previous prompt HP 19 -> 16, opposing bar 48 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3770 transitions=26607 predictor=pressure reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1056,value=11007,clear=957,ko=99 3:n=2592,value=11446,clear=2428,ko=164 4:n=2592,value=11579,clear=2453,ko=139
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10960
+battle lab wins=0 map=4003 | SCYTHER L5 HP 13/19 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[19, 8, 19, 16, 9, 17] status=00
+vs RATTATA L8 bar 3/48 public types=[0, 0] BST=253
+Exposure: since previous prompt HP 16 -> 13, opposing bar 37 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 3 physical ability-adjusted acc=95
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=42 transitions=7402 predictor=pressure reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1056,value=12313,clear=1049,ko=7 3:n=2592,value=12450,clear=2592,ko=0 4:n=2592,value=12447,clear=2592,ko=0
+Alternative: move4
+commit	3	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 11406
+level-up: BONE RUSH power=25 acc=80 type=4 prio=0
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact
+2: MINIMIZE power=0 acc=0 type=0 prio=0
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+4: AEROBLAST power=100 acc=95 type=2 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 37414
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SCYTHER L6 DRIZZLE [20, 13, 22, 18, 9, 20] ["CONSTRICT", "BONE RUSH", "THUNDERPUNCH", "AEROBLAST"] strength=32040
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 20/20 status 00 bag [13]
+legal: keep scout
+Alternative: scout
+commit	5	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#6 frame 39135
+wild SUDOWOODO L8: flee or spend medicine; HP 17/20 status=00
+item0: id=13 heal=20
+item2: id=27 heal=60
+legal: flee item0 item2
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 40547
+battle trainer wins=1 map=1000 | SCYTHER L6 HP 17/20 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[20, 13, 22, 18, 9, 20] status=00
+vs GULPIN L9 bar 48/48 public types=[3, 3] BST=302
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+item0: bag id=13 heal=20
+item2: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=5044 transitions=36907 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=Some(2) 1:n=864,value=10421,clear=642,ko=222 2:n=4320,value=11794,clear=3537,ko=783 3:n=864,value=10670,clear=652,ko=212 4:n=4320,value=11551,clear=3489,ko=831 5:n=2256,value=10667,clear=1723,ko=533
+Alternative: move4
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41415
+battle trainer wins=1 map=1000 | SCYTHER L6 HP 12/20 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[20, 13, 22, 18, 9, 20] status=00
+vs GULPIN L9 bar 24/48 public types=[3, 3] BST=302
+Exposure: since previous prompt HP 17 -> 12, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 9 physical ability-adjusted acc=80
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+item0: bag id=13 heal=20
+item2: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=1544 transitions=28243 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=Some(2) 1:n=864,value=10888,clear=688,ko=176 2:n=4320,value=12288,clear=3818,ko=502 3:n=864,value=11380,clear=718,ko=146 4:n=2256,value=12038,clear=1969,ko=287 5:n=4320,value=12140,clear=3766,ko=554
+Alternative: item0
+commit	8	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 43116
+battle trainer wins=1 map=1000 | SCYTHER L8 HP 10/24 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[24, 16, 27, 23, 11, 25] status=00
+vs PELIPPER L9 bar 48/48 public types=[11, 2] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 8 physical ability-adjusted acc=80
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+item0: bag id=13 heal=20
+item2: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=1827 transitions=29391 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=Some(2) 1:n=1536,value=9572,clear=1069,ko=467 3:n=4608,value=10104,clear=3385,ko=1223 4:n=1536,value=10074,clear=1129,ko=407 5:n=4608,value=10828,clear=3513,ko=1095
+Alternative: move3
+commit	9	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 43810
+battle trainer wins=1 map=1000 | SCYTHER L8 HP 24/24 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[24, 16, 27, 23, 11, 25] status=00
+vs PELIPPER L9 bar 48/48 public types=[11, 2] BST=430
+Exposure: since previous prompt HP 10 -> 24, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 8 physical ability-adjusted acc=80
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1150 transitions=28091 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=12998,clear=4523,ko=613 3:n=5136,value=14339,clear=4863,ko=273 4:n=2064,value=8218,clear=1196,ko=868
+Alternative: move1
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 44281
+battle trainer wins=1 map=1000 | SCYTHER L8 HP 24/24 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[24, 16, 27, 23, 11, 25] status=00
+vs PELIPPER L9 bar 1/48 public types=[11, 2] BST=430
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 8 physical ability-adjusted acc=80
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=10 transitions=12438 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=15123,clear=5034,ko=102 3:n=5136,value=15123,clear=5034,ko=102 4:n=2064,value=15050,clear=2019,ko=45
+Alternative: move1
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 45470
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 28/28 status 00 bag [23, 27]
+legal: press center
+Alternative: center
+commit	12	press	Preserve high health and avoid extra wild encounters on the return trip.
+#13 frame 46560
+battle trainer wins=2 map=1000 | SCYTHER L10 HP 28/28 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[28, 19, 34, 28, 13, 30] status=00
+vs SEVIPER L11 bar 48/48 public types=[3, 3] BST=458
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 8 physical ability-adjusted acc=80
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=4837 transitions=35929 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=12214,clear=1288,ko=246 2:n=4608,value=13299,clear=4134,ko=472 3:n=1536,value=12448,clear=1307,ko=229 4:n=4608,value=13304,clear=4143,ko=462
+Alternative: move2
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 46934
+battle trainer wins=2 map=1000 | SCYTHER L10 HP 28/28 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[28, 19, 34, 28, 13, 30] status=00
+vs SEVIPER L11 bar 48/48 public types=[3, 3] BST=458
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 8 physical ability-adjusted acc=80
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=4568 transitions=37112 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=13627,clear=1417,ko=118 2:n=4608,value=14464,clear=4442,ko=163 3:n=1536,value=13833,clear=1433,ko=103 4:n=4608,value=14387,clear=4430,ko=177
+Alternative: move4
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 47819
+battle trainer wins=2 map=1000 | SCYTHER L10 HP 28/28 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[28, 19, 34, 7, 13, 30] status=40
+vs SEVIPER L11 bar 22/48 public types=[3, 3] BST=458
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 7 physical ability-adjusted acc=80
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=23 heal=0
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=2271 transitions=30597 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=Some(0) weather=Some(2) 1:n=864,value=13112,clear=767,ko=97 2:n=4320,value=13821,clear=3989,ko=329 3:n=864,value=13398,clear=780,ko=84 4:n=2256,value=13824,clear=2088,ko=168 6:n=4320,value=14136,clear=4075,ko=245
+Alternative: move2
+commit	15	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 48514
+battle trainer wins=2 map=1000 | SCYTHER L10 HP 28/28 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[28, 19, 34, 28, 13, 30] status=00
+vs SEVIPER L11 bar 22/48 public types=[3, 3] BST=458
+Exposure: since previous prompt HP 28 -> 28, opposing bar 22 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 7 physical ability-adjusted acc=80
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=856 transitions=23159 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=14764,clear=1510,ko=26 2:n=4608,value=15161,clear=4582,ko=26 3:n=1536,value=15046,clear=1531,ko=5 4:n=4608,value=15153,clear=4591,ko=17
+Alternative: move4
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 48902
+battle trainer wins=2 map=1000 | SCYTHER L10 HP 28/28 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[28, 19, 34, 7, 13, 30] status=40
+vs SEVIPER L11 bar 22/48 public types=[3, 3] BST=458
+Exposure: since previous prompt HP 28 -> 28, opposing bar 22 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 6 physical ability-adjusted acc=80
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=3075 transitions=29239 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=12926,clear=1367,ko=167 2:n=4608,value=14036,clear=4364,ko=242 3:n=1536,value=13415,clear=1408,ko=128 4:n=4608,value=14055,clear=4373,ko=234
+Alternative: move2
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 49506
+level-up: FLAIL power=1 acc=100 type=0 prio=0 contact
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact
+2: BONE RUSH power=25 acc=80 type=4 prio=0
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+4: AEROBLAST power=100 acc=95 type=2 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	18	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#19 frame 50176
+battle trainer wins=2 map=1000 | SCYTHER L12 HP 19/31 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[31, 22, 39, 8, 15, 35] status=40
+vs IVYSAUR L11 bar 48/48 public types=[12, 3] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 6 physical ability-adjusted acc=80
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 3 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=3366 transitions=32185 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=Some(2) 1:n=864,value=11685,clear=728,ko=133 2:n=864,value=11638,clear=726,ko=136 3:n=2256,value=11988,clear=1944,ko=308 4:n=4320,value=12718,clear=3911,ko=404 5:n=4320,value=12763,clear=3850,ko=461
+Alternative: move4
+commit	19	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 50944
+battle trainer wins=2 map=1000 | SCYTHER L12 HP 16/31 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[31, 22, 39, 8, 15, 35] status=40
+vs IVYSAUR L11 bar 48/48 public types=[12, 3] BST=405
+Exposure: since previous prompt HP 19 -> 16, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 6 physical ability-adjusted acc=80
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 3 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1249 transitions=25748 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=4428,clear=567,ko=969 2:n=1536,value=4421,clear=565,ko=971 3:n=4608,value=4763,clear=1802,ko=2806 4:n=4608,value=8007,clear=2811,ko=1797
+Alternative: move3
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 52395
+battle trainer wins=2 map=1000 | SCYTHER L13 HP 13/33 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[33, 23, 28, 8, 16, 38] status=40
+vs PHANPY L11 bar 48/48 public types=[4, 4] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 6 physical ability-adjusted acc=80
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 2 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2228 transitions=29370 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=5745,clear=970,ko=1094 2:n=5136,value=6524,clear=2683,ko=2453 4:n=5136,value=8170,clear=3240,ko=1896
+Alternative: move2
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=52515 wins=2 status=done: lead fainted

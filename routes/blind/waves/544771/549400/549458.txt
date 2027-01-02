@@ -1,0 +1,56 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [212]
+battle lab wins=0 map=4003 | LOMBRE L5 HP 26/26 BLAZE effective [hp,atk,def,spe,spa,spd]=[26, 9, 6, 6, 13, 14] status=00
+vs AGGRON L8 bar 48/48 public types=[8, 5] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: TRIPLE KICK power=10 acc=90 type=1 prio=0 contact PP 10 physical ability-adjusted acc=90
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1517 transitions=13453 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=2754,clear=864,ko=2208 3:n=3072,value=4029,clear=1155,ko=1917
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10826
+level-up: MILK DRINK power=0 acc=0 type=0 prio=0
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact
+2: TRIPLE KICK power=10 acc=90 type=1 prio=0 contact
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0
+4: BATON PASS power=0 acc=0 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 29470
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MAREEP L5: flee or spend medicine; HP 9/40 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	3	item1	Treat urgent damage or status in battle before attempting another escape.
+#4 frame 41477
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LOMBRE L9 BLAZE [40, 13, 8, 8, 20, 22] ["GUILLOTINE", "TRIPLE KICK", "HYDRO CANNON", "BATON PASS"] strength=3200
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 40/40 status 00 bag [212]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 42382
+Forest: UMBREON L5; commit on capture, without checking its stats | map 1000 level 9 HP 40/40 status 00 bag [212]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 525, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 43156
+Forest: UMBREON L5; commit on capture, without checking its stats | map 1000 level 9 HP 40/40 status 00 bag [212]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 525, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 44280
+Forest: WARTORTLE L6; commit on capture, without checking its stats | map 1000 level 9 HP 32/40 status 10 bag [212]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 405, encounter 3. Compare potential to capture exposure without seeing stats.
+ended: frames=45198 wins=1 status=lead fainted in field or wild encounter

@@ -1,0 +1,84 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [13]
+battle lab wins=0 map=4003 | FLAAFFY L5 HP 22/22 SHELL ARMOR effective [hp,atk,def,spe,spa,spd]=[22, 9, 13, 9, 13, 10] status=00
+vs LEDYBA L8 bar 48/48 public types=[6, 2] BST=265
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=4 slower=37. Not observed enemy speed.
+1: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100
+2: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1869 transitions=15775 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=9047,clear=1946,ko=646 3:n=1056,value=6495,clear=593,ko=463 4:n=2592,value=6994,clear=1551,ko=1041
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10461
+battle lab wins=0 map=4003 | FLAAFFY L5 HP 17/22 SHELL ARMOR effective [hp,atk,def,spe,spa,spd]=[22, 9, 13, 9, 13, 10] status=00
+vs LEDYBA L8 bar 1/48 public types=[6, 2] BST=265
+Exposure: since previous prompt HP 22 -> 17, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=4 slower=37. Not observed enemy speed.
+1: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100
+2: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 9 physical ability-adjusted acc=80
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=108 transitions=7679 predictor=pressure reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=2304,value=11715,clear=2180,ko=124 3:n=2304,value=12198,clear=2261,ko=43 4:n=768,value=11494,clear=714,ko=54 5:n=768,value=10982,clear=687,ko=81
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 14849
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild ALAKAZAM L6: flee or spend medicine; HP 15/24 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 15060
+wild ALAKAZAM L6: flee or spend medicine; HP 6/24 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	4	item0	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 28230
+wild DRATINI L3: flee or spend medicine; HP 8/29 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	5	item0	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 39597
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: FLAAFFY L8 SHELL ARMOR [29, 13, 18, 13, 18, 14] ["MIST", "ROCK TOMB", "CRUNCH", "HYDRO PUMP"] strength=14196
+Checkpoint: replacement required; no voluntary comparison.
+Restricted ability: a new runner is required before the next trainer. | map 1000 level 8 HP 29/29 status 00 bag [195]
+legal: scout
+Alternative: forced
+commit	6	scout	A restricted starter needs a legal replacement before another trainer.
+#7 frame 40500
+Forest: ALTARIA L5; commit on capture, without checking its stats | map 1000 level 8 HP 29/29 status 00 bag [195]
+legal: catch pass
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 490, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 41254
+Forest: WOOPER L6; commit on capture, without checking its stats | map 1000 level 8 HP 29/29 status 00 bag [195]
+legal: catch pass
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 210, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 42017
+Forest: WIGGLYTUFF L5; commit on capture, without checking its stats | map 1000 level 8 HP 29/29 status 00 bag [195]
+legal: catch pass
+Alternative: catch
+commit	9	pass	Forest candidate: level 5, public BST 425, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 43003
+Forest: WIGGLYTUFF L6; commit on capture, without checking its stats | map 1000 level 8 HP 22/29 status 00 bag [195]
+legal: catch pass
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 425, encounter 4. Compare potential to capture exposure without seeing stats.
+#11 frame 43517
+Replacement still needed. Low health before the next catch; consider returning to the Center. | map 1000 level 8 HP 12/29 status 08 bag [195]
+legal: center scout
+Alternative: scout
+commit	11	center	Recover before risking another catch; replacement still required.
+ended: frames=45187 wins=1 status=v26,26: lead fainted in field or wild encounter

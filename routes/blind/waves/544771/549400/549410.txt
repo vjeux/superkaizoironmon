@@ -1,0 +1,99 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [207]
+battle lab wins=0 map=4003 | SANDSHREW L5 HP 24/24 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[24, 9, 13, 7, 11, 6] status=00
+vs BELDUM L8 bar 48/48 public types=[8, 14] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SUBMISSION power=80 acc=80 type=1 prio=0 contact PP 25 physical ability-adjusted acc=80
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1306 transitions=12920 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3526,clear=260,ko=508 2:n=2304,value=6959,clear=1367,ko=937 3:n=768,value=3711,clear=271,ko=497 4:n=2304,value=4362,clear=924,ko=1380
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10540
+battle lab wins=0 map=4003 | SANDSHREW L5 HP 24/24 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[24, 9, 13, 7, 11, 6] status=00
+vs BELDUM L8 bar 20/48 public types=[8, 14] BST=300
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SUBMISSION power=80 acc=80 type=1 prio=0 contact PP 25 physical ability-adjusted acc=80
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=514 transitions=10278 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=4789,clear=332,ko=436 2:n=2304,value=10059,clear=1895,ko=409 3:n=2304,value=5953,clear=1196,ko=1108 4:n=768,value=4946,clear=341,ko=427
+Alternative: move3
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11457
+level-up: ROLLOUT power=30 acc=90 type=5 prio=0 contact
+1: SUBMISSION power=80 acc=80 type=1 prio=0 contact
+2: BONEMERANG power=50 acc=90 type=4 prio=0
+3: POWDER SNOW power=40 acc=100 type=15 prio=0
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26109
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SMEARGLE L6: flee or spend medicine; HP 17/29 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27378
+wild AGGRON L5: flee or spend medicine; HP 17/29 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27593
+wild AGGRON L5: flee or spend medicine; HP 17/29 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 28009
+wild AGGRON L5: flee or spend medicine; HP 10/29 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 28208
+wild AGGRON L5: flee or spend medicine; HP 5/29 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	8	item1	Treat urgent damage or status in battle before attempting another escape.
+#9 frame 38548
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SANDSHREW L7 SAND VEIL [29, 11, 16, 8, 13, 7] ["SUBMISSION", "BONEMERANG", "POWDER SNOW", "SKY UPPERCUT"] strength=4536
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 29/29 status 00 bag [207]
+legal: keep scout
+Alternative: keep
+commit	9	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#10 frame 39439
+Forest: WYNAUT L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [207]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 260, encounter 1. Compare potential to capture exposure without seeing stats.
+#11 frame 40066
+Forest: PARASECT L5; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [207]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 5, public BST 405, encounter 2. Compare potential to capture exposure without seeing stats.
+#12 frame 40813
+Forest: KINGLER L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [207]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 6, public BST 475, encounter 3. Compare potential to capture exposure without seeing stats.
+#13 frame 42438
+Forest: KINGLER L6; commit on capture, without checking its stats | map 1000 level 7 HP 20/29 status 08 bag [207]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 6, public BST 475, encounter 4. Compare potential to capture exposure without seeing stats.
+ended: frames=42916 wins=1 status=lead fainted in field or wild encounter

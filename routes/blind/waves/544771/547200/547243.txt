@@ -1,0 +1,61 @@
+#1 frame 9758
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | MAGNETON L5 HP 24/24 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[24, 10, 17, 8, 14, 16] status=00
+vs PIKACHU L8 bar 48/48 public types=[13, 13] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1425 transitions=15386 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=8291,clear=534,ko=234 2:n=2304,value=8711,clear=1674,ko=630 3:n=2304,value=9954,clear=1885,ko=419 4:n=768,value=8240,clear=531,ko=237
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10157
+battle lab wins=0 map=4003 | MAGNETON L5 HP 23/24 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[24, 10, 17, 8, 14, 16] status=00
+vs PIKACHU L8 bar 17/48 public types=[13, 13] BST=300
+Exposure: since previous prompt HP 24 -> 23, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=158 transitions=10074 predictor=pressure reply-window-loss=Some(1) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=12245,clear=759,ko=9 2:n=2304,value=12310,clear=2288,ko=16 3:n=2304,value=12438,clear=2303,ko=1 4:n=768,value=12242,clear=759,ko=9
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10781
+level-up: BIDE power=1 acc=100 type=0 prio=0 contact
+1: THRASH power=90 acc=100 type=0 prio=0 contact
+2: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+3: SONICBOOM power=1 acc=90 type=0 prio=0
+4: PETAL DANCE power=70 acc=100 type=12 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27668
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SURSKIT L5: flee or spend medicine; HP 24/30 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 37451
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MAGNETON L7 SOUNDPROOF [30, 13, 22, 9, 18, 20] ["THRASH", "FIRE PUNCH", "SONICBOOM", "PETAL DANCE"] strength=15480
+Checkpoint: crossing-v1 estimated scout minus keep value -0.038219; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [180, 13]
+legal: keep scout
+Alternative: scout
+commit	5	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#6 frame 39097
+wild ARMALDO L8: flee or spend medicine; HP 28/30 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=39313 wins=1 status=t47,45: lead fainted in field or wild encounter

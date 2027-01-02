@@ -1,0 +1,99 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [97]
+battle lab wins=0 map=4003 | TOTODILE L5 HP 20/20 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[20, 7, 15, 9, 10, 9] status=00
+vs SHEDINJA L8 bar 48/48 public types=[6, 7] BST=236
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=6 slower=35. Not observed enemy speed.
+1: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=963 transitions=15040 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=6379,clear=1695,ko=1377 4:n=3072,value=6002,clear=1610,ko=1462
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10821
+level-up: SAND-ATTACK power=0 acc=100 type=4 prio=0
+1: MINIMIZE power=0 acc=0 type=0 prio=0
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+3: AEROBLAST power=100 acc=95 type=2 prio=0
+4: BITE power=60 acc=100 type=17 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 27055
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild GRUMPIG L3: flee or spend medicine; HP 21/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27946
+wild GRUMPIG L5: flee or spend medicine; HP 21/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28162
+wild GRUMPIG L5: flee or spend medicine; HP 21/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37656
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: TOTODILE L7 MARVEL SCALE [25, 8, 19, 10, 12, 12] ["MINIMIZE", "EXTREMESPEED", "AEROBLAST", "BITE"] strength=4680
+Checkpoint: crossing-v1 estimated scout minus keep value +0.042829; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 25/25 status 00 bag [97, 181, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 38541
+Forest: SWINUB L8; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [97, 181, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 250, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 38828
+wild SWINUB L8: flee or spend medicine; HP 11/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 38978
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 11/25 status 00 bag [97, 181, 13]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 47533
+battle trainer wins=1 map=1000 | TOTODILE L7 HP 25/25 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[25, 8, 19, 10, 12, 12] status=00
+vs MACHOKE L9 bar 48/48 public types=[1, 1] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=12425 transitions=51088 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=7888,clear=2934,ko=2053 3:n=5136,value=8724,clear=3204,ko=1808 4:n=2064,value=7823,clear=1172,ko=833
+Alternative: move2
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 48033
+battle trainer wins=1 map=1000 | TOTODILE L7 HP 23/25 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[25, 8, 19, 10, 18, 12] status=00
+vs MACHOKE L9 bar 48/48 public types=[1, 1] BST=405
+Exposure: since previous prompt HP 25 -> 23, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+4: BITE power=60 acc=100 type=17 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+item2: bag id=13 heal=20
+item4: bag id=30 heal=50
+Exposure: own stages [0, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2 item4
+Tree: nodes=26707 transitions=63846 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=1536,value=7917,clear=867,ko=541 3:n=4608,value=8481,clear=2780,ko=1496 4:n=4608,value=7943,clear=2609,ko=1621 5:n=1536,value=6827,clear=777,ko=658
+Alternative: move4
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=48182 wins=1 status=t47,45: lead fainted

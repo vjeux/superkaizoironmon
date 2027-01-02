@@ -1,0 +1,175 @@
+#1 frame 9793
+Bedroom PC withdrawn; bag IDs [189]
+battle lab wins=0 map=4003 | SLAKOTH L5 HP 21/21 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[21, 11, 11, 6, 8, 11] status=00
+vs SANDSLASH L8 bar 48/48 public types=[4, 4] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: MIRROR COAT power=1 acc=100 type=14 prio=-5 PP 20 special ability-adjusted acc=100
+3: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=2977 transitions=16770 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=2940,clear=765,ko=1827 3:n=1056,value=544,clear=123,ko=933 4:n=2592,value=1777,clear=541,ko=2051
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10166
+battle lab wins=0 map=4003 | SLAKOTH L5 HP 8/21 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[21, 11, 11, 6, 8, 11] status=00
+vs SANDSLASH L8 bar 10/48 public types=[4, 4] BST=450
+Exposure: since previous prompt HP 21 -> 8, opposing bar 48 -> 10. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: MIRROR COAT power=1 acc=100 type=14 prio=-5 PP 19 special ability-adjusted acc=100
+3: REVERSAL power=1 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=27 transitions=7019 predictor=pressure reply-window-loss=Some(13) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=90,clear=86,ko=970 3:n=2592,value=1116,clear=409,ko=2183 4:n=2592,value=7966,clear=1729,ko=863
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10777
+level-up: MIST power=0 acc=0 type=15 prio=0
+1: SLACK OFF power=0 acc=100 type=0 prio=0
+2: MIRROR COAT power=1 acc=100 type=14 prio=-5
+3: REVERSAL power=1 acc=100 type=1 prio=0 contact
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27370
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SQUIRTLE L6: flee or spend medicine; HP 7/28 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	4	item2	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 38993
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SLAKOTH L8 EARLY BIRD [28, 14, 15, 7, 11, 15] ["SLACK OFF", "MIRROR COAT", "REVERSAL", "EXTREMESPEED"] strength=5040
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 28/28 status 00 bag [189, 204]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 39826
+Forest: SWELLOW L6; commit on capture, without checking its stats | map 1000 level 8 HP 28/28 status 00 bag [189, 204]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 430, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 40599
+Forest: FLAREON L8; commit on capture, without checking its stats | map 1000 level 8 HP 28/28 status 00 bag [189, 204]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 525, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 40599
+wild capture: 4 throws in budget, HP 28/28; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 53309
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | FLAREON L8 HP 30/30 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[30, 11, 13, 36, 12, 26] status=00
+vs SQUIRTLE L9 bar 48/48 public types=[11, 11] BST=314
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SCARY FACE power=0 acc=90 type=0 prio=0 PP 10 status ability-adjusted acc=90
+2: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 5 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=28451 transitions=89339 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=5591,clear=594,ko=586 2:n=5136,value=7465,clear=2189,ko=1093 3:n=5136,value=7593,clear=2406,ko=1356
+Alternative: move2
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 53569
+battle trainer wins=1 map=1000 | FLAREON L8 HP 30/30 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[30, 11, 13, 36, 12, 26] status=00
+vs SQUIRTLE L9 bar 36/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 30 -> 30, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SCARY FACE power=0 acc=90 type=0 prio=0 PP 10 status ability-adjusted acc=90
+2: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 5 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=7219 transitions=62729 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11685,clear=1630,ko=269 2:n=5136,value=13432,clear=4656,ko=281 3:n=5136,value=13364,clear=4709,ko=379
+Alternative: move3
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 54094
+battle trainer wins=1 map=1000 | FLAREON L8 HP 24/30 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[30, 11, 13, 36, 12, 26] status=00
+vs SQUIRTLE L9 bar 18/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 30 -> 24, opposing bar 36 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SCARY FACE power=0 acc=90 type=0 prio=0 PP 10 status ability-adjusted acc=90
+2: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 4 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=1003 transitions=35823 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12642,clear=4616,ko=515 2:n=5136,value=12947,clear=4696,ko=438 3:n=2064,value=12539,clear=1836,ko=228
+Alternative: move1
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 55328
+battle trainer wins=1 map=1000 | FLAREON L9 HP 27/33 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[33, 12, 14, 40, 13, 28] status=00
+vs MISDREAVUS L9 bar 48/48 public types=[7, 7] BST=435
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SCARY FACE power=0 acc=90 type=0 prio=0 PP 10 status ability-adjusted acc=90
+2: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 3 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=33384 transitions=88841 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2064,value=2162,clear=122,ko=862 2:n=5136,value=2852,clear=525,ko=1995 3:n=5136,value=2507,clear=435,ko=2131
+Alternative: move3
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 56446
+battle trainer wins=1 map=1000 | FLAREON L9 HP 14/33 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[33, 12, 14, 40, 13, 28] status=00
+vs MISDREAVUS L9 bar 42/48 public types=[7, 7] BST=435
+Exposure: since previous prompt HP 27 -> 14, opposing bar 48 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SCARY FACE power=0 acc=90 type=0 prio=0 PP 10 status ability-adjusted acc=90
+2: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 2 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+Exposure: observed weather damage, estimate 2 HP per turn, up to 3 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=679 transitions=30436 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=-970,clear=11,ko=5125 2:n=5136,value=-893,clear=39,ko=5097 3:n=2064,value=-972,clear=4,ko=2060
+Alternative: move1
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 57556
+battle trainer wins=1 map=1000 | FLAREON L9 HP 10/33 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[33, 12, 14, 40, 13, 28] status=00
+vs MISDREAVUS L9 bar 27/48 public types=[7, 7] BST=435
+Exposure: since previous prompt HP 14 -> 10, opposing bar 42 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SCARY FACE power=0 acc=90 type=0 prio=0 PP 10 status ability-adjusted acc=90
+2: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 1 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+Exposure: observed weather damage, estimate 2 HP per turn, up to 1 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=90 transitions=14454 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=-958,clear=15,ko=5121 2:n=5136,value=-887,clear=41,ko=5095 3:n=2064,value=-1000,clear=0,ko=2064
+Alternative: move1
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 58143
+battle trainer wins=1 map=1000 | FLAREON L9 HP 1/33 SHIELD DUST effective [hp,atk,def,spe,spa,spd]=[33, 12, 14, 40, 13, 28] status=00
+vs MISDREAVUS L9 bar 20/48 public types=[7, 7] BST=435
+Exposure: since previous prompt HP 10 -> 1, opposing bar 27 -> 20. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SCARY FACE power=0 acc=90 type=0 prio=0 PP 10 status ability-adjusted acc=90
+2: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 0 physical ability-adjusted acc=85 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3
+Tree: nodes=12 transitions=12790 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=6144,value=-1000,clear=0,ko=6144 3:n=6144,value=-1000,clear=0,ko=6144
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=58420 wins=1 status=t47,45: lead fainted

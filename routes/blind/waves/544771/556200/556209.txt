@@ -1,0 +1,54 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [207]
+battle lab wins=0 map=4003 | BLISSEY L5 HP 28/28 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[28, 20, 7, 15, 17, 8] status=00
+vs ELEKID L8 bar 48/48 public types=[13, 13] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: HARDEN power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+2: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=674 transitions=12592 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=6062,clear=558,ko=498 3:n=2592,value=7221,clear=1594,ko=998 4:n=2592,value=9627,clear=2053,ko=539
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10628
+level-up: OCTAZOOKA power=65 acc=85 type=11 prio=0
+1: HARDEN power=0 acc=0 type=0 prio=0
+2: SPIDER WEB power=0 acc=100 type=6 prio=0
+3: ZAP CANNON power=100 acc=50 type=13 prio=0
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36333
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BLISSEY L7 LIGHTNINGROD [36, 27, 8, 19, 22, 9] ["OCTAZOOKA", "SPIDER WEB", "ZAP CANNON", "EARTHQUAKE"] strength=18240
+Checkpoint: crossing-v1 estimated scout minus keep value -0.010854; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 36/36 status 00 bag [207, 64, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 37931
+wild HOUNDOOM L8: flee or spend medicine; HP 17/36 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 39335
+battle trainer wins=1 map=1000 | BLISSEY L7 HP 17/36 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[36, 27, 8, 19, 22, 9] status=00
+vs ARIADOS L9 bar 48/48 public types=[6, 3] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=4 slower=14. Not observed enemy speed.
+1: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+3: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1938 transitions=26213 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=2599,clear=510,ko=1554 3:n=5136,value=3629,clear=1630,ko=3506 4:n=5136,value=3290,clear=1506,ko=3630
+Alternative: move4
+commit	5	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=39584 wins=1 status=t47,45: lead fainted
