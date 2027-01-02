@@ -1,0 +1,63 @@
+#1 frame 9970
+Bedroom PC withdrawn; bag IDs [205]
+battle lab wins=0 map=4003 | GOREBYSS L5 HP 21/21 PRESSURE effective [hp,atk,def,spe,spa,spd]=[21, 8, 16, 14, 10, 17] status=00
+vs CAMERUPT L8 bar 48/48 public types=[10, 4] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=15 tied=3 slower=30. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1935 transitions=15063 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=5444,clear=371,ko=397 2:n=768,value=4922,clear=341,ko=427 3:n=2304,value=8286,clear=1597,ko=707 4:n=2304,value=5894,clear=1190,ko=1114
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11054
+level-up: LEAF BLADE power=70 acc=100 type=12 prio=0 contact
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact
+2: BEAT UP power=10 acc=100 type=17 prio=0
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0
+4: THRASH power=90 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36924
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GOREBYSS L8 PRESSURE [28, 19, 23, 20, 13, 24] ["CONSTRICT", "LEAF BLADE", "OCTAZOOKA", "THRASH"] strength=24840
+Checkpoint: crossing-v1 estimated scout minus keep value -0.045329; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 28/28 status 00 bag [205, 69, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39628
+battle trainer wins=1 map=1000 | GOREBYSS L8 HP 28/28 PRESSURE effective [hp,atk,def,spe,spa,spd]=[28, 19, 23, 20, 13, 24] status=00
+vs FURRET L9 bar 48/48 public types=[0, 0] BST=415
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=4 slower=14. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=8339 transitions=47987 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11259,clear=1196,ko=320 2:n=1536,value=11870,clear=1258,ko=278 3:n=4608,value=11896,clear=3781,ko=814 4:n=4608,value=12770,clear=4007,ko=568
+Alternative: move3
+commit	4	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 40651
+battle trainer wins=1 map=1000 | GOREBYSS L8 HP 18/28 PRESSURE effective [hp,atk,def,spe,spa,spd]=[28, 19, 23, 20, 13, 16] status=00
+vs FURRET L9 bar 10/48 public types=[0, 0] BST=415
+Exposure: since previous prompt HP 28 -> 18, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=4 slower=14. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+item2: bag id=13 heal=20
+item4: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, -1] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item4
+Tree: nodes=2053 transitions=27057 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=9574,clear=612,ko=252 2:n=864,value=10289,clear=651,ko=213 3:n=4320,value=10642,clear=3341,ko=979 4:n=4320,value=11846,clear=3659,ko=661 5:n=2256,value=10243,clear=1679,ko=577
+Alternative: move3
+commit	5	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=42202 wins=1 status=t47,45: lead fainted

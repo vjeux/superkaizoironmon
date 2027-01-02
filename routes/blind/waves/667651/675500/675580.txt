@@ -1,0 +1,116 @@
+#1 frame 10013
+Bedroom PC withdrawn; bag IDs [207]
+battle lab wins=0 map=4003 | DROWZEE L5 HP 23/23 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[23, 16, 11, 7, 8, 9] status=00
+vs SWINUB L8 bar 48/48 public types=[15, 4] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1869 transitions=16069 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=5253,clear=495,ko=561 3:n=2592,value=7411,clear=1631,ko=961 4:n=2592,value=6711,clear=1497,ko=1095
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10518
+battle lab wins=0 map=4003 | DROWZEE L5 HP 23/23 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[23, 16, 11, 7, 8, 9] status=00
+vs SWINUB L8 bar 15/48 public types=[15, 4] BST=250
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=55 transitions=7076 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=11248,clear=964,ko=92 3:n=2592,value=11498,clear=2409,ko=183 4:n=2592,value=12448,clear=2592,ko=0
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11177
+level-up: CONVERSION 2 power=0 acc=100 type=0 prio=0
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0
+2: HORN DRILL power=1 acc=30 type=0 prio=0 contact
+3: AEROBLAST power=100 acc=95 type=2 prio=0
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27314
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild JYNX L5: flee or spend medicine; HP 12/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27549
+wild JYNX L5: flee or spend medicine; HP 12/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27760
+wild JYNX L5: flee or spend medicine; HP 2/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	6	item1	Treat urgent damage or status in battle before attempting another escape.
+#7 frame 39129
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: DROWZEE L7 MAGMA ARMOR [28, 21, 14, 8, 9, 11] ["HIDDEN POWER", "HORN DRILL", "AEROBLAST", "EXTREMESPEED"] strength=5456
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 28/28 status 00 bag [207]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 40084
+Forest: CHANSEY L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [207]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 8, public BST 450, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 40890
+Forest: MURKROW L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [207]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 405, encounter 2. Compare potential to capture exposure without seeing stats.
+#10 frame 41710
+Forest: MURKROW L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [207]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 8, public BST 405, encounter 3. Compare potential to capture exposure without seeing stats.
+#11 frame 42716
+Forest: MURKROW L6; commit on capture, without checking its stats | map 1000 level 7 HP 23/28 status 00 bag [207]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 6, public BST 405, encounter 4. Compare potential to capture exposure without seeing stats.
+#12 frame 43824
+Forest: MURKROW L6; commit on capture, without checking its stats | map 1000 level 7 HP 23/28 status 00 bag [207]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 6, public BST 405, encounter 5. Compare potential to capture exposure without seeing stats.
+#13 frame 44582
+Forest: CHANSEY L8; commit on capture, without checking its stats | map 1000 level 7 HP 23/28 status 00 bag [207]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 8, public BST 450, encounter 6. Compare potential to capture exposure without seeing stats.
+#14 frame 45218
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 4/28 status 00 bag [207]
+legal: press center
+Alternative: press
+commit	14	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#15 frame 54139
+battle trainer wins=1 map=1000 | DROWZEE L7 HP 10/28 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[28, 21, 14, 8, 9, 11] status=00
+vs BELLOSSOM L9 bar 48/48 public types=[12, 12] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+2: HORN DRILL power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=743 transitions=19458 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=1481,clear=355,ko=1709 3:n=5136,value=2455,clear=1222,ko=3914 4:n=5136,value=1856,clear=1017,ko=4119
+Alternative: move4
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=54266 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,145 @@
+#1 frame 9748
+Bedroom PC withdrawn; bag IDs [81]
+battle lab wins=0 map=4003 | PELIPPER L5 HP 27/27 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[27, 11, 7, 16, 15, 9] status=00
+vs BRELOOM L8 bar 48/48 public types=[12, 1] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=21 tied=2 slower=25. Not observed enemy speed.
+1: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=2717 transitions=15512 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=1694,clear=214,ko=842 3:n=2592,value=1806,clear=547,ko=2045 4:n=2592,value=3390,clear=853,ko=1739
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10240
+battle lab wins=0 map=4003 | PELIPPER L5 HP 27/27 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[27, 11, 7, 16, 15, 9] status=00
+vs BRELOOM L8 bar 24/48 public types=[12, 1] BST=460
+Exposure: since previous prompt HP 27 -> 27, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=21 tied=2 slower=25. Not observed enemy speed.
+1: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=169 transitions=9362 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=4721,clear=451,ko=605 3:n=2592,value=5580,clear=1273,ko=1319 4:n=2592,value=8247,clear=1783,ko=809
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11131
+level-up: FURY CUTTER power=10 acc=95 type=6 prio=0 contact
+1: SLACK OFF power=0 acc=100 type=0 prio=0
+2: SLAM power=80 acc=75 type=0 prio=0 contact
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36451
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PELIPPER L8 STICKY HOLD [37, 16, 9, 23, 21, 11] ["SLACK OFF", "SLAM", "THUNDERPUNCH", "ICE PUNCH"] strength=20700
+Checkpoint: crossing-v1 estimated scout minus keep value +0.004451; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 37/37 status 00 bag [81, 110, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37367
+Forest: URSARING L8; commit on capture, without checking its stats | map 1000 level 8 HP 37/37 status 00 bag [81, 110, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37367
+wild capture: 4 throws in budget, HP 37/37; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38160
+wild capture: 3 throws in budget, HP 37/37; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 38795
+wild capture: 2 throws in budget, HP 21/37; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 16 HP loss repeats: failed throw or failed escape -> 5 HP; heal 20 then take a hit -> 21 HP; heal then two hits -> 5 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39484
+wild capture: 1 throws in budget, HP 21/37; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 16 HP loss repeats: failed throw or failed escape -> 5 HP; heal 20 then take a hit -> 21 HP; heal then two hits -> 5 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40243
+wild URSARING L8: flee or spend medicine; HP 1/37 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	10	item2	Treat urgent damage or status in battle before attempting another escape.
+#11 frame 41167
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 8 HP 21/37 status 00 bag [81, 110]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 49515
+battle trainer wins=1 map=1000 | PELIPPER L8 HP 37/37 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[37, 16, 9, 23, 21, 11] status=00
+vs ODDISH L9 bar 48/48 public types=[12, 3] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=855 transitions=27259 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=13730,clear=4782,ko=354 3:n=2064,value=13216,clear=1857,ko=207 4:n=5136,value=14507,clear=4962,ko=174
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 49884
+battle trainer wins=1 map=1000 | PELIPPER L8 HP 37/37 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[37, 16, 9, 23, 21, 11] status=01
+vs ODDISH L9 bar 3/48 public types=[12, 3] BST=320
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=5637 transitions=41064 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=12474,clear=1708,ko=270 3:n=5136,value=12590,clear=4279,ko=646 4:n=5136,value=12590,clear=4279,ko=646
+Alternative: move3
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 50109
+battle trainer wins=1 map=1000 | PELIPPER L8 HP 37/37 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[37, 16, 9, 23, 21, 11] status=01
+vs ODDISH L9 bar 3/48 public types=[12, 3] BST=320
+Exposure: since previous prompt HP 37 -> 37, opposing bar 3 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: announced Doom Desire due in 2 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=4313 transitions=35622 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=9720,clear=1426,ko=595 3:n=5136,value=10090,clear=3651,ko=1399 4:n=5136,value=10090,clear=3651,ko=1399
+Alternative: move3
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 50982
+battle trainer wins=1 map=1000 | PELIPPER L9 HP 40/40 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[40, 17, 9, 25, 23, 12] status=00
+vs CROCONAW L9 bar 48/48 public types=[11, 11] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: announced Doom Desire due in 1 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1933 transitions=27825 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=10055,clear=3773,ko=1363 3:n=5136,value=12146,clear=4408,ko=728 4:n=2064,value=9840,clear=1485,ko=579
+Alternative: move2
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=51611 wins=1 status=t47,45: lead fainted

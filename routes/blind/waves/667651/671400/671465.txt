@@ -1,0 +1,72 @@
+#1 frame 10064
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | NOSEPASS L5 HP 21/21 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[21, 12, 6, 7, 13, 17] status=00
+vs SHELLDER L8 bar 48/48 public types=[11, 11] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: HEAL BELL power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=6852 transitions=21035 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=-37,clear=197,ko=2807 4:n=3072,value=690,clear=362,ko=2634
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10573
+battle lab wins=0 map=4003 | NOSEPASS L5 HP 2/21 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[21, 12, 6, 7, 13, 17] status=00
+vs SHELLDER L8 bar 22/48 public types=[11, 11] BST=305
+Exposure: since previous prompt HP 21 -> 2, opposing bar 48 -> 22. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: EMBER power=40 acc=100 type=10 prio=0 PP 25 special ability-adjusted acc=100
+2: HEAL BELL power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=80 transitions=8485 predictor=pressure reply-window-loss=Some(19) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=346,clear=309,ko=2763 4:n=3072,value=2477,clear=795,ko=2277
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11427
+level-up: TRICK power=0 acc=100 type=14 prio=0
+1: EMBER power=40 acc=100 type=10 prio=0
+2: HEAL BELL power=0 acc=0 type=0 prio=0
+3: GUILLOTINE power=1 acc=30 type=0 prio=0 contact
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26599
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SHUPPET L3: flee or spend medicine; HP 16/26 status=40
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27480
+wild SHUPPET L6: flee or spend medicine; HP 16/26 status=40
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27683
+wild SHUPPET L6: flee or spend medicine; HP 13/26 status=40
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 37173
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: NOSEPASS L7 FLASH FIRE [26, 15, 7, 8, 17, 23] ["EMBER", "HEAL BELL", "GUILLOTINE", "DYNAMICPUNCH"] strength=1680
+Checkpoint: crossing-v1 estimated scout minus keep value +0.033615; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 26/26 status 00 bag [189, 13]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 38068
+Forest: DONPHAN L5; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [189, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+ended: frames=38292 wins=1 status=lead fainted in field or wild encounter

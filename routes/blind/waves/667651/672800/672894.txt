@@ -1,0 +1,88 @@
+#1 frame 9859
+Bedroom PC withdrawn; bag IDs [199]
+battle lab wins=0 map=4003 | PERSIAN L5 HP 25/25 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[25, 9, 15, 8, 18, 8] status=00
+vs KRABBY L8 bar 48/48 public types=[11, 11] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: TORMENT power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2226 transitions=16733 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=3353,clear=345,ko=711 2:n=2592,value=5768,clear=1312,ko=1280 4:n=2592,value=4020,clear=976,ko=1616
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10378
+battle lab wins=0 map=4003 | PERSIAN L5 HP 25/25 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[25, 9, 15, 8, 18, 8] status=00
+vs KRABBY L8 bar 8/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+3: TORMENT power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=178 transitions=9890 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=11548,clear=2428,ko=164 2:n=2592,value=12450,clear=2592,ko=0 4:n=1056,value=11433,clear=980,ko=76
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 35691
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PERSIAN L7 WATER VEIL [32, 12, 19, 9, 24, 10] ["METEOR MASH", "NEEDLE ARM", "TORMENT", "WATER PULSE"] strength=7830
+Checkpoint: crossing-v1 estimated scout minus keep value +0.003550; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 32/32 status 00 bag [199, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36578
+Forest: SNORLAX L8; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [199, 13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 8, public BST 540, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 36578
+wild capture: 4 throws in budget, HP 32/32; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 37303
+wild capture: 3 throws in budget, HP 13/32; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 19 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 13 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	6	item1	Survive another observed hit before risking a throw.
+#7 frame 37978
+wild capture: 3 throws in budget, HP 32/32; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 38705
+wild capture: 2 throws in budget, HP 12/32; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	8	flee	Break off a catch when another observed hit would knock out the lead.
+#9 frame 38855
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 12/32 status 00 bag [199]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 48059
+battle trainer wins=1 map=1000 | PERSIAN L7 HP 4/32 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[32, 12, 19, 9, 24, 10] status=00
+vs CROBAT L9 bar 48/48 public types=[3, 2] BST=535
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=2 slower=45. Not observed enemy speed.
+1: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: TORMENT power=0 acc=100 type=17 prio=0 PP 15 status ability-adjusted acc=100
+4: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=446 transitions=13994 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=-891,clear=40,ko=5096 2:n=2064,value=-925,clear=11,ko=2053 4:n=5136,value=-876,clear=45,ko=5091
+Alternative: move1
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=48423 wins=1 status=t47,45: lead fainted

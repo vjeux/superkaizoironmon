@@ -1,0 +1,580 @@
+#1 frame 9855
+Bedroom PC withdrawn; bag IDs [29]
+battle lab wins=0 map=4003 | GARDEVOIR L5 HP 26/26 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[26, 8, 6, 12, 20, 19] status=00
+vs SCIZOR L8 bar 48/48 public types=[6, 8] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=2 slower=38. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6663 transitions=19786 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=1396,clear=454,ko=2098 2:n=1056,value=1162,clear=167,ko=874 4:n=2592,value=2563,clear=684,ko=1880
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10209
+battle lab wins=0 map=4003 | GARDEVOIR L5 HP 26/26 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[26, 8, 6, 12, 20, 19] status=00
+vs SCIZOR L8 bar 14/48 public types=[0, 0] BST=500
+Exposure: since previous prompt HP 26 -> 26, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=2 slower=38. Not observed enemy speed.
+1: AGILITY power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 9 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1090 transitions=12344 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=6178,clear=1392,ko=1198 2:n=1056,value=5347,clear=501,ko=555 4:n=2592,value=6832,clear=1514,ko=1078
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10786
+level-up: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact
+1: AGILITY power=0 acc=0 type=14 prio=0
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact
+3: ENCORE power=0 acc=100 type=0 prio=0
+4: THUNDER power=120 acc=70 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36290
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GARDEVOIR L9 LIGHTNINGROD [40, 12, 7, 18, 33, 31] ["DOUBLESLAP", "METEOR MASH", "ENCORE", "THUNDER"] strength=9828
+Checkpoint: crossing-v1 estimated scout minus keep value +0.019351; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 40/40 status 00 bag [29, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37227
+Forest: XATU L8; commit on capture, without checking its stats | map 1000 level 9 HP 40/40 status 00 bag [29, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 470, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37227
+wild capture: 4 throws in budget, HP 40/40; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38022
+wild capture: 3 throws in budget, HP 5/40; a failed throw gives the opponent a turn.
+item0: id=29 heal=100
+item1: id=13 heal=20
+Exposure: item0: If the observed 35 HP loss repeats: failed throw or failed escape -> 0 HP; heal 100 then take a hit -> 5 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 35 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 0 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0 item1
+Alternative: ball
+commit	7	item0	Survive another observed hit before risking a throw.
+#8 frame 38792
+wild capture: 3 throws in budget, HP 14/40; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+Exposure: item0: If the observed 35 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 0 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0
+Alternative: ball
+commit	8	flee	Break off a catch when another observed hit would knock out the lead.
+#9 frame 38792
+wild XATU L8: flee or spend medicine; HP 14/40 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 38943
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 9 HP 14/40 status 00 bag [13]
+legal: press center
+Alternative: press
+commit	10	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#11 frame 47372
+battle trainer wins=1 map=1000 | GARDEVOIR L9 HP 40/40 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[40, 12, 7, 18, 33, 31] status=00
+vs MAGCARGO L9 bar 48/48 public types=[10, 5] BST=410
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5924 transitions=36970 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11418,clear=1627,ko=433 2:n=5136,value=11751,clear=4160,ko=971 4:n=5136,value=12703,clear=4438,ko=692
+Alternative: move2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 47794
+battle trainer wins=1 map=1000 | GARDEVOIR L9 HP 40/40 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[40, 8, 4, 18, 33, 31] status=00
+vs MAGCARGO L9 bar 48/48 public types=[10, 5] BST=410
+Exposure: since previous prompt HP 40 -> 40, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 9 special ability-adjusted acc=70
+Exposure: own stages [-1, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5367 transitions=36273 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10343,clear=1477,ko=581 2:n=5136,value=10654,clear=3764,ko=1363 4:n=5136,value=11620,clear=4050,ko=1077
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 48113
+battle trainer wins=1 map=1000 | GARDEVOIR L9 HP 40/40 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[40, 8, 4, 18, 33, 31] status=00
+vs MAGCARGO L9 bar 12/48 public types=[10, 5] BST=410
+Exposure: since previous prompt HP 40 -> 40, opposing bar 48 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 8 special ability-adjusted acc=70
+Exposure: own stages [-1, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=653 transitions=22543 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12741,clear=1761,ko=303 2:n=5136,value=13240,clear=4532,ko=604 4:n=5136,value=14511,clear=4893,ko=243
+Alternative: move2
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 48861
+battle trainer wins=1 map=1000 | GARDEVOIR L10 HP 43/43 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[43, 8, 5, 20, 36, 34] status=00
+vs RATTATA L9 bar 48/48 public types=[0, 0] BST=253
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 7 special ability-adjusted acc=70
+Exposure: own stages [-1, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1114 transitions=24496 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12876,clear=1804,ko=260 2:n=5136,value=12894,clear=4491,ko=645 4:n=5136,value=14341,clear=4872,ko=264
+Alternative: move2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 49361
+level-up: HOWL power=0 acc=0 type=0 prio=0
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact
+3: ENCORE power=0 acc=100 type=0 prio=0
+4: THUNDER power=120 acc=70 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	15	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#16 frame 49836
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 46/46 status 00 bag [214, 13, 179]
+legal: press center
+Alternative: center
+commit	16	press	Preserve high health and avoid extra wild encounters on the return trip.
+#17 frame 50899
+battle trainer wins=2 map=1000 | GARDEVOIR L11 HP 46/46 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[46, 13, 8, 21, 39, 37] status=00
+vs PORYGON L11 bar 48/48 public types=[0, 0] BST=395
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=3 slower=19. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 6 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=5424 transitions=35208 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10271,clear=1482,ko=576 2:n=5136,value=10255,clear=3697,ko=1431 4:n=5136,value=11715,clear=4138,ko=993
+Alternative: move2
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 51165
+battle trainer wins=2 map=1000 | GARDEVOIR L11 HP 46/46 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[46, 13, 8, 21, 39, 37] status=00
+vs PORYGON L11 bar 48/48 public types=[0, 0] BST=395
+Exposure: since previous prompt HP 46 -> 46, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=3 slower=19. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=2741 transitions=24585 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=4132,clear=678,ko=1385 2:n=5136,value=4272,clear=1739,ko=3395 4:n=5136,value=7237,clear=2670,ko=2465
+Alternative: move2
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 52000
+battle trainer wins=2 map=1000 | GARDEVOIR L12 HP 50/50 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[50, 14, 8, 23, 42, 40] status=00
+vs HOPPIP L11 bar 48/48 public types=[12, 2] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 4 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1670 transitions=26805 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14225,clear=1979,ko=85 2:n=5136,value=14287,clear=4944,ko=191 4:n=5136,value=14783,clear=5043,ko=92
+Alternative: move2
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 52327
+battle trainer wins=2 map=1000 | GARDEVOIR L12 HP 47/50 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[50, 14, 8, 23, 42, 40] status=00
+vs HOPPIP L11 bar 46/48 public types=[12, 2] BST=250
+Exposure: since previous prompt HP 50 -> 47, opposing bar 48 -> 46. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 3 special ability-adjusted acc=70
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1762 transitions=27051 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14029,clear=1971,ko=92 2:n=5136,value=14136,clear=4936,ko=197 4:n=5136,value=14577,clear=5020,ko=110
+Alternative: move2
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 52656
+battle trainer wins=2 map=1000 | GARDEVOIR L12 HP 44/50 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[50, 14, 8, 23, 42, 40] status=00
+vs HOPPIP L11 bar 45/48 public types=[12, 2] BST=250
+Exposure: since previous prompt HP 47 -> 44, opposing bar 46 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 2 special ability-adjusted acc=70
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=2191 transitions=27888 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13789,clear=1958,ko=102 2:n=5136,value=13802,clear=4879,ko=251 4:n=5136,value=14257,clear=4969,ko=160
+Alternative: move2
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 53390
+battle trainer wins=2 map=1000 | GARDEVOIR L13 HP 47/53 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[53, 14, 8, 25, 45, 43] status=00
+vs GOLDEEN L11 bar 48/48 public types=[11, 11] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 1 special ability-adjusted acc=70
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=9711 transitions=38210 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11781,clear=4126,ko=700 2:n=2064,value=11850,clear=1663,ko=258 4:n=5136,value=12292,clear=4216,ko=607
+Alternative: move1
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 54026
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 13 HP 47/53 status 00 bag [214, 13, 179]
+legal: press center
+Alternative: press
+commit	23	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#24 frame 63560
+battle trainer wins=3 map=1000 | GARDEVOIR L13 HP 53/53 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[53, 14, 8, 25, 45, 43] status=00
+vs BLAZIKEN L11 bar 48/48 public types=[10, 1] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=6395 transitions=34559 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8566,clear=3184,ko=1946 2:n=2064,value=8620,clear=1284,ko=775 4:n=5136,value=10547,clear=3795,ko=1336
+Alternative: move1
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 63949
+battle trainer wins=3 map=1000 | GARDEVOIR L13 HP 53/53 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[53, 14, 8, 25, 45, 43] status=01
+vs BLAZIKEN L11 bar 48/48 public types=[10, 1] BST=530
+Exposure: since previous prompt HP 53 -> 53, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=14350 transitions=48851 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=6132,clear=2358,ko=2528 2:n=2064,value=6081,clear=940,ko=1025 4:n=5136,value=6600,clear=2503,ko=2383
+Alternative: move1
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 64416
+battle trainer wins=3 map=1000 | GARDEVOIR L13 HP 53/53 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[53, 14, 8, 25, 45, 43] status=01
+vs BLAZIKEN L11 bar 48/48 public types=[10, 1] BST=530
+Exposure: since previous prompt HP 53 -> 53, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=13982 transitions=48866 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=6105,clear=944,ko=1022 2:n=5136,value=6156,clear=2369,ko=2522 4:n=5136,value=6650,clear=2521,ko=2370
+Alternative: move2
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 64883
+battle trainer wins=3 map=1000 | GARDEVOIR L13 HP 53/53 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[53, 14, 8, 25, 45, 43] status=01
+vs BLAZIKEN L11 bar 48/48 public types=[10, 1] BST=530
+Exposure: since previous prompt HP 53 -> 53, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=14079 transitions=48733 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=6142,clear=948,ko=1019 2:n=5136,value=6190,clear=2379,ko=2512 4:n=5136,value=6682,clear=2530,ko=2361
+Alternative: move2
+commit	27	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 65321
+battle trainer wins=3 map=1000 | GARDEVOIR L13 HP 36/53 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[53, 14, 8, 25, 45, 43] status=01
+vs BLAZIKEN L11 bar 48/48 public types=[10, 1] BST=530
+Exposure: since previous prompt HP 53 -> 36, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=8118 transitions=47519 predictor=pressure reply-window-loss=Some(17) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=2901,clear=409,ko=1091 2:n=1536,value=2844,clear=403,ko=1097 4:n=4608,value=3740,clear=1481,ko=3032 5:n=4608,value=3473,clear=1418,ko=3101
+Alternative: item1
+commit	28	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 66548
+battle trainer wins=3 map=1000 | GARDEVOIR L15 HP 26/60 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[60, 16, 9, 28, 51, 49] status=00
+vs CORSOLA L12 bar 48/48 public types=[11, 5] BST=380
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 9 special ability-adjusted acc=70
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=565 transitions=21290 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8893,clear=1399,ko=665 2:n=5136,value=8863,clear=3469,ko=1667 4:n=5136,value=11698,clear=4383,ko=753
+Alternative: move2
+commit	29	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 67172
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 26/60 status 00 bag [214, 13, 179, 216]
+legal: press center
+Alternative: press
+commit	30	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#31 frame 78537
+battle trainer wins=4 map=1000 | GARDEVOIR L15 HP 60/60 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[60, 16, 9, 28, 51, 49] status=00
+vs GENGAR L11 bar 48/48 public types=[7, 3] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=2728 transitions=28761 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=11612,clear=4971,ko=1171 4:n=6144,value=12692,clear=5308,ko=836
+Alternative: move2
+commit	31	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 78807
+battle trainer wins=4 map=1000 | GARDEVOIR L15 HP 60/60 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[60, 16, 9, 28, 51, 49] status=00
+vs GENGAR L11 bar 48/48 public types=[7, 3] BST=500
+Exposure: since previous prompt HP 60 -> 60, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 9 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=2710 transitions=28773 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=12344,clear=5248,ko=894 4:n=6144,value=13294,clear=5525,ko=619
+Alternative: move2
+commit	32	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 79034
+battle trainer wins=4 map=1000 | GARDEVOIR L15 HP 60/60 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[60, 16, 9, 28, 51, 49] status=00
+vs GENGAR L11 bar 48/48 public types=[7, 3] BST=500
+Exposure: since previous prompt HP 60 -> 60, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 8 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=2710 transitions=28775 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=12340,clear=5248,ko=894 4:n=6144,value=13288,clear=5525,ko=618
+Alternative: move2
+commit	33	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 79539
+level-up: DOOM DESIRE power=120 acc=85 type=8 prio=0
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact
+3: ENCORE power=0 acc=100 type=0 prio=0
+4: THUNDER power=120 acc=70 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	34	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#35 frame 79877
+battle trainer wins=4 map=1000 | GARDEVOIR L16 HP 63/63 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[63, 17, 9, 29, 55, 52] status=00
+vs SEEL L11 bar 48/48 public types=[11, 11] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 7 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=983 transitions=24135 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13668,clear=4786,ko=349 2:n=2064,value=13544,clear=1909,ko=155 4:n=5136,value=14859,clear=5038,ko=97
+Alternative: move1
+commit	35	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 80630
+battle trainer wins=4 map=1000 | GARDEVOIR L16 HP 63/63 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[63, 17, 9, 29, 55, 52] status=00
+vs JUMPLUFF L11 bar 48/48 public types=[12, 2] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=0 slower=8. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 6 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2142 transitions=26737 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11996,clear=1715,ko=348 2:n=5136,value=12195,clear=4328,ko=807 4:n=5136,value=13499,clear=4670,ko=466
+Alternative: move2
+commit	36	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 81388
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 66/66 status 00 bag [214, 13, 179, 216]
+legal: press center
+Alternative: center
+commit	37	press	Preserve high health and avoid extra wild encounters on the return trip.
+#38 frame 84003
+battle trainer wins=5 map=1000 | GARDEVOIR L17 HP 66/66 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[66, 11, 10, 31, 58, 54] status=00
+vs BELDUM L14 bar 48/48 public types=[8, 14] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1655 transitions=26654 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12870,clear=1835,ko=225 2:n=5136,value=13160,clear=4656,ko=474 4:n=5136,value=14428,clear=4948,ko=187
+Alternative: move2
+commit	38	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 84478
+battle trainer wins=5 map=1000 | GARDEVOIR L17 HP 62/66 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[66, 11, 10, 31, 58, 54] status=00
+vs BELDUM L14 bar 48/48 public types=[8, 14] BST=300
+Exposure: since previous prompt HP 66 -> 62, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 4 special ability-adjusted acc=70
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 4 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1640 transitions=26403 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=12075,clear=1765,ko=294 2:n=5136,value=12280,clear=4460,ko=665 4:n=5136,value=13928,clear=4856,ko=265
+Alternative: move2
+commit	39	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 85840
+wild MAKUHITA L6: flee or spend medicine; HP 66/70 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	40	flee	Avoid exposure and preserve medicine on a wild encounter.
+#41 frame 87564
+wild MAKUHITA L8: flee or spend medicine; HP 66/70 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	41	flee	Avoid exposure and preserve medicine on a wild encounter.
+#42 frame 88704
+wild XATU L6: flee or spend medicine; HP 66/70 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	42	flee	Avoid exposure and preserve medicine on a wild encounter.
+#43 frame 93505
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 18 HP 70/70 status 00 bag [214, 13, 179, 216, 79]
+legal: rival skip
+Alternative: skip
+commit	43	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#44 frame 95881
+battle trainer wins=6 map=3041 | GARDEVOIR L18 HP 70/70 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[70, 18, 10, 33, 61, 57] status=00
+vs URSARING L14 bar 48/48 public types=[0, 0] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+legal: move1 move2 move3 move4
+Tree: nodes=4282 transitions=31556 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10347,clear=1504,ko=556 2:n=5136,value=10860,clear=3910,ko=1224 4:n=5136,value=12038,clear=4248,ko=886
+Alternative: move2
+commit	44	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 96159
+battle trainer wins=6 map=3041 | GARDEVOIR L18 HP 70/70 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[70, 18, 10, 33, 61, 57] status=00
+vs URSARING L14 bar 22/48 public types=[0, 0] BST=500
+Exposure: since previous prompt HP 70 -> 70, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 9 special ability-adjusted acc=70
+legal: move1 move2 move3 move4
+Tree: nodes=795 transitions=22530 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12398,clear=1761,ko=303 2:n=5136,value=13306,clear=4654,ko=482 4:n=5136,value=14426,clear=4899,ko=237
+Alternative: move2
+commit	45	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#46 frame 96714
+battle trainer wins=6 map=3041 | GARDEVOIR L18 HP 70/70 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[70, 18, 10, 33, 61, 57] status=00
+vs SCIZOR L14 bar 48/48 public types=[6, 8] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 8 special ability-adjusted acc=70
+legal: move1 move2 move3 move4
+Tree: nodes=4438 transitions=32710 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10227,clear=1490,ko=570 2:n=5136,value=10280,clear=3726,ko=1407 4:n=5136,value=11919,clear=4212,ko=922
+Alternative: move2
+commit	46	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 114125
+battle trainer wins=7 map=6002 | GARDEVOIR L19 HP 73/73 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[73, 19, 10, 35, 64, 60] status=00
+vs EEVEE L15 bar 48/48 public types=[0, 0] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+legal: move1 move2 move3 move4
+Tree: nodes=1528 transitions=25297 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13079,clear=1794,ko=270 2:n=5136,value=13434,clear=4572,ko=564 4:n=5136,value=14828,clear=4901,ko=235
+Alternative: move2
+commit	47	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#48 frame 114413
+battle trainer wins=7 map=6002 | GARDEVOIR L19 HP 35/73 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[73, 19, 10, 35, 64, 60] status=00
+vs EEVEE L15 bar 48/48 public types=[0, 0] BST=325
+Exposure: since previous prompt HP 73 -> 35, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 9 special ability-adjusted acc=70
+item1: bag id=13 heal=20
+Exposure: Pewter continuation with 7 foes after this one. Price the remaining Potion against HP carried forward.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1246 transitions=20906 predictor=pressure reply-window-loss=Some(38) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=1225,clear=371,ko=1165 2:n=1536,value=1469,clear=410,ko=1126 4:n=4608,value=5864,clear=3164,ko=1444 5:n=4608,value=4593,clear=3042,ko=1566
+Alternative: item1
+commit	48	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#49 frame 114944
+battle trainer wins=7 map=6002 | GARDEVOIR L19 HP 35/73 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[73, 19, 10, 35, 64, 60] status=00
+vs PORYGON2 L17 bar 48/48 public types=[0, 0] BST=515
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=0 slower=23. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 8 special ability-adjusted acc=70
+item1: bag id=13 heal=20
+Exposure: Pewter continuation with 6 foes after this one. Price the remaining Potion against HP carried forward.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=7943 transitions=34609 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=2919,clear=690,ko=839 2:n=1536,value=3011,clear=700,ko=830 4:n=4608,value=4098,clear=2545,ko=2059 5:n=4608,value=3819,clear=2439,ko=2153
+Alternative: item1
+commit	49	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#50 frame 115584
+battle trainer wins=7 map=6002 | GARDEVOIR L19 HP 17/73 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[73, 9, 10, 35, 64, 60] status=10
+vs PORYGON2 L17 bar 6/48 public types=[0, 0] BST=515
+Exposure: since previous prompt HP 35 -> 17, opposing bar 48 -> 6. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=0 slower=23. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 7 special ability-adjusted acc=70
+item1: bag id=13 heal=20
+Exposure: Pewter continuation with 6 foes after this one. Price the remaining Potion against HP carried forward.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=71 transitions=19904 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=311,clear=255,ko=1281 2:n=1536,value=1725,clear=519,ko=1017 4:n=4608,value=4563,clear=3139,ko=1469 5:n=4608,value=4023,clear=3074,ko=1534
+Alternative: item1
+commit	50	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#51 frame 117364
+battle trainer wins=8 map=6002 | GARDEVOIR L20 HP 11/77 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[77, 10, 11, 36, 67, 64] status=10
+vs ARBOK L18 bar 48/48 public types=[3, 3] BST=438
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=1 slower=18. Not observed enemy speed.
+1: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 6 special ability-adjusted acc=70
+item1: bag id=13 heal=20
+Exposure: Pewter continuation with 5 foes after this one. Price the remaining Potion against HP carried forward.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=166 transitions=18160 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=-1000,clear=0,ko=1536 2:n=1536,value=-1000,clear=0,ko=1536 4:n=4608,value=218,clear=714,ko=3894 5:n=4608,value=-597,clear=252,ko=4356
+Alternative: item1
+commit	51	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=117482 wins=8 status=done: lead fainted

@@ -1,0 +1,218 @@
+#1 frame 9845
+Bedroom PC withdrawn; bag IDs [32]
+battle lab wins=0 map=4003 | BRELOOM L5 HP 18/18 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[18, 16, 6, 14, 14, 16] status=00
+vs DODUO L8 bar 48/48 public types=[0, 2] BST=310
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=5 slower=18. Not observed enemy speed.
+1: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=730 transitions=11355 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3550,clear=262,ko=506 2:n=768,value=5481,clear=372,ko=396 3:n=2304,value=6795,clear=1341,ko=963 4:n=2304,value=6423,clear=1277,ko=1027
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10487
+battle lab wins=0 map=4003 | BRELOOM L5 HP 3/18 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[18, 16, 6, 14, 9, 16] status=00
+vs DODUO L8 bar 25/48 public types=[0, 2] BST=310
+Exposure: since previous prompt HP 18 -> 3, opposing bar 48 -> 25. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=5 slower=18. Not observed enemy speed.
+1: BEAT UP power=10 acc=100 type=17 prio=0 PP 10 special ability-adjusted acc=100
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, -1, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=21 transitions=6507 predictor=pressure reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=-476,clear=30,ko=738 2:n=768,value=-459,clear=31,ko=737 3:n=2304,value=1749,clear=472,ko=1832 4:n=2304,value=11183,clear=2087,ko=217
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11162
+level-up: JUMP KICK power=70 acc=95 type=1 prio=0 contact
+1: BEAT UP power=10 acc=100 type=17 prio=0
+2: REVENGE power=60 acc=100 type=1 prio=-4 contact
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact
+4: SONICBOOM power=1 acc=90 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 19817
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild WAILORD L6: flee or spend medicine; HP 17/22 status=40
+item0: id=32 heal=0
+legal: flee item0
+Alternative: flee
+commit	4	item0	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 30123
+wild CRADILY L3: flee or spend medicine; HP 13/22 status=40
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 31121
+wild WAILORD L3: flee or spend medicine; HP 13/22 status=40
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 31713
+wild WAILORD L5: flee or spend medicine; HP 13/22 status=40
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 32522
+wild WAILORD L5: flee or spend medicine; HP 13/22 status=40
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 32725
+wild WAILORD L5: flee or spend medicine; HP 10/22 status=40
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 42287
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BRELOOM L7 ILLUMINATE [22, 20, 7, 18, 18, 20] ["BEAT UP", "REVENGE", "ICE PUNCH", "JUMP KICK"] strength=16128
+Checkpoint: crossing-v1 estimated scout minus keep value +0.038906; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: keep scout
+Alternative: keep
+commit	10	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#11 frame 43104
+Forest: GOLDEEN L5; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 5, public BST 320, encounter 1. Compare potential to capture exposure without seeing stats.
+#12 frame 43736
+Forest: GOLDEEN L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 6, public BST 320, encounter 2. Compare potential to capture exposure without seeing stats.
+#13 frame 44395
+Forest: ABRA L5; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 5, public BST 310, encounter 3. Compare potential to capture exposure without seeing stats.
+#14 frame 45035
+Forest: ABRA L5; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 5, public BST 310, encounter 4. Compare potential to capture exposure without seeing stats.
+#15 frame 45707
+Forest: LILEEP L8; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 8, public BST 355, encounter 5. Compare potential to capture exposure without seeing stats.
+#16 frame 46420
+Forest: GOLDEEN L5; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	16	pass	Forest candidate: level 5, public BST 320, encounter 6. Compare potential to capture exposure without seeing stats.
+#17 frame 47096
+Forest: GOLDEEN L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	17	pass	Forest candidate: level 6, public BST 320, encounter 7. Compare potential to capture exposure without seeing stats.
+#18 frame 47790
+Forest: ABRA L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	18	pass	Forest candidate: level 6, public BST 310, encounter 8. Compare potential to capture exposure without seeing stats.
+#19 frame 48529
+Forest: ABRA L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	19	pass	Forest candidate: level 6, public BST 310, encounter 9. Compare potential to capture exposure without seeing stats.
+#20 frame 49161
+Forest: GOLDEEN L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	20	pass	Forest candidate: level 6, public BST 320, encounter 10. Compare potential to capture exposure without seeing stats.
+#21 frame 49898
+Forest: GOLDEEN L8; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	21	pass	Forest candidate: level 8, public BST 320, encounter 11. Compare potential to capture exposure without seeing stats.
+#22 frame 50495
+Forest: ABRA L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	22	pass	Forest candidate: level 6, public BST 310, encounter 12. Compare potential to capture exposure without seeing stats.
+#23 frame 51153
+Forest: GOLDEEN L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	23	pass	Forest candidate: level 6, public BST 320, encounter 13. Compare potential to capture exposure without seeing stats.
+#24 frame 51777
+Forest: ABRA L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	24	pass	Forest candidate: level 6, public BST 310, encounter 14. Compare potential to capture exposure without seeing stats.
+#25 frame 52355
+Forest: ABRA L5; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	25	pass	Forest candidate: level 5, public BST 310, encounter 15. Compare potential to capture exposure without seeing stats.
+#26 frame 52987
+Forest: ABRA L6; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: catch
+commit	26	pass	Forest candidate: level 6, public BST 310, encounter 16. Compare potential to capture exposure without seeing stats.
+#27 frame 53842
+Forest: CLOYSTER L8; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [13, 199]
+legal: catch pass keep
+Alternative: pass
+commit	27	catch	Forest candidate: level 8, public BST 525, encounter 17. Compare potential to capture exposure without seeing stats.
+#28 frame 53842
+wild capture: 4 throws in budget, HP 22/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	28	ball	Spend one reserved capture attempt without attacking the wild target.
+#29 frame 67010
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | CLOYSTER L8 HP 33/33 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[33, 11, 24, 23, 25, 18] status=00
+vs LARVITAR L9 bar 48/48 public types=[5, 4] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: METAL SOUND power=0 acc=85 type=8 prio=0 PP 40 status ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=487 transitions=21738 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13958,clear=1530,ko=6 2:n=4608,value=13924,clear=4572,ko=36 3:n=1536,value=13948,clear=1529,ko=7 4:n=4608,value=14313,clear=4602,ko=6
+Alternative: move2
+commit	29	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 68085
+battle trainer wins=1 map=1000 | CLOYSTER L9 HP 36/36 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[36, 12, 26, 25, 28, 20] status=00
+vs GOLDUCK L9 bar 48/48 public types=[11, 11] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: METAL SOUND power=0 acc=85 type=8 prio=0 PP 40 status ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=8031 transitions=44238 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=8334,clear=2908,ko=1688 2:n=1536,value=7194,clear=846,ko=671 3:n=4608,value=8861,clear=3054,ko=1537 4:n=1536,value=7629,clear=887,ko=632
+Alternative: move1
+commit	30	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 68522
+battle trainer wins=1 map=1000 | CLOYSTER L9 HP 14/36 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[36, 12, 26, 25, 28, 20] status=00
+vs GOLDUCK L9 bar 48/48 public types=[11, 11] BST=500
+Exposure: since previous prompt HP 36 -> 14, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+3: METAL SOUND power=0 acc=85 type=8 prio=0 PP 39 status ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=640 transitions=21284 predictor=smart-partial reply-window-loss=Some(22) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=-377,clear=39,ko=825 2:n=864,value=-515,clear=30,ko=834 3:n=2256,value=-200,clear=129,ko=2127 4:n=4320,value=259,clear=392,ko=3928 5:n=4320,value=1576,clear=790,ko=3530
+Alternative: move4
+commit	31	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=69198 wins=1 status=t47,45: lead fainted

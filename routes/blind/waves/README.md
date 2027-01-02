@@ -482,6 +482,17 @@ The [rolling comparison](643075/STRATEGY.md) flagged 214 → 175 Boulder badges 
 
 [Blaziken #661933](655363/661900/661933.txt) replaced Goldeen and earned the [fourth badge](655363/661900/661933.badges.tsv) at frame 471,484. It went into Giovanni with 119/119 HP and one Water Spout PP. Whiscash survived Water Spout and landed Weather Ball, then fell to Double Kick. Persian and Flygon went down. The fourth foe, Gyarados, moved first with Bone Rush twice. Blaziken chose Ice Beam, Sacred Fire, then Ice Beam. Endure left Gyarados at one column, and a third Bone Rush ended it before Double Kick. No healing item was offered at those menus. [Tape](655363/661900/661933.route) · [292 decisions](655363/661900/661933.tsv) · 77 trainer victories, 499,484 frames. This is not a new story record. The run **skipped** the new Repel purchase; it would be wrong to credit this result to Repels. It also predates the Route 11 pilot.
 
+## Wave 667,651: first verified crossing with the new Repels
+
+[Games 667,651–679,938](667651/README.md) contain 12,288 assignments, 102,006 decisions, 162 flags, 129 holds and six no-starter records. 437 beat two Forest trainers, 232 reached Pewter Gym, 37 earned Boulder and eight reached Route 25. Four beat Surge. None reached Celadon Gym. [Rolling comparison](667651/STRATEGY.md).
+
+* [Flareon #668119](667651/668100/668119.txt) used three [Repels](../REPELS.md) in Rock Tunnel, got out and reached the Lavender rival. Mawile revealed Flash Fire on the first Fire Punch, used PoisonPowder and kept using DragonBreath. Luster Purge lowered its Special Defense, but at 22/166 HP Flareon couldn't finish Mawile with Razor Leaf. A Potion would buy 20 HP, exactly one poison tick before any attack damage. [Badge proof](667651/668100/668119.badges.tsv).
+* [Scizor #668174](667651/668100/668174.txt) used two Repels. With 8/129 HP and both ExtremeSpeed and Megahorn spent, it hit Beautifly with Shadow Punch and lost to Water Pulse. Eruption still had all five PP but its power falls with HP. [Badge proof](667651/668100/668174.badges.tsv).
+* [Ursaring #675989](667651/675900/675989.txt) skipped the purchase. Celebi moved first and took 104/140 HP with Confusion. It went first again. [Badge proof](667651/675900/675989.badges.tsv).
+* [Golduck #678451](667651/678400/678451.txt) used one Repel. Articuno's Cotton Spore halved its effective Speed and Electabuzz moved first with Wing Attack. [Badge proof](667651/678400/678451.badges.tsv).
+
+These are real trips and real costs, not matched comparisons. The later [Route 11 training pilot](../ROUTE11.md) starts with the next wave.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

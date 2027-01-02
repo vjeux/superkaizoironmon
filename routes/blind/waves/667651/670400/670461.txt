@@ -1,0 +1,260 @@
+#1 frame 9873
+Bedroom PC withdrawn; bag IDs [42]
+battle lab wins=0 map=4003 | OMASTAR L5 HP 32/32 PRESSURE effective [hp,atk,def,spe,spa,spd]=[32, 10, 7, 8, 12, 22] status=00
+vs DROWZEE L8 bar 48/48 public types=[14, 14] BST=328
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+2: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+3: SKILL SWAP power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2311 transitions=18823 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=6549,clear=1742,ko=1330 4:n=3072,value=6365,clear=1697,ko=1372
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10502
+battle lab wins=0 map=4003 | OMASTAR L5 HP 24/32 PRESSURE effective [hp,atk,def,spe,spa,spd]=[32, 10, 7, 8, 18, 33] status=08
+vs DROWZEE L8 bar 48/48 public types=[14, 14] BST=328
+Exposure: since previous prompt HP 32 -> 24, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=4 slower=43. Not observed enemy speed.
+1: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+2: CALM MIND power=0 acc=0 type=14 prio=0 PP 19 status ability-adjusted acc=100
+3: SKILL SWAP power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 1, 1] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=303 transitions=17146 predictor=pressure reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=8910,clear=2280,ko=792 4:n=3072,value=9841,clear=2489,ko=583
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 27018
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild RATICATE L5: flee or spend medicine; HP 38/41 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27834
+wild RATICATE L3: flee or spend medicine; HP 38/41 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 37423
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: OMASTAR L7 PRESSURE [41, 13, 7, 9, 15, 28] ["SANDSTORM", "CALM MIND", "SKILL SWAP", "HYDRO CANNON"] strength=1827
+Checkpoint: crossing-v1 estimated scout minus keep value +0.013373; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 41/41 status 00 bag [42, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 38316
+Forest: MILOTIC L6; commit on capture, without checking its stats | map 1000 level 7 HP 41/41 status 00 bag [42, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 540, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 39285
+Forest: MILOTIC L8; commit on capture, without checking its stats | map 1000 level 7 HP 41/41 status 00 bag [42, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 540, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 39285
+wild capture: 4 throws in budget, HP 41/41; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40372
+wild capture: 3 throws in budget, HP 40/41; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 1 HP loss repeats: failed throw or failed escape -> 39 HP; heal 20 then take a hit -> 40 HP; heal then two hits -> 39 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 41005
+wild capture: 2 throws in budget, HP 26/41; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 14 HP loss repeats: failed throw or failed escape -> 12 HP; heal 20 then take a hit -> 27 HP; heal then two hits -> 13 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 41774
+wild capture: 1 throws in budget, HP 26/41; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 14 HP loss repeats: failed throw or failed escape -> 12 HP; heal 20 then take a hit -> 27 HP; heal then two hits -> 13 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 54594
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | MILOTIC L8 HP 41/41 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[41, 19, 18, 16, 18, 21] status=00
+vs SPEAROW L9 bar 48/48 public types=[0, 2] BST=262
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1247 transitions=26657 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14357,clear=5099,ko=37 2:n=5136,value=14333,clear=5110,ko=26 3:n=2064,value=14076,clear=2052,ko=12
+Alternative: move2
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54885
+battle trainer wins=1 map=1000 | MILOTIC L8 HP 41/41 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[41, 19, 18, 16, 18, 21] status=01
+vs SPEAROW L9 bar 10/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 41 -> 41, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=7939 transitions=45071 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13335,clear=4621,ko=210 2:n=5136,value=13352,clear=4622,ko=209 3:n=2064,value=13108,clear=1864,ko=82
+Alternative: move1
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 55138
+battle trainer wins=1 map=1000 | MILOTIC L8 HP 41/41 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[41, 19, 18, 16, 18, 21] status=01
+vs SPEAROW L9 bar 34/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 41 -> 41, opposing bar 10 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=7210 transitions=48869 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13294,clear=4681,ko=107 2:n=5136,value=13181,clear=4680,ko=108 3:n=2064,value=13074,clear=1884,ko=48
+Alternative: move2
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55354
+battle trainer wins=1 map=1000 | MILOTIC L8 HP 32/41 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[41, 19, 18, 16, 18, 21] status=01
+vs SPEAROW L9 bar 34/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 41 -> 32, opposing bar 34 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=9593 transitions=50510 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=11910,clear=4000,ko=444 2:n=1536,value=11590,clear=1318,ko=171 3:n=1536,value=11558,clear=1318,ko=171 5:n=4608,value=11747,clear=4003,ko=288
+Alternative: item1
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55594
+battle trainer wins=1 map=1000 | MILOTIC L8 HP 32/41 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[41, 19, 18, 16, 18, 21] status=01
+vs SPEAROW L9 bar 48/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 32 -> 32, opposing bar 34 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=14401 transitions=58029 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=10967,clear=3806,ko=564 2:n=4608,value=10858,clear=3806,ko=564 3:n=1536,value=10600,clear=1249,ko=226 5:n=1536,value=10325,clear=1226,ko=204
+Alternative: move2
+commit	16	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 55886
+battle trainer wins=1 map=1000 | MILOTIC L8 HP 13/41 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[41, 19, 18, 16, 18, 21] status=01
+vs SPEAROW L9 bar 48/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 32 -> 13, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=9014 transitions=53459 predictor=smart-partial reply-window-loss=Some(19) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=6699,clear=863,ko=655 2:n=4608,value=7040,clear=2711,ko=1837 3:n=1536,value=6204,clear=814,ko=704 5:n=4608,value=8031,clear=3027,ko=1502
+Alternative: move2
+commit	17	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 56561
+battle trainer wins=1 map=1000 | MILOTIC L8 HP 25/41 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[41, 19, 18, 16, 18, 21] status=01
+vs SPEAROW L9 bar 48/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 13 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=8341 transitions=49336 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9439,clear=3790,ko=1286 2:n=5136,value=9362,clear=3790,ko=1286 3:n=2064,value=9245,clear=1519,ko=526
+Alternative: move2
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 57056
+battle trainer wins=1 map=1000 | MILOTIC L8 HP 16/41 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[41, 19, 18, 16, 18, 21] status=00
+vs SPEAROW L9 bar 6/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 25 -> 16, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 8 special ability-adjusted acc=85
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=72 transitions=13699 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13721,clear=5111,ko=25 2:n=5136,value=13809,clear=5128,ko=8 3:n=2064,value=12924,clear=2059,ko=5
+Alternative: move1
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 57773
+battle trainer wins=1 map=1000 | MILOTIC L8 HP 16/41 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[41, 19, 18, 16, 18, 21] status=00
+vs GLALIE L9 bar 48/48 public types=[15, 15] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 8 special ability-adjusted acc=85
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3026 transitions=36628 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=7661,clear=3244,ko=1892 2:n=2064,value=6595,clear=1160,ko=904 3:n=5136,value=7251,clear=3102,ko=2033
+Alternative: move3
+commit	20	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 58149
+battle trainer wins=1 map=1000 | MILOTIC L8 HP 16/41 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[41, 19, 18, 16, 18, 21] status=00
+vs GLALIE L9 bar 30/48 public types=[15, 15] BST=480
+Exposure: since previous prompt HP 16 -> 16, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 7 special ability-adjusted acc=85
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5894 transitions=50190 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=7586,clear=3208,ko=1873 2:n=2064,value=6679,clear=1147,ko=856 3:n=5136,value=7410,clear=3143,ko=1934
+Alternative: move3
+commit	21	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 58813
+battle trainer wins=1 map=1000 | MILOTIC L8 HP 3/41 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[41, 19, 18, 4, 18, 21] status=40
+vs GLALIE L9 bar 21/48 public types=[15, 15] BST=480
+Exposure: since previous prompt HP 16 -> 3, opposing bar 30 -> 21. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 6 special ability-adjusted acc=85
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=211 transitions=16226 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=-801,clear=77,ko=5059 2:n=2064,value=-917,clear=13,ko=2051 3:n=5136,value=-504,clear=193,ko=4943
+Alternative: move1
+commit	22	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=58923 wins=1 status=t47,45: lead fainted
