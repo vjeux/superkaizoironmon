@@ -1,0 +1,97 @@
+#1 frame 9844
+Bedroom PC withdrawn; bag IDs [14]
+battle lab wins=0 map=4003 | PIKACHU L5 HP 22/22 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[22, 10, 10, 8, 11, 12] status=00
+vs SPEAROW L8 bar 48/48 public types=[0, 2] BST=262
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=97
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1173 transitions=14017 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2304,value=8442,clear=1623,ko=681 2:n=768,value=2710,clear=214,ko=554 3:n=768,value=4459,clear=314,ko=454 4:n=2304,value=6051,clear=1215,ko=1089
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10302
+battle lab wins=0 map=4003 | PIKACHU L5 HP 22/22 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[22, 10, 10, 8, 11, 12] status=00
+vs SPEAROW L8 bar 9/48 public types=[0, 2] BST=262
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=97
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=87 transitions=7652 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2304,value=11428,clear=2129,ko=175 2:n=768,value=8356,clear=535,ko=233 3:n=768,value=7618,clear=494,ko=274 4:n=2304,value=10909,clear=2041,ko=263
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10957
+level-up: SPIKE CANNON power=20 acc=100 type=0 prio=0
+1: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 24635
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild capture: 5 throws in budget, HP 16/25; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	4	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#5 frame 25482
+wild capture: 4 throws in budget, HP 15/25; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	5	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#6 frame 26626
+wild capture: 3 throws in budget, HP 13/25; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	6	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#7 frame 27827
+wild capture: 2 throws in budget, HP 11/25; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	7	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#8 frame 29081
+wild capture: 1 throws in budget, HP 9/25; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	8	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#9 frame 31369
+wild TANGELA L5: flee or spend medicine; HP 2/25 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	9	item1	Treat urgent damage or status in battle before attempting another escape.
+#10 frame 42818
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PIKACHU L6 COMPOUNDEYES [25, 11, 11, 9, 12, 13] ["THUNDERPUNCH", "FRENZY PLANT", "NEEDLE ARM", "IRON TAIL"] strength=7524
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 25/25 status 00 bag [14]
+legal: keep scout
+Alternative: keep
+commit	10	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#11 frame 46064
+battle trainer wins=1 map=1000 | PIKACHU L6 HP 19/25 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[25, 11, 11, 9, 12, 13] status=00
+vs WEEPINBELL L9 bar 48/48 public types=[12, 3] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=97
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=14393 transitions=51019 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=2477,clear=1006,ko=3457 2:n=1536,value=1335,clear=196,ko=1235 3:n=1536,value=1661,clear=241,ko=1219 4:n=4608,value=2533,clear=1037,ko=3462
+Alternative: move1
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=46211 wins=1 status=t47,45: lead fainted

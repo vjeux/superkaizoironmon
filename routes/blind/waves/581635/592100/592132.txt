@@ -1,0 +1,131 @@
+#1 frame 9799
+Bedroom PC withdrawn; bag IDs [64]
+battle lab wins=0 map=4003 | SOLROCK L5 HP 25/25 PRESSURE effective [hp,atk,def,spe,spa,spd]=[25, 17, 8, 16, 12, 7] status=00
+vs TENTACOOL L8 bar 48/48 public types=[11, 3] BST=335
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=6 slower=12. Not observed enemy speed.
+1: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+2: SCRATCH power=40 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1882 transitions=14661 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=3232,clear=822,ko=1770 2:n=1056,value=1610,clear=207,ko=849 4:n=2592,value=3430,clear=860,ko=1732
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10231
+battle lab wins=0 map=4003 | SOLROCK L5 HP 25/25 PRESSURE effective [hp,atk,def,spe,spa,spd]=[25, 17, 8, 16, 12, 3] status=00
+vs TENTACOOL L8 bar 30/48 public types=[11, 3] BST=335
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=6 slower=12. Not observed enemy speed.
+1: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+2: SCRATCH power=40 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=286 transitions=10044 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=2862,clear=747,ko=1845 2:n=1056,value=1213,clear=175,ko=881 4:n=2592,value=3211,clear=814,ko=1778
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10490
+battle lab wins=0 map=4003 | SOLROCK L5 HP 25/25 PRESSURE effective [hp,atk,def,spe,spa,spd]=[25, 17, 8, 16, 12, 3] status=00
+vs TENTACOOL L8 bar 13/48 public types=[11, 3] BST=335
+Exposure: since previous prompt HP 25 -> 25, opposing bar 30 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=6 slower=12. Not observed enemy speed.
+1: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+2: SCRATCH power=40 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: ENCORE power=0 acc=100 type=0 prio=0 PP 5 status ability-adjusted acc=100
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 3 physical ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=41 transitions=6922 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=6767,clear=1497,ko=1095 2:n=1056,value=2986,clear=314,ko=742 4:n=2592,value=6673,clear=1479,ko=1113
+Alternative: move4
+commit	3	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 11650
+level-up: BARRIER power=0 acc=0 type=14 prio=0
+1: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact
+2: SCRATCH power=40 acc=100 type=0 prio=0 contact
+3: ENCORE power=0 acc=100 type=0 prio=0
+4: AEROBLAST power=100 acc=95 type=2 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	4	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 36764
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SOLROCK L7 PRESSURE [32, 23, 9, 20, 14, 8] ["ANCIENTPOWER", "SCRATCH", "ENCORE", "AEROBLAST"] strength=18880
+Checkpoint: crossing-v1 estimated scout minus keep value +0.014403; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 32/32 status 00 bag [64, 205, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 37673
+Forest: DODUO L5; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [64, 205, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 310, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 38533
+Forest: DODUO L8; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [64, 205, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 310, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 39282
+Forest: DODUO L6; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [64, 205, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 310, encounter 3. Compare potential to capture exposure without seeing stats.
+#9 frame 40077
+Forest: QUILAVA L9; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [64, 205, 13]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 9, public BST 405, encounter 4. Compare potential to capture exposure without seeing stats.
+#10 frame 41155
+Forest: WOBBUFFET L6; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [64, 205, 13]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 405, encounter 5. Compare potential to capture exposure without seeing stats.
+#11 frame 41764
+Forest: WOBBUFFET L6; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [64, 205, 13]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 6, public BST 405, encounter 6. Compare potential to capture exposure without seeing stats.
+#12 frame 42583
+Forest: WOBBUFFET L8; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [64, 205, 13]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 8, public BST 405, encounter 7. Compare potential to capture exposure without seeing stats.
+#13 frame 43368
+Forest: WOBBUFFET L8; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [64, 205, 13]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 8, public BST 405, encounter 8. Compare potential to capture exposure without seeing stats.
+#14 frame 44072
+Forest: WOBBUFFET L5; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [64, 205, 13]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 5, public BST 405, encounter 9. Compare potential to capture exposure without seeing stats.
+#15 frame 44741
+Forest: WOBBUFFET L6; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [64, 205, 13]
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 6, public BST 405, encounter 10. Compare potential to capture exposure without seeing stats.
+#16 frame 45446
+Forest: WOBBUFFET L6; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [64, 205, 13]
+legal: catch pass keep
+Alternative: catch
+commit	16	pass	Forest candidate: level 6, public BST 405, encounter 11. Compare potential to capture exposure without seeing stats.
+#17 frame 46151
+Forest: DODUO L6; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [64, 205, 13]
+legal: catch pass keep
+Alternative: catch
+commit	17	pass	Forest candidate: level 6, public BST 310, encounter 12. Compare potential to capture exposure without seeing stats.
+#18 frame 46954
+Forest: NINETALES L8; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [64, 205, 13]
+legal: catch pass keep
+Alternative: pass
+commit	18	catch	Forest candidate: level 8, public BST 505, encounter 13. Compare potential to capture exposure without seeing stats.
+#19 frame 46954
+wild capture: 4 throws in budget, HP 32/32; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	19	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=47739 wins=1 status=lead fainted during capture

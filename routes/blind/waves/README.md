@@ -435,6 +435,14 @@ The [same practice cases with trainer XP](../FRONTIER.md) reduced the estimated 
 
 Five of six had poison or paralysis at the last decision. With so few entrants that does not estimate the population rate. It does identify two distinct mechanisms: unavoidable damage after a knockout, and poison on a walk where a legal Center may be closer than the next story objective.
 
+## Wave 581,635: put the Center before Tea
+
+[Games 581,635–593,922](581635/README.md) contain 12,288 original assignments, 102,967 reviewed decisions, 153 flags, 120 holds and eight no-starter records. 423 beat the first two Forest trainers, 221 reached Pewter Gym, 34 beat Brock and five reached Route 25. None beat Surge. [Rolling comparison](581635/STRATEGY.md).
+
+[Flygon #591572](581635/591500/591572.txt) reached the second Vermilion Gym trainer at 15/141 HP without usable medicine. It moved first but Secret Power did not finish Huntail, and Poison Tail ended the game at 46 victories.
+
+**Route change starting with game 630,787.** After the Tower rival and Route 8, go to Celadon’s Pokémon Center on entering town, before the walk to Tea and Fly. [Arcanine #573147](569347/573100/573147.txt) was poisoned and fainted on that walk. The new detour uses a legal outdoor Center and does not skip a trainer or enter the gym early. `field-test ... celadon-first-center` on the ineligible UI fixture checked the Center exit at (48,12), full HP and no status, then the Tea building exit at (30,12), with the same two party members and no trainer battles. The 2,922-frame fixture checks navigation, not whether the lost Arcanine would have survived. No earlier tape or assignment was changed.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

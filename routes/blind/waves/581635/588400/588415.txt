@@ -1,0 +1,60 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | MAGNEMITE L5 HP 23/23 HUSTLE effective [hp,atk,def,spe,spa,spd]=[23, 7, 9, 11, 14, 6] status=00
+vs CATERPIE L8 bar 48/48 public types=[6, 6] BST=195
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=10 slower=12. Not observed enemy speed.
+1: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=72
+2: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=72
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1928 transitions=15472 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=2524,clear=203,ko=565 2:n=2304,value=4729,clear=987,ko=1315 3:n=768,value=3272,clear=246,ko=522 4:n=2304,value=3776,clear=824,ko=1479
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10520
+battle lab wins=0 map=4003 | MAGNEMITE L5 HP 18/23 HUSTLE effective [hp,atk,def,spe,spa,spd]=[23, 7, 9, 11, 14, 6] status=00
+vs CATERPIE L8 bar 9/48 public types=[6, 6] BST=195
+Exposure: since previous prompt HP 23 -> 18, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=10 slower=12. Not observed enemy speed.
+1: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=72
+2: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 4 physical ability-adjusted acc=72
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=97 transitions=7360 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=11737,clear=728,ko=40 2:n=768,value=10782,clear=676,ko=92 3:n=2304,value=12123,clear=2248,ko=56 4:n=2304,value=12123,clear=2248,ko=56
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10970
+level-up: GIGA DRAIN power=60 acc=100 type=12 prio=0
+1: ROCK THROW power=50 acc=90 type=5 prio=0
+2: SKY ATTACK power=140 acc=90 type=2 prio=0
+3: EXTRASENSORY power=80 acc=100 type=14 prio=0
+4: PSYCHIC power=90 acc=100 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36696
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MAGNEMITE L6 HUSTLE [25, 7, 10, 13, 16, 7] ["ROCK THROW", "GIGA DRAIN", "EXTRASENSORY", "PSYCHIC"] strength=7371
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 25/25 status 00 bag [111, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37625
+Forest: DUSCLOPS L8; commit on capture, without checking its stats | map 1000 level 6 HP 25/25 status 00 bag [111, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 8, public BST 455, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37897
+wild DUSCLOPS L8: flee or spend medicine; HP 21/25 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=38111 wins=1 status=lead fainted in field or wild encounter

@@ -1,0 +1,383 @@
+#1 frame 10108
+Bedroom PC withdrawn; bag IDs [98]
+battle lab wins=0 map=4003 | BALTOY L5 HP 23/23 THICK FAT effective [hp,atk,def,spe,spa,spd]=[23, 12, 11, 8, 7, 12] status=00
+vs REGIROCK L8 bar 48/48 public types=[5, 5] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2755 transitions=15757 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=437,clear=332,ko=2740 4:n=3072,value=895,clear=437,ko=2635
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10527
+battle lab wins=0 map=4003 | BALTOY L5 HP 13/23 THICK FAT effective [hp,atk,def,spe,spa,spd]=[23, 12, 11, 8, 7, 12] status=00
+vs REGIROCK L8 bar 22/48 public types=[5, 5] BST=580
+Exposure: since previous prompt HP 23 -> 13, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 9 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=96 transitions=9524 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=277,clear=293,ko=2779 4:n=3072,value=9642,clear=2431,ko=641
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11419
+level-up: VICEGRIP power=55 acc=100 type=0 prio=0 contact
+1: FORESIGHT power=0 acc=100 type=0 prio=0
+2: SLUDGE power=65 acc=100 type=3 prio=0
+3: SOFTBOILED power=0 acc=100 type=0 prio=0
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37219
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BALTOY L9 THICK FAT [34, 17, 16, 10, 10, 17] ["VICEGRIP", "SLUDGE", "SOFTBOILED", "METEOR MASH"] strength=10880
+Checkpoint: crossing-v1 estimated scout minus keep value -0.020760; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 34/34 status 00 bag [98, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38914
+wild SABLEYE L5: flee or spend medicine; HP 30/34 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39185
+wild SABLEYE L5: flee or spend medicine; HP 26/34 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 40663
+battle trainer wins=1 map=1000 | BALTOY L9 HP 26/34 THICK FAT effective [hp,atk,def,spe,spa,spd]=[34, 11, 16, 10, 10, 17] status=00
+vs PSYDUCK L9 bar 48/48 public types=[11, 11] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item1
+Tree: nodes=10218 transitions=52732 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=6941,clear=1090,ko=970 2:n=5136,value=7669,clear=2957,ko=2179 4:n=5136,value=7028,clear=2745,ko=2386
+Alternative: move4
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40950
+battle trainer wins=1 map=1000 | BALTOY L9 HP 26/34 THICK FAT effective [hp,atk,def,spe,spa,spd]=[34, 11, 16, 10, 10, 17] status=00
+vs PSYDUCK L9 bar 38/48 public types=[11, 11] BST=320
+Exposure: since previous prompt HP 26 -> 26, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 19 physical ability-adjusted acc=100
+3: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item1
+Tree: nodes=2920 transitions=40056 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=7885,clear=2992,ko=2144 2:n=5136,value=8737,clear=3265,ko=1871 4:n=2064,value=7692,clear=1177,ko=887
+Alternative: move1
+commit	8	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41232
+battle trainer wins=1 map=1000 | BALTOY L9 HP 26/34 THICK FAT effective [hp,atk,def,spe,spa,spd]=[34, 11, 16, 10, 10, 17] status=00
+vs PSYDUCK L9 bar 30/48 public types=[11, 11] BST=320
+Exposure: since previous prompt HP 26 -> 26, opposing bar 38 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 18 physical ability-adjusted acc=100
+3: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item1
+Tree: nodes=2207 transitions=38784 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8098,clear=3058,ko=2078 2:n=5136,value=8893,clear=3314,ko=1822 4:n=2064,value=7752,clear=1184,ko=880
+Alternative: move1
+commit	9	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 42040
+battle trainer wins=1 map=1000 | BALTOY L10 HP 28/36 THICK FAT effective [hp,atk,def,spe,spa,spd]=[36, 12, 17, 11, 10, 19] status=00
+vs WHISCASH L9 bar 48/48 public types=[11, 4] BST=468
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 17 physical ability-adjusted acc=100
+3: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item1
+Tree: nodes=15845 transitions=59713 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=5054,clear=1957,ko=2856 2:n=5136,value=5325,clear=2041,ko=2776 4:n=2064,value=4688,clear=713,ko=1170
+Alternative: move1
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 42667
+battle trainer wins=1 map=1000 | BALTOY L10 HP 28/36 THICK FAT effective [hp,atk,def,spe,spa,spd]=[36, 12, 17, 11, 15, 19] status=00
+vs WHISCASH L9 bar 40/48 public types=[11, 4] BST=468
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 16 physical ability-adjusted acc=100
+3: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item1
+Tree: nodes=7931 transitions=46402 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8424,clear=3216,ko=1920 2:n=2064,value=8077,clear=1247,ko=817 4:n=5136,value=8232,clear=3157,ko=1979
+Alternative: move4
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 43098
+battle trainer wins=1 map=1000 | BALTOY L10 HP 24/36 THICK FAT effective [hp,atk,def,spe,spa,spd]=[36, 12, 17, 11, 15, 19] status=00
+vs WHISCASH L9 bar 34/48 public types=[11, 4] BST=468
+Exposure: since previous prompt HP 28 -> 24, opposing bar 40 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 16 physical ability-adjusted acc=100
+3: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move4 item1
+Tree: nodes=4592 transitions=39934 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8153,clear=3156,ko=1980 2:n=2064,value=7662,clear=1202,ko=862 4:n=5136,value=7936,clear=3085,ko=2051
+Alternative: move4
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 43505
+battle trainer wins=1 map=1000 | BALTOY L10 HP 9/36 THICK FAT effective [hp,atk,def,spe,spa,spd]=[36, 12, 17, 11, 15, 19] status=00
+vs WHISCASH L9 bar 22/48 public types=[11, 4] BST=468
+Exposure: since previous prompt HP 24 -> 9, opposing bar 34 -> 22. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 16 physical ability-adjusted acc=100
+3: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4 item1
+Tree: nodes=207 transitions=20303 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=155,clear=368,ko=4240 2:n=1536,value=71,clear=114,ko=1422 4:n=1536,value=119,clear=119,ko=1417 5:n=4608,value=5983,clear=2229,ko=2379
+Alternative: move1
+commit	13	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 44192
+battle trainer wins=1 map=1000 | BALTOY L10 HP 29/36 THICK FAT effective [hp,atk,def,spe,spa,spd]=[36, 12, 17, 11, 15, 19] status=00
+vs WHISCASH L9 bar 17/48 public types=[11, 4] BST=468
+Exposure: since previous prompt HP 9 -> 29, opposing bar 22 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 16 physical ability-adjusted acc=100
+3: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=188 transitions=25228 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13644,clear=4819,ko=317 2:n=2064,value=13087,clear=1866,ko=198 4:n=5136,value=13211,clear=4680,ko=456
+Alternative: move4
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 44719
+battle trainer wins=1 map=1000 | BALTOY L10 HP 16/36 THICK FAT effective [hp,atk,def,spe,spa,spd]=[36, 12, 17, 11, 15, 19] status=00
+vs WHISCASH L9 bar 5/48 public types=[11, 4] BST=468
+Exposure: since previous prompt HP 29 -> 16, opposing bar 17 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 28 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 16 physical ability-adjusted acc=100
+3: SOFTBOILED power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=6 transitions=12465 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13679,clear=5028,ko=108 2:n=2064,value=11968,clear=1794,ko=270 4:n=5136,value=12276,clear=4562,ko=574
+Alternative: move4
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 45259
+level-up: ROCK BLAST power=25 acc=80 type=5 prio=0
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact
+2: SLUDGE power=65 acc=100 type=3 prio=0
+3: SOFTBOILED power=0 acc=100 type=0 prio=0
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	16	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#17 frame 46166
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 19/39 status 00 bag [98, 41, 25]
+legal: press center
+Alternative: press
+commit	17	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#18 frame 54128
+battle trainer wins=2 map=1000 | BALTOY L11 HP 39/39 THICK FAT effective [hp,atk,def,spe,spa,spd]=[39, 20, 18, 11, 11, 20] status=00
+vs SURSKIT L11 bar 48/48 public types=[6, 11] BST=269
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=2535 transitions=28782 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12870,clear=1338,ko=198 2:n=4608,value=13194,clear=4103,ko=505 3:n=4608,value=14033,clear=4317,ko=291 4:n=1536,value=12802,clear=1333,ko=203
+Alternative: move2
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 54471
+battle trainer wins=2 map=1000 | BALTOY L11 HP 39/39 THICK FAT effective [hp,atk,def,spe,spa,spd]=[39, 20, 18, 11, 11, 20] status=00
+vs SURSKIT L11 bar 48/48 public types=[6, 11] BST=269
+Exposure: since previous prompt HP 39 -> 39, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 9 physical ability-adjusted acc=80
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=6275 transitions=36914 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12656,clear=1314,ko=218 2:n=4608,value=12846,clear=3993,ko=606 3:n=4608,value=13418,clear=4138,ko=459 4:n=1536,value=12447,clear=1294,ko=238
+Alternative: move2
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 54730
+battle trainer wins=2 map=1000 | BALTOY L11 HP 39/39 THICK FAT effective [hp,atk,def,spe,spa,spd]=[39, 20, 18, 11, 11, 20] status=00
+vs SURSKIT L11 bar 48/48 public types=[6, 11] BST=269
+Exposure: since previous prompt HP 39 -> 39, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 8 physical ability-adjusted acc=80
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=5678 transitions=37074 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13445,clear=1381,ko=151 2:n=4608,value=13504,clear=4160,ko=436 3:n=4608,value=13930,clear=4264,ko=330 4:n=1536,value=13375,clear=1376,ko=156
+Alternative: move2
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 55574
+battle trainer wins=2 map=1000 | BALTOY L11 HP 39/39 THICK FAT effective [hp,atk,def,spe,spa,spd]=[39, 20, 18, 11, 11, 20] status=00
+vs SURSKIT L11 bar 3/48 public types=[6, 11] BST=269
+Exposure: since previous prompt HP 39 -> 39, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=100
+3: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 7 physical ability-adjusted acc=80 Torment unavailable
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 2.
+legal: move1 move2 move4
+Tree: nodes=258 transitions=16773 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15064,clear=5048,ko=88 2:n=5136,value=15064,clear=5048,ko=88 4:n=2064,value=14969,clear=2019,ko=45
+Alternative: move1
+commit	21	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 55828
+battle trainer wins=2 map=1000 | BALTOY L11 HP 33/39 THICK FAT effective [hp,atk,def,spe,spa,spd]=[39, 20, 18, 11, 11, 20] status=00
+vs SURSKIT L11 bar 3/48 public types=[6, 11] BST=269
+Exposure: since previous prompt HP 39 -> 33, opposing bar 3 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 19 physical ability-adjusted acc=100 Torment unavailable
+3: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 7 physical ability-adjusted acc=80
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=370 transitions=18568 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15008,clear=5135,ko=0 3:n=2064,value=14969,clear=2064,ko=0 4:n=5136,value=14984,clear=5136,ko=0
+Alternative: move4
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 56624
+battle trainer wins=2 map=1000 | BALTOY L12 HP 30/42 THICK FAT effective [hp,atk,def,spe,spa,spd]=[42, 22, 20, 12, 11, 22] status=00
+vs WIGGLYTUFF L11 bar 48/48 public types=[0, 0] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100 Torment unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 19 physical ability-adjusted acc=100
+3: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 7 physical ability-adjusted acc=80
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=15407 transitions=48772 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=6770,clear=2602,ko=2445 3:n=2064,value=6316,clear=982,ko=1037 4:n=5136,value=6567,clear=2532,ko=2508
+Alternative: move4
+commit	23	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 56990
+battle trainer wins=2 map=1000 | BALTOY L12 HP 30/42 THICK FAT effective [hp,atk,def,spe,spa,spd]=[42, 22, 20, 12, 11, 22] status=00
+vs WIGGLYTUFF L11 bar 30/48 public types=[0, 0] BST=425
+Exposure: since previous prompt HP 30 -> 30, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 18 physical ability-adjusted acc=100 Torment unavailable
+3: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 7 physical ability-adjusted acc=80
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=3588 transitions=33945 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11071,clear=1617,ko=444 3:n=5136,value=11073,clear=4024,ko=1106 4:n=5136,value=11158,clear=4051,ko=1079
+Alternative: move3
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 57250
+battle trainer wins=2 map=1000 | BALTOY L12 HP 30/42 THICK FAT effective [hp,atk,def,spe,spa,spd]=[42, 22, 20, 12, 11, 22] status=00
+vs WIGGLYTUFF L11 bar 30/48 public types=[0, 0] BST=425
+Exposure: since previous prompt HP 30 -> 30, opposing bar 30 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 18 physical ability-adjusted acc=100
+3: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 7 physical ability-adjusted acc=80
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 9 physical ability-adjusted acc=85 Torment unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=2230 transitions=30915 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11390,clear=4124,ko=1011 2:n=5136,value=11557,clear=4177,ko=958 3:n=2064,value=11423,clear=1662,ko=401
+Alternative: move1
+commit	25	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 57509
+battle trainer wins=2 map=1000 | BALTOY L12 HP 30/42 THICK FAT effective [hp,atk,def,spe,spa,spd]=[42, 22, 20, 12, 11, 22] status=00
+vs WIGGLYTUFF L11 bar 12/48 public types=[0, 0] BST=425
+Exposure: since previous prompt HP 30 -> 30, opposing bar 30 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 17 physical ability-adjusted acc=100 Torment unavailable
+3: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 7 physical ability-adjusted acc=80
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 9 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=701 transitions=18561 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13192,clear=4680,ko=456 3:n=2064,value=12988,clear=1856,ko=208 4:n=5136,value=13036,clear=4630,ko=506
+Alternative: move4
+commit	26	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 58105
+battle trainer wins=2 map=1000 | BALTOY L12 HP 19/42 THICK FAT effective [hp,atk,def,spe,spa,spd]=[42, 22, 20, 12, 11, 22] status=00
+vs WIGGLYTUFF L11 bar 4/48 public types=[0, 0] BST=425
+Exposure: since previous prompt HP 30 -> 19, opposing bar 12 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 28 physical ability-adjusted acc=100 Torment unavailable
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 17 physical ability-adjusted acc=100
+3: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 7 physical ability-adjusted acc=80
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 9 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=148 transitions=16805 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=11140,clear=4168,ko=968 3:n=2064,value=10411,clear=1577,ko=487 4:n=5136,value=10416,clear=3921,ko=1215
+Alternative: move4
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 59087
+battle trainer wins=2 map=1000 | BALTOY L13 HP 11/44 THICK FAT effective [hp,atk,def,spe,spa,spd]=[44, 23, 21, 12, 12, 23] status=00
+vs LEDIAN L11 bar 48/48 public types=[6, 2] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 28 physical ability-adjusted acc=100
+2: SLUDGE power=65 acc=100 type=3 prio=0 PP 16 physical ability-adjusted acc=100 Torment unavailable
+3: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 7 physical ability-adjusted acc=80
+4: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 9 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1087 transitions=22883 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=4994,clear=855,ko=1208 3:n=5136,value=7076,clear=2853,ko=2283 4:n=5136,value=5172,clear=2190,ko=2945
+Alternative: move4
+commit	28	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=59207 wins=2 status=done: lead fainted

@@ -1,0 +1,53 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [16]
+battle lab wins=0 map=4003 | CLEFABLE L5 HP 17/17 HUSTLE effective [hp,atk,def,spe,spa,spd]=[17, 13, 14, 11, 18, 14] status=00
+vs SUNKERN L8 bar 48/48 public types=[12, 12] BST=180
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=10 slower=8. Not observed enemy speed.
+1: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+3: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 5 physical ability-adjusted acc=68
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+4: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=348 transitions=11868 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=11007,clear=946,ko=110 3:n=2592,value=11135,clear=2353,ko=239 4:n=2592,value=11549,clear=2419,ko=173
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 35425
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CLEFABLE L6 HUSTLE [19, 14, 16, 12, 21, 15] ["INGRAIN", "AURORA BEAM", "BOUNCE", "ERUPTION"] strength=20880
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 19/19 status 00 bag [16, 13]
+legal: keep scout
+Alternative: scout
+commit	2	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#3 frame 36975
+wild WARTORTLE L8: flee or spend medicine; HP 15/19 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 37198
+wild WARTORTLE L8: flee or spend medicine; HP 3/19 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	4	item1	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 39274
+battle trainer wins=1 map=1000 | CLEFABLE L6 HP 2/19 HUSTLE effective [hp,atk,def,spe,spa,spd]=[19, 14, 16, 12, 21, 15] status=08
+vs NINJASK L9 bar 48/48 public types=[6, 2] BST=456
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: INGRAIN power=0 acc=100 type=12 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+3: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 5 physical ability-adjusted acc=68
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+4: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=1 transitions=12336 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=-1000,clear=0,ko=5136 3:n=5136,value=-1000,clear=0,ko=5136 4:n=2064,value=-1000,clear=0,ko=2064
+Alternative: move3
+commit	5	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=39385 wins=1 status=t47,45: lead fainted
