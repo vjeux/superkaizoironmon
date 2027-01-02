@@ -23,6 +23,7 @@ const BACK: &str = "A -:210 A -:40 A -:75 A -:190 *B:60 *A:18 *B:310";
 impl Play {
     pub(crate) fn late_token(&mut self, t: &str) -> Result<bool> {
         match t {
+            "tunnel-supply" => self.tunnel_supply()?,
             "fly-saffron" => self.fly_saffron()?,
             "fly-fuchsia" => self.fly_fuchsia()?,
             "fly-pallet" => self.fly_pallet()?,
@@ -215,6 +216,73 @@ pub fn fixture(clean: &str, game: &str, from: &str, case: &str, out: &str) -> Re
         "ball-quote" => {
             p.frames(0, 1);
             p.ball_quote(1)
+        }
+        "tunnel-supply" => {
+            p.fixed("badge:07 map:3.5 tunnel-supply map:3.5")?;
+            if p.blind_mut().tunnel_repels != 4 || p.pos() != (29, 18) {
+                return Err("no Repel purchase receipt".into());
+            }
+            p.expect_party(2)
+        }
+        "tunnel-pack" => {
+            // Isolate renewals from survival: four real uses in one uninterrupted
+            // walk outside the Mart on an ineligible cartridge. Use the same
+            // field menu and verify that the fourth use removes the stack.
+            p.fixed("badge:07 map:3.5 tunnel-supply map:3.5")?;
+            if p.blind_mut().tunnel_repels != 4 || p.pos() != (29, 18) {
+                return Err("missing four-Repel receipt".into());
+            }
+            for n in 0..4 {
+                if n > 0 {
+                    for _ in 0..3 {
+                        p.fixed("g11,18 g29,18")?;
+                    }
+                }
+                p.repel_menu()?;
+                println!("Repel {} used on the uninterrupted supply fixture", n + 1);
+            }
+            if p.blind_mut().tunnel_repels != 0
+                || p.bag_contents().contains(&86)
+                || p.blind_mut().wins != 0
+            {
+                return Err("unverified Repel exhaustion".into());
+            }
+            p.expect_party(2)
+        }
+        "tunnel-traverse" => {
+            p.fixed("badge:07 map:1.81")?;
+            p.expect_party(2)?;
+            if p.pos() != (17, 2) || !p.bag_contents().contains(&86) {
+                return Err("need the four-Repel entrance fixture".into());
+            }
+            p.blind_mut().tunnel_repels = 4;
+            p.blind_mut().tunnel_walked = 105;
+            let route = include_str!("../../../routes/blind/erika.inputs");
+            let (_, from) = route
+                .split_once("v8,19 map:1.81\n")
+                .ok_or("missing entrance")?;
+            let (path, _) = from
+                .split_once("\n# Route 10 south:")
+                .ok_or("missing exit")?;
+            let result = p.fixed(path);
+            let state = p.blind_mut();
+            println!(
+                "supplies remaining {} counted steps {}",
+                state.tunnel_repels, state.tunnel_walked
+            );
+            result?;
+            if p.map() != 3028 || p.blind_mut().tunnel_repels >= 3 {
+                return Err("unverified Rock Tunnel renewal".into());
+            }
+            p.expect_party(2)
+        }
+        "tunnel-spray" => {
+            // Fixture gets here from a real four-Repel receipt. This case
+            // only exercises the field bag and the visible item-use task.
+            p.fixed("badge:07 map:3.5")?;
+            p.blind_mut().tunnel_repels = 4;
+            p.repel_menu()?;
+            p.expect_party(2)
         }
         "celadon-first-center" => {
             p.fixed("badge:07 map:3.6")?;

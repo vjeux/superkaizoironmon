@@ -932,6 +932,13 @@ impl Play {
                 println!("pad {goal:?} -> {pos:?}");
                 return Ok(());
             }
+            if self.is_blind()
+                && matches!(curr, 1081 | 1082)
+                && self.blind_mut().tunnel_repels > 0
+                && self.blind_mut().tunnel_walked >= 105
+            {
+                self.tunnel_spray()?;
+            }
             let count = visits.entry(pos).or_insert(0);
             *count += 1;
             if *count > 6 {
@@ -966,6 +973,16 @@ impl Play {
                 if !self.one_step(dir)? {
                     last_step = None;
                     banned.insert((pos, dir));
+                } else if self.is_blind()
+                    && matches!(entry, 1081 | 1082)
+                    && self.map() == entry
+                    && self.pos() != pos
+                    && self.blind_mut().tunnel_repels > 0
+                {
+                    // Count actual visible moves, not attempted inputs or
+                    // battle frames. Ignore warps, biasing renewal late.
+                    self.blind_mut().tunnel_walked =
+                        self.blind_mut().tunnel_walked.saturating_add(1);
                 }
                 continue;
             }

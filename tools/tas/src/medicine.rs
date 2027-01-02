@@ -387,6 +387,16 @@ impl Play {
             )
             .into());
         }
+        self.open_item_row(j, id)?;
+        self.tap(256);
+        Ok(())
+    }
+    // Shared by battle medicine and field Repels. Leave the selection
+    // menu open: each caller validates its own confirmation separately.
+    pub(crate) fn open_item_row(&mut self, j: usize, id: u32) -> Result<()> {
+        if self.cb() != 0x8107f59 {
+            return Err("not in the bag".into());
+        }
         for _ in 0..2 {
             if self.r(0x203ad02, 2) == 0 {
                 break;
@@ -412,7 +422,6 @@ impl Play {
         }
         self.tap(256);
         self.frames(0, 34);
-        self.tap(256);
         Ok(())
     }
     // An opponent can still end its own encounter (e.g. Teleport). When

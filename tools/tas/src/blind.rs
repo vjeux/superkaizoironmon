@@ -168,6 +168,8 @@ pub struct Blind {
     pub final_runner: Option<usize>,
     pub route_balls: bool,
     pub bought_balls: u32,
+    pub(crate) tunnel_repels: u8,
+    pub(crate) tunnel_walked: u16,
     pub rescue_throws: u32,
     pub early_friend: bool,
     pub permanent_block: bool,
