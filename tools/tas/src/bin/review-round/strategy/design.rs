@@ -119,6 +119,116 @@ fn no_helper_or_emergency_throws_in_design() {
         assert!(!can_extend(&format!("{primary}{other}")));
     }
 }
+// Historical sizing only. The old controller did not explicitly log the
+// step limit. Bound it with the exact exits in early_pivot, not by inferring
+// steps from elapsed frames, hidden encounter rolls or unseen species.
+fn cap_proxy(log: &str) -> Result<Option<(bool, bool)>> {
+    if path(log) != 1 || !log.contains(PREFIX) {
+        return Ok(None);
+    }
+    let mut saw = false;
+    let mut reached = false;
+    for line in log.lines() {
+        if line.starts_with("battle trainer ") {
+            reached = true;
+            break;
+        }
+        if line.starts_with("After optional scouting:") {
+            let (hp, max) = line
+                .split_once(" HP ")
+                .and_then(|(_, x)| x.split_whitespace().next())
+                .and_then(|s| s.split_once('/'))
+                .ok_or("invalid recovery prompt")?;
+            if hp.parse::<u32>()? * 2 < max.parse::<u32>()? {
+                return Ok(None);
+            }
+            reached = true;
+            break;
+        }
+        if let Some(action) = line
+            .strip_prefix("commit\t")
+            .and_then(|s| s.split('\t').nth(1))
+        {
+            if matches!(action, "catch" | "ball" | "keep") {
+                return Ok(None);
+            }
+            if action == "pass" {
+                let (level, rest) = line
+                    .split_once("Forest candidate: level ")
+                    .and_then(|(_, x)| x.split_once(", public BST "))
+                    .ok_or("no visible candidate rationale")?;
+                let bst = rest.split_once(',').ok_or("no public BST")?.0;
+                saw |= level.parse::<u32>()? < 8 && bst.parse::<u32>()? >= 470;
+            }
+        }
+    }
+    Ok(Some((saw, reached)))
+}
+#[test]
+fn a_recovery_below_half_is_not_evidence_of_reaching_the_cap() {
+    let prefix = format!(
+        "{PREFIX}+0.01; estimate\nlegal: keep scout\ncommit\t3\tscout\tgo\ncommit\t4\tpass\tForest candidate: level 6, public BST 480, encounter 1.\n"
+    );
+    let menu = "battle trainer wins=1 map=1000 ";
+    assert_eq!(
+        cap_proxy(&format!("{prefix}{menu}")).unwrap(),
+        Some((true, true))
+    );
+    assert_eq!(cap_proxy(&prefix).unwrap(), Some((true, false)));
+    for early in [
+        "commit\t5\tcatch\ttarget",
+        "commit\t5\tball\tblocked",
+        "After optional scouting: heal | map 1000 level 7 HP 14/30 status 00",
+    ] {
+        assert_eq!(
+            cap_proxy(&format!("{prefix}{early}\n{menu}")).unwrap(),
+            None
+        );
+    }
+}
+pub(crate) fn cap(root: &Path) -> Result<String> {
+    let mut rows = [[Stratum::default(); 2]; 2];
+    let mut total = Counts::default();
+    for start in (360_451..507_907).step_by(N) {
+        let wave = visit(
+            &root.join(start.to_string()),
+            start,
+            |w, state, log, badge| {
+                if w > 0
+                    && let Some((seen, reached)) = cap_proxy(log)?
+                {
+                    rows[usize::from(seen)][usize::from(reached)].record(w, state, log, badge)?;
+                }
+                Ok(())
+            },
+        )?;
+        if wave.missing != [0; 2] {
+            return Err("incomplete baseline".into());
+        }
+        total.merge(wave);
+    }
+    if total.gates[0] != 12 * N {
+        return Err("incomplete cap design".into());
+    }
+    let mut out = format!(
+        "Historical sizing only, 360451–507906, {} draws, {} voluntary scouts.\n",
+        total.gates[0], total.paths[1][0]
+    );
+    for (seen, [maybe, likely]) in rows.into_iter().enumerate() {
+        writeln!(
+            out,
+            "prior_low_sighting={seen} confirmed_prefix={} ambiguous_extra={} first_two={} gym={} Boulder={} Route25={} holds={}",
+            likely.n,
+            maybe.n,
+            likely.two,
+            likely.gym,
+            likely.badge,
+            likely.downstream,
+            likely.holds
+        )?;
+    }
+    Ok(out)
+}
 pub(crate) fn run(root: &Path) -> Result<String> {
     let mut fourth = Stratum::default();
     let mut rows = [Stratum::default(); 6];

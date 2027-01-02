@@ -242,6 +242,8 @@ fn run() -> Result<()> {
             | "catch-shift"
             | "stop-smart"
             | "stop-shift"
+            | "extend-smart"
+            | "extend-shift"
             | "forest-carry-smart"
             | "forest-carry-shift"
             | "forest-sets-smart"

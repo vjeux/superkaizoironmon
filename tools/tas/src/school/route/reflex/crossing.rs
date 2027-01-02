@@ -122,6 +122,9 @@ struct Probe {
     stop_at_eighty: bool,
     retreat_hurt: bool,
     stops: [bool; 2],
+    extra: bool,
+    seen_below_level: bool,
+    cap: Option<bool>,
     can_change: [bool; 2],
     caught: bool,
 }
@@ -130,6 +133,7 @@ impl Probe {
         if level > lead + 4 {
             return false;
         }
+        self.seen_below_level |= level < 8 && total >= 470;
         if level >= 8 && total >= 470 {
             return true;
         }
@@ -137,6 +141,19 @@ impl Probe {
         self.can_change[0] |= candidate;
         candidate && self.earlier
     }
+}
+#[test]
+fn opportunity_to_extend_is_stratified_only_by_prior_sightings() {
+    let mut p = Probe::default();
+    assert!(!p.accepts(5, 469, 7));
+    assert!(!p.seen_below_level);
+    assert!(!p.accepts(6, 470, 7));
+    assert!(p.seen_below_level);
+    assert!(!p.accepts(8, 469, 7));
+    assert!(p.seen_below_level);
+    let mut q = Probe::default();
+    assert!(q.accepts(8, 470, 7));
+    assert!(!q.seen_below_level);
 }
 #[test]
 fn alternatives_are_disjoint_and_use_only_public_cues() {
@@ -166,7 +183,15 @@ fn travel_probe(
     let area = area(t, &mut g);
     let mut gap = 0;
     let mut buff = 0;
-    for step in 0..160 {
+    // Check the cap before drawing any further encounter. A low-level
+    // sighting is evidence of a species, not access to any unseen slot.
+    for step in 0..320 {
+        if step == 160 {
+            probe.cap = Some(probe.seen_below_level);
+            if !probe.extra {
+                break;
+            }
+        }
         if step == 80 {
             probe.stops[0] = true;
             if probe.stop_at_eighty {

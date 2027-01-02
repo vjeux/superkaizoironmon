@@ -30,12 +30,18 @@ impl Row {
         }
     }
 }
+#[derive(Clone, Copy)]
+enum Study {
+    Catch,
+    Stop,
+    Extend,
+}
 fn sample(
     t: &Tables,
     key: u64,
     budget: usize,
     shift: bool,
-    stopping: bool,
+    study: Study,
     rows: &mut [Row; 2],
 ) -> bool {
     let mut g = Dice(key);
@@ -63,6 +69,22 @@ fn sample(
     let q = travel(&mut base);
     // A comparison can safely skip identical whole trajectories. Eligibility
     // is decided on the common prefix, not by whether capture succeeds.
+    // The longer-search rows are disjoint strata decided before the next
+    // encounter. Don't condition the comparison on a later catch or death.
+    if matches!(study, Study::Extend) {
+        if let Some(seen) = base.cap {
+            assert!(!base.caught);
+            let mut extra = Probe {
+                extra: true,
+                ..Default::default()
+            };
+            let late = travel(&mut extra);
+            assert_eq!(base.cap, extra.cap);
+            rows[usize::from(seen)].add(evaluate(q, false), evaluate(late, extra.caught));
+        }
+        return true;
+    }
+    let stopping = matches!(study, Study::Stop);
     let exposed = |probe: Probe| {
         if stopping {
             probe.stops
@@ -95,9 +117,15 @@ pub(in crate::school) fn run(
     n: u64,
     budget: usize,
     offset: u64,
-    shift: bool,
-    stopping: bool,
+    mode: &str,
 ) -> Result<()> {
+    let shift = mode.ends_with("-shift");
+    let study = match mode {
+        "catch-smart" | "catch-shift" => Study::Catch,
+        "stop-smart" | "stop-shift" => Study::Stop,
+        "extend-smart" | "extend-shift" => Study::Extend,
+        _ => return Err("unknown scouting study".into()),
+    };
     if !(192..=12288).contains(&budget) || offset.checked_add(n).is_none() || n == 0 {
         return Err("invalid paired run".into());
     }
@@ -114,7 +142,7 @@ pub(in crate::school) fn run(
                     let mut local = [Row::default(); 2];
                     let mut k = 0;
                     for id in (i as u64..n).step_by(workers) {
-                        k += u64::from(sample(t, offset + id, budget, shift, stopping, &mut local));
+                        k += u64::from(sample(t, offset + id, budget, shift, study, &mut local));
                     }
                     (k, local)
                 })
@@ -128,10 +156,13 @@ pub(in crate::school) fn run(
             }
         }
     });
-    let variants = if stopping {
-        ["eighty-steps", "retreat-below-75"]
-    } else {
-        ["level6-bst515", "eight-balls"]
+    let variants = match study {
+        Study::Catch => ["level6-bst515", "eight-balls"],
+        Study::Stop => ["eighty-steps", "retreat-below-75"],
+        Study::Extend => {
+            assert!(rows[0].score.n + rows[1].score.n <= scouts);
+            ["320-no-prior-sighting", "320-prior-sighting"]
+        }
     };
     for (variant, row) in variants.into_iter().zip(rows) {
         let r = row.score;
