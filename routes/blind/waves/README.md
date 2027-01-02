@@ -371,6 +371,14 @@ The run advanced from 18 victories to 29. In Misty's Gym, Nidoking repeatedly us
 
 The new breakdown reconciles all 4,499 confirmed recent losses between the lab win and the first Forest trainer menu. Of these, 1,691 came after electing to scout but before choosing a target, 789 after choosing a target, and 1,826 without a classified keep/scout choice or a confirmed emergency helper. These counts motivate testing when to stop scouting. Saving a weak starter on the approach is not useful if the lost upgrade costs the badge later.
 
+## Wave 495,619: running out of attacks in Rock Tunnel
+
+[Games 495,619–507,906](495619/README.md) have 102,203 reviewed choices, 146 flagged games, 112 holds and two no-starter records. Of 12,288 original draws, 419 cleared the first two Forest trainers, 226 reached Pewter Gym and 39 beat Brock. Only one reached the Route 25 decision and that runner went on to beat Surge. The [two rolling windows](495619/STRATEGY.md) have 176 versus 206 Boulder Badges but 26 versus 24 Route 25 arrivals. These are not independent replications of the previous overlapping comparisons.
+
+[Aerodactyl #498035](495619/498000/498035.txt) had 113 Special Attack but just 60 Attack. By the time it faced Salamence in Rock Tunnel, Psychic, Giga Drain and Water Spout were empty at the final prompt. At 14/139 HP against 20/48 on the bar, Return was the only legal action. It crit but did not finish; Brick Break ended the run at 58 victories. Test whether to spend Return **before** the strong attacks are depleted; do not infer from the last turn that doing so earlier would have saved the run. [Stock badge audit](495619/498000/498035.badges.tsv), 370,922 masks, LE16 SHA-256 `f1475cad1ffff7ffd177d29669f1e0f051e34809d1e7860e556981463a4e16e7`.
+
+The [stopping-rule study](../FOREST-STOPS.md) rejected two easier walks that gave up too many late upgrades. A separate [Perish Song regression](../PERISH.md) corrects the clock in future games, not the already-finished Crobat run.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

@@ -1,0 +1,127 @@
+#1 frame 9845
+Bedroom PC withdrawn; bag IDs [13]
+battle lab wins=0 map=4003 | GEODUDE L5 HP 21/21 TORRENT effective [hp,atk,def,spe,spa,spd]=[21, 12, 9, 6, 13, 11] status=00
+vs SHIFTRY L8 bar 48/48 public types=[12, 17] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POISONPOWDER power=0 acc=75 type=3 prio=0 PP 35 status ability-adjusted acc=75
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: TRICK power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1994 transitions=14239 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=1062,clear=401,ko=2191 2:n=1056,value=691,clear=134,ko=922 4:n=2592,value=1443,clear=474,ko=2118
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10556
+battle lab wins=0 map=4003 | GEODUDE L5 HP 14/21 TORRENT effective [hp,atk,def,spe,spa,spd]=[21, 8, 6, 6, 13, 11] status=00
+vs SHIFTRY L8 bar 11/48 public types=[12, 17] BST=480
+Exposure: since previous prompt HP 21 -> 14, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: POISONPOWDER power=0 acc=75 type=3 prio=0 PP 35 status ability-adjusted acc=75
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: TRICK power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 4 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [-1, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4 item0
+Tree: nodes=269 transitions=11524 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=768,value=10134,clear=639,ko=129 2:n=768,value=10033,clear=634,ko=134 4:n=2304,value=11360,clear=2119,ko=185 5:n=2304,value=10597,clear=1995,ko=309
+Alternative: item0
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11490
+level-up: UPROAR power=50 acc=100 type=0 prio=0
+1: POISONPOWDER power=0 acc=75 type=3 prio=0
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact
+3: TRICK power=0 acc=100 type=14 prio=0
+4: SUPERPOWER power=120 acc=100 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 15622
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild TANGELA L8: flee or spend medicine; HP 14/28 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 16908
+wild CHARIZARD L3: flee or spend medicine; HP 14/28 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 17782
+wild CHARIZARD L5: flee or spend medicine; HP 14/28 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 25548
+wild CHARIZARD L3: flee or spend medicine; HP 14/28 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 25856
+wild CHARIZARD L3: flee or spend medicine; HP 14/28 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 27344
+wild TANGELA L5: flee or spend medicine; HP 14/28 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 27774
+wild TANGELA L5: flee or spend medicine; HP 7/28 status=10
+item0: id=13 heal=20
+legal: flee item0
+Alternative: flee
+commit	10	item0	Treat urgent damage or status in battle before attempting another escape.
+#11 frame 39533
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GEODUDE L8 TORRENT [28, 15, 11, 8, 18, 14] ["POISONPOWDER", "METEOR MASH", "TRICK", "SUPERPOWER"] strength=5808
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 28/28 status 00 bag [193]
+legal: keep scout
+Alternative: keep
+commit	11	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#12 frame 40454
+Forest: MAREEP L5; commit on capture, without checking its stats | map 1000 level 8 HP 28/28 status 00 bag [193]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 5, public BST 280, encounter 1. Compare potential to capture exposure without seeing stats.
+#13 frame 41547
+Forest: DRAGONAIR L8; commit on capture, without checking its stats | map 1000 level 8 HP 23/28 status 00 bag [193]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 8, public BST 420, encounter 2. Compare potential to capture exposure without seeing stats.
+#14 frame 42338
+Forest: POOCHYENA L6; commit on capture, without checking its stats | map 1000 level 8 HP 23/28 status 00 bag [193]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 6, public BST 220, encounter 3. Compare potential to capture exposure without seeing stats.
+#15 frame 43160
+Forest: POOCHYENA L8; commit on capture, without checking its stats | map 1000 level 8 HP 23/28 status 00 bag [193]
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 8, public BST 220, encounter 4. Compare potential to capture exposure without seeing stats.
+#16 frame 44665
+Forest: POOCHYENA L6; commit on capture, without checking its stats | map 1000 level 8 HP 23/28 status 00 bag [193]
+legal: catch pass keep
+Alternative: catch
+commit	16	pass	Forest candidate: level 6, public BST 220, encounter 5. Compare potential to capture exposure without seeing stats.
+#17 frame 45392
+Forest: FEAROW L5; commit on capture, without checking its stats | map 1000 level 8 HP 23/28 status 00 bag [193]
+legal: catch pass keep
+Alternative: catch
+commit	17	pass	Forest candidate: level 5, public BST 442, encounter 6. Compare potential to capture exposure without seeing stats.
+#18 frame 46230
+Forest: JYNX L8; commit on capture, without checking its stats | map 1000 level 8 HP 23/28 status 00 bag [193]
+legal: catch pass keep
+Alternative: catch
+commit	18	pass	Forest candidate: level 8, public BST 455, encounter 7. Compare potential to capture exposure without seeing stats.
+ended: frames=46445 wins=1 status=lead fainted in field or wild encounter

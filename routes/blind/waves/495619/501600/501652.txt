@@ -1,0 +1,2462 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [95]
+battle lab wins=0 map=4003 | PORYGON2 L5 HP 38/38 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[38, 8, 7, 9, 8, 23] status=00
+vs FERALIGATR L8 bar 48/48 public types=[11, 11] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: HARDEN power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=10605 transitions=26567 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=2337,clear=182,ko=557 2:n=2304,value=2563,clear=606,ko=1660 3:n=2304,value=3092,clear=701,ko=1576 4:n=768,value=2104,clear=176,ko=580
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10619
+battle lab wins=0 map=4003 | PORYGON2 L5 HP 21/38 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[38, 8, 7, 9, 8, 23] status=00
+vs FERALIGATR L8 bar 17/48 public types=[11, 11] BST=530
+Exposure: since previous prompt HP 38 -> 21, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: HARDEN power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 19 special ability-adjusted acc=100
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=663 transitions=13304 predictor=pressure reply-window-loss=Some(17) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=647,clear=95,ko=673 2:n=2304,value=1058,clear=355,ko=1949 3:n=2304,value=1848,clear=490,ko=1814 4:n=768,value=668,clear=96,ko=672
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11777
+level-up: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+1: HARDEN power=0 acc=0 type=0 prio=0
+2: SIGNAL BEAM power=75 acc=100 type=6 prio=0
+3: PETAL DANCE power=70 acc=100 type=12 prio=0 contact
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 28496
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild KABUTO L3: flee or spend medicine; HP 36/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 29361
+wild SPINDA L3: flee or spend medicine; HP 36/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 38905
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PORYGON2 L9 FLAME BODY [61, 11, 8, 13, 10, 37] ["EXTREMESPEED", "SIGNAL BEAM", "PETAL DANCE", "POISON TAIL"] strength=6760
+Checkpoint: crossing-v1 estimated scout minus keep value +0.026643; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 61/61 status 00 bag [95, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 39804
+Forest: KABUTOPS L8; commit on capture, without checking its stats | map 1000 level 9 HP 61/61 status 00 bag [95, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 495, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 39804
+wild capture: 4 throws in budget, HP 61/61; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40693
+wild capture: 3 throws in budget, HP 55/61; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 6 HP loss repeats: failed throw or failed escape -> 49 HP; heal 20 then take a hit -> 55 HP; heal then two hits -> 49 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 41654
+wild capture: 2 throws in budget, HP 46/61; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 9 HP loss repeats: failed throw or failed escape -> 37 HP; heal 20 then take a hit -> 52 HP; heal then two hits -> 43 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 42589
+wild capture: 1 throws in budget, HP 41/61; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 9 HP loss repeats: failed throw or failed escape -> 32 HP; heal 20 then take a hit -> 52 HP; heal then two hits -> 43 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 43470
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	12	flee	Avoid exposure and preserve medicine on a wild encounter.
+#13 frame 43489
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	13	flee	Avoid exposure and preserve medicine on a wild encounter.
+#14 frame 43506
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	14	flee	Avoid exposure and preserve medicine on a wild encounter.
+#15 frame 43522
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	15	flee	Avoid exposure and preserve medicine on a wild encounter.
+#16 frame 43538
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	16	flee	Avoid exposure and preserve medicine on a wild encounter.
+#17 frame 43555
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	17	flee	Avoid exposure and preserve medicine on a wild encounter.
+#18 frame 43572
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	18	flee	Avoid exposure and preserve medicine on a wild encounter.
+#19 frame 43589
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	19	flee	Avoid exposure and preserve medicine on a wild encounter.
+#20 frame 43606
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	20	flee	Avoid exposure and preserve medicine on a wild encounter.
+#21 frame 43623
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	21	flee	Avoid exposure and preserve medicine on a wild encounter.
+#22 frame 43640
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	22	flee	Avoid exposure and preserve medicine on a wild encounter.
+#23 frame 43657
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	23	flee	Avoid exposure and preserve medicine on a wild encounter.
+#24 frame 43673
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	24	flee	Avoid exposure and preserve medicine on a wild encounter.
+#25 frame 43688
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	25	flee	Avoid exposure and preserve medicine on a wild encounter.
+#26 frame 43703
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	26	flee	Avoid exposure and preserve medicine on a wild encounter.
+#27 frame 43718
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	27	flee	Avoid exposure and preserve medicine on a wild encounter.
+#28 frame 43733
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	28	flee	Avoid exposure and preserve medicine on a wild encounter.
+#29 frame 43748
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	29	flee	Avoid exposure and preserve medicine on a wild encounter.
+#30 frame 43763
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	30	flee	Avoid exposure and preserve medicine on a wild encounter.
+#31 frame 43779
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	31	flee	Avoid exposure and preserve medicine on a wild encounter.
+#32 frame 43795
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	32	flee	Avoid exposure and preserve medicine on a wild encounter.
+#33 frame 43810
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	33	flee	Avoid exposure and preserve medicine on a wild encounter.
+#34 frame 43826
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	34	flee	Avoid exposure and preserve medicine on a wild encounter.
+#35 frame 43842
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	35	flee	Avoid exposure and preserve medicine on a wild encounter.
+#36 frame 43858
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	36	flee	Avoid exposure and preserve medicine on a wild encounter.
+#37 frame 43875
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	37	flee	Avoid exposure and preserve medicine on a wild encounter.
+#38 frame 43891
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	38	flee	Avoid exposure and preserve medicine on a wild encounter.
+#39 frame 43907
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	39	flee	Avoid exposure and preserve medicine on a wild encounter.
+#40 frame 43923
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	40	flee	Avoid exposure and preserve medicine on a wild encounter.
+#41 frame 43938
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	41	flee	Avoid exposure and preserve medicine on a wild encounter.
+#42 frame 43954
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	42	flee	Avoid exposure and preserve medicine on a wild encounter.
+#43 frame 43971
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	43	flee	Avoid exposure and preserve medicine on a wild encounter.
+#44 frame 43987
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	44	flee	Avoid exposure and preserve medicine on a wild encounter.
+#45 frame 44003
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	45	flee	Avoid exposure and preserve medicine on a wild encounter.
+#46 frame 44019
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	46	flee	Avoid exposure and preserve medicine on a wild encounter.
+#47 frame 44034
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	47	flee	Avoid exposure and preserve medicine on a wild encounter.
+#48 frame 44050
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	48	flee	Avoid exposure and preserve medicine on a wild encounter.
+#49 frame 44067
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	49	flee	Avoid exposure and preserve medicine on a wild encounter.
+#50 frame 44083
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	50	flee	Avoid exposure and preserve medicine on a wild encounter.
+#51 frame 44099
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	51	flee	Avoid exposure and preserve medicine on a wild encounter.
+#52 frame 44115
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	52	flee	Avoid exposure and preserve medicine on a wild encounter.
+#53 frame 44131
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	53	flee	Avoid exposure and preserve medicine on a wild encounter.
+#54 frame 44148
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	54	flee	Avoid exposure and preserve medicine on a wild encounter.
+#55 frame 44165
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	55	flee	Avoid exposure and preserve medicine on a wild encounter.
+#56 frame 44182
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	56	flee	Avoid exposure and preserve medicine on a wild encounter.
+#57 frame 44199
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	57	flee	Avoid exposure and preserve medicine on a wild encounter.
+#58 frame 44215
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	58	flee	Avoid exposure and preserve medicine on a wild encounter.
+#59 frame 44231
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	59	flee	Avoid exposure and preserve medicine on a wild encounter.
+#60 frame 44247
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	60	flee	Avoid exposure and preserve medicine on a wild encounter.
+#61 frame 44263
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	61	flee	Avoid exposure and preserve medicine on a wild encounter.
+#62 frame 44280
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	62	flee	Avoid exposure and preserve medicine on a wild encounter.
+#63 frame 44297
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	63	flee	Avoid exposure and preserve medicine on a wild encounter.
+#64 frame 44313
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	64	flee	Avoid exposure and preserve medicine on a wild encounter.
+#65 frame 44329
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	65	flee	Avoid exposure and preserve medicine on a wild encounter.
+#66 frame 44345
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	66	flee	Avoid exposure and preserve medicine on a wild encounter.
+#67 frame 44361
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	67	flee	Avoid exposure and preserve medicine on a wild encounter.
+#68 frame 44378
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	68	flee	Avoid exposure and preserve medicine on a wild encounter.
+#69 frame 44394
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	69	flee	Avoid exposure and preserve medicine on a wild encounter.
+#70 frame 44410
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	70	flee	Avoid exposure and preserve medicine on a wild encounter.
+#71 frame 44426
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	71	flee	Avoid exposure and preserve medicine on a wild encounter.
+#72 frame 44442
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	72	flee	Avoid exposure and preserve medicine on a wild encounter.
+#73 frame 44459
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	73	flee	Avoid exposure and preserve medicine on a wild encounter.
+#74 frame 44475
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	74	flee	Avoid exposure and preserve medicine on a wild encounter.
+#75 frame 44491
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	75	flee	Avoid exposure and preserve medicine on a wild encounter.
+#76 frame 44507
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	76	flee	Avoid exposure and preserve medicine on a wild encounter.
+#77 frame 44523
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	77	flee	Avoid exposure and preserve medicine on a wild encounter.
+#78 frame 44540
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	78	flee	Avoid exposure and preserve medicine on a wild encounter.
+#79 frame 44557
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	79	flee	Avoid exposure and preserve medicine on a wild encounter.
+#80 frame 44573
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	80	flee	Avoid exposure and preserve medicine on a wild encounter.
+#81 frame 44588
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	81	flee	Avoid exposure and preserve medicine on a wild encounter.
+#82 frame 44604
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	82	flee	Avoid exposure and preserve medicine on a wild encounter.
+#83 frame 44620
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	83	flee	Avoid exposure and preserve medicine on a wild encounter.
+#84 frame 44636
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	84	flee	Avoid exposure and preserve medicine on a wild encounter.
+#85 frame 44652
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	85	flee	Avoid exposure and preserve medicine on a wild encounter.
+#86 frame 44667
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	86	flee	Avoid exposure and preserve medicine on a wild encounter.
+#87 frame 44682
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	87	flee	Avoid exposure and preserve medicine on a wild encounter.
+#88 frame 44698
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	88	flee	Avoid exposure and preserve medicine on a wild encounter.
+#89 frame 44715
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	89	flee	Avoid exposure and preserve medicine on a wild encounter.
+#90 frame 44732
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	90	flee	Avoid exposure and preserve medicine on a wild encounter.
+#91 frame 44749
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	91	flee	Avoid exposure and preserve medicine on a wild encounter.
+#92 frame 44766
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	92	flee	Avoid exposure and preserve medicine on a wild encounter.
+#93 frame 44783
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	93	flee	Avoid exposure and preserve medicine on a wild encounter.
+#94 frame 44799
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	94	flee	Avoid exposure and preserve medicine on a wild encounter.
+#95 frame 44814
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	95	flee	Avoid exposure and preserve medicine on a wild encounter.
+#96 frame 44829
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	96	flee	Avoid exposure and preserve medicine on a wild encounter.
+#97 frame 44845
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	97	flee	Avoid exposure and preserve medicine on a wild encounter.
+#98 frame 44862
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	98	flee	Avoid exposure and preserve medicine on a wild encounter.
+#99 frame 44879
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	99	flee	Avoid exposure and preserve medicine on a wild encounter.
+#100 frame 44896
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	100	flee	Avoid exposure and preserve medicine on a wild encounter.
+#101 frame 44913
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	101	flee	Avoid exposure and preserve medicine on a wild encounter.
+#102 frame 44930
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	102	flee	Avoid exposure and preserve medicine on a wild encounter.
+#103 frame 44946
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	103	flee	Avoid exposure and preserve medicine on a wild encounter.
+#104 frame 44962
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	104	flee	Avoid exposure and preserve medicine on a wild encounter.
+#105 frame 44979
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	105	flee	Avoid exposure and preserve medicine on a wild encounter.
+#106 frame 44995
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	106	flee	Avoid exposure and preserve medicine on a wild encounter.
+#107 frame 45011
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	107	flee	Avoid exposure and preserve medicine on a wild encounter.
+#108 frame 45027
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	108	flee	Avoid exposure and preserve medicine on a wild encounter.
+#109 frame 45043
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	109	flee	Avoid exposure and preserve medicine on a wild encounter.
+#110 frame 45059
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	110	flee	Avoid exposure and preserve medicine on a wild encounter.
+#111 frame 45075
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	111	flee	Avoid exposure and preserve medicine on a wild encounter.
+#112 frame 45092
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	112	flee	Avoid exposure and preserve medicine on a wild encounter.
+#113 frame 45108
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	113	flee	Avoid exposure and preserve medicine on a wild encounter.
+#114 frame 45124
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	114	flee	Avoid exposure and preserve medicine on a wild encounter.
+#115 frame 45141
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	115	flee	Avoid exposure and preserve medicine on a wild encounter.
+#116 frame 45158
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	116	flee	Avoid exposure and preserve medicine on a wild encounter.
+#117 frame 45174
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	117	flee	Avoid exposure and preserve medicine on a wild encounter.
+#118 frame 45190
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	118	flee	Avoid exposure and preserve medicine on a wild encounter.
+#119 frame 45207
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	119	flee	Avoid exposure and preserve medicine on a wild encounter.
+#120 frame 45223
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	120	flee	Avoid exposure and preserve medicine on a wild encounter.
+#121 frame 45238
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	121	flee	Avoid exposure and preserve medicine on a wild encounter.
+#122 frame 45254
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	122	flee	Avoid exposure and preserve medicine on a wild encounter.
+#123 frame 45270
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	123	flee	Avoid exposure and preserve medicine on a wild encounter.
+#124 frame 45286
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	124	flee	Avoid exposure and preserve medicine on a wild encounter.
+#125 frame 45302
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	125	flee	Avoid exposure and preserve medicine on a wild encounter.
+#126 frame 45317
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	126	flee	Avoid exposure and preserve medicine on a wild encounter.
+#127 frame 45333
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	127	flee	Avoid exposure and preserve medicine on a wild encounter.
+#128 frame 45350
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	128	flee	Avoid exposure and preserve medicine on a wild encounter.
+#129 frame 45367
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	129	flee	Avoid exposure and preserve medicine on a wild encounter.
+#130 frame 45384
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	130	flee	Avoid exposure and preserve medicine on a wild encounter.
+#131 frame 45401
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	131	flee	Avoid exposure and preserve medicine on a wild encounter.
+#132 frame 45417
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	132	flee	Avoid exposure and preserve medicine on a wild encounter.
+#133 frame 45433
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	133	flee	Avoid exposure and preserve medicine on a wild encounter.
+#134 frame 45450
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	134	flee	Avoid exposure and preserve medicine on a wild encounter.
+#135 frame 45467
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	135	flee	Avoid exposure and preserve medicine on a wild encounter.
+#136 frame 45484
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	136	flee	Avoid exposure and preserve medicine on a wild encounter.
+#137 frame 45501
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	137	flee	Avoid exposure and preserve medicine on a wild encounter.
+#138 frame 45518
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	138	flee	Avoid exposure and preserve medicine on a wild encounter.
+#139 frame 45535
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	139	flee	Avoid exposure and preserve medicine on a wild encounter.
+#140 frame 45552
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	140	flee	Avoid exposure and preserve medicine on a wild encounter.
+#141 frame 45569
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	141	flee	Avoid exposure and preserve medicine on a wild encounter.
+#142 frame 45586
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	142	flee	Avoid exposure and preserve medicine on a wild encounter.
+#143 frame 45602
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	143	flee	Avoid exposure and preserve medicine on a wild encounter.
+#144 frame 45617
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	144	flee	Avoid exposure and preserve medicine on a wild encounter.
+#145 frame 45632
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	145	flee	Avoid exposure and preserve medicine on a wild encounter.
+#146 frame 45647
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	146	flee	Avoid exposure and preserve medicine on a wild encounter.
+#147 frame 45662
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	147	flee	Avoid exposure and preserve medicine on a wild encounter.
+#148 frame 45678
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	148	flee	Avoid exposure and preserve medicine on a wild encounter.
+#149 frame 45694
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	149	flee	Avoid exposure and preserve medicine on a wild encounter.
+#150 frame 45709
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	150	flee	Avoid exposure and preserve medicine on a wild encounter.
+#151 frame 45725
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	151	flee	Avoid exposure and preserve medicine on a wild encounter.
+#152 frame 45741
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	152	flee	Avoid exposure and preserve medicine on a wild encounter.
+#153 frame 45757
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	153	flee	Avoid exposure and preserve medicine on a wild encounter.
+#154 frame 45774
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	154	flee	Avoid exposure and preserve medicine on a wild encounter.
+#155 frame 45790
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	155	flee	Avoid exposure and preserve medicine on a wild encounter.
+#156 frame 45806
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	156	flee	Avoid exposure and preserve medicine on a wild encounter.
+#157 frame 45822
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	157	flee	Avoid exposure and preserve medicine on a wild encounter.
+#158 frame 45837
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	158	flee	Avoid exposure and preserve medicine on a wild encounter.
+#159 frame 45853
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	159	flee	Avoid exposure and preserve medicine on a wild encounter.
+#160 frame 45870
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	160	flee	Avoid exposure and preserve medicine on a wild encounter.
+#161 frame 45886
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	161	flee	Avoid exposure and preserve medicine on a wild encounter.
+#162 frame 45902
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	162	flee	Avoid exposure and preserve medicine on a wild encounter.
+#163 frame 45918
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	163	flee	Avoid exposure and preserve medicine on a wild encounter.
+#164 frame 45933
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	164	flee	Avoid exposure and preserve medicine on a wild encounter.
+#165 frame 45949
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	165	flee	Avoid exposure and preserve medicine on a wild encounter.
+#166 frame 45966
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	166	flee	Avoid exposure and preserve medicine on a wild encounter.
+#167 frame 45982
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	167	flee	Avoid exposure and preserve medicine on a wild encounter.
+#168 frame 45998
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	168	flee	Avoid exposure and preserve medicine on a wild encounter.
+#169 frame 46014
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	169	flee	Avoid exposure and preserve medicine on a wild encounter.
+#170 frame 46030
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	170	flee	Avoid exposure and preserve medicine on a wild encounter.
+#171 frame 46047
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	171	flee	Avoid exposure and preserve medicine on a wild encounter.
+#172 frame 46064
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	172	flee	Avoid exposure and preserve medicine on a wild encounter.
+#173 frame 46081
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	173	flee	Avoid exposure and preserve medicine on a wild encounter.
+#174 frame 46098
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	174	flee	Avoid exposure and preserve medicine on a wild encounter.
+#175 frame 46114
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	175	flee	Avoid exposure and preserve medicine on a wild encounter.
+#176 frame 46130
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	176	flee	Avoid exposure and preserve medicine on a wild encounter.
+#177 frame 46146
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	177	flee	Avoid exposure and preserve medicine on a wild encounter.
+#178 frame 46162
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	178	flee	Avoid exposure and preserve medicine on a wild encounter.
+#179 frame 46179
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	179	flee	Avoid exposure and preserve medicine on a wild encounter.
+#180 frame 46196
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	180	flee	Avoid exposure and preserve medicine on a wild encounter.
+#181 frame 46212
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	181	flee	Avoid exposure and preserve medicine on a wild encounter.
+#182 frame 46228
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	182	flee	Avoid exposure and preserve medicine on a wild encounter.
+#183 frame 46244
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	183	flee	Avoid exposure and preserve medicine on a wild encounter.
+#184 frame 46260
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	184	flee	Avoid exposure and preserve medicine on a wild encounter.
+#185 frame 46277
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	185	flee	Avoid exposure and preserve medicine on a wild encounter.
+#186 frame 46293
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	186	flee	Avoid exposure and preserve medicine on a wild encounter.
+#187 frame 46309
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	187	flee	Avoid exposure and preserve medicine on a wild encounter.
+#188 frame 46325
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	188	flee	Avoid exposure and preserve medicine on a wild encounter.
+#189 frame 46341
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	189	flee	Avoid exposure and preserve medicine on a wild encounter.
+#190 frame 46358
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	190	flee	Avoid exposure and preserve medicine on a wild encounter.
+#191 frame 46374
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	191	flee	Avoid exposure and preserve medicine on a wild encounter.
+#192 frame 46390
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	192	flee	Avoid exposure and preserve medicine on a wild encounter.
+#193 frame 46406
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	193	flee	Avoid exposure and preserve medicine on a wild encounter.
+#194 frame 46422
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	194	flee	Avoid exposure and preserve medicine on a wild encounter.
+#195 frame 46439
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	195	flee	Avoid exposure and preserve medicine on a wild encounter.
+#196 frame 46456
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	196	flee	Avoid exposure and preserve medicine on a wild encounter.
+#197 frame 46472
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	197	flee	Avoid exposure and preserve medicine on a wild encounter.
+#198 frame 46487
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	198	flee	Avoid exposure and preserve medicine on a wild encounter.
+#199 frame 46503
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	199	flee	Avoid exposure and preserve medicine on a wild encounter.
+#200 frame 46519
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	200	flee	Avoid exposure and preserve medicine on a wild encounter.
+#201 frame 46535
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	201	flee	Avoid exposure and preserve medicine on a wild encounter.
+#202 frame 46551
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	202	flee	Avoid exposure and preserve medicine on a wild encounter.
+#203 frame 46566
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	203	flee	Avoid exposure and preserve medicine on a wild encounter.
+#204 frame 46581
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	204	flee	Avoid exposure and preserve medicine on a wild encounter.
+#205 frame 46597
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	205	flee	Avoid exposure and preserve medicine on a wild encounter.
+#206 frame 46614
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	206	flee	Avoid exposure and preserve medicine on a wild encounter.
+#207 frame 46631
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	207	flee	Avoid exposure and preserve medicine on a wild encounter.
+#208 frame 46648
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	208	flee	Avoid exposure and preserve medicine on a wild encounter.
+#209 frame 46665
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	209	flee	Avoid exposure and preserve medicine on a wild encounter.
+#210 frame 46682
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	210	flee	Avoid exposure and preserve medicine on a wild encounter.
+#211 frame 46698
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	211	flee	Avoid exposure and preserve medicine on a wild encounter.
+#212 frame 46713
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	212	flee	Avoid exposure and preserve medicine on a wild encounter.
+#213 frame 46728
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	213	flee	Avoid exposure and preserve medicine on a wild encounter.
+#214 frame 46744
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	214	flee	Avoid exposure and preserve medicine on a wild encounter.
+#215 frame 46761
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	215	flee	Avoid exposure and preserve medicine on a wild encounter.
+#216 frame 46778
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	216	flee	Avoid exposure and preserve medicine on a wild encounter.
+#217 frame 46795
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	217	flee	Avoid exposure and preserve medicine on a wild encounter.
+#218 frame 46812
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	218	flee	Avoid exposure and preserve medicine on a wild encounter.
+#219 frame 46829
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	219	flee	Avoid exposure and preserve medicine on a wild encounter.
+#220 frame 46845
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	220	flee	Avoid exposure and preserve medicine on a wild encounter.
+#221 frame 46861
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	221	flee	Avoid exposure and preserve medicine on a wild encounter.
+#222 frame 46878
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	222	flee	Avoid exposure and preserve medicine on a wild encounter.
+#223 frame 46894
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	223	flee	Avoid exposure and preserve medicine on a wild encounter.
+#224 frame 46910
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	224	flee	Avoid exposure and preserve medicine on a wild encounter.
+#225 frame 46926
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	225	flee	Avoid exposure and preserve medicine on a wild encounter.
+#226 frame 46942
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	226	flee	Avoid exposure and preserve medicine on a wild encounter.
+#227 frame 46958
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	227	flee	Avoid exposure and preserve medicine on a wild encounter.
+#228 frame 46974
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	228	flee	Avoid exposure and preserve medicine on a wild encounter.
+#229 frame 46991
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	229	flee	Avoid exposure and preserve medicine on a wild encounter.
+#230 frame 47007
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	230	flee	Avoid exposure and preserve medicine on a wild encounter.
+#231 frame 47023
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	231	flee	Avoid exposure and preserve medicine on a wild encounter.
+#232 frame 47040
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	232	flee	Avoid exposure and preserve medicine on a wild encounter.
+#233 frame 47057
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	233	flee	Avoid exposure and preserve medicine on a wild encounter.
+#234 frame 47073
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	234	flee	Avoid exposure and preserve medicine on a wild encounter.
+#235 frame 47089
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	235	flee	Avoid exposure and preserve medicine on a wild encounter.
+#236 frame 47106
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	236	flee	Avoid exposure and preserve medicine on a wild encounter.
+#237 frame 47122
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	237	flee	Avoid exposure and preserve medicine on a wild encounter.
+#238 frame 47138
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	238	flee	Avoid exposure and preserve medicine on a wild encounter.
+#239 frame 47155
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	239	flee	Avoid exposure and preserve medicine on a wild encounter.
+#240 frame 47171
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	240	flee	Avoid exposure and preserve medicine on a wild encounter.
+#241 frame 47187
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	241	flee	Avoid exposure and preserve medicine on a wild encounter.
+#242 frame 47203
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	242	flee	Avoid exposure and preserve medicine on a wild encounter.
+#243 frame 47218
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	243	flee	Avoid exposure and preserve medicine on a wild encounter.
+#244 frame 47233
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	244	flee	Avoid exposure and preserve medicine on a wild encounter.
+#245 frame 47249
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	245	flee	Avoid exposure and preserve medicine on a wild encounter.
+#246 frame 47266
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	246	flee	Avoid exposure and preserve medicine on a wild encounter.
+#247 frame 47283
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	247	flee	Avoid exposure and preserve medicine on a wild encounter.
+#248 frame 47300
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	248	flee	Avoid exposure and preserve medicine on a wild encounter.
+#249 frame 47316
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	249	flee	Avoid exposure and preserve medicine on a wild encounter.
+#250 frame 47332
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	250	flee	Avoid exposure and preserve medicine on a wild encounter.
+#251 frame 47349
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	251	flee	Avoid exposure and preserve medicine on a wild encounter.
+#252 frame 47366
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	252	flee	Avoid exposure and preserve medicine on a wild encounter.
+#253 frame 47383
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	253	flee	Avoid exposure and preserve medicine on a wild encounter.
+#254 frame 47400
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	254	flee	Avoid exposure and preserve medicine on a wild encounter.
+#255 frame 47417
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	255	flee	Avoid exposure and preserve medicine on a wild encounter.
+#256 frame 47434
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	256	flee	Avoid exposure and preserve medicine on a wild encounter.
+#257 frame 47451
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	257	flee	Avoid exposure and preserve medicine on a wild encounter.
+#258 frame 47468
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	258	flee	Avoid exposure and preserve medicine on a wild encounter.
+#259 frame 47485
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	259	flee	Avoid exposure and preserve medicine on a wild encounter.
+#260 frame 47501
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	260	flee	Avoid exposure and preserve medicine on a wild encounter.
+#261 frame 47516
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	261	flee	Avoid exposure and preserve medicine on a wild encounter.
+#262 frame 47531
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	262	flee	Avoid exposure and preserve medicine on a wild encounter.
+#263 frame 47546
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	263	flee	Avoid exposure and preserve medicine on a wild encounter.
+#264 frame 47561
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	264	flee	Avoid exposure and preserve medicine on a wild encounter.
+#265 frame 47577
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	265	flee	Avoid exposure and preserve medicine on a wild encounter.
+#266 frame 47593
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	266	flee	Avoid exposure and preserve medicine on a wild encounter.
+#267 frame 47608
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	267	flee	Avoid exposure and preserve medicine on a wild encounter.
+#268 frame 47624
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	268	flee	Avoid exposure and preserve medicine on a wild encounter.
+#269 frame 47640
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	269	flee	Avoid exposure and preserve medicine on a wild encounter.
+#270 frame 47656
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	270	flee	Avoid exposure and preserve medicine on a wild encounter.
+#271 frame 47673
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	271	flee	Avoid exposure and preserve medicine on a wild encounter.
+#272 frame 47689
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	272	flee	Avoid exposure and preserve medicine on a wild encounter.
+#273 frame 47705
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	273	flee	Avoid exposure and preserve medicine on a wild encounter.
+#274 frame 47721
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	274	flee	Avoid exposure and preserve medicine on a wild encounter.
+#275 frame 47736
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	275	flee	Avoid exposure and preserve medicine on a wild encounter.
+#276 frame 47752
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	276	flee	Avoid exposure and preserve medicine on a wild encounter.
+#277 frame 47769
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	277	flee	Avoid exposure and preserve medicine on a wild encounter.
+#278 frame 47785
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	278	flee	Avoid exposure and preserve medicine on a wild encounter.
+#279 frame 47801
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	279	flee	Avoid exposure and preserve medicine on a wild encounter.
+#280 frame 47817
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	280	flee	Avoid exposure and preserve medicine on a wild encounter.
+#281 frame 47832
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	281	flee	Avoid exposure and preserve medicine on a wild encounter.
+#282 frame 47848
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	282	flee	Avoid exposure and preserve medicine on a wild encounter.
+#283 frame 47865
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	283	flee	Avoid exposure and preserve medicine on a wild encounter.
+#284 frame 47881
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	284	flee	Avoid exposure and preserve medicine on a wild encounter.
+#285 frame 47897
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	285	flee	Avoid exposure and preserve medicine on a wild encounter.
+#286 frame 47913
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	286	flee	Avoid exposure and preserve medicine on a wild encounter.
+#287 frame 47929
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	287	flee	Avoid exposure and preserve medicine on a wild encounter.
+#288 frame 47946
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	288	flee	Avoid exposure and preserve medicine on a wild encounter.
+#289 frame 47963
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	289	flee	Avoid exposure and preserve medicine on a wild encounter.
+#290 frame 47980
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	290	flee	Avoid exposure and preserve medicine on a wild encounter.
+#291 frame 47997
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	291	flee	Avoid exposure and preserve medicine on a wild encounter.
+#292 frame 48013
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	292	flee	Avoid exposure and preserve medicine on a wild encounter.
+#293 frame 48029
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	293	flee	Avoid exposure and preserve medicine on a wild encounter.
+#294 frame 48045
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	294	flee	Avoid exposure and preserve medicine on a wild encounter.
+#295 frame 48061
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	295	flee	Avoid exposure and preserve medicine on a wild encounter.
+#296 frame 48078
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	296	flee	Avoid exposure and preserve medicine on a wild encounter.
+#297 frame 48095
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	297	flee	Avoid exposure and preserve medicine on a wild encounter.
+#298 frame 48111
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	298	flee	Avoid exposure and preserve medicine on a wild encounter.
+#299 frame 48127
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	299	flee	Avoid exposure and preserve medicine on a wild encounter.
+#300 frame 48143
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	300	flee	Avoid exposure and preserve medicine on a wild encounter.
+#301 frame 48159
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	301	flee	Avoid exposure and preserve medicine on a wild encounter.
+#302 frame 48176
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	302	flee	Avoid exposure and preserve medicine on a wild encounter.
+#303 frame 48192
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	303	flee	Avoid exposure and preserve medicine on a wild encounter.
+#304 frame 48208
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	304	flee	Avoid exposure and preserve medicine on a wild encounter.
+#305 frame 48224
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	305	flee	Avoid exposure and preserve medicine on a wild encounter.
+#306 frame 48240
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	306	flee	Avoid exposure and preserve medicine on a wild encounter.
+#307 frame 48257
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	307	flee	Avoid exposure and preserve medicine on a wild encounter.
+#308 frame 48273
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	308	flee	Avoid exposure and preserve medicine on a wild encounter.
+#309 frame 48289
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	309	flee	Avoid exposure and preserve medicine on a wild encounter.
+#310 frame 48305
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	310	flee	Avoid exposure and preserve medicine on a wild encounter.
+#311 frame 48321
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	311	flee	Avoid exposure and preserve medicine on a wild encounter.
+#312 frame 48338
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	312	flee	Avoid exposure and preserve medicine on a wild encounter.
+#313 frame 48355
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	313	flee	Avoid exposure and preserve medicine on a wild encounter.
+#314 frame 48371
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	314	flee	Avoid exposure and preserve medicine on a wild encounter.
+#315 frame 48386
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	315	flee	Avoid exposure and preserve medicine on a wild encounter.
+#316 frame 48402
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	316	flee	Avoid exposure and preserve medicine on a wild encounter.
+#317 frame 48418
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	317	flee	Avoid exposure and preserve medicine on a wild encounter.
+#318 frame 48434
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	318	flee	Avoid exposure and preserve medicine on a wild encounter.
+#319 frame 48450
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	319	flee	Avoid exposure and preserve medicine on a wild encounter.
+#320 frame 48465
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	320	flee	Avoid exposure and preserve medicine on a wild encounter.
+#321 frame 48480
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	321	flee	Avoid exposure and preserve medicine on a wild encounter.
+#322 frame 48496
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	322	flee	Avoid exposure and preserve medicine on a wild encounter.
+#323 frame 48513
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	323	flee	Avoid exposure and preserve medicine on a wild encounter.
+#324 frame 48530
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	324	flee	Avoid exposure and preserve medicine on a wild encounter.
+#325 frame 48547
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	325	flee	Avoid exposure and preserve medicine on a wild encounter.
+#326 frame 48564
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	326	flee	Avoid exposure and preserve medicine on a wild encounter.
+#327 frame 48581
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	327	flee	Avoid exposure and preserve medicine on a wild encounter.
+#328 frame 48597
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	328	flee	Avoid exposure and preserve medicine on a wild encounter.
+#329 frame 48612
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	329	flee	Avoid exposure and preserve medicine on a wild encounter.
+#330 frame 48627
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	330	flee	Avoid exposure and preserve medicine on a wild encounter.
+#331 frame 48643
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	331	flee	Avoid exposure and preserve medicine on a wild encounter.
+#332 frame 48660
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	332	flee	Avoid exposure and preserve medicine on a wild encounter.
+#333 frame 48676
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	333	flee	Avoid exposure and preserve medicine on a wild encounter.
+#334 frame 48692
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	334	flee	Avoid exposure and preserve medicine on a wild encounter.
+#335 frame 48709
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	335	flee	Avoid exposure and preserve medicine on a wild encounter.
+#336 frame 48726
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	336	flee	Avoid exposure and preserve medicine on a wild encounter.
+#337 frame 48743
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	337	flee	Avoid exposure and preserve medicine on a wild encounter.
+#338 frame 48759
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	338	flee	Avoid exposure and preserve medicine on a wild encounter.
+#339 frame 48775
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	339	flee	Avoid exposure and preserve medicine on a wild encounter.
+#340 frame 48791
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	340	flee	Avoid exposure and preserve medicine on a wild encounter.
+#341 frame 48806
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	341	flee	Avoid exposure and preserve medicine on a wild encounter.
+#342 frame 48821
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	342	flee	Avoid exposure and preserve medicine on a wild encounter.
+#343 frame 48836
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	343	flee	Avoid exposure and preserve medicine on a wild encounter.
+#344 frame 48852
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	344	flee	Avoid exposure and preserve medicine on a wild encounter.
+#345 frame 48869
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	345	flee	Avoid exposure and preserve medicine on a wild encounter.
+#346 frame 48885
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	346	flee	Avoid exposure and preserve medicine on a wild encounter.
+#347 frame 48900
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	347	flee	Avoid exposure and preserve medicine on a wild encounter.
+#348 frame 48916
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	348	flee	Avoid exposure and preserve medicine on a wild encounter.
+#349 frame 48933
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	349	flee	Avoid exposure and preserve medicine on a wild encounter.
+#350 frame 48950
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	350	flee	Avoid exposure and preserve medicine on a wild encounter.
+#351 frame 48967
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	351	flee	Avoid exposure and preserve medicine on a wild encounter.
+#352 frame 48984
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	352	flee	Avoid exposure and preserve medicine on a wild encounter.
+#353 frame 49000
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	353	flee	Avoid exposure and preserve medicine on a wild encounter.
+#354 frame 49016
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	354	flee	Avoid exposure and preserve medicine on a wild encounter.
+#355 frame 49032
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	355	flee	Avoid exposure and preserve medicine on a wild encounter.
+#356 frame 49048
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	356	flee	Avoid exposure and preserve medicine on a wild encounter.
+#357 frame 49064
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	357	flee	Avoid exposure and preserve medicine on a wild encounter.
+#358 frame 49080
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	358	flee	Avoid exposure and preserve medicine on a wild encounter.
+#359 frame 49096
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	359	flee	Avoid exposure and preserve medicine on a wild encounter.
+#360 frame 49111
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	360	flee	Avoid exposure and preserve medicine on a wild encounter.
+#361 frame 49127
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	361	flee	Avoid exposure and preserve medicine on a wild encounter.
+#362 frame 49144
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	362	flee	Avoid exposure and preserve medicine on a wild encounter.
+#363 frame 49161
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	363	flee	Avoid exposure and preserve medicine on a wild encounter.
+#364 frame 49178
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	364	flee	Avoid exposure and preserve medicine on a wild encounter.
+#365 frame 49195
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	365	flee	Avoid exposure and preserve medicine on a wild encounter.
+#366 frame 49211
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	366	flee	Avoid exposure and preserve medicine on a wild encounter.
+#367 frame 49227
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	367	flee	Avoid exposure and preserve medicine on a wild encounter.
+#368 frame 49244
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	368	flee	Avoid exposure and preserve medicine on a wild encounter.
+#369 frame 49260
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	369	flee	Avoid exposure and preserve medicine on a wild encounter.
+#370 frame 49276
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	370	flee	Avoid exposure and preserve medicine on a wild encounter.
+#371 frame 49293
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	371	flee	Avoid exposure and preserve medicine on a wild encounter.
+#372 frame 49309
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	372	flee	Avoid exposure and preserve medicine on a wild encounter.
+#373 frame 49325
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	373	flee	Avoid exposure and preserve medicine on a wild encounter.
+#374 frame 49342
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	374	flee	Avoid exposure and preserve medicine on a wild encounter.
+#375 frame 49359
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	375	flee	Avoid exposure and preserve medicine on a wild encounter.
+#376 frame 49375
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	376	flee	Avoid exposure and preserve medicine on a wild encounter.
+#377 frame 49391
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	377	flee	Avoid exposure and preserve medicine on a wild encounter.
+#378 frame 49407
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	378	flee	Avoid exposure and preserve medicine on a wild encounter.
+#379 frame 49423
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	379	flee	Avoid exposure and preserve medicine on a wild encounter.
+#380 frame 49439
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	380	flee	Avoid exposure and preserve medicine on a wild encounter.
+#381 frame 49455
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	381	flee	Avoid exposure and preserve medicine on a wild encounter.
+#382 frame 49472
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	382	flee	Avoid exposure and preserve medicine on a wild encounter.
+#383 frame 49488
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	383	flee	Avoid exposure and preserve medicine on a wild encounter.
+#384 frame 49503
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	384	flee	Avoid exposure and preserve medicine on a wild encounter.
+#385 frame 49518
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	385	flee	Avoid exposure and preserve medicine on a wild encounter.
+#386 frame 49533
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	386	flee	Avoid exposure and preserve medicine on a wild encounter.
+#387 frame 49549
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	387	flee	Avoid exposure and preserve medicine on a wild encounter.
+#388 frame 49565
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	388	flee	Avoid exposure and preserve medicine on a wild encounter.
+#389 frame 49581
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	389	flee	Avoid exposure and preserve medicine on a wild encounter.
+#390 frame 49597
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	390	flee	Avoid exposure and preserve medicine on a wild encounter.
+#391 frame 49613
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	391	flee	Avoid exposure and preserve medicine on a wild encounter.
+#392 frame 49629
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	392	flee	Avoid exposure and preserve medicine on a wild encounter.
+#393 frame 49644
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	393	flee	Avoid exposure and preserve medicine on a wild encounter.
+#394 frame 49660
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	394	flee	Avoid exposure and preserve medicine on a wild encounter.
+#395 frame 49677
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	395	flee	Avoid exposure and preserve medicine on a wild encounter.
+#396 frame 49693
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	396	flee	Avoid exposure and preserve medicine on a wild encounter.
+#397 frame 49709
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	397	flee	Avoid exposure and preserve medicine on a wild encounter.
+#398 frame 49725
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	398	flee	Avoid exposure and preserve medicine on a wild encounter.
+#399 frame 49741
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	399	flee	Avoid exposure and preserve medicine on a wild encounter.
+#400 frame 49758
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	400	flee	Avoid exposure and preserve medicine on a wild encounter.
+#401 frame 49774
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	401	flee	Avoid exposure and preserve medicine on a wild encounter.
+#402 frame 49790
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	402	flee	Avoid exposure and preserve medicine on a wild encounter.
+#403 frame 49806
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	403	flee	Avoid exposure and preserve medicine on a wild encounter.
+#404 frame 49822
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	404	flee	Avoid exposure and preserve medicine on a wild encounter.
+#405 frame 49839
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	405	flee	Avoid exposure and preserve medicine on a wild encounter.
+#406 frame 49855
+wild KABUTOPS L8: flee or spend medicine; HP 32/61 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	406	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=49866 wins=1 status=field timeout, callback 8011115

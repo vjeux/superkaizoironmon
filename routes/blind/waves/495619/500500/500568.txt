@@ -1,0 +1,139 @@
+#1 frame 9783
+Bedroom PC withdrawn; bag IDs [19]
+battle lab wins=0 map=4003 | NUMEL L5 HP 23/23 PURE POWER effective [hp,atk,def,spe,spa,spd]=[23, 8, 10, 9, 14, 6] status=00
+vs SWABLU L8 bar 48/48 public types=[0, 2] BST=310
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+2: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 30 physical ability-adjusted acc=100
+3: POISONPOWDER power=0 acc=75 type=3 prio=0 PP 35 status ability-adjusted acc=75
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1316 transitions=14208 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=548,clear=123,ko=933 3:n=2592,value=2063,clear=595,ko=1997 4:n=2592,value=4352,clear=1037,ko=1555
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10279
+battle lab wins=0 map=4003 | NUMEL L5 HP 23/23 PURE POWER effective [hp,atk,def,spe,spa,spd]=[23, 8, 10, 9, 14, 6] status=00
+vs SWABLU L8 bar 17/48 public types=[0, 2] BST=310
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+2: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 30 physical ability-adjusted acc=100
+3: POISONPOWDER power=0 acc=75 type=3 prio=0 PP 35 status ability-adjusted acc=75
+4: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=176 transitions=9823 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=1705,clear=214,ko=842 3:n=2592,value=4706,clear=1104,ko=1488 4:n=2592,value=10047,clear=2129,ko=463
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36650
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: NUMEL L7 PURE POWER [28, 9, 12, 12, 18, 7] ["SOLARBEAM", "MAGNITUDE", "POISONPOWDER", "ICE PUNCH"] strength=5460
+Checkpoint: crossing-v1 estimated scout minus keep value +0.049734; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 28/28 status 00 bag [19, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37547
+Forest: SMOOCHUM L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [19, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 305, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38295
+Forest: SMOOCHUM L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [19, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 305, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38494
+wild SMOOCHUM L6: flee or spend medicine; HP 25/28 status=00
+item0: id=19 heal=999
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 39345
+Forest: VAPOREON L8; commit on capture, without checking its stats | map 1000 level 7 HP 25/28 status 00 bag [19, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 525, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 39345
+wild capture: 4 throws in budget, HP 25/28; a failed throw gives the opponent a turn.
+item0: id=19 heal=999
+item1: id=13 heal=20
+legal: ball flee item0 item1
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40280
+wild capture: 3 throws in budget, HP 17/28; a failed throw gives the opponent a turn.
+item0: id=19 heal=999
+item1: id=13 heal=20
+Exposure: item0: If the observed 8 HP loss repeats: failed throw or failed escape -> 9 HP; heal 999 then take a hit -> 20 HP; heal then two hits -> 12 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 8 HP loss repeats: failed throw or failed escape -> 9 HP; heal 20 then take a hit -> 20 HP; heal then two hits -> 12 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0 item1
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 53153
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | VAPOREON L8 HP 36/36 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[36, 23, 8, 25, 22, 19] status=00
+vs CHINCHOU L9 bar 48/48 public types=[11, 13] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+2: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: LEER power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=1602 transitions=38238 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=5136,value=14098,clear=4902,ko=225 3:n=5136,value=13503,clear=4756,ko=360 4:n=2064,value=13259,clear=1886,ko=178
+Alternative: move3
+commit	10	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53480
+battle trainer wins=1 map=1000 | VAPOREON L8 HP 36/36 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[36, 23, 8, 25, 22, 19] status=00
+vs CHINCHOU L9 bar 36/48 public types=[11, 13] BST=330
+Exposure: since previous prompt HP 36 -> 36, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+2: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: LEER power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=180 transitions=27401 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 3:n=6144,value=14548,clear=5996,ko=148 4:n=6144,value=13795,clear=5756,ko=388
+Alternative: move4
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53844
+battle trainer wins=1 map=1000 | VAPOREON L8 HP 31/36 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[36, 23, 8, 25, 22, 19] status=00
+vs CHINCHOU L9 bar 14/48 public types=[11, 13] BST=330
+Exposure: since previous prompt HP 36 -> 31, opposing bar 36 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+2: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+4: LEER power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+item0: bag id=19 heal=999
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item0 item1
+Tree: nodes=36 transitions=19453 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=Some(2) 3:n=5136,value=14936,clear=5136,ko=0 4:n=2064,value=14204,clear=2014,ko=50 5:n=5136,value=14233,clear=5035,ko=101
+Alternative: item1
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54726
+battle trainer wins=1 map=1000 | VAPOREON L9 HP 34/39 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[39, 26, 8, 28, 24, 20] status=00
+vs HAUNTER L9 bar 48/48 public types=[7, 3] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+2: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 3 physical ability-adjusted acc=100
+4: LEER power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+item0: bag id=19 heal=999
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4 item0 item1
+Tree: nodes=18175 transitions=60603 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=Some(2) 2:n=4608,value=-131,clear=0,ko=2037 3:n=4608,value=-51,clear=0,ko=1823 4:n=1536,value=-116,clear=0,ko=665 5:n=1536,value=-194,clear=0,ko=710
+Alternative: move2
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=55004 wins=1 status=t47,45: lead fainted

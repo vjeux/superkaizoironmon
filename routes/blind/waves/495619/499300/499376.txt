@@ -1,0 +1,128 @@
+#1 frame 9783
+Bedroom PC withdrawn; bag IDs [69]
+battle lab wins=0 map=4003 | PELIPPER L5 HP 19/19 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[19, 10, 17, 14, 7, 16] status=00
+vs PLUSLE L8 bar 48/48 public types=[13, 13] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: HAZE power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100
+3: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6152 transitions=22070 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=-136,clear=174,ko=2834 4:n=3072,value=-458,clear=97,ko=2906
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10264
+battle lab wins=0 map=4003 | PELIPPER L5 HP 13/19 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[19, 10, 17, 14, 7, 10] status=00
+vs PLUSLE L8 bar 22/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 19 -> 13, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+2: HAZE power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100
+3: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 4 physical ability-adjusted acc=80
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -1] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=129 transitions=10377 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=11168,clear=2781,ko=291 4:n=3072,value=7940,clear=2050,ko=1022
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11006
+level-up: AIR CUTTER power=55 acc=95 type=2 prio=0
+1: GUILLOTINE power=1 acc=30 type=0 prio=0 contact
+2: HAZE power=0 acc=0 type=15 prio=0
+3: CROSS CHOP power=100 acc=80 type=1 prio=0 contact
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36455
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PELIPPER L7 HYPER CUTTER [23, 12, 21, 17, 8, 21] ["AIR CUTTER", "HAZE", "CROSS CHOP", "MAGICAL LEAF"] strength=21063
+Checkpoint: crossing-v1 estimated scout minus keep value +0.018480; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 23/23 status 00 bag [69, 199, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37356
+Forest: WALREIN L6; commit on capture, without checking its stats | map 1000 level 7 HP 23/23 status 00 bag [69, 199, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 530, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38139
+Forest: TAUROS L8; commit on capture, without checking its stats | map 1000 level 7 HP 23/23 status 00 bag [69, 199, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 490, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38139
+wild capture: 4 throws in budget, HP 23/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 38958
+wild capture: 3 throws in budget, HP 20/23; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 3 HP loss repeats: failed throw or failed escape -> 17 HP; heal 20 then take a hit -> 20 HP; heal then two hits -> 17 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39583
+wild capture: 2 throws in budget, HP 17/23; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 3 HP loss repeats: failed throw or failed escape -> 14 HP; heal 20 then take a hit -> 20 HP; heal then two hits -> 17 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40212
+wild capture: 1 throws in budget, HP 17/23; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 3 HP loss repeats: failed throw or failed escape -> 14 HP; heal 20 then take a hit -> 20 HP; heal then two hits -> 17 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 53022
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | TAUROS L8 HP 38/38 SWARM effective [hp,atk,def,spe,spa,spd]=[38, 18, 24, 22, 13, 12] status=00
+vs SHUCKLE L9 bar 48/48 public types=[6, 5] BST=505
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=1 slower=19. Not observed enemy speed.
+1: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+3: TWISTER power=40 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: MIRROR COAT power=1 acc=100 type=14 prio=-5 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5749 transitions=44386 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12315,clear=1311,ko=206 2:n=4608,value=13631,clear=4272,ko=268 3:n=1536,value=12357,clear=1309,ko=203 4:n=4608,value=13241,clear=4199,ko=345
+Alternative: move4
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53364
+battle trainer wins=1 map=1000 | TAUROS L8 HP 19/38 SWARM effective [hp,atk,def,spe,spa,spd]=[38, 18, 24, 22, 13, 12] status=00
+vs SHUCKLE L9 bar 32/48 public types=[6, 5] BST=505
+Exposure: since previous prompt HP 38 -> 19, opposing bar 48 -> 32. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=1 slower=19. Not observed enemy speed.
+1: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 4 physical ability-adjusted acc=100
+3: TWISTER power=40 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: MIRROR COAT power=1 acc=100 type=14 prio=-5 PP 20 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=611 transitions=28425 predictor=smart-partial reply-window-loss=Some(19) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=1598,clear=156,ko=708 2:n=2256,value=7620,clear=1331,ko=925 3:n=864,value=4102,clear=302,ko=562 4:n=4320,value=7642,clear=2594,ko=1726 5:n=4320,value=9547,clear=3096,ko=1224
+Alternative: move4
+commit	12	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54069
+battle trainer wins=1 map=1000 | TAUROS L8 HP 17/38 SWARM effective [hp,atk,def,spe,spa,spd]=[38, 18, 24, 22, 13, 12] status=00
+vs SHUCKLE L9 bar 32/48 public types=[6, 5] BST=505
+Exposure: since previous prompt HP 19 -> 17, opposing bar 32 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=1 slower=19. Not observed enemy speed.
+1: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 4 physical ability-adjusted acc=100
+3: TWISTER power=40 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: MIRROR COAT power=1 acc=100 type=14 prio=-5 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=22 transitions=13300 predictor=smart-partial reply-window-loss=Some(21) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-990,clear=1,ko=1535 2:n=4608,value=-360,clear=196,ko=4412 3:n=4608,value=-862,clear=42,ko=4566 4:n=1536,value=-898,clear=11,ko=1525
+Alternative: move3
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=54461 wins=1 status=t47,45: lead fainted

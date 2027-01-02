@@ -1,0 +1,157 @@
+#1 frame 9819
+Bedroom PC withdrawn; bag IDs [184]
+battle lab wins=0 map=4003 | BELLSPROUT L5 HP 20/20 HUSTLE effective [hp,atk,def,spe,spa,spd]=[20, 14, 6, 14, 10, 8] status=00
+vs VULPIX L8 bar 48/48 public types=[10, 10] BST=299
+Tempo prior (equal priority, 48 hypothetical spreads): faster=27 tied=6 slower=15. Not observed enemy speed.
+1: FIRE SPIN power=15 acc=70 type=10 prio=0 PP 15 special ability-adjusted acc=70
+2: MORNING SUN power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100
+4: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1115 transitions=12364 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=587,clear=366,ko=2706 4:n=3072,value=2688,clear=847,ko=2225
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10320
+battle lab wins=0 map=4003 | BELLSPROUT L5 HP 20/20 HUSTLE effective [hp,atk,def,spe,spa,spd]=[20, 14, 6, 14, 10, 8] status=00
+vs VULPIX L8 bar 18/48 public types=[10, 10] BST=299
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=27 tied=6 slower=15. Not observed enemy speed.
+1: FIRE SPIN power=15 acc=70 type=10 prio=0 PP 15 special ability-adjusted acc=70
+2: MORNING SUN power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+3: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100
+4: SLUDGE power=65 acc=100 type=3 prio=0 PP 19 physical ability-adjusted acc=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=146 transitions=8899 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=5195,clear=1421,ko=1651 4:n=3072,value=9322,clear=2359,ko=713
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10778
+level-up: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact
+1: FIRE SPIN power=15 acc=70 type=10 prio=0
+2: MORNING SUN power=0 acc=0 type=0 prio=0
+3: MAGIC COAT power=0 acc=100 type=14 prio=4
+4: SLUDGE power=65 acc=100 type=3 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36214
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BELLSPROUT L6 HUSTLE [22, 16, 7, 16, 11, 9] ["FIRE SPIN", "VOLT TACKLE", "MAGIC COAT", "SLUDGE"] strength=7616
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 22/22 status 00 bag [184, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37130
+Forest: SCYTHER L6; commit on capture, without checking its stats | map 1000 level 6 HP 22/22 status 00 bag [184, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37901
+Forest: LANTURN L5; commit on capture, without checking its stats | map 1000 level 6 HP 22/22 status 00 bag [184, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 5, public BST 460, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38677
+Forest: SCYTHER L6; commit on capture, without checking its stats | map 1000 level 6 HP 22/22 status 00 bag [184, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 500, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 39452
+Forest: SLOWKING L8; commit on capture, without checking its stats | map 1000 level 6 HP 22/22 status 00 bag [184, 13]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 490, encounter 4. Compare potential to capture exposure without seeing stats.
+#9 frame 39452
+wild capture: 4 throws in budget, HP 22/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40351
+wild capture: 3 throws in budget, HP 11/22; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 11 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 11 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	10	item1	Survive another observed hit before risking a throw.
+#11 frame 41144
+wild capture: 3 throws in budget, HP 22/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 41969
+wild capture: 2 throws in budget, HP 22/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 42858
+wild capture: 1 throws in budget, HP 22/22; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 44511
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 10/22 status 00 bag [184]
+legal: press center
+Alternative: press
+commit	14	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#15 frame 52210
+battle trainer wins=1 map=1000 | BELLSPROUT L6 HP 22/22 HUSTLE effective [hp,atk,def,spe,spa,spd]=[22, 16, 7, 16, 11, 9] status=00
+vs NIDOKING L9 bar 48/48 public types=[3, 4] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: FIRE SPIN power=15 acc=70 type=10 prio=0 PP 15 special ability-adjusted acc=70
+2: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+3: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100 unavailable
+4: SLUDGE power=65 acc=100 type=3 prio=0 PP 20 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=12415 transitions=43193 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=-439,clear=7,ko=5217 4:n=6144,value=-385,clear=27,ko=5213
+Alternative: move1
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 52610
+battle trainer wins=1 map=1000 | BELLSPROUT L6 HP 22/22 HUSTLE effective [hp,atk,def,spe,spa,spd]=[22, 16, 4, 16, 11, 9] status=00
+vs NIDOKING L9 bar 44/48 public types=[3, 4] BST=495
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: FIRE SPIN power=15 acc=70 type=10 prio=0 PP 15 special ability-adjusted acc=70
+2: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+3: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100 unavailable
+4: SLUDGE power=65 acc=100 type=3 prio=0 PP 19 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=16656 transitions=49560 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=7,clear=0,ko=4831 4:n=6144,value=58,clear=2,ko=4831
+Alternative: move1
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 53004
+battle trainer wins=1 map=1000 | BELLSPROUT L6 HP 22/22 HUSTLE effective [hp,atk,def,spe,spa,spd]=[22, 16, 3, 16, 11, 9] status=00
+vs NIDOKING L9 bar 42/48 public types=[3, 4] BST=495
+Exposure: since previous prompt HP 22 -> 22, opposing bar 44 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: FIRE SPIN power=15 acc=70 type=10 prio=0 PP 15 special ability-adjusted acc=70
+2: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+3: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100 unavailable
+4: SLUDGE power=65 acc=100 type=3 prio=0 PP 18 physical ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=11934 transitions=43604 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=-327,clear=0,ko=5020 4:n=6144,value=-327,clear=0,ko=5020
+Alternative: move1
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 53380
+battle trainer wins=1 map=1000 | BELLSPROUT L6 HP 22/22 HUSTLE effective [hp,atk,def,spe,spa,spd]=[22, 16, 3, 16, 11, 9] status=00
+vs KAKUNA L9 bar 48/48 public types=[6, 3] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: FIRE SPIN power=15 acc=70 type=10 prio=0 PP 15 special ability-adjusted acc=70
+2: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+3: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100 unavailable
+4: SLUDGE power=65 acc=100 type=3 prio=0 PP 17 physical ability-adjusted acc=80
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2082 transitions=23993 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=2337,clear=458,ko=1606 2:n=5136,value=2606,clear=1232,ko=3904 4:n=5136,value=2661,clear=1238,ko=3898
+Alternative: move2
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=53731 wins=1 status=t47,45: lead fainted

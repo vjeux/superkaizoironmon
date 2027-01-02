@@ -1,0 +1,171 @@
+#1 frame 9823
+Bedroom PC withdrawn; bag IDs [86]
+battle lab wins=0 map=4003 | BLISSEY L5 HP 18/18 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[18, 20, 11, 9, 27, 8] status=00
+vs CRAWDAUNT L8 bar 48/48 public types=[11, 17] BST=468
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: HEAL BELL power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=491 transitions=10242 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=4730,clear=1311,ko=1761 4:n=3072,value=2448,clear=792,ko=2280
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10615
+level-up: AURORA BEAM power=65 acc=100 type=15 prio=0
+1: HEAL BELL power=0 acc=0 type=0 prio=0
+2: ROAR power=0 acc=100 type=0 prio=-6
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0
+4: ICY WIND power=55 acc=95 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36289
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BLISSEY L8 ROCK HEAD [23, 30, 15, 13, 41, 11] ["AURORA BEAM", "ROAR", "FRENZY PLANT", "ICY WIND"] strength=23738
+Checkpoint: crossing-v1 estimated scout minus keep value -0.054256; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 23/23 status 00 bag [86, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 38950
+battle trainer wins=1 map=1000 | BLISSEY L8 HP 23/23 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[23, 30, 15, 13, 41, 11] status=00
+vs CACNEA L9 bar 48/48 public types=[12, 12] BST=335
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=432 transitions=20233 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13473,clear=4661,ko=475 3:n=2064,value=10700,clear=1561,ko=503 4:n=5136,value=13564,clear=4703,ko=433
+Alternative: move1
+commit	4	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 39654
+battle trainer wins=1 map=1000 | BLISSEY L8 HP 12/23 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[23, 30, 15, 13, 41, 11] status=00
+vs CACNEA L9 bar 2/48 public types=[12, 12] BST=335
+Exposure: since previous prompt HP 23 -> 12, opposing bar 48 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item3: bag id=29 heal=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item3
+Tree: nodes=53 transitions=14131 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=13907,clear=4546,ko=62 3:n=1536,value=12720,clear=1482,ko=54 4:n=4608,value=13681,clear=4482,ko=126 5:n=1536,value=12785,clear=1405,ko=131
+Alternative: move4
+commit	5	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40652
+battle trainer wins=1 map=1000 | BLISSEY L9 HP 3/25 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[25, 34, 17, 14, 46, 12] status=00
+vs KANGASKHAN L9 bar 48/48 public types=[0, 0] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item3: bag id=29 heal=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1 item3
+Tree: nodes=1378 transitions=21560 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=1536,value=10,clear=110,ko=1426 3:n=4608,value=650,clear=571,ko=4037 4:n=1536,value=-209,clear=85,ko=1451 5:n=4608,value=6351,clear=2433,ko=2175
+Alternative: move3
+commit	6	item3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 41412
+battle trainer wins=1 map=1000 | BLISSEY L9 HP 14/25 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[25, 34, 17, 14, 46, 12] status=00
+vs KANGASKHAN L9 bar 48/48 public types=[0, 0] BST=490
+Exposure: since previous prompt HP 3 -> 14, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1474 transitions=23647 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=3379,clear=644,ko=1420 3:n=5136,value=4015,clear=1824,ko=3312 4:n=5136,value=3416,clear=1625,ko=3511
+Alternative: move4
+commit	7	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 42085
+battle trainer wins=1 map=1000 | BLISSEY L9 HP 4/25 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[25, 34, 17, 14, 46, 12] status=00
+vs KANGASKHAN L9 bar 45/48 public types=[0, 0] BST=490
+Exposure: since previous prompt HP 14 -> 4, opposing bar 48 -> 45. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 1 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1688 transitions=22887 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=Some(0) 1:n=1536,value=1010,clear=221,ko=1315 3:n=4608,value=1298,clear=786,ko=3822 4:n=1536,value=858,clear=206,ko=1330 5:n=4608,value=5398,clear=2128,ko=2480
+Alternative: move3
+commit	8	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 43005
+battle trainer wins=1 map=1000 | BLISSEY L9 HP 23/25 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[25, 34, 17, 14, 46, 12] status=00
+vs KANGASKHAN L9 bar 43/48 public types=[0, 0] BST=490
+Exposure: since previous prompt HP 4 -> 23, opposing bar 45 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 3 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1456 transitions=26662 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=7664,clear=3020,ko=2116 3:n=5136,value=8389,clear=3284,ko=1852 4:n=2064,value=7391,clear=1189,ko=875
+Alternative: move1
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 43756
+battle trainer wins=1 map=1000 | BLISSEY L9 HP 17/25 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[25, 17, 17, 14, 46, 12] status=00
+vs KANGASKHAN L9 bar 40/48 public types=[0, 0] BST=490
+Exposure: since previous prompt HP 23 -> 17, opposing bar 43 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 2 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [-2, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1175 transitions=25553 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=7059,clear=1154,ko=910 3:n=5136,value=8206,clear=3294,ko=1842 4:n=5136,value=7254,clear=2947,ko=2189
+Alternative: move4
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 44948
+battle trainer wins=1 map=1000 | BLISSEY L9 HP 5/25 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[25, 17, 17, 14, 46, 12] status=00
+vs KANGASKHAN L9 bar 9/48 public types=[0, 0] BST=490
+Exposure: since previous prompt HP 17 -> 5, opposing bar 40 -> 9. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+2: ROAR power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-2, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=10 transitions=12486 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=8154,clear=3270,ko=1866 3:n=2064,value=7037,clear=1232,ko=832 4:n=5136,value=7697,clear=3109,ko=2027
+Alternative: move4
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=45064 wins=1 status=t47,45: lead fainted
