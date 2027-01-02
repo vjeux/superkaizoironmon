@@ -1,0 +1,59 @@
+# Practice the parts we almost never reach
+
+A late-game policy that waits to learn from consecutive real visits to Giovanni gets almost no feedback. A synthetic test starting with an average random Pokémon asks the wrong question too: the runner reaching a locked segment is not an average draw. Use actual, publicly observed **entry builds** and give them new hypothetical challenges. The original games are over. None of their inputs or outcomes change.
+
+## First measure the funnel
+
+`review-round frontier routes/blind/waves entries.tsv` uses the same strict ordered-journal reader as the strategy review. The cohorts are the 16 full waves from 65,539 through 262,146 and the 15 from 335,875 through 520,194. Exclude the interrupted six-wave pilot as a whole. These are fixed cohorts of originals, not the totals for all play. An extension does not replace an original ending: for example, Porygon2's original hold was in Celadon Gym, so its extension is not a second Hideout entry in the table.
+
+|Milestone|Original draws reaching it|
+|---|---:|
+|Assignment|380,928|
+|First Forest trainer decision|81,126|
+|Pewter gym|7,166|
+|Boulder Badge|1,002|
+|Mt Moon|818|
+|Cerulean rival|600|
+|Bridge|443|
+|Cerulean gym|379|
+|Route 25|127|
+|S.S. Anne|89|
+|Vermilion gym|83|
+|Route 9|34|
+|Rock Tunnel|30|
+|Lavender Tower rival|7|
+|Celadon gym|6|
+|Hideout guard|1|
+
+Other than the explicit badge and assignment, these are **trainer menu sightings**, not claims that a whole map was cleared. Attrition between milestones includes wild battles, other trainers, field losses and holds. The relevant unit is passing a block with enough resources to continue, not winning a single matchup. As an illustration, doubling the chance at seven distinct bottlenecks would compound to 128× if none of those gains came at the expense of the others. That arithmetic is not a forecast or a measured gain.
+
+## What the bank contains
+
+[Extractor](../../tools/tas/src/bin/review-round/strategy/frontier.rs) · [synthetic practice](../../tools/tas/src/school/route/frontier.rs). Exactly 7,665 first menus at six checkpoints, including runners that immediately lost. Fields: checkpoint, own species, level, HP, ability, displayed effective stats, public status, four move names and PP. The file contains no encountered opponent, actual next move, outcome, world identifier, controller input or saved state. SHA-256 `d81705a16c0b3e259d75c67faff3804c32f15a7e2e6442c2e130be63ba4a9765`. Training rejects any other bank and any cartridge other than the unmodified stock reference. Twelve status-affected Misty entries remain in the bank but are excluded from this first exercise, whose simulator does not handle starting status. No other entry was dropped.
+
+## First exercise: how much can resources change survival?
+
+**Two extra levels had a bigger effect than the larger heal at every gate in both screens.** This is a reason to measure the XP opportunities and the danger of actually earning them. It is not a reason to blindly fight more trainers. There are only so many legal fights before Pewter, and taking a risky fight to earn a level can be worse than going straight to the gym.
+
+Paired segment clears out of 4,096 per row, Smart-style / shifted opponent policies. The two outer runs took 202.05 and 202.49 seconds respectively. The four arms within each run share the same cases.
+
+|Segment|20 HP|50 HP|20 HP and +2 levels|50 HP and +2 levels|
+|---|---:|---:|---:|---:|
+|Pewter|80 / 106|167 / 215|324 / 350|556 / 615|
+|Misty|1,041 / 1,125|1,413 / 1,551|1,607 / 1,721|1,983 / 2,132|
+|Surge|1,922 / 1,983|2,273 / 2,314|2,428 / 2,480|2,753 / 2,788|
+|Rock Tunnel|1,121 / 1,227|1,469 / 1,562|1,618 / 1,723|1,959 / 2,057|
+|Erika|1,031 / 1,046|1,190 / 1,223|1,468 / 1,502|1,634 / 1,659|
+|Hideout including exit|3,528 / 3,588|3,678 / 3,729|3,764 / 3,805|3,853 / 3,879|
+
+**Calibration warning:** only 80/4,096 (2%) passed Pewter in the first synthetic baseline, while 1,002/7,166 (14%) of the real Pewter entrants got the badge. These are not the same conditions. The exercise gives everyone a single 20-HP item, an approximate level schedule, and opponents with a damage-heavy move pool. In particular it misses in-fight growth at Pewter. Do not trust these absolute win rates or promote a route based on them. The entire Hideout row describes just one entry build, and some of the fourth-badge winners' best features are not representative. Use this as a stress test and check sensitivity to more realistic moves and growth before betting actual games on any change.
+
+```
+review-round frontier routes/blind/waves entries.tsv
+skim frontier-smart STOCK.gba entries.tsv 4096 1536 2965010000
+skim frontier-shift STOCK.gba entries.tsv 4096 1536 2975010000
+```
+
+Sample equal numbers of exercises per gate, with replacement. Compare four hypothetical starting conditions on the same build, opponents and turn-indexed draws: one 20-HP heal, a 50-HP heal instead, two extra levels instead, or both upgrades. Medicine uses a battle turn. HP and PP carry between the fights of a block. These are sensitivity probes, **not** free resources offered in an actual game. For a route change to count we also have to model how to get those resources, including the cost of detours, trainer fights and wild encounters.
+
+Each new opponent has synthetic stats, attacks and choices, none available to the planner except through the simulated public view. This uses a reduced search budget, approximate growth, representative trainer levels and partial mechanics; it does not simulate all abilities, statuses, lessons or the walk between fights. There are only six independent Celadon builds and one Hideout build. A thousand different opponents for one runner are not a thousand different runners. Compare paired outcomes within a gate, never multiply raw clear fractions across these selected cohorts. Only fresh, independent, legal runs can establish improved game progress.
