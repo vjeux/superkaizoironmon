@@ -1,0 +1,250 @@
+#1 frame 9819
+Bedroom PC withdrawn; bag IDs [211]
+battle lab wins=0 map=4003 | QUAGSIRE L5 HP 24/24 MINUS effective [hp,atk,def,spe,spa,spd]=[24, 16, 8, 9, 12, 16] status=00
+vs ARMALDO L8 bar 48/48 public types=[5, 6] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100
+3: CONVERSION 2 power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1843 transitions=17048 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=1596,clear=1198,ko=4945
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10411
+battle lab wins=0 map=4003 | QUAGSIRE L5 HP 16/24 MINUS effective [hp,atk,def,spe,spa,spd]=[24, 16, 8, 9, 12, 16] status=00
+vs ARMALDO L8 bar 21/48 public types=[5, 6] BST=495
+Exposure: since previous prompt HP 24 -> 16, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100
+3: CONVERSION 2 power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 34 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=16 transitions=6489 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=12209,clear=6035,ko=109
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 27520
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild VOLBEAT L5: flee or spend medicine; HP 23/35 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 28398
+wild VOLBEAT L5: flee or spend medicine; HP 23/35 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 38006
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: QUAGSIRE L9 MINUS [35, 25, 11, 12, 18, 24] ["BELLY DRUM", "MIST", "CONVERSION 2", "METAL CLAW"] strength=4620
+Checkpoint: crossing-v1 estimated scout minus keep value +0.005518; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 35/35 status 00 bag [211, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 38911
+Forest: MACHAMP L6; commit on capture, without checking its stats | map 1000 level 9 HP 35/35 status 00 bag [211, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 505, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 39667
+Forest: HERACROSS L8; commit on capture, without checking its stats | map 1000 level 9 HP 35/35 status 00 bag [211, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 500, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 39667
+wild capture: 4 throws in budget, HP 35/35; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40672
+wild capture: 3 throws in budget, HP 19/35; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 16 HP loss repeats: failed throw or failed escape -> 3 HP; heal 20 then take a hit -> 19 HP; heal then two hits -> 3 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 41605
+wild capture: 2 throws in budget, HP 9/35; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 16 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 13 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	10	item1	Survive another observed hit before risking a throw.
+#11 frame 42680
+wild capture: 2 throws in budget, HP 8/35; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	11	flee	Break off a catch when another observed hit would knock out the lead.
+#12 frame 42830
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 9 HP 8/35 status 00 bag [211]
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 51130
+battle trainer wins=1 map=1000 | QUAGSIRE L9 HP 35/35 MINUS effective [hp,atk,def,spe,spa,spd]=[35, 25, 11, 12, 18, 24] status=00
+vs SLAKING L9 bar 48/48 public types=[0, 0] BST=670
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: CONVERSION 2 power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move4
+Tree: nodes=12647 transitions=58304 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=3558,clear=3178,ko=7591
+Alternative: forced
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 51530
+battle trainer wins=1 map=1000 | QUAGSIRE L9 HP 35/35 MINUS effective [hp,atk,def,spe,spa,spd]=[35, 25, 11, 12, 18, 24] status=00
+vs QUAGSIRE L9 bar 37/48 public types=[11, 4] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=3 slower=37. Not observed enemy speed.
+1: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: CONVERSION 2 power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 34 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: successful Transform. Override the species speed prior with our copied stats; our empty slots can still be used against us. HP and level do not copy.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move4
+Tree: nodes=8153 transitions=82681 predictor=observed-transform reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=13656,clear=11346,ko=1
+Alternative: forced
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 51905
+battle trainer wins=1 map=1000 | QUAGSIRE L9 HP 30/35 MINUS effective [hp,atk,def,spe,spa,spd]=[35, 25, 11, 12, 18, 24] status=00
+vs QUAGSIRE L9 bar 26/48 public types=[11, 4] BST=430
+Exposure: since previous prompt HP 35 -> 30, opposing bar 37 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=3 slower=37. Not observed enemy speed.
+1: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: CONVERSION 2 power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 33 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=44 heal=20
+Exposure: successful Transform. Override the species speed prior with our copied stats; our empty slots can still be used against us. HP and level do not copy.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move4 item2
+Tree: nodes=517 transitions=43386 predictor=observed-transform reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 4:n=6144,value=14426,clear=6144,ko=0 5:n=6144,value=14267,clear=6144,ko=0
+Alternative: item2
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 52226
+battle trainer wins=1 map=1000 | QUAGSIRE L9 HP 30/35 MINUS effective [hp,atk,def,spe,spa,spd]=[35, 25, 11, 12, 18, 24] status=00
+vs QUAGSIRE L9 bar 15/48 public types=[11, 4] BST=430
+Exposure: since previous prompt HP 30 -> 30, opposing bar 26 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=3 slower=37. Not observed enemy speed.
+1: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: CONVERSION 2 power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 32 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=44 heal=20
+Exposure: successful Transform. Override the species speed prior with our copied stats; our empty slots can still be used against us. HP and level do not copy.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move4 item2
+Tree: nodes=163 transitions=31230 predictor=observed-transform reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 4:n=6144,value=14474,clear=6144,ko=0 5:n=6144,value=14316,clear=6144,ko=0
+Alternative: item2
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 52653
+battle trainer wins=1 map=1000 | QUAGSIRE L9 HP 30/35 MINUS effective [hp,atk,def,spe,spa,spd]=[35, 25, 11, 12, 18, 24] status=00
+vs QUAGSIRE L9 bar 4/48 public types=[8, 8] BST=430
+Exposure: since previous prompt HP 30 -> 30, opposing bar 15 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=3 slower=37. Not observed enemy speed.
+1: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: CONVERSION 2 power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 31 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=44 heal=20
+Exposure: successful Transform. Override the species speed prior with our copied stats; our empty slots can still be used against us. HP and level do not copy.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move4 item2
+Tree: nodes=93 transitions=19311 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 4:n=6144,value=13807,clear=5902,ko=242 5:n=6144,value=12454,clear=5444,ko=700
+Alternative: item2
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 53455
+battle trainer wins=1 map=1000 | QUAGSIRE L10 HP 33/38 MINUS effective [hp,atk,def,spe,spa,spd]=[38, 27, 11, 14, 20, 27] status=00
+vs LATIAS L9 bar 48/48 public types=[16, 14] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=1 slower=39. Not observed enemy speed.
+1: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: CONVERSION 2 power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 30 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move4 item2
+Tree: nodes=14017 transitions=60687 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 4:n=6144,value=6785,clear=3074,ko=2655 5:n=6144,value=5684,clear=2650,ko=3054
+Alternative: item2
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 53917
+battle trainer wins=1 map=1000 | QUAGSIRE L10 HP 33/38 MINUS effective [hp,atk,def,spe,spa,spd]=[38, 27, 11, 14, 20, 27] status=00
+vs LATIAS L9 bar 33/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 33 -> 33, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=1 slower=39. Not observed enemy speed.
+1: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: CONVERSION 2 power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 29 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move4 item2
+Tree: nodes=6368 transitions=43573 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 4:n=6144,value=4677,clear=2356,ko=3722 5:n=6144,value=3169,clear=1771,ko=4345
+Alternative: item2
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 54175
+battle trainer wins=1 map=1000 | QUAGSIRE L10 HP 16/38 MINUS effective [hp,atk,def,spe,spa,spd]=[38, 27, 11, 14, 20, 27] status=00
+vs LATIAS L9 bar 21/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 33 -> 16, opposing bar 33 -> 21. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=1 slower=39. Not observed enemy speed.
+1: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: CONVERSION 2 power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 28 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move4 item2
+Tree: nodes=216 transitions=27696 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 4:n=6144,value=2624,clear=1571,ko=4573 5:n=6144,value=6302,clear=3172,ko=2972
+Alternative: move4
+commit	20	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 54773
+battle trainer wins=1 map=1000 | QUAGSIRE L10 HP 20/38 MINUS effective [hp,atk,def,spe,spa,spd]=[38, 27, 11, 14, 20, 27] status=00
+vs LATIAS L9 bar 21/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 16 -> 20, opposing bar 21 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=1 slower=39. Not observed enemy speed.
+1: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: CONVERSION 2 power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 28 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move4
+Tree: nodes=47 transitions=22145 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=5777,clear=5804,ko=6484
+Alternative: forced
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 55031
+battle trainer wins=1 map=1000 | QUAGSIRE L10 HP 20/38 MINUS effective [hp,atk,def,spe,spa,spd]=[38, 27, 11, 14, 20, 27] status=00
+vs LATIAS L9 bar 8/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 20 -> 20, opposing bar 21 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=1 slower=39. Not observed enemy speed.
+1: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+3: CONVERSION 2 power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100 unavailable
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 27 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move4
+Tree: nodes=10 transitions=12873 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=11104,clear=10262,ko=2026
+Alternative: forced
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=55158 wins=1 status=t47,45: lead fainted

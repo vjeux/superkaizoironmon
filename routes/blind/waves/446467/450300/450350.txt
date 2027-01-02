@@ -1,0 +1,126 @@
+#1 frame 9778
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | COMBUSKEN L5 HP 25/25 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[25, 11, 13, 12, 9, 13] status=00
+vs ONIX L8 bar 48/48 public types=[5, 4] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=4 slower=32. Not observed enemy speed.
+1: EXPLOSION power=250 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1999 transitions=15190 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=8233,clear=1787,ko=805 3:n=2592,value=7198,clear=1590,ko=1002 4:n=1056,value=5378,clear=505,ko=551
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10901
+level-up: WING ATTACK power=60 acc=100 type=2 prio=0 contact
+1: EXPLOSION power=250 acc=100 type=0 prio=0
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact
+4: FIRE BLAST power=120 acc=85 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 37238
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: COMBUSKEN L7 MAGMA ARMOR [31, 14, 17, 15, 11, 16] ["WING ATTACK", "CROSS CHOP", "LOW KICK", "FIRE BLAST"] strength=20400
+Checkpoint: crossing-v1 estimated scout minus keep value -0.018484; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 31/31 status 00 bag [194, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 40164
+battle trainer wins=1 map=1000 | COMBUSKEN L7 HP 31/31 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[31, 9, 17, 15, 11, 16] status=00
+vs QWILFISH L9 bar 48/48 public types=[11, 3] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=36592 transitions=76168 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=3757,clear=919,ko=2369 2:n=1536,value=3447,clear=263,ko=794 3:n=1536,value=3286,clear=238,ko=793 4:n=4608,value=3776,clear=924,ko=2353
+Alternative: move1
+commit	4	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 40486
+battle trainer wins=1 map=1000 | COMBUSKEN L7 HP 19/31 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[31, 9, 17, 15, 11, 16] status=00
+vs QWILFISH L9 bar 44/48 public types=[11, 3] BST=430
+Exposure: since previous prompt HP 31 -> 19, opposing bar 48 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=7126 transitions=36081 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-786,clear=57,ko=4523 2:n=4608,value=-816,clear=48,ko=4532 3:n=1536,value=-895,clear=6,ko=1517 4:n=1536,value=-865,clear=10,ko=1515
+Alternative: move2
+commit	5	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40739
+battle trainer wins=1 map=1000 | COMBUSKEN L7 HP 7/31 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[31, 9, 17, 15, 11, 16] status=00
+vs QWILFISH L9 bar 40/48 public types=[11, 3] BST=430
+Exposure: since previous prompt HP 19 -> 7, opposing bar 44 -> 40. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=5335 transitions=28538 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=-993,clear=0,ko=2253 2:n=864,value=-994,clear=0,ko=863 3:n=864,value=-994,clear=0,ko=863 4:n=4320,value=-985,clear=0,ko=4308 5:n=4320,value=-813,clear=14,ko=4188
+Alternative: move4
+commit	6	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 41339
+battle trainer wins=1 map=1000 | COMBUSKEN L7 HP 14/31 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[31, 9, 17, 15, 11, 16] status=00
+vs QWILFISH L9 bar 40/48 public types=[11, 3] BST=430
+Exposure: since previous prompt HP 7 -> 14, opposing bar 40 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4189 transitions=30780 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-949,clear=10,ko=4582 2:n=4608,value=-910,clear=23,ko=4570 3:n=1536,value=-963,clear=2,ko=1529 4:n=1536,value=-968,clear=1,ko=1529
+Alternative: move1
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41659
+battle trainer wins=1 map=1000 | COMBUSKEN L7 HP 2/31 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[31, 9, 17, 15, 11, 16] status=00
+vs QWILFISH L9 bar 36/48 public types=[11, 3] BST=430
+Exposure: since previous prompt HP 14 -> 2, opposing bar 40 -> 36. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 4 physical ability-adjusted acc=80
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=130 transitions=14524 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-1000,clear=0,ko=4608 2:n=1536,value=-1000,clear=0,ko=1536 3:n=1536,value=-1000,clear=0,ko=1536 4:n=4608,value=-1000,clear=0,ko=4608
+Alternative: move1
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41924
+battle trainer wins=1 map=1000 | COMBUSKEN L7 HP 2/31 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[31, 9, 17, 15, 11, 16] status=00
+vs QWILFISH L9 bar 36/48 public types=[11, 3] BST=430
+Exposure: since previous prompt HP 2 -> 2, opposing bar 36 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+2: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 4 physical ability-adjusted acc=80
+3: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=130 transitions=14524 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-1000,clear=0,ko=4608 2:n=1536,value=-1000,clear=0,ko=1536 3:n=1536,value=-1000,clear=0,ko=1536 4:n=4608,value=-1000,clear=0,ko=4608
+Alternative: move1
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=42278 wins=1 status=t47,45: lead fainted

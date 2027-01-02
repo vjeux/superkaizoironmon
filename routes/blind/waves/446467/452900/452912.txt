@@ -1,0 +1,125 @@
+#1 frame 9894
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | GLALIE L5 HP 20/20 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[20, 11, 7, 14, 19, 17] status=00
+vs DELCATTY L8 bar 48/48 public types=[0, 0] BST=380
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1635 transitions=14243 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2592,value=4007,clear=973,ko=1619 2:n=1056,value=3620,clear=366,ko=690 4:n=2592,value=6197,clear=1395,ko=1197
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10348
+battle lab wins=0 map=4003 | GLALIE L5 HP 20/20 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[20, 11, 7, 14, 19, 17] status=00
+vs DELCATTY L8 bar 14/48 public types=[0, 0] BST=380
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=118 transitions=9007 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1056,value=5648,clear=524,ko=532 2:n=2592,value=5952,clear=1345,ko=1247 4:n=2592,value=8848,clear=1898,ko=694
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11084
+level-up: BONE RUSH power=25 acc=80 type=4 prio=0
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+2: SILVER WIND power=60 acc=100 type=6 prio=0
+3: FORESIGHT power=0 acc=100 type=0 prio=0
+4: ICE BEAM power=95 acc=100 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36778
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GLALIE L8 DRIZZLE [26, 14, 8, 20, 28, 24] ["FIRE PUNCH", "SILVER WIND", "BONE RUSH", "ICE BEAM"] strength=35680
+Checkpoint: crossing-v1 estimated scout minus keep value -0.000299; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 26/26 status 00 bag [205, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38528
+wild KINGLER L8: flee or spend medicine; HP 24/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39947
+battle trainer wins=1 map=1000 | GLALIE L8 HP 24/26 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[26, 14, 8, 20, 28, 24] status=00
+vs SUNFLORA L9 bar 48/48 public types=[12, 12] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=4 slower=15. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=262 transitions=19661 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=10836,clear=3462,ko=1146 2:n=1536,value=10802,clear=1152,ko=384 3:n=1536,value=10473,clear=1118,ko=418 4:n=4608,value=13856,clear=4250,ko=358
+Alternative: move1
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40645
+battle trainer wins=1 map=1000 | GLALIE L8 HP 24/26 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[26, 14, 8, 20, 28, 24] status=00
+vs SUNFLORA L9 bar 6/48 public types=[12, 12] BST=425
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=4 slower=15. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=24 transitions=13545 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=15090,clear=4555,ko=53 2:n=1536,value=15056,clear=1518,ko=18 3:n=1536,value=14264,clear=1451,ko=85 4:n=4608,value=15090,clear=4555,ko=53
+Alternative: move1
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41459
+level-up: TAIL GLOW power=0 acc=100 type=6 prio=0
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+2: SILVER WIND power=60 acc=100 type=6 prio=0
+3: BONE RUSH power=25 acc=80 type=4 prio=0
+4: ICE BEAM power=95 acc=100 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	8	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#9 frame 41872
+battle trainer wins=1 map=1000 | GLALIE L10 HP 28/30 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[30, 17, 9, 25, 34, 29] status=00
+vs MAGMAR L9 bar 48/48 public types=[10, 10] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=1 slower=10. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=3599 transitions=32331 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=9143,clear=996,ko=540 2:n=1536,value=9048,clear=990,ko=546 3:n=4608,value=11360,clear=3607,ko=1001 4:n=4608,value=11339,clear=3608,ko=1000
+Alternative: move4
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 43106
+battle trainer wins=1 map=1000 | GLALIE L10 HP 8/30 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[30, 17, 9, 25, 34, 29] status=00
+vs MAGMAR L9 bar 6/48 public types=[10, 10] BST=495
+Exposure: since previous prompt HP 28 -> 8, opposing bar 48 -> 6. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=1 slower=10. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: BONE RUSH power=25 acc=80 type=4 prio=0 PP 9 physical ability-adjusted acc=80
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 8 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=65 transitions=16890 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=Some(2) 1:n=864,value=2626,clear=213,ko=651 2:n=864,value=2348,clear=197,ko=667 3:n=2256,value=8709,clear=1487,ko=769 4:n=4320,value=10707,clear=3433,ko=887 5:n=4320,value=9823,clear=3205,ko=1115
+Alternative: item1
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=43234 wins=1 status=t47,45: lead fainted

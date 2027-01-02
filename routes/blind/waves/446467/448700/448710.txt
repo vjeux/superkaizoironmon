@@ -1,0 +1,135 @@
+#1 frame 9837
+Bedroom PC withdrawn; bag IDs [31]
+battle lab wins=0 map=4003 | CHARIZARD L5 HP 19/19 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[19, 13, 19, 12, 20, 10] status=00
+vs SILCOON L8 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=7 slower=8. Not observed enemy speed.
+1: EXPLOSION power=250 acc=100 type=0 prio=0 PP 5 physical ability-adjusted acc=100 unavailable
+2: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=147 transitions=9530 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=11774,clear=2930,ko=142 4:n=3072,value=12441,clear=3070,ko=2
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10795
+level-up: HEADBUTT power=70 acc=100 type=0 prio=0 contact
+1: EXPLOSION power=250 acc=100 type=0 prio=0
+2: THRASH power=90 acc=100 type=0 prio=0 contact
+3: CAMOUFLAGE power=0 acc=100 type=0 prio=0
+4: BLAST BURN power=150 acc=90 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36332
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CHARIZARD L7 COMPOUNDEYES [23, 17, 25, 16, 27, 12] ["HEADBUTT", "THRASH", "CAMOUFLAGE", "BLAST BURN"] strength=19392
+Checkpoint: crossing-v1 estimated scout minus keep value -0.008686; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 23/23 status 00 bag [31, 81, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39210
+battle trainer wins=1 map=1000 | CHARIZARD L7 HP 23/23 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[23, 17, 25, 16, 27, 12] status=00
+vs DRATINI L9 bar 48/48 public types=[16, 16] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=6 slower=12. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=3485 transitions=39259 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10662,clear=4072,ko=1064 2:n=5136,value=10719,clear=4081,ko=1055 4:n=2064,value=10239,clear=1584,ko=480
+Alternative: move1
+commit	4	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 39883
+battle trainer wins=1 map=1000 | CHARIZARD L7 HP 22/23 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[23, 17, 25, 16, 27, 12] status=00
+vs DRATINI L9 bar 24/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 23 -> 22, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=6 slower=12. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+item0: bag id=31 heal=200
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0 item2
+Tree: nodes=3049 transitions=32584 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=12483,clear=4149,ko=455 2:n=1536,value=12327,clear=1372,ko=163 4:n=4608,value=12399,clear=4135,ko=470 5:n=1536,value=11251,clear=1310,ko=226
+Alternative: move4
+commit	5	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40326
+battle trainer wins=1 map=1000 | CHARIZARD L7 HP 22/23 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[23, 17, 25, 16, 27, 12] status=00
+vs DRATINI L9 bar 39/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 22 -> 22, opposing bar 24 -> 39. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=6 slower=12. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+2: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+item0: bag id=31 heal=200
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0 item2
+Tree: nodes=8876 transitions=44564 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=11163,clear=3814,ko=760 2:n=4608,value=11143,clear=3806,ko=771 4:n=1536,value=10908,clear=1247,ko=284 5:n=1536,value=9901,clear=1179,ko=357
+Alternative: move2
+commit	6	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40800
+battle trainer wins=1 map=1000 | CHARIZARD L7 HP 21/23 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[23, 17, 25, 4, 27, 12] status=40
+vs DRATINI L9 bar 23/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 22 -> 21, opposing bar 39 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+2: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=31 heal=200
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0 item2
+Tree: nodes=6781 transitions=37620 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=1536,value=10623,clear=1207,ko=324 2:n=4608,value=10888,clear=3679,ko=910 4:n=4608,value=10966,clear=3744,ko=845 5:n=1536,value=9969,clear=1175,ko=357
+Alternative: move2
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41226
+battle trainer wins=1 map=1000 | CHARIZARD L7 HP 18/23 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[23, 17, 25, 4, 27, 12] status=40
+vs DRATINI L9 bar 23/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 21 -> 18, opposing bar 23 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+2: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=31 heal=200
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0 item2
+Tree: nodes=7450 transitions=41549 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=1536,value=12025,clear=1387,ko=136 2:n=4608,value=12102,clear=4176,ko=400 4:n=4608,value=12285,clear=4214,ko=364 5:n=1536,value=11941,clear=1383,ko=146
+Alternative: move2
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 42566
+battle trainer wins=1 map=1000 | CHARIZARD L8 HP 19/25 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[25, 18, 28, 4, 30, 13] status=40
+vs WALREIN L9 bar 48/48 public types=[15, 11] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+2: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=100
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=31 heal=200
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4 item0 item2
+Tree: nodes=1588 transitions=18401 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=1536,value=-542,clear=50,ko=1486 2:n=1536,value=-514,clear=53,ko=1483 4:n=4608,value=-228,clear=248,ko=4360 5:n=4608,value=-489,clear=166,ko=4441
+Alternative: item2
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=42708 wins=1 status=t47,45: lead fainted

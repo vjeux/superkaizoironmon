@@ -1,0 +1,246 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [34]
+battle lab wins=0 map=4003 | CHARMELEON L5 HP 24/24 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[24, 14, 7, 14, 11, 12] status=00
+vs NUMEL L8 bar 48/48 public types=[10, 4] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=4 slower=18. Not observed enemy speed.
+1: DIZZY PUNCH power=70 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+2: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3809 transitions=17110 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=3136,clear=716,ko=1588 2:n=2304,value=3401,clear=761,ko=1543 3:n=768,value=2726,clear=215,ko=553 4:n=768,value=1543,clear=147,ko=621
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10257
+battle lab wins=0 map=4003 | CHARMELEON L5 HP 1/24 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[24, 14, 7, 14, 11, 12] status=00
+vs NUMEL L8 bar 24/48 public types=[10, 4] BST=305
+Exposure: since previous prompt HP 24 -> 1, opposing bar 48 -> 24. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=4 slower=18. Not observed enemy speed.
+1: DIZZY PUNCH power=70 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+2: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=14 transitions=6491 predictor=pressure reply-window-loss=Some(23) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=1207,clear=379,ko=1925 2:n=2304,value=9489,clear=1797,ko=507 3:n=768,value=311,clear=75,ko=693 4:n=768,value=-476,clear=30,ko=738
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10920
+level-up: BIND power=15 acc=75 type=0 prio=0 contact
+1: DIZZY PUNCH power=70 acc=100 type=0 prio=0 contact
+2: AEROBLAST power=100 acc=95 type=2 prio=0
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 28824
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild OMASTAR L5: flee or spend medicine; HP 22/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 29827
+wild OMASTAR L5: flee or spend medicine; HP 22/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 30482
+wild JYNX L5: flee or spend medicine; HP 22/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 31284
+wild JYNX L5: flee or spend medicine; HP 22/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 31489
+wild JYNX L5: flee or spend medicine; HP 15/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 31698
+wild JYNX L5: flee or spend medicine; HP 5/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	9	item2	Treat urgent damage or status in battle before attempting another escape.
+#10 frame 41822
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CHARMELEON L7 ILLUMINATE [29, 18, 8, 18, 14, 14] ["DIZZY PUNCH", "AEROBLAST", "DOUBLE KICK", "FLAME WHEEL"] strength=15120
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: keep scout
+Alternative: keep
+commit	10	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#11 frame 42723
+Forest: AZURILL L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 6, public BST 190, encounter 1. Compare potential to capture exposure without seeing stats.
+#12 frame 43391
+Forest: LAIRON L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 6, public BST 430, encounter 2. Compare potential to capture exposure without seeing stats.
+#13 frame 44040
+Forest: LAIRON L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 6, public BST 430, encounter 3. Compare potential to capture exposure without seeing stats.
+#14 frame 44777
+Forest: AZURILL L8; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 8, public BST 190, encounter 4. Compare potential to capture exposure without seeing stats.
+#15 frame 45463
+Forest: AZURILL L5; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 5, public BST 190, encounter 5. Compare potential to capture exposure without seeing stats.
+#16 frame 46169
+Forest: AZURILL L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	16	pass	Forest candidate: level 6, public BST 190, encounter 6. Compare potential to capture exposure without seeing stats.
+#17 frame 46948
+Forest: LAIRON L8; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	17	pass	Forest candidate: level 8, public BST 430, encounter 7. Compare potential to capture exposure without seeing stats.
+#18 frame 47840
+Forest: LAIRON L8; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	18	pass	Forest candidate: level 8, public BST 430, encounter 8. Compare potential to capture exposure without seeing stats.
+#19 frame 48570
+Forest: AZURILL L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	19	pass	Forest candidate: level 6, public BST 190, encounter 9. Compare potential to capture exposure without seeing stats.
+#20 frame 49232
+Forest: AZURILL L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	20	pass	Forest candidate: level 6, public BST 190, encounter 10. Compare potential to capture exposure without seeing stats.
+#21 frame 49917
+Forest: LAIRON L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	21	pass	Forest candidate: level 6, public BST 430, encounter 11. Compare potential to capture exposure without seeing stats.
+#22 frame 50531
+Forest: WOOPER L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	22	pass	Forest candidate: level 6, public BST 210, encounter 12. Compare potential to capture exposure without seeing stats.
+#23 frame 51186
+Forest: LAIRON L8; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	23	pass	Forest candidate: level 8, public BST 430, encounter 13. Compare potential to capture exposure without seeing stats.
+#24 frame 51818
+Forest: AZURILL L5; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	24	pass	Forest candidate: level 5, public BST 190, encounter 14. Compare potential to capture exposure without seeing stats.
+#25 frame 52467
+Forest: LAIRON L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	25	pass	Forest candidate: level 6, public BST 430, encounter 15. Compare potential to capture exposure without seeing stats.
+#26 frame 53136
+Forest: LAIRON L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	26	pass	Forest candidate: level 6, public BST 430, encounter 16. Compare potential to capture exposure without seeing stats.
+#27 frame 53779
+Forest: AZURILL L5; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	27	pass	Forest candidate: level 5, public BST 190, encounter 17. Compare potential to capture exposure without seeing stats.
+#28 frame 54414
+Forest: AZURILL L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	28	pass	Forest candidate: level 6, public BST 190, encounter 18. Compare potential to capture exposure without seeing stats.
+#29 frame 55085
+Forest: AZURILL L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	29	pass	Forest candidate: level 6, public BST 190, encounter 19. Compare potential to capture exposure without seeing stats.
+#30 frame 55730
+Forest: AZURILL L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	30	pass	Forest candidate: level 6, public BST 190, encounter 20. Compare potential to capture exposure without seeing stats.
+#31 frame 56375
+Forest: LAIRON L8; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	31	pass	Forest candidate: level 8, public BST 430, encounter 21. Compare potential to capture exposure without seeing stats.
+#32 frame 57612
+Forest: LAIRON L6; commit on capture, without checking its stats | map 1000 level 7 HP 27/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: catch
+commit	32	pass	Forest candidate: level 6, public BST 430, encounter 22. Compare potential to capture exposure without seeing stats.
+#33 frame 58257
+Forest: MILOTIC L8; commit on capture, without checking its stats | map 1000 level 7 HP 27/29 status 00 bag [34, 79]
+legal: catch pass keep
+Alternative: pass
+commit	33	catch	Forest candidate: level 8, public BST 540, encounter 23. Compare potential to capture exposure without seeing stats.
+#34 frame 58257
+wild capture: 4 throws in budget, HP 27/29; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	34	ball	Spend one reserved capture attempt without attacking the wild target.
+#35 frame 59166
+wild capture: 3 throws in budget, HP 27/29; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	35	ball	Spend one reserved capture attempt without attacking the wild target.
+#36 frame 59809
+wild capture: 2 throws in budget, HP 11/29; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	36	flee	Break off a catch when another observed hit would knock out the lead.
+#37 frame 59959
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 11/29 status 00 bag [34, 79]
+legal: press center
+Alternative: press
+commit	37	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#38 frame 69456
+battle trainer wins=1 map=1000 | CHARMELEON L7 HP 29/29 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[29, 18, 8, 18, 14, 14] status=00
+vs NATU L9 bar 48/48 public types=[14, 2] BST=320
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=3 slower=8. Not observed enemy speed.
+1: DIZZY PUNCH power=70 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+2: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=6525 transitions=38892 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=9486,clear=3068,ko=1540 2:n=4608,value=9625,clear=3110,ko=1498 3:n=1536,value=7901,clear=877,ko=659 4:n=1536,value=7976,clear=882,ko=654
+Alternative: move1
+commit	38	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 69834
+battle trainer wins=1 map=1000 | CHARMELEON L7 HP 29/29 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[29, 18, 8, 18, 14, 14] status=00
+vs NATU L9 bar 24/48 public types=[14, 2] BST=320
+Exposure: since previous prompt HP 29 -> 29, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=3 slower=8. Not observed enemy speed.
+1: DIZZY PUNCH power=70 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+2: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+3: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=300 transitions=20483 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=13086,clear=4051,ko=557 2:n=4608,value=14405,clear=4362,ko=246 3:n=1536,value=12791,clear=1324,ko=212 4:n=1536,value=12752,clear=1320,ko=216
+Alternative: move1
+commit	39	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=70111 wins=1 status=t47,45: lead fainted

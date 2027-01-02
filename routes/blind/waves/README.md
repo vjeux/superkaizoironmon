@@ -339,6 +339,14 @@ The most interesting choice was [decision 135](434179/442700/442747.txt): accept
 
 [Jolteon 435,999](434179/435900/435999.txt) reached a different wall after 59 victories. Castform's Sand Stream left it at 2/165 HP. Ice Beam landed first but failed to finish Castform, which used Bind. This happened in Rock Tunnel, not in Celadon. [Stock audit](434179/435900/435999.badges.tsv): 367,214 masks, LE16 SHA-256 `ecf94c1fa56289c4d74befc40c578f189b9960bdbc0cb2807e17bb29f5428926`.
 
+## Wave 446,467: a basement escape and eleven more trainer wins
+
+[Games 446,467–458,754](446467/README.md) include 12,288 originals, 104,558 reviewed choices and 176 flagged games. There were 149 holds and two no-starter records. 450 beat Rick and Doug, 260 reached Pewter Gym, 36 beat Brock and three reached Route 25. None beat Surge. [Charizard 457,560](446467/457500/457560.txt) used Aurora Beam against Latias in Vermilion Gym. The super-effective hit also dropped Attack, but Rock Slide still ended the run. [Gardevoir 448,056](446467/448000/448056.txt) chose Psychic over an Antidote at 27/108 HP. Kingdra survived and used Hyper Beam on Route 6.
+
+[Feraligatr 453,671](446467/453600/453671.txt) had already used one ball when pivoting in Viridian Forest. Wild Sandslash used Mean Look on the first basement floor of Mt Moon and the next Run was refused. The level-27 runner was at 90/116 HP and the level-11 wild Pokémon was within the legal limit. Healing would have spent a turn without removing the trap. No Mt Moon catch or earlier helper had been used. The [continuation](446467/continued-453671/453671.txt) spent one ball to escape. Sandslash became the sole uninspected field partner. The guard counts all floors as one catch area; going downstairs never gives another helper slot.
+
+The run advanced from 18 victories to 29. In Misty's Gym, Nidoking repeatedly used Double Team and survived with five columns on its bar. Sacred Fire was empty; Feraligatr chose Petal Dance at 5/136 HP. Sludge Bomb landed first. No replay of the loss or change to the original held row. The [verified extension](446467/continued-453671/index.tsv) preserved all 209,198 earlier masks, LE16 SHA-256 `a7be467698aaf04037178d3b166f90c96aa4645c532657d18c86872346112243`, and all 93 previous decisions. [Whole tape](446467/continued-453671/453671.route) · [165 choices reviewed](446467/continued-453671/453671.tsv). Both cores matched through frame 289,048, check stream SHA-256 `3b4099e3055a7f435974151c82b9e311da77b7aed54ea179ad3c1f897a3d14d5`. New games use the basement guard from 507,907.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

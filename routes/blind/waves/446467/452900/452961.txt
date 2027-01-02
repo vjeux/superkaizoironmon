@@ -1,0 +1,68 @@
+#1 frame 9841
+Bedroom PC withdrawn; bag IDs [76]
+battle lab wins=0 map=4003 | BELLOSSOM L5 HP 24/24 PRESSURE effective [hp,atk,def,spe,spa,spd]=[24, 17, 11, 11, 14, 12] status=00
+vs KAKUNA L8 bar 48/48 public types=[6, 3] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=8 slower=15. Not observed enemy speed.
+1: TELEPORT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+2: COMET PUNCH power=18 acc=85 type=0 prio=0 contact PP 15 physical ability-adjusted acc=85
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3280 transitions=19444 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=6649,clear=1487,ko=1105 3:n=1056,value=4730,clear=455,ko=601 4:n=2592,value=6762,clear=1509,ko=1083
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10402
+battle lab wins=0 map=4003 | BELLOSSOM L5 HP 15/24 PRESSURE effective [hp,atk,def,spe,spa,spd]=[24, 17, 11, 11, 14, 12] status=00
+vs KAKUNA L8 bar 28/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 24 -> 15, opposing bar 48 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=8 slower=15. Not observed enemy speed.
+1: TELEPORT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+2: COMET PUNCH power=18 acc=85 type=0 prio=0 contact PP 15 physical ability-adjusted acc=85
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=138 transitions=12225 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=10329,clear=2191,ko=401 3:n=1056,value=5019,clear=475,ko=581 4:n=2592,value=11868,clear=2489,ko=103
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36044
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BELLOSSOM L7 PRESSURE [30, 23, 13, 14, 17, 15] ["TELEPORT", "COMET PUNCH", "ARM THRUST", "CRUNCH"] strength=12922
+Checkpoint: crossing-v1 estimated scout minus keep value -0.003419; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [76, 111, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 37903
+wild STEELIX L8: flee or spend medicine; HP 7/30 status=00
+item2: id=13 heal=20
+item3: id=30 heal=50
+item4: id=44 heal=20
+legal: flee item2 item3 item4
+Alternative: flee
+commit	4	item2	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 38795
+wild STEELIX L8: flee or spend medicine; HP 18/30 status=00
+item2: id=30 heal=50
+item3: id=44 heal=20
+legal: flee item2 item3
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 40111
+battle trainer wins=1 map=1000 | BELLOSSOM L7 HP 18/30 PRESSURE effective [hp,atk,def,spe,spa,spd]=[30, 23, 13, 14, 17, 15] status=00
+vs SNUBBULL L9 bar 48/48 public types=[0, 0] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: TELEPORT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: COMET PUNCH power=18 acc=85 type=0 prio=0 contact PP 15 physical ability-adjusted acc=85
+3: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+item2: bag id=30 heal=50
+item3: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2 item3
+Tree: nodes=2815 transitions=32863 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(3) cure=None weather=None 2:n=1536,value=9889,clear=1114,ko=422 3:n=4608,value=10817,clear=3616,ko=992 4:n=1536,value=9892,clear=1116,ko=420 5:n=4608,value=10511,clear=3487,ko=1121
+Alternative: item3
+commit	6	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40244 wins=1 status=t47,45: lead fainted

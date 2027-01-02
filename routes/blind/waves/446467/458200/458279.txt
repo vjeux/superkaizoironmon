@@ -1,0 +1,124 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | CHINCHOU L5 HP 21/21 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[21, 13, 15, 7, 13, 6] status=00
+vs ANORITH L8 bar 48/48 public types=[5, 6] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+2: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=75
+3: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2465 transitions=13958 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=2162,clear=182,ko=586 2:n=2304,value=3336,clear=747,ko=1557 3:n=768,value=2284,clear=189,ko=579 4:n=2304,value=2337,clear=576,ko=1728
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10235
+battle lab wins=0 map=4003 | CHINCHOU L5 HP 21/21 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[21, 13, 15, 1, 13, 6] status=40
+vs ANORITH L8 bar 2/48 public types=[5, 6] BST=355
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+2: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 14 physical ability-adjusted acc=75
+3: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=350 transitions=8322 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=7659,clear=495,ko=273 2:n=768,value=7254,clear=472,ko=296 3:n=2304,value=7859,clear=1519,ko=785 4:n=2304,value=7859,clear=1519,ko=785
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 25681
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild ARCANINE L6: flee or spend medicine; HP 17/26 status=10
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26737
+wild WEEZING L5: flee or spend medicine; HP 17/26 status=10
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27022
+wild WEEZING L5: flee or spend medicine; HP 12/26 status=10
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 36771
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CHINCHOU L7 MAGMA ARMOR [26, 16, 19, 8, 16, 7] ["FIRE BLAST", "IRON TAIL", "BONEMERANG", "ROCK THROW"] strength=5488
+Checkpoint: crossing-v1 estimated scout minus keep value +0.031206; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 26/26 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 37604
+Forest: METANG L8; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 420, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 38357
+Forest: RAPIDASH L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 500, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 39405
+Forest: SCEPTILE L8; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [13]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 530, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 39405
+wild capture: 4 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 40114
+wild capture: 3 throws in budget, HP 20/26; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+Exposure: item0: If the observed 6 HP loss repeats: failed throw or failed escape -> 14 HP; heal 20 then take a hit -> 20 HP; heal then two hits -> 14 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 40745
+wild capture: 2 throws in budget, HP 12/26; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+Exposure: item0: If the observed 8 HP loss repeats: failed throw or failed escape -> 4 HP; heal 20 then take a hit -> 18 HP; heal then two hits -> 10 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 41430
+wild capture: 1 throws in budget, HP 6/26; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+Exposure: item0: If the observed 8 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 18 HP; heal then two hits -> 10 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0
+Alternative: ball
+commit	13	item0	Survive another observed hit before risking a throw.
+#14 frame 42100
+wild capture: 1 throws in budget, HP 17/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	14	ball	Spend one reserved capture attempt without attacking the wild target.
+#15 frame 43133
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 11/26 status 00 bag []
+legal: press center
+Alternative: press
+commit	15	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#16 frame 51845
+battle trainer wins=1 map=1000 | CHINCHOU L7 HP 6/26 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[26, 16, 19, 8, 16, 7] status=00
+vs ZANGOOSE L9 bar 48/48 public types=[0, 0] BST=458
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+2: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=75
+3: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1165 transitions=16330 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-338,clear=72,ko=1464 2:n=1536,value=-345,clear=71,ko=1465 3:n=4608,value=-346,clear=212,ko=4396 4:n=4608,value=-370,clear=205,ko=4403
+Alternative: move4
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=51965 wins=1 status=t47,45: lead fainted

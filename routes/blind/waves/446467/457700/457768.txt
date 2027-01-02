@@ -1,0 +1,88 @@
+#1 frame 10017
+Bedroom PC withdrawn; bag IDs [22]
+battle lab wins=0 map=4003 | MAGNEMITE L5 HP 23/23 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[23, 12, 10, 7, 10, 11] status=00
+vs ONIX L8 bar 48/48 public types=[5, 4] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+2: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1539 transitions=14197 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=3605,clear=894,ko=1698 2:n=1056,value=3247,clear=336,ko=720 3:n=2592,value=5660,clear=1289,ko=1303
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10509
+battle lab wins=0 map=4003 | MAGNEMITE L5 HP 23/23 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[23, 12, 10, 7, 10, 11] status=00
+vs ONIX L8 bar 11/48 public types=[5, 4] BST=385
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+2: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 19 special ability-adjusted acc=100
+4: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=101 transitions=8289 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=9723,clear=2070,ko=522 2:n=1056,value=8764,clear=769,ko=287 3:n=2592,value=11220,clear=2355,ko=237
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11222
+level-up: BONE RUSH power=25 acc=80 type=4 prio=0
+1: SIGNAL BEAM power=75 acc=100 type=6 prio=0
+2: AEROBLAST power=100 acc=95 type=2 prio=0
+3: WATER PULSE power=60 acc=100 type=11 prio=0
+4: SHOCK WAVE power=60 acc=0 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26581
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MINUN L5: flee or spend medicine; HP 27/29 status=01
+item0: id=22 heal=50
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28311
+wild MINUN L5: flee or spend medicine; HP 27/29 status=01
+item0: id=22 heal=50
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 28530
+wild MINUN L5: flee or spend medicine; HP 27/29 status=01
+item0: id=22 heal=50
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 28547
+wild capture: 5 throws in budget, HP 27/29; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	7	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#8 frame 29318
+wild MINUN L5: flee or spend medicine; HP 27/29 status=01
+item0: id=22 heal=50
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 29337
+wild capture: 4 throws in budget, HP 27/29; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	9	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#10 frame 39083
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+Checkpoint: keep the legal runner; the Route 1 helper is not a candidate.
+wild NUMEL L6: flee or spend medicine; HP 27/29 status=00
+item0: id=22 heal=50
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+Checkpoint: trapped after rejected Run. Ball types [4], bag [22, 94, 13], available medicines [(0, 22, 50), (2, 13, 20)].
+ended: frames=39100 wins=1 status=t49,60: confirmed wild escape lock: review remaining legal resources
