@@ -1,0 +1,152 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [31]
+battle lab wins=0 map=4003 | GOLBAT L5 HP 18/18 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[18, 14, 15, 10, 17, 13] status=00
+vs CLEFAIRY L8 bar 48/48 public types=[0, 0] BST=323
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=3 slower=37. Not observed enemy speed.
+1: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+2: DOUBLE TEAM power=0 acc=0 type=0 prio=0 PP 15 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1007 transitions=16680 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=2184,clear=1428,ko=4629
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10461
+battle lab wins=0 map=4003 | GOLBAT L5 HP 17/18 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[18, 14, 15, 10, 17, 13] status=00
+vs CLEFAIRY L8 bar 8/48 public types=[0, 0] BST=323
+Exposure: since previous prompt HP 18 -> 17, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=3 slower=37. Not observed enemy speed.
+1: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+2: DOUBLE TEAM power=0 acc=0 type=0 prio=0 PP 15 status ability-adjusted acc=100
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 4 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=31 heal=200
+Exposure: observed weather damage, estimate 1 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=43 transitions=9277 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 4:n=3072,value=10376,clear=2599,ko=473 5:n=3072,value=5817,clear=1563,ko=1509
+Alternative: item0
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11023
+level-up: SWALLOW power=0 acc=0 type=0 prio=0
+1: SUNNY DAY power=0 acc=0 type=10 prio=0
+2: DOUBLE TEAM power=0 acc=0 type=0 prio=0
+3: MEMENTO power=0 acc=100 type=17 prio=0
+4: WATER SPOUT power=150 acc=100 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36320
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GOLBAT L7 SYNCHRONIZE [21, 17, 19, 12, 22, 16] ["SUNNY DAY", "DOUBLE TEAM", "MEMENTO", "WATER SPOUT"] strength=11712
+Checkpoint: crossing-v1 estimated scout minus keep value -0.019672; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 21/21 status 00 bag [31, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 37868
+wild BARBOACH L5: flee or spend medicine; HP 18/21 status=00
+item0: id=31 heal=200
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39187
+battle trainer wins=1 map=1000 | GOLBAT L7 HP 18/21 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[21, 17, 19, 12, 22, 16] status=00
+vs PICHU L9 bar 48/48 public types=[13, 13] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=10 slower=13. Not observed enemy speed.
+1: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+2: DOUBLE TEAM power=0 acc=0 type=0 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 5 special ability-adjusted acc=100
+item0: bag id=31 heal=200
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item0 item1
+Tree: nodes=774 transitions=29433 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 4:n=6144,value=12418,clear=5403,ko=740 5:n=6144,value=10700,clear=4765,ko=1372
+Alternative: item1
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 39939
+battle trainer wins=1 map=1000 | GOLBAT L7 HP 17/21 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[21, 17, 19, 12, 22, 16] status=00
+vs BELDUM L9 bar 48/48 public types=[8, 14] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+2: DOUBLE TEAM power=0 acc=0 type=0 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 4 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=31 heal=200
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4 item0 item1
+Tree: nodes=2056 transitions=33230 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 4:n=6144,value=9098,clear=4075,ko=1938 5:n=6144,value=8467,clear=3852,ko=2194
+Alternative: item1
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40275
+battle trainer wins=1 map=1000 | GOLBAT L7 HP 1/21 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[21, 17, 19, 12, 22, 16] status=00
+vs BELDUM L9 bar 45/48 public types=[8, 14] BST=300
+Exposure: since previous prompt HP 17 -> 1, opposing bar 48 -> 45. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+2: DOUBLE TEAM power=0 acc=0 type=0 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 3 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=31 heal=200
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4 item0 item1
+Tree: nodes=290 transitions=21093 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 4:n=6144,value=-950,clear=13,ko=6110 5:n=6144,value=717,clear=685,ko=5408
+Alternative: move4
+commit	8	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 40959
+battle trainer wins=1 map=1000 | GOLBAT L7 HP 5/21 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[21, 17, 19, 12, 22, 16] status=00
+vs BELDUM L9 bar 45/48 public types=[8, 14] BST=300
+Exposure: since previous prompt HP 1 -> 5, opposing bar 45 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+2: DOUBLE TEAM power=0 acc=0 type=0 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 3 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=31 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4 item0
+Tree: nodes=123 transitions=18400 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 4:n=6144,value=-991,clear=3,ko=6139 5:n=6144,value=-917,clear=33,ko=6109
+Alternative: move4
+commit	9	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 41714
+battle trainer wins=1 map=1000 | GOLBAT L7 HP 16/21 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[21, 17, 19, 12, 22, 16] status=00
+vs BELDUM L9 bar 45/48 public types=[8, 14] BST=300
+Exposure: since previous prompt HP 5 -> 16, opposing bar 45 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+2: DOUBLE TEAM power=0 acc=0 type=0 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 3 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=44 transitions=12946 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=-967,clear=24,ko=12258
+Alternative: move1
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 42044
+battle trainer wins=1 map=1000 | GOLBAT L7 HP 7/21 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[21, 17, 19, 12, 22, 16] status=00
+vs BELDUM L9 bar 27/48 public types=[8, 14] BST=300
+Exposure: since previous prompt HP 16 -> 7, opposing bar 45 -> 27. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+2: DOUBLE TEAM power=0 acc=0 type=0 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+3: MEMENTO power=0 acc=100 type=17 prio=0 PP 10 status ability-adjusted acc=100
+4: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 2 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=15 transitions=12984 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=-976,clear=8,ko=12248
+Alternative: move1
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=42161 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,105 @@
+#1 frame 9824
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | DODRIO L5 HP 21/21 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[21, 12, 11, 17, 18, 10] status=00
+vs LILEEP L8 bar 48/48 public types=[5, 12] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=5 slower=10. Not observed enemy speed.
+1: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80
+2: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=30
+3: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=75
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3232 transitions=17265 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2592,value=3668,clear=909,ko=1681 3:n=1056,value=2495,clear=277,ko=778 4:n=2592,value=4991,clear=1162,ko=1430
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10657
+battle lab wins=0 map=4003 | DODRIO L5 HP 21/21 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[21, 12, 5, 17, 18, 10] status=00
+vs LILEEP L8 bar 21/48 public types=[5, 12] BST=355
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=5 slower=10. Not observed enemy speed.
+1: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80
+2: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=30
+3: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 14 physical ability-adjusted acc=75
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=273 transitions=9825 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2592,value=7254,clear=1598,ko=994 3:n=1056,value=6442,clear=587,ko=469 4:n=2592,value=10807,clear=2277,ko=315
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36896
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: DODRIO L7 EARLY BIRD [26, 16, 13, 21, 23, 12] ["KINESIS", "FISSURE", "FACADE", "IRON TAIL"] strength=17892
+Checkpoint: crossing-v1 estimated scout minus keep value +0.009505; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 26/26 status 00 bag [31, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37815
+Forest: TRAPINCH L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [31, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 290, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38602
+Forest: TRAPINCH L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [31, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 290, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 39376
+Forest: POLIWRATH L8; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [31, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 500, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 39376
+wild capture: 4 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 40333
+wild capture: 3 throws in budget, HP 8/26; a failed throw gives the opponent a turn.
+item0: id=31 heal=200
+item1: id=13 heal=20
+Exposure: item0: If the observed 18 HP loss repeats: failed throw or failed escape -> 0 HP; heal 200 then take a hit -> 8 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 18 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 8 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0 item1
+Alternative: ball
+commit	8	item1	Survive another observed hit before risking a throw.
+#9 frame 41014
+wild capture: 3 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 41853
+wild capture: 2 throws in budget, HP 12/26; a failed throw gives the opponent a turn.
+item0: id=31 heal=200
+Exposure: item0: If the observed 18 HP loss repeats: failed throw or failed escape -> 0 HP; heal 200 then take a hit -> 8 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0
+Alternative: ball
+commit	10	item0	Survive another observed hit before risking a throw.
+#11 frame 42544
+wild capture: 2 throws in budget, HP 13/26; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	11	flee	Break off a catch when another observed hit would knock out the lead.
+#12 frame 42694
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 13/26 status 00 bag []
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 50998
+battle trainer wins=1 map=1000 | DODRIO L7 HP 26/26 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[26, 16, 13, 21, 23, 12] status=00
+vs CORSOLA L9 bar 48/48 public types=[11, 5] BST=380
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+2: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=30
+3: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: IRON TAIL power=100 acc=75 type=8 prio=0 contact PP 15 physical ability-adjusted acc=75
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=17362 transitions=55963 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=5608,clear=2540,ko=3317 4:n=6144,value=6237,clear=2807,ko=3103
+Alternative: move3
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=51267 wins=1 status=t47,45: lead fainted

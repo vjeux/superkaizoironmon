@@ -1,0 +1,138 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [26]
+battle lab wins=0 map=4003 | BEAUTIFLY L5 HP 23/23 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[23, 11, 12, 14, 12, 7] status=00
+vs SENTRET L8 bar 48/48 public types=[0, 0] BST=215
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+2: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2017 transitions=16462 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=4404,clear=934,ko=1370 2:n=768,value=1944,clear=170,ko=598 3:n=2304,value=7041,clear=1386,ko=918 4:n=768,value=3439,clear=256,ko=512
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10171
+battle lab wins=0 map=4003 | BEAUTIFLY L5 HP 23/23 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[23, 11, 12, 14, 12, 7] status=00
+vs SENTRET L8 bar 23/48 public types=[0, 0] BST=215
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+2: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 4 special ability-adjusted acc=100
+4: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=331 transitions=11313 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=10181,clear=1923,ko=381 2:n=768,value=6465,clear=429,ko=339 3:n=2304,value=12197,clear=2264,ko=40 4:n=768,value=8882,clear=567,ko=201
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 35873
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BEAUTIFLY L6 FLASH FIRE [26, 12, 13, 16, 13, 8] ["EXTREMESPEED", "STRING SHOT", "ERUPTION", "CONFUSION"] strength=8960
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 26/26 status 00 bag [26, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36778
+Forest: GRUMPIG L6; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 470, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37551
+Forest: GRUMPIG L6; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 470, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38324
+Forest: SNEASEL L6; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 430, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 39117
+Forest: GRUMPIG L8; commit on capture, without checking its stats | map 1000 level 6 HP 26/26 status 00 bag [26, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 470, encounter 4. Compare potential to capture exposure without seeing stats.
+#8 frame 39117
+wild capture: 4 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40176
+wild capture: 3 throws in budget, HP 5/26; a failed throw gives the opponent a turn.
+item0: id=26 heal=50
+item1: id=13 heal=20
+Exposure: item0: If the observed 21 HP loss repeats: failed throw or failed escape -> 0 HP; heal 50 then take a hit -> 5 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 21 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 4 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0 item1
+Alternative: ball
+commit	9	item1	Survive another observed hit before risking a throw.
+#10 frame 40863
+wild capture: 3 throws in budget, HP 12/26; a failed throw gives the opponent a turn.
+item0: id=26 heal=50
+Exposure: item0: If the observed 21 HP loss repeats: failed throw or failed escape -> 0 HP; heal 50 then take a hit -> 5 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item0
+Alternative: ball
+commit	10	item0	Survive another observed hit before risking a throw.
+#11 frame 41464
+wild capture: 3 throws in budget, HP 14/26; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	11	flee	Break off a catch when another observed hit would knock out the lead.
+#12 frame 41614
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 14/26 status 00 bag []
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 49302
+battle trainer wins=1 map=1000 | BEAUTIFLY L6 HP 26/26 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[26, 12, 13, 16, 13, 8] status=00
+vs HOUNDOOM L9 bar 48/48 public types=[17, 10] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+2: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=16232 transitions=53141 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=2056,clear=804,ko=3782 2:n=2064,value=1594,clear=249,ko=1555 3:n=5136,value=1992,clear=794,ko=3817
+Alternative: move3
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 49701
+battle trainer wins=1 map=1000 | BEAUTIFLY L6 HP 18/26 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[26, 12, 13, 16, 13, 8] status=80
+vs HOUNDOOM L9 bar 41/48 public types=[17, 10] BST=500
+Exposure: since previous prompt HP 26 -> 18, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+2: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1302 transitions=30050 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=-986,clear=5,ko=5131 2:n=2064,value=-1000,clear=0,ko=2064 3:n=5136,value=-989,clear=4,ko=5132
+Alternative: move3
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 50033
+battle trainer wins=1 map=1000 | BEAUTIFLY L6 HP 8/26 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[26, 12, 13, 16, 13, 8] status=80
+vs HOUNDOOM L9 bar 34/48 public types=[17, 10] BST=500
+Exposure: since previous prompt HP 18 -> 8, opposing bar 41 -> 34. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 3 physical ability-adjusted acc=100
+2: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=27 transitions=15647 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=-1000,clear=0,ko=5136 2:n=2064,value=-1000,clear=0,ko=2064 3:n=5136,value=-1000,clear=0,ko=5136
+Alternative: move3
+commit	15	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=50261 wins=1 status=t47,45: lead fainted

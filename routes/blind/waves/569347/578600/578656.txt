@@ -1,0 +1,97 @@
+#1 frame 9841
+Bedroom PC withdrawn; bag IDs [37]
+battle lab wins=0 map=4003 | SCEPTILE L5 HP 21/21 PRESSURE effective [hp,atk,def,spe,spa,spd]=[21, 15, 11, 11, 13, 22] status=00
+vs KAKUNA L8 bar 48/48 public types=[6, 3] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=8 slower=15. Not observed enemy speed.
+1: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=762 transitions=14460 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=9185,clear=804,ko=252 2:n=2592,value=9868,clear=2108,ko=484 4:n=2592,value=10803,clear=2284,ko=308
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10251
+battle lab wins=0 map=4003 | SCEPTILE L5 HP 18/21 PRESSURE effective [hp,atk,def,spe,spa,spd]=[21, 15, 11, 11, 13, 22] status=00
+vs KAKUNA L8 bar 18/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 21 -> 18, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=8 slower=15. Not observed enemy speed.
+1: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=59 transitions=8270 predictor=pressure reply-window-loss=Some(3) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=12386,clear=2584,ko=8 2:n=1056,value=12343,clear=1051,ko=5 4:n=2592,value=12450,clear=2592,ko=0
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10780
+level-up: WHIRLPOOL power=15 acc=70 type=11 prio=0
+1: TAKE DOWN power=90 acc=85 type=0 prio=0 contact
+2: STOMP power=65 acc=100 type=0 prio=0 contact
+3: BELLY DRUM power=0 acc=0 type=0 prio=0
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36619
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SCEPTILE L7 PRESSURE [25, 19, 14, 15, 17, 28] ["TAKE DOWN", "STOMP", "WHIRLPOOL", "FIRE PUNCH"] strength=15960
+Checkpoint: crossing-v1 estimated scout minus keep value +0.006652; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 25/25 status 00 bag [37, 17, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37563
+Forest: VENOMOTH L6; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [37, 17, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 450, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37773
+wild VENOMOTH L6: flee or spend medicine; HP 18/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 37979
+wild VENOMOTH L6: flee or spend medicine; HP 11/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 38319
+wild VENOMOTH L6: flee or spend medicine; HP 11/25 status=40
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 38468
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 11/25 status 40 bag [37, 17, 13]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 45856
+wild VENOMOTH L8: flee or spend medicine; HP 16/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 47104
+battle trainer wins=1 map=1000 | SCEPTILE L7 HP 16/25 PRESSURE effective [hp,atk,def,spe,spa,spd]=[25, 19, 14, 15, 17, 28] status=00
+vs PUPITAR L9 bar 48/48 public types=[5, 4] BST=410
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: TAKE DOWN power=90 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: STOMP power=65 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+4: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=19640 transitions=55340 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=3125,clear=373,ko=1036 2:n=4608,value=3364,clear=1178,ko=3028 3:n=4608,value=3692,clear=1299,ko=2960 4:n=1536,value=3136,clear=372,ko=1033
+Alternative: move2
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=47492 wins=1 status=t47,45: lead fainted

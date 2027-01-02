@@ -418,6 +418,23 @@ The [same practice cases with trainer XP](../FRONTIER.md) reduced the estimated 
 
 [Cloyster #559977](557059/559900/559977.txt) had no usable medicine at the final menu in Rock Tunnel. Every scored attack had zero surviving clears. Ice Punch knocked out Weezing, but the next send-out was Banette, so the end-of-turn burn still applied. There was no way to avoid that tick by winning the duel. [Independent badge audit](557059/559900/559977.badges.tsv), 57 trainer victories and 370,462 masks, LE16 SHA-256 `c70ec333a0f2f37ace8537d10ce2bd12a1de7e34a837d2f7d940e5bd55fceb83`. The useful question is how to arrive at the fight with a status cure or enough HP to survive it.
 
+## Wave 569,347: six runs past Surge, one reached Erika
+
+[Games 569,347–581,634](569347/README.md) include 106,376 decisions, 150 flags, 117 holds and six no-starter records. Of 12,288 assignments, 445 cleared the first two Forest trainers, 247 reached Pewter Gym, 49 beat Brock and 11 reached Route 25. The [two rolling windows](569347/STRATEGY.md) show 206 vs 214 Boulder Badges, 24 vs 36 Route 25 arrivals and one vs two Celadon Gym arrivals. This wave alone is not evidence of sustained improvement.
+
+[Venusaur #576336](569347/576300/576336.txt#L4731) entered Celadon Gym with 188/188 HP and 64 wins. It defeated all seven regular trainers but entered Erika's fight paralyzed at 97/201 HP with Muddy Water and Mega Drain empty. After Aipom fell, Sableye survived long enough to recover from 5 to 33 columns. Only Faint Attack remained at 9 HP. Aerial Ace landed before Venusaur could move. **Three badges**, not four, despite 71 trainer wins and 513,138 frames.
+
+|Run|Last obstacle|Stock badge audit and expanded controller SHA-256 (LE16)|
+|---|---|---|
+|[Electrode 572329](569347/572300/572329.txt)|Tower rival, paralyzed at 19/187. Altaria used Swift before Thunderbolt.|[60 wins](569347/572300/572329.badges.tsv) `f98c193afa5912f79d60a59edd327828aa57d834400e572bfb57108d79327ed7`|
+|[Arcanine 573147](569347/573100/573147.txt)|Poisoned at 26/117 before finishing Raichu. Fainted walking toward the Tea stop, before the planned Center.|[63 wins](569347/573100/573147.badges.tsv) `f01cf8f3dd74329ef76a5a2c5c752f2f78c3e88d1a100e1f79d912071444e17e`|
+|[Crobat 573445](569347/573400/573445.txt)|Rock Tunnel, 14/162. Porygon2 used Crush Claw before Body Slam.|[52 wins](569347/573400/573445.badges.tsv) `16a6adbeab6c0e7466aa3a0abfb5caae4497438cdf65ea50d99449d392219701`|
+|[Starmie 575839](569347/575800/575839.txt)|Route 9. Extrasensory did not finish Slaking; Rock Blast ended it.|[48 wins](569347/575800/575839.badges.tsv) `4667a1dfad731e94ec0fb8c88630d6adbd6a11f071c0aae623b599fd6dde23f0`|
+|[Venusaur 576336](569347/576300/576336.txt)|Erika's Sableye.|[71 wins](569347/576300/576336.badges.tsv) `ba7e1e2f6445ebacd4d28b6afc9c31738c1a0759ec9b69067616cc4939535c68`|
+|[Blissey 577304](569347/577300/577304.txt)|Rock Tunnel, 3/128. Body Slam beat Seviper but poison finished Blissey when Ariados came out.|[55 wins](569347/577300/577304.badges.tsv) `688cd1c0e2b1c364efed41170beb29d6faf1a912d8318f9af79c961526924a18`|
+
+Five of six had poison or paralysis at the last decision. With so few entrants that does not estimate the population rate. It does identify two distinct mechanisms: unavoidable damage after a knockout, and poison on a walk where a legal Center may be closer than the next story objective.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

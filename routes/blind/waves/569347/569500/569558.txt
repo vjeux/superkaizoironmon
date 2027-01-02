@@ -1,0 +1,318 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [43]
+battle lab wins=0 map=4003 | WINGULL L5 HP 21/21 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[21, 8, 11, 9, 7, 12] status=00
+vs TORCHIC L8 bar 48/48 public types=[10, 10] BST=310
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+3: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2217 transitions=16763 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=2920,clear=763,ko=1829 2:n=2592,value=4716,clear=1109,ko=1483 4:n=1056,value=2592,clear=285,ko=771
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10433
+battle lab wins=0 map=4003 | WINGULL L5 HP 14/21 MARVEL SCALE effective [hp,atk,def,spe,spa,spd]=[21, 8, 11, 9, 7, 12] status=00
+vs TORCHIC L8 bar 12/48 public types=[10, 10] BST=310
+Exposure: since previous prompt HP 21 -> 14, opposing bar 48 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=4 slower=39. Not observed enemy speed.
+1: OUTRAGE power=90 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+3: REFRESH power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=162 transitions=10271 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=10163,clear=2159,ko=433 2:n=2592,value=11864,clear=2480,ko=112 4:n=1056,value=9440,clear=823,ko=233
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26365
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild HOUNDOOM L3: flee or spend medicine; HP 11/23 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27242
+wild HOUNDOOM L5: flee or spend medicine; HP 11/23 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 36761
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: WINGULL L6 MARVEL SCALE [23, 8, 13, 10, 8, 13] ["OUTRAGE", "BONEMERANG", "REFRESH", "SHOCK WAVE"] strength=4420
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 23/23 status 00 bag [43, 35, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 37874
+Forest: ARCANINE L8; commit on capture, without checking its stats | map 1000 level 6 HP 23/23 status 00 bag [43, 35, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 555, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 37874
+wild capture: 4 throws in budget, HP 23/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 38719
+wild capture: 3 throws in budget, HP 12/23; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 11 HP loss repeats: failed throw or failed escape -> 1 HP; heal 20 then take a hit -> 12 HP; heal then two hits -> 1 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39348
+wild capture: 2 throws in budget, HP 5/23; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 11 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 12 HP; heal then two hits -> 1 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	9	item2	Survive another observed hit before risking a throw.
+#10 frame 40038
+wild capture: 2 throws in budget, HP 15/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 53357
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | ARCANINE L8 HP 47/47 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[47, 34, 11, 15, 18, 12] status=00
+vs NOCTOWL L9 bar 48/48 public types=[0, 2] BST=442
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=3780 transitions=35237 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2064,value=11166,clear=1604,ko=460 3:n=5136,value=11633,clear=4128,ko=1008 4:n=5136,value=11967,clear=4227,ko=908
+Alternative: move3
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53735
+battle trainer wins=1 map=1000 | ARCANINE L8 HP 47/47 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[47, 34, 11, 15, 18, 12] status=00
+vs NOCTOWL L9 bar 25/48 public types=[0, 2] BST=442
+Exposure: since previous prompt HP 47 -> 47, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 14 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=412 transitions=23944 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2064,value=13522,clear=1882,ko=182 3:n=5136,value=13882,clear=4789,ko=347 4:n=5136,value=13642,clear=4710,ko=426
+Alternative: move4
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54096
+battle trainer wins=1 map=1000 | ARCANINE L8 HP 47/47 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[47, 34, 11, 15, 18, 12] status=00
+vs NOCTOWL L9 bar 18/48 public types=[0, 2] BST=442
+Exposure: since previous prompt HP 47 -> 47, opposing bar 25 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 14 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=350 transitions=20804 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=13631,clear=4714,ko=422 3:n=2064,value=13578,clear=1890,ko=174 4:n=5136,value=14684,clear=5001,ko=135
+Alternative: move1
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54437
+battle trainer wins=1 map=1000 | ARCANINE L8 HP 47/47 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[47, 34, 11, 15, 18, 12] status=01
+vs NOCTOWL L9 bar 18/48 public types=[0, 2] BST=442
+Exposure: since previous prompt HP 47 -> 47, opposing bar 18 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 14 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=6798 transitions=46562 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=11091,clear=3879,ko=1040 3:n=2064,value=11096,clear=1560,ko=417 4:n=5136,value=11384,clear=3962,ko=957
+Alternative: move1
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54753
+battle trainer wins=1 map=1000 | ARCANINE L8 HP 41/47 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[47, 34, 11, 15, 18, 12] status=01
+vs NOCTOWL L9 bar 18/48 public types=[0, 2] BST=442
+Exposure: since previous prompt HP 47 -> 41, opposing bar 18 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=3 slower=29. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 14 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=6580 transitions=45705 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=10837,clear=3875,ko=1065 3:n=2064,value=10746,clear=1545,ko=439 4:n=5136,value=11181,clear=3975,ko=965
+Alternative: move1
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 56114
+battle trainer wins=1 map=1000 | ARCANINE L10 HP 32/56 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[56, 41, 13, 17, 22, 14] status=00
+vs GARDEVOIR L9 bar 48/48 public types=[14, 14] BST=518
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 13 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1363 transitions=31304 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=10672,clear=4016,ko=1120 3:n=5136,value=10666,clear=4010,ko=1126 4:n=2064,value=9967,clear=1518,ko=546
+Alternative: move3
+commit	16	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 56557
+battle trainer wins=1 map=1000 | ARCANINE L10 HP 23/56 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[56, 41, 13, 17, 22, 14] status=00
+vs GARDEVOIR L9 bar 22/48 public types=[14, 14] BST=518
+Exposure: since previous prompt HP 32 -> 23, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 19 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 13 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=80 transitions=16568 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=11010,clear=4187,ko=949 3:n=5136,value=9808,clear=3793,ko=1343 4:n=2064,value=9230,clear=1446,ko=618
+Alternative: move3
+commit	17	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 57854
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 12 HP 32/65 status 00 bag [43, 35, 108, 220]
+legal: press center
+Alternative: press
+commit	18	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#19 frame 66128
+battle trainer wins=2 map=1000 | ARCANINE L12 HP 65/65 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[65, 49, 14, 19, 25, 16] status=00
+vs RATICATE L11 bar 48/48 public types=[0, 0] BST=413
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=667 transitions=22238 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14249,clear=1975,ko=89 3:n=5136,value=14402,clear=4962,ko=174 4:n=5136,value=14797,clear=5030,ko=106
+Alternative: move3
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 66602
+battle trainer wins=2 map=1000 | ARCANINE L12 HP 52/65 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[65, 49, 14, 19, 25, 16] status=00
+vs RATICATE L11 bar 48/48 public types=[0, 0] BST=413
+Exposure: since previous prompt HP 65 -> 52, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 14 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=703 transitions=22427 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13103,clear=1890,ko=174 3:n=5136,value=13518,clear=4836,ko=300 4:n=5136,value=14307,clear=5034,ko=102
+Alternative: move3
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 67617
+battle trainer wins=2 map=1000 | ARCANINE L13 HP 44/70 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[70, 52, 15, 20, 27, 18] status=00
+vs CHIMECHO L11 bar 48/48 public types=[14, 14] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 13 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=660 transitions=27023 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13196,clear=4808,ko=328 3:n=5136,value=13435,clear=4892,ko=244 4:n=2064,value=12904,clear=1899,ko=165
+Alternative: move1
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 67960
+battle trainer wins=2 map=1000 | ARCANINE L13 HP 44/70 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[70, 52, 15, 20, 27, 18] status=00
+vs CHIMECHO L11 bar 34/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 44 -> 44, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 13 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=342 transitions=25755 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13296,clear=4821,ko=315 3:n=5136,value=12975,clear=4731,ko=405 4:n=2064,value=12865,clear=1887,ko=177
+Alternative: move3
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 68303
+battle trainer wins=2 map=1000 | ARCANINE L13 HP 37/70 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[70, 52, 15, 20, 27, 18] status=00
+vs CHIMECHO L11 bar 1/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 44 -> 37, opposing bar 34 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 19 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 13 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=7 transitions=12524 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13675,clear=4997,ko=139 3:n=5136,value=13675,clear=4997,ko=139 4:n=2064,value=13583,clear=1997,ko=67
+Alternative: move3
+commit	23	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 69207
+battle trainer wins=2 map=1000 | ARCANINE L14 HP 35/74 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[74, 56, 16, 22, 29, 18] status=00
+vs SUDOWOODO L11 bar 48/48 public types=[5, 5] BST=410
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 18 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 13 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=507 transitions=21960 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12283,clear=1847,ko=217 3:n=5136,value=12196,clear=4573,ko=563 4:n=5136,value=13376,clear=4919,ko=217
+Alternative: move3
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 69640
+battle trainer wins=2 map=1000 | ARCANINE L14 HP 27/74 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[74, 56, 16, 22, 29, 18] status=20
+vs SUDOWOODO L11 bar 48/48 public types=[5, 5] BST=410
+Exposure: since previous prompt HP 35 -> 27, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 18 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 13 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=4595 transitions=42548 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8870,clear=1405,ko=612 3:n=5136,value=9079,clear=3566,ko=1467 4:n=5136,value=9398,clear=3666,ko=1367
+Alternative: move3
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 70183
+battle trainer wins=2 map=1000 | ARCANINE L14 HP 23/74 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[74, 56, 16, 22, 29, 18] status=20
+vs SUDOWOODO L11 bar 46/48 public types=[5, 5] BST=410
+Exposure: since previous prompt HP 27 -> 23, opposing bar 48 -> 46. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 18 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 13 physical ability-adjusted acc=90
+Exposure: observed weather damage, estimate 4 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1149 transitions=35337 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=7042,clear=2886,ko=2250 3:n=2064,value=6838,clear=1131,ko=933 4:n=5136,value=7309,clear=2960,ko=2176
+Alternative: move1
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 70713
+battle trainer wins=2 map=1000 | ARCANINE L14 HP 6/74 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[74, 56, 16, 22, 29, 18] status=20
+vs SUDOWOODO L11 bar 44/48 public types=[5, 5] BST=410
+Exposure: since previous prompt HP 23 -> 6, opposing bar 46 -> 44. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 18 special ability-adjusted acc=100
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: RETURN power=1 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+4: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 13 physical ability-adjusted acc=90
+Exposure: observed weather damage, estimate 4 HP per turn, up to 3 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1 transitions=12336 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=-964,clear=13,ko=5123 3:n=2064,value=-993,clear=1,ko=2063 4:n=5136,value=837,clear=667,ko=4469
+Alternative: move1
+commit	27	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=70823 wins=2 status=done: lead fainted

@@ -1,0 +1,288 @@
+#1 frame 10035
+Bedroom PC withdrawn; bag IDs [37]
+battle lab wins=0 map=4003 | GARDEVOIR L5 HP 22/22 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[22, 17, 9, 15, 17, 15] status=00
+vs MAGNEMITE L8 bar 48/48 public types=[13, 8] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=5 slower=15. Not observed enemy speed.
+1: MILK DRINK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: WISH power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4
+Tree: nodes=185 transitions=10500 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=11775,clear=2918,ko=154 4:n=3072,value=6752,clear=1783,ko=1289
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10722
+level-up: TEETER DANCE power=0 acc=100 type=0 prio=0
+1: MILK DRINK power=0 acc=0 type=0 prio=0
+2: WISH power=0 acc=100 type=0 prio=0
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36177
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GARDEVOIR L7 LIGHTNINGROD [26, 22, 10, 19, 21, 19] ["MILK DRINK", "WISH", "DRAGON RAGE", "FRENZY PLANT"] strength=9120
+Checkpoint: crossing-v1 estimated scout minus keep value +0.030554; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 26/26 status 00 bag [37, 189, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37117
+Forest: GOLDUCK L6; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [37, 189, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37935
+Forest: TAUROS L8; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [37, 189, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 490, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 37935
+wild capture: 4 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38836
+wild capture: 3 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 51592
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | TAUROS L8 HP 32/32 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[32, 20, 27, 9, 13, 25] status=00
+vs ARBOK L9 bar 48/48 public types=[3, 3] BST=438
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 5 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+3: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=35304 transitions=94431 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9854,clear=2892,ko=149 2:n=5136,value=9790,clear=2941,ko=226 4:n=2064,value=8754,clear=952,ko=83
+Alternative: move2
+commit	8	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 52104
+battle trainer wins=1 map=1000 | TAUROS L8 HP 28/32 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[32, 20, 27, 9, 13, 25] status=00
+vs ARBOK L9 bar 34/48 public types=[3, 3] BST=438
+Exposure: since previous prompt HP 32 -> 28, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 4 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+3: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=12540 transitions=84754 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12408,clear=4517,ko=319 2:n=2064,value=11779,clear=1725,ko=204 4:n=5136,value=12219,clear=4324,ko=304
+Alternative: move4
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52616
+battle trainer wins=1 map=1000 | TAUROS L8 HP 24/32 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[32, 20, 27, 9, 13, 25] status=00
+vs ARBOK L9 bar 20/48 public types=[3, 3] BST=438
+Exposure: since previous prompt HP 28 -> 24, opposing bar 34 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 3 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+3: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=5150 transitions=59820 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13127,clear=4892,ko=206 2:n=2064,value=12364,clear=1866,ko=184 4:n=5136,value=12732,clear=4713,ko=346
+Alternative: move4
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53130
+battle trainer wins=1 map=1000 | TAUROS L8 HP 19/32 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[32, 20, 27, 9, 13, 25] status=00
+vs ARBOK L9 bar 4/48 public types=[3, 3] BST=438
+Exposure: since previous prompt HP 24 -> 19, opposing bar 20 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 2 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+3: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=586 transitions=29819 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13356,clear=5009,ko=125 2:n=5136,value=12914,clear=4882,ko=249 4:n=2064,value=12834,clear=1938,ko=122
+Alternative: move2
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 54479
+battle trainer wins=1 map=1000 | TAUROS L10 HP 21/38 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[38, 25, 33, 11, 16, 31] status=00
+vs SOLROCK L9 bar 48/48 public types=[5, 14] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 1 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+3: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=17564 transitions=66826 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9834,clear=3562,ko=612 2:n=5136,value=9994,clear=3595,ko=575 4:n=2064,value=9565,clear=1406,ko=284
+Alternative: move1
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54731
+battle trainer wins=1 map=1000 | TAUROS L10 HP 16/38 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[38, 25, 33, 11, 16, 31] status=00
+vs SOLROCK L9 bar 48/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 21 -> 16, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 1 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+3: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=14531 transitions=58806 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=6888,clear=2540,ko=1544 2:n=5136,value=7265,clear=2642,ko=1379 4:n=2064,value=6171,clear=943,ko=769
+Alternative: move1
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54984
+battle trainer wins=1 map=1000 | TAUROS L10 HP 11/38 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[38, 25, 33, 11, 16, 31] status=00
+vs SOLROCK L9 bar 48/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 16 -> 11, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 1 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 3 physical ability-adjusted acc=50
+3: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=8431 transitions=50052 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=4286,clear=1593,ko=2377 2:n=5136,value=4797,clear=1772,ko=2202 4:n=2064,value=3133,clear=503,ko=1191
+Alternative: move1
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55237
+battle trainer wins=1 map=1000 | TAUROS L10 HP 6/38 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[38, 25, 33, 11, 16, 31] status=00
+vs SOLROCK L9 bar 48/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 11 -> 6, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 1 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 2 physical ability-adjusted acc=50
+3: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=15942 transitions=54872 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=1536,value=3376,clear=263,ko=526 2:n=4608,value=3569,clear=885,ko=1555 4:n=1536,value=3406,clear=276,ko=519 5:n=4608,value=5186,clear=1275,ko=579
+Alternative: move2
+commit	15	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55927
+battle trainer wins=1 map=1000 | TAUROS L10 HP 21/38 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[38, 25, 33, 11, 16, 31] status=00
+vs SOLROCK L9 bar 48/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 6 -> 21, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 1 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 2 physical ability-adjusted acc=50
+3: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=15405 transitions=57827 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=5495,clear=1487,ko=578 2:n=5136,value=5717,clear=1554,ko=551 4:n=2064,value=5276,clear=570,ko=258
+Alternative: move1
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 56176
+battle trainer wins=1 map=1000 | TAUROS L10 HP 16/38 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[38, 25, 33, 11, 16, 31] status=00
+vs SOLROCK L9 bar 48/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 21 -> 16, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 1 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 1 physical ability-adjusted acc=50
+3: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=9968 transitions=55137 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=2645,clear=566,ko=1338 2:n=5136,value=2897,clear=653,ko=1288 4:n=2064,value=2395,clear=189,ko=514
+Alternative: move1
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 56429
+battle trainer wins=1 map=1000 | TAUROS L10 HP 11/38 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[38, 25, 33, 11, 16, 31] status=00
+vs SOLROCK L9 bar 48/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 16 -> 11, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 1 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 0 physical ability-adjusted acc=50 unavailable
+3: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=822 transitions=51431 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=-54,clear=3,ko=3474 4:n=6144,value=97,clear=10,ko=2994
+Alternative: move1
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 56775
+battle trainer wins=1 map=1000 | TAUROS L10 HP 6/38 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[38, 25, 66, 11, 16, 31] status=00
+vs SOLROCK L9 bar 48/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 11 -> 6, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 1 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 0 physical ability-adjusted acc=50 unavailable
+3: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 39 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=207 transitions=32656 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=-585,clear=3,ko=5004 4:n=6144,value=-620,clear=5,ko=5096
+Alternative: move4
+commit	19	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 57430
+battle trainer wins=1 map=1000 | TAUROS L10 HP 1/38 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[38, 25, 66, 11, 16, 31] status=00
+vs SOLROCK L9 bar 37/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 6 -> 1, opposing bar 48 -> 37. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 0 physical ability-adjusted acc=85 unavailable
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 0 physical ability-adjusted acc=50 unavailable
+3: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 39 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4
+Tree: nodes=3 transitions=15389 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=-860,clear=0,ko=11527
+Alternative: move3
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 57754
+battle trainer wins=1 map=1000 | TAUROS L10 HP 1/38 CUTE CHARM effective [hp,atk,def,spe,spa,spd]=[38, 25, 99, 11, 16, 31] status=00
+vs SOLROCK L9 bar 37/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 1 -> 1, opposing bar 37 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 0 physical ability-adjusted acc=85 unavailable
+2: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 0 physical ability-adjusted acc=50 unavailable
+3: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+4: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 38 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 4, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4
+Tree: nodes=2 transitions=12288 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=12288,value=-432,clear=0,ko=9187
+Alternative: move3
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=57859 wins=1 status=t47,45: lead fainted

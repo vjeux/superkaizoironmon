@@ -1,0 +1,152 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [67]
+battle lab wins=0 map=4003 | MARILL L5 HP 23/23 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[23, 8, 9, 12, 5, 8] status=00
+vs ARON L8 bar 48/48 public types=[8, 5] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=4 slower=28. Not observed enemy speed.
+1: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 30 physical ability-adjusted acc=100
+3: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2189 transitions=16631 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=5,clear=233,ko=2839 3:n=3072,value=-535,clear=108,ko=2964
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10644
+battle lab wins=0 map=4003 | MARILL L5 HP 14/23 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[23, 8, 9, 12, 5, 8] status=00
+vs ARON L8 bar 8/48 public types=[8, 5] BST=330
+Exposure: since previous prompt HP 23 -> 14, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=4 slower=28. Not observed enemy speed.
+1: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 29 physical ability-adjusted acc=100
+3: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=99 transitions=10058 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=9119,clear=2312,ko=760 3:n=3072,value=2082,clear=707,ko=2365
+Alternative: move3
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11534
+level-up: ENDURE power=0 acc=0 type=0 prio=3
+1: PSYCH UP power=0 acc=0 type=0 prio=0
+2: MAGNITUDE power=1 acc=100 type=4 prio=0
+3: SWIFT power=60 acc=0 type=0 prio=0
+4: ATTRACT power=0 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 15380
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild BLAZIKEN L5: flee or spend medicine; HP 21/28 status=00
+item1: id=28 heal=80
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 15582
+wild BLAZIKEN L5: flee or spend medicine; HP 16/28 status=00
+item1: id=28 heal=80
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 15860
+wild BLAZIKEN L5: flee or spend medicine; HP 6/28 status=00
+item1: id=28 heal=80
+legal: flee item1
+Alternative: flee
+commit	6	item1	Treat urgent damage or status in battle before attempting another escape.
+#7 frame 38670
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MARILL L7 OWN TEMPO [28, 10, 11, 15, 6, 9] ["PSYCH UP", "MAGNITUDE", "SWIFT", "ATTRACT"] strength=2160
+Checkpoint: crossing-v1 estimated scout minus keep value +0.068656; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 28/28 status 00 bag [67, 13]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 39586
+Forest: TOGEPI L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [67, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 8, public BST 245, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 40441
+Forest: AZURILL L8; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [67, 13]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 8, public BST 190, encounter 2. Compare potential to capture exposure without seeing stats.
+#10 frame 41286
+Forest: GRUMPIG L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [67, 13]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 470, encounter 3. Compare potential to capture exposure without seeing stats.
+#11 frame 41616
+wild GRUMPIG L6: flee or spend medicine; HP 5/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	11	item1	Treat urgent damage or status in battle before attempting another escape.
+#12 frame 42468
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 3/28 status 00 bag [67]
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 50746
+battle trainer wins=1 map=1000 | MARILL L7 HP 28/28 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[28, 10, 11, 15, 6, 9] status=00
+vs ARTICUNO L9 bar 48/48 public types=[15, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=2 slower=36. Not observed enemy speed.
+1: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 30 physical ability-adjusted acc=100
+3: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+4: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=7669 transitions=56103 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=12288,value=630,clear=710,ko=9746
+Alternative: move1
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 51028
+battle trainer wins=1 map=1000 | MARILL L7 HP 28/28 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[28, 10, 11, 15, 6, 9] status=00
+vs ARTICUNO L9 bar 41/48 public types=[15, 2] BST=580
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=2 slower=36. Not observed enemy speed.
+1: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 30 physical ability-adjusted acc=100
+3: SWIFT power=60 acc=0 type=0 prio=0 PP 19 physical ability-adjusted acc=100
+4: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3412 transitions=46988 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=12288,value=2571,clear=2882,ko=9406
+Alternative: move1
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 51458
+battle trainer wins=1 map=1000 | MARILL L7 HP 20/28 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[28, 10, 11, 15, 6, 9] status=00
+vs ARTICUNO L9 bar 36/48 public types=[15, 2] BST=580
+Exposure: since previous prompt HP 28 -> 20, opposing bar 41 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=2 slower=36. Not observed enemy speed.
+1: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 30 physical ability-adjusted acc=100
+3: SWIFT power=60 acc=0 type=0 prio=0 PP 18 physical ability-adjusted acc=100
+4: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4118 transitions=47482 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=12288,value=403,clear=1113,ko=11006
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 52035
+battle trainer wins=1 map=1000 | MARILL L7 HP 3/28 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[28, 10, 11, 15, 6, 9] status=00
+vs ARTICUNO L9 bar 31/48 public types=[15, 2] BST=580
+Exposure: since previous prompt HP 20 -> 3, opposing bar 36 -> 31. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=2 slower=36. Not observed enemy speed.
+1: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 30 physical ability-adjusted acc=100
+3: SWIFT power=60 acc=0 type=0 prio=0 PP 17 physical ability-adjusted acc=100
+4: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=34 transitions=16205 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=12288,value=-998,clear=1,ko=12287
+Alternative: move1
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=52153 wins=1 status=t47,45: lead fainted

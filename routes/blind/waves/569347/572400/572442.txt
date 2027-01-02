@@ -1,0 +1,97 @@
+#1 frame 9801
+Bedroom PC withdrawn; bag IDs [22]
+battle lab wins=0 map=4003 | ZANGOOSE L5 HP 21/21 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[21, 8, 13, 13, 13, 18] status=00
+vs WHISCASH L8 bar 48/48 public types=[11, 4] BST=468
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=3 slower=34. Not observed enemy speed.
+1: MIST power=0 acc=0 type=15 prio=0 PP 30 status ability-adjusted acc=100
+2: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=863 transitions=11991 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=9467,clear=2396,ko=676 4:n=3072,value=6941,clear=1824,ko=1248
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10589
+level-up: WATER SPOUT power=150 acc=100 type=11 prio=0
+1: MIST power=0 acc=0 type=15 prio=0
+2: PROTECT power=0 acc=0 type=0 prio=3
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0
+4: BLIZZARD power=120 acc=70 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36416
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ZANGOOSE L8 LIQUID OOZE [28, 10, 17, 19, 18, 25] ["WATER SPOUT", "PROTECT", "FRENZY PLANT", "BLIZZARD"] strength=24548
+Checkpoint: crossing-v1 estimated scout minus keep value -0.043782; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 28/28 status 00 bag [22, 209, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39053
+battle trainer wins=1 map=1000 | ZANGOOSE L8 HP 28/28 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[28, 10, 17, 19, 18, 25] status=00
+vs EEVEE L9 bar 48/48 public types=[0, 0] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 5 special ability-adjusted acc=100
+2: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2588 transitions=34054 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13858,clear=4863,ko=273 3:n=2064,value=12697,clear=1826,ko=238 4:n=5136,value=13192,clear=4665,ko=471
+Alternative: move4
+commit	4	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 39468
+battle trainer wins=1 map=1000 | ZANGOOSE L8 HP 11/28 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[28, 10, 17, 19, 18, 25] status=00
+vs EEVEE L9 bar 42/48 public types=[0, 0] BST=325
+Exposure: since previous prompt HP 28 -> 11, opposing bar 48 -> 42. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 4 special ability-adjusted acc=100
+2: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+item0: bag id=22 heal=50
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item2
+Tree: nodes=198 transitions=16969 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=1536,value=-991,clear=1,ko=1535 3:n=4608,value=-970,clear=10,ko=4598 4:n=1536,value=-980,clear=2,ko=1534 5:n=4608,value=-868,clear=44,ko=4564
+Alternative: move3
+commit	5	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40088
+battle trainer wins=1 map=1000 | ZANGOOSE L8 HP 12/28 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[28, 10, 17, 19, 18, 25] status=00
+vs EEVEE L9 bar 42/48 public types=[0, 0] BST=325
+Exposure: since previous prompt HP 11 -> 12, opposing bar 42 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 4 special ability-adjusted acc=100
+2: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+item0: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=141 transitions=16845 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1536,value=-990,clear=1,ko=1535 3:n=4608,value=-964,clear=12,ko=4596 4:n=1536,value=-972,clear=3,ko=1533 5:n=4608,value=-877,clear=41,ko=4567
+Alternative: move3
+commit	6	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40805
+battle trainer wins=1 map=1000 | ZANGOOSE L8 HP 12/28 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[28, 10, 17, 19, 18, 25] status=00
+vs EEVEE L9 bar 42/48 public types=[0, 0] BST=325
+Exposure: since previous prompt HP 12 -> 12, opposing bar 42 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=2 slower=7. Not observed enemy speed.
+1: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 4 special ability-adjusted acc=100
+2: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1565 transitions=26028 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=1329,clear=356,ko=1708 3:n=5136,value=1477,clear=946,ko=4190 4:n=5136,value=2071,clear=1162,ko=3974
+Alternative: move3
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40938 wins=1 status=t47,45: lead fainted
