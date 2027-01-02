@@ -88,6 +88,7 @@ pub(super) struct Intel {
     replica: transform::Trace,
     storm: storm::Storm,
     pub delayed: tree::Clock,
+    pub perish: tree::Countdown,
     pub observed: Reply,
     pub interrupted: Option<String>,
     // Built from the hash-checked stock reference and already displayed moves.
@@ -717,6 +718,7 @@ impl Intel {
             post_ko_residual: self.post_ko_residual,
             storm_ticks: self.storm_ticks(),
             delayed: self.delayed.pending,
+            perish: self.perish,
             repeat_id: self
                 .tells
                 .last

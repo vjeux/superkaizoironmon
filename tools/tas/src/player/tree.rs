@@ -15,6 +15,8 @@ pub(crate) use delayed::{Clock, Delayed};
 mod gym;
 mod hiding;
 mod opponent;
+mod perish;
+pub(crate) use perish::Countdown;
 mod reserve;
 pub(crate) mod smart;
 use super::setup;
@@ -102,6 +104,7 @@ pub struct Context {
     pub post_ko_residual: bool,
     pub storm_ticks: [u8; 2],
     pub delayed: Option<Delayed>,
+    pub perish: Countdown,
     /// Use a prior clean bar delta to constrain hypothetical same-class bulk.
     pub share_hits: bool,
     pub pp_reserve: bool,
@@ -1608,6 +1611,7 @@ impl Tree<'_> {
             path[len] = (node, a as u8);
             len += 1;
             self.apply(&mut p, w, r, t, a);
+            self.ctx.perish.end_turn(&mut p, self.ctx.post_ko_residual);
             self.steps += 1;
             if p.hp == 0 || p.enemy == 0 || t == HORIZON - 1 {
                 break;

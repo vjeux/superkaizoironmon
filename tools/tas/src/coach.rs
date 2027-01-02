@@ -109,10 +109,13 @@ fn a_forced_struggle_cannot_queue_hail_against_the_next_trainer() {
 }
 pub fn battle_event(text: &str, hp: u32) {
     SEAT.with_borrow_mut(|seat| {
-        if let Some(s) = seat
-            && s.pending.is_some()
-        {
-            validate_queued_slot(&mut s.pending, text);
+        if let Some(s) = seat {
+            // Observe every displayed line, even across a level-up or lesson
+            // prompt that consumes the previous turn's event buffer.
+            s.intel.perish.observe(text.trim());
+            if s.pending.is_some() {
+                validate_queued_slot(&mut s.pending, text);
+            }
         }
     });
     if !text.starts_with("FOE ")
@@ -1300,7 +1303,15 @@ impl Play {
                 if s.intel.gym_tail>0 {info.push_str(&format!("Exposure: Pewter continuation with {} foes after this one. Price the remaining Potion against HP carried forward.\n",s.intel.gym_tail));}
                 let count:u8=if map==1000{match wins{1|3=>2,2|4=>3,_=>1}}else{1};
                 s.intel.reserves=count.saturating_sub(s.intel.sent.max(1));
-                s.intel.post_ko_residual=(fighting_leader && (1..6).contains(&s.intel.sent)) || (map==1000 && s.intel.sent>0 && s.intel.reserves>0) || (tunnel_trio && (1..3).contains(&s.intel.sent));
+                // The only trainer on the first Tower visit is the five-slot
+                // rival. Seeing fewer than five send-outs proves at least one
+                // remains, even if an earlier switch inflated the count. Do
+                // not infer an identity, or inspect any opposing party data.
+                let tower_clock=s.intel.perish.tower_reserve(map,state.celadon_wins,s.intel.sent);
+                s.intel.post_ko_residual=(fighting_leader && (1..6).contains(&s.intel.sent)) || (map==1000 && s.intel.sent>0 && s.intel.reserves>0) || (tunnel_trio && (1..3).contains(&s.intel.sent)) || tower_clock;
+                if let Some(n)=s.intel.perish.remaining() {
+                    info.push_str(&format!("Exposure: our displayed Perish count is {n}. Finish before the countdown expires. Another send-out expected after KO: {}.\n",s.intel.post_ko_residual));
+                }
                 if let Some(hit)=s.intel.delayed.pending {
                     let name=if hit.id==353 {"Doom Desire"} else {"Future Sight"};
                     info.push_str(&format!("Exposure: announced {name} due in {} turn(s), even if its user has fainted. Damage is estimated from the original matchup.\n",hit.turns));
