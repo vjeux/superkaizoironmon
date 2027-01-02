@@ -117,6 +117,11 @@ fn travel_model(
 struct Probe {
     earlier: bool,
     more_balls: bool,
+    // Separate, matched stopping-rule experiment. Neither flag changes
+    // the ball budget, target threshold, or how a previous trial runs.
+    stop_at_eighty: bool,
+    retreat_hurt: bool,
+    stops: [bool; 2],
     can_change: [bool; 2],
     caught: bool,
 }
@@ -162,6 +167,12 @@ fn travel_probe(
     let mut gap = 0;
     let mut buff = 0;
     for step in 0..160 {
+        if step == 80 {
+            probe.stops[0] = true;
+            if probe.stop_at_eighty {
+                break;
+            }
+        }
         if gap < 7 {
             gap += 1;
             if g.get(100) >= 5 {
@@ -243,6 +254,13 @@ fn travel_probe(
         }
         if seek || p.hp * 2 < max {
             break;
+        }
+        // This is after an escape, never a free switch out of an encounter.
+        if step + 1 < 160 && p.hp * 4 < max * 3 {
+            probe.stops[1] = true;
+            if probe.retreat_hurt {
+                break;
+            }
         }
     }
     Some(p)

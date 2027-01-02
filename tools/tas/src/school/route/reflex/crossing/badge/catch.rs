@@ -30,7 +30,14 @@ impl Row {
         }
     }
 }
-fn sample(t: &Tables, key: u64, budget: usize, shift: bool, rows: &mut [Row; 2]) -> bool {
+fn sample(
+    t: &Tables,
+    key: u64,
+    budget: usize,
+    shift: bool,
+    stopping: bool,
+    rows: &mut [Row; 2],
+) -> bool {
     let mut g = Dice(key);
     let s = species(t, &mut g);
     let l = 7 + g.get(3);
@@ -56,17 +63,27 @@ fn sample(t: &Tables, key: u64, budget: usize, shift: bool, rows: &mut [Row; 2])
     let q = travel(&mut base);
     // A comparison can safely skip identical whole trajectories. Eligibility
     // is decided on the common prefix, not by whether capture succeeds.
-    if base.can_change.iter().any(|&x| x) {
+    let exposed = |probe: Probe| {
+        if stopping {
+            probe.stops
+        } else {
+            probe.can_change
+        }
+    };
+    let change = exposed(base);
+    if change.iter().any(|&x| x) {
         let old = evaluate(q, base.caught);
         for (i, row) in rows.iter_mut().enumerate() {
-            if base.can_change[i] {
+            if change[i] {
                 let mut option = Probe {
-                    earlier: i == 0,
-                    more_balls: i == 1,
+                    earlier: !stopping && i == 0,
+                    more_balls: !stopping && i == 1,
+                    stop_at_eighty: stopping && i == 0,
+                    retreat_hurt: stopping && i == 1,
                     ..Default::default()
                 };
                 let q = travel(&mut option);
-                assert!(option.can_change[i]);
+                assert!(exposed(option)[i]);
                 row.add(old, evaluate(q, option.caught));
             }
         }
@@ -79,6 +96,7 @@ pub(in crate::school) fn run(
     budget: usize,
     offset: u64,
     shift: bool,
+    stopping: bool,
 ) -> Result<()> {
     if !(192..=12288).contains(&budget) || offset.checked_add(n).is_none() || n == 0 {
         return Err("invalid paired run".into());
@@ -96,7 +114,7 @@ pub(in crate::school) fn run(
                     let mut local = [Row::default(); 2];
                     let mut k = 0;
                     for id in (i as u64..n).step_by(workers) {
-                        k += u64::from(sample(t, offset + id, budget, shift, &mut local));
+                        k += u64::from(sample(t, offset + id, budget, shift, stopping, &mut local));
                     }
                     (k, local)
                 })
@@ -110,7 +128,12 @@ pub(in crate::school) fn run(
             }
         }
     });
-    for (variant, row) in ["level6-bst515", "eight-balls"].into_iter().zip(rows) {
+    let variants = if stopping {
+        ["eighty-steps", "retreat-below-75"]
+    } else {
+        ["level6-bst515", "eight-balls"]
+    };
+    for (variant, row) in variants.into_iter().zip(rows) {
         let r = row.score;
         assert!(r.n <= scouts);
         assert_eq!(r.clear[0] + r.gained, r.clear[1] + r.lost);

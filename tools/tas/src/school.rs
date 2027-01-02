@@ -420,13 +420,17 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> 
             mode.starts_with("forest-sets-"),
         );
     }
-    if matches!(mode, "catch-smart" | "catch-shift") {
+    if matches!(
+        mode,
+        "catch-smart" | "catch-shift" | "stop-smart" | "stop-shift"
+    ) {
         return route::reflex::crossing::badge::catch::run(
             &tab,
             n,
             tree_budget,
             offset,
             mode.ends_with("-shift"),
+            mode.starts_with("stop-"),
         );
     }
     if mode == "scout-recovery" {

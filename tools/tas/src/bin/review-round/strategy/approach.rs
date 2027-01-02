@@ -84,7 +84,7 @@ impl Approach {
         let action = if pre > search {
             "Measure the actual risky grass on the initial town trips, including the sample walk. Compare reducing crossings against the cost of missing a Potion."
         } else if self.rows[3][0] > self.rows[4][0] {
-            "Test a shorter elective search or an earlier retreat, counting the missed upgrades through Brock."
+            "Do not shorten the search just to save travel lives: [both paired tests](../../FOREST-STOPS.md) lost badges. Test reducing exposure without forgoing late catches, charging for recovery trips and medicine."
         } else {
             "Separate capture failures from the return walk and test escape versus extra throws. Count the effects on later field-partner resources."
         };

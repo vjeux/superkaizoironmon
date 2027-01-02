@@ -240,6 +240,8 @@ fn run() -> Result<()> {
             | "badge-equal-shift"
             | "catch-smart"
             | "catch-shift"
+            | "stop-smart"
+            | "stop-shift"
             | "forest-carry-smart"
             | "forest-carry-shift"
             | "forest-sets-smart"
