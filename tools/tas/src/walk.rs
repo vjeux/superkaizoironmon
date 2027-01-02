@@ -27,6 +27,7 @@ impl Bound {
         } else if (s.contains("CAN'T ESCAPE NOW!") && !s.starts_with("WILD "))
             || s.contains("TRAPPED IN THE VORTEX")
             || s.contains("WAS WRAPPED BY")
+            || (s.starts_with("WILD ") && s.contains(" CLAMPED ") && s.ends_with('!'))
             || s.contains("WAS CLAMPED BY")
             || s.contains("TRAPPED BY SAND TOMB")
             || s.contains("SQUEEZED BY")
@@ -38,6 +39,27 @@ impl Bound {
             self.denied = self.trapped;
         }
     }
+}
+#[test]
+fn clamp_needs_success_text_then_a_denied_run() {
+    let mut b = Bound::default();
+    for l in [
+        "WILD SALAMENCE APPEARED!",
+        "CAN'T ESCAPE!",
+        "WILD SALAMENCE USED CLAMP!",
+        "WILD SALAMENCE'S ATTACK MISSED!",
+        "CAN'T ESCAPE!",
+        "WILD SALAMENCE USED CLAMP!",
+    ] {
+        b.observe(l);
+        assert!(!b.trapped && !b.denied);
+    }
+    b.observe("WILD SALAMENCE CLAMPED SABLEYE!");
+    assert!(b.trapped && !b.denied);
+    b.observe("CAN'T ESCAPE!");
+    assert!(b.denied);
+    b.observe("SABLEYE WAS FREED FROM CLAMP!");
+    assert!(!b.trapped && !b.denied);
 }
 #[test]
 fn ordinary_run_failure_is_not_a_bind() {

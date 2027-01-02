@@ -273,6 +273,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
             | "route3254897"
             | "moon424916"
             | "moon453671"
+            | "moon471607"
             | "block120"
             | "pickup151"
             | "thief192"
@@ -299,7 +300,15 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         if game != "adapter/game.gba" || out != "000001" {
             return Err("only the pinned field interruption can be extended".into());
         }
-        let (prior, log_sha, keys_sha, count, explanation) = if order == "moon453671" {
+        let (prior, log_sha, keys_sha, count, explanation) = if order == "moon471607" {
+            (
+                "../coached471607",
+                "2757430dbcee15c8f4c4cac2f0475b9f91cbe8e2c2ec1b3a9ccfeec381766045",
+                "f487363fe4859e8010952d4035d20a9add4de9e0a2de872ff38f0242caa55bc1",
+                95,
+                "Checkpoint: preserve all 179882 inputs. The replay displayed successful Clamp on Sableye, then a denied Run. No earlier catches. Emergency ball for the sole field partner only.\n",
+            )
+        } else if order == "moon453671" {
             (
                 "../coached453671",
                 "e331a64371908bc3978123737c274fa2f0b064cf00a5563872665d18e919c6e3",
@@ -437,6 +446,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
             | "route3254897"
             | "moon424916"
             | "moon453671"
+            | "moon471607"
     ) {
         let stock = "../core.so";
         if crate::digest(&fs::read(stock)?)
@@ -454,7 +464,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
     }
     SEAT.set(Some(seat));
-    let result = if matches!(order, "moon424916" | "moon453671") {
+    let result = if matches!(order, "moon424916" | "moon453671" | "moon471607") {
         blind::charizard::resume(clean, order)
     } else if order == "route3254897" {
         blind::lapras::resume(clean)

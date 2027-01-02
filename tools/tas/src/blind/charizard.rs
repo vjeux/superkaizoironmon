@@ -1,4 +1,4 @@
-//! Two sealed Mt Moon interruptions. No restore, no scouting and no
+//! Sealed Mt Moon interruptions. No restore, no scouting and no
 //! replacement of a previous decision. The two originals and two new
 //! passive replays must agree before we can append any controller input.
 use super::*;
@@ -66,6 +66,27 @@ const BASEMENT: Hold = Hold {
     transcript: "9e64519a8623744c4b93ee5b7e432fb5ea39fe5c4fc6533257444140f9121721",
     deal: "dc8d8db68d250b20c3a990a81c9a7cee6c1b4eb6d369835409f6b05318c23763",
 };
+const CLAMP: Hold = Hold {
+    old: "../coached471607",
+    order: "132",
+    frames: 179882,
+    committed: 168358,
+    text_start: 172416,
+    stop: "frames=179882 wins=17 status=v5,6: field timeout, callback 8011115",
+    effect: "WILD SALAMENCE CLAMPED SABLEYE!",
+    map: 1001,
+    lead: 0,
+    opponent: "SALAMENCE",
+    balls: &[4],
+    after: "v19,5\n",
+    checks: "2e2528e04fb8efff55234bcaffeb72e7483aeb962b677df0571fef3a67de9c7e",
+    end: "81bffa2f0eb3f912c20827a86314ad09015ecb70b51d644efcf50dee1a0ad7de",
+    game: "67cf27e2e8538ae7bff9c65ab946e97e7f758e035fa8ecffd9bc6b168caa9ae3",
+    tape: "9ba2e55454b432b60df0b775dc53e7c1acae080b309bd797af27219cf122cd5e",
+    results: "b4a0d1b7ac6e9ce7e398cfedcccbc2d4437f6a4b31cd6120bf25276e277a0dd7",
+    transcript: "43c09f8a91c39ac90f14434c7fbbb55d45dc5d02d494e8ebd80c4e7daa1f6375",
+    deal: "4fdd49866f236061719889f46b613aef687383bd27737d89a7d3305c7809543f",
+};
 fn history(log: &str, pivot: bool) -> bool {
     let used = |token: &str| {
         log.lines()
@@ -108,9 +129,11 @@ pub(crate) fn resume(clean: &str, order: &str) -> Result<()> {
     let spec = match order {
         "moon424916" => &FIRST,
         "moon453671" => &BASEMENT,
+        "moon471607" => &CLAMP,
         _ => return Err("unrecognized Moon hold".into()),
     };
     let pivot = spec.lead == 160;
+    let clamp = order == "moon471607";
     let old = spec.old;
     let cart = fs::read(clean)?;
     let source = fs::read_to_string(format!("{old}/000001.route"))?;
@@ -126,7 +149,17 @@ pub(crate) fn resume(clean: &str, order: &str) -> Result<()> {
         || fs::read("draws.tsv")? != fs::read(format!("{old}/draws.tsv"))?
         || fs::read(format!("{old}/000001.start"))? != spec.order.as_bytes()
         || fs::read_to_string(format!("{old}/000001.result"))? != spec.stop
-        || !history(&log, pivot)
+        || if clamp {
+            !log.contains("Checkpoint: SABLEYE L8 THICK FAT ")
+                || !log.contains("Checkpoint: paid 1200 for six")
+                || !log.contains("commit\t3\tkeep\t")
+                || !log.contains("commit\t95\tmove2\t")
+                || log.contains("\tball\t")
+                || log.contains("\tcatch\t")
+                || !log.contains("WILD SALAMENCE USED CLAMP!\nCAN'T ESCAPE!\nCAN'T ESCAPE!")
+        } else {
+            !history(&log, pivot)
+        }
         || !log.ends_with(&format!("ended: {}\n", spec.stop))
     {
         return Err("not the preserved Mt Moon trap".into());
@@ -180,16 +213,27 @@ pub(crate) fn resume(clean: &str, order: &str) -> Result<()> {
         return Err("missing trap, refusal or exact endpoint".into());
     }
     let spent = u32::from(pivot);
+    // For the held Clamp run, resolve the visible runner through the clean
+    // species table instead of assuming a National Dex number is the game ID.
+    let lead = if clamp {
+        let id = c.read(MY, 2)? as usize;
+        if Rom::open(&cart)?.species(id)?.name != "SABLEYE" {
+            return Err("wrong runner at Clamp interruption".into());
+        }
+        id
+    } else {
+        spec.lead
+    };
     let mut p = Play {
         c,
         inputs,
         cart,
         straight: Some(Policy {
             blind: Some(Blind {
-                wins: 18,
+                wins: if clamp { 17 } else { 18 },
                 pewter_wins: 2,
                 route3_wins: 8,
-                runners: if pivot { vec![135, 160] } else { vec![6] },
+                runners: if pivot { vec![135, 160] } else { vec![lead] },
                 pivoted: pivot,
                 rescue_throws: spent,
                 route_balls: true,
@@ -202,15 +246,18 @@ pub(crate) fn resume(clean: &str, order: &str) -> Result<()> {
     };
     if p.map() != spec.map
         || p.cb() != 0x8011115
-        || p.control() != 0x802e44d
+        // The old field timeout can stop mid-refusal. settle() will still
+        // require the actual action menu before calling trap_ball().
+        || (!clamp && p.control() != 0x802e44d)
         || p.r(0x2022b4c, 4) & 8 != 0
         || p.r(0x2024029, 1) != 1
         || p.r(p.sb() + 0xfe4, 1) != 1
-        || p.r(MY, 2) as usize != spec.lead
+        || p.r(MY, 2) as usize != lead
         || p.r(MY + 40, 2) == 0
-        || p.r(MY + 42, 1) != 27
+        || (clamp && (p.r(MY+40,2)!=76 || p.r(MY+44,2)!=86 || p.r(MY+42,1)!=26))
+        || (!clamp && p.r(MY + 42, 1) != 27)
         || Rom::open(&p.cart)?.species(p.r(MY + 88, 2) as usize)?.name != spec.opponent
-        || p.r(MY + 130, 1) > 31
+        || p.r(MY + 130, 1) > p.r(MY+42,1)+4
         || p.ball_types() != spec.balls
         || (pivot && (p.r(MY + 130, 1) != 11 || p.r(MY + 40, 2) != 90))
     {
