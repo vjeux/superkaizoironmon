@@ -1,0 +1,188 @@
+#1 frame 9740
+Bedroom PC withdrawn; bag IDs [200]
+battle lab wins=0 map=4003 | PRIMEAPE L5 HP 23/23 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[23, 16, 8, 18, 12, 11] status=00
+vs HORSEA L8 bar 48/48 public types=[11, 11] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 20 status ability-adjusted acc=60
+2: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+3: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=967 transitions=16206 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=9130,clear=2335,ko=737 4:n=3072,value=9610,clear=2435,ko=637
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10415
+battle lab wins=0 map=4003 | PRIMEAPE L5 HP 2/23 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[23, 16, 8, 18, 12, 11] status=00
+vs HORSEA L8 bar 9/48 public types=[11, 11] BST=295
+Exposure: since previous prompt HP 23 -> 2, opposing bar 48 -> 9. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=3 slower=2. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 20 status ability-adjusted acc=60
+2: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+3: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 14 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=3 transitions=8048 predictor=pressure reply-window-loss=Some(21) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=7305,clear=1904,ko=1168 4:n=3072,value=12450,clear=3072,ko=0
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10929
+level-up: EXPLOSION power=250 acc=100 type=0 prio=0
+1: HYPNOSIS power=0 acc=60 type=14 prio=0
+2: SANDSTORM power=0 acc=0 type=5 prio=0
+3: MOONLIGHT power=0 acc=0 type=0 prio=0
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36372
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PRIMEAPE L7 RAIN DISH [29, 20, 10, 24, 15, 13] ["HYPNOSIS", "SANDSTORM", "MOONLIGHT", "THUNDERBOLT"] strength=9360
+Checkpoint: crossing-v1 estimated scout minus keep value +0.042566; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 29/29 status 00 bag [200, 201, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37275
+Forest: VENONAT L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [200, 201, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 305, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38042
+Forest: TREECKO L8; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [200, 201, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 310, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38810
+Forest: AMPHAROS L8; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [200, 201, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 500, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 38810
+wild capture: 4 throws in budget, HP 29/29; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 39783
+wild capture: 3 throws in budget, HP 29/29; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40412
+wild capture: 2 throws in budget, HP 20/29; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 9 HP loss repeats: failed throw or failed escape -> 11 HP; heal 20 then take a hit -> 20 HP; heal then two hits -> 11 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 41303
+wild capture: 1 throws in budget, HP 20/29; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 9 HP loss repeats: failed throw or failed escape -> 11 HP; heal 20 then take a hit -> 20 HP; heal then two hits -> 11 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 42020
+wild AMPHAROS L8: flee or spend medicine; HP 20/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	12	flee	Avoid exposure and preserve medicine on a wild encounter.
+#13 frame 42170
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 20/29 status 00 bag [200, 201, 13]
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#14 frame 50402
+battle trainer wins=1 map=1000 | PRIMEAPE L7 HP 29/29 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[29, 20, 10, 24, 15, 13] status=00
+vs CHARMELEON L9 bar 48/48 public types=[10, 10] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 20 status ability-adjusted acc=60
+2: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+3: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=14256 transitions=64404 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=8324,clear=3696,ko=2234 4:n=6144,value=7810,clear=3546,ko=2474
+Alternative: move4
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 50637
+battle trainer wins=1 map=1000 | PRIMEAPE L7 HP 29/29 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[29, 20, 10, 24, 15, 13] status=00
+vs CHARMELEON L9 bar 48/48 public types=[10, 10] BST=405
+Exposure: since previous prompt HP 29 -> 29, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 19 status ability-adjusted acc=60
+2: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+3: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=9029 transitions=61178 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=true reflect=false heal=None cure=None weather=None 4:n=12288,value=10297,clear=9050,ko=3178
+Alternative: move1
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 51167
+battle trainer wins=1 map=1000 | PRIMEAPE L7 HP 1/29 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[29, 20, 10, 24, 15, 13] status=00
+vs CHARMELEON L9 bar 33/48 public types=[10, 10] BST=405
+Exposure: since previous prompt HP 29 -> 1, opposing bar 48 -> 33. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 19 status ability-adjusted acc=60
+2: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+3: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 14 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+item3: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item2 item3
+Tree: nodes=1046 transitions=35423 predictor=smart-partial reply-window-loss=Some(28) next-order-hint=Some(true) asleep=false reflect=false heal=Some(3) cure=None weather=None 1:n=5136,value=4859,clear=2001,ko=3135 4:n=2064,value=-417,clear=82,ko=1982 5:n=5136,value=4133,clear=1804,ko=3332
+Alternative: item3
+commit	16	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 51405
+battle trainer wins=1 map=1000 | PRIMEAPE L7 HP 1/29 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[29, 20, 10, 24, 15, 13] status=00
+vs CHARMELEON L9 bar 33/48 public types=[10, 10] BST=405
+Exposure: since previous prompt HP 1 -> 1, opposing bar 33 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 18 status ability-adjusted acc=60
+2: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+3: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 14 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+item3: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item2 item3
+Tree: nodes=770 transitions=39983 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=Some(3) cure=None weather=None 4:n=6144,value=7462,clear=3429,ko=2715 5:n=6144,value=9303,clear=4195,ko=1949
+Alternative: move4
+commit	17	item3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 52385
+battle trainer wins=1 map=1000 | PRIMEAPE L7 HP 25/29 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[29, 20, 10, 16, 15, 13] status=00
+vs CHARMELEON L9 bar 33/48 public types=[10, 10] BST=405
+Exposure: since previous prompt HP 1 -> 25, opposing bar 33 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 18 status ability-adjusted acc=60
+2: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+3: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item2
+Tree: nodes=1743 transitions=28152 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=5136,value=4711,clear=1922,ko=3214 4:n=5136,value=3115,clear=1390,ko=3746 5:n=2064,value=2279,clear=459,ko=1605
+Alternative: move4
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 52683
+battle trainer wins=1 map=1000 | PRIMEAPE L7 HP 25/29 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[29, 20, 10, 16, 15, 13] status=00
+vs CHARMELEON L9 bar 33/48 public types=[10, 10] BST=405
+Exposure: since previous prompt HP 25 -> 25, opposing bar 33 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: HYPNOSIS power=0 acc=60 type=14 prio=0 PP 17 status ability-adjusted acc=60
+2: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+3: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 14 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item2
+Tree: nodes=1814 transitions=29076 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=5136,value=3307,clear=1446,ko=3690 4:n=5136,value=3197,clear=1410,ko=3726 5:n=2064,value=2226,clear=444,ko=1620
+Alternative: move4
+commit	19	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=52827 wins=1 status=t47,45: lead fainted

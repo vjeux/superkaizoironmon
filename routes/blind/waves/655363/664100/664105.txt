@@ -1,0 +1,154 @@
+#1 frame 9851
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | HYPNO L5 HP 26/26 IMMUNITY effective [hp,atk,def,spe,spa,spd]=[26, 16, 12, 15, 14, 9] status=00
+vs BELLOSSOM L8 bar 48/48 public types=[12, 12] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: SKETCH power=0 acc=0 type=0 prio=0 PP 1 status ability-adjusted acc=100 unavailable
+2: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=2176 transitions=15456 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=3103,clear=325,ko=731 3:n=2592,value=5727,clear=1303,ko=1289 4:n=2592,value=4593,clear=1088,ko=1504
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10819
+level-up: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+1: SKETCH power=0 acc=0 type=0 prio=0
+2: UPROAR power=50 acc=100 type=0 prio=0
+3: AEROBLAST power=100 acc=95 type=2 prio=0
+4: ZAP CANNON power=100 acc=50 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 37481
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HYPNO L8 TRACE [36, 23, 17, 21, 19, 11] ["MEGAHORN", "UPROAR", "AEROBLAST", "ZAP CANNON"] strength=21483
+Checkpoint: crossing-v1 estimated scout minus keep value -0.027177; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 36/36 status 00 bag [206, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 40499
+battle trainer wins=1 map=1000 | HYPNO L8 HP 36/36 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[36, 23, 17, 21, 19, 11] status=00
+vs WIGGLYTUFF L9 bar 48/48 public types=[0, 0] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=6167 transitions=37409 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=13481,clear=4225,ko=376 2:n=1536,value=12787,clear=1351,ko=179 3:n=4608,value=13473,clear=4237,ko=363 4:n=1536,value=13046,clear=1374,ko=159
+Alternative: move3
+commit	4	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 41523
+battle trainer wins=1 map=1000 | HYPNO L8 HP 27/36 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[36, 23, 17, 21, 19, 11] status=00
+vs WIGGLYTUFF L9 bar 17/48 public types=[0, 0] BST=425
+Exposure: since previous prompt HP 36 -> 27, opposing bar 48 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+2: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=470 transitions=21231 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=12823,clear=4170,ko=438 2:n=1536,value=11800,clear=1303,ko=233 3:n=4608,value=12888,clear=4200,ko=408 4:n=1536,value=12089,clear=1329,ko=207
+Alternative: move1
+commit	5	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 42899
+battle trainer wins=1 map=1000 | HYPNO L10 HP 21/42 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[42, 27, 20, 25, 23, 13] status=00
+vs DRAGONAIR L9 bar 48/48 public types=[16, 16] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=42 tied=1 slower=5. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+2: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=2006 transitions=28556 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=11794,clear=3974,ko=634 2:n=1536,value=9891,clear=1138,ko=398 3:n=4608,value=11720,clear=3963,ko=645 4:n=1536,value=9612,clear=1114,ko=422
+Alternative: move3
+commit	6	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 43473
+battle trainer wins=1 map=1000 | HYPNO L10 HP 14/42 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[42, 27, 20, 25, 23, 13] status=00
+vs DRAGONAIR L9 bar 18/48 public types=[16, 16] BST=420
+Exposure: since previous prompt HP 21 -> 14, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=42 tied=1 slower=5. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 8 physical ability-adjusted acc=85
+2: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+item1: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=117 transitions=15528 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=13182,clear=4420,ko=188 2:n=1536,value=12226,clear=1390,ko=146 3:n=4608,value=13199,clear=4433,ko=175 4:n=1536,value=10665,clear=1235,ko=301
+Alternative: move1
+commit	7	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 43973
+level-up: MEDITATE power=0 acc=0 type=14 prio=0
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+2: UPROAR power=50 acc=100 type=0 prio=0
+3: AEROBLAST power=100 acc=95 type=2 prio=0
+4: ZAP CANNON power=100 acc=50 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	8	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#9 frame 44466
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 18/46 status 00 bag [206, 13, 68, 212]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 52589
+battle trainer wins=2 map=1000 | HYPNO L11 HP 46/46 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[46, 29, 21, 27, 25, 14] status=00
+vs CHARMELEON L11 bar 48/48 public types=[10, 10] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=4598 transitions=37002 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13955,clear=1454,ko=75 2:n=4608,value=13998,clear=4372,ko=219 3:n=4608,value=14507,clear=4498,ko=96 4:n=1536,value=13968,clear=1453,ko=78
+Alternative: move2
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53019
+battle trainer wins=2 map=1000 | HYPNO L11 HP 46/46 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[46, 29, 21, 27, 37, 14] status=00
+vs CHARMELEON L11 bar 20/48 public types=[10, 10] BST=405
+Exposure: since previous prompt HP 46 -> 46, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=3321 transitions=29597 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13581,clear=1415,ko=121 2:n=1536,value=13601,clear=1416,ko=120 3:n=4608,value=14059,clear=4352,ko=256 4:n=4608,value=13863,clear=4325,ko=283
+Alternative: move4
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53525
+battle trainer wins=2 map=1000 | HYPNO L11 HP 14/46 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[46, 14, 21, 27, 37, 14] status=10
+vs CHARMELEON L11 bar 20/48 public types=[10, 10] BST=405
+Exposure: since previous prompt HP 46 -> 14, opposing bar 20 -> 20. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+2: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: AEROBLAST power=100 acc=95 type=2 prio=0 PP 4 physical ability-adjusted acc=95
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+item1: bag id=13 heal=20
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=165 transitions=17559 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=-785,clear=13,ko=851 2:n=864,value=-785,clear=13,ko=851 3:n=2256,value=586,clear=248,ko=2008 4:n=4320,value=2800,clear=1136,ko=3184 5:n=4320,value=2211,clear=998,ko=3322
+Alternative: item1
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=53843 wins=2 status=done: lead fainted

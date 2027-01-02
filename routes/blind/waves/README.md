@@ -476,6 +476,12 @@ Five of six had poison or paralysis at the last decision. With so few entrants t
 
 The [rolling comparison](643075/STRATEGY.md) flagged 214 → 175 Boulder badges across adjacent windows of 73,728 draws. The first two Forest wins held steady (2,510 → 2,507) and Pewter arrivals were close (1,403 → 1,384). Most of the gap is at the gym: conversion fell from 15.25% to 12.64%. The prior window included the 49-badge wave; the later one did not. The last two waves changed the Celadon visit **after** the third badge. Neither that detour nor the later Route 11 pilot can explain earlier Pewter decisions. This is a screening warning from repeated comparisons, not proof of a policy regression.
 
+## Wave 655,363: a third four-badge run
+
+[Games 655,363–667,650](655363/README.md) contain 12,288 assignments, 102,907 decisions, 147 flags, 122 holds and one no-starter record. 432 beat the first two Forest trainers, 240 reached Pewter Gym, 37 earned Boulder and seven reached Route 25. One beat Surge and Erika. [Rolling comparison](655363/STRATEGY.md).
+
+[Blaziken #661933](655363/661900/661933.txt) replaced Goldeen and earned the [fourth badge](655363/661900/661933.badges.tsv) at frame 471,484. It went into Giovanni with 119/119 HP and one Water Spout PP. Whiscash survived Water Spout and landed Weather Ball, then fell to Double Kick. Persian and Flygon went down. The fourth foe, Gyarados, moved first with Bone Rush twice. Blaziken chose Ice Beam, Sacred Fire, then Ice Beam. Endure left Gyarados at one column, and a third Bone Rush ended it before Double Kick. No healing item was offered at those menus. [Tape](655363/661900/661933.route) · [292 decisions](655363/661900/661933.tsv) · 77 trainer victories, 499,484 frames. This is not a new story record. The run **skipped** the new Repel purchase; it would be wrong to credit this result to Repels. It also predates the Route 11 pilot.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

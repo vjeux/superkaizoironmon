@@ -1,0 +1,45 @@
+#1 frame 9754
+Bedroom PC withdrawn; bag IDs [186]
+battle lab wins=0 map=4003 | CHARMELEON L5 HP 22/22 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[22, 12, 12, 12, 12, 12] status=00
+vs TYROGUE L8 bar 48/48 public types=[1, 1] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=9 slower=9. Not observed enemy speed.
+1: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1316 transitions=15313 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=8769,clear=772,ko=284 3:n=2592,value=9914,clear=2114,ko=478 4:n=2592,value=9751,clear=2085,ko=507
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10274
+battle lab wins=0 map=4003 | CHARMELEON L5 HP 22/22 STICKY HOLD effective [hp,atk,def,spe,spa,spd]=[22, 12, 12, 12, 6, 12] status=00
+vs TYROGUE L8 bar 6/48 public types=[1, 1] BST=210
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=9 slower=9. Not observed enemy speed.
+1: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: HIDDEN POWER power=1 acc=100 type=0 prio=0 PP 15 unknown type and power ability-adjusted acc=100
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=62 transitions=6899 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=10767,clear=925,ko=131 3:n=2592,value=11600,clear=2429,ko=163 4:n=2592,value=11910,clear=2488,ko=104
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11038
+level-up: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact
+1: AROMATHERAPY power=0 acc=0 type=12 prio=0
+2: HIDDEN POWER power=1 acc=100 type=0 prio=0
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 17025
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild GOLEM L5: flee or spend medicine; HP 14/27 status=00
+item1: id=19 heal=999
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=17326 wins=1 status=n: lead fainted in field or wild encounter

@@ -1,0 +1,69 @@
+#1 frame 10024
+Bedroom PC withdrawn; bag IDs [42]
+battle lab wins=0 map=4003 | KABUTOPS L5 HP 34/34 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[34, 11, 8, 12, 11, 15] status=00
+vs HOPPIP L8 bar 48/48 public types=[12, 2] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=6 slower=19. Not observed enemy speed.
+1: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: SCARY FACE power=0 acc=90 type=0 prio=0 PP 10 status ability-adjusted acc=90
+3: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2471 transitions=16901 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=768,value=8994,clear=575,ko=193 2:n=768,value=8528,clear=549,ko=219 3:n=2304,value=8966,clear=1721,ko=583 4:n=2304,value=9633,clear=1831,ko=473
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11052
+battle lab wins=0 map=4003 | KABUTOPS L5 HP 34/34 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[34, 11, 8, 12, 11, 15] status=00
+vs HOPPIP L8 bar 8/48 public types=[12, 2] BST=250
+Exposure: since previous prompt HP 34 -> 34, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=6 slower=19. Not observed enemy speed.
+1: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: SCARY FACE power=0 acc=90 type=0 prio=0 PP 10 status ability-adjusted acc=90
+3: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: announced Doom Desire due in 2 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=180 transitions=8786 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2304,value=12028,clear=2236,ko=68 2:n=768,value=11228,clear=701,ko=67 3:n=768,value=11858,clear=736,ko=32 4:n=2304,value=12328,clear=2284,ko=20
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 38372
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: KABUTOPS L7 INTIMIDATE [44, 14, 9, 15, 13, 19] ["TACKLE", "SCARY FACE", "DYNAMICPUNCH", "BLAST BURN"] strength=4590
+Checkpoint: crossing-v1 estimated scout minus keep value +0.028242; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 44/44 status 00 bag [42, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 39694
+wild SLAKING L8: flee or spend medicine; HP 36/44 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 39910
+wild SLAKING L8: flee or spend medicine; HP 36/44 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39925
+wild capture: 11 throws in budget, HP 36/44; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	6	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#7 frame 40746
+wild SLAKING L8: flee or spend medicine; HP 28/44 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 40763
+wild capture: 10 throws in budget, HP 28/44; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	8	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+ended: frames=41652 wins=1 status=lead fainted during capture

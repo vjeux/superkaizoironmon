@@ -1,0 +1,64 @@
+#1 frame 9746
+Bedroom PC withdrawn; bag IDs [25]
+battle lab wins=0 map=4003 | GULPIN L5 HP 18/18 LIMBER effective [hp,atk,def,spe,spa,spd]=[18, 9, 15, 10, 9, 12] status=00
+vs BALTOY L8 bar 48/48 public types=[4, 14] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=4 slower=35. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=198 transitions=9739 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=7489,clear=1460,ko=844 2:n=2304,value=11556,clear=2151,ko=153 3:n=768,value=6414,clear=425,ko=343 4:n=768,value=7130,clear=466,ko=302
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10426
+level-up: SWEET SCENT power=0 acc=100 type=0 prio=0
+1: BIND power=15 acc=75 type=0 prio=0 contact
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact
+4: LEAF BLADE power=70 acc=100 type=12 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 35599
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GULPIN L6 LIMBER [20, 10, 17, 11, 10, 13] ["BIND", "DRAGON RAGE", "DOUBLE-EDGE", "LEAF BLADE"] strength=8151
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 20/20 status 00 bag [25, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36510
+Forest: PIDGEY L8; commit on capture, without checking its stats | map 1000 level 6 HP 20/20 status 00 bag [25, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 251, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 36734
+wild PIDGEY L8: flee or spend medicine; HP 9/20 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 36883
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 9/20 status 00 bag [25, 13]
+legal: press center
+Alternative: press
+commit	6	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#7 frame 45221
+battle trainer wins=1 map=1000 | GULPIN L6 HP 20/20 LIMBER effective [hp,atk,def,spe,spa,spd]=[20, 10, 17, 11, 10, 13] status=00
+vs DITTO L9 bar 48/48 public types=[0, 0] BST=288
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=5 slower=32. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=134 transitions=19189 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11672,clear=1218,ko=318 2:n=4608,value=14396,clear=4363,ko=245 3:n=1536,value=10822,clear=1149,ko=387 4:n=4608,value=11916,clear=3729,ko=879
+Alternative: move4
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=45376 wins=1 status=t47,45: lead fainted
