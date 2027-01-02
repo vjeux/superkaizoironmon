@@ -48,6 +48,30 @@ Paired segment clears out of 4,096 per row, Smart-style / shifted opponent polic
 
 **Calibration warning:** only 80/4,096 (2%) passed Pewter in the first synthetic baseline, while 1,002/7,166 (14%) of the real Pewter entrants got the badge. These are not the same conditions. The exercise gives everyone a single 20-HP item, an approximate level schedule, and opponents with a damage-heavy move pool. In particular it misses in-fight growth at Pewter. Do not trust these absolute win rates or promote a route based on them. The entire Hideout row describes just one entry build, and some of the fourth-badge winners' best features are not representative. Use this as a stress test and check sensitivity to more realistic moves and growth before betting actual games on any change.
 
+## How much of that result was an artifact of missing XP?
+
+The [XP variant](../../tools/tas/src/school/route/frontier.rs) uses the public base EXP of each synthetic opponent from the clean stock reference. The solo, untraded runner receives `floor(1.5 × floor(base × level / 7))` after an enemy faints, before facing the next one. See [FireRed's calculation](https://github.com/pret/pokefirered/blob/master/src/battle_script_commands.c#L3166-L3235). Use the Fluctuating thresholds with a shared, sampled fractional starting bar (not read from any real game). Stats still scale approximately, not including EVs, evolution or new move offers. The implementation checks the displayed EXP rewards from the Dodrio, Nidoking and Venomoth in the [Jolteon run](JOLTEON.md).
+
+```
+skim frontier-xp-smart STOCK.gba entries.tsv 4096 1536 2965010000
+skim frontier-xp-shift STOCK.gba entries.tsv 4096 1536 2975010000
+```
+
+Same cases as above, not an independent replication. The runs took 225 and 227 seconds. Clears out of 4,096 each:
+
+|Segment|20 HP|50 HP|20 HP and +2 levels|50 HP and +2 levels|
+|---|---:|---:|---:|---:|
+|Pewter|304 / 345|499 / 576|604 / 699|907 / 1,055|
+|Misty|1,100 / 1,189|1,486 / 1,599|1,617 / 1,749|2,021 / 2,164|
+|Surge|1,966 / 2,017|2,326 / 2,371|2,449 / 2,516|2,787 / 2,828|
+|Rock Tunnel|1,106 / 1,199|1,458 / 1,550|1,576 / 1,671|1,916 / 2,028|
+|Erika|1,057 / 1,074|1,214 / 1,240|1,468 / 1,502|1,638 / 1,648|
+|Hideout including exit|3,538 / 3,594|3,682 / 3,729|3,756 / 3,801|3,843 / 3,877|
+
+Accounting for trainer EXP moved the Pewter baseline to 7.4% / 8.4%, still below 14%. It **halved the apparent level advantage** in the Smart-style Pewter screen, from 324/80 ≈ 4.1× to 604/304 ≈ 2.0×. Two extra levels still beat the medicine upgrade in every row. This isolates the value of arriving stronger; a real detour can lose the runner before it earns that XP. No live policy was changed by this test.
+
+## Reproduce the first exercise
+
 ```
 review-round frontier routes/blind/waves entries.tsv
 skim frontier-smart STOCK.gba entries.tsv 4096 1536 2965010000

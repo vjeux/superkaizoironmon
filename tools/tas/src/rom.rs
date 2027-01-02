@@ -192,6 +192,13 @@ impl<'a> Rom<'a> {
     pub fn ability(&self, id: u8) -> Result<String> {
         self.name(0x1c0, id as usize, 13)
     }
+    /// Public base EXP on the verified, unrandomized reference only.
+    pub(crate) fn exp_yield(&self, id: usize) -> Result<u8> {
+        if !matches!(id,1..=251|277..=411) {
+            return Err("unknown reference species".into());
+        }
+        Ok(self.data(self.ptr(0x1bc)? + id * 28, 28)?[9])
+    }
     pub fn species(&self, id: usize) -> Result<Species> {
         if !matches!(id,1..=251|277..=411) {
             return Err(format!("unknown species {id}").into());

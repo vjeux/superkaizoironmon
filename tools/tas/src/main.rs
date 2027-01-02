@@ -260,7 +260,8 @@ fn run() -> Result<()> {
             mode,
         ),
         [
-            mode @ ("frontier-smart" | "frontier-shift"),
+            mode
+            @ ("frontier-smart" | "frontier-shift" | "frontier-xp-smart" | "frontier-xp-shift"),
             stock,
             bank,
             count,
@@ -272,7 +273,7 @@ fn run() -> Result<()> {
             count.parse()?,
             budget.parse()?,
             offset.parse()?,
-            mode.ends_with("-shift"),
+            mode,
         ),
         ["audit-medicine", rom, route, from] => medicine::audit_return(rom, route, from.parse()?),
         ["audit-badges", rom, route, stock, native] => speed::badges(rom, route, stock, native),

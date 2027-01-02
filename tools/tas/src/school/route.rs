@@ -32,6 +32,7 @@ struct Lead {
     med: bool,
     heal_size: u32,
     runner_bst: u16,
+    xp: Option<u32>,
     setup: bool,
     smart_bench: bool,
     smart_plan: bool,
@@ -68,6 +69,7 @@ impl Lead {
             med: true,
             heal_size: 20,
             runner_bst: 0,
+            xp: None,
             setup: false,
             smart_bench: false,
             smart_plan: false,
@@ -396,8 +398,10 @@ impl Lead {
             if hp > 0 {
                 return false;
             }
-            // Fixed level increments are a sensitivity model, not actual EXP.
-            let gain = if levels == RICK {
+            // The historic stress screens retain their original schedule.
+            let gain = if let Some(xp) = &mut self.xp {
+                frontier::gain(xp, self.actor.level, t.yields[species.id], level)
+            } else if levels == RICK {
                 if j == 0 { 2 } else { 1 }
             } else if levels == DOUG || levels == GYM && j % 2 == 1 {
                 1

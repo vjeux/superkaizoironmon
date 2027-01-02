@@ -30,6 +30,7 @@ struct Tables {
     chart: Chart,
     public: Vec<Move>,
     paired: bool,
+    yields: [u8; 412],
 }
 fn spread(g: &mut Dice, s: &Species, l: u32) -> Actor {
     let mut w = [0; 6];
@@ -329,8 +330,16 @@ fn tables(stock: &str, paired: bool) -> Result<Tables> {
         return Err("training accepts only unrandomized stock US 1.1".into());
     }
     let rom = Rom::open(&bytes)?;
+    let mut yields = [0; 412];
+    for i in (1..=251).chain(277..=411) {
+        yields[i] = rom.exp_yield(i)?;
+    }
+    if yields[85] != 158 || yields[34] != 195 {
+        return Err("unexpected reference EXP table".into());
+    }
     let tab = Tables {
         paired,
+        yields,
         public: (1..=354)
             .map(|i| rom.attack(i))
             .collect::<Result<Vec<_>>>()?,
@@ -359,7 +368,7 @@ pub fn frontier(
     n: u64,
     budget: usize,
     offset: u64,
-    shift: bool,
+    mode: &str,
 ) -> Result<()> {
     let tab = tables(stock, false)?;
     let bytes = fs::read(stock)?;
@@ -370,7 +379,7 @@ pub fn frontier(
     let abilities = (0..=77)
         .map(|i| rom.ability(i))
         .collect::<Result<Vec<_>>>()?;
-    route::frontier::run(&tab, &abilities, bank, n, budget, offset, shift)
+    route::frontier::run(&tab, &abilities, bank, n, budget, offset, mode)
 }
 pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> Result<()> {
     if !(1000..=2_000_000).contains(&n) || !n.is_multiple_of(4) {

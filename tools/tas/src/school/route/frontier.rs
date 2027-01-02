@@ -138,6 +138,41 @@ impl Row {
         }
     }
 }
+// The solo, untraded runner gets all trainer EXP, without Lucky Egg or
+// Exp. Share. Preserve both integer divisions. No XP is read from a game.
+fn threshold(n: u32) -> u32 {
+    if n <= 1 {
+        return 0;
+    }
+    let weight = match n {
+        2..=15 => (n + 1) / 3 + 24,
+        16..=36 => n + 14,
+        _ => n / 2 + 32,
+    };
+    n.pow(3) * weight / 50
+}
+pub(super) fn gain(xp: &mut u32, level: u32, yield_base: u8, foe: u32) -> u32 {
+    *xp += (u32::from(yield_base) * foe / 7).max(1) * 3 / 2;
+    let mut l = level;
+    while l < 100 && *xp >= threshold(l + 1) {
+        l += 1;
+    }
+    l - level
+}
+#[test]
+fn fluctuating_and_announced_trainer_rewards() {
+    assert_eq!(
+        [1, 15, 36, 37, 100].map(threshold),
+        [0, 1957, 46656, 50653, 1640000]
+    );
+    for (base, l, expected) in [(158, 38, 1285), (195, 36, 1503), (138, 36, 1063)] {
+        let mut xp = threshold(52);
+        gain(&mut xp, 52, base, l);
+        assert_eq!(xp - threshold(52), expected);
+    }
+    let mut xp = threshold(19) - 1;
+    assert_eq!(gain(&mut xp, 18, 1, 15), 1);
+}
 fn play(mut p: Lead, t: &Tables, gate: usize, key: u64, budget: usize, arm: usize) -> bool {
     p.med = true;
     match arm {
@@ -150,12 +185,20 @@ fn play(mut p: Lead, t: &Tables, gate: usize, key: u64, budget: usize, arm: usiz
         }
         _ => unreachable!(),
     }
+    // The displayed build has no progress bar. Use a common fractional
+    // position between level thresholds, never a hidden on-cart value.
+    if p.xp.is_some() {
+        let level = p.actor.level;
+        let base = threshold(level);
+        let span = threshold(level + 1) - base;
+        p.xp = Some(base + Dice(key ^ 0x879ab13).get(span));
+    }
     for (j, levels) in SEGMENTS[gate].2.iter().enumerate() {
         if !p.block(t, levels, key ^ ((j as u64 + 1) * 0x709d8d7), budget, false) {
             return false;
         }
         // Fixed sensitivity schedule; no actual damage, rolls, or future lessons.
-        if j % 3 == 1 {
+        if p.xp.is_none() && j % 3 == 1 {
             p.grow(1);
         }
     }
@@ -168,8 +211,10 @@ pub(in crate::school) fn run(
     n: u64,
     budget: usize,
     offset: u64,
-    shift: bool,
+    mode: &str,
 ) -> Result<()> {
+    let shift = mode.ends_with("-shift");
+    let use_xp = mode.starts_with("frontier-xp-");
     if n == 0
         || n > 2_000_000
         || offset.checked_add(n).is_none()
@@ -187,6 +232,7 @@ pub(in crate::school) fn run(
         let (i, p) = runner(t, abilities, l)?;
         if let Some(mut q) = p {
             q.shift = shift;
+            q.xp = use_xp.then_some(0);
             bank[i].push(q);
         } else {
             unsupported += 1;
@@ -226,7 +272,7 @@ pub(in crate::school) fn run(
         }
     });
     println!(
-        "synthetic segment opportunities, not ROM attempts. shift={shift} n/gate={n} budget={budget} offset={offset} unsupported_initial_status={unsupported} elapsed={:?} arms=[20hp,50hp,+2levels,both]",
+        "synthetic segment opportunities, not ROM attempts. xp={use_xp} shift={shift} n/gate={n} budget={budget} offset={offset} unsupported_initial_status={unsupported} elapsed={:?} arms=[20hp,50hp,+2levels,both]",
         now.elapsed()
     );
     for (i, row) in scores.iter().enumerate() {
