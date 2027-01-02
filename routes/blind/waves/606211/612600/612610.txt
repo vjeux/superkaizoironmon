@@ -1,0 +1,161 @@
+#1 frame 9843
+Bedroom PC withdrawn; bag IDs [188]
+battle lab wins=0 map=4003 | DODUO L5 HP 19/19 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[19, 16, 14, 5, 7, 10] status=00
+vs TOTODILE L8 bar 48/48 public types=[11, 11] BST=314
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 5 physical ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1462 transitions=14304 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=3344,clear=999,ko=2073 4:n=3072,value=4748,clear=1319,ko=1753
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 35439
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: DODUO L6 WATER ABSORB [21, 19, 16, 6, 8, 11] ["MAGIC COAT", "BELLY DRUM", "BRICK BREAK", "MEGA KICK"] strength=4884
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 21/21 status 00 bag [188, 22, 13]
+legal: keep scout
+Alternative: keep
+commit	2	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#3 frame 36348
+Forest: OCTILLERY L5; commit on capture, without checking its stats | map 1000 level 6 HP 21/21 status 00 bag [188, 22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	3	pass	Forest candidate: level 5, public BST 480, encounter 1. Compare potential to capture exposure without seeing stats.
+#4 frame 36736
+wild OCTILLERY L5: flee or spend medicine; HP 18/21 status=00
+item1: id=22 heal=50
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 36752
+wild capture: 11 throws in budget, HP 18/21; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	5	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#6 frame 37685
+wild OCTILLERY L5: flee or spend medicine; HP 15/21 status=00
+item1: id=22 heal=50
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 37702
+wild capture: 10 throws in budget, HP 15/21; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	7	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#8 frame 39472
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+Forest: SCIZOR L8; commit on capture, without checking its stats | map 1000 level 6 HP 15/21 status 00 bag [188, 22, 13]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 500, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 39472
+wild capture: 4 throws in budget, HP 15/21; a failed throw gives the opponent a turn.
+item1: id=22 heal=50
+item2: id=13 heal=20
+legal: ball flee item1 item2
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40101
+wild capture: 3 throws in budget, HP 15/21; a failed throw gives the opponent a turn.
+item1: id=22 heal=50
+item2: id=13 heal=20
+legal: ball flee item1 item2
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 40850
+wild capture: 2 throws in budget, HP 7/21; a failed throw gives the opponent a turn.
+item1: id=22 heal=50
+item2: id=13 heal=20
+Exposure: item1: If the observed 8 HP loss repeats: failed throw or failed escape -> 0 HP; heal 50 then take a hit -> 13 HP; heal then two hits -> 5 HP. Success avoids that reply. No odds assumed.
+Exposure: item2: If the observed 8 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 13 HP; heal then two hits -> 5 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1 item2
+Alternative: ball
+commit	11	item2	Survive another observed hit before risking a throw.
+#12 frame 41542
+wild capture: 2 throws in budget, HP 13/21; a failed throw gives the opponent a turn.
+item1: id=22 heal=50
+Exposure: item1: If the observed 8 HP loss repeats: failed throw or failed escape -> 5 HP; heal 50 then take a hit -> 13 HP; heal then two hits -> 5 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 42433
+wild capture: 1 throws in budget, HP 5/21; a failed throw gives the opponent a turn.
+item1: id=22 heal=50
+Exposure: item1: If the observed 8 HP loss repeats: failed throw or failed escape -> 0 HP; heal 50 then take a hit -> 13 HP; heal then two hits -> 5 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	13	item1	Survive another observed hit before risking a throw.
+#14 frame 43116
+wild capture: 1 throws in budget, HP 13/21; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	14	ball	Spend one reserved capture attempt without attacking the wild target.
+#15 frame 46755
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 13/21 status 00 bag [188]
+legal: press center
+Alternative: press
+commit	15	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#16 frame 55291
+battle trainer wins=1 map=1000 | DODUO L6 HP 15/21 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[21, 19, 16, 6, 8, 11] status=00
+vs ENTEI L9 bar 48/48 public types=[10, 10] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100 unavailable
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 5 physical ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move3 move4
+Tree: nodes=7058 transitions=37168 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=2561,clear=1444,ko=4553 4:n=6144,value=3038,clear=1645,ko=4358
+Alternative: move3
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 55811
+battle trainer wins=1 map=1000 | DODUO L6 HP 11/21 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[21, 19, 16, 6, 8, 11] status=00
+vs ENTEI L9 bar 20/48 public types=[10, 10] BST=580
+Exposure: since previous prompt HP 15 -> 11, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100 unavailable
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 4 physical ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move3 move4
+Tree: nodes=399 transitions=20010 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=6402,clear=3131,ko=3013 4:n=6144,value=9046,clear=4209,ko=1935
+Alternative: move3
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 57096
+level-up: MINIMIZE power=0 acc=0 type=0 prio=0
+1: MAGIC COAT power=0 acc=100 type=14 prio=4
+2: BELLY DRUM power=0 acc=0 type=0 prio=0
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	18	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#19 frame 57655
+battle trainer wins=1 map=1000 | DODUO L10 HP 14/28 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[28, 28, 24, 7, 10, 15] status=00
+vs ZAPDOS L9 bar 48/48 public types=[13, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100 unavailable
+2: BELLY DRUM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: MEGA KICK power=120 acc=75 type=0 prio=0 contact PP 3 physical ability-adjusted acc=75
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4
+Tree: nodes=3420 transitions=30566 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=5758,clear=2825,ko=3168 4:n=6144,value=6911,clear=3299,ko=2696
+Alternative: move3
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=57788 wins=1 status=t47,45: lead fainted

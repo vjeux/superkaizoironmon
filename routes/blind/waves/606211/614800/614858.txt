@@ -1,0 +1,105 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [184]
+battle lab wins=0 map=4003 | SCEPTILE L5 HP 28/28 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[28, 12, 19, 8, 14, 13] status=00
+vs PICHU L8 bar 48/48 public types=[13, 13] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=7 slower=39. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+3: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3078 transitions=20321 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=10019,clear=2140,ko=452 3:n=1056,value=8469,clear=751,ko=305 4:n=2592,value=9603,clear=2061,ko=531
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10136
+battle lab wins=0 map=4003 | SCEPTILE L5 HP 28/28 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[28, 12, 19, 8, 14, 13] status=00
+vs PICHU L8 bar 20/48 public types=[13, 13] BST=205
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=7 slower=39. Not observed enemy speed.
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 9 special ability-adjusted acc=90
+3: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=279 transitions=10591 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=12356,clear=2575,ko=17 3:n=1056,value=11706,clear=1002,ko=54 4:n=2592,value=12013,clear=2518,ko=74
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10782
+level-up: BELLY DRUM power=0 acc=0 type=0 prio=0
+1: ODOR SLEUTH power=0 acc=100 type=0 prio=0
+2: HEAT WAVE power=100 acc=90 type=10 prio=0
+3: DRILL PECK power=80 acc=100 type=2 prio=0 contact
+4: TRI ATTACK power=80 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 25888
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild FURRET L5: flee or spend medicine; HP 22/31 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26098
+wild FURRET L5: flee or spend medicine; HP 13/31 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 26304
+wild FURRET L5: flee or spend medicine; HP 4/31 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	6	item2	Treat urgent damage or status in battle before attempting another escape.
+#7 frame 37795
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SCEPTILE L6 RAIN DISH [31, 13, 23, 8, 16, 15] ["ODOR SLEUTH", "HEAT WAVE", "DRILL PECK", "TRI ATTACK"] strength=9360
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 31/31 status 00 bag [184, 204]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 38706
+Forest: BELLOSSOM L8; commit on capture, without checking its stats | map 1000 level 6 HP 31/31 status 00 bag [184, 204]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 480, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 38706
+wild capture: 4 throws in budget, HP 31/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 51491
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | BELLOSSOM L8 HP 31/31 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[31, 27, 12, 21, 20, 12] status=00
+vs JOLTEON L9 bar 48/48 public types=[13, 13] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+2: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=13238 transitions=53720 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=7384,clear=1086,ko=887 3:n=5136,value=7382,clear=2733,ko=2255 4:n=5136,value=7382,clear=2733,ko=2255
+Alternative: move4
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 51988
+battle trainer wins=1 map=1000 | BELLOSSOM L8 HP 14/31 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[31, 27, 12, 21, 20, 12] status=00
+vs JOLTEON L9 bar 39/48 public types=[13, 13] BST=525
+Exposure: since previous prompt HP 31 -> 14, opposing bar 48 -> 39. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+2: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+3: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 14 special ability-adjusted acc=100
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=66 transitions=13804 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=-604,clear=136,ko=5000 3:n=2064,value=-978,clear=3,ko=2061 4:n=5136,value=-429,clear=195,ko=4941
+Alternative: move2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=52231 wins=1 status=t47,45: lead fainted

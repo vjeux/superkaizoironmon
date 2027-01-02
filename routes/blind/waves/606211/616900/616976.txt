@@ -1,0 +1,509 @@
+#1 frame 9740
+Bedroom PC withdrawn; bag IDs [22]
+battle lab wins=0 map=4003 | MAGNEMITE L5 HP 22/22 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[22, 11, 7, 17, 7, 11] status=00
+vs SPHEAL L8 bar 48/48 public types=[15, 11] BST=290
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=3 slower=4. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 30 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3861 transitions=16687 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=2219,clear=186,ko=582 2:n=2304,value=3621,clear=800,ko=1504 3:n=2304,value=3222,clear=731,ko=1573 4:n=768,value=2670,clear=212,ko=556
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10210
+battle lab wins=0 map=4003 | MAGNEMITE L5 HP 17/22 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[22, 11, 7, 17, 7, 11] status=00
+vs SPHEAL L8 bar 24/48 public types=[15, 11] BST=290
+Exposure: since previous prompt HP 22 -> 17, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=3 slower=4. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 29 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+item0: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=443 transitions=12201 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=432,value=11280,clear=396,ko=36 2:n=2208,value=12317,clear=2188,ko=20 3:n=2208,value=12051,clear=2152,ko=56 4:n=432,value=11281,clear=396,ko=36 5:n=1152,value=11453,clear=1073,ko=79
+Alternative: move3
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10920
+level-up: INGRAIN power=0 acc=100 type=12 prio=0
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0
+3: ROCK TOMB power=50 acc=80 type=5 prio=0
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 24596
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild MAGMAR L6: flee or spend medicine; HP 23/27 status=00
+item0: id=22 heal=50
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26181
+wild MAGMAR L6: flee or spend medicine; HP 23/27 status=00
+item0: id=22 heal=50
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27077
+wild CACTURNE L5: flee or spend medicine; HP 23/27 status=00
+item0: id=22 heal=50
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 36573
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MAGNEMITE L7 SERENE GRACE [27, 14, 8, 22, 8, 13] ["ROLLOUT", "THUNDERSHOCK", "ROCK TOMB", "DRILL PECK"] strength=10208
+Checkpoint: crossing-v1 estimated scout minus keep value +0.060610; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 37414
+Forest: HITMONCHAN L5; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 455, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 38212
+Forest: HITMONCHAN L8; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 8, public BST 455, encounter 2. Compare potential to capture exposure without seeing stats.
+#10 frame 39000
+Forest: DIGLETT L9; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 9, public BST 265, encounter 3. Compare potential to capture exposure without seeing stats.
+#11 frame 39814
+Forest: RATICATE L8; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 8, public BST 413, encounter 4. Compare potential to capture exposure without seeing stats.
+#12 frame 40932
+Forest: RATICATE L8; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 8, public BST 413, encounter 5. Compare potential to capture exposure without seeing stats.
+#13 frame 41644
+Forest: DIGLETT L8; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 8, public BST 265, encounter 6. Compare potential to capture exposure without seeing stats.
+#14 frame 42461
+Forest: FORRETRESS L5; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 5, public BST 465, encounter 7. Compare potential to capture exposure without seeing stats.
+#15 frame 43258
+Forest: HITMONCHAN L6; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 6, public BST 455, encounter 8. Compare potential to capture exposure without seeing stats.
+#16 frame 43905
+Forest: HITMONCHAN L6; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	16	pass	Forest candidate: level 6, public BST 455, encounter 9. Compare potential to capture exposure without seeing stats.
+#17 frame 44638
+Forest: RATICATE L8; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	17	pass	Forest candidate: level 8, public BST 413, encounter 10. Compare potential to capture exposure without seeing stats.
+#18 frame 45286
+Forest: RATICATE L6; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	18	pass	Forest candidate: level 6, public BST 413, encounter 11. Compare potential to capture exposure without seeing stats.
+#19 frame 46023
+Forest: HITMONCHAN L6; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	19	pass	Forest candidate: level 6, public BST 455, encounter 12. Compare potential to capture exposure without seeing stats.
+#20 frame 46836
+Forest: HITMONCHAN L8; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	20	pass	Forest candidate: level 8, public BST 455, encounter 13. Compare potential to capture exposure without seeing stats.
+#21 frame 47651
+Forest: RATICATE L8; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	21	pass	Forest candidate: level 8, public BST 413, encounter 14. Compare potential to capture exposure without seeing stats.
+#22 frame 48405
+Forest: RATICATE L6; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	22	pass	Forest candidate: level 6, public BST 413, encounter 15. Compare potential to capture exposure without seeing stats.
+#23 frame 49170
+Forest: HITMONCHAN L6; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [22, 13]
+legal: catch pass keep
+Alternative: catch
+commit	23	pass	Forest candidate: level 6, public BST 455, encounter 16. Compare potential to capture exposure without seeing stats.
+#24 frame 53049
+battle trainer wins=1 map=1000 | MAGNEMITE L7 HP 27/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 22, 8, 13] status=00
+vs AGGRON L9 bar 48/48 public types=[8, 5] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 30 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=42384 transitions=79899 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=1758,clear=175,ko=2379 2:n=4608,value=2359,clear=382,ko=2308 3:n=1536,value=1758,clear=58,ko=798 4:n=1536,value=1754,clear=57,ko=797
+Alternative: move1
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 53351
+battle trainer wins=1 map=1000 | MAGNEMITE L7 HP 26/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 22, 8, 13] status=00
+vs AGGRON L9 bar 44/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 27 -> 26, opposing bar 48 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 29 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+item0: bag id=22 heal=50
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=51300 transitions=89262 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=2436,clear=2,ko=742 2:n=4320,value=2646,clear=11,ko=1411 3:n=4320,value=2426,clear=6,ko=1440 4:n=864,value=2460,clear=0,ko=283 5:n=864,value=1877,clear=0,ko=369
+Alternative: move3
+commit	25	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 53815
+battle trainer wins=1 map=1000 | MAGNEMITE L7 HP 19/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 5, 8, 13] status=40
+vs AGGRON L9 bar 40/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 26 -> 19, opposing bar 44 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 28 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=50880 transitions=88440 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=1715,clear=0,ko=911 2:n=4320,value=1830,clear=2,ko=1742 3:n=864,value=1727,clear=0,ko=349 4:n=4320,value=1712,clear=1,ko=1744 5:n=864,value=1115,clear=1,ko=461
+Alternative: move4
+commit	26	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 54066
+battle trainer wins=1 map=1000 | MAGNEMITE L7 HP 19/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 5, 8, 13] status=40
+vs AGGRON L9 bar 36/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 19 -> 19, opposing bar 40 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 27 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=50564 transitions=88464 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=1979,clear=0,ko=349 2:n=4320,value=2162,clear=21,ko=1725 3:n=4320,value=2001,clear=9,ko=1741 4:n=2256,value=1973,clear=0,ko=920 5:n=864,value=1330,clear=2,ko=461
+Alternative: move3
+commit	27	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 54366
+battle trainer wins=1 map=1000 | MAGNEMITE L7 HP 18/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 5, 8, 13] status=40
+vs AGGRON L9 bar 32/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 19 -> 18, opposing bar 36 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 26 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=50289 transitions=91790 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=2967,clear=47,ko=1345 2:n=4320,value=3236,clear=121,ko=1351 3:n=864,value=2982,clear=4,ko=264 4:n=2256,value=2976,clear=18,ko=697 5:n=864,value=2863,clear=13,ko=296
+Alternative: move1
+commit	28	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 54582
+battle trainer wins=1 map=1000 | MAGNEMITE L7 HP 18/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 5, 8, 13] status=40
+vs AGGRON L9 bar 28/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 18 -> 18, opposing bar 32 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 25 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=47929 transitions=91438 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=3598,clear=103,ko=692 2:n=4320,value=4122,clear=426,ko=1331 3:n=4320,value=3591,clear=205,ko=1332 4:n=864,value=3491,clear=28,ko=263 5:n=864,value=3391,clear=39,ko=295
+Alternative: move3
+commit	29	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 54833
+battle trainer wins=1 map=1000 | MAGNEMITE L7 HP 18/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 5, 8, 13] status=40
+vs AGGRON L9 bar 24/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 18 -> 18, opposing bar 28 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 24 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=42158 transitions=89899 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=5001,clear=148,ko=255 2:n=4320,value=5716,clear=1105,ko=1311 3:n=4320,value=4917,clear=729,ko=1311 4:n=2256,value=4916,clear=375,ko=679 5:n=864,value=4651,clear=141,ko=291
+Alternative: move3
+commit	30	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 55085
+battle trainer wins=1 map=1000 | MAGNEMITE L7 HP 18/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 5, 8, 13] status=40
+vs AGGRON L9 bar 20/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 18 -> 18, opposing bar 24 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 23 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=37173 transitions=86820 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=6659,clear=789,ko=656 2:n=4320,value=7270,clear=1802,ko=1248 3:n=4320,value=6739,clear=1563,ko=1281 4:n=864,value=6960,clear=328,ko=245 5:n=864,value=6591,clear=317,ko=279
+Alternative: move3
+commit	31	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 55304
+battle trainer wins=1 map=1000 | MAGNEMITE L7 HP 18/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 5, 8, 13] status=40
+vs AGGRON L9 bar 14/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 18 -> 18, opposing bar 20 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 22 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=10558 transitions=55093 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=10566,clear=651,ko=203 2:n=4320,value=11093,clear=3407,ko=895 3:n=2256,value=10675,clear=1714,ko=518 4:n=864,value=10628,clear=654,ko=200 5:n=4320,value=10960,clear=3344,ko=949
+Alternative: item1
+commit	32	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 55615
+battle trainer wins=1 map=1000 | MAGNEMITE L7 HP 11/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 5, 8, 13] status=40
+vs AGGRON L9 bar 10/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 18 -> 11, opposing bar 14 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 21 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=16081 transitions=61181 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=8712,clear=563,ko=289 2:n=4320,value=9642,clear=3078,ko=1219 3:n=864,value=8573,clear=555,ko=299 4:n=2256,value=8782,clear=1484,ko=748 5:n=4320,value=9346,clear=3011,ko=1279
+Alternative: item1
+commit	33	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 55866
+battle trainer wins=1 map=1000 | MAGNEMITE L7 HP 11/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 5, 8, 13] status=40
+vs AGGRON L9 bar 6/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 11 -> 11, opposing bar 10 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 20 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=5887 transitions=45814 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=10895,clear=1788,ko=467 2:n=4320,value=11489,clear=3569,ko=750 3:n=864,value=10733,clear=677,ko=187 4:n=864,value=10914,clear=686,ko=177 5:n=4320,value=11949,clear=3702,ko=613
+Alternative: move2
+commit	34	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 56459
+battle trainer wins=1 map=1000 | MAGNEMITE L7 HP 27/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 5, 8, 13] status=40
+vs AGGRON L9 bar 6/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 11 -> 27, opposing bar 6 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 20 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4805 transitions=41467 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12191,clear=1309,ko=225 2:n=4608,value=13115,clear=4144,ko=463 3:n=4608,value=12716,clear=4054,ko=551 4:n=1536,value=12220,clear=1312,ko=223
+Alternative: move3
+commit	35	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 56648
+battle trainer wins=1 map=1000 | MAGNEMITE L7 HP 27/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 5, 8, 13] status=40
+vs AGGRON L9 bar 6/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 27 -> 27, opposing bar 6 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 20 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4805 transitions=41467 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12191,clear=1309,ko=225 2:n=4608,value=13115,clear=4144,ko=463 3:n=4608,value=12716,clear=4054,ko=551 4:n=1536,value=12220,clear=1312,ko=223
+Alternative: move3
+commit	36	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 56946
+battle trainer wins=1 map=1000 | MAGNEMITE L7 HP 26/27 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[27, 14, 8, 5, 8, 13] status=40
+vs AGGRON L9 bar 2/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 27 -> 26, opposing bar 6 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 19 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=927 transitions=24928 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=14666,clear=837,ko=27 2:n=4320,value=15219,clear=4289,ko=31 3:n=4320,value=14918,clear=4254,ko=66 4:n=2256,value=14717,clear=2194,ko=62 5:n=864,value=14307,clear=835,ko=29
+Alternative: move3
+commit	37	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 58125
+battle trainer wins=1 map=1000 | MAGNEMITE L10 HP 33/34 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[34, 18, 10, 7, 9, 17] status=40
+vs AZUMARILL L9 bar 48/48 public types=[11, 11] BST=410
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 18 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=20129 transitions=59622 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=11198,clear=656,ko=163 2:n=4320,value=12059,clear=3538,ko=662 3:n=2256,value=11564,clear=1766,ko=382 4:n=4320,value=11822,clear=3465,ko=720 5:n=864,value=10072,clear=606,ko=212
+Alternative: move4
+commit	38	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 58504
+battle trainer wins=1 map=1000 | MAGNEMITE L10 HP 26/34 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[34, 18, 10, 7, 9, 17] status=40
+vs AZUMARILL L9 bar 36/48 public types=[11, 11] BST=410
+Exposure: since previous prompt HP 33 -> 26, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 17 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=11675 transitions=49371 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=11140,clear=675,ko=170 2:n=4320,value=11398,clear=3457,ko=825 3:n=864,value=11351,clear=686,ko=160 4:n=4320,value=11345,clear=3437,ko=839 5:n=2256,value=11309,clear=1786,ko=437
+Alternative: move4
+commit	39	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 58884
+battle trainer wins=1 map=1000 | MAGNEMITE L10 HP 19/34 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[34, 18, 10, 7, 9, 17] status=40
+vs AZUMARILL L9 bar 24/48 public types=[11, 11] BST=410
+Exposure: since previous prompt HP 26 -> 19, opposing bar 36 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 16 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=5624 transitions=40120 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=10692,clear=669,ko=192 2:n=864,value=10719,clear=669,ko=194 3:n=2256,value=10882,clear=1775,ko=476 4:n=4320,value=11057,clear=3442,ko=872 5:n=4320,value=11726,clear=3532,ko=775
+Alternative: move4
+commit	40	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 59482
+battle trainer wins=1 map=1000 | MAGNEMITE L10 HP 34/34 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[34, 18, 10, 7, 9, 17] status=40
+vs AZUMARILL L9 bar 24/48 public types=[11, 11] BST=410
+Exposure: since previous prompt HP 19 -> 34, opposing bar 24 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 16 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5225 transitions=36520 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13061,clear=1356,ko=174 2:n=4608,value=13454,clear=4167,ko=436 3:n=1536,value=13217,clear=1369,ko=163 4:n=4608,value=13360,clear=4137,ko=465
+Alternative: move4
+commit	41	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 60053
+battle trainer wins=1 map=1000 | MAGNEMITE L10 HP 29/34 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[34, 18, 10, 7, 9, 17] status=40
+vs AZUMARILL L9 bar 12/48 public types=[11, 11] BST=410
+Exposure: since previous prompt HP 34 -> 29, opposing bar 24 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 15 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1418 transitions=23910 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12973,clear=1363,ko=172 2:n=4608,value=13483,clear=4218,ko=390 3:n=1536,value=13208,clear=1382,ko=153 4:n=4608,value=13569,clear=4234,ko=374
+Alternative: move2
+commit	42	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 60364
+battle trainer wins=1 map=1000 | MAGNEMITE L10 HP 24/34 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[34, 18, 10, 7, 9, 17] status=40
+vs AZUMARILL L9 bar 2/48 public types=[11, 11] BST=410
+Exposure: since previous prompt HP 29 -> 24, opposing bar 12 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 15 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=321 transitions=16507 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12977,clear=1377,ko=159 2:n=4608,value=13122,clear=4172,ko=436 3:n=1536,value=12869,clear=1368,ko=168 4:n=4608,value=13122,clear=4172,ko=436
+Alternative: move4
+commit	43	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 61089
+level-up: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0
+3: ROCK TOMB power=50 acc=80 type=5 prio=0
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	44	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#45 frame 61963
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 21/36 status 40 bag []
+legal: press center
+Alternative: press
+commit	45	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#46 frame 69963
+battle trainer wins=2 map=1000 | MAGNEMITE L11 HP 36/36 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[36, 19, 10, 33, 9, 19] status=00
+vs BLISSEY L11 bar 48/48 public types=[0, 0] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=1 slower=8. Not observed enemy speed.
+1: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 30 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=6628 transitions=48396 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10152,clear=3252,ko=1356 2:n=1536,value=9574,clear=1034,ko=502 3:n=1536,value=9875,clear=1063,ko=473 4:n=4608,value=10271,clear=3294,ko=1314
+Alternative: move1
+commit	46	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 70350
+battle trainer wins=2 map=1000 | MAGNEMITE L11 HP 36/36 SERENE GRACE effective [hp,atk,def,spe,spa,spd]=[36, 19, 10, 33, 9, 19] status=00
+vs BLISSEY L11 bar 20/48 public types=[0, 0] BST=540
+Exposure: since previous prompt HP 36 -> 36, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=1 slower=8. Not observed enemy speed.
+1: SEISMIC TOSS power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: THUNDERSHOCK power=40 acc=100 type=13 prio=0 PP 30 special ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=92 transitions=15441 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=5280,clear=609,ko=927 2:n=4608,value=5751,clear=1949,ko=2659 3:n=1536,value=5787,clear=654,ko=882 4:n=4608,value=15522,clear=4608,ko=0
+Alternative: move2
+commit	47	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=70612 wins=2 status=done: lead fainted

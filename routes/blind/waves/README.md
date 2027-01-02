@@ -449,6 +449,12 @@ Five of six had poison or paralysis at the last decision. With so few entrants t
 
 [Nidoqueen #598763](593923/598700/598763.txt) had 22/81 HP and a Potion in Vermilion Gym after 44 victories. Against a full-health Kecleon the search preferred Earthquake, ahead of the Potion and Ice Beam. Kecleon revealed Levitate **after** the commitment, then used Hydro Pump. It would be wrong to feed that ability back into the choice. The testable question is how often to trade power for reliability under a prior over unrevealed abilities; we do not know that healing or Ice Beam would have saved this game.
 
+## Wave 606,211: the cost of a speed drop
+
+[Games 606,211–618,498](606211/README.md) contain 12,288 assignments, 102,309 reviewed decisions, 172 flags, 140 holds and three no-starter records. 414 beat the first two Forest trainers, 239 reached the Pewter Gym menu, 29 earned Boulder and two got to Route 25. None beat Surge. [Rolling comparison](606211/STRATEGY.md).
+
+[Kabutops #616884](606211/616800/616884.txt) beat 42 trainers. Against Kingdra on Route 6, Rolling Kick brought the opposing bar to 22/48, but a critical Mud Shot dropped Kabutops from 71/87 to 12/87 and effective Speed from 55 to 36. It had neither medicine nor a priority move. Kingdra moved first with another Mud Shot before the next attack could land. [Charmeleon #616526](606211/616500/616526.txt) illustrates a different limitation: the last three commitments nominated Dragon Claw, but the game forced Struggle twice, then confusion damage ended the fight. An intended action is not proof it executed.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

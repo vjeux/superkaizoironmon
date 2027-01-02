@@ -1,0 +1,106 @@
+#1 frame 9783
+Bedroom PC withdrawn; bag IDs [34]
+battle lab wins=0 map=4003 | PICHU L5 HP 20/20 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[20, 11, 8, 7, 10, 6] status=00
+vs SMEARGLE L8 bar 48/48 public types=[0, 0] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+2: CLAMP power=35 acc=75 type=11 prio=0 contact PP 10 special ability-adjusted acc=75
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1527 transitions=12828 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=2316,clear=571,ko=1733 2:n=768,value=440,clear=83,ko=685 3:n=2304,value=1360,clear=407,ko=1897 4:n=768,value=667,clear=96,ko=672
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10272
+battle lab wins=0 map=4003 | PICHU L5 HP 20/20 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[20, 11, 8, 7, 10, 6] status=00
+vs SMEARGLE L8 bar 23/48 public types=[0, 0] BST=250
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 14 physical ability-adjusted acc=90
+2: CLAMP power=35 acc=75 type=11 prio=0 contact PP 10 special ability-adjusted acc=75
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=342 transitions=9582 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=8180,clear=1573,ko=731 2:n=768,value=2626,clear=208,ko=560 3:n=768,value=2871,clear=222,ko=546 4:n=2304,value=3320,clear=743,ko=1561
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10941
+level-up: FURY CUTTER power=10 acc=95 type=6 prio=0 contact
+1: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact
+2: CLAMP power=35 acc=75 type=11 prio=0 contact
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0
+4: FAINT ATTACK power=60 acc=0 type=17 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27391
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild DONPHAN L5: flee or spend medicine; HP 14/24 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27604
+wild DONPHAN L5: flee or spend medicine; HP 4/24 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	5	item2	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 37754
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PICHU L7 OWN TEMPO [24, 13, 10, 9, 12, 6] ["SKY UPPERCUT", "CLAMP", "EARTHQUAKE", "FAINT ATTACK"] strength=4482
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 24/24 status 00 bag [34, 184]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 38651
+Forest: PINECO L5; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [34, 184]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 290, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 39431
+Forest: PINECO L8; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [34, 184]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 8, public BST 290, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 40382
+Forest: DIGLETT L6; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [34, 184]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 265, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 41154
+Forest: DIGLETT L5; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [34, 184]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 5, public BST 265, encounter 4. Compare potential to capture exposure without seeing stats.
+#11 frame 42245
+Forest: PINECO L8; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [34, 184]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 8, public BST 290, encounter 5. Compare potential to capture exposure without seeing stats.
+#12 frame 42902
+Forest: PINECO L6; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [34, 184]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 6, public BST 290, encounter 6. Compare potential to capture exposure without seeing stats.
+#13 frame 43693
+Forest: PINECO L6; commit on capture, without checking its stats | map 1000 level 7 HP 24/24 status 00 bag [34, 184]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 6, public BST 290, encounter 7. Compare potential to capture exposure without seeing stats.
+#14 frame 44569
+wild capture: 11 throws in budget, HP 9/24; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	14	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#15 frame 45467
+wild capture: 10 throws in budget, HP 6/24; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	15	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+ended: frames=46074 wins=1 status=lead fainted during capture

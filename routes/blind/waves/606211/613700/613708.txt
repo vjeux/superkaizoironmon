@@ -1,0 +1,116 @@
+#1 frame 9816
+Bedroom PC withdrawn; bag IDs [188]
+battle lab wins=0 map=4003 | TAUROS L5 HP 32/32 PLUS effective [hp,atk,def,spe,spa,spd]=[32, 8, 13, 7, 23, 9] status=00
+vs STEELIX L8 bar 48/48 public types=[8, 4] BST=510
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+3: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 5 special ability-adjusted acc=100
+4: ATTRACT power=0 acc=100 type=0 prio=0 PP 15 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1817 transitions=15484 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=2129,clear=248,ko=808 2:n=2592,value=3406,clear=855,ko=1737 3:n=2592,value=5745,clear=1305,ko=1287
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10883
+level-up: VICEGRIP power=55 acc=100 type=0 prio=0 contact
+1: METAL CLAW power=50 acc=95 type=8 prio=0 contact
+2: SUPERPOWER power=120 acc=100 type=1 prio=0 contact
+3: WATER SPOUT power=150 acc=100 type=11 prio=0
+4: ATTRACT power=0 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36649
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: TAUROS L9 PLUS [50, 10, 20, 9, 37, 13] ["METAL CLAW", "SUPERPOWER", "WATER SPOUT", "VICEGRIP"] strength=24570
+Checkpoint: crossing-v1 estimated scout minus keep value -0.313798; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 50/50 status 00 bag [188, 215, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39601
+battle trainer wins=1 map=1000 | TAUROS L9 HP 50/50 PLUS effective [hp,atk,def,spe,spa,spd]=[50, 10, 20, 9, 37, 13] status=00
+vs PLUSLE L9 bar 48/48 public types=[13, 13] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+3: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 5 special ability-adjusted acc=100
+4: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1342 transitions=28647 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=13720,clear=1422,ko=114 2:n=1536,value=13940,clear=1464,ko=72 3:n=4608,value=14747,clear=4520,ko=88 4:n=4608,value=14164,clear=4393,ko=215
+Alternative: move4
+commit	4	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 40135
+battle trainer wins=1 map=1000 | TAUROS L9 HP 36/50 PLUS effective [hp,atk,def,spe,spa,spd]=[50, 10, 20, 9, 37, 13] status=00
+vs PLUSLE L9 bar 45/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 50 -> 36, opposing bar 48 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+3: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 5 special ability-adjusted acc=100
+4: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=2005 transitions=32822 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=7103,clear=838,ko=698 2:n=1536,value=8348,clear=981,ko=555 3:n=4608,value=10674,clear=3587,ko=1021 4:n=4608,value=8254,clear=2873,ko=1735
+Alternative: move4
+commit	5	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40721
+battle trainer wins=1 map=1000 | TAUROS L9 HP 21/50 PLUS effective [hp,atk,def,spe,spa,spd]=[50, 10, 20, 9, 37, 13] status=00
+vs PLUSLE L9 bar 11/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 36 -> 21, opposing bar 45 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+3: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 4 special ability-adjusted acc=100
+4: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=42 transitions=17133 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=6075,clear=752,ko=784 2:n=4608,value=9953,clear=3524,ko=1084 3:n=4608,value=9380,clear=3249,ko=1359 4:n=1536,value=8861,clear=1043,ko=493
+Alternative: move3
+commit	6	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 42134
+battle trainer wins=1 map=1000 | TAUROS L10 HP 10/54 PLUS effective [hp,atk,def,spe,spa,spd]=[54, 7, 14, 9, 41, 14] status=00
+vs SNEASEL L9 bar 46/48 public types=[17, 15] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 4 physical ability-adjusted acc=100
+3: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 4 special ability-adjusted acc=100
+4: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [-1, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=744 transitions=25337 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(0) 1:n=864,value=3147,clear=258,ko=606 2:n=4320,value=4544,clear=1727,ko=2593 3:n=2256,value=3428,clear=722,ko=1534 4:n=864,value=3076,clear=254,ko=610 5:n=4320,value=8022,clear=2809,ko=1511
+Alternative: move2
+commit	7	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 43056
+battle trainer wins=1 map=1000 | TAUROS L10 HP 7/54 PLUS effective [hp,atk,def,spe,spa,spd]=[54, 7, 14, 9, 41, 14] status=00
+vs SNEASEL L9 bar 44/48 public types=[17, 15] BST=430
+Exposure: since previous prompt HP 10 -> 7, opposing bar 46 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 4 physical ability-adjusted acc=100
+3: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 4 special ability-adjusted acc=100
+4: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [-1, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=26 transitions=12477 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=-991,clear=1,ko=1535 2:n=4608,value=-796,clear=67,ko=4541 3:n=1536,value=-973,clear=3,ko=1533 4:n=4608,value=-984,clear=5,ko=4603
+Alternative: move4
+commit	8	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=43169 wins=1 status=t47,45: lead fainted

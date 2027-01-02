@@ -1,0 +1,54 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [69]
+battle lab wins=0 map=4003 | GULPIN L5 HP 23/23 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[23, 6, 7, 12, 12, 9] status=00
+vs SHROOMISH L8 bar 48/48 public types=[12, 12] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+4: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=405 transitions=11953 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=6403,clear=1698,ko=1374 4:n=3072,value=6151,clear=1641,ko=1431
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10450
+battle lab wins=0 map=4003 | GULPIN L5 HP 22/23 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[23, 6, 7, 12, 12, 9] status=00
+vs SHROOMISH L8 bar 18/48 public types=[12, 12] BST=295
+Exposure: since previous prompt HP 23 -> 22, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+4: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=41 transitions=7316 predictor=pressure reply-window-loss=Some(1) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 3:n=3072,value=12422,clear=3067,ko=5 4:n=3072,value=12370,clear=3057,ko=15
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10906
+level-up: SPIKES power=0 acc=0 type=4 prio=0
+1: SPIT UP power=100 acc=100 type=0 prio=0
+2: FORESIGHT power=0 acc=100 type=0 prio=0
+3: SONICBOOM power=1 acc=90 type=0 prio=0
+4: AURORA BEAM power=65 acc=100 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 25778
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild TORKOAL L5: flee or spend medicine; HP 15/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26071
+wild TORKOAL L5: flee or spend medicine; HP 4/26 status=40
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	5	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=26933 wins=1 status=n: lead fainted in field or wild encounter

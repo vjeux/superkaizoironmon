@@ -1,0 +1,64 @@
+#1 frame 9746
+Bedroom PC withdrawn; bag IDs [215]
+battle lab wins=0 map=4003 | MACHAMP L5 HP 31/31 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[31, 17, 8, 12, 18, 5] status=00
+vs ARIADOS L8 bar 48/48 public types=[6, 3] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=5 slower=32. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=153 transitions=9315 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=6041,clear=555,ko=501 3:n=2592,value=10176,clear=2154,ko=438 4:n=2592,value=7240,clear=1594,ko=998
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10479
+level-up: SOFTBOILED power=0 acc=100 type=0 prio=0
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36408
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MACHAMP L8 SAND VEIL [44, 24, 10, 16, 26, 7] ["CONSTRICT", "FALSE SWIPE", "DRAGON RAGE", "DRAGONBREATH"] strength=9520
+Checkpoint: crossing-v1 estimated scout minus keep value -0.000262; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 44/44 status 00 bag [215, 65, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 38141
+wild NINETALES L8: flee or spend medicine; HP 32/44 status=40
+item2: id=13 heal=20
+item4: id=27 heal=60
+legal: flee item2 item4
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 38348
+wild NINETALES L8: flee or spend medicine; HP 21/44 status=40
+item2: id=13 heal=20
+item4: id=27 heal=60
+legal: flee item2 item4
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39606
+battle trainer wins=1 map=1000 | MACHAMP L8 HP 21/44 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[44, 24, 10, 4, 26, 7] status=40
+vs SKARMORY L9 bar 48/48 public types=[8, 2] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CONSTRICT power=10 acc=100 type=0 prio=0 contact PP 35 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item4: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item4
+Tree: nodes=1227 transitions=24158 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(4) cure=None weather=None 1:n=1536,value=7573,clear=876,ko=660 3:n=4608,value=8284,clear=2852,ko=1756 4:n=1536,value=7519,clear=873,ko=663 5:n=4608,value=8570,clear=2859,ko=1748
+Alternative: move3
+commit	6	item4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40823 wins=1 status=t47,45: battle outcome 2
