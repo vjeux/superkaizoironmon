@@ -1,0 +1,64 @@
+#1 frame 10193
+Bedroom PC withdrawn; bag IDs [109]
+battle lab wins=0 map=4003 | QWILFISH L5 HP 20/20 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[20, 15, 8, 10, 18, 13] status=00
+vs MOLTRES L8 bar 48/48 public types=[10, 2] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+2: SHARPEN power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=703 transitions=10943 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2592,value=5330,clear=1222,ko=1370 2:n=2592,value=2606,clear=699,ko=1893 4:n=1056,value=867,clear=148,ko=908
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10743
+battle lab wins=0 map=4003 | QWILFISH L5 HP 20/20 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[20, 15, 8, 2, 18, 13] status=40
+vs MOLTRES L8 bar 1/48 public types=[10, 2] BST=580
+Exposure: since previous prompt HP 20 -> 20, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 4 special ability-adjusted acc=80
+2: SHARPEN power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+3: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=392 transitions=8846 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2592,value=5479,clear=1250,ko=1342 2:n=1056,value=2752,clear=296,ko=760 4:n=2592,value=5748,clear=1302,ko=1290
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11875
+level-up: ROLLOUT power=30 acc=90 type=5 prio=0 contact
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0
+2: SHARPEN power=0 acc=0 type=0 prio=0
+3: SLACK OFF power=0 acc=100 type=0 prio=0
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 11952
+level-up: BIDE power=1 acc=100 type=0 prio=0 contact
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0
+2: SHARPEN power=0 acc=0 type=0 prio=0
+3: SLACK OFF power=0 acc=100 type=0 prio=0
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	4	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 27043
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SHIFTRY L5: flee or spend medicine; HP 18/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27425
+wild SHIFTRY L5: flee or spend medicine; HP 8/28 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	6	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=28014 wins=1 status=n: could not return to battle after medicine

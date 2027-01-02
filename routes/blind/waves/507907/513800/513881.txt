@@ -1,0 +1,188 @@
+#1 frame 9807
+Bedroom PC withdrawn; bag IDs [44]
+battle lab wins=0 map=4003 | SEVIPER L5 HP 24/24 WHITE SMOKE effective [hp,atk,def,spe,spa,spd]=[24, 8, 16, 19, 11, 8] status=00
+vs EXEGGCUTE L8 bar 48/48 public types=[12, 14] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100
+2: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1587 transitions=15556 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=7745,clear=3987,ko=2074
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10219
+battle lab wins=0 map=4003 | SEVIPER L5 HP 24/24 WHITE SMOKE effective [hp,atk,def,spe,spa,spd]=[24, 8, 16, 19, 11, 8] status=00
+vs EXEGGCUTE L8 bar 24/48 public types=[12, 14] BST=325
+Exposure: since previous prompt HP 24 -> 24, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100
+2: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=305 transitions=9492 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=11209,clear=5571,ko=533
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10951
+level-up: LEECH LIFE power=20 acc=100 type=6 prio=0 contact
+1: HAIL power=0 acc=0 type=15 prio=0
+2: NATURE POWER power=0 acc=0 type=0 prio=0
+3: SYNTHESIS power=0 acc=0 type=12 prio=0
+4: BLIZZARD power=120 acc=70 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36357
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SEVIPER L7 WHITE SMOKE [30, 9, 20, 25, 14, 10] ["LEECH LIFE", "NATURE POWER", "SYNTHESIS", "BLIZZARD"] strength=7500
+Checkpoint: crossing-v1 estimated scout minus keep value +0.066309; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [44, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37254
+Forest: NIDOKING L6; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 495, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38034
+Forest: SPOINK L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 330, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38789
+Forest: NIDOKING L6; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 495, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 39562
+Forest: NIDOKING L5; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [44, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 495, encounter 4. Compare potential to capture exposure without seeing stats.
+#9 frame 40637
+Forest: NIDOKING L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [44, 13]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 495, encounter 5. Compare potential to capture exposure without seeing stats.
+#10 frame 40637
+wild capture: 4 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 41344
+wild capture: 3 throws in budget, HP 24/30; a failed throw gives the opponent a turn.
+item0: id=44 heal=20
+item1: id=13 heal=20
+Exposure: item0: If the observed 6 HP loss repeats: failed throw or failed escape -> 18 HP; heal 20 then take a hit -> 24 HP; heal then two hits -> 18 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 6 HP loss repeats: failed throw or failed escape -> 18 HP; heal 20 then take a hit -> 24 HP; heal then two hits -> 18 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0 item1
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 42217
+wild capture: 2 throws in budget, HP 22/30; a failed throw gives the opponent a turn.
+item0: id=44 heal=20
+item1: id=13 heal=20
+Exposure: item0: If the observed 6 HP loss repeats: failed throw or failed escape -> 16 HP; heal 20 then take a hit -> 24 HP; heal then two hits -> 18 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 6 HP loss repeats: failed throw or failed escape -> 16 HP; heal 20 then take a hit -> 24 HP; heal then two hits -> 18 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0 item1
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 43148
+wild capture: 1 throws in budget, HP 20/30; a failed throw gives the opponent a turn.
+item0: id=44 heal=20
+item1: id=13 heal=20
+Exposure: item0: If the observed 6 HP loss repeats: failed throw or failed escape -> 14 HP; heal 20 then take a hit -> 24 HP; heal then two hits -> 18 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 6 HP loss repeats: failed throw or failed escape -> 14 HP; heal 20 then take a hit -> 24 HP; heal then two hits -> 18 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0 item1
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 43831
+wild NIDOKING L8: flee or spend medicine; HP 14/30 status=00
+item0: id=44 heal=20
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	14	flee	Avoid exposure and preserve medicine on a wild encounter.
+#15 frame 43981
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 14/30 status 00 bag [44, 13]
+legal: press center
+Alternative: press
+commit	15	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#16 frame 52453
+battle trainer wins=1 map=1000 | SEVIPER L7 HP 30/30 WHITE SMOKE effective [hp,atk,def,spe,spa,spd]=[30, 9, 20, 25, 14, 10] status=00
+vs GROWLITHE L9 bar 48/48 public types=[10, 10] BST=350
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move4
+Tree: nodes=38563 transitions=82254 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=1725,clear=130,ko=2915 4:n=6144,value=1896,clear=206,ko=2861
+Alternative: move1
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 52780
+battle trainer wins=1 map=1000 | SEVIPER L7 HP 30/30 WHITE SMOKE effective [hp,atk,def,spe,spa,spd]=[30, 9, 20, 25, 14, 10] status=01
+vs GROWLITHE L9 bar 45/48 public types=[10, 10] BST=350
+Exposure: since previous prompt HP 30 -> 30, opposing bar 48 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move4
+Tree: nodes=42240 transitions=90748 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=1035,clear=0,ko=2123 4:n=6144,value=1041,clear=0,ko=2114
+Alternative: move1
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 53077
+battle trainer wins=1 map=1000 | SEVIPER L7 HP 14/30 WHITE SMOKE effective [hp,atk,def,spe,spa,spd]=[30, 9, 20, 25, 14, 10] status=01
+vs GROWLITHE L9 bar 45/48 public types=[10, 10] BST=350
+Exposure: since previous prompt HP 30 -> 14, opposing bar 45 -> 45. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+item0: bag id=44 heal=20
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move4 item0 item1
+Tree: nodes=680 transitions=19738 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2064,value=-996,clear=0,ko=2062 4:n=5136,value=-989,clear=0,ko=5120 5:n=5136,value=-988,clear=0,ko=5116
+Alternative: move4
+commit	18	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 53830
+battle trainer wins=1 map=1000 | SEVIPER L7 HP 15/30 WHITE SMOKE effective [hp,atk,def,spe,spa,spd]=[30, 9, 20, 25, 14, 10] status=01
+vs GROWLITHE L9 bar 45/48 public types=[10, 10] BST=350
+Exposure: since previous prompt HP 14 -> 15, opposing bar 45 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move4 item0
+Tree: nodes=7704 transitions=40345 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2064,value=-920,clear=0,ko=2004 4:n=5136,value=-914,clear=0,ko=4984 5:n=5136,value=-802,clear=0,ko=4768
+Alternative: move4
+commit	19	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 54597
+battle trainer wins=1 map=1000 | SEVIPER L7 HP 15/30 WHITE SMOKE effective [hp,atk,def,spe,spa,spd]=[30, 9, 20, 25, 14, 10] status=01
+vs GROWLITHE L9 bar 45/48 public types=[10, 10] BST=350
+Exposure: since previous prompt HP 15 -> 15, opposing bar 45 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: LEECH LIFE power=20 acc=100 type=6 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move4
+Tree: nodes=1609 transitions=25146 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=-982,clear=0,ko=6111 4:n=6144,value=-975,clear=0,ko=6097
+Alternative: move1
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=54808 wins=1 status=t47,45: lead fainted

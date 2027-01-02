@@ -379,6 +379,16 @@ The new breakdown reconciles all 4,499 confirmed recent losses between the lab w
 
 The [stopping-rule study](../FOREST-STOPS.md) rejected two easier walks that gave up too many late upgrades. A separate [Perish Song regression](../PERISH.md) corrects the clock in future games, not the already-finished Crobat run.
 
+## Wave 507,907: Giovanni's last opponent
+
+[Games 507,907–520,194](507907/README.md): 12,288 original assignments, 103,523 decisions, 170 flags, 136 holds and one no-starter record. 427 cleared the first two Forest trainers, 256 reached Pewter Gym, 36 beat Brock, four reached Route 25, two beat Surge and one beat Erika. The [adjacent windows](507907/STRATEGY.md) have 177 versus 203 Boulder Badges, 29 versus 21 Route 25 arrivals and one Celadon Gym entry each. A new story record is not proof of a rate improvement.
+
+**[Jolteon #508968](../JOLTEON.md) reached the sixth opponent of the Rocket Hideout boss, one farther than Porygon2.** A level 6 Ledian made the elective switch on the first encounter. Jolteon beat Erika and four more trainers. It knocked out Dodrio, Camerupt, Poliwrath, Nidoking and Venomoth before Gyarados survived a critical Razor Leaf and ended the run. See the [decision study](../JOLTEON.md) for why the unused Energy Powder was a serious alternative but no guaranteed escape. The [stock replay](507907/508900/508968.badges.tsv) saw 01, 03, 07 and 0f, the last at frame 450,246. All 477,791 masks: LE16 SHA-256 `0f8e2a3ff42e2acc7f5108d7223ab6f1c4f587119c2eb3fd70ab594640e1bfdb`; both check streams SHA-256 `2df3e66635671693c1b22b9e27c6014d09cecbc4a7d5d1f7b537c1e539c552b0`. [Tape](507907/508900/508968.route) · [journal](507907/508900/508968.txt) · [what if](507907/508900/508968.tsv).
+
+[Blaziken #516914](507907/516900/516914.txt) reached 52 wins. Mewtwo's Water Spout took it from 18 HP to 8. The subsequent Lansat Berry activation contained the word “used”, which reset the observed attack window and made the forecaster report a loss of zero. Future controllers distinguish the held item from a move. With Cross Chop and Mega Kick empty, Mud Shot lowered Mewtwo's Speed but Bonemerang ended the run. [Stock audit](507907/516900/516914.badges.tsv): 370,967 masks, LE16 SHA-256 `d32cda7975bf466deed94a86ce32bde2e93499d0a0bbfcf1a404a6792660f2b3`.
+
+The [longer Forest search](../FOREST-EXTEND.md) earned a prospective test in two synthetic screens. It did not affect this wave. Jolteon was caught on the first ball, not at the search limit.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

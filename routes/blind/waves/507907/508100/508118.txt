@@ -1,0 +1,83 @@
+#1 frame 9776
+Bedroom PC withdrawn; bag IDs [15]
+battle lab wins=0 map=4003 | KIRLIA L5 HP 19/19 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[19, 8, 10, 9, 11, 10] status=00
+vs SHARPEDO L8 bar 48/48 public types=[11, 17] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+2: LEECH SEED power=0 acc=90 type=12 prio=0 PP 10 status ability-adjusted acc=90 unavailable
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1169 transitions=12650 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=1228,clear=433,ko=2159 3:n=2592,value=3249,clear=823,ko=1769 4:n=1056,value=906,clear=151,ko=905
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10231
+battle lab wins=0 map=4003 | KIRLIA L5 HP 19/19 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[19, 8, 10, 9, 11, 10] status=00
+vs SHARPEDO L8 bar 8/48 public types=[11, 17] BST=460
+Exposure: since previous prompt HP 19 -> 19, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=5 slower=41. Not observed enemy speed.
+1: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+2: LEECH SEED power=0 acc=90 type=12 prio=0 PP 10 status ability-adjusted acc=90 unavailable
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=187 transitions=8935 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=3924,clear=388,ko=668 3:n=2592,value=7689,clear=1675,ko=917 4:n=2592,value=4016,clear=970,ko=1622
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10811
+level-up: DIG power=60 acc=100 type=4 prio=0 contact
+1: BONE RUSH power=25 acc=80 type=4 prio=0
+2: LEECH SEED power=0 acc=90 type=12 prio=0
+3: SONICBOOM power=1 acc=90 type=0 prio=0
+4: HYDRO PUMP power=120 acc=80 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36706
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: KIRLIA L8 SYNCHRONIZE [25, 10, 14, 12, 15, 14] ["BONE RUSH", "DIG", "SONICBOOM", "HYDRO PUMP"] strength=10584
+Checkpoint: crossing-v1 estimated scout minus keep value +0.015918; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 25/25 status 00 bag [15, 188, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37620
+Forest: LOUDRED L8; commit on capture, without checking its stats | map 1000 level 8 HP 25/25 status 00 bag [15, 188, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 8, public BST 360, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37823
+wild LOUDRED L8: flee or spend medicine; HP 21/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 38346
+wild LOUDRED L8: flee or spend medicine; HP 14/25 status=08
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 39111
+Forest: DONPHAN L6; commit on capture, without checking its stats | map 1000 level 8 HP 12/25 status 08 bag [15, 188, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 500, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 39111
+wild DONPHAN L6: flee or spend medicine; HP 12/25 status=08
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 39418
+wild DONPHAN L6: flee or spend medicine; HP 9/25 status=08
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=39700 wins=1 status=lead fainted in field or wild encounter

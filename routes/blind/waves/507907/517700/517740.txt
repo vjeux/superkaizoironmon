@@ -1,0 +1,96 @@
+#1 frame 9829
+Bedroom PC withdrawn; bag IDs [182]
+battle lab wins=0 map=4003 | BELLSPROUT L5 HP 21/21 PURE POWER effective [hp,atk,def,spe,spa,spd]=[21, 13, 10, 9, 11, 7] status=00
+vs MARILL L8 bar 48/48 public types=[11, 11] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=5 slower=36. Not observed enemy speed.
+1: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+4: FACADE power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1553 transitions=13427 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=2598,clear=207,ko=561 2:n=2304,value=4569,clear=959,ko=1345 3:n=768,value=3804,clear=276,ko=492 4:n=2304,value=4685,clear=979,ko=1325
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10269
+battle lab wins=0 map=4003 | BELLSPROUT L5 HP 21/21 PURE POWER effective [hp,atk,def,spe,spa,spd]=[21, 13, 10, 9, 11, 3] status=00
+vs MARILL L8 bar 25/48 public types=[11, 11] BST=250
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=5 slower=36. Not observed enemy speed.
+1: FUTURE SIGHT power=80 acc=90 type=14 prio=0 PP 15 special ability-adjusted acc=90
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact PP 15 physical ability-adjusted acc=80
+4: FACADE power=70 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, -2] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=225 transitions=9313 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=7269,clear=474,ko=294 2:n=2304,value=9178,clear=1747,ko=557 3:n=2304,value=8444,clear=1622,ko=682 4:n=768,value=8026,clear=517,ko=251
+Alternative: move3
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11023
+level-up: MIRROR COAT power=1 acc=100 type=14 prio=-5
+1: FUTURE SIGHT power=80 acc=90 type=14 prio=0
+2: BONE RUSH power=25 acc=80 type=4 prio=0
+3: FURY SWIPES power=18 acc=80 type=0 prio=0 contact
+4: FACADE power=70 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 28143
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild ELEKID L5: flee or spend medicine; HP 2/23 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	4	item1	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 40745
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BELLSPROUT L6 PURE POWER [23, 15, 11, 9, 12, 8] ["FUTURE SIGHT", "BONE RUSH", "FURY SWIPES", "FACADE"] strength=0
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 23/23 status 00 bag [182]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 41747
+Forest: SHARPEDO L8; commit on capture, without checking its stats | map 1000 level 6 HP 23/23 status 00 bag [182]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 460, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 42515
+Forest: NINCADA L6; commit on capture, without checking its stats | map 1000 level 6 HP 23/23 status 00 bag [182]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 266, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 43276
+Forest: KABUTOPS L5; commit on capture, without checking its stats | map 1000 level 6 HP 23/23 status 00 bag [182]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 495, encounter 3. Compare potential to capture exposure without seeing stats.
+#9 frame 44336
+Forest: MEOWTH L6; commit on capture, without checking its stats | map 1000 level 6 HP 17/23 status 00 bag [182]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 290, encounter 4. Compare potential to capture exposure without seeing stats.
+#10 frame 44743
+wild capture: 11 throws in budget, HP 13/23; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	10	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#11 frame 46944
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+Forest: NINCADA L8; commit on capture, without checking its stats | map 1000 level 6 HP 13/23 status 00 bag [182]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 8, public BST 266, encounter 5. Compare potential to capture exposure without seeing stats.
+#12 frame 47577
+Forest: NINCADA L6; commit on capture, without checking its stats | map 1000 level 6 HP 13/23 status 00 bag [182]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 6, public BST 266, encounter 6. Compare potential to capture exposure without seeing stats.
+#13 frame 48374
+Forest: KABUTOPS L5; commit on capture, without checking its stats | map 1000 level 6 HP 13/23 status 00 bag [182]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 5, public BST 495, encounter 7. Compare potential to capture exposure without seeing stats.
+ended: frames=49028 wins=1 status=lead fainted in field or wild encounter

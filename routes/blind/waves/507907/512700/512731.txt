@@ -1,0 +1,236 @@
+#1 frame 9837
+Bedroom PC withdrawn; bag IDs [30]
+battle lab wins=0 map=4003 | KANGASKHAN L5 HP 28/28 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[28, 10, 11, 14, 15, 9] status=00
+vs SILCOON L8 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=3 slower=1. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=286 transitions=10440 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=11939,clear=2968,ko=104 4:n=3072,value=12341,clear=3050,ko=22
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10670
+level-up: FURY ATTACK power=15 acc=85 type=0 prio=0 contact
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact
+3: MINIMIZE power=0 acc=0 type=0 prio=0
+4: BLAST BURN power=150 acc=90 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36177
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: KANGASKHAN L7 LIGHTNINGROD [36, 12, 14, 18, 19, 11] ["VITAL THROW", "FALSE SWIPE", "FURY ATTACK", "BLAST BURN"] strength=12870
+Checkpoint: crossing-v1 estimated scout minus keep value -0.003056; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 36/36 status 00 bag [30, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 38958
+battle trainer wins=1 map=1000 | KANGASKHAN L7 HP 36/36 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[36, 12, 14, 18, 19, 11] status=00
+vs MR. MIME L9 bar 48/48 public types=[14, 14] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=18982 transitions=61174 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=5714,clear=908,ko=1025 3:n=5136,value=6925,clear=2737,ko=2203 4:n=5136,value=6867,clear=2678,ko=2176
+Alternative: move4
+commit	4	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 39795
+battle trainer wins=1 map=1000 | KANGASKHAN L7 HP 34/36 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[36, 12, 14, 18, 19, 11] status=00
+vs MR. MIME L9 bar 36/48 public types=[14, 14] BST=460
+Exposure: since previous prompt HP 36 -> 34, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 19 physical ability-adjusted acc=85
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+item0: bag id=30 heal=50
+item1: bag id=13 heal=20
+item2: bag id=28 heal=80
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1 item2
+Tree: nodes=6459 transitions=44179 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=Some(0) 1:n=1536,value=8450,clear=1021,ko=515 3:n=4608,value=9573,clear=3391,ko=1217 4:n=4608,value=9543,clear=3368,ko=1240 5:n=1536,value=7842,clear=972,ko=564
+Alternative: move4
+commit	5	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40730
+battle trainer wins=1 map=1000 | KANGASKHAN L7 HP 21/36 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[36, 12, 14, 18, 19, 11] status=00
+vs MR. MIME L9 bar 25/48 public types=[14, 14] BST=460
+Exposure: since previous prompt HP 34 -> 21, opposing bar 36 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+item0: bag id=30 heal=50
+item1: bag id=13 heal=20
+item2: bag id=28 heal=80
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1 item2
+Tree: nodes=2443 transitions=36750 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=Some(0) 1:n=1536,value=6865,clear=871,ko=665 3:n=4608,value=8257,clear=3034,ko=1574 4:n=1536,value=6809,clear=854,ko=682 5:n=4608,value=8559,clear=3133,ko=1475
+Alternative: move3
+commit	6	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 41963
+battle trainer wins=1 map=1000 | KANGASKHAN L7 HP 24/36 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[36, 12, 14, 18, 19, 11] status=00
+vs MR. MIME L9 bar 48/48 public types=[14, 14] BST=460
+Exposure: since previous prompt HP 21 -> 24, opposing bar 25 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=2 slower=24. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+item0: bag id=30 heal=50
+item1: bag id=28 heal=80
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=13951 transitions=54678 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 1:n=1536,value=4832,clear=654,ko=882 3:n=4608,value=6100,clear=2376,ko=2229 4:n=4608,value=6602,clear=2536,ko=2068 5:n=1536,value=4616,clear=633,ko=903
+Alternative: move3
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 44199
+battle trainer wins=1 map=1000 | KANGASKHAN L9 HP 18/44 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[44, 14, 17, 22, 23, 13] status=00
+vs AIPOM L9 bar 48/48 public types=[0, 0] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+item0: bag id=30 heal=50
+item1: bag id=28 heal=80
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=4769 transitions=40587 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 1:n=4608,value=11322,clear=3954,ko=654 3:n=1536,value=10519,clear=1247,ko=289 4:n=1536,value=8903,clear=1069,ko=467 5:n=4608,value=11941,clear=4193,ko=415
+Alternative: move1
+commit	8	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 45285
+battle trainer wins=1 map=1000 | KANGASKHAN L9 HP 31/44 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[44, 14, 17, 22, 23, 13] status=00
+vs AIPOM L9 bar 45/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 18 -> 31, opposing bar 48 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+item0: bag id=28 heal=80
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=2838 transitions=32135 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 1:n=4608,value=13135,clear=4471,ko=137 3:n=4608,value=12536,clear=4345,ko=263 4:n=1536,value=11833,clear=1377,ko=159 5:n=1536,value=12403,clear=1445,ko=91
+Alternative: move3
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 46105
+battle trainer wins=1 map=1000 | KANGASKHAN L9 HP 23/44 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[44, 14, 17, 22, 23, 13] status=00
+vs AIPOM L9 bar 27/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 31 -> 23, opposing bar 45 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+item0: bag id=28 heal=80
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=670 transitions=24781 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 1:n=4608,value=13457,clear=4478,ko=130 3:n=1536,value=13070,clear=1486,ko=50 4:n=1536,value=12697,clear=1470,ko=66 5:n=4608,value=13547,clear=4489,ko=119
+Alternative: move1
+commit	10	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 46989
+battle trainer wins=1 map=1000 | KANGASKHAN L9 HP 41/44 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[44, 14, 17, 22, 23, 13] status=00
+vs AIPOM L9 bar 24/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 23 -> 41, opposing bar 27 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 9 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=271 transitions=19934 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=14647,clear=5082,ko=54 3:n=5136,value=14279,clear=5067,ko=69 4:n=2064,value=14079,clear=2038,ko=26
+Alternative: move3
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 47884
+battle trainer wins=1 map=1000 | KANGASKHAN L9 HP 22/44 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[44, 14, 17, 22, 23, 13] status=00
+vs AIPOM L9 bar 6/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 41 -> 22, opposing bar 24 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 8 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=23 transitions=13530 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=12143,clear=1818,ko=246 3:n=5136,value=13462,clear=4922,ko=214 4:n=5136,value=12896,clear=4984,ko=152
+Alternative: move4
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 48958
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 25/47 status 00 bag [205]
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#14 frame 56952
+battle trainer wins=2 map=1000 | KANGASKHAN L10 HP 47/47 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[47, 15, 18, 24, 26, 14] status=00
+vs PONYTA L11 bar 48/48 public types=[10, 10] BST=410
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=25340 transitions=69378 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9099,clear=3444,ko=1339 3:n=5136,value=9119,clear=3440,ko=1330 4:n=2064,value=7836,clear=1173,ko=668
+Alternative: move1
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 57220
+battle trainer wins=2 map=1000 | KANGASKHAN L10 HP 29/47 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[47, 15, 18, 24, 26, 14] status=00
+vs PONYTA L11 bar 48/48 public types=[10, 10] BST=410
+Exposure: since previous prompt HP 47 -> 29, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 19 physical ability-adjusted acc=85
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=6184 transitions=40426 predictor=smart-partial reply-window-loss=Some(18) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=2517,clear=1259,ko=3853 3:n=5136,value=2585,clear=1285,ko=3830 4:n=2064,value=1853,clear=409,ko=1639
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 57925
+battle trainer wins=2 map=1000 | KANGASKHAN L10 HP 10/47 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[47, 15, 18, 24, 26, 14] status=00
+vs PONYTA L11 bar 34/48 public types=[10, 10] BST=410
+Exposure: since previous prompt HP 29 -> 10, opposing bar 48 -> 34. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+2: FALSE SWIPE power=40 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: FURY ATTACK power=15 acc=85 type=0 prio=0 contact PP 18 physical ability-adjusted acc=85
+4: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=173 transitions=14307 predictor=smart-partial reply-window-loss=Some(19) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=-728,clear=40,ko=2024 3:n=5136,value=-664,clear=120,ko=5016 4:n=5136,value=-674,clear=122,ko=5014
+Alternative: move4
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=58442 wins=2 status=done: lead fainted

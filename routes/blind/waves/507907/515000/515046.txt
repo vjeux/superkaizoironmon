@@ -1,0 +1,62 @@
+#1 frame 9748
+Bedroom PC withdrawn; bag IDs [203]
+battle lab wins=0 map=4003 | ESPEON L5 HP 23/23 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[23, 13, 14, 13, 19, 13] status=00
+vs SKIPLOOM L8 bar 48/48 public types=[12, 2] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: RECYCLE power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=128 transitions=9322 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=9231,clear=2346,ko=726 4:n=3072,value=11966,clear=2962,ko=110
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10905
+level-up: TACKLE power=35 acc=95 type=0 prio=0 contact
+1: RECYCLE power=0 acc=100 type=0 prio=0
+2: NATURE POWER power=0 acc=0 type=0 prio=0
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact
+4: ICE BEAM power=95 acc=100 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36395
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ESPEON L8 COLOR CHANGE [32, 19, 19, 18, 28, 18] ["TACKLE", "NATURE POWER", "POISON FANG", "ICE BEAM"] strength=43740
+Checkpoint: crossing-v1 estimated scout minus keep value -0.144864; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 32/32 status 00 bag [203, 219, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39193
+battle trainer wins=1 map=1000 | ESPEON L8 HP 32/32 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[32, 19, 19, 18, 28, 18] status=00
+vs MIGHTYENA L9 bar 48/48 public types=[17, 17] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=2640 transitions=37831 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13434,clear=1900,ko=164 3:n=5136,value=13477,clear=4741,ko=395 4:n=5136,value=14123,clear=4911,ko=225
+Alternative: move3
+commit	4	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 39625
+battle trainer wins=1 map=1000 | ESPEON L8 HP 3/32 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[32, 19, 19, 18, 28, 18] status=00
+vs MIGHTYENA L9 bar 32/48 public types=[17, 17] BST=420
+Exposure: since previous prompt HP 32 -> 3, opposing bar 48 -> 32. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+2: NATURE POWER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item2
+Tree: nodes=67 transitions=14745 predictor=smart-partial reply-window-loss=Some(29) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=1536,value=-934,clear=7,ko=1529 3:n=1536,value=-935,clear=7,ko=1529 4:n=4608,value=597,clear=517,ko=4091 5:n=4608,value=-458,clear=170,ko=4438
+Alternative: item2
+commit	5	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=39853 wins=1 status=t47,45: lead fainted

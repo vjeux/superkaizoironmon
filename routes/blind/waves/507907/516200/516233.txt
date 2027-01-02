@@ -1,0 +1,61 @@
+#1 frame 9857
+Bedroom PC withdrawn; bag IDs [67]
+battle lab wins=0 map=4003 | VENUSAUR L5 HP 23/23 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[23, 8, 14, 19, 17, 13] status=00
+vs SWAMPERT L8 bar 48/48 public types=[11, 4] BST=535
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+4: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=503 transitions=12409 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1056,value=6243,clear=572,ko=484 2:n=2592,value=7048,clear=1560,ko=1032 3:n=2592,value=9841,clear=2094,ko=498
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10637
+level-up: PRESENT power=1 acc=90 type=0 prio=0
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact
+2: HEADBUTT power=70 acc=100 type=0 prio=0 contact
+3: MAGICAL LEAF power=60 acc=0 type=12 prio=0
+4: GUILLOTINE power=1 acc=30 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 37052
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: VENUSAUR L9 DRIZZLE [34, 12, 22, 30, 27, 20] ["DRILL PECK", "HEADBUTT", "MAGICAL LEAF", "GUILLOTINE"] strength=68400
+Checkpoint: crossing-v1 estimated scout minus keep value -0.173227; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 34/34 status 00 bag [67, 35, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 39898
+battle trainer wins=1 map=1000 | VENUSAUR L9 HP 34/34 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[34, 12, 22, 30, 27, 20] status=00
+vs CHARMANDER L9 bar 48/48 public types=[10, 10] BST=309
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+4: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=6811 transitions=53863 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=13569,clear=4727,ko=409 2:n=5136,value=13809,clear=4801,ko=335 3:n=2064,value=13522,clear=1892,ko=172
+Alternative: move1
+commit	4	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 40489
+battle trainer wins=1 map=1000 | VENUSAUR L9 HP 15/34 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[34, 12, 22, 30, 18, 20] status=00
+vs CHARMANDER L9 bar 33/48 public types=[10, 10] BST=309
+Exposure: since previous prompt HP 34 -> 15, opposing bar 48 -> 33. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DRILL PECK power=80 acc=100 type=2 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+3: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+4: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, -1, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=138 transitions=19890 predictor=smart-partial reply-window-loss=Some(19) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=1536,value=-844,clear=16,ko=1520 2:n=4608,value=34,clear=317,ko=4291 3:n=1536,value=-972,clear=3,ko=1533 5:n=4608,value=-52,clear=298,ko=4310
+Alternative: item2
+commit	5	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40733 wins=1 status=t47,45: lead fainted

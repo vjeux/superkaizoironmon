@@ -1,0 +1,119 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [111]
+battle lab wins=0 map=4003 | MACHOKE L5 HP 27/27 STATIC effective [hp,atk,def,spe,spa,spd]=[27, 12, 11, 8, 8, 14] status=00
+vs MAWILE L8 bar 48/48 public types=[8, 8] BST=380
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+2: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2686 transitions=16599 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3927,clear=284,ko=484 2:n=2304,value=5454,clear=1116,ko=1188 3:n=768,value=3857,clear=280,ko=488 4:n=2304,value=7394,clear=1444,ko=860
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10302
+battle lab wins=0 map=4003 | MACHOKE L5 HP 22/27 STATIC effective [hp,atk,def,spe,spa,spd]=[27, 12, 11, 8, 8, 14] status=00
+vs MAWILE L8 bar 10/48 public types=[8, 8] BST=380
+Exposure: since previous prompt HP 27 -> 22, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+2: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 19 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=273 transitions=11837 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=11417,clear=2138,ko=166 2:n=768,value=10938,clear=685,ko=83 3:n=768,value=10874,clear=682,ko=86 4:n=2304,value=11921,clear=2214,ko=90
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11130
+level-up: ROAR power=0 acc=100 type=0 prio=-6
+1: SHOCK WAVE power=60 acc=0 type=13 prio=0
+2: KINESIS power=0 acc=80 type=14 prio=0
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36247
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MACHOKE L7 STATIC [34, 15, 13, 9, 9, 17] ["SHOCK WAVE", "KINESIS", "NEEDLE ARM", "HI JUMP KICK"] strength=9594
+Checkpoint: crossing-v1 estimated scout minus keep value -0.008177; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 34/34 status 00 bag [111, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38530
+wild SPHEAL L8: flee or spend medicine; HP 22/34 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39933
+battle trainer wins=1 map=1000 | MACHOKE L7 HP 22/34 STATIC effective [hp,atk,def,spe,spa,spd]=[34, 15, 13, 9, 9, 17] status=00
+vs JYNX L9 bar 48/48 public types=[15, 14] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+2: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=12148 transitions=49047 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=4360,clear=1803,ko=3167 3:n=2064,value=3910,clear=665,ko=1334 4:n=5136,value=4939,clear=2009,ko=2984
+Alternative: move1
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40195
+battle trainer wins=1 map=1000 | MACHOKE L7 HP 22/34 STATIC effective [hp,atk,def,spe,spa,spd]=[34, 15, 13, 9, 9, 17] status=00
+vs JYNX L9 bar 34/48 public types=[15, 14] BST=455
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+2: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 19 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=3355 transitions=44118 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8427,clear=3251,ko=1885 3:n=2064,value=8444,clear=1308,ko=756 4:n=5136,value=8906,clear=3409,ko=1727
+Alternative: move1
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40792
+battle trainer wins=1 map=1000 | MACHOKE L7 HP 8/34 STATIC effective [hp,atk,def,spe,spa,spd]=[34, 15, 13, 9, 9, 17] status=00
+vs JYNX L9 bar 1/48 public types=[15, 14] BST=455
+Exposure: since previous prompt HP 22 -> 8, opposing bar 34 -> 1. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+2: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 18 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4 item1
+Tree: nodes=20 transitions=16769 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=-253,clear=237,ko=4371 3:n=1536,value=-206,clear=84,ko=1452 4:n=1536,value=-300,clear=74,ko=1462 5:n=4608,value=7683,clear=2847,ko=1761
+Alternative: move1
+commit	8	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41455
+battle trainer wins=1 map=1000 | MACHOKE L7 HP 14/34 STATIC effective [hp,atk,def,spe,spa,spd]=[34, 15, 13, 9, 9, 17] status=00
+vs JYNX L9 bar 1/48 public types=[15, 14] BST=455
+Exposure: since previous prompt HP 8 -> 14, opposing bar 1 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+2: KINESIS power=0 acc=80 type=14 prio=0 PP 15 status ability-adjusted acc=80 unavailable
+3: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+4: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 18 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=4 transitions=12378 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=6711,clear=2762,ko=2374 3:n=5136,value=6711,clear=2762,ko=2374 4:n=2064,value=5963,clear=1004,ko=1060
+Alternative: move3
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=41584 wins=1 status=t47,45: lead fainted
