@@ -216,6 +216,28 @@ pub fn fixture(clean: &str, game: &str, from: &str, case: &str, out: &str) -> Re
             p.frames(0, 1);
             p.ball_quote(1)
         }
+        "celadon-first-center" => {
+            p.fixed("badge:07 map:3.6")?;
+            let route = include_str!("../../../routes/blind/erika.inputs");
+            let (_, entry) = route
+                .split_once("v6,8 w map:3.6 ")
+                .ok_or("first Celadon entry")?;
+            let (heal, tea) = entry.split_once(" v30,11 ").ok_or("Tea entrance")?;
+            p.fixed(heal)?;
+            if p.pos() != (48, 12)
+                || p.r(0x20242da, 2) != p.r(0x20242dc, 2)
+                || p.r(0x20242d4, 4) != 0
+                || p.blind_mut().wins != 0
+            {
+                return Err("unverified first Celadon Center".into());
+            }
+            let (through_tea, _) = tea.split_once("\nw t41,11").ok_or("Fly route")?;
+            p.fixed(&format!("v30,11 {through_tea} map:3.6"))?;
+            if p.pos() != (30, 12) || p.blind_mut().wins != 0 {
+                return Err("unexpected Tea exit".into());
+            }
+            p.expect_party(2)
+        }
         "lavender-road" | "lavender-direct" => {
             p.fixed("badge:07 map:3.28")?;
             p.expect_party(2)?;
