@@ -714,6 +714,8 @@ impl Intel {
         let ctx = Context {
             #[cfg(test)]
             omit_crash: false,
+            #[cfg(test)]
+            test_bag_price: None,
             replica: self.replica.form(),
             last_physical: self.strongest_physical,
             priority_hit: self.tells.priority,

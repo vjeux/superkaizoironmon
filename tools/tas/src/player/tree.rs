@@ -14,6 +14,8 @@ mod delayed;
 pub(crate) use delayed::{Clock, Delayed};
 mod gym;
 mod hiding;
+#[cfg(test)]
+mod jolteon;
 mod opponent;
 mod perish;
 pub(crate) use perish::Countdown;
@@ -91,6 +93,8 @@ fn transform_copies_stats_but_neither_hp_nor_level() {
 pub struct Context {
     #[cfg(test)]
     pub omit_crash: bool,
+    #[cfg(test)]
+    pub test_bag_price: Option<i32>,
     pub replica: Option<Replica>,
     pub heal: u32,
     pub stages: Stages,
@@ -1522,8 +1526,11 @@ impl Tree<'_> {
                         }
                     })
                     .sum::<u32>();
+            let bag_price = 380;
+            #[cfg(test)]
+            let bag_price = self.ctx.test_bag_price.unwrap_or(bag_price);
             let taxes = if p.recover { 900 } else { 0 }
-                + if p.used { 380 } else { 0 }
+                + if p.used { bag_price } else { 0 }
                 + 250 * i32::from(p.drop[0] + p.drop[1]);
             let carry = if self.ctx.reserves == 0 || p.stages == self.ctx.stages {
                 0
