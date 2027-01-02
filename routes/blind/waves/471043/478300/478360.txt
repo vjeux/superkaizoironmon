@@ -1,0 +1,82 @@
+#1 frame 9792
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | SEVIPER L5 HP 21/21 PRESSURE effective [hp,atk,def,spe,spa,spd]=[21, 17, 12, 7, 20, 9] status=00
+vs COMBUSKEN L8 bar 48/48 public types=[10, 1] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: DRAGON DANCE power=0 acc=0 type=16 prio=0 PP 20 status ability-adjusted acc=100
+2: POISON STING power=15 acc=100 type=3 prio=0 PP 35 physical ability-adjusted acc=100
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1295 transitions=12744 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=2773,clear=217,ko=551 2:n=768,value=2338,clear=192,ko=576 3:n=2304,value=5733,clear=1156,ko=1148 4:n=2304,value=3203,clear=724,ko=1580
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10879
+level-up: AMNESIA power=0 acc=0 type=14 prio=0
+1: DRAGON DANCE power=0 acc=0 type=16 prio=0
+2: POISON STING power=15 acc=100 type=3 prio=0
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 25977
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild PINECO L5: flee or spend medicine; HP 13/27 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27009
+wild TORCHIC L3: flee or spend medicine; HP 13/27 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27834
+wild TORCHIC L5: flee or spend medicine; HP 13/27 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37353
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SEVIPER L8 PRESSURE [27, 25, 16, 9, 30, 12] ["DRAGON DANCE", "POISON STING", "HYDRO CANNON", "DRAGON CLAW"] strength=13932
+Checkpoint: crossing-v1 estimated scout minus keep value -0.072265; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 27/27 status 00 bag [13]
+legal: keep scout
+Alternative: scout
+commit	6	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#7 frame 39268
+wild FEAROW L6: flee or spend medicine; HP 19/27 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 39546
+wild FEAROW L6: flee or spend medicine; HP 9/27 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 40756
+battle trainer wins=1 map=1000 | SEVIPER L8 HP 9/27 PRESSURE effective [hp,atk,def,spe,spa,spd]=[27, 25, 16, 9, 30, 12] status=00
+vs NUZLEAF L9 bar 48/48 public types=[12, 17] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=3 tied=4 slower=41. Not observed enemy speed.
+1: DRAGON DANCE power=0 acc=0 type=16 prio=0 PP 20 status ability-adjusted acc=100
+2: POISON STING power=15 acc=100 type=3 prio=0 PP 35 physical ability-adjusted acc=100
+3: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=1268 transitions=24899 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=3541,clear=470,ko=1066 2:n=4608,value=3645,clear=1483,ko=3125 3:n=1536,value=2849,clear=414,ko=1122 4:n=4608,value=4181,clear=1663,ko=2945
+Alternative: move2
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40878 wins=1 status=t47,45: lead fainted

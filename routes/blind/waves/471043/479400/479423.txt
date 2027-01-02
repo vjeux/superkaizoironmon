@@ -1,0 +1,69 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [63]
+battle lab wins=0 map=4003 | ESPEON L5 HP 29/29 SWARM effective [hp,atk,def,spe,spa,spd]=[29, 15, 9, 11, 19, 7] status=00
+vs LOTAD L8 bar 48/48 public types=[11, 12] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=5 slower=20. Not observed enemy speed.
+1: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+2: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+4: PSYBEAM power=65 acc=100 type=14 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1074 transitions=15056 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=7375,clear=662,ko=394 2:n=2592,value=7749,clear=1697,ko=895 4:n=2592,value=8980,clear=1933,ko=659
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10456
+battle lab wins=0 map=4003 | ESPEON L5 HP 28/29 SWARM effective [hp,atk,def,spe,spa,spd]=[29, 15, 9, 11, 19, 7] status=00
+vs LOTAD L8 bar 14/48 public types=[11, 12] BST=220
+Exposure: since previous prompt HP 29 -> 28, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=5 slower=20. Not observed enemy speed.
+1: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+2: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+4: PSYBEAM power=65 acc=100 type=14 prio=0 PP 19 special ability-adjusted acc=100
+Exposure: observed weather damage, estimate 1 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=18 transitions=7132 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1056,value=10042,clear=868,ko=188 2:n=2592,value=10917,clear=2298,ko=294 4:n=2592,value=11702,clear=2448,ko=144
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36300
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ESPEON L7 SWARM [37, 19, 11, 15, 25, 8] ["SMELLINGSALT", "SLASH", "MUD SPORT", "PSYBEAM"] strength=14280
+Checkpoint: crossing-v1 estimated scout minus keep value -0.005620; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 37/37 status 00 bag [63, 28, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 37849
+wild NUZLEAF L6: flee or spend medicine; HP 31/37 status=00
+item1: id=28 heal=80
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 38123
+wild NUZLEAF L6: flee or spend medicine; HP 26/37 status=00
+item1: id=28 heal=80
+item2: id=13 heal=20
+legal: flee item1 item2
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39520
+battle trainer wins=1 map=1000 | ESPEON L7 HP 26/37 SWARM effective [hp,atk,def,spe,spa,spd]=[37, 19, 11, 15, 25, 8] status=00
+vs MILOTIC L9 bar 48/48 public types=[11, 11] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+2: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: MUD SPORT power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100 unavailable
+4: PSYBEAM power=65 acc=100 type=14 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=28 heal=80
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item1 item2
+Tree: nodes=9853 transitions=43099 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=1536,value=4466,clear=563,ko=973 2:n=1536,value=4615,clear=578,ko=958 4:n=4608,value=5138,clear=1889,ko=2719 5:n=4608,value=5300,clear=1932,ko=2676
+Alternative: move4
+commit	6	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40645 wins=1 status=t47,45: battle outcome 2

@@ -1,0 +1,114 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [201]
+battle lab wins=0 map=4003 | KIRLIA L5 HP 21/21 SWARM effective [hp,atk,def,spe,spa,spd]=[21, 6, 6, 11, 12, 12] status=00
+vs RALTS L8 bar 48/48 public types=[14, 14] BST=198
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=11 slower=12. Not observed enemy speed.
+1: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3078 transitions=16557 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=3701,clear=814,ko=1490 2:n=768,value=3741,clear=273,ko=495 3:n=768,value=3383,clear=253,ko=515 4:n=2304,value=4023,clear=868,ko=1436
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10166
+battle lab wins=0 map=4003 | KIRLIA L5 HP 13/21 SWARM effective [hp,atk,def,spe,spa,spd]=[21, 6, 6, 11, 12, 12] status=00
+vs RALTS L8 bar 26/48 public types=[14, 14] BST=198
+Exposure: since previous prompt HP 21 -> 13, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=11 slower=12. Not observed enemy speed.
+1: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=222 transitions=10296 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=5832,clear=1175,ko=1129 2:n=2304,value=10434,clear=1959,ko=345 3:n=768,value=3832,clear=277,ko=491 4:n=768,value=3975,clear=285,ko=483
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10762
+level-up: THUNDERSHOCK power=40 acc=100 type=13 prio=0
+1: BODY SLAM power=85 acc=100 type=0 prio=0 contact
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0
+3: POWDER SNOW power=40 acc=100 type=15 prio=0
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26028
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild WYNAUT L6: flee or spend medicine; HP 22/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26899
+wild VULPIX L5: flee or spend medicine; HP 22/25 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 36394
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: KIRLIA L7 SWARM [25, 7, 7, 14, 15, 14] ["BODY SLAM", "FRENZY PLANT", "POWDER SNOW", "DRAGON CLAW"] strength=6272
+Checkpoint: crossing-v1 estimated scout minus keep value +0.067915; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 25/25 status 00 bag [201, 111, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 37293
+Forest: WALREIN L5; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [201, 111, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 530, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 38062
+Forest: CROBAT L6; commit on capture, without checking its stats | map 1000 level 7 HP 25/25 status 00 bag [201, 111, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 535, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 38361
+wild CROBAT L6: flee or spend medicine; HP 12/25 status=40
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 38511
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 12/25 status 40 bag [201, 111, 13]
+legal: press center
+Alternative: press
+commit	10	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#11 frame 45978
+wild BUTTERFREE L8: flee or spend medicine; HP 22/25 status=08
+item2: id=13 heal=20
+item3: id=21 heal=200
+item4: id=23 heal=0
+legal: flee item2 item3 item4
+Alternative: flee
+commit	11	item4	Treat urgent damage or status in battle before attempting another escape.
+#12 frame 46711
+wild BUTTERFREE L8: flee or spend medicine; HP 19/25 status=08
+item2: id=13 heal=20
+item3: id=21 heal=200
+legal: flee item2 item3
+Alternative: item2
+commit	12	flee	Avoid exposure and preserve medicine on a wild encounter.
+#13 frame 47993
+battle trainer wins=1 map=1000 | KIRLIA L7 HP 16/25 SWARM effective [hp,atk,def,spe,spa,spd]=[25, 7, 7, 14, 15, 14] status=08
+vs CARVANHA L9 bar 48/48 public types=[11, 17] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=3 slower=23. Not observed enemy speed.
+1: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+3: POWDER SNOW power=40 acc=100 type=15 prio=0 PP 25 special ability-adjusted acc=100
+4: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+item2: bag id=13 heal=20
+item3: bag id=21 heal=200
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=3142 transitions=30317 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=3144,clear=263,ko=601 2:n=4320,value=4404,clear=1687,ko=2633 3:n=864,value=2800,clear=242,ko=622 4:n=4320,value=3697,clear=1498,ko=2822 5:n=2256,value=3308,clear=723,ko=1533
+Alternative: move4
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=48130 wins=1 status=t47,45: lead fainted

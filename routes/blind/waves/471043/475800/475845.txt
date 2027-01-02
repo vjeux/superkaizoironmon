@@ -1,0 +1,57 @@
+#1 frame 9758
+Bedroom PC withdrawn; bag IDs [40]
+battle lab wins=0 map=4003 | EKANS L5 HP 27/27 PICKUP effective [hp,atk,def,spe,spa,spd]=[27, 8, 13, 8, 8, 7] status=00
+vs WHISCASH L8 bar 48/48 public types=[11, 4] BST=468
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: CURSE power=0 acc=0 type=9 prio=0 PP 10 status ability-adjusted acc=100
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+3: COTTON SPORE power=0 acc=85 type=12 prio=0 PP 40 status ability-adjusted acc=85
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1614 transitions=15344 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=2931,clear=764,ko=1827 3:n=1056,value=2514,clear=278,ko=777 4:n=2592,value=4605,clear=1085,ko=1507
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10725
+level-up: HEAL BELL power=0 acc=0 type=0 prio=0
+1: CURSE power=0 acc=0 type=9 prio=0
+2: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+3: COTTON SPORE power=0 acc=85 type=12 prio=0
+4: FRENZY PLANT power=150 acc=90 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36751
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: EKANS L8 PICKUP [37, 11, 18, 10, 10, 8] ["CURSE", "THUNDERPUNCH", "COTTON SPORE", "FRENZY PLANT"] strength=2240
+Checkpoint: replacement required; no voluntary comparison.
+Restricted ability: a new runner is required before the next trainer. | map 1000 level 8 HP 37/37 status 00 bag [40, 183, 13]
+legal: scout
+Alternative: forced
+commit	3	scout	A restricted starter needs a legal replacement before another trainer.
+#4 frame 37722
+Forest: BLISSEY L6; commit on capture, without checking its stats | map 1000 level 8 HP 37/37 status 00 bag [40, 183, 13]
+legal: catch pass
+Alternative: pass
+commit	4	catch	Forest candidate: level 6, public BST 540, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37722
+wild capture: 4 throws in budget, HP 37/37; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 38433
+wild capture: 3 throws in budget, HP 37/37; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 39244
+wild capture: 2 throws in budget, HP 21/37; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 16 HP loss repeats: failed throw or failed escape -> 5 HP; heal 20 then take a hit -> 21 HP; heal then two hits -> 5 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=40047 wins=1 status=lead fainted during capture

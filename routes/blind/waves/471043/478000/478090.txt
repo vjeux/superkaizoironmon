@@ -1,0 +1,66 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [27]
+battle lab wins=0 map=4003 | NIDORINO L5 HP 19/19 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[19, 15, 15, 8, 15, 7] status=00
+vs PLUSLE L8 bar 48/48 public types=[13, 13] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: SMOKESCREEN power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=223 transitions=9403 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=5360,clear=1094,ko=1210 2:n=768,value=3745,clear=272,ko=496 3:n=2304,value=9080,clear=1727,ko=577 4:n=768,value=3762,clear=273,ko=495
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10188
+battle lab wins=0 map=4003 | NIDORINO L5 HP 12/19 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[19, 15, 15, 8, 15, 7] status=00
+vs PLUSLE L8 bar 1/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 19 -> 12, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: SMOKESCREEN power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: HI JUMP KICK power=85 acc=90 type=1 prio=0 contact PP 20 physical ability-adjusted acc=90
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+4: MAGICAL LEAF power=60 acc=0 type=12 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=45 transitions=8283 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=432,value=10129,clear=360,ko=72 2:n=432,value=9894,clear=350,ko=82 3:n=2208,value=10933,clear=1959,ko=249 4:n=2208,value=10933,clear=1959,ko=249 5:n=1152,value=10969,clear=1029,ko=123
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 24902
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild PORYGON L8: flee or spend medicine; HP 19/22 status=00
+item0: id=27 heal=60
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26421
+wild PORYGON L5: flee or spend medicine; HP 19/22 status=00
+item0: id=27 heal=60
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27291
+wild HOPPIP L3: flee or spend medicine; HP 19/22 status=00
+item0: id=27 heal=60
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 36789
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: NIDORINO L7 HUGE POWER [22, 18, 19, 9, 19, 8] ["SMOKESCREEN", "HI JUMP KICK", "DRAGON RAGE", "MAGICAL LEAF"] strength=4176
+Checkpoint: crossing-v1 estimated scout minus keep value +0.029105; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 22/22 status 00 bag [27, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 37754
+Forest: MAWILE L8; commit on capture, without checking its stats | map 1000 level 7 HP 22/22 status 00 bag [27, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 380, encounter 1. Compare potential to capture exposure without seeing stats.
+ended: frames=37979 wins=1 status=lead fainted in field or wild encounter

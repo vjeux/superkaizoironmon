@@ -357,6 +357,20 @@ The run advanced from 18 victories to 29. In Misty's Gym, Nidoking repeatedly us
 
 [Snorlax 463,754](458755/463700/463754.txt) exhausted all three attacks against Gengar. Milk Drink still had PP but was prohibited. [Typhlosion 463,588](458755/463500/463588.txt) also had zero attack PP in Misty's Gym, but its remaining move, Destiny Bond, was excluded by the controller. These are distinct kinds of holds. Neither is a confirmed faint.
 
+## Wave 471,043: Perish Song and a missed trapping message
+
+[Games 471,043–483,330](471043/README.md): 12,288 originals, 102,806 decisions, 157 flagged games, 135 holds and four no-starter records. 405 cleared Rick and Doug, 232 reached Pewter Gym, 23 beat Brock, four reached Route 25 and one defeated Surge.
+
+[Crobat 474,812](471043/474800/474812.txt) got out of Rock Tunnel, but the Lavender Tower rival's Ludicolo used Perish Song. Crobat was paralyzed and missed twice before knocking it out. The displayed countdown followed Crobat into the Wigglytuff matchup. At 125/133 HP with one turn left the planner still logged 4,580/4,608 duel clears for Drill Peck. Those numbers ignored the countdown. Drill Peck missed; the count reached zero. The model needs to value a finish before the deadline, not just an eventual duel win. [Stock audit](471043/474800/474812.badges.tsv): 60 victories, 389,915 masks, LE16 SHA-256 `bd2e2adbea2fc0757a7df9b9b6a01785b52f150d168523769107a9709efa13ae`.
+
+[Sableye 471,607](471043/471600/471607.txt) hit the field input limit at 76/86 HP in Mt Moon. The controller expected passive wording for Clamp, but the [game message](https://github.com/pret/pokefirered/blob/master/src/battle_message.c#L147) names the attacker first. The move announcement alone is not proof it connected. The [extension](471043/continued-471607/index.tsv) required the displayed successful Clamp followed by a refused Run, the matching endpoint, and all 179,882 prior masks (LE16 SHA-256 `b687688928eda0f67596db365f2ce2d8f438628229d92c90738e59e5a498c04a`). The player had not caught a helper or used a ball. Across two trapping encounters, it spent eight emergency throws and caught a single uninspected field partner. Sableye won two more trainer battles before Clamperl's Sand Tomb ended the run. No previous decision or original index row was replaced. [Whole tape](471043/continued-471607/471607.route) · [112 decisions](471043/continued-471607/471607.txt) · [review](471043/continued-471607/471607.tsv). Both cores matched through frame 204,700, check stream SHA-256 `d44c6837d0b10954ef2a1e592b3165300cd4fafd0d3299c2aec7eed00851c4f9`.
+
+## Wave 483,331: separating travel from battle losses
+
+[Games 483,331–495,618](483331/README.md): 12,288 originals, 104,234 decisions, 173 flags, 136 holds and six no-starter records. 394 beat Rick and Doug, 217 reached Pewter Gym, 29 beat Brock, four reached Route 25 and none beat Surge. The [rolling comparison](483331/STRATEGY.md) shows 169 versus 200 Boulder Badges, still within two standard deviations and not a controlled comparison. Route 25 arrivals went from 26 to 25.
+
+The new breakdown reconciles all 4,499 confirmed recent losses between the lab win and the first Forest trainer menu. Of these, 1,691 came after electing to scout but before choosing a target, 789 after choosing a target, and 1,826 without a classified keep/scout choice or a confirmed emergency helper. These counts motivate testing when to stop scouting. Saving a weak starter on the approach is not useful if the lost upgrade costs the badge later.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

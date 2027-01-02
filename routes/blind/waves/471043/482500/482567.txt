@@ -1,0 +1,114 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [14]
+battle lab wins=0 map=4003 | BLISSEY L5 HP 33/33 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[33, 22, 13, 6, 11, 11] status=00
+vs SWINUB L8 bar 48/48 public types=[15, 4] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: MILK DRINK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: GRASSWHISTLE power=0 acc=55 type=12 prio=0 PP 15 status ability-adjusted acc=55
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1529 transitions=15873 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=11281,clear=2813,ko=252 4:n=3072,value=10018,clear=2534,ko=533
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10541
+battle lab wins=0 map=4003 | BLISSEY L5 HP 29/33 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[33, 11, 13, 6, 5, 11] status=10
+vs SWINUB L8 bar 3/48 public types=[15, 4] BST=250
+Exposure: since previous prompt HP 33 -> 29, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: MILK DRINK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+4: GRASSWHISTLE power=0 acc=55 type=12 prio=0 PP 15 status ability-adjusted acc=55
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, -2, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=102 transitions=9721 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=12003,clear=2971,ko=101 4:n=3072,value=10098,clear=2545,ko=527
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11531
+level-up: RAZOR LEAF power=55 acc=95 type=12 prio=0
+1: MILK DRINK power=0 acc=0 type=0 prio=0
+2: FOLLOW ME power=0 acc=100 type=0 prio=3
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+4: GRASSWHISTLE power=0 acc=55 type=12 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 29356
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild PLUSLE L5: flee or spend medicine; HP 25/42 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 29588
+wild PLUSLE L5: flee or spend medicine; HP 35/42 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 29785
+wild PLUSLE L5: flee or spend medicine; HP 29/42 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 29982
+wild PLUSLE L5: flee or spend medicine; HP 24/42 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 30862
+wild PLUSLE L6: flee or spend medicine; HP 24/42 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 31137
+wild PLUSLE L6: flee or spend medicine; HP 12/42 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	9	item2	Treat urgent damage or status in battle before attempting another escape.
+#10 frame 41467
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BLISSEY L7 FLASH FIRE [42, 28, 16, 7, 14, 14] ["RAZOR LEAF", "FOLLOW ME", "OVERHEAT", "GRASSWHISTLE"] strength=4802
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 42/42 status 00 bag [14, 212]
+legal: keep scout
+Alternative: keep
+commit	10	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#11 frame 42386
+Forest: SWELLOW L8; commit on capture, without checking its stats | map 1000 level 7 HP 42/42 status 00 bag [14, 212]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 8, public BST 430, encounter 1. Compare potential to capture exposure without seeing stats.
+#12 frame 43407
+Forest: SWELLOW L8; commit on capture, without checking its stats | map 1000 level 7 HP 42/42 status 40 bag [14, 212]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 8, public BST 430, encounter 2. Compare potential to capture exposure without seeing stats.
+#13 frame 44315
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 20/42 status 40 bag [14, 212]
+legal: press center
+Alternative: press
+commit	13	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#14 frame 53150
+battle trainer wins=1 map=1000 | BLISSEY L7 HP 34/42 FLASH FIRE effective [hp,atk,def,spe,spa,spd]=[42, 28, 16, 7, 14, 14] status=00
+vs HYPNO L9 bar 48/48 public types=[14, 14] BST=483
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+2: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+3: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+4: GRASSWHISTLE power=0 acc=55 type=12 prio=0 PP 15 status ability-adjusted acc=55
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=38649 transitions=81903 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=2937,clear=881,ko=2573 3:n=2064,value=2085,clear=205,ko=1048 4:n=5136,value=2722,clear=662,ko=2313
+Alternative: move4
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=53296 wins=1 status=t47,45: lead fainted

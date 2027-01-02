@@ -1,0 +1,242 @@
+#1 frame 10073
+Bedroom PC withdrawn; bag IDs [84]
+battle lab wins=0 map=4003 | PIDGEOT L5 HP 26/26 HUSTLE effective [hp,atk,def,spe,spa,spd]=[26, 15, 13, 14, 8, 14] status=00
+vs DEOXYS L8 bar 48/48 public types=[14, 14] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=2 slower=36. Not observed enemy speed.
+1: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=24
+2: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=72
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7667 transitions=22491 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=-446,clear=86,ko=2444 3:n=2592,value=-335,clear=107,ko=2424 4:n=1056,value=-443,clear=36,ko=996
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10418
+battle lab wins=0 map=4003 | PIDGEOT L5 HP 26/26 HUSTLE effective [hp,atk,def,spe,spa,spd]=[26, 15, 13, 14, 8, 14] status=00
+vs DEOXYS L8 bar 24/48 public types=[14, 14] BST=600
+Exposure: since previous prompt HP 26 -> 26, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=2 slower=36. Not observed enemy speed.
+1: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=24
+2: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=72
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=813 transitions=12120 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=5491,clear=1257,ko=1335 3:n=2592,value=8614,clear=1855,ko=737 4:n=1056,value=3510,clear=357,ko=699
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11587
+level-up: SKULL BASH power=100 acc=100 type=0 prio=0 contact
+1: FISSURE power=1 acc=30 type=4 prio=0
+2: PSYCHO BOOST power=140 acc=90 type=14 prio=0
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36836
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PIDGEOT L9 HUSTLE [39, 23, 21, 22, 10, 21] ["FISSURE", "PSYCHO BOOST", "ROCK SLIDE", "HYDRO CANNON"] strength=19404
+Checkpoint: crossing-v1 estimated scout minus keep value -0.047507; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 39/39 status 00 bag [84, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38470
+wild RAICHU L8: flee or spend medicine; HP 34/39 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39765
+battle trainer wins=1 map=1000 | PIDGEOT L9 HP 34/39 HUSTLE effective [hp,atk,def,spe,spa,spd]=[39, 23, 21, 22, 10, 21] status=00
+vs BALTOY L9 bar 48/48 public types=[4, 14] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=24
+2: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=72
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=5436 transitions=43165 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=12098,clear=1850,ko=180 3:n=5136,value=13482,clear=5044,ko=92 4:n=5136,value=13498,clear=5030,ko=106
+Alternative: move3
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40029
+battle trainer wins=1 map=1000 | PIDGEOT L9 HP 34/39 HUSTLE effective [hp,atk,def,spe,spa,spd]=[39, 23, 21, 22, 10, 21] status=00
+vs BALTOY L9 bar 48/48 public types=[4, 14] BST=300
+Exposure: since previous prompt HP 34 -> 34, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=24
+2: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=72
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=4633 transitions=43694 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=12731,clear=1920,ko=110 3:n=5136,value=13627,clear=5069,ko=67 4:n=5136,value=13693,clear=5069,ko=66
+Alternative: move3
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40386
+battle trainer wins=1 map=1000 | PIDGEOT L9 HP 34/39 HUSTLE effective [hp,atk,def,spe,spa,spd]=[39, 23, 21, 11, 10, 21] status=00
+vs BALTOY L9 bar 48/48 public types=[4, 14] BST=300
+Exposure: since previous prompt HP 34 -> 34, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=4 slower=34. Not observed enemy speed.
+1: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=24
+2: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=72
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=4817 transitions=44211 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=12557,clear=1905,ko=127 3:n=5136,value=13444,clear=5031,ko=98 4:n=5136,value=13503,clear=5017,ko=113
+Alternative: move3
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41097
+battle trainer wins=1 map=1000 | PIDGEOT L9 HP 21/39 HUSTLE effective [hp,atk,def,spe,spa,spd]=[39, 23, 21, 11, 10, 14] status=00
+vs BALTOY L9 bar 6/48 public types=[4, 14] BST=300
+Exposure: since previous prompt HP 34 -> 21, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=4 slower=34. Not observed enemy speed.
+1: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=24
+2: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=72
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, -1] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=198 transitions=15525 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2064,value=12488,clear=1955,ko=109 3:n=5136,value=13290,clear=4929,ko=207 4:n=5136,value=12768,clear=4998,ko=138
+Alternative: move4
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 42067
+battle trainer wins=1 map=1000 | PIDGEOT L10 HP 16/42 HUSTLE effective [hp,atk,def,spe,spa,spd]=[42, 25, 22, 12, 11, 15] status=00
+vs HERACROSS L9 bar 48/48 public types=[6, 1] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=24
+2: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 9 physical ability-adjusted acc=72
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, -1] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=3350 transitions=33126 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=7692,clear=3211,ko=1921 3:n=5136,value=7721,clear=3174,ko=1958 4:n=2064,value=5700,clear=996,ko=1065
+Alternative: move2
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 42330
+battle trainer wins=1 map=1000 | PIDGEOT L10 HP 16/42 HUSTLE effective [hp,atk,def,spe,spa,spd]=[42, 25, 22, 12, 11, 15] status=00
+vs HERACROSS L9 bar 48/48 public types=[6, 1] BST=500
+Exposure: since previous prompt HP 16 -> 16, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=24
+2: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 8 physical ability-adjusted acc=72
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, -1] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=3355 transitions=35914 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=9493,clear=3879,ko=1253 3:n=5136,value=9805,clear=3919,ko=1214 4:n=2064,value=8454,clear=1399,ko=662
+Alternative: move2
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 42748
+battle trainer wins=1 map=1000 | PIDGEOT L10 HP 2/42 HUSTLE effective [hp,atk,def,spe,spa,spd]=[42, 25, 22, 12, 11, 15] status=00
+vs HERACROSS L9 bar 31/48 public types=[6, 1] BST=500
+Exposure: since previous prompt HP 16 -> 2, opposing bar 48 -> 31. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=24
+2: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=72
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, -1] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=783 transitions=21144 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=4608,value=2049,clear=1041,ko=3567 3:n=1536,value=1491,clear=280,ko=1256 4:n=1536,value=-172,clear=96,ko=1440 5:n=4608,value=3910,clear=1653,ko=2954
+Alternative: move2
+commit	12	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 43346
+battle trainer wins=1 map=1000 | PIDGEOT L10 HP 22/42 HUSTLE effective [hp,atk,def,spe,spa,spd]=[42, 25, 22, 12, 11, 15] status=00
+vs HERACROSS L9 bar 31/48 public types=[6, 1] BST=500
+Exposure: since previous prompt HP 2 -> 22, opposing bar 31 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=24
+2: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 5 special ability-adjusted acc=90
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=72
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -2, 0, -1] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1590 transitions=32102 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=9528,clear=3778,ko=1356 3:n=5136,value=9197,clear=3609,ko=1523 4:n=2064,value=6682,clear=1112,ko=951
+Alternative: move3
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 43615
+battle trainer wins=1 map=1000 | PIDGEOT L10 HP 22/42 HUSTLE effective [hp,atk,def,spe,spa,spd]=[42, 25, 22, 12, 11, 15] status=00
+vs HERACROSS L9 bar 31/48 public types=[6, 1] BST=500
+Exposure: since previous prompt HP 22 -> 22, opposing bar 31 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=24
+2: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 4 special ability-adjusted acc=90
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=72
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -2, 0, -1] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1650 transitions=31920 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=9523,clear=3780,ko=1353 3:n=5136,value=9177,clear=3614,ko=1519 4:n=2064,value=6663,clear=1111,ko=951
+Alternative: move3
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 44115
+battle trainer wins=1 map=1000 | PIDGEOT L10 HP 22/42 HUSTLE effective [hp,atk,def,spe,spa,spd]=[42, 25, 22, 12, 5, 15] status=00
+vs HERACROSS L9 bar 4/48 public types=[6, 1] BST=500
+Exposure: since previous prompt HP 22 -> 22, opposing bar 31 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=24
+2: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 3 special ability-adjusted acc=90
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=72
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -2, -2, -1] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=299 transitions=18827 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=12692,clear=4834,ko=301 3:n=5136,value=12590,clear=4712,ko=423 4:n=2064,value=12068,clear=1890,ko=174
+Alternative: move3
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 44534
+battle trainer wins=1 map=1000 | PIDGEOT L10 HP 9/42 HUSTLE effective [hp,atk,def,spe,spa,spd]=[42, 25, 22, 12, 5, 15] status=00
+vs HERACROSS L9 bar 4/48 public types=[6, 1] BST=500
+Exposure: since previous prompt HP 22 -> 9, opposing bar 4 -> 4. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: FISSURE power=1 acc=30 type=4 prio=0 PP 5 physical ability-adjusted acc=24
+2: PSYCHO BOOST power=140 acc=90 type=14 prio=0 PP 2 special ability-adjusted acc=90
+3: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 7 physical ability-adjusted acc=72
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -2, -2, -1] accuracy -2, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=24 transitions=13313 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=6948,clear=2948,ko=2188 3:n=2064,value=5923,clear=998,ko=1066 4:n=5136,value=6274,clear=2772,ko=2364
+Alternative: move4
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=44769 wins=1 status=t47,45: lead fainted

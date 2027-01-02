@@ -1,0 +1,757 @@
+#1 frame 9857
+Bedroom PC withdrawn; bag IDs [196]
+battle lab wins=0 map=4003 | CROBAT L5 HP 30/30 THICK FAT effective [hp,atk,def,spe,spa,spd]=[30, 23, 8, 17, 11, 6] status=00
+vs VULPIX L8 bar 48/48 public types=[10, 10] BST=299
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: RECOVER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+3: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 30 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=2592 transitions=19528 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=6576,clear=1477,ko=1114 3:n=1056,value=4041,clear=400,ko=656 4:n=2592,value=7211,clear=1595,ko=997
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10185
+battle lab wins=0 map=4003 | CROBAT L5 HP 26/30 THICK FAT effective [hp,atk,def,spe,spa,spd]=[30, 23, 8, 17, 11, 6] status=00
+vs VULPIX L8 bar 30/48 public types=[10, 10] BST=299
+Exposure: since previous prompt HP 30 -> 26, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: RECOVER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+3: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 30 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=481 transitions=18621 predictor=pressure reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=11933,clear=2516,ko=76 3:n=1056,value=11784,clear=1012,ko=44 4:n=2592,value=12202,clear=2558,ko=34
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10509
+battle lab wins=0 map=4003 | CROBAT L5 HP 18/30 THICK FAT effective [hp,atk,def,spe,spa,spd]=[30, 23, 8, 17, 11, 6] status=00
+vs VULPIX L8 bar 11/48 public types=[10, 10] BST=299
+Exposure: since previous prompt HP 26 -> 18, opposing bar 30 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: RECOVER power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: COSMIC POWER power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+3: MAGNITUDE power=1 acc=100 type=4 prio=0 PP 30 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=83 transitions=11564 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=12108,clear=2541,ko=51 3:n=1056,value=11827,clear=1012,ko=44 4:n=2592,value=12450,clear=2592,ko=0
+Alternative: move2
+commit	3	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 10961
+level-up: VICEGRIP power=55 acc=100 type=0 prio=0 contact
+1: RECOVER power=0 acc=0 type=0 prio=0
+2: COSMIC POWER power=0 acc=0 type=14 prio=0
+3: MAGNITUDE power=1 acc=100 type=4 prio=0
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 37525
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CROBAT L6 THICK FAT [34, 26, 9, 19, 12, 6] ["VICEGRIP", "COSMIC POWER", "MAGNITUDE", "HEADBUTT"] strength=8664
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 34/34 status 00 bag [196, 220, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 38473
+Forest: WAILORD L8; commit on capture, without checking its stats | map 1000 level 6 HP 34/34 status 00 bag [196, 220, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 38473
+wild capture: 4 throws in budget, HP 34/34; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39378
+wild capture: 3 throws in budget, HP 34/34; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40031
+wild capture: 2 throws in budget, HP 34/34; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 52917
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | WAILORD L8 HP 30/30 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[30, 13, 16, 25, 14, 29] status=00
+vs MAGBY L9 bar 48/48 public types=[10, 10] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1410 transitions=30688 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14432,clear=1487,ko=49 2:n=1536,value=14663,clear=1505,ko=31 3:n=4608,value=15044,clear=4574,ko=34 4:n=4608,value=15005,clear=4561,ko=47
+Alternative: move4
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53333
+battle trainer wins=1 map=1000 | WAILORD L8 HP 30/30 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[30, 13, 16, 25, 14, 29] status=00
+vs MAGBY L9 bar 27/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 30 -> 30, opposing bar 48 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 9 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=331 transitions=26243 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14807,clear=1506,ko=30 2:n=1536,value=15095,clear=1523,ko=13 3:n=4608,value=15173,clear=4575,ko=33 4:n=4608,value=15246,clear=4576,ko=32
+Alternative: move3
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53857
+battle trainer wins=1 map=1000 | WAILORD L8 HP 13/30 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[30, 13, 16, 25, 14, 29] status=00
+vs MAGBY L9 bar 10/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 30 -> 13, opposing bar 27 -> 10. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 9 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=26 transitions=17107 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=1133,clear=122,ko=742 2:n=864,value=2275,clear=187,ko=677 3:n=4320,value=14162,clear=4320,ko=0 4:n=2256,value=12938,clear=2074,ko=182 5:n=4320,value=13169,clear=4087,ko=233
+Alternative: item2
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54685
+battle trainer wins=1 map=1000 | WAILORD L9 HP 15/32 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[32, 14, 17, 27, 15, 33] status=00
+vs DRATINI L9 bar 48/48 public types=[16, 16] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 8 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=3231 transitions=40541 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9486,clear=1094,ko=441 2:n=1536,value=10185,clear=1163,ko=373 3:n=4608,value=11068,clear=3757,ko=851 4:n=4608,value=10942,clear=3714,ko=893
+Alternative: move4
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54948
+battle trainer wins=1 map=1000 | WAILORD L9 HP 7/32 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[32, 14, 17, 27, 15, 33] status=00
+vs DRATINI L9 bar 29/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 15 -> 7, opposing bar 48 -> 29. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 7 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=513 transitions=25549 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=2468,clear=204,ko=660 2:n=864,value=2638,clear=212,ko=652 3:n=4320,value=3267,clear=1252,ko=3068 4:n=2256,value=3154,clear=639,ko=1617 5:n=4320,value=13383,clear=4182,ko=138
+Alternative: move3
+commit	14	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55632
+battle trainer wins=1 map=1000 | WAILORD L9 HP 19/32 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[32, 14, 17, 27, 15, 33] status=00
+vs DRATINI L9 bar 29/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 7 -> 19, opposing bar 29 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 7 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=284 transitions=27117 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12392,clear=1373,ko=163 2:n=1536,value=13620,clear=1482,ko=54 3:n=4608,value=13885,clear=4515,ko=93 4:n=4608,value=13809,clear=4497,ko=111
+Alternative: move4
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 56156
+battle trainer wins=1 map=1000 | WAILORD L9 HP 11/32 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[32, 14, 17, 27, 15, 33] status=00
+vs DRATINI L9 bar 11/48 public types=[16, 16] BST=300
+Exposure: since previous prompt HP 19 -> 11, opposing bar 29 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 6 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=73 transitions=14982 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12910,clear=1452,ko=84 2:n=1536,value=13288,clear=1482,ko=54 3:n=4608,value=13919,clear=4608,ko=0 4:n=4608,value=13876,clear=4593,ko=15
+Alternative: move4
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 56623
+level-up: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact
+1: WRAP power=15 acc=85 type=0 prio=0 contact
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0
+4: BONEMERANG power=50 acc=90 type=4 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	17	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#18 frame 57483
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 14/35 status 00 bag [196, 220, 110, 40, 212]
+legal: press center
+Alternative: press
+commit	18	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#19 frame 65561
+battle trainer wins=2 map=1000 | WAILORD L10 HP 35/35 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[35, 15, 18, 30, 16, 36] status=00
+vs ARMALDO L11 bar 48/48 public types=[5, 6] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=1 slower=9. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=17381 transitions=59913 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9509,clear=1017,ko=459 2:n=1536,value=9222,clear=988,ko=485 3:n=4608,value=9841,clear=3140,ko=1281 4:n=4608,value=9858,clear=3149,ko=1288
+Alternative: move3
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 66114
+battle trainer wins=2 map=1000 | WAILORD L10 HP 35/35 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[35, 15, 18, 30, 16, 36] status=00
+vs ARMALDO L11 bar 13/48 public types=[5, 6] BST=495
+Exposure: since previous prompt HP 35 -> 35, opposing bar 48 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=1 slower=9. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=526 transitions=24863 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14309,clear=1464,ko=72 2:n=1536,value=14049,clear=1439,ko=97 3:n=4608,value=14695,clear=4483,ko=125 4:n=4608,value=14601,clear=4456,ko=152
+Alternative: move4
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 67194
+battle trainer wins=2 map=1000 | WAILORD L12 HP 32/40 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[40, 17, 21, 35, 19, 41] status=00
+vs WOOPER L11 bar 48/48 public types=[11, 4] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 9 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=928 transitions=31286 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14636,clear=1530,ko=6 2:n=1536,value=14628,clear=1530,ko=6 3:n=4608,value=14729,clear=4598,ko=10 4:n=4608,value=14700,clear=4594,ko=14
+Alternative: move4
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 67521
+battle trainer wins=2 map=1000 | WAILORD L12 HP 30/40 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[40, 17, 21, 35, 19, 41] status=00
+vs WOOPER L11 bar 23/48 public types=[11, 4] BST=210
+Exposure: since previous prompt HP 32 -> 30, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 8 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=65 transitions=17032 predictor=smart-partial reply-window-loss=Some(2) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14747,clear=1536,ko=0 2:n=1536,value=14741,clear=1536,ko=0 3:n=4608,value=14922,clear=4608,ko=0 4:n=4608,value=14838,clear=4605,ko=3
+Alternative: move4
+commit	22	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 68028
+battle trainer wins=2 map=1000 | WAILORD L12 HP 30/40 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[40, 17, 21, 35, 19, 41] status=00
+vs MAWILE L11 bar 48/48 public types=[8, 8] BST=380
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 7 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=893 transitions=27954 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14402,clear=1517,ko=19 2:n=1536,value=14111,clear=1500,ko=36 3:n=4608,value=14538,clear=4571,ko=37 4:n=4608,value=14545,clear=4569,ko=39
+Alternative: move3
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 68549
+battle trainer wins=2 map=1000 | WAILORD L12 HP 25/40 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[40, 17, 21, 35, 19, 41] status=00
+vs MAWILE L11 bar 13/48 public types=[8, 8] BST=380
+Exposure: since previous prompt HP 30 -> 25, opposing bar 48 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 7 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 8 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=79 transitions=14371 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14618,clear=4608,ko=0 2:n=1536,value=14062,clear=1508,ko=28 3:n=4608,value=14617,clear=4608,ko=0 4:n=1536,value=14577,clear=1534,ko=2
+Alternative: move3
+commit	24	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 69441
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 13 HP 27/42 status 00 bag [196, 220, 110, 40, 212]
+legal: press center
+Alternative: press
+commit	25	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#26 frame 79037
+battle trainer wins=3 map=1000 | WAILORD L13 HP 42/42 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[42, 18, 23, 38, 20, 45] status=00
+vs CLOYSTER L11 bar 48/48 public types=[11, 15] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3799 transitions=39675 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13852,clear=4385,ko=223 2:n=1536,value=12821,clear=1377,ko=159 3:n=4608,value=13313,clear=4256,ko=352 4:n=1536,value=13205,clear=1409,ko=127
+Alternative: move3
+commit	26	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 79554
+battle trainer wins=3 map=1000 | WAILORD L13 HP 42/42 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[42, 18, 23, 38, 20, 45] status=00
+vs CLOYSTER L11 bar 29/48 public types=[11, 15] BST=525
+Exposure: since previous prompt HP 42 -> 42, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=810 transitions=28442 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14941,clear=4579,ko=29 2:n=1536,value=14369,clear=1499,ko=37 3:n=4608,value=14726,clear=4571,ko=37 4:n=1536,value=14659,clear=1519,ko=17
+Alternative: move3
+commit	27	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 80068
+battle trainer wins=3 map=1000 | WAILORD L13 HP 42/42 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[42, 18, 23, 38, 20, 45] status=00
+vs CLOYSTER L11 bar 11/48 public types=[11, 15] BST=525
+Exposure: since previous prompt HP 42 -> 42, opposing bar 29 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 28 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=84 transitions=16217 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15512,clear=4608,ko=0 2:n=1536,value=15079,clear=1530,ko=6 3:n=4608,value=15346,clear=4606,ko=2 4:n=1536,value=15306,clear=1533,ko=3
+Alternative: move3
+commit	28	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 80854
+level-up: SUPERSONIC power=0 acc=55 type=0 prio=0
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0
+4: BONEMERANG power=50 acc=90 type=4 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	29	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#30 frame 81212
+battle trainer wins=3 map=1000 | WAILORD L14 HP 45/45 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[45, 19, 25, 40, 21, 48] status=00
+vs BELLOSSOM L12 bar 48/48 public types=[12, 12] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 27 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5052 transitions=44572 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13316,clear=4267,ko=341 2:n=4608,value=13872,clear=4385,ko=223 3:n=1536,value=13116,clear=1409,ko=127 4:n=1536,value=13009,clear=1398,ko=137
+Alternative: move1
+commit	30	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 81707
+battle trainer wins=3 map=1000 | WAILORD L14 HP 39/45 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[45, 19, 16, 40, 21, 48] status=00
+vs BELLOSSOM L12 bar 19/48 public types=[12, 12] BST=480
+Exposure: since previous prompt HP 45 -> 39, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 27 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+item2: bag id=28 heal=80
+Exposure: own stages [0, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=82 transitions=21028 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4320,value=14885,clear=4320,ko=0 2:n=4320,value=15202,clear=4320,ko=0 3:n=2256,value=14859,clear=2256,ko=0 4:n=864,value=14848,clear=864,ko=0 5:n=864,value=14816,clear=864,ko=0
+Alternative: move1
+commit	31	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 82554
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 41/47 status 00 bag [196, 220, 28, 110, 40, 212]
+legal: press center
+Alternative: press
+commit	32	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#33 frame 94012
+battle trainer wins=4 map=1000 | WAILORD L15 HP 47/47 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[47, 20, 26, 43, 22, 51] status=00
+vs MEDITITE L11 bar 48/48 public types=[1, 14] BST=280
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=460 transitions=24609 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15045,clear=1536,ko=0 2:n=4608,value=15296,clear=4608,ko=0 3:n=4608,value=15223,clear=4608,ko=0 4:n=1536,value=15216,clear=1536,ko=0
+Alternative: move3
+commit	33	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 94645
+battle trainer wins=4 map=1000 | WAILORD L15 HP 39/47 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[47, 20, 26, 10, 22, 51] status=40
+vs MEDITITE L11 bar 36/48 public types=[1, 14] BST=280
+Exposure: since previous prompt HP 47 -> 39, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=2194 transitions=28555 predictor=pressure reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=14019,clear=852,ko=12 2:n=4320,value=14443,clear=4304,ko=15 3:n=4320,value=14350,clear=4302,ko=17 4:n=2256,value=14274,clear=2235,ko=19 5:n=864,value=13913,clear=853,ko=11
+Alternative: move3
+commit	34	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 95606
+battle trainer wins=4 map=1000 | WAILORD L16 HP 42/50 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[50, 21, 27, 11, 23, 53] status=40
+vs ARIADOS L11 bar 48/48 public types=[6, 3] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=7768 transitions=40710 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(70) 1:n=864,value=12746,clear=781,ko=76 2:n=4320,value=13615,clear=4103,ko=208 3:n=4320,value=13571,clear=4108,ko=200 4:n=2256,value=13533,clear=2140,ko=110 5:n=864,value=12464,clear=769,ko=90
+Alternative: move3
+commit	35	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 95937
+battle trainer wins=4 map=1000 | WAILORD L16 HP 42/50 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[50, 21, 27, 11, 23, 53] status=40
+vs ARIADOS L11 bar 48/48 public types=[6, 3] BST=390
+Exposure: since previous prompt HP 42 -> 42, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=7768 transitions=40710 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(70) 1:n=864,value=12746,clear=781,ko=76 2:n=4320,value=13615,clear=4103,ko=208 3:n=4320,value=13571,clear=4108,ko=200 4:n=2256,value=13533,clear=2140,ko=110 5:n=864,value=12464,clear=769,ko=90
+Alternative: move3
+commit	36	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 96326
+battle trainer wins=4 map=1000 | WAILORD L16 HP 32/50 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[50, 21, 27, 11, 23, 53] status=40
+vs ARIADOS L11 bar 48/48 public types=[6, 3] BST=390
+Exposure: since previous prompt HP 42 -> 32, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=7203 transitions=46137 predictor=pressure reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(70) 1:n=864,value=12541,clear=791,ko=66 2:n=4320,value=13198,clear=4109,ko=198 3:n=4320,value=13081,clear=4087,ko=219 4:n=2256,value=12778,clear=2091,ko=155 5:n=864,value=11835,clear=752,ko=109
+Alternative: move3
+commit	37	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 96716
+battle trainer wins=4 map=1000 | WAILORD L16 HP 21/50 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[50, 21, 27, 11, 23, 53] status=40
+vs ARIADOS L11 bar 48/48 public types=[6, 3] BST=390
+Exposure: since previous prompt HP 32 -> 21, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=7368 transitions=49588 predictor=pressure reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(70) 1:n=864,value=11395,clear=731,ko=128 2:n=4320,value=12690,clear=3996,ko=315 3:n=4320,value=12421,clear=3924,ko=386 4:n=2256,value=12168,clear=2013,ko=237 5:n=864,value=11492,clear=735,ko=126
+Alternative: move3
+commit	38	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 97341
+battle trainer wins=4 map=1000 | WAILORD L16 HP 10/50 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[50, 21, 27, 11, 23, 53] status=40
+vs ARIADOS L11 bar 28/48 public types=[6, 3] BST=390
+Exposure: since previous prompt HP 21 -> 10, opposing bar 48 -> 28. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 32 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=2307 transitions=31237 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=Some(70) 1:n=2256,value=6396,clear=1106,ko=1149 2:n=864,value=6002,clear=410,ko=454 3:n=864,value=6083,clear=410,ko=454 4:n=4320,value=6388,clear=2137,ko=2181 5:n=4320,value=13089,clear=4085,ko=233
+Alternative: move4
+commit	39	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 98162
+battle trainer wins=4 map=1000 | WAILORD L16 HP 39/50 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[50, 21, 27, 11, 23, 53] status=40
+vs ARIADOS L11 bar 28/48 public types=[6, 3] BST=390
+Exposure: since previous prompt HP 10 -> 39, opposing bar 28 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 32 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1866 transitions=26944 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1536,value=11470,clear=1282,ko=253 2:n=4608,value=13412,clear=4353,ko=255 3:n=4608,value=13169,clear=4303,ko=304 4:n=1536,value=12897,clear=1406,ko=129
+Alternative: move3
+commit	40	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 99165
+battle trainer wins=4 map=1000 | WAILORD L16 HP 39/50 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[50, 14, 27, 11, 23, 53] status=40
+vs SEEDOT L11 bar 48/48 public types=[12, 12] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=6 slower=32. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 31 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3738 transitions=36630 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=13746,clear=4433,ko=171 2:n=4608,value=14092,clear=4500,ko=107 3:n=1536,value=13600,clear=1463,ko=71 4:n=1536,value=13574,clear=1461,ko=73
+Alternative: move1
+commit	41	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 99612
+battle trainer wins=4 map=1000 | WAILORD L16 HP 34/50 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[50, 14, 27, 11, 23, 53] status=40
+vs SEEDOT L11 bar 1/48 public types=[12, 12] BST=220
+Exposure: since previous prompt HP 39 -> 34, opposing bar 48 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=6 slower=32. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 30 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=187 transitions=16568 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=14488,clear=4607,ko=1 2:n=4608,value=14488,clear=4607,ko=1 3:n=1536,value=14486,clear=1536,ko=0 4:n=1536,value=14463,clear=1536,ko=0
+Alternative: move1
+commit	42	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 100465
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 32/53 status 40 bag [196, 220, 110, 40, 212]
+legal: press center
+Alternative: press
+commit	43	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#44 frame 114973
+battle trainer wins=5 map=1000 | WAILORD L17 HP 53/53 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[53, 22, 29, 48, 25, 57] status=00
+vs DODRIO L14 bar 48/48 public types=[0, 2] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=13970 transitions=64019 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=10820,clear=4662,ko=1170 2:n=6144,value=10730,clear=4613,ko=1186
+Alternative: move2
+commit	44	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 115559
+battle trainer wins=5 map=1000 | WAILORD L17 HP 42/53 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[53, 22, 29, 48, 25, 57] status=00
+vs DODRIO L14 bar 31/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 53 -> 42, opposing bar 48 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2625 transitions=46512 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=12032,clear=5297,ko=724 2:n=6144,value=11907,clear=5251,ko=770
+Alternative: move2
+commit	45	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#46 frame 116068
+battle trainer wins=5 map=1000 | WAILORD L17 HP 31/53 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[53, 22, 29, 48, 25, 57] status=00
+vs DODRIO L14 bar 15/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 42 -> 31, opposing bar 31 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 28 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=411 transitions=27338 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=13920,clear=6093,ko=51 2:n=6144,value=13855,clear=6080,ko=64
+Alternative: move2
+commit	46	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 126486
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 17 HP 53/53 status 00 bag [196, 220, 79, 110, 40, 212]
+legal: rival skip
+Alternative: skip
+commit	47	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#48 frame 128981
+battle trainer wins=6 map=3041 | WAILORD L17 HP 53/53 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[53, 22, 29, 48, 25, 57] status=00
+vs HAUNTER L14 bar 48/48 public types=[7, 3] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=939 transitions=26335 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 2:n=2064,value=14813,clear=2052,ko=12 3:n=5136,value=15134,clear=5123,ko=13 4:n=5136,value=15092,clear=5108,ko=28
+Alternative: move4
+commit	48	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#49 frame 129573
+battle trainer wins=6 map=3041 | WAILORD L17 HP 46/53 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[53, 22, 29, 48, 25, 57] status=00
+vs HAUNTER L14 bar 24/48 public types=[7, 3] BST=405
+Exposure: since previous prompt HP 53 -> 46, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 9 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=116 transitions=17304 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(70) 2:n=2064,value=14925,clear=2064,ko=0 3:n=5136,value=15136,clear=5136,ko=0 4:n=5136,value=15127,clear=5136,ko=0
+Alternative: move4
+commit	49	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#50 frame 130488
+battle trainer wins=6 map=3041 | WAILORD L18 HP 48/55 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[55, 23, 31, 50, 26, 60] status=00
+vs VULPIX L14 bar 48/48 public types=[10, 10] BST=299
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 8 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=339 transitions=20150 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1536,value=14827,clear=1533,ko=3 2:n=1536,value=14830,clear=1534,ko=2 3:n=4608,value=15100,clear=4608,ko=0 4:n=4608,value=15079,clear=4607,ko=1
+Alternative: move4
+commit	50	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#51 frame 130955
+battle trainer wins=6 map=3041 | WAILORD L18 HP 48/55 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[55, 23, 31, 50, 26, 60] status=00
+vs VULPIX L14 bar 2/48 public types=[10, 10] BST=299
+Exposure: since previous prompt HP 48 -> 48, opposing bar 48 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 7 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=11 transitions=12441 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=15216,clear=4608,ko=0 2:n=1536,value=15216,clear=1536,ko=0 3:n=4608,value=15216,clear=4608,ko=0 4:n=1536,value=15185,clear=1536,ko=0
+Alternative: move1
+commit	51	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#52 frame 148016
+battle trainer wins=7 map=6002 | WAILORD L18 HP 55/55 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[55, 23, 31, 50, 26, 60] status=00
+vs LAPRAS L15 bar 48/48 public types=[11, 15] BST=535
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=5623 transitions=42922 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14271,clear=4328,ko=280 2:n=1536,value=12953,clear=1326,ko=189 3:n=1536,value=13517,clear=1374,ko=142 4:n=4608,value=13529,clear=4151,ko=450
+Alternative: move4
+commit	52	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#53 frame 148690
+battle trainer wins=7 map=6002 | WAILORD L18 HP 44/55 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[55, 23, 31, 33, 26, 60] status=00
+vs LAPRAS L15 bar 33/48 public types=[11, 15] BST=535
+Exposure: since previous prompt HP 55 -> 44, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=1 slower=22. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=1619 transitions=34175 predictor=pressure reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14654,clear=4523,ko=85 2:n=1536,value=13955,clear=1464,ko=72 3:n=4608,value=14376,clear=4487,ko=121 4:n=1536,value=14318,clear=1487,ko=49
+Alternative: move3
+commit	53	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#54 frame 149363
+battle trainer wins=7 map=6002 | WAILORD L18 HP 33/55 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[55, 23, 31, 25, 26, 60] status=00
+vs LAPRAS L15 bar 20/48 public types=[11, 15] BST=535
+Exposure: since previous prompt HP 44 -> 33, opposing bar 33 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=1 slower=30. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 28 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=475 transitions=24545 predictor=pressure reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14520,clear=4554,ko=54 2:n=1536,value=13815,clear=1472,ko=64 3:n=4608,value=14265,clear=4518,ko=90 4:n=1536,value=14053,clear=1484,ko=52
+Alternative: move3
+commit	54	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#55 frame 149933
+battle trainer wins=7 map=6002 | WAILORD L18 HP 31/55 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[55, 23, 31, 25, 26, 60] status=00
+vs LAPRAS L15 bar 5/48 public types=[11, 15] BST=535
+Exposure: since previous prompt HP 33 -> 31, opposing bar 20 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=1 slower=30. Not observed enemy speed.
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 27 physical ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=14 transitions=12943 predictor=pressure reply-window-loss=Some(2) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14822,clear=4608,ko=0 2:n=1536,value=14691,clear=1532,ko=4 3:n=4608,value=14817,clear=4608,ko=0 4:n=1536,value=14775,clear=1535,ko=1
+Alternative: move3
+commit	55	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#56 frame 150674
+level-up: OVERHEAT power=140 acc=90 type=10 prio=0 contact
+1: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0
+4: BONEMERANG power=50 acc=90 type=4 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	56	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#57 frame 151359
+battle trainer wins=7 map=6002 | WAILORD L19 HP 31/58 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[58, 24, 32, 26, 27, 63] status=00
+vs NOSEPASS L17 bar 48/48 public types=[5, 5] BST=375
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=1283 transitions=26831 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10147,clear=1183,ko=353 2:n=1536,value=10390,clear=1136,ko=400 3:n=4608,value=12708,clear=4060,ko=548 4:n=4608,value=12827,clear=4094,ko=514
+Alternative: move3
+commit	57	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#58 frame 153299
+battle trainer wins=8 map=6002 | WAILORD L19 HP 11/58 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[58, 24, 32, 53, 27, 63] status=00
+vs KIRLIA L18 bar 48/48 public types=[14, 14] BST=278
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=780 transitions=24502 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=6490,clear=2497,ko=2111 2:n=1536,value=4863,clear=647,ko=889 3:n=4608,value=6431,clear=2442,ko=2166 4:n=1536,value=5972,clear=768,ko=768
+Alternative: move3
+commit	58	move1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#59 frame 154228
+battle trainer wins=8 map=6002 | WAILORD L20 HP 13/60 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[60, 26, 34, 55, 14, 67] status=00
+vs LUNATONE L18 bar 48/48 public types=[5, 14] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=0 slower=2. Not observed enemy speed.
+1: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+legal: move1 move2 move3 move4
+Tree: nodes=994 transitions=23257 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=3984,clear=553,ko=983 2:n=1536,value=4284,clear=547,ko=989 3:n=4608,value=8585,clear=2949,ko=1659 4:n=4608,value=8503,clear=2923,ko=1685
+Alternative: move4
+commit	59	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#60 frame 154852
+battle trainer wins=8 map=6002 | WAILORD L20 HP 4/60 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[60, 26, 34, 13, 14, 67] status=40
+vs LUNATONE L18 bar 24/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 13 -> 4, opposing bar 48 -> 24. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=1 slower=45. Not observed enemy speed.
+1: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 9 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=144 transitions=15739 predictor=pressure reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=1096,clear=231,ko=1305 2:n=1536,value=1134,clear=222,ko=1314 3:n=4608,value=4285,clear=1642,ko=2966 4:n=4608,value=3615,clear=1435,ko=3173
+Alternative: move4
+commit	60	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#61 frame 155340
+battle trainer wins=8 map=6002 | WAILORD L20 HP 4/60 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[60, 26, 34, 13, 14, 67] status=40
+vs LUNATONE L18 bar 2/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 4 -> 4, opposing bar 24 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=1 slower=45. Not observed enemy speed.
+1: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 8 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=33 transitions=13860 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=4079,clear=561,ko=975 2:n=4608,value=4708,clear=1774,ko=2834 3:n=4608,value=4708,clear=1774,ko=2834 4:n=1536,value=4412,clear=561,ko=975
+Alternative: move2
+commit	61	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#62 frame 156024
+battle trainer wins=8 map=6002 | WAILORD L20 HP 4/60 EARLY BIRD effective [hp,atk,def,spe,spa,spd]=[60, 26, 34, 13, 14, 67] status=40
+vs SANDSLASH L18 bar 48/48 public types=[4, 4] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=0 slower=46. Not observed enemy speed.
+1: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 4 special ability-adjusted acc=90
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 7 physical ability-adjusted acc=100
+4: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=443 transitions=15800 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-929,clear=8,ko=1528 2:n=1536,value=-904,clear=10,ko=1526 3:n=4608,value=-866,clear=42,ko=4566 4:n=4608,value=-881,clear=37,ko=4571
+Alternative: move4
+commit	62	move3	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=156133 wins=8 status=done: lead fainted
