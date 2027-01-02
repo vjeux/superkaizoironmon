@@ -247,6 +247,78 @@ fn visit(
     }
     Ok(c)
 }
+// Conditional continuation, NOT an estimate of changing the original choice.
+// Read every Boulder journal from closed waves in a fixed cohort. Never
+// sample winners past this point, use a seed feature, or substitute extensions.
+pub(super) fn runner_depth(root: &Path) -> Result<()> {
+    let mut rows = [[0usize; 6]; 4];
+    let mut draws = 0;
+    for first in (65539..262147)
+        .step_by(N)
+        .chain((335875..655363).step_by(N))
+    {
+        let dir = root.join(first.to_string());
+        let text = fs::read_to_string(dir.join("README.md"))?;
+        if text.lines().next() != Some(&format!("# Blind wave {first}")) {
+            return Err("wrong cohort".into());
+        }
+        let winners = badges(
+            text.lines()
+                .find(|l| l.starts_with("Boulder Badge observed"))
+                .ok_or("missing badge list")?,
+        )?;
+        let index = fs::read_to_string(dir.join("index.tsv"))?;
+        if index.lines().count() != N + 1 {
+            return Err("incomplete wave".into());
+        }
+        let mut count = 0;
+        for (i, row) in index.lines().skip(1).enumerate() {
+            let f: Vec<_> = row.split('\t').collect();
+            let n = first + i;
+            if f.len() != 9
+                || f[0].parse::<usize>()? != n
+                || f[8].len() != 64
+                || !matches!(f[6], "hold" | "faint" | "no-starter")
+            {
+                return Err("incomplete record".into());
+            }
+            let Some(&w) = winners.get(&n) else {
+                continue;
+            };
+            let log = fs::read_to_string(dir.join(format!("{:05}/{n}.txt", n / 100 * 100)))?;
+            if w != f[4].parse::<usize>()?
+                || !log.contains(&format!("ended: frames={} wins={w} status=", f[3]))
+            {
+                return Err("mismatched ending".into());
+            }
+            let r = &mut rows[path(&log)];
+            r[0] += 1;
+            r[5] += usize::from(f[6] == "hold");
+            for (j, map) in [3044, 9006, 1089, 10016].into_iter().enumerate() {
+                let marker = format!(" map={map} | ");
+                r[j + 1] += usize::from(
+                    log.lines()
+                        .any(|s| s.starts_with("battle trainer ") && s.contains(&marker)),
+                );
+            }
+            count += 1;
+        }
+        if count != winners.len() {
+            return Err("missing Boulder runner".into());
+        }
+        draws += N;
+    }
+    println!(
+        "{draws} assignments. Conditional on earning Boulder, by original decision (not catch success). Boulder, Route 25, Surge gym, Tower rival, Celadon gym, holds. Menus are not badges."
+    );
+    for (name, row) in ["keep", "elective scout", "required scout", "unclassified"]
+        .iter()
+        .zip(rows)
+    {
+        println!("{name}: {row:?}");
+    }
+    Ok(())
+}
 fn rate(x: usize, n: usize) -> f64 {
     x as f64 / n as f64
 }

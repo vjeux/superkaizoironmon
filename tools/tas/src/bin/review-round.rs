@@ -332,6 +332,7 @@ fn main() -> Result<()> {
     [mode,file,dest,root] if mode=="archive-bank-311299"=>wave::archive_banked_trial(file,dest,Path::new(root)),
     [mode,file,dest,root] if mode=="archive-loss-262147"=>wave::archive_interrupted_trial(file,dest,Path::new(root)),
     [mode,num,dest] if mode=="extension"=>extension::export(num.parse()?,dest),
+    [mode,root] if mode=="runner-depth"=>strategy::runner_depth(Path::new(root)),
     [mode,root,dest] if mode=="rival-bank"=>strategy::frontier::rival_bank(Path::new(root),Path::new(dest)),
     [mode,root,dest] if mode=="frontier"=>strategy::frontier::run(Path::new(root),Path::new(dest)),
     [mode,root] if mode=="forest-cap"=>{print!("{}",strategy::design::cap(Path::new(root))?);Ok(())},
