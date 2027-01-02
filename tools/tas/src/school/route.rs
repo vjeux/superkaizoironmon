@@ -9,6 +9,7 @@ use crate::{
 };
 use std::thread;
 pub(super) mod continuation;
+pub(super) mod frontier;
 pub(super) mod head_to_head;
 pub(super) mod insurance;
 pub(super) mod pp;
@@ -29,6 +30,8 @@ struct Lead {
     pp: [u32; 4],
     hp: u32,
     med: bool,
+    heal_size: u32,
+    runner_bst: u16,
     setup: bool,
     smart_bench: bool,
     smart_plan: bool,
@@ -63,6 +66,8 @@ impl Lead {
             pp,
             hp: actor.stats[0],
             med: true,
+            heal_size: 20,
+            runner_bst: 0,
             setup: false,
             smart_bench: false,
             smart_plan: false,
@@ -227,7 +232,8 @@ impl Lead {
                         0
                     },
                     mask: if med { 31 } else { 15 },
-                    heal: if med { 20 } else { 0 },
+                    heal: if med { self.heal_size } else { 0 },
+                    runner_bst: self.runner_bst,
                     seen_faster: observed,
                     first_turn: turn == 0 && (j == 0 || levels == GYM && j == 2),
                     ..Default::default()
@@ -275,7 +281,9 @@ impl Lead {
                     }
                 }
                 if pick == 4 {
-                    self.hp = (self.hp + 20).min(side.stats[0]).saturating_sub(loss);
+                    self.hp = (self.hp + self.heal_size)
+                        .min(side.stats[0])
+                        .saturating_sub(loss);
                     self.med = false;
                     notes.previous = None;
                     if self.hp == 0 {

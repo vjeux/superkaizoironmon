@@ -323,11 +323,7 @@ fn evaluate(
     results
 }
 mod route;
-pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> Result<()> {
-    let paired = mode == "opponents";
-    if !(1000..=2_000_000).contains(&n) || !n.is_multiple_of(4) {
-        return Err("expected 1000..2000000 synthetic trials, multiple of four".into());
-    }
+fn tables(stock: &str, paired: bool) -> Result<Tables> {
     let bytes = fs::read(stock)?;
     if digest(&bytes) != "729041b940afe031302d630fdbe57c0c145f3f7b6d9b8eca5e98678d0ca4d059" {
         return Err("training accepts only unrandomized stock US 1.1".into());
@@ -355,6 +351,33 @@ pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> 
             .collect(),
         chart: rom.chart,
     };
+    Ok(tab)
+}
+pub fn frontier(
+    stock: &str,
+    bank: &str,
+    n: u64,
+    budget: usize,
+    offset: u64,
+    shift: bool,
+) -> Result<()> {
+    let tab = tables(stock, false)?;
+    let bytes = fs::read(stock)?;
+    if digest(&bytes) != crate::blind::STOCK {
+        return Err("not the stock reference".into());
+    }
+    let rom = Rom::open(&bytes)?;
+    let abilities = (0..=77)
+        .map(|i| rom.ability(i))
+        .collect::<Result<Vec<_>>>()?;
+    route::frontier::run(&tab, &abilities, bank, n, budget, offset, shift)
+}
+pub fn run(stock: &str, n: u64, tree_budget: usize, offset: u64, mode: &str) -> Result<()> {
+    if !(1000..=2_000_000).contains(&n) || !n.is_multiple_of(4) {
+        return Err("expected 1000..2000000 synthetic trials, multiple of four".into());
+    }
+    let paired = mode == "opponents";
+    let tab = tables(stock, paired)?;
     if matches!(
         mode,
         "opening"

@@ -10,6 +10,8 @@ use std::{collections::BTreeMap, fmt::Write, fs, path::Path};
 mod approach;
 #[path = "strategy/design.rs"]
 pub(super) mod design;
+#[path = "strategy/frontier.rs"]
+pub(super) mod frontier;
 #[path = "strategy/opening.rs"]
 mod opening;
 #[path = "strategy/trial.rs"]
