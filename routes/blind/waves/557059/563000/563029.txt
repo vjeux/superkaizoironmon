@@ -1,0 +1,444 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [192]
+battle lab wins=0 map=4003 | ODDISH L5 HP 23/23 MINUS effective [hp,atk,def,spe,spa,spd]=[23, 6, 12, 11, 8, 14] status=00
+vs SHEDINJA L8 bar 48/48 public types=[6, 7] BST=236
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=5 slower=23. Not observed enemy speed.
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact PP 20 physical ability-adjusted acc=90
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7211 transitions=24723 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=1455,clear=471,ko=2098 3:n=1056,value=1086,clear=161,ko=882 4:n=2592,value=1431,clear=468,ko=2105
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10574
+level-up: BARRAGE power=15 acc=85 type=0 prio=0
+1: ROLLOUT power=30 acc=90 type=5 prio=0 contact
+2: WRAP power=15 acc=85 type=0 prio=0 contact
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36181
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ODDISH L7 MINUS [29, 7, 15, 14, 9, 18] ["BARRAGE", "WRAP", "OCTAZOOKA", "HYDRO CANNON"] strength=5670
+Checkpoint: crossing-v1 estimated scout minus keep value +0.045177; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 29/29 status 00 bag [192, 190, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37092
+Forest: CRAWDAUNT L8; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [192, 190, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 468, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37855
+Forest: URSARING L5; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [192, 190, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 500, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38141
+wild URSARING L5: flee or spend medicine; HP 15/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 38351
+wild URSARING L5: flee or spend medicine; HP 15/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 38614
+wild URSARING L5: flee or spend medicine; HP 13/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 38764
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 13/29 status 00 bag [192, 190, 13]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 46425
+wild URSARING L8: flee or spend medicine; HP 27/29 status=00
+item2: id=13 heal=20
+item3: id=22 heal=50
+legal: flee item2 item3
+Alternative: item2
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 47760
+battle trainer wins=1 map=1000 | ODDISH L7 HP 27/29 MINUS effective [hp,atk,def,spe,spa,spd]=[29, 7, 15, 14, 9, 18] status=00
+vs SEEL L9 bar 48/48 public types=[11, 11] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 20 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=46415 transitions=91453 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=4320,value=3454,clear=550,ko=1625 2:n=864,value=2864,clear=70,ko=328 3:n=2256,value=3257,clear=260,ko=855 4:n=4320,value=3430,clear=550,ko=1609 5:n=864,value=2263,clear=64,ko=413
+Alternative: move4
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 48303
+battle trainer wins=1 map=1000 | ODDISH L7 HP 27/29 MINUS effective [hp,atk,def,spe,spa,spd]=[29, 7, 15, 14, 9, 18] status=00
+vs SEEL L9 bar 41/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 27 -> 27, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 19 physical ability-adjusted acc=85 Disable unavailable
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2 item3
+Tree: nodes=38317 transitions=92243 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 2:n=1536,value=4708,clear=267,ko=401 3:n=4608,value=4995,clear=927,ko=1224 4:n=4608,value=5392,clear=1123,ko=1227 5:n=1536,value=4329,clear=265,ko=472
+Alternative: move3
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 49429
+battle trainer wins=1 map=1000 | ODDISH L7 HP 25/29 MINUS effective [hp,atk,def,spe,spa,spd]=[29, 7, 15, 14, 9, 18] status=00
+vs SEEL L9 bar 31/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 27 -> 25, opposing bar 41 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 19 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -2, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=44653 transitions=95942 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=4320,value=6146,clear=1276,ko=988 2:n=864,value=5369,clear=184,ko=201 3:n=2256,value=5856,clear=598,ko=515 4:n=4320,value=5986,clear=1161,ko=983 5:n=864,value=5019,clear=181,ko=239
+Alternative: move4
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 49794
+battle trainer wins=1 map=1000 | ODDISH L7 HP 25/29 MINUS effective [hp,atk,def,spe,spa,spd]=[29, 7, 15, 14, 9, 18] status=00
+vs SEEL L9 bar 31/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 25 -> 25, opposing bar 31 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 18 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -2, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=44653 transitions=95942 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=4320,value=6146,clear=1276,ko=988 2:n=864,value=5369,clear=184,ko=201 3:n=2256,value=5856,clear=598,ko=515 4:n=4320,value=5986,clear=1161,ko=983 5:n=864,value=5019,clear=181,ko=239
+Alternative: move4
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 50160
+battle trainer wins=1 map=1000 | ODDISH L7 HP 25/29 MINUS effective [hp,atk,def,spe,spa,spd]=[29, 7, 15, 14, 9, 18] status=00
+vs SEEL L9 bar 31/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 25 -> 25, opposing bar 31 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 17 physical ability-adjusted acc=85 Disable unavailable
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -2, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2 item3
+Tree: nodes=40894 transitions=94149 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 2:n=1536,value=5228,clear=308,ko=362 3:n=4608,value=5641,clear=1130,ko=1082 4:n=4608,value=5796,clear=1169,ko=1053 5:n=1536,value=4741,clear=276,ko=431
+Alternative: move3
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 51217
+battle trainer wins=1 map=1000 | ODDISH L7 HP 23/29 MINUS effective [hp,atk,def,spe,spa,spd]=[29, 7, 15, 14, 9, 18] status=00
+vs SEEL L9 bar 21/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 25 -> 23, opposing bar 31 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 17 physical ability-adjusted acc=85 Disable unavailable
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -4, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2 item3
+Tree: nodes=35020 transitions=90344 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 2:n=1536,value=5531,clear=354,ko=366 3:n=4608,value=5993,clear=1248,ko=1038 4:n=4608,value=5973,clear=1202,ko=1038 5:n=1536,value=5400,clear=352,ko=410
+Alternative: move4
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 51742
+battle trainer wins=1 map=1000 | ODDISH L7 HP 22/29 MINUS effective [hp,atk,def,spe,spa,spd]=[29, 7, 15, 14, 9, 18] status=00
+vs SEEL L9 bar 21/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 23 -> 22, opposing bar 21 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 17 physical ability-adjusted acc=85 Disable unavailable
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -5, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2 item3
+Tree: nodes=39411 transitions=91409 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 2:n=1536,value=4920,clear=266,ko=385 3:n=4608,value=5235,clear=927,ko=1105 4:n=4608,value=5257,clear=911,ko=1103 5:n=1536,value=4792,clear=273,ko=432
+Alternative: move3
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 52335
+battle trainer wins=1 map=1000 | ODDISH L7 HP 21/29 MINUS effective [hp,atk,def,spe,spa,spd]=[29, 7, 15, 14, 9, 18] status=00
+vs SEEL L9 bar 21/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 22 -> 21, opposing bar 21 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 17 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=47460 transitions=94600 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=4320,value=4604,clear=595,ko=1086 2:n=864,value=4325,clear=97,ko=219 3:n=2256,value=4432,clear=273,ko=571 4:n=4320,value=4493,clear=547,ko=1093 5:n=864,value=4072,clear=93,ko=251
+Alternative: move4
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 52701
+battle trainer wins=1 map=1000 | ODDISH L7 HP 21/29 MINUS effective [hp,atk,def,spe,spa,spd]=[29, 7, 15, 14, 9, 18] status=00
+vs SEEL L9 bar 21/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 21 -> 21, opposing bar 21 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 16 physical ability-adjusted acc=85 Disable unavailable
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 1.
+legal: move2 move3 move4 item2 item3
+Tree: nodes=42842 transitions=92903 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 2:n=1536,value=4149,clear=147,ko=388 3:n=4608,value=4280,clear=505,ko=1177 4:n=4608,value=4252,clear=491,ko=1187 5:n=1536,value=3955,clear=149,ko=449
+Alternative: move4
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 53125
+battle trainer wins=1 map=1000 | ODDISH L7 HP 20/29 MINUS effective [hp,atk,def,spe,spa,spd]=[29, 7, 15, 14, 9, 18] status=00
+vs SEEL L9 bar 21/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 21 -> 20, opposing bar 21 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 16 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 8 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=44058 transitions=93715 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=4320,value=4497,clear=577,ko=1119 2:n=864,value=4138,clear=90,ko=232 3:n=2256,value=4301,clear=272,ko=597 4:n=4320,value=4437,clear=557,ko=1126 5:n=864,value=4088,clear=96,ko=252
+Alternative: move4
+commit	20	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 53488
+battle trainer wins=1 map=1000 | ODDISH L7 HP 20/29 MINUS effective [hp,atk,def,spe,spa,spd]=[29, 7, 15, 14, 9, 18] status=00
+vs SEEL L9 bar 21/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 20 -> 20, opposing bar 21 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 15 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 8 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=44058 transitions=93715 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=4320,value=4497,clear=577,ko=1119 2:n=864,value=4138,clear=90,ko=232 3:n=2256,value=4301,clear=272,ko=597 4:n=4320,value=4437,clear=557,ko=1126 5:n=864,value=4088,clear=96,ko=252
+Alternative: move4
+commit	21	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 54219
+battle trainer wins=1 map=1000 | ODDISH L7 HP 19/29 MINUS effective [hp,atk,def,spe,spa,spd]=[29, 7, 15, 14, 9, 18] status=00
+vs SEEL L9 bar 4/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 20 -> 19, opposing bar 21 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 14 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 8 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=9110 transitions=50224 predictor=smart-partial reply-window-loss=Some(1) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=4320,value=11403,clear=3384,ko=500 2:n=864,value=10743,clear=635,ko=115 3:n=2256,value=10887,clear=1687,ko=310 4:n=4320,value=11158,clear=3333,ko=492 5:n=864,value=10875,clear=630,ko=111
+Alternative: move4
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 55489
+battle trainer wins=1 map=1000 | ODDISH L9 HP 25/35 MINUS effective [hp,atk,def,spe,spa,spd]=[35, 8, 17, 17, 11, 21] status=00
+vs LUGIA L9 bar 48/48 public types=[14, 2] BST=680
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 13 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 8 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 2 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=40177 transitions=76338 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=864,value=924,clear=22,ko=438 2:n=2256,value=929,clear=64,ko=1146 3:n=4320,value=988,clear=125,ko=2202 4:n=4320,value=1042,clear=140,ko=2186 5:n=864,value=903,clear=26,ko=457
+Alternative: move3
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 55888
+battle trainer wins=1 map=1000 | ODDISH L9 HP 25/35 MINUS effective [hp,atk,def,spe,spa,spd]=[35, 8, 17, 17, 11, 21] status=00
+vs LUGIA L9 bar 48/48 public types=[14, 2] BST=680
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 13 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 8 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 1 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=28005 transitions=65493 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=864,value=102,clear=15,ko=630 2:n=2256,value=23,clear=29,ko=1636 3:n=4320,value=169,clear=85,ko=3107 4:n=4320,value=157,clear=86,ko=3104 5:n=864,value=99,clear=12,ko=624
+Alternative: move4
+commit	24	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 56327
+battle trainer wins=1 map=1000 | ODDISH L9 HP 25/35 MINUS effective [hp,atk,def,spe,spa,spd]=[35, 8, 17, 17, 11, 21] status=00
+vs LUGIA L9 bar 39/48 public types=[14, 2] BST=680
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 39. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 13 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 7 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 1 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=28489 transitions=65895 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=4320,value=655,clear=150,ko=3078 2:n=864,value=594,clear=25,ko=621 3:n=4320,value=739,clear=174,ko=3087 4:n=864,value=683,clear=33,ko=624 5:n=2256,value=611,clear=66,ko=1613
+Alternative: move1
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 56716
+battle trainer wins=1 map=1000 | ODDISH L9 HP 25/35 MINUS effective [hp,atk,def,spe,spa,spd]=[35, 8, 17, 17, 11, 21] status=00
+vs LUGIA L9 bar 30/48 public types=[14, 2] BST=680
+Exposure: since previous prompt HP 25 -> 25, opposing bar 39 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 13 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 6 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 1 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2 item3
+Tree: nodes=26133 transitions=64167 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=2256,value=1382,clear=189,ko=1580 2:n=864,value=1304,clear=66,ko=607 3:n=4320,value=1406,clear=357,ko=3016 4:n=4320,value=1439,clear=365,ko=3002 5:n=864,value=1396,clear=73,ko=608
+Alternative: move3
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 57082
+battle trainer wins=1 map=1000 | ODDISH L9 HP 12/35 MINUS effective [hp,atk,def,spe,spa,spd]=[35, 8, 17, 17, 11, 21] status=00
+vs LUGIA L9 bar 30/48 public types=[14, 2] BST=680
+Exposure: since previous prompt HP 25 -> 12, opposing bar 30 -> 30. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 13 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 6 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 0 special ability-adjusted acc=90 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+item3: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 0.
+legal: move1 move2 move3 item2 item3
+Tree: nodes=7574 transitions=35703 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=Some(3) cure=None weather=Some(2) 1:n=1536,value=-948,clear=0,ko=1520 2:n=1536,value=-889,clear=3,ko=1508 3:n=4608,value=-832,clear=14,ko=4487 5:n=4608,value=-205,clear=89,ko=4056
+Alternative: move3
+commit	27	item3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 57807
+battle trainer wins=1 map=1000 | ODDISH L9 HP 22/35 MINUS effective [hp,atk,def,spe,spa,spd]=[35, 8, 17, 17, 11, 21] status=00
+vs LUGIA L9 bar 30/48 public types=[14, 2] BST=680
+Exposure: since previous prompt HP 12 -> 22, opposing bar 30 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 13 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 6 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 0 special ability-adjusted acc=90 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=9408 transitions=48923 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=-440,clear=81,ko=4733 2:n=2064,value=-502,clear=22,ko=1908 3:n=5136,value=-372,clear=104,ko=4714
+Alternative: move1
+commit	28	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 58208
+battle trainer wins=1 map=1000 | ODDISH L9 HP 22/35 MINUS effective [hp,atk,def,spe,spa,spd]=[35, 8, 17, 17, 11, 21] status=00
+vs LUGIA L9 bar 30/48 public types=[14, 2] BST=680
+Exposure: since previous prompt HP 22 -> 22, opposing bar 30 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 13 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 5 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 0 special ability-adjusted acc=90 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=9553 transitions=48969 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=-455,clear=73,ko=4733 2:n=2064,value=-504,clear=20,ko=1905 3:n=5136,value=-414,clear=85,ko=4720
+Alternative: move1
+commit	29	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 58597
+battle trainer wins=1 map=1000 | ODDISH L9 HP 22/35 MINUS effective [hp,atk,def,spe,spa,spd]=[35, 8, 17, 17, 11, 21] status=00
+vs LUGIA L9 bar 21/48 public types=[14, 2] BST=680
+Exposure: since previous prompt HP 22 -> 22, opposing bar 30 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 13 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 4 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 0 special ability-adjusted acc=90 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=8567 transitions=47880 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=36,clear=254,ko=4618 2:n=2064,value=-134,clear=77,ko=1877 3:n=5136,value=102,clear=278,ko=4596
+Alternative: move1
+commit	30	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 59559
+battle trainer wins=1 map=1000 | ODDISH L9 HP 8/35 MINUS effective [hp,atk,def,spe,spa,spd]=[35, 8, 17, 17, 11, 21] status=00
+vs LUGIA L9 bar 14/48 public types=[14, 2] BST=680
+Exposure: since previous prompt HP 22 -> 8, opposing bar 21 -> 14. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: BARRAGE power=15 acc=85 type=0 prio=0 PP 13 physical ability-adjusted acc=85
+2: WRAP power=15 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+3: OCTAZOOKA power=65 acc=85 type=11 prio=0 PP 3 special ability-adjusted acc=85
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 0 special ability-adjusted acc=90 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -6, estimated remaining after this foe 0.
+legal: move1 move2 move3 item2
+Tree: nodes=8321 transitions=39477 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=1536,value=-308,clear=50,ko=1429 2:n=1536,value=-612,clear=24,ko=1470 3:n=4608,value=-293,clear=152,ko=4277 5:n=4608,value=532,clear=324,ko=3885
+Alternative: move3
+commit	31	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=60157 wins=1 status=t47,45: lead fainted

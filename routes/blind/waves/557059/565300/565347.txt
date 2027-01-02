@@ -1,0 +1,1017 @@
+#1 frame 9740
+Bedroom PC withdrawn; bag IDs [27]
+battle lab wins=0 map=4003 | SWALOT L5 HP 29/29 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[29, 17, 12, 12, 10, 9] status=00
+vs LEDIAN L8 bar 48/48 public types=[6, 2] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=5 slower=32. Not observed enemy speed.
+1: TRANSFORM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=2066 transitions=17089 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=5174,clear=1424,ko=1648 4:n=3072,value=5815,clear=1567,ko=1505
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10239
+battle lab wins=0 map=4003 | SWALOT L5 HP 29/29 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[29, 17, 12, 12, 10, 9] status=00
+vs LEDIAN L8 bar 16/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 29 -> 29, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=5 slower=32. Not observed enemy speed.
+1: TRANSFORM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=137 transitions=9295 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=8915,clear=2274,ko=798 4:n=3072,value=11569,clear=2871,ko=201
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11041
+level-up: MIST BALL power=70 acc=100 type=14 prio=0
+1: TRANSFORM power=0 acc=0 type=0 prio=0
+2: SHEER COLD power=1 acc=30 type=15 prio=0
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36894
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SWALOT L8 EFFECT SPORE [41, 24, 16, 17, 14, 11] ["MIST BALL", "SHEER COLD", "DRAGONBREATH", "WING ATTACK"] strength=14960
+Checkpoint: crossing-v1 estimated scout minus keep value -0.008374; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 41/41 status 00 bag [27, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38664
+wild SNORLAX L8: flee or spend medicine; HP 36/41 status=00
+item0: id=27 heal=60
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39976
+battle trainer wins=1 map=1000 | SWALOT L8 HP 36/41 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[41, 24, 16, 17, 14, 11] status=00
+vs GOLBAT L9 bar 48/48 public types=[3, 2] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=27 heal=60
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=4932 transitions=42662 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=11445,clear=3706,ko=902 3:n=4608,value=11246,clear=3655,ko=953 4:n=1536,value=11074,clear=1199,ko=337 5:n=1536,value=10605,clear=1173,ko=363
+Alternative: move3
+commit	6	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40306
+battle trainer wins=1 map=1000 | SWALOT L8 HP 36/41 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[41, 24, 16, 17, 14, 11] status=00
+vs GOLBAT L9 bar 28/48 public types=[17, 17] BST=455
+Exposure: since previous prompt HP 36 -> 36, opposing bar 48 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=27 heal=60
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=2397 transitions=39539 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 3:n=5136,value=13272,clear=4667,ko=469 4:n=5136,value=13578,clear=4762,ko=374 5:n=2064,value=12791,clear=1845,ko=219
+Alternative: move3
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40625
+battle trainer wins=1 map=1000 | SWALOT L8 HP 28/41 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[41, 24, 16, 17, 14, 11] status=00
+vs GOLBAT L9 bar 12/48 public types=[17, 17] BST=455
+Exposure: since previous prompt HP 36 -> 28, opposing bar 28 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=27 heal=60
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=118 transitions=20056 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 3:n=2064,value=12726,clear=1845,ko=219 4:n=5136,value=13423,clear=4782,ko=354 5:n=5136,value=13147,clear=4646,ko=490
+Alternative: item1
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41101
+level-up: SPIT UP power=100 acc=100 type=0 prio=0
+1: MIST BALL power=70 acc=100 type=14 prio=0
+2: SHEER COLD power=1 acc=30 type=15 prio=0
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	9	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#10 frame 41663
+battle trainer wins=1 map=1000 | SWALOT L10 HP 36/49 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[49, 29, 19, 20, 16, 13] status=00
+vs PELIPPER L9 bar 48/48 public types=[11, 2] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=3 slower=16. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+item0: bag id=27 heal=60
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=5170 transitions=43405 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=12073,clear=1318,ko=216 3:n=4608,value=12298,clear=4008,ko=594 4:n=4608,value=12512,clear=4062,ko=531 5:n=1536,value=12283,clear=1319,ko=194
+Alternative: move3
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 42033
+battle trainer wins=1 map=1000 | SWALOT L10 HP 36/49 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[49, 29, 19, 20, 16, 13] status=00
+vs PELIPPER L9 bar 35/48 public types=[11, 2] BST=430
+Exposure: since previous prompt HP 36 -> 36, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=3 slower=16. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 32 physical ability-adjusted acc=100
+item0: bag id=27 heal=60
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=1834 transitions=35566 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=Some(2) 1:n=1536,value=13644,clear=1458,ko=78 3:n=4608,value=13642,clear=4363,ko=245 4:n=4608,value=13785,clear=4394,ko=214 5:n=1536,value=13702,clear=1451,ko=85
+Alternative: move3
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 42661
+battle trainer wins=1 map=1000 | SWALOT L10 HP 7/49 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[49, 29, 19, 20, 16, 13] status=00
+vs PELIPPER L9 bar 23/48 public types=[11, 2] BST=430
+Exposure: since previous prompt HP 36 -> 7, opposing bar 35 -> 23. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=3 slower=16. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 31 physical ability-adjusted acc=100
+item0: bag id=27 heal=60
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=334 transitions=19968 predictor=smart-partial reply-window-loss=Some(29) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=Some(2) 1:n=1536,value=564,clear=167,ko=1369 3:n=4608,value=832,clear=574,ko=4034 4:n=1536,value=432,clear=152,ko=1384 5:n=4608,value=2982,clear=1225,ko=3383
+Alternative: move3
+commit	12	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 43344
+battle trainer wins=1 map=1000 | SWALOT L10 HP 40/49 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[49, 29, 19, 20, 16, 13] status=00
+vs PELIPPER L9 bar 23/48 public types=[11, 2] BST=430
+Exposure: since previous prompt HP 7 -> 40, opposing bar 23 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=3 slower=16. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 31 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=421 transitions=28771 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=5136,value=12357,clear=4437,ko=699 3:n=2064,value=12312,clear=1774,ko=290 4:n=5136,value=13262,clear=4723,ko=413
+Alternative: move1
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 43973
+battle trainer wins=1 map=1000 | SWALOT L10 HP 11/49 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[49, 29, 19, 20, 16, 13] status=00
+vs PELIPPER L9 bar 9/48 public types=[11, 2] BST=430
+Exposure: since previous prompt HP 40 -> 11, opposing bar 23 -> 9. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=3 slower=16. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=29 transitions=16728 predictor=smart-partial reply-window-loss=Some(29) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=Some(2) 1:n=1536,value=9175,clear=1075,ko=461 3:n=1536,value=7703,clear=918,ko=618 4:n=4608,value=13576,clear=4608,ko=0 5:n=4608,value=11473,clear=4131,ko=477
+Alternative: item0
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 44884
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 15/53 status 00 bag [13]
+legal: press center
+Alternative: press
+commit	15	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#16 frame 52867
+battle trainer wins=2 map=1000 | SWALOT L11 HP 53/53 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[53, 32, 20, 22, 17, 14] status=00
+vs QUAGSIRE L11 bar 48/48 public types=[11, 4] BST=430
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=8455 transitions=49729 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12117,clear=1712,ko=322 3:n=5136,value=12467,clear=4367,ko=705 4:n=5136,value=12718,clear=4433,ko=638
+Alternative: move3
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 53135
+battle trainer wins=2 map=1000 | SWALOT L11 HP 40/53 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[53, 32, 20, 22, 17, 14] status=00
+vs QUAGSIRE L11 bar 24/48 public types=[11, 4] BST=430
+Exposure: since previous prompt HP 53 -> 40, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=200 transitions=19956 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12305,clear=1786,ko=278 3:n=5136,value=12647,clear=4541,ko=595 4:n=5136,value=13385,clear=4744,ko=392
+Alternative: move3
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 54196
+battle trainer wins=2 map=1000 | SWALOT L13 HP 37/61 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[61, 37, 23, 26, 19, 15] status=00
+vs DUSTOX L11 bar 48/48 public types=[6, 3] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=347 transitions=22915 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13625,clear=4933,ko=203 3:n=2064,value=13529,clear=1969,ko=95 4:n=5136,value=14170,clear=5075,ko=61
+Alternative: move1
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 54980
+battle trainer wins=2 map=1000 | SWALOT L13 HP 34/61 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[61, 37, 23, 26, 19, 15] status=00
+vs DUSTOX L11 bar 27/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 37 -> 34, opposing bar 48 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 32 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: observed weather damage, estimate 3 HP per turn, up to 4 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=64 transitions=16756 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=13675,clear=4987,ko=149 3:n=2064,value=13330,clear=1968,ko=96 4:n=5136,value=14276,clear=5136,ko=0
+Alternative: move1
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 55574
+level-up: SWEET SCENT power=0 acc=100 type=0 prio=0
+1: MIST BALL power=70 acc=100 type=14 prio=0
+2: SHEER COLD power=1 acc=30 type=15 prio=0
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	20	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#21 frame 56197
+battle trainer wins=2 map=1000 | SWALOT L14 HP 34/65 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[65, 39, 25, 27, 20, 16] status=00
+vs GOLBAT L11 bar 45/48 public types=[3, 2] BST=455
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 31 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: observed weather damage, estimate 4 HP per turn, up to 3 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=739 transitions=27633 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=11782,clear=4428,ko=708 3:n=2064,value=11027,clear=1688,ko=376 4:n=5136,value=11829,clear=4444,ko=692
+Alternative: move1
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 56578
+battle trainer wins=2 map=1000 | SWALOT L14 HP 34/65 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[65, 39, 25, 27, 20, 16] status=00
+vs GOLBAT L11 bar 20/48 public types=[3, 2] BST=455
+Exposure: since previous prompt HP 34 -> 34, opposing bar 45 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=2 slower=10. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=99 transitions=19143 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=13595,clear=4921,ko=215 3:n=2064,value=13154,clear=1927,ko=137 4:n=5136,value=14225,clear=5130,ko=6
+Alternative: move1
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 57325
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 38/69 status 00 bag [13]
+legal: press center
+Alternative: press
+commit	23	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#24 frame 66825
+battle trainer wins=3 map=1000 | SWALOT L15 HP 69/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs MISDREAVUS L11 bar 48/48 public types=[7, 7] BST=435
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2012 transitions=34433 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14599,clear=2054,ko=10 3:n=5136,value=14651,clear=5109,ko=27 4:n=5136,value=14831,clear=5129,ko=7
+Alternative: move3
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 67246
+battle trainer wins=3 map=1000 | SWALOT L15 HP 69/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs MISDREAVUS L11 bar 26/48 public types=[7, 7] BST=435
+Exposure: since previous prompt HP 69 -> 69, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=104 transitions=23831 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=15072,clear=2064,ko=0 3:n=5136,value=15115,clear=5136,ko=0 4:n=5136,value=15082,clear=5136,ko=0
+Alternative: move4
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 67578
+battle trainer wins=3 map=1000 | SWALOT L15 HP 48/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs MISDREAVUS L11 bar 12/48 public types=[7, 7] BST=435
+Exposure: since previous prompt HP 69 -> 48, opposing bar 26 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 19 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+item0: bag id=28 heal=80
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=20 transitions=13918 predictor=pressure reply-window-loss=Some(21) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1536,value=14689,clear=1536,ko=0 3:n=4608,value=14735,clear=4608,ko=0 4:n=4608,value=14735,clear=4608,ko=0 5:n=1536,value=14732,clear=1536,ko=0
+Alternative: move3
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 67830
+battle trainer wins=3 map=1000 | SWALOT L15 HP 37/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs MISDREAVUS L11 bar 1/48 public types=[7, 7] BST=435
+Exposure: since previous prompt HP 48 -> 37, opposing bar 12 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 19 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+item0: bag id=28 heal=80
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=8 transitions=16896 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1536,value=14324,clear=1536,ko=0 3:n=1536,value=14352,clear=1536,ko=0 4:n=4608,value=14352,clear=4608,ko=0 5:n=4608,value=14732,clear=4608,ko=0
+Alternative: move4
+commit	27	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 68414
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs MISDREAVUS L11 bar 1/48 public types=[7, 7] BST=435
+Exposure: since previous prompt HP 37 -> 58, opposing bar 1 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 19 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=1 transitions=12336 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=15055,clear=2064,ko=0 3:n=5136,value=15083,clear=5136,ko=0 4:n=5136,value=15083,clear=5136,ko=0
+Alternative: move3
+commit	28	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 68954
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 48/48 public types=[14, 14] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 19 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 32 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=2385 transitions=36044 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13713,clear=2000,ko=64 3:n=5136,value=14044,clear=5033,ko=103 4:n=5136,value=14317,clear=5096,ko=40
+Alternative: move3
+commit	29	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 69369
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 48/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 19 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 31 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=2349 transitions=35959 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13834,clear=2009,ko=55 3:n=5136,value=14184,clear=5066,ko=70 4:n=5136,value=14380,clear=5097,ko=39
+Alternative: move3
+commit	30	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 69688
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 34/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 19 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=1132 transitions=36719 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13560,clear=1982,ko=82 3:n=5136,value=14216,clear=5066,ko=70 4:n=5136,value=14119,clear=5057,ko=79
+Alternative: move4
+commit	31	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 69944
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 22/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 34 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 18 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=185 transitions=26983 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14227,clear=2046,ko=18 3:n=5136,value=14669,clear=5131,ko=5 4:n=5136,value=14647,clear=5130,ko=6
+Alternative: move4
+commit	32	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 70347
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 48/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 22 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 17 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=2791 transitions=47027 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11866,clear=1770,ko=294 3:n=5136,value=13166,clear=4795,ko=341 4:n=5136,value=12976,clear=4749,ko=387
+Alternative: move4
+commit	33	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 70561
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 36/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 16 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 30 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=793 transitions=38936 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=2064,value=14158,clear=2019,ko=45 3:n=5136,value=14613,clear=5113,ko=23 4:n=5136,value=14622,clear=5115,ko=21
+Alternative: move3
+commit	34	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 70842
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 24/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 36 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 16 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 29 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=444 transitions=30568 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=2064,value=14628,clear=2057,ko=7 3:n=5136,value=14806,clear=5129,ko=7 4:n=5136,value=14806,clear=5129,ko=7
+Alternative: move3
+commit	35	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 71383
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 48/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 24 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 16 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 28 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=5358 transitions=50706 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11299,clear=1705,ko=359 3:n=5136,value=12628,clear=4626,ko=510 4:n=5136,value=12410,clear=4570,ko=566
+Alternative: move4
+commit	36	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 71599
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 35/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 15 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 28 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=1027 transitions=39935 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=2064,value=14119,clear=2017,ko=47 3:n=5136,value=14568,clear=5102,ko=34 4:n=5136,value=14515,clear=5090,ko=46
+Alternative: move4
+commit	37	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 71812
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 24/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 35 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 14 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 28 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=432 transitions=33113 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=2064,value=14626,clear=2057,ko=7 3:n=5136,value=14691,clear=5118,ko=18 4:n=5136,value=14781,clear=5129,ko=7
+Alternative: move3
+commit	38	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 72355
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 48/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 24 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 14 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 27 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=6526 transitions=52482 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11268,clear=1701,ko=363 3:n=5136,value=12058,clear=4452,ko=684 4:n=5136,value=12095,clear=4471,ko=665
+Alternative: move3
+commit	39	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 72635
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 34/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 14 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 26 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=806 transitions=38539 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=2064,value=14215,clear=2020,ko=44 3:n=5136,value=14596,clear=5111,ko=25 4:n=5136,value=14623,clear=5113,ko=23
+Alternative: move3
+commit	40	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 72915
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 20/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 34 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 14 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 25 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=170 transitions=26504 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=2064,value=14755,clear=2061,ko=3 3:n=5136,value=14877,clear=5132,ko=4 4:n=5136,value=14908,clear=5134,ko=2
+Alternative: move3
+commit	41	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#42 frame 73456
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 48/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 20 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 14 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 24 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=3038 transitions=47239 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11767,clear=1757,ko=307 3:n=5136,value=13016,clear=4745,ko=391 4:n=5136,value=12955,clear=4744,ko=392
+Alternative: move4
+commit	42	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 73671
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 36/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 13 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 24 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=793 transitions=38936 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=2064,value=14158,clear=2019,ko=45 3:n=5136,value=14613,clear=5113,ko=23 4:n=5136,value=14622,clear=5115,ko=21
+Alternative: move3
+commit	43	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 73952
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 24/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 36 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 13 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 23 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=444 transitions=30568 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=2064,value=14628,clear=2057,ko=7 3:n=5136,value=14806,clear=5129,ko=7 4:n=5136,value=14806,clear=5129,ko=7
+Alternative: move3
+commit	44	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#45 frame 74491
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 48/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 24 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 13 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 22 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=5358 transitions=50706 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11299,clear=1705,ko=359 3:n=5136,value=12628,clear=4626,ko=510 4:n=5136,value=12410,clear=4570,ko=566
+Alternative: move4
+commit	45	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#46 frame 74707
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 35/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 12 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 22 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=1027 transitions=39935 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=2064,value=14119,clear=2017,ko=47 3:n=5136,value=14568,clear=5102,ko=34 4:n=5136,value=14515,clear=5090,ko=46
+Alternative: move4
+commit	46	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#47 frame 74922
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 22/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 35 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 11 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 22 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=160 transitions=27298 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=2064,value=14644,clear=2058,ko=6 3:n=5136,value=14893,clear=5134,ko=2 4:n=5136,value=14885,clear=5132,ko=4
+Alternative: move4
+commit	47	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#48 frame 75397
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 48/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 22 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 22 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=3841 transitions=49333 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=11467,clear=1727,ko=337 3:n=5136,value=12990,clear=4739,ko=397 4:n=5136,value=12694,clear=4663,ko=473
+Alternative: move4
+commit	48	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#49 frame 75613
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 34/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 22 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=796 transitions=38650 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=2064,value=14290,clear=2037,ko=27 3:n=5136,value=14629,clear=5114,ko=22 4:n=5136,value=14577,clear=5103,ko=33
+Alternative: move4
+commit	49	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#50 frame 75907
+battle trainer wins=3 map=1000 | SWALOT L15 HP 58/69 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[69, 42, 26, 29, 21, 17] status=00
+vs KADABRA L12 bar 8/48 public types=[14, 14] BST=400
+Exposure: since previous prompt HP 58 -> 58, opposing bar 34 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 8 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 22 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=10 transitions=14044 predictor=pressure reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 1:n=2064,value=14918,clear=2064,ko=0 3:n=5136,value=15083,clear=5136,ko=0 4:n=5136,value=15083,clear=5136,ko=0
+Alternative: move3
+commit	50	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#51 frame 76714
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 62/73 status 00 bag [13]
+legal: press center
+Alternative: press
+commit	51	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#52 frame 88060
+battle trainer wins=4 map=1000 | SWALOT L16 HP 73/73 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[73, 44, 27, 30, 23, 18] status=00
+vs CROBAT L11 bar 48/48 public types=[3, 2] BST=535
+Tempo prior (equal priority, 48 hypothetical spreads): faster=34 tied=2 slower=12. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1333 transitions=31745 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14704,clear=5119,ko=17 3:n=2064,value=14488,clear=2048,ko=16 4:n=5136,value=14758,clear=5128,ko=8
+Alternative: move1
+commit	52	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#53 frame 88328
+battle trainer wins=4 map=1000 | SWALOT L16 HP 73/73 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[73, 44, 27, 30, 23, 18] status=00
+vs CROBAT L11 bar 30/48 public types=[3, 2] BST=535
+Exposure: since previous prompt HP 73 -> 73, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=34 tied=2 slower=12. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=337 transitions=24746 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15019,clear=5134,ko=2 3:n=2064,value=14813,clear=2058,ko=6 4:n=5136,value=14890,clear=5123,ko=13
+Alternative: move4
+commit	53	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#54 frame 89011
+battle trainer wins=4 map=1000 | SWALOT L16 HP 62/73 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[73, 44, 27, 20, 23, 18] status=00
+vs CROBAT L11 bar 11/48 public types=[3, 2] BST=535
+Exposure: since previous prompt HP 73 -> 62, opposing bar 30 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=11 transitions=14149 predictor=pressure reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14857,clear=5136,ko=0 3:n=2064,value=14621,clear=2063,ko=1 4:n=5136,value=14885,clear=5136,ko=0
+Alternative: move1
+commit	54	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#55 frame 89494
+level-up: BARRIER power=0 acc=0 type=14 prio=0
+1: MIST BALL power=70 acc=100 type=14 prio=0
+2: SHEER COLD power=1 acc=30 type=15 prio=0
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	55	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#56 frame 89798
+battle trainer wins=4 map=1000 | SWALOT L17 HP 65/76 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[76, 47, 29, 21, 24, 19] status=00
+vs GULPIN L11 bar 48/48 public types=[3, 3] BST=302
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=158 transitions=21194 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14861,clear=5136,ko=0 3:n=2064,value=14743,clear=2064,ko=0 4:n=5136,value=14878,clear=5136,ko=0
+Alternative: move1
+commit	56	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#57 frame 90062
+battle trainer wins=4 map=1000 | SWALOT L17 HP 60/76 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[76, 47, 29, 21, 24, 19] status=00
+vs GULPIN L11 bar 21/48 public types=[3, 3] BST=302
+Exposure: since previous prompt HP 65 -> 60, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 32 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=12 transitions=13680 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14904,clear=5136,ko=0 3:n=2064,value=14824,clear=2064,ko=0 4:n=5136,value=14932,clear=5136,ko=0
+Alternative: move1
+commit	57	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#58 frame 90554
+battle trainer wins=4 map=1000 | SWALOT L17 HP 60/76 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[76, 47, 29, 21, 24, 19] status=00
+vs CLEFABLE L11 bar 48/48 public types=[0, 0] BST=473
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 31 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=1877 transitions=34016 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13812,clear=2018,ko=46 3:n=5136,value=13913,clear=5032,ko=104 4:n=5136,value=14125,clear=5079,ko=57
+Alternative: move3
+commit	58	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#59 frame 91013
+battle trainer wins=4 map=1000 | SWALOT L17 HP 51/76 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[76, 47, 29, 21, 24, 19] status=00
+vs CLEFABLE L11 bar 33/48 public types=[0, 0] BST=473
+Exposure: since previous prompt HP 60 -> 51, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=433 transitions=33823 predictor=pressure reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14187,clear=5135,ko=1 3:n=5136,value=14227,clear=5135,ko=1 4:n=2064,value=14186,clear=2063,ko=1
+Alternative: move1
+commit	59	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#60 frame 91471
+battle trainer wins=4 map=1000 | SWALOT L17 HP 42/76 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[76, 47, 29, 21, 24, 19] status=00
+vs CLEFABLE L11 bar 31/48 public types=[0, 0] BST=473
+Exposure: since previous prompt HP 51 -> 42, opposing bar 33 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 19 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=476 transitions=35304 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13950,clear=5125,ko=11 3:n=2064,value=13757,clear=2047,ko=17 4:n=5136,value=13997,clear=5132,ko=4
+Alternative: move1
+commit	60	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#61 frame 92008
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 42/76 status 00 bag [13]
+legal: press center
+Alternative: press
+commit	61	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#62 frame 93288
+wild LAIRON L5: flee or spend medicine; HP 42/76 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	62	flee	Avoid exposure and preserve medicine on a wild encounter.
+#63 frame 105620
+battle trainer wins=5 map=1000 | SWALOT L17 HP 76/76 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[76, 47, 29, 32, 24, 19] status=00
+vs HOPPIP L14 bar 48/48 public types=[12, 2] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=186 transitions=20555 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=15115,clear=2064,ko=0 3:n=5136,value=15145,clear=5136,ko=0 4:n=5136,value=15424,clear=5136,ko=0
+Alternative: move3
+commit	63	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#64 frame 115774
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 18 HP 81/81 status 00 bag [75, 13]
+legal: rival skip
+Alternative: skip
+commit	64	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#65 frame 118129
+battle trainer wins=6 map=3041 | SWALOT L18 HP 81/81 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[81, 49, 30, 34, 25, 19] status=00
+vs HYPNO L14 bar 48/48 public types=[14, 14] BST=483
+Tempo prior (equal priority, 48 hypothetical spreads): faster=34 tied=2 slower=12. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+legal: move1 move2 move3 move4
+Tree: nodes=5084 transitions=41765 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13398,clear=1940,ko=117 3:n=5136,value=13922,clear=4950,ko=186 4:n=5136,value=14212,clear=5001,ko=124
+Alternative: move3
+commit	65	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#66 frame 118685
+battle trainer wins=6 map=3041 | SWALOT L18 HP 64/81 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[81, 49, 30, 34, 25, 12] status=00
+vs HYPNO L14 bar 8/48 public types=[14, 14] BST=483
+Exposure: since previous prompt HP 81 -> 64, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=34 tied=2 slower=12. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=56 transitions=16163 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13849,clear=1993,ko=71 3:n=5136,value=14505,clear=5075,ko=61 4:n=5136,value=14786,clear=5121,ko=15
+Alternative: move3
+commit	66	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#67 frame 119187
+battle trainer wins=6 map=3041 | SWALOT L18 HP 64/81 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[81, 49, 30, 34, 25, 12] status=00
+vs LEDIAN L14 bar 48/48 public types=[6, 2] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=42 tied=1 slower=5. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=408 transitions=22881 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14255,clear=2044,ko=20 3:n=5136,value=14309,clear=5086,ko=50 4:n=5136,value=14714,clear=5128,ko=8
+Alternative: move3
+commit	67	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#68 frame 120997
+wild GRANBULL L5: flee or spend medicine; HP 68/85 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	68	flee	Avoid exposure and preserve medicine on a wild encounter.
+#69 frame 136765
+battle trainer wins=7 map=6002 | SWALOT L19 HP 85/85 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[85, 52, 31, 36, 26, 20] status=00
+vs MEWTWO L15 bar 48/48 public types=[14, 14] BST=680
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=14090 transitions=53664 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=7088,clear=1067,ko=972 3:n=5136,value=8907,clear=3220,ko=1858 4:n=5136,value=9528,clear=3429,ko=1661
+Alternative: move3
+commit	69	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#70 frame 137111
+battle trainer wins=7 map=6002 | SWALOT L19 HP 85/85 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[85, 52, 31, 36, 26, 20] status=00
+vs MEWTWO L15 bar 48/48 public types=[14, 14] BST=680
+Exposure: since previous prompt HP 85 -> 85, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=24898 transitions=61473 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=4495,clear=690,ko=1255 3:n=5136,value=5826,clear=2168,ko=2741 4:n=5136,value=6213,clear=2296,ko=2622
+Alternative: move3
+commit	70	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#71 frame 137453
+battle trainer wins=7 map=6002 | SWALOT L19 HP 85/85 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[85, 52, 31, 36, 26, 20] status=00
+vs MEWTWO L15 bar 48/48 public types=[14, 14] BST=680
+Exposure: since previous prompt HP 85 -> 85, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=29016 transitions=65283 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=3308,clear=494,ko=1335 3:n=5136,value=4117,clear=1498,ko=3100 4:n=5136,value=4380,clear=1600,ko=3055
+Alternative: move3
+commit	71	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#72 frame 137812
+battle trainer wins=7 map=6002 | SWALOT L19 HP 85/85 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[85, 52, 31, 36, 26, 20] status=00
+vs MEWTWO L15 bar 28/48 public types=[14, 14] BST=680
+Exposure: since previous prompt HP 85 -> 85, opposing bar 48 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 32 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=8014 transitions=43542 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8222,clear=1210,ko=848 3:n=5136,value=9524,clear=3407,ko=1715 4:n=5136,value=10181,clear=3613,ko=1521
+Alternative: move3
+commit	72	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#73 frame 138210
+battle trainer wins=7 map=6002 | SWALOT L19 HP 3/85 EFFECT SPORE effective [hp,atk,def,spe,spa,spd]=[85, 52, 31, 36, 26, 20] status=00
+vs MEWTWO L15 bar 10/48 public types=[14, 14] BST=680
+Exposure: since previous prompt HP 85 -> 3, opposing bar 28 -> 10. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+2: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+3: DRAGONBREATH power=60 acc=100 type=16 prio=0 PP 20 special ability-adjusted acc=100
+4: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 31 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: Pewter continuation with 7 foes after this one. Price the remaining Potion against HP carried forward.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=351 transitions=14482 predictor=pressure reply-window-loss=Some(82) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=-859,clear=29,ko=1507 3:n=1536,value=-850,clear=30,ko=1506 4:n=4608,value=-709,clear=169,ko=4439 5:n=4608,value=-96,clear=555,ko=4053
+Alternative: move4
+commit	73	item1	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=138794 wins=7 status=done: lead fainted

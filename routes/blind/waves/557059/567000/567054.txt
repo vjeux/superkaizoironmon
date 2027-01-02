@@ -1,0 +1,49 @@
+#1 frame 9967
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | CRAWDAUNT L5 HP 27/27 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[27, 16, 15, 6, 16, 9] status=00
+vs VILEPLUME L8 bar 48/48 public types=[12, 3] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3958 transitions=17965 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3304,clear=249,ko=519 2:n=2304,value=3974,clear=861,ko=1442 3:n=2304,value=4419,clear=934,ko=1370 4:n=768,value=2274,clear=189,ko=579
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10718
+battle lab wins=0 map=4003 | CRAWDAUNT L5 HP 13/27 INNER FOCUS effective [hp,atk,def,spe,spa,spd]=[27, 16, 15, 6, 16, 9] status=00
+vs VILEPLUME L8 bar 9/48 public types=[12, 3] BST=480
+Exposure: since previous prompt HP 27 -> 13, opposing bar 48 -> 9. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=185 transitions=10418 predictor=pressure reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=9126,clear=581,ko=187 2:n=2304,value=9461,clear=1799,ko=505 3:n=2304,value=11425,clear=2129,ko=175 4:n=768,value=8482,clear=543,ko=225
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11557
+level-up: FAKE TEARS power=0 acc=100 type=17 prio=0
+1: LIGHT SCREEN power=0 acc=0 type=14 prio=0
+2: ZAP CANNON power=100 acc=50 type=13 prio=0
+3: BLAST BURN power=150 acc=90 type=10 prio=0
+4: ROCK THROW power=50 acc=90 type=5 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 28535
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild CACTURNE L5: flee or spend medicine; HP 13/38 status=40
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=28728 wins=1 status=n: lead fainted in field or wild encounter

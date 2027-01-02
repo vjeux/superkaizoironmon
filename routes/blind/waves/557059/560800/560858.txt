@@ -1,0 +1,183 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [26]
+battle lab wins=0 map=4003 | JUMPLUFF L5 HP 21/21 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[21, 16, 13, 12, 15, 7] status=00
+vs JIGGLYPUFF L8 bar 48/48 public types=[0, 0] BST=270
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=3 slower=23. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 15 special ability-adjusted acc=100
+3: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: FIRE SPIN power=15 acc=70 type=10 prio=0 PP 15 special ability-adjusted acc=70
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=1669 transitions=15585 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=3661,clear=906,ko=1686 2:n=2592,value=4933,clear=1151,ko=1441 4:n=1056,value=2101,clear=246,ko=810
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10353
+battle lab wins=0 map=4003 | JUMPLUFF L5 HP 14/21 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[21, 16, 13, 12, 15, 7] status=08
+vs JIGGLYPUFF L8 bar 15/48 public types=[0, 0] BST=270
+Exposure: since previous prompt HP 21 -> 14, opposing bar 48 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=3 slower=23. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: LEAF BLADE power=70 acc=100 type=12 prio=0 contact PP 14 special ability-adjusted acc=100
+3: SLACK OFF power=0 acc=100 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: FIRE SPIN power=15 acc=70 type=10 prio=0 PP 15 special ability-adjusted acc=70
+item0: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4 item0
+Tree: nodes=111 transitions=11036 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=768,value=11690,clear=727,ko=41 2:n=2304,value=12450,clear=2304,ko=0 4:n=768,value=11543,clear=720,ko=48 5:n=2304,value=11982,clear=2236,ko=68
+Alternative: item0
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36083
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: JUMPLUFF L7 MAGMA ARMOR [26, 20, 17, 16, 20, 8] ["POISON TAIL", "LEAF BLADE", "SLACK OFF", "FIRE SPIN"] strength=12416
+Checkpoint: crossing-v1 estimated scout minus keep value +0.028839; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 26/26 status 00 bag [26, 28, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37011
+Forest: IGGLYBUFF L8; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [26, 28, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 210, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37791
+Forest: RAPIDASH L5; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [26, 28, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 500, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38560
+Forest: RAPIDASH L8; commit on capture, without checking its stats | map 1000 level 7 HP 26/26 status 00 bag [26, 28, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 500, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 38560
+wild capture: 4 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39399
+wild capture: 3 throws in budget, HP 16/26; a failed throw gives the opponent a turn.
+item0: id=26 heal=50
+item1: id=28 heal=80
+item2: id=13 heal=20
+Exposure: item0: If the observed 10 HP loss repeats: failed throw or failed escape -> 6 HP; heal 50 then take a hit -> 16 HP; heal then two hits -> 6 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 10 HP loss repeats: failed throw or failed escape -> 6 HP; heal 80 then take a hit -> 16 HP; heal then two hits -> 6 HP. Success avoids that reply. No odds assumed.
+Exposure: item2: If the observed 10 HP loss repeats: failed throw or failed escape -> 6 HP; heal 20 then take a hit -> 16 HP; heal then two hits -> 6 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0 item1 item2
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40102
+wild capture: 2 throws in budget, HP 16/26; a failed throw gives the opponent a turn.
+item0: id=26 heal=50
+item1: id=28 heal=80
+item2: id=13 heal=20
+Exposure: item0: If the observed 10 HP loss repeats: failed throw or failed escape -> 6 HP; heal 50 then take a hit -> 16 HP; heal then two hits -> 6 HP. Success avoids that reply. No odds assumed.
+Exposure: item1: If the observed 10 HP loss repeats: failed throw or failed escape -> 6 HP; heal 80 then take a hit -> 16 HP; heal then two hits -> 6 HP. Success avoids that reply. No odds assumed.
+Exposure: item2: If the observed 10 HP loss repeats: failed throw or failed escape -> 6 HP; heal 20 then take a hit -> 16 HP; heal then two hits -> 6 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0 item1 item2
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 52805
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | RAPIDASH L8 HP 41/41 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[41, 12, 15, 17, 25, 19] status=00
+vs POLIWRATH L9 bar 48/48 public types=[11, 1] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+4: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=10825 transitions=56257 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10768,clear=1149,ko=369 2:n=4608,value=11049,clear=3537,ko=1043 3:n=4608,value=11530,clear=3657,ko=940 4:n=1536,value=10718,clear=1146,ko=384
+Alternative: move2
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53208
+battle trainer wins=1 map=1000 | RAPIDASH L8 HP 41/41 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[41, 12, 15, 17, 25, 19] status=00
+vs POLIWRATH L9 bar 35/48 public types=[11, 1] BST=500
+Exposure: since previous prompt HP 41 -> 41, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 34 physical ability-adjusted acc=100
+4: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2270 transitions=44697 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12384,clear=1298,ko=238 2:n=4608,value=12998,clear=4039,ko=569 3:n=4608,value=13204,clear=4091,ko=517 4:n=1536,value=12411,clear=1297,ko=239
+Alternative: move2
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53529
+battle trainer wins=1 map=1000 | RAPIDASH L8 HP 41/41 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[41, 12, 15, 17, 25, 19] status=00
+vs POLIWRATH L9 bar 24/48 public types=[11, 1] BST=500
+Exposure: since previous prompt HP 41 -> 41, opposing bar 35 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+4: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1340 transitions=41445 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13241,clear=1366,ko=170 2:n=4608,value=13678,clear=4201,ko=407 3:n=4608,value=13665,clear=4200,ko=408 4:n=1536,value=13154,clear=1357,ko=179
+Alternative: move3
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54007
+battle trainer wins=1 map=1000 | RAPIDASH L8 HP 18/41 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[41, 12, 15, 17, 25, 19] status=00
+vs POLIWRATH L9 bar 16/48 public types=[11, 1] BST=500
+Exposure: since previous prompt HP 41 -> 18, opposing bar 24 -> 16. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+4: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=26 heal=50
+item1: bag id=28 heal=80
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1 item2
+Tree: nodes=89 transitions=18471 predictor=smart-partial reply-window-loss=Some(23) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=-580,clear=24,ko=840 2:n=2256,value=-47,clear=142,ko=2114 3:n=4320,value=255,clear=358,ko=3962 4:n=864,value=-930,clear=4,ko=860 5:n=4320,value=798,clear=519,ko=3801
+Alternative: move3
+commit	13	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54683
+battle trainer wins=1 map=1000 | RAPIDASH L8 HP 21/41 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[41, 12, 15, 17, 25, 19] status=00
+vs POLIWRATH L9 bar 16/48 public types=[11, 1] BST=500
+Exposure: since previous prompt HP 18 -> 21, opposing bar 16 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+4: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=28 heal=80
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0 item1
+Tree: nodes=543 transitions=32488 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=7871,clear=522,ko=342 2:n=4320,value=12158,clear=3836,ko=484 3:n=2256,value=11484,clear=1902,ko=354 4:n=864,value=6859,clear=461,ko=403 5:n=4320,value=12490,clear=3897,ko=423
+Alternative: move2
+commit	14	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55383
+battle trainer wins=1 map=1000 | RAPIDASH L8 HP 21/41 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[41, 12, 15, 17, 25, 19] status=00
+vs POLIWRATH L9 bar 16/48 public types=[11, 1] BST=500
+Exposure: since previous prompt HP 21 -> 21, opposing bar 16 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+2: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+3: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 33 physical ability-adjusted acc=100
+4: TACKLE power=35 acc=95 type=0 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=28 heal=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=692 transitions=34384 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=864,value=11305,clear=716,ko=148 2:n=4320,value=12743,clear=3927,ko=393 3:n=4320,value=12612,clear=3889,ko=431 4:n=864,value=11382,clear=718,ko=146 5:n=2256,value=12642,clear=2054,ko=202
+Alternative: move3
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=55511 wins=1 status=t47,45: lead fainted

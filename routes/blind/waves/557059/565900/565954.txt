@@ -1,0 +1,177 @@
+#1 frame 9890
+Bedroom PC withdrawn; bag IDs [97]
+battle lab wins=0 map=4003 | TENTACOOL L5 HP 30/30 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[30, 8, 15, 6, 8, 8] status=00
+vs EXEGGCUTE L8 bar 48/48 public types=[12, 14] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+2: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: WATER SPORT power=0 acc=100 type=11 prio=0 PP 15 status ability-adjusted acc=100
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7631 transitions=24651 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2592,value=1371,clear=464,ko=2126 2:n=2592,value=1345,clear=460,ko=2132 4:n=1056,value=1084,clear=167,ko=889
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10395
+battle lab wins=0 map=4003 | TENTACOOL L5 HP 20/30 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[30, 8, 15, 6, 8, 8] status=00
+vs EXEGGCUTE L8 bar 30/48 public types=[12, 14] BST=325
+Exposure: since previous prompt HP 30 -> 20, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 4 special ability-adjusted acc=80
+2: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+3: WATER SPORT power=0 acc=100 type=11 prio=0 PP 15 status ability-adjusted acc=100
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0 PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=947 transitions=16324 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2592,value=6877,clear=1524,ko=1068 2:n=2592,value=2223,clear=625,ko=1967 4:n=1056,value=1245,clear=178,ko=878
+Alternative: move2
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11115
+level-up: RECOVER power=0 acc=0 type=0 prio=0
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0
+2: HYPER VOICE power=90 acc=100 type=0 prio=0
+3: WATER SPORT power=0 acc=100 type=11 prio=0
+4: THUNDERBOLT power=95 acc=100 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26375
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SEAKING L6: flee or spend medicine; HP 36/38 status=01
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27642
+wild GRANBULL L3: flee or spend medicine; HP 36/38 status=01
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27859
+wild GRANBULL L3: flee or spend medicine; HP 36/38 status=01
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 37399
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: TENTACOOL L7 WATER ABSORB [38, 9, 20, 7, 9, 9] ["HYDRO PUMP", "HYPER VOICE", "WATER SPORT", "THUNDERBOLT"] strength=3402
+Checkpoint: crossing-v1 estimated scout minus keep value +0.029348; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 38/38 status 00 bag [97, 79, 13]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 38302
+Forest: MARILL L6; commit on capture, without checking its stats | map 1000 level 7 HP 38/38 status 00 bag [97, 79, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 250, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 38508
+wild MARILL L6: flee or spend medicine; HP 32/38 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 39204
+Forest: TORKOAL L5; commit on capture, without checking its stats | map 1000 level 7 HP 32/38 status 00 bag [97, 79, 13]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 5, public BST 470, encounter 2. Compare potential to capture exposure without seeing stats.
+#11 frame 39204
+wild TORKOAL L5: flee or spend medicine; HP 32/38 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 40001
+Forest: TORKOAL L8; commit on capture, without checking its stats | map 1000 level 7 HP 32/38 status 00 bag [97, 79, 13]
+legal: catch pass keep
+Alternative: pass
+commit	12	catch	Forest candidate: level 8, public BST 470, encounter 3. Compare potential to capture exposure without seeing stats.
+#13 frame 40001
+wild capture: 4 throws in budget, HP 32/38; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+legal: ball flee item2
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 40832
+wild capture: 3 throws in budget, HP 32/38; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+legal: ball flee item2
+Alternative: flee
+commit	14	ball	Spend one reserved capture attempt without attacking the wild target.
+#15 frame 41583
+wild capture: 2 throws in budget, HP 32/38; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+legal: ball flee item2
+Alternative: flee
+commit	15	ball	Spend one reserved capture attempt without attacking the wild target.
+#16 frame 54206
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | TORKOAL L8 HP 24/24 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[24, 19, 18, 22, 23, 16] status=00
+vs RAICHU L9 bar 48/48 public types=[13, 13] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+2: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+3: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: REFLECT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=30167 transitions=68369 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=1726,clear=242,ko=2103 3:n=2064,value=1283,clear=74,ko=1018 4:n=5136,value=1662,clear=243,ko=2172
+Alternative: move4
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 54461
+battle trainer wins=1 map=1000 | TORKOAL L8 HP 19/24 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[24, 19, 18, 22, 23, 16] status=00
+vs RAICHU L9 bar 48/48 public types=[13, 13] BST=475
+Exposure: since previous prompt HP 24 -> 19, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+2: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+3: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: REFLECT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+item2: bag id=13 heal=20
+item3: bag id=19 heal=999
+item4: bag id=31 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3 item4
+Tree: nodes=34303 transitions=71198 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=4608,value=1796,clear=132,ko=1267 3:n=1536,value=1523,clear=41,ko=520 4:n=4608,value=1760,clear=145,ko=1316 5:n=1536,value=1419,clear=37,ko=512
+Alternative: move4
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 54714
+battle trainer wins=1 map=1000 | TORKOAL L8 HP 14/24 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[24, 19, 18, 22, 23, 16] status=00
+vs RAICHU L9 bar 48/48 public types=[13, 13] BST=475
+Exposure: since previous prompt HP 19 -> 14, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+2: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 3 special ability-adjusted acc=50
+3: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: REFLECT power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+item2: bag id=13 heal=20
+item3: bag id=19 heal=999
+item4: bag id=31 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3 item4
+Tree: nodes=25531 transitions=59208 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=4608,value=1183,clear=57,ko=1471 3:n=1536,value=1041,clear=14,ko=536 4:n=4608,value=1198,clear=59,ko=1442 5:n=1536,value=1096,clear=20,ko=498
+Alternative: move2
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 54972
+battle trainer wins=1 map=1000 | TORKOAL L8 HP 6/24 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[24, 19, 18, 22, 23, 16] status=00
+vs RAICHU L9 bar 48/48 public types=[13, 13] BST=475
+Exposure: since previous prompt HP 14 -> 6, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=3 slower=15. Not observed enemy speed.
+1: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+2: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 3 special ability-adjusted acc=50
+3: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: REFLECT power=0 acc=0 type=14 prio=0 PP 19 status ability-adjusted acc=100
+item2: bag id=13 heal=20
+item3: bag id=19 heal=999
+item4: bag id=31 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2 item3 item4
+Tree: nodes=13131 transitions=48674 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 2:n=1536,value=-634,clear=2,ko=1367 3:n=1536,value=-916,clear=2,ko=1498 4:n=4608,value=847,clear=58,ko=1811 5:n=4608,value=652,clear=62,ko=2043
+Alternative: item2
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=55202 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,57 @@
+#1 frame 9750
+Bedroom PC withdrawn; bag IDs [209]
+battle lab wins=0 map=4003 | LICKITUNG L5 HP 19/19 KEEN EYE effective [hp,atk,def,spe,spa,spd]=[19, 11, 10, 16, 14, 11] status=00
+vs MAGBY L8 bar 48/48 public types=[10, 10] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+2: WATER SPORT power=0 acc=100 type=11 prio=0 PP 15 status ability-adjusted acc=100
+3: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=594 transitions=12793 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=6712,clear=1769,ko=1303 4:n=3072,value=4077,clear=1168,ko=1904
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10203
+battle lab wins=0 map=4003 | LICKITUNG L5 HP 2/19 KEEN EYE effective [hp,atk,def,spe,spa,spd]=[19, 11, 10, 16, 14, 11] status=00
+vs MAGBY L8 bar 9/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 19 -> 2, opposing bar 48 -> 9. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=2 slower=18. Not observed enemy speed.
+1: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+2: WATER SPORT power=0 acc=100 type=11 prio=0 PP 15 status ability-adjusted acc=100
+3: AROMATHERAPY power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+4: SHOCK WAVE power=60 acc=0 type=13 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=5 transitions=6280 predictor=pressure reply-window-loss=Some(17) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=3072,value=6561,clear=1727,ko=1345 4:n=3072,value=1787,clear=637,ko=2435
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10824
+level-up: COUNTER power=1 acc=100 type=1 prio=-5 contact
+1: SONICBOOM power=1 acc=90 type=0 prio=0
+2: WATER SPORT power=0 acc=100 type=11 prio=0
+3: AROMATHERAPY power=0 acc=0 type=12 prio=0
+4: SHOCK WAVE power=60 acc=0 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36555
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LICKITUNG L7 KEEN EYE [23, 14, 12, 21, 18, 13] ["SONICBOOM", "WATER SPORT", "AROMATHERAPY", "SHOCK WAVE"] strength=14616
+Checkpoint: crossing-v1 estimated scout minus keep value +0.032301; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 23/23 status 00 bag [209, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37530
+Forest: OMASTAR L8; commit on capture, without checking its stats | map 1000 level 7 HP 23/23 status 00 bag [209, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 495, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37530
+wild capture: 4 throws in budget, HP 23/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=38255 wins=1 status=lead fainted during capture

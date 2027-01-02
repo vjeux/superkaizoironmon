@@ -1,0 +1,178 @@
+#1 frame 9915
+Bedroom PC withdrawn; bag IDs [187]
+battle lab wins=0 map=4003 | STARYU L5 HP 22/22 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[22, 13, 11, 7, 13, 9] status=00
+vs VIBRAVA L8 bar 48/48 public types=[4, 16] BST=340
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+3: SUBSTITUTE power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=965 transitions=13109 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2592,value=7650,clear=1673,ko=919 2:n=2592,value=4703,clear=1106,ko=1486 4:n=1056,value=3640,clear=367,ko=689
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 11092
+level-up: ROCK TOMB power=50 acc=80 type=5 prio=0
+1: ICICLE SPEAR power=10 acc=100 type=15 prio=0
+2: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+3: SUBSTITUTE power=0 acc=0 type=0 prio=0
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 29118
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild LANTURN L5: flee or spend medicine; HP 19/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 29635
+wild LANTURN L5: flee or spend medicine; HP 12/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 30617
+wild BUTTERFREE L5: flee or spend medicine; HP 12/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 40223
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: STARYU L8 SAND STREAM [29, 18, 15, 9, 17, 11] ["ICICLE SPEAR", "EXTREMESPEED", "ROCK TOMB", "ROCK SLIDE"] strength=7524
+Checkpoint: crossing-v1 estimated scout minus keep value +0.003381; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 29/29 status 00 bag [187, 24, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 41243
+Forest: KINGDRA L8; commit on capture, without checking its stats | map 1000 level 8 HP 29/29 status 00 bag [187, 24, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 540, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 41243
+wild capture: 4 throws in budget, HP 29/29; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 55835
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | KINGDRA L8 HP 34/34 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[34, 29, 25, 17, 22, 9] status=00
+vs ARMALDO L9 bar 48/48 public types=[5, 6] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: CHARM power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 10 physical ability-adjusted acc=95
+4: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=26895 transitions=77604 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=5169,clear=627,ko=829 2:n=5136,value=5202,clear=1544,ko=2039 3:n=5136,value=5874,clear=1956,ko=2091
+Alternative: move2
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 56591
+battle trainer wins=1 map=1000 | KINGDRA L8 HP 32/34 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[34, 29, 16, 17, 22, 9] status=00
+vs ARMALDO L9 bar 34/48 public types=[5, 6] BST=495
+Exposure: since previous prompt HP 34 -> 32, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: CHARM power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 9 physical ability-adjusted acc=95
+4: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, -1, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=2277 transitions=41585 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=9509,clear=1468,ko=596 2:n=5136,value=9564,clear=3665,ko=1471 3:n=5136,value=10388,clear=3902,ko=1234
+Alternative: move2
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 57209
+battle trainer wins=1 map=1000 | KINGDRA L8 HP 30/34 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[34, 29, 12, 17, 22, 9] status=00
+vs ARMALDO L9 bar 10/48 public types=[5, 6] BST=495
+Exposure: since previous prompt HP 32 -> 30, opposing bar 34 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: CHARM power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 8 physical ability-adjusted acc=95
+4: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=141 transitions=19882 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=11325,clear=1683,ko=381 2:n=5136,value=11449,clear=4235,ko=901 3:n=5136,value=13199,clear=4755,ko=381
+Alternative: move2
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 58700
+battle trainer wins=1 map=1000 | KINGDRA L10 HP 22/40 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[40, 36, 15, 20, 26, 11] status=00
+vs RAICHU L9 bar 45/48 public types=[13, 13] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: CHARM power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 7 physical ability-adjusted acc=95
+4: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=1614 transitions=32516 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=8748,clear=3528,ko=1608 2:n=2064,value=7757,clear=1274,ko=790 3:n=5136,value=10002,clear=3921,ko=1215
+Alternative: move1
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 59339
+battle trainer wins=1 map=1000 | KINGDRA L10 HP 12/40 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[40, 36, 15, 5, 26, 11] status=40
+vs RAICHU L9 bar 27/48 public types=[13, 13] BST=475
+Exposure: since previous prompt HP 22 -> 12, opposing bar 45 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: CHARM power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 6 physical ability-adjusted acc=95
+4: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 item2
+Tree: nodes=2675 transitions=32443 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(0) 1:n=1536,value=6598,clear=834,ko=702 2:n=1536,value=7428,clear=919,ko=617 3:n=4608,value=7847,clear=2901,ko=1707 5:n=4608,value=8912,clear=3218,ko=1390
+Alternative: move3
+commit	13	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 60412
+battle trainer wins=1 map=1000 | KINGDRA L10 HP 13/40 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[40, 36, 15, 5, 26, 11] status=40
+vs RAICHU L9 bar 25/48 public types=[13, 13] BST=475
+Exposure: since previous prompt HP 12 -> 13, opposing bar 27 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: CHARM power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 6 physical ability-adjusted acc=95
+4: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=266 transitions=22692 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2064,value=2304,clear=489,ko=1575 2:n=5136,value=2930,clear=1450,ko=3686 3:n=5136,value=5103,clear=2228,ko=2908
+Alternative: move2
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 61066
+battle trainer wins=1 map=1000 | KINGDRA L10 HP 4/40 ILLUMINATE effective [hp,atk,def,spe,spa,spd]=[40, 36, 15, 5, 26, 11] status=40
+vs RAICHU L9 bar 34/48 public types=[13, 13] BST=475
+Exposure: since previous prompt HP 13 -> 4, opposing bar 25 -> 34. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: LIGHT SCREEN power=0 acc=0 type=14 prio=0 PP 30 status ability-adjusted acc=100
+2: CHARM power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: CRUSH CLAW power=75 acc=95 type=0 prio=0 contact PP 6 physical ability-adjusted acc=95
+4: MOONLIGHT power=0 acc=0 type=0 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, -2, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=9 transitions=12553 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=-1000,clear=0,ko=5136 2:n=2064,value=-1000,clear=0,ko=2064 3:n=5136,value=-914,clear=32,ko=5104
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=61172 wins=1 status=t47,45: lead fainted

@@ -412,6 +412,12 @@ The [same practice cases with trainer XP](../FRONTIER.md) reduced the estimated 
 
 [Slowbro #554556](544771/554500/554556.txt#L3011-L3016) had 7/181 HP after beating a trainer in Rock Tunnel. The next encounter was a level 26 wild Crobat. Decision 252 used a Potion; Slash ended the run. The terminal label says “during capture” because the medicine animation calls the same helper used for wild throws. **No ball was thrown in that encounter.** The journal and index stay unchanged. Older reports based on that terminal string alone count some wild medicine losses as capture losses; the original totals of faints and holds do not change. Running immediately would have avoided giving up a turn if it succeeded, but the runner would still have had to survive the rest of the tunnel. [Stock badge audit](544771/554500/554556.badges.tsv), 59 victories, 398,669 masks, LE16 SHA-256 `e77657bfb89523221a4c6d2d37acbae4d8365caddee38e817433334237c085a3`.
 
+## Wave 557,059: the finishing hit was too late
+
+[Games 557,059–569,346](557059/README.md): 12,288 original attempts, 104,098 reviewed decisions, 166 flags, 136 holds and three no-starter records. 430 beat Rick and Doug, 255 reached Pewter Gym, 37 beat Brock, four reached Route 25, and one beat Surge. The [adjacent windows](557059/STRATEGY.md) have 200 versus 204 Boulder Badges and 25 versus 26 Route 25 menus. The results do not establish an improvement.
+
+[Cloyster #559977](557059/559900/559977.txt) had no usable medicine at the final menu in Rock Tunnel. Every scored attack had zero surviving clears. Ice Punch knocked out Weezing, but the next send-out was Banette, so the end-of-turn burn still applied. There was no way to avoid that tick by winning the duel. [Independent badge audit](557059/559900/559977.badges.tsv), 57 trainer victories and 370,462 masks, LE16 SHA-256 `c70ec333a0f2f37ace8537d10ce2bd12a1de7e34a837d2f7d940e5bd55fceb83`. The useful question is how to arrive at the fight with a status cure or enough HP to survive it.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

@@ -1,0 +1,191 @@
+#1 frame 10035
+Bedroom PC withdrawn; bag IDs [185]
+battle lab wins=0 map=4003 | DROWZEE L5 HP 18/18 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[18, 16, 8, 8, 7, 17] status=00
+vs HOUNDOOM L8 bar 48/48 public types=[17, 10] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2756 transitions=14807 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=380,clear=239,ko=2065 2:n=768,value=-256,clear=43,ko=725 3:n=768,value=55,clear=61,ko=707 4:n=2304,value=113,clear=193,ko=2111
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10604
+battle lab wins=0 map=4003 | DROWZEE L5 HP 18/18 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[18, 16, 8, 8, 7, 17] status=00
+vs HOUNDOOM L8 bar 13/48 public types=[17, 10] BST=500
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 19 physical ability-adjusted acc=100
+2: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=158 transitions=8698 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=7797,clear=1507,ko=797 2:n=768,value=4371,clear=308,ko=460 3:n=768,value=3603,clear=264,ko=504 4:n=2304,value=5325,clear=1087,ko=1217
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11460
+level-up: THUNDER WAVE power=0 acc=100 type=13 prio=0
+1: LOW KICK power=1 acc=100 type=1 prio=0 contact
+2: RAPID SPIN power=20 acc=100 type=0 prio=0 contact
+3: TAIL WHIP power=0 acc=100 type=0 prio=0
+4: TRI ATTACK power=80 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26630
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild CORPHISH L6: flee or spend medicine; HP 24/25 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27894
+wild BRELOOM L3: flee or spend medicine; HP 24/25 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37436
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: DROWZEE L9 FLAME BODY [25, 25, 10, 11, 8, 27] ["LOW KICK", "RAPID SPIN", "TAIL WHIP", "TRI ATTACK"] strength=7590
+Checkpoint: crossing-v1 estimated scout minus keep value +0.024851; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 25/25 status 00 bag [185, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 38373
+Forest: NIDORINO L6; commit on capture, without checking its stats | map 1000 level 9 HP 25/25 status 00 bag [185, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 365, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 38601
+wild NIDORINO L6: flee or spend medicine; HP 8/25 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	8	item1	Treat urgent damage or status in battle before attempting another escape.
+#9 frame 39977
+Forest: EXPLOUD L6; commit on capture, without checking its stats | map 1000 level 9 HP 25/25 status 00 bag [185]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 480, encounter 2. Compare potential to capture exposure without seeing stats.
+#10 frame 40785
+Forest: NIDORINO L8; commit on capture, without checking its stats | map 1000 level 9 HP 25/25 status 00 bag [185]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 8, public BST 365, encounter 3. Compare potential to capture exposure without seeing stats.
+#11 frame 42228
+Forest: EXPLOUD L5; commit on capture, without checking its stats | map 1000 level 9 HP 24/25 status 00 bag [185]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 5, public BST 480, encounter 4. Compare potential to capture exposure without seeing stats.
+#12 frame 43356
+Forest: NIDORINO L8; commit on capture, without checking its stats | map 1000 level 9 HP 24/25 status 00 bag [185]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 8, public BST 365, encounter 5. Compare potential to capture exposure without seeing stats.
+#13 frame 44677
+Forest: EXPLOUD L8; commit on capture, without checking its stats | map 1000 level 9 HP 23/25 status 00 bag [185]
+legal: catch pass keep
+Alternative: pass
+commit	13	catch	Forest candidate: level 8, public BST 480, encounter 6. Compare potential to capture exposure without seeing stats.
+#14 frame 44677
+wild capture: 4 throws in budget, HP 23/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	14	ball	Spend one reserved capture attempt without attacking the wild target.
+#15 frame 45476
+wild capture: 3 throws in budget, HP 23/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	15	ball	Spend one reserved capture attempt without attacking the wild target.
+#16 frame 46115
+wild capture: 2 throws in budget, HP 11/25; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	16	flee	Break off a catch when another observed hit would knock out the lead.
+#17 frame 46266
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 9 HP 11/25 status 00 bag [185]
+legal: press center
+Alternative: press
+commit	17	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#18 frame 54154
+battle trainer wins=1 map=1000 | DROWZEE L9 HP 25/25 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[25, 25, 10, 11, 8, 27] status=00
+vs CHIMECHO L9 bar 48/48 public types=[14, 14] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4957 transitions=40311 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1536,value=9038,clear=986,ko=528 2:n=1536,value=9043,clear=987,ko=528 3:n=4608,value=10073,clear=3277,ko=1331 4:n=4608,value=10320,clear=3336,ko=1247
+Alternative: move3
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 54520
+battle trainer wins=1 map=1000 | DROWZEE L9 HP 25/25 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[25, 25, 10, 11, 8, 27] status=00
+vs CHIMECHO L9 bar 36/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2556 transitions=39635 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1536,value=10792,clear=1157,ko=379 2:n=1536,value=10832,clear=1161,ko=375 3:n=4608,value=12153,clear=3837,ko=771 4:n=4608,value=11531,clear=3669,ko=939
+Alternative: move4
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 55163
+battle trainer wins=1 map=1000 | DROWZEE L9 HP 13/25 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[25, 25, 10, 11, 8, 27] status=00
+vs CHIMECHO L9 bar 36/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 25 -> 13, opposing bar 36 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 29 status ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=535 transitions=24734 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=1536,value=4783,clear=602,ko=934 2:n=1536,value=4757,clear=599,ko=937 3:n=4608,value=5715,clear=2100,ko=2508 4:n=4608,value=7183,clear=2550,ko=2058
+Alternative: move3
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 55694
+battle trainer wins=1 map=1000 | DROWZEE L9 HP 13/25 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[25, 25, 10, 11, 8, 27] status=00
+vs CHIMECHO L9 bar 12/48 public types=[14, 14] BST=425
+Exposure: since previous prompt HP 13 -> 13, opposing bar 36 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 29 status ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=94 transitions=18400 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=7508,clear=2655,ko=1953 2:n=1536,value=7304,clear=864,ko=672 3:n=1536,value=6821,clear=814,ko=722 4:n=4608,value=11456,clear=3869,ko=739
+Alternative: move1
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 56750
+battle trainer wins=1 map=1000 | DROWZEE L10 HP 15/27 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[27, 28, 11, 12, 9, 29] status=00
+vs PERSIAN L9 bar 48/48 public types=[0, 0] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=2 slower=38. Not observed enemy speed.
+1: LOW KICK power=1 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: RAPID SPIN power=20 acc=100 type=0 prio=0 contact PP 40 physical ability-adjusted acc=100
+3: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 29 status ability-adjusted acc=100
+4: TRI ATTACK power=80 acc=100 type=0 prio=0 PP 0 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3
+Tree: nodes=598 transitions=25865 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=7620,clear=3001,ko=2135 2:n=2064,value=5787,clear=956,ko=1108 3:n=5136,value=6552,clear=2636,ko=2500
+Alternative: move3
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=57087 wins=1 status=t47,45: lead fainted
