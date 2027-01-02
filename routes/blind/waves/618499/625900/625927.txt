@@ -1,0 +1,50 @@
+#1 frame 10138
+Bedroom PC withdrawn; bag IDs [214]
+battle lab wins=0 map=4003 | SNORUNT L5 HP 26/26 STATIC effective [hp,atk,def,spe,spa,spd]=[26, 8, 12, 7, 10, 8] status=00
+vs TAILLOW L8 bar 48/48 public types=[0, 2] BST=270
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: POISON GAS power=0 acc=55 type=3 prio=0 PP 40 status ability-adjusted acc=55
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+3: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1239 transitions=16017 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 2:n=2592,value=4545,clear=1077,ko=1515 3:n=1056,value=3659,clear=369,ko=687 4:n=2592,value=6990,clear=1547,ko=1045
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10889
+battle lab wins=0 map=4003 | SNORUNT L5 HP 15/26 STATIC effective [hp,atk,def,spe,spa,spd]=[26, 8, 12, 7, 10, 8] status=00
+vs TAILLOW L8 bar 9/48 public types=[0, 2] BST=270
+Exposure: since previous prompt HP 26 -> 15, opposing bar 48 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: POISON GAS power=0 acc=55 type=3 prio=0 PP 40 status ability-adjusted acc=55
+2: VITAL THROW power=70 acc=100 type=1 prio=-1 contact PP 10 physical ability-adjusted acc=100
+3: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=22 transitions=9028 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(70) 2:n=2592,value=3813,clear=929,ko=1663 3:n=1056,value=1131,clear=168,ko=888 4:n=2592,value=11365,clear=2383,ko=209
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26485
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild ANORITH L3: flee or spend medicine; HP 21/29 status=40
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27307
+wild ANORITH L5: flee or spend medicine; HP 21/29 status=40
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27684
+wild ANORITH L5: flee or spend medicine; HP 7/29 status=40
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	5	item2	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=28561 wins=1 status=n: lead fainted in field or wild encounter

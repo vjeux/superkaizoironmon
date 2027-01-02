@@ -1,0 +1,98 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [95]
+battle lab wins=0 map=4003 | DROWZEE L5 HP 23/23 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[23, 7, 6, 10, 17, 8] status=00
+vs SEEDOT L8 bar 48/48 public types=[12, 12] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=7 slower=25. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+3: METRONOME power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=555 transitions=10540 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=8033,clear=1744,ko=848 2:n=1056,value=2662,clear=290,ko=766 4:n=2592,value=8190,clear=1775,ko=817
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10787
+level-up: DRAGON RAGE power=1 acc=100 type=16 prio=0
+1: BLIZZARD power=120 acc=70 type=15 prio=0
+2: SOLARBEAM power=120 acc=100 type=12 prio=0
+3: METRONOME power=0 acc=0 type=0 prio=0
+4: HEAT WAVE power=100 acc=90 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 27479
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild HOUNDOOM L5: flee or spend medicine; HP 18/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27679
+wild HOUNDOOM L5: flee or spend medicine; HP 14/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27886
+wild HOUNDOOM L5: flee or spend medicine; HP 6/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	5	item2	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 38525
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: DROWZEE L7 SYNCHRONIZE [29, 8, 7, 12, 22, 9] ["BLIZZARD", "SOLARBEAM", "DRAGON RAGE", "HEAT WAVE"] strength=9492
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 29/29 status 00 bag [95, 110]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 39489
+Forest: NOCTOWL L8; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [95, 110]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 442, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 40881
+Forest: STEELIX L6; commit on capture, without checking its stats | map 1000 level 7 HP 20/29 status 00 bag [95, 110]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 510, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 41649
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 9/29 status 00 bag [95, 110]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 50097
+battle trainer wins=1 map=1000 | DROWZEE L7 HP 29/29 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[29, 8, 7, 12, 22, 9] status=00
+vs SCEPTILE L9 bar 48/48 public types=[12, 12] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=495 transitions=20427 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=8825,clear=2853,ko=1755 2:n=1536,value=6086,clear=693,ko=843 3:n=4608,value=10929,clear=3439,ko=1169 4:n=1536,value=8575,clear=926,ko=610
+Alternative: move1
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 51469
+battle trainer wins=1 map=1000 | DROWZEE L10 HP 17/37 SYNCHRONIZE effective [hp,atk,def,spe,spa,spd]=[37, 9, 8, 17, 29, 12] status=00
+vs RHYDON L9 bar 48/48 public types=[4, 5] BST=485
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=336 transitions=17569 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=8293,clear=2864,ko=1744 2:n=1536,value=6270,clear=750,ko=786 3:n=4608,value=10031,clear=3384,ko=1224 4:n=1536,value=5681,clear=691,ko=845
+Alternative: move1
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=51596 wins=1 status=t47,45: lead fainted

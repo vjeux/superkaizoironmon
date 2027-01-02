@@ -1,0 +1,183 @@
+#1 frame 9801
+Bedroom PC withdrawn; bag IDs [26]
+battle lab wins=0 map=4003 | HOUNDOOM L5 HP 26/26 STURDY effective [hp,atk,def,spe,spa,spd]=[26, 11, 18, 12, 11, 11] status=00
+vs SNORUNT L8 bar 48/48 public types=[15, 15] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: LICK power=20 acc=100 type=7 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7702 transitions=25317 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=2562,clear=207,ko=561 2:n=768,value=2927,clear=228,ko=540 3:n=2304,value=3728,clear=824,ko=1480 4:n=2304,value=3961,clear=862,ko=1442
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10414
+battle lab wins=0 map=4003 | HOUNDOOM L5 HP 18/26 STURDY effective [hp,atk,def,spe,spa,spd]=[26, 11, 18, 12, 11, 11] status=00
+vs SNORUNT L8 bar 35/48 public types=[15, 15] BST=300
+Exposure: since previous prompt HP 26 -> 18, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=4 slower=25. Not observed enemy speed.
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0 PP 15 special ability-adjusted acc=70
+2: RETURN power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: LICK power=20 acc=100 type=7 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: THRASH power=90 acc=100 type=0 prio=0 contact PP 19 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=26 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=4423 transitions=28319 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=432,value=8627,clear=314,ko=118 2:n=1152,value=9464,clear=909,ko=243 3:n=2208,value=10176,clear=1861,ko=347 4:n=2208,value=10611,clear=1929,ko=279 5:n=432,value=5306,clear=205,ko=227
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11580
+level-up: MILK DRINK power=0 acc=0 type=0 prio=0
+1: WHIRLPOOL power=15 acc=70 type=11 prio=0
+2: RETURN power=1 acc=100 type=0 prio=0 contact
+3: LICK power=20 acc=100 type=7 prio=0 contact
+4: THRASH power=90 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 17935
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SPINDA L6: flee or spend medicine; HP 2/33 status=00
+item0: id=26 heal=50
+legal: flee item0
+Alternative: flee
+commit	4	item0	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 27851
+wild CASTFORM L3: flee or spend medicine; HP 28/33 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 28746
+wild CASTFORM L3: flee or spend medicine; HP 28/33 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 38267
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HOUNDOOM L7 STURDY [33, 14, 24, 15, 14, 14] ["WHIRLPOOL", "RETURN", "LICK", "THRASH"] strength=9450
+Checkpoint: crossing-v1 estimated scout minus keep value +0.020510; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 33/33 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 39180
+Forest: OCTILLERY L6; commit on capture, without checking its stats | map 1000 level 7 HP 33/33 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 480, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 39943
+Forest: OCTILLERY L6; commit on capture, without checking its stats | map 1000 level 7 HP 33/33 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 480, encounter 2. Compare potential to capture exposure without seeing stats.
+#10 frame 42640
+wild DRAGONITE L6: flee or spend medicine; HP 31/33 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 42903
+wild DRAGONITE L6: flee or spend medicine; HP 30/33 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 43997
+Forest: PORYGON2 L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/33 status 00 bag [13]
+legal: catch pass keep
+Alternative: pass
+commit	12	catch	Forest candidate: level 8, public BST 515, encounter 3. Compare potential to capture exposure without seeing stats.
+#13 frame 43997
+wild capture: 4 throws in budget, HP 30/33; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+legal: ball flee item0
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 44728
+wild capture: 3 throws in budget, HP 30/33; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+legal: ball flee item0
+Alternative: flee
+commit	14	ball	Spend one reserved capture attempt without attacking the wild target.
+#15 frame 57406
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | PORYGON2 L8 HP 28/28 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[28, 11, 23, 16, 25, 28] status=00
+vs SKARMORY L9 bar 48/48 public types=[8, 2] BST=465
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: FRUSTRATION power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=43449 transitions=89391 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=4260,clear=986,ko=2004 3:n=2064,value=4043,clear=347,ko=793 4:n=5136,value=4271,clear=942,ko=1945
+Alternative: move2
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 57904
+battle trainer wins=1 map=1000 | PORYGON2 L8 HP 14/28 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[28, 11, 23, 16, 25, 28] status=00
+vs SKARMORY L9 bar 41/48 public types=[8, 2] BST=465
+Exposure: since previous prompt HP 28 -> 14, opposing bar 48 -> 41. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: FRUSTRATION power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=13673 transitions=50526 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=1536,value=89,clear=72,ko=1367 3:n=1536,value=-360,clear=27,ko=1416 4:n=4608,value=393,clear=203,ko=3865 5:n=4608,value=892,clear=335,ko=3681
+Alternative: move4
+commit	16	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 58589
+battle trainer wins=1 map=1000 | PORYGON2 L8 HP 11/28 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[28, 11, 23, 16, 25, 28] status=00
+vs SKARMORY L9 bar 41/48 public types=[8, 2] BST=465
+Exposure: since previous prompt HP 14 -> 11, opposing bar 41 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=1 slower=29. Not observed enemy speed.
+1: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+3: FRUSTRATION power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=230 transitions=16299 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=-991,clear=3,ko=5133 3:n=2064,value=-1000,clear=0,ko=2064 4:n=5136,value=-1000,clear=0,ko=5136
+Alternative: move4
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 59004
+battle trainer wins=1 map=1000 | PORYGON2 L8 HP 11/28 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[28, 11, 23, 4, 25, 28] status=40
+vs SKARMORY L9 bar 32/48 public types=[8, 2] BST=465
+Exposure: since previous prompt HP 11 -> 11, opposing bar 41 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 19 physical ability-adjusted acc=75
+3: FRUSTRATION power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=301 transitions=16300 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=-994,clear=2,ko=5134 3:n=2064,value=-1000,clear=0,ko=2064 4:n=5136,value=-997,clear=1,ko=5135
+Alternative: move4
+commit	18	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 59265
+battle trainer wins=1 map=1000 | PORYGON2 L8 HP 11/28 SAND VEIL effective [hp,atk,def,spe,spa,spd]=[28, 11, 23, 4, 25, 28] status=40
+vs SKARMORY L9 bar 32/48 public types=[8, 2] BST=465
+Exposure: since previous prompt HP 11 -> 11, opposing bar 32 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: PSYCH UP power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: SLAM power=80 acc=75 type=0 prio=0 contact PP 18 physical ability-adjusted acc=75
+3: FRUSTRATION power=1 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+4: LUSTER PURGE power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=301 transitions=16300 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=-994,clear=2,ko=5134 3:n=2064,value=-1000,clear=0,ko=2064 4:n=5136,value=-997,clear=1,ko=5135
+Alternative: move4
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=59389 wins=1 status=t47,45: lead fainted

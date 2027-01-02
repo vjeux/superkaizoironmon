@@ -1,0 +1,49 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [13]
+battle lab wins=0 map=4003 | MAGNETON L5 HP 25/25 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[25, 14, 14, 6, 15, 13] status=00
+vs MAWILE L8 bar 48/48 public types=[8, 8] BST=380
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+2: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2183 transitions=16203 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=4479,clear=434,ko=622 3:n=2592,value=7689,clear=1682,ko=910 4:n=2592,value=5068,clear=1179,ko=1413
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10470
+battle lab wins=0 map=4003 | MAGNETON L5 HP 15/25 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[25, 14, 14, 6, 15, 13] status=00
+vs MAWILE L8 bar 13/48 public types=[8, 8] BST=380
+Exposure: since previous prompt HP 25 -> 15, opposing bar 48 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+2: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+3: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=271 transitions=12400 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 2:n=768,value=8304,clear=535,ko=233 3:n=2304,value=11254,clear=2101,ko=203 4:n=768,value=8234,clear=531,ko=237 5:n=2304,value=9767,clear=1852,ko=452
+Alternative: item0
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11118
+level-up: SUPERSONIC power=0 acc=55 type=0 prio=0
+1: SUNNY DAY power=0 acc=0 type=10 prio=0
+2: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact
+3: FIRE BLAST power=120 acc=85 type=10 prio=0
+4: METAL CLAW power=50 acc=95 type=8 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 15773
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild OCTILLERY L6: flee or spend medicine; HP 29/31 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+Checkpoint: trapped after rejected Run. Ball types [], bag [13], available medicines [(0, 13, 20)].
+ended: frames=15788 wins=1 status=n: confirmed wild escape lock: review remaining legal resources

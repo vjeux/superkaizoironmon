@@ -1,0 +1,235 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [109]
+battle lab wins=0 map=4003 | YANMA L5 HP 19/19 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[19, 19, 8, 15, 7, 12] status=00
+vs IGGLYBUFF L8 bar 48/48 public types=[0, 0] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=100
+2: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1039 transitions=14897 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=6103,clear=1379,ko=1213 3:n=1056,value=5074,clear=481,ko=575 4:n=2592,value=8200,clear=1783,ko=809
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10253
+battle lab wins=0 map=4003 | YANMA L5 HP 11/19 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[19, 19, 8, 15, 7, 12] status=00
+vs IGGLYBUFF L8 bar 10/48 public types=[0, 0] BST=210
+Exposure: since previous prompt HP 19 -> 11, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=100
+2: MAGIC COAT power=0 acc=100 type=14 prio=4 PP 15 status ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=8 transitions=7166 predictor=pressure reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=12450,clear=2592,ko=0 3:n=1056,value=11744,clear=1004,ko=52 4:n=2592,value=12450,clear=2592,ko=0
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10703
+level-up: METAL CLAW power=50 acc=95 type=8 prio=0 contact
+1: ROCK THROW power=50 acc=90 type=5 prio=0
+2: MAGIC COAT power=0 acc=100 type=14 prio=4
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 35579
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: YANMA L6 COMPOUNDEYES [21, 22, 9, 18, 8, 14] ["ROCK THROW", "METAL CLAW", "GIGA DRAIN", "EXTREMESPEED"] strength=14418
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 21/21 status 00 bag [109, 107, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37227
+Forest: DELIBIRD L6; commit on capture, without checking its stats | map 1000 level 6 HP 21/21 status 00 bag [109, 107, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 330, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38021
+Forest: SLOWKING L6; commit on capture, without checking its stats | map 1000 level 6 HP 21/21 status 00 bag [109, 107, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 490, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38790
+Forest: SLOWKING L5; commit on capture, without checking its stats | map 1000 level 6 HP 21/21 status 00 bag [109, 107, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 490, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 39593
+Forest: SLOWKING L8; commit on capture, without checking its stats | map 1000 level 6 HP 21/21 status 00 bag [109, 107, 13]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 490, encounter 4. Compare potential to capture exposure without seeing stats.
+#9 frame 39593
+wild capture: 4 throws in budget, HP 21/21; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40490
+wild capture: 3 throws in budget, HP 10/21; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 11 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 10 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	10	item2	Survive another observed hit before risking a throw.
+#11 frame 41196
+wild capture: 3 throws in budget, HP 6/21; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	11	flee	Break off a catch when another observed hit would knock out the lead.
+#12 frame 41346
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 6/21 status 00 bag [109, 107]
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 49064
+battle trainer wins=1 map=1000 | YANMA L6 HP 21/21 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[21, 22, 9, 18, 8, 14] status=00
+vs PINECO L9 bar 48/48 public types=[6, 6] BST=290
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=100
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2087 transitions=31320 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11414,clear=3620,ko=988 2:n=1536,value=9839,clear=1060,ko=476 3:n=1536,value=9000,clear=983,ko=553 4:n=4608,value=10546,clear=3383,ko=1225
+Alternative: move4
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 49405
+battle trainer wins=1 map=1000 | YANMA L6 HP 21/21 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[21, 22, 9, 18, 8, 14] status=00
+vs PINECO L9 bar 18/48 public types=[6, 6] BST=290
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: ROCK THROW power=50 acc=90 type=5 prio=0 PP 14 physical ability-adjusted acc=100
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=50 transitions=15463 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15465,clear=4608,ko=0 2:n=1536,value=13902,clear=1419,ko=117 3:n=1536,value=13777,clear=1410,ko=126 4:n=4608,value=15242,clear=4560,ko=48
+Alternative: move4
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 50237
+battle trainer wins=1 map=1000 | YANMA L7 HP 23/23 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[23, 25, 9, 20, 9, 16] status=00
+vs TENTACOOL L9 bar 48/48 public types=[11, 3] BST=335
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: ROCK THROW power=50 acc=90 type=5 prio=0 PP 13 physical ability-adjusted acc=100
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4738 transitions=37889 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=8786,clear=2893,ko=1713 2:n=1536,value=8016,clear=890,ko=644 3:n=1536,value=7968,clear=889,ko=647 4:n=4608,value=9817,clear=3192,ko=1415
+Alternative: move1
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 50587
+battle trainer wins=1 map=1000 | YANMA L7 HP 7/23 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[23, 25, 9, 20, 9, 16] status=00
+vs TENTACOOL L9 bar 28/48 public types=[11, 3] BST=335
+Exposure: since previous prompt HP 23 -> 7, opposing bar 48 -> 28. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: ROCK THROW power=50 acc=90 type=5 prio=0 PP 13 physical ability-adjusted acc=100
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=25 transitions=12501 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-722,clear=88,ko=4520 2:n=1536,value=-971,clear=3,ko=1533 3:n=1536,value=-924,clear=8,ko=1528 4:n=4608,value=57,clear=332,ko=4276
+Alternative: move1
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 50809
+battle trainer wins=1 map=1000 | YANMA L7 HP 7/23 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[23, 25, 9, 20, 9, 16] status=00
+vs TENTACOOL L9 bar 9/48 public types=[11, 3] BST=335
+Exposure: since previous prompt HP 7 -> 7, opposing bar 28 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: ROCK THROW power=50 acc=90 type=5 prio=0 PP 13 physical ability-adjusted acc=100
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 3 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6 transitions=12351 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=10805,clear=3691,ko=917 2:n=1536,value=-217,clear=82,ko=1454 3:n=1536,value=-131,clear=91,ko=1445 4:n=4608,value=13712,clear=4608,ko=0
+Alternative: move1
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 51928
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 9 HP 11/27 status 00 bag [109, 107, 81]
+legal: press center
+Alternative: press
+commit	18	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#19 frame 59942
+battle trainer wins=2 map=1000 | YANMA L9 HP 27/27 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[27, 31, 11, 24, 10, 19] status=00
+vs KINGLER L11 bar 48/48 public types=[11, 11] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=100
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=7049 transitions=39488 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=5998,clear=693,ko=842 2:n=1536,value=5703,clear=665,ko=870 3:n=4608,value=6365,clear=2181,ko=2421 4:n=4608,value=6817,clear=2313,ko=2288
+Alternative: move3
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 60283
+battle trainer wins=2 map=1000 | YANMA L9 HP 27/27 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[27, 31, 11, 24, 10, 19] status=00
+vs KINGLER L11 bar 32/48 public types=[11, 11] BST=475
+Exposure: since previous prompt HP 27 -> 27, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=26 tied=2 slower=20. Not observed enemy speed.
+1: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=100
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=882 transitions=29873 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10286,clear=1089,ko=447 2:n=1536,value=10092,clear=1072,ko=464 3:n=4608,value=10626,clear=3365,ko=1243 4:n=4608,value=12261,clear=3812,ko=796
+Alternative: move3
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 60633
+battle trainer wins=2 map=1000 | YANMA L9 HP 27/27 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[27, 31, 11, 12, 10, 19] status=00
+vs KINGLER L11 bar 22/48 public types=[11, 11] BST=475
+Exposure: since previous prompt HP 27 -> 27, opposing bar 32 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=100
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 3 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=729 transitions=30585 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10702,clear=1125,ko=411 2:n=1536,value=10111,clear=1075,ko=461 3:n=4608,value=10878,clear=3426,ko=1182 4:n=4608,value=10699,clear=3384,ko=1224
+Alternative: move4
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 61233
+battle trainer wins=2 map=1000 | YANMA L9 HP 9/27 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[27, 31, 11, 12, 10, 19] status=00
+vs KINGLER L11 bar 10/48 public types=[11, 11] BST=475
+Exposure: since previous prompt HP 27 -> 9, opposing bar 22 -> 10. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=100
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 3 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=9 transitions=12577 predictor=smart-partial reply-window-loss=Some(21) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-224,clear=81,ko=1455 2:n=1536,value=-224,clear=81,ko=1455 3:n=4608,value=-288,clear=217,ko=4391 4:n=4608,value=4696,clear=1780,ko=2828
+Alternative: move3
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 62239
+battle trainer wins=2 map=1000 | YANMA L11 HP 13/31 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[31, 37, 12, 14, 11, 22] status=00
+vs SLOWKING L11 bar 48/48 public types=[11, 14] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: ROCK THROW power=50 acc=90 type=5 prio=0 PP 15 physical ability-adjusted acc=100
+2: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 4 special ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 2 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2713 transitions=25263 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=2688,clear=385,ko=1150 2:n=1536,value=2098,clear=325,ko=1211 3:n=4608,value=3359,clear=1343,ko=3258 4:n=4608,value=3654,clear=1456,ko=3151
+Alternative: move3
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=62488 wins=2 status=done: lead fainted

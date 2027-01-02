@@ -1,0 +1,115 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | MAGNETON L5 HP 22/22 FLAME BODY effective [hp,atk,def,spe,spa,spd]=[22, 11, 18, 14, 9, 14] status=00
+vs NINCADA L8 bar 48/48 public types=[6, 4] BST=266
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=6 slower=9. Not observed enemy speed.
+1: ACID ARMOR power=0 acc=0 type=3 prio=0 PP 40 status ability-adjusted acc=100
+2: HYPER FANG power=80 acc=90 type=0 prio=0 contact PP 15 physical ability-adjusted acc=90
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: DIG power=60 acc=100 type=4 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: DIG requires a charging turn under ordinary conditions.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3427 transitions=20481 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=8212,clear=532,ko=236 2:n=2304,value=8744,clear=1684,ko=620 3:n=2304,value=8927,clear=1713,ko=591 4:n=768,value=6838,clear=454,ko=314
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10563
+level-up: FURY SWIPES power=18 acc=80 type=0 prio=0 contact
+1: ACID ARMOR power=0 acc=0 type=3 prio=0
+2: HYPER FANG power=80 acc=90 type=0 prio=0 contact
+3: BLAST BURN power=150 acc=90 type=10 prio=0
+4: DIG power=60 acc=100 type=4 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36206
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MAGNETON L6 FLAME BODY [25, 13, 21, 15, 10, 16] ["FURY SWIPES", "HYPER FANG", "BLAST BURN", "DIG"] strength=13680
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 25/25 status 00 bag [206, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37243
+Forest: SLOWKING L5; commit on capture, without checking its stats | map 1000 level 6 HP 25/25 status 00 bag [206, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 5, public BST 490, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38043
+Forest: CLEFABLE L8; commit on capture, without checking its stats | map 1000 level 6 HP 25/25 status 00 bag [206, 13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 473, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38043
+wild capture: 4 throws in budget, HP 25/25; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 50249
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | CLEFABLE L8 HP 33/33 STENCH effective [hp,atk,def,spe,spa,spd]=[33, 24, 16, 20, 23, 7] status=00
+vs MEGANIUM L9 bar 48/48 public types=[12, 12] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+2: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3449 transitions=35675 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=8257,clear=2976,ko=2160 3:n=2064,value=7423,clear=1123,ko=940 4:n=5136,value=7561,clear=2833,ko=2301
+Alternative: move4
+commit	7	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 50606
+battle trainer wins=1 map=1000 | CLEFABLE L8 HP 19/33 STENCH effective [hp,atk,def,spe,spa,spd]=[33, 48, 16, 20, 23, 7] status=00
+vs MEGANIUM L9 bar 48/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 33 -> 19, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 29 status ability-adjusted acc=100
+2: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [2, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=327 transitions=22565 predictor=smart-partial reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=6444,clear=1011,ko=1053 3:n=5136,value=7794,clear=3058,ko=2078 4:n=5136,value=8702,clear=3365,ko=1771
+Alternative: move3
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 50989
+battle trainer wins=1 map=1000 | CLEFABLE L8 HP 15/33 STENCH effective [hp,atk,def,spe,spa,spd]=[33, 48, 16, 20, 23, 7] status=08
+vs MEGANIUM L9 bar 12/48 public types=[12, 12] BST=525
+Exposure: since previous prompt HP 19 -> 15, opposing bar 48 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=2 slower=23. Not observed enemy speed.
+1: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 29 status ability-adjusted acc=100
+2: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: SWIFT power=60 acc=0 type=0 prio=0 PP 19 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [2, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=30 transitions=14403 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=5187,clear=646,ko=890 3:n=4608,value=13586,clear=4608,ko=0 4:n=4608,value=13586,clear=4608,ko=0 5:n=1536,value=11070,clear=1265,ko=271
+Alternative: move3
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52041
+battle trainer wins=1 map=1000 | CLEFABLE L10 HP 17/39 STENCH effective [hp,atk,def,spe,spa,spd]=[39, 58, 19, 24, 27, 8] status=08
+vs ARIADOS L9 bar 48/48 public types=[6, 3] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=1 slower=4. Not observed enemy speed.
+1: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 29 status ability-adjusted acc=100
+2: PROTECT power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+3: UPROAR power=50 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: SWIFT power=60 acc=0 type=0 prio=0 PP 18 physical ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [2, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=308 transitions=22452 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=8238,clear=985,ko=551 3:n=1536,value=11483,clear=1310,ko=226 4:n=4608,value=12264,clear=4163,ko=445 5:n=4608,value=12156,clear=4124,ko=484
+Alternative: item1
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53105
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 3/42 status 08 bag [206, 13, 220, 190]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+ended: frames=53481 wins=2 status=v29,62: lead fainted in field or wild encounter

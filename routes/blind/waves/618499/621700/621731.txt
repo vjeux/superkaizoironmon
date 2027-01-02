@@ -1,0 +1,144 @@
+#1 frame 9791
+Bedroom PC withdrawn; bag IDs [40]
+battle lab wins=0 map=4003 | SNORLAX L5 HP 20/20 KEEN EYE effective [hp,atk,def,spe,spa,spd]=[20, 14, 23, 9, 20, 11] status=00
+vs WYNAUT L8 bar 48/48 public types=[14, 14] BST=260
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=4 slower=37. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+4: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3817 transitions=19072 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=6701,clear=1329,ko=975 2:n=2304,value=5471,clear=1119,ko=1185 3:n=768,value=5158,clear=355,ko=413 4:n=768,value=4946,clear=343,ko=425
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10130
+battle lab wins=0 map=4003 | SNORLAX L5 HP 15/20 KEEN EYE effective [hp,atk,def,spe,spa,spd]=[20, 14, 23, 9, 20, 11] status=00
+vs WYNAUT L8 bar 21/48 public types=[14, 14] BST=260
+Exposure: since previous prompt HP 20 -> 15, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=4 slower=37. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+2: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+4: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=384 transitions=11185 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=12103,clear=2246,ko=58 2:n=768,value=10788,clear=676,ko=92 3:n=768,value=10858,clear=680,ko=88 4:n=2304,value=11021,clear=2068,ko=236
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 35786
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SNORLAX L6 KEEN EYE [23, 15, 26, 9, 23, 12] ["MUDDY WATER", "POISON TAIL", "METAL CLAW", "CONFUSION"] strength=9828
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 23/23 status 00 bag [40, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36700
+Forest: EXPLOUD L8; commit on capture, without checking its stats | map 1000 level 6 HP 23/23 status 00 bag [40, 13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 8, public BST 480, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 36700
+wild capture: 4 throws in budget, HP 23/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 37555
+wild capture: 3 throws in budget, HP 12/23; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 11 HP loss repeats: failed throw or failed escape -> 1 HP; heal 20 then take a hit -> 12 HP; heal then two hits -> 1 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 38294
+wild capture: 2 throws in budget, HP 8/23; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 11 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 12 HP; heal then two hits -> 1 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	7	item1	Survive another observed hit before risking a throw.
+#8 frame 38965
+wild capture: 2 throws in budget, HP 19/23; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 51846
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | EXPLOUD L8 HP 33/33 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[33, 24, 13, 8, 22, 23] status=00
+vs CLEFFA L9 bar 48/48 public types=[0, 0] BST=218
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=6 slower=41. Not observed enemy speed.
+1: SPARK power=65 acc=100 type=13 prio=0 contact PP 20 special ability-adjusted acc=100
+2: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=864 transitions=27351 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14616,clear=4479,ko=129 2:n=1536,value=14201,clear=1466,ko=70 3:n=4608,value=14527,clear=4464,ko=144 4:n=1536,value=14505,clear=1484,ko=52
+Alternative: move3
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52312
+battle trainer wins=1 map=1000 | EXPLOUD L8 HP 21/33 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[33, 24, 13, 8, 22, 23] status=00
+vs CLEFFA L9 bar 33/48 public types=[0, 0] BST=218
+Exposure: since previous prompt HP 33 -> 21, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=6 slower=41. Not observed enemy speed.
+1: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+2: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1314 transitions=26315 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=7562,clear=2602,ko=2006 2:n=1536,value=6726,clear=786,ko=750 3:n=4608,value=8324,clear=2822,ko=1786 4:n=1536,value=7351,clear=847,ko=689
+Alternative: move1
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 53095
+battle trainer wins=1 map=1000 | EXPLOUD L8 HP 21/33 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[33, 24, 13, 8, 22, 23] status=00
+vs GRAVELER L9 bar 48/48 public types=[5, 4] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+2: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=13113 transitions=50270 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=2055,clear=1179,ko=4720 3:n=6144,value=2432,clear=1358,ko=4605
+Alternative: move2
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53484
+battle trainer wins=1 map=1000 | EXPLOUD L8 HP 21/33 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[33, 24, 13, 8, 22, 23] status=00
+vs GRAVELER L9 bar 40/48 public types=[5, 4] BST=390
+Exposure: since previous prompt HP 21 -> 21, opposing bar 48 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+2: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 28 physical ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2023 transitions=26985 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-519,clear=199,ko=5945 3:n=6144,value=-238,clear=314,ko=5830
+Alternative: move2
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53869
+battle trainer wins=1 map=1000 | EXPLOUD L8 HP 8/33 CLEAR BODY effective [hp,atk,def,spe,spa,spd]=[33, 24, 13, 8, 22, 23] status=00
+vs GRAVELER L9 bar 32/48 public types=[5, 4] BST=390
+Exposure: since previous prompt HP 21 -> 8, opposing bar 40 -> 32. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: SPARK power=65 acc=100 type=13 prio=0 contact PP 19 special ability-adjusted acc=100
+2: PECK power=35 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 27 physical ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=48 transitions=13779 predictor=smart-partial reply-window-loss=Some(13) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=-997,clear=1,ko=6143 3:n=6144,value=-995,clear=2,ko=6142
+Alternative: move2
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=53987 wins=1 status=t47,45: lead fainted

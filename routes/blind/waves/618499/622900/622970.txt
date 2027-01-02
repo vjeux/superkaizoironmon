@@ -1,0 +1,47 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [182]
+battle lab wins=0 map=4003 | BELLSPROUT L5 HP 24/24 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[24, 9, 9, 9, 10, 9] status=00
+vs IGGLYBUFF L8 bar 48/48 public types=[0, 0] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=10 slower=30. Not observed enemy speed.
+1: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+3: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 15 physical ability-adjusted acc=85
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2183 transitions=17147 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=4453,clear=314,ko=454 2:n=2304,value=6174,clear=1242,ko=1062 3:n=768,value=5239,clear=359,ko=409 4:n=2304,value=6192,clear=1240,ko=1064
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10520
+battle lab wins=0 map=4003 | BELLSPROUT L5 HP 3/24 OBLIVIOUS effective [hp,atk,def,spe,spa,spd]=[24, 9, 9, 9, 10, 9] status=00
+vs IGGLYBUFF L8 bar 20/48 public types=[0, 0] BST=210
+Exposure: since previous prompt HP 24 -> 3, opposing bar 48 -> 20. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=10 slower=30. Not observed enemy speed.
+1: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+2: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+3: ROLLING KICK power=60 acc=85 type=1 prio=0 contact PP 15 physical ability-adjusted acc=85
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact PP 29 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=19 transitions=6846 predictor=pressure reply-window-loss=Some(21) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=-21,clear=56,ko=712 2:n=768,value=1511,clear=144,ko=624 3:n=2304,value=5779,clear=1163,ko=1141 4:n=2304,value=9477,clear=1795,ko=509
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11234
+level-up: NEEDLE ARM power=60 acc=100 type=12 prio=0 contact
+1: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact
+2: GLARE power=0 acc=75 type=0 prio=0
+3: ROLLING KICK power=60 acc=85 type=1 prio=0 contact
+4: DOUBLE KICK power=30 acc=100 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27425
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild FLAREON L5: flee or spend medicine; HP 9/27 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=27617 wins=1 status=n: lead fainted in field or wild encounter

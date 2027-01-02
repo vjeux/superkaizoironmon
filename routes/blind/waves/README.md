@@ -455,6 +455,12 @@ Five of six had poison or paralysis at the last decision. With so few entrants t
 
 [Kabutops #616884](606211/616800/616884.txt) beat 42 trainers. Against Kingdra on Route 6, Rolling Kick brought the opposing bar to 22/48, but a critical Mud Shot dropped Kabutops from 71/87 to 12/87 and effective Speed from 55 to 36. It had neither medicine nor a priority move. Kingdra moved first with another Mud Shot before the next attack could land. [Charmeleon #616526](606211/616500/616526.txt) illustrates a different limitation: the last three commitments nominated Dragon Claw, but the game forced Struggle twice, then confusion damage ended the fight. An intended action is not proof it executed.
 
+## Wave 618,499: Thunderbolt exhausted in Rock Tunnel
+
+[Games 618,499–630,786](618499/README.md) contain 12,288 assignments, 101,080 reviewed decisions, 172 flags, 130 holds and four no-starter records. 422 beat the first two Forest trainers, 218 reached Pewter Gym, 23 earned Boulder, two reached Route 25 and one beat Surge. [Rolling comparison](618499/STRATEGY.md).
+
+[Crobat #626688](618499/626600/626688.txt) earned its [third badge](618499/626600/626688.badges.tsv) on frame 348,867. In Rock Tunnel, Kyogre used Double-Edge and paralysis stopped Crobat from moving. At 16/136 HP with Thunderbolt out of PP, it chose Thunder, but Kyogre moved first again. The run ended at 60 trainer victories and 409,426 frames. Saving Thunderbolt would not by itself have solved the turn order. [Huntail #625329](618499/625300/625329.txt) was still **inside** Vermilion Gym at 48 wins. After DynamicPunch missed, Mantine used Hyper Fang first against 1/160 HP. Do not use victory counts as a badge proxy, especially once [optional training](../ROUTE11.md) begins.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

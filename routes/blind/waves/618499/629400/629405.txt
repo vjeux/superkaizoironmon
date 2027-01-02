@@ -1,0 +1,95 @@
+#1 frame 9902
+Bedroom PC withdrawn; bag IDs [67]
+battle lab wins=0 map=4003 | CRADILY L5 HP 22/22 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[22, 22, 11, 16, 9, 10] status=00
+vs YANMA L8 bar 48/48 public types=[6, 2] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=690 transitions=11760 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=5320,clear=363,ko=405 2:n=2304,value=10264,clear=1933,ko=371 3:n=768,value=4601,clear=322,ko=446 4:n=2304,value=6294,clear=1256,ko=1048
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10866
+level-up: SPIKES power=0 acc=0 type=4 prio=0
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact
+3: BLAST BURN power=150 acc=90 type=10 prio=0
+4: TWINEEDLE power=25 acc=100 type=6 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36263
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CRADILY L8 HUGE POWER [30, 33, 14, 23, 12, 13] ["PETAL DANCE", "WING ATTACK", "BLAST BURN", "TWINEEDLE"] strength=14950
+Checkpoint: crossing-v1 estimated scout minus keep value -0.005574; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 30/30 status 00 bag [67, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 38996
+battle trainer wins=1 map=1000 | CRADILY L8 HP 30/30 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[30, 33, 14, 23, 12, 13] status=00
+vs BELLOSSOM L9 bar 48/48 public types=[12, 12] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3
+Tree: nodes=5786 transitions=42560 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=7876,clear=3704,ko=2424 3:n=6144,value=8821,clear=4067,ko=2060
+Alternative: move1
+commit	4	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 39549
+battle trainer wins=1 map=1000 | CRADILY L8 HP 20/30 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[30, 33, 14, 23, 12, 13] status=00
+vs BELLOSSOM L9 bar 12/48 public types=[12, 12] BST=480
+Exposure: since previous prompt HP 30 -> 20, opposing bar 48 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=33 tied=3 slower=12. Not observed enemy speed.
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 4 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100 unavailable
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 item1
+Tree: nodes=70 transitions=16164 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=6453,clear=3247,ko=2897 3:n=6144,value=12962,clear=5839,ko=305
+Alternative: move1
+commit	5	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40865
+battle trainer wins=1 map=1000 | CRADILY L10 HP 2/35 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[35, 39, 17, 28, 14, 16] status=00
+vs CHINCHOU L9 bar 48/48 public types=[11, 13] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100 unavailable
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 item1
+Tree: nodes=135 transitions=17928 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=5136,value=2814,clear=1382,ko=3754 3:n=2064,value=-1000,clear=0,ko=2064 5:n=5136,value=4812,clear=2082,ko=3054
+Alternative: move1
+commit	6	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 41461
+battle trainer wins=1 map=1000 | CRADILY L10 HP 12/35 HUGE POWER effective [hp,atk,def,spe,spa,spd]=[35, 39, 17, 28, 14, 16] status=00
+vs CHINCHOU L9 bar 48/48 public types=[11, 13] BST=330
+Exposure: since previous prompt HP 2 -> 12, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: PETAL DANCE power=70 acc=100 type=12 prio=0 contact PP 20 special ability-adjusted acc=100
+2: WING ATTACK power=60 acc=100 type=2 prio=0 contact PP 35 physical ability-adjusted acc=100 unavailable
+3: BLAST BURN power=150 acc=90 type=10 prio=0 PP 3 special ability-adjusted acc=90
+Exposure: a hit with BLAST BURN costs the next turn even after a KO if the trainer has another opponent.
+4: TWINEEDLE power=25 acc=100 type=6 prio=0 PP 20 physical ability-adjusted acc=100 unavailable
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3
+Tree: nodes=84 transitions=14530 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=4992,clear=2508,ko=3636 3:n=6144,value=-562,clear=187,ko=5957
+Alternative: move3
+commit	7	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=41801 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,73 @@
+#1 frame 9783
+Bedroom PC withdrawn; bag IDs [206]
+battle lab wins=0 map=4003 | PIKACHU L5 HP 22/22 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[22, 13, 6, 9, 12, 7] status=00
+vs PLUSLE L8 bar 48/48 public types=[13, 13] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: SPITE power=0 acc=100 type=7 prio=0 PP 10 status ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 10 status ability-adjusted acc=100
+3: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+4: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2461 transitions=14454 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=-586,clear=80,ko=2509 3:n=1056,value=-944,clear=4,ko=1051 4:n=2592,value=-865,clear=26,ko=2565
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10138
+battle lab wins=0 map=4003 | PIKACHU L5 HP 7/22 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[22, 13, 6, 9, 12, 7] status=00
+vs PLUSLE L8 bar 48/48 public types=[13, 13] BST=405
+Exposure: since previous prompt HP 22 -> 7, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: SPITE power=0 acc=100 type=7 prio=0 PP 10 status ability-adjusted acc=100
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0 PP 9 status ability-adjusted acc=100
+3: SKULL BASH power=100 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: SKULL BASH requires a charging turn under ordinary conditions.
+4: SLASH power=70 acc=100 type=0 prio=0 contact PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=388 transitions=10335 predictor=pressure reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=-886,clear=9,ko=1047 3:n=2592,value=-851,clear=29,ko=2563 4:n=2592,value=-779,clear=43,ko=2549
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10896
+level-up: MUD SPORT power=0 acc=100 type=4 prio=0
+1: SPITE power=0 acc=100 type=7 prio=0
+2: CONFUSE RAY power=0 acc=100 type=7 prio=0
+3: SKULL BASH power=100 acc=100 type=0 prio=0 contact
+4: SLASH power=70 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 26653
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild WOBBUFFET L5: flee or spend medicine; HP 14/27 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27544
+wild DELCATTY L5: flee or spend medicine; HP 14/27 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37040
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PIKACHU L7 WATER VEIL [27, 16, 6, 12, 15, 8] ["SPITE", "CONFUSE RAY", "SKULL BASH", "SLASH"] strength=2160
+Checkpoint: crossing-v1 estimated scout minus keep value +0.050628; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 27/27 status 00 bag [206, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 37951
+Forest: BELLOSSOM L6; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [206, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 480, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 38713
+Forest: BELLOSSOM L6; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [206, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 480, encounter 2. Compare potential to capture exposure without seeing stats.
+ended: frames=39704 wins=1 status=lead fainted in field or wild encounter

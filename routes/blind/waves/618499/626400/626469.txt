@@ -1,0 +1,62 @@
+#1 frame 9857
+Bedroom PC withdrawn; bag IDs [44]
+battle lab wins=0 map=4003 | SCYTHER L5 HP 30/30 LEVITATE effective [hp,atk,def,spe,spa,spd]=[30, 12, 8, 16, 16, 8] status=00
+vs METAPOD L8 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: ACID power=40 acc=100 type=3 prio=0 PP 30 physical ability-adjusted acc=100
+2: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1546 transitions=15945 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=8695,clear=1882,ko=710 2:n=2592,value=10679,clear=2261,ko=331 4:n=1056,value=7796,clear=696,ko=360
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10283
+battle lab wins=0 map=4003 | SCYTHER L5 HP 14/30 LEVITATE effective [hp,atk,def,spe,spa,spd]=[30, 12, 8, 16, 16, 8] status=00
+vs METAPOD L8 bar 11/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 30 -> 14, opposing bar 48 -> 11. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: ACID power=40 acc=100 type=3 prio=0 PP 30 physical ability-adjusted acc=100
+2: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 9 physical ability-adjusted acc=85
+3: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=197 transitions=9325 predictor=pressure reply-window-loss=Some(16) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=768,value=2402,clear=195,ko=573 2:n=2304,value=10900,clear=2039,ko=265 4:n=768,value=1629,clear=151,ko=617 5:n=2304,value=10740,clear=2020,ko=284
+Alternative: item0
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10734
+level-up: THUNDER WAVE power=0 acc=100 type=13 prio=0
+1: ACID power=40 acc=100 type=3 prio=0
+2: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+3: BATON PASS power=0 acc=0 type=0 prio=0
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 35958
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SCYTHER L7 LEVITATE [38, 14, 10, 20, 21, 10] ["ACID", "MEGAHORN", "BATON PASS", "REVENGE"] strength=17800
+Checkpoint: crossing-v1 estimated scout minus keep value -0.005679; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 38/38 status 00 bag [44, 34, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38622
+battle trainer wins=1 map=1000 | SCYTHER L7 HP 38/38 LEVITATE effective [hp,atk,def,spe,spa,spd]=[38, 14, 10, 20, 21, 10] status=00
+vs HO-OH L9 bar 48/48 public types=[10, 2] BST=680
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=1 slower=30. Not observed enemy speed.
+1: ACID power=40 acc=100 type=3 prio=0 PP 30 physical ability-adjusted acc=100
+2: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=25151 transitions=61260 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=383,clear=97,ko=3728 2:n=2064,value=309,clear=32,ko=1511 4:n=5136,value=313,clear=77,ko=3730
+Alternative: move4
+commit	5	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=38774 wins=1 status=t47,45: lead fainted

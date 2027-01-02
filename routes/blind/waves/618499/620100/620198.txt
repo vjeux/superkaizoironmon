@@ -1,0 +1,486 @@
+#1 frame 9890
+Bedroom PC withdrawn; bag IDs [188]
+battle lab wins=0 map=4003 | GOLEM L5 HP 28/28 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[28, 12, 9, 16, 18, 6] status=00
+vs DIGLETT L8 bar 48/48 public types=[4, 4] BST=265
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=3 slower=4. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=728 transitions=15146 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=2592,value=10541,clear=2240,ko=352 3:n=2592,value=9618,clear=2055,ko=537 4:n=1056,value=7902,clear=703,ko=353
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10285
+battle lab wins=0 map=4003 | GOLEM L5 HP 28/28 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[28, 12, 9, 16, 18, 6] status=00
+vs DIGLETT L8 bar 42/48 public types=[4, 4] BST=265
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=3 slower=4. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=702 transitions=13063 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 3:n=3072,value=10244,clear=2578,ko=494 4:n=3072,value=8414,clear=2162,ko=910
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10760
+battle lab wins=0 map=4003 | GOLEM L5 HP 11/28 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[28, 12, 9, 16, 18, 6] status=00
+vs DIGLETT L8 bar 3/48 public types=[4, 4] BST=265
+Exposure: since previous prompt HP 28 -> 11, opposing bar 42 -> 3. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=3 slower=4. Not observed enemy speed.
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+2: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=17 transitions=6644 predictor=pressure reply-window-loss=Some(17) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 3:n=3072,value=11433,clear=2840,ko=232 4:n=3072,value=7386,clear=1917,ko=1155
+Alternative: move4
+commit	3	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 11207
+level-up: SACRED FIRE power=100 acc=95 type=10 prio=0
+1: PAIN SPLIT power=0 acc=100 type=0 prio=0
+2: FAKE OUT power=40 acc=100 type=0 prio=1
+3: SONICBOOM power=1 acc=90 type=0 prio=0
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 37423
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GOLEM L7 DRIZZLE [36, 14, 11, 20, 23, 7] ["SACRED FIRE", "FAKE OUT", "SONICBOOM", "DYNAMICPUNCH"] strength=14700
+Checkpoint: crossing-v1 estimated scout minus keep value +0.025463; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 38415
+Forest: VICTREEBEL L6; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 480, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 39255
+Forest: CHINCHOU L5; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 330, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 40086
+Forest: VICTREEBEL L6; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 480, encounter 3. Compare potential to capture exposure without seeing stats.
+#9 frame 40945
+Forest: CHINCHOU L6; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 330, encounter 4. Compare potential to capture exposure without seeing stats.
+#10 frame 42102
+Forest: CHINCHOU L6; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 330, encounter 5. Compare potential to capture exposure without seeing stats.
+#11 frame 42889
+Forest: VICTREEBEL L5; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 5, public BST 480, encounter 6. Compare potential to capture exposure without seeing stats.
+#12 frame 43774
+Forest: VICTREEBEL L6; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 6, public BST 480, encounter 7. Compare potential to capture exposure without seeing stats.
+#13 frame 44653
+Forest: CHINCHOU L8; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 8, public BST 330, encounter 8. Compare potential to capture exposure without seeing stats.
+#14 frame 45440
+Forest: VICTREEBEL L5; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 5, public BST 480, encounter 9. Compare potential to capture exposure without seeing stats.
+#15 frame 46223
+Forest: CHINCHOU L6; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 6, public BST 330, encounter 10. Compare potential to capture exposure without seeing stats.
+#16 frame 47022
+Forest: CHINCHOU L8; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	16	pass	Forest candidate: level 8, public BST 330, encounter 11. Compare potential to capture exposure without seeing stats.
+#17 frame 47819
+Forest: PSYDUCK L8; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	17	pass	Forest candidate: level 8, public BST 320, encounter 12. Compare potential to capture exposure without seeing stats.
+#18 frame 48668
+Forest: CHINCHOU L6; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	18	pass	Forest candidate: level 6, public BST 330, encounter 13. Compare potential to capture exposure without seeing stats.
+#19 frame 49533
+Forest: CHINCHOU L6; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	19	pass	Forest candidate: level 6, public BST 330, encounter 14. Compare potential to capture exposure without seeing stats.
+#20 frame 50354
+Forest: CHINCHOU L6; commit on capture, without checking its stats | map 1000 level 7 HP 36/36 status 00 bag [188, 14, 13]
+legal: catch pass keep
+Alternative: catch
+commit	20	pass	Forest candidate: level 6, public BST 330, encounter 15. Compare potential to capture exposure without seeing stats.
+#21 frame 54497
+battle trainer wins=1 map=1000 | GOLEM L7 HP 36/36 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[36, 14, 11, 20, 23, 7] status=00
+vs MAGBY L9 bar 48/48 public types=[10, 10] BST=365
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: FAKE OUT power=40 acc=100 type=0 prio=1 PP 10 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1576 transitions=28037 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=7421,clear=818,ko=718 2:n=4608,value=8903,clear=2858,ko=1750 3:n=4608,value=8882,clear=2846,ko=1762 4:n=1536,value=8493,clear=915,ko=621
+Alternative: move3
+commit	21	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 54813
+battle trainer wins=1 map=1000 | GOLEM L7 HP 36/36 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[36, 14, 11, 20, 23, 7] status=00
+vs MAGBY L9 bar 42/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 36 -> 36, opposing bar 48 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1276 transitions=24901 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2064,value=7749,clear=1141,ko=923 3:n=5136,value=9010,clear=3214,ko=1922 4:n=5136,value=8896,clear=3177,ko=1959
+Alternative: move4
+commit	22	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 55191
+battle trainer wins=1 map=1000 | GOLEM L7 HP 36/36 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[36, 14, 11, 20, 23, 7] status=00
+vs MAGBY L9 bar 16/48 public types=[10, 10] BST=365
+Exposure: since previous prompt HP 36 -> 36, opposing bar 42 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=2 slower=8. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=247 transitions=18049 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2064,value=8946,clear=1280,ko=784 3:n=5136,value=10421,clear=3625,ko=1511 4:n=5136,value=9395,clear=3325,ko=1811
+Alternative: move4
+commit	23	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 56386
+battle trainer wins=1 map=1000 | GOLEM L9 HP 44/44 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[44, 17, 12, 25, 28, 8] status=00
+vs CHANSEY L9 bar 48/48 public types=[0, 0] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: FAKE OUT power=40 acc=100 type=0 prio=1 PP 9 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 18 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2115 transitions=29999 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=8350,clear=908,ko=628 2:n=4608,value=9953,clear=3163,ko=1445 3:n=1536,value=9594,clear=1019,ko=517 4:n=4608,value=9900,clear=3136,ko=1472
+Alternative: move4
+commit	24	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 56848
+battle trainer wins=1 map=1000 | GOLEM L9 HP 44/44 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[44, 17, 12, 25, 28, 8] status=00
+vs CHANSEY L9 bar 48/48 public types=[0, 0] BST=450
+Exposure: since previous prompt HP 44 -> 44, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: FAKE OUT power=40 acc=100 type=0 prio=1 PP 8 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 18 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1907 transitions=28288 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2064,value=8934,clear=1290,ko=774 3:n=5136,value=10274,clear=3602,ko=1534 4:n=5136,value=10015,clear=3530,ko=1606
+Alternative: move4
+commit	25	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 57324
+battle trainer wins=1 map=1000 | GOLEM L9 HP 44/44 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[44, 17, 12, 25, 28, 8] status=00
+vs CHANSEY L9 bar 22/48 public types=[0, 0] BST=450
+Exposure: since previous prompt HP 44 -> 44, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: FAKE OUT power=40 acc=100 type=0 prio=1 PP 8 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 17 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=356 transitions=19073 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2064,value=10885,clear=1523,ko=541 3:n=5136,value=14623,clear=4888,ko=248 4:n=5136,value=11748,clear=4049,ko=1087
+Alternative: move4
+commit	26	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 58049
+level-up: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact
+1: SACRED FIRE power=100 acc=95 type=10 prio=0
+2: FAKE OUT power=40 acc=100 type=0 prio=1
+3: SONICBOOM power=1 acc=90 type=0 prio=0
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	27	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#28 frame 58955
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 51/51 status 00 bag [188, 14, 13, 205]
+legal: press center
+Alternative: center
+commit	28	press	Preserve high health and avoid extra wild encounters on the return trip.
+#29 frame 60046
+battle trainer wins=2 map=1000 | GOLEM L11 HP 51/51 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[51, 19, 14, 30, 33, 8] status=00
+vs SEADRA L11 bar 48/48 public types=[11, 11] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 16 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=2649 transitions=28115 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=7093,clear=785,ko=751 2:n=1536,value=7485,clear=819,ko=717 3:n=4608,value=8060,clear=2611,ko=1997 4:n=4608,value=8106,clear=2630,ko=1978
+Alternative: move3
+commit	29	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 60631
+battle trainer wins=2 map=1000 | GOLEM L11 HP 51/51 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[51, 19, 14, 30, 33, 8] status=00
+vs SEADRA L11 bar 30/48 public types=[11, 11] BST=440
+Exposure: since previous prompt HP 51 -> 51, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 16 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1222 transitions=23257 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=10147,clear=1063,ko=473 2:n=4608,value=10356,clear=3234,ko=1374 3:n=4608,value=11545,clear=3560,ko=1048 4:n=1536,value=10259,clear=1074,ko=462
+Alternative: move2
+commit	30	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 61343
+battle trainer wins=2 map=1000 | GOLEM L11 HP 31/51 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[51, 19, 14, 30, 33, 8] status=00
+vs SEADRA L11 bar 2/48 public types=[11, 11] BST=440
+Exposure: since previous prompt HP 51 -> 31, opposing bar 30 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 15 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=53 transitions=12832 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=14095,clear=4502,ko=106 2:n=4608,value=14496,clear=4608,ko=0 3:n=1536,value=13976,clear=1486,ko=50 4:n=1536,value=12188,clear=1317,ko=219
+Alternative: move1
+commit	31	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 62539
+battle trainer wins=2 map=1000 | GOLEM L13 HP 39/59 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[59, 23, 16, 35, 39, 9] status=00
+vs GRIMER L11 bar 48/48 public types=[3, 3] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 15 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=507 transitions=20734 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=14019,clear=4460,ko=148 2:n=1536,value=10994,clear=1206,ko=330 3:n=1536,value=10939,clear=1200,ko=336 4:n=4608,value=11210,clear=3679,ko=929
+Alternative: move4
+commit	32	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 63191
+battle trainer wins=2 map=1000 | GOLEM L13 HP 39/59 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[59, 23, 16, 35, 39, 9] status=00
+vs LOTAD L11 bar 48/48 public types=[11, 12] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 15 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 4 physical ability-adjusted acc=50
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=305 transitions=18374 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=14321,clear=4539,ko=69 2:n=1536,value=10160,clear=1121,ko=415 3:n=1536,value=10116,clear=1117,ko=419 4:n=4608,value=11215,clear=3671,ko=937
+Alternative: move4
+commit	33	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 63943
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 43/63 status 00 bag [188, 14, 13, 205]
+legal: press center
+Alternative: press
+commit	34	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#35 frame 73494
+battle trainer wins=3 map=1000 | GOLEM L14 HP 63/63 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[63, 24, 17, 37, 41, 10] status=00
+vs EKANS L11 bar 48/48 public types=[3, 3] BST=288
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2183 transitions=30706 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=14638,clear=4575,ko=33 2:n=1536,value=14515,clear=1519,ko=17 3:n=4608,value=14698,clear=4571,ko=37 4:n=1536,value=14210,clear=1499,ko=37
+Alternative: move1
+commit	35	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 74146
+battle trainer wins=3 map=1000 | GOLEM L14 HP 1/63 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[63, 24, 17, 37, 41, 10] status=00
+vs EKANS L11 bar 11/48 public types=[3, 3] BST=288
+Exposure: since previous prompt HP 63 -> 1, opposing bar 48 -> 11. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=22 transitions=12884 predictor=pressure reply-window-loss=Some(62) next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=4320,value=12362,clear=4101,ko=219 2:n=4320,value=12858,clear=4245,ko=75 3:n=2256,value=11815,clear=2050,ko=206 4:n=864,value=4928,clear=364,ko=500 5:n=864,value=2099,clear=189,ko=675
+Alternative: move1
+commit	36	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 74747
+battle trainer wins=3 map=1000 | GOLEM L14 HP 1/63 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[63, 24, 17, 37, 41, 10] status=00
+vs MILTANK L12 bar 48/48 public types=[0, 0] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=43 tied=0 slower=5. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 19 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=917 transitions=20010 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(2) cure=None weather=Some(2) 1:n=1536,value=10,clear=111,ko=1425 3:n=1536,value=387,clear=152,ko=1384 4:n=4608,value=2718,clear=1221,ko=3387 5:n=4608,value=2268,clear=1085,ko=3523
+Alternative: item2
+commit	37	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#38 frame 75598
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 15 HP 4/66 status 00 bag [188, 14, 13, 205, 206]
+legal: press center
+Alternative: press
+commit	38	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#39 frame 87162
+battle trainer wins=4 map=1000 | GOLEM L15 HP 66/66 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[66, 25, 17, 39, 44, 10] status=00
+vs WHISCASH L11 bar 48/48 public types=[11, 4] BST=468
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=2810 transitions=31500 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=14131,clear=4467,ko=141 2:n=1536,value=13762,clear=1468,ko=68 3:n=4608,value=13974,clear=4433,ko=175 4:n=1536,value=13054,clear=1387,ko=149
+Alternative: move3
+commit	39	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 87758
+battle trainer wins=4 map=1000 | GOLEM L15 HP 50/66 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[66, 25, 17, 39, 44, 10] status=00
+vs WHISCASH L11 bar 22/48 public types=[11, 4] BST=468
+Exposure: since previous prompt HP 66 -> 50, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=326 transitions=19513 predictor=pressure reply-window-loss=Some(16) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=14535,clear=4591,ko=17 2:n=1536,value=14236,clear=1527,ko=9 3:n=4608,value=14453,clear=4578,ko=30 4:n=1536,value=14060,clear=1512,ko=24
+Alternative: move3
+commit	40	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#41 frame 88364
+level-up: WATER GUN power=40 acc=100 type=11 prio=0
+1: SACRED FIRE power=100 acc=95 type=10 prio=0
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact
+3: SONICBOOM power=1 acc=90 type=0 prio=0
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	41	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#42 frame 89186
+battle trainer wins=4 map=1000 | GOLEM L16 HP 54/70 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[70, 27, 18, 42, 47, 10] status=00
+vs CYNDAQUIL L11 bar 48/48 public types=[10, 10] BST=309
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 3 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=764 transitions=24401 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=4608,value=14452,clear=4590,ko=18 2:n=4608,value=14255,clear=4583,ko=25 3:n=1536,value=14224,clear=1526,ko=10 4:n=1536,value=14037,clear=1509,ko=27
+Alternative: move2
+commit	42	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#43 frame 89945
+battle trainer wins=4 map=1000 | GOLEM L16 HP 54/70 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[70, 27, 18, 42, 47, 10] status=00
+vs PIDGEOTTO L11 bar 48/48 public types=[0, 2] BST=349
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 2 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=584 transitions=21129 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=5136,value=14736,clear=5127,ko=8 3:n=2064,value=14124,clear=2048,ko=16 4:n=5136,value=14235,clear=5105,ko=31
+Alternative: move4
+commit	43	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#44 frame 90694
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 58/74 status 00 bag [188, 14, 13, 205, 206]
+legal: press center
+Alternative: press
+commit	44	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#45 frame 91583
+wild VICTREEBEL L6: flee or spend medicine; HP 58/74 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	45	flee	Avoid exposure and preserve medicine on a wild encounter.
+#46 frame 92801
+wild VICTREEBEL L6: flee or spend medicine; HP 58/74 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	46	flee	Avoid exposure and preserve medicine on a wild encounter.
+#47 frame 105827
+battle trainer wins=5 map=1000 | GOLEM L17 HP 74/74 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[74, 28, 19, 45, 49, 11] status=00
+vs LEDIAN L14 bar 48/48 public types=[6, 2] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2063 transitions=28935 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=4608,value=14622,clear=4548,ko=60 2:n=1536,value=13887,clear=1472,ko=64 3:n=4608,value=14123,clear=4457,ko=151 4:n=1536,value=13378,clear=1426,ko=110
+Alternative: move3
+commit	47	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#48 frame 106475
+battle trainer wins=5 map=1000 | GOLEM L17 HP 74/74 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[74, 28, 19, 45, 49, 11] status=00
+vs LEDIAN L14 bar 6/48 public types=[6, 2] BST=390
+Exposure: since previous prompt HP 74 -> 74, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=79 transitions=13642 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=15374,clear=1536,ko=0 2:n=4608,value=15426,clear=4608,ko=0 3:n=4608,value=15438,clear=4608,ko=0 4:n=1536,value=14891,clear=1533,ko=3
+Alternative: move2
+commit	48	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#49 frame 115412
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 17 HP 74/74 status 00 bag [188, 14, 13, 205, 206, 109]
+legal: rival skip
+Alternative: skip
+commit	49	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#50 frame 117826
+battle trainer wins=6 map=3041 | GOLEM L17 HP 74/74 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[74, 28, 19, 45, 49, 11] status=00
+vs VOLTORB L14 bar 48/48 public types=[13, 13] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+2: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: WATER GUN power=40 acc=100 type=11 prio=0 PP 25 special ability-adjusted acc=100
+4: DYNAMICPUNCH power=100 acc=50 type=1 prio=0 contact PP 5 physical ability-adjusted acc=50
+legal: move1 move2 move3 move4
+Tree: nodes=1841 transitions=32029 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=1536,value=14143,clear=1493,ko=43 2:n=4608,value=14163,clear=4482,ko=126 3:n=4608,value=14413,clear=4519,ko=89 4:n=1536,value=13633,clear=1435,ko=101
+Alternative: move2
+commit	50	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=118134 wins=6 status=g33,5: lead fainted

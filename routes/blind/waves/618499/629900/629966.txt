@@ -1,0 +1,171 @@
+#1 frame 9827
+Bedroom PC withdrawn; bag IDs [14]
+battle lab wins=0 map=4003 | AGGRON L5 HP 22/22 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[22, 17, 14, 9, 18, 11] status=00
+vs GRUMPIG L8 bar 48/48 public types=[14, 14] BST=470
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1509 transitions=17029 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=670,clear=584,ko=5088
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10177
+battle lab wins=0 map=4003 | AGGRON L5 HP 22/22 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[22, 17, 14, 9, 18, 11] status=00
+vs GRUMPIG L8 bar 14/48 public types=[14, 14] BST=470
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 4 special ability-adjusted acc=100
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=90 transitions=10936 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=5734,clear=3078,ko=3055
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10437
+battle lab wins=0 map=4003 | AGGRON L5 HP 22/22 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[22, 17, 14, 9, 18, 11] status=00
+vs GRUMPIG L8 bar 14/48 public types=[14, 14] BST=470
+Exposure: since previous prompt HP 22 -> 22, opposing bar 14 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=3 slower=43. Not observed enemy speed.
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact PP 20 physical ability-adjusted acc=100
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 0 special ability-adjusted acc=100 unavailable
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: fallback=legal-pp
+Alternative: move2
+commit	3	move1	Use a legal fallback from the original attack selector or remaining PP when the tree cannot model a turn.
+#4 frame 11341
+level-up: HYDRO PUMP power=120 acc=80 type=11 prio=0
+1: FOCUS PUNCH power=150 acc=100 type=1 prio=-3 contact
+2: FORESIGHT power=0 acc=100 type=0 prio=0
+3: ERUPTION power=150 acc=100 type=10 prio=0
+4: SAFEGUARD power=0 acc=0 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 29125
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SHUCKLE L5: flee or spend medicine; HP 8/29 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	5	item2	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 40032
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: AGGRON L8 COLOR CHANGE [29, 25, 19, 12, 27, 16] ["HYDRO PUMP", "FORESIGHT", "ERUPTION", "SAFEGUARD"] strength=20928
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 29/29 status 00 bag [14, 110]
+legal: keep scout
+Alternative: scout
+commit	6	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#7 frame 42765
+battle trainer wins=1 map=1000 | AGGRON L8 HP 29/29 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[29, 25, 19, 12, 27, 16] status=00
+vs WOBBUFFET L9 bar 48/48 public types=[14, 14] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1318 transitions=27669 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=12098,clear=5152,ko=991 3:n=6144,value=12343,clear=5226,ko=918
+Alternative: move1
+commit	7	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 43785
+level-up: UPROAR power=50 acc=100 type=0 prio=0
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0
+2: FORESIGHT power=0 acc=100 type=0 prio=0
+3: ERUPTION power=150 acc=100 type=10 prio=0
+4: SAFEGUARD power=0 acc=0 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	8	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#9 frame 44141
+battle trainer wins=1 map=1000 | AGGRON L10 HP 34/34 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[34, 15, 24, 14, 33, 18] status=00
+vs DELCATTY L9 bar 48/48 public types=[0, 0] BST=380
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=2 slower=29. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 4 special ability-adjusted acc=100
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-2, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=483 transitions=21467 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=13850,clear=5794,ko=350 3:n=6144,value=14112,clear=5856,ko=288
+Alternative: move1
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 45325
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 35/37 status 00 bag [14, 110, 217, 83]
+legal: press center
+Alternative: center
+commit	10	press	Preserve high health and avoid extra wild encounters on the return trip.
+#11 frame 46408
+battle trainer wins=2 map=1000 | AGGRON L11 HP 35/37 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[37, 33, 26, 15, 36, 20] status=00
+vs OCTILLERY L11 bar 48/48 public types=[11, 11] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 3 special ability-adjusted acc=100
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=11288 transitions=53861 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=8820,clear=3834,ko=1950 3:n=6144,value=9380,clear=4081,ko=1749
+Alternative: move1
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 46879
+battle trainer wins=2 map=1000 | AGGRON L11 HP 35/37 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[37, 33, 26, 15, 36, 20] status=00
+vs OCTILLERY L11 bar 41/48 public types=[11, 11] BST=480
+Exposure: since previous prompt HP 35 -> 35, opposing bar 48 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 2 special ability-adjusted acc=100
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=14639 transitions=60917 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=7225,clear=2648,ko=1772 3:n=6144,value=7444,clear=2765,ko=1734
+Alternative: move1
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 47322
+battle trainer wins=2 map=1000 | AGGRON L11 HP 31/37 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[37, 33, 26, 15, 36, 20] status=00
+vs OCTILLERY L11 bar 35/48 public types=[11, 11] BST=480
+Exposure: since previous prompt HP 35 -> 31, opposing bar 41 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 1 special ability-adjusted acc=100
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=11693 transitions=58879 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=8933,clear=3241,ko=781 3:n=6144,value=9128,clear=3366,ko=761
+Alternative: move1
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 47779
+battle trainer wins=2 map=1000 | AGGRON L11 HP 13/37 COLOR CHANGE effective [hp,atk,def,spe,spa,spd]=[37, 33, 26, 15, 36, 20] status=00
+vs OCTILLERY L11 bar 33/48 public types=[11, 11] BST=480
+Exposure: since previous prompt HP 31 -> 13, opposing bar 35 -> 33. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: HYDRO PUMP power=120 acc=80 type=11 prio=0 PP 5 special ability-adjusted acc=80
+2: FORESIGHT power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ERUPTION power=150 acc=100 type=10 prio=0 PP 0 special ability-adjusted acc=100 unavailable
+4: SAFEGUARD power=0 acc=0 type=0 prio=0 PP 25 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move4
+Tree: nodes=78 transitions=18328 predictor=smart-partial reply-window-loss=Some(18) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=12288,value=-336,clear=571,ko=11717
+Alternative: move2
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=47973 wins=2 status=done: lead fainted

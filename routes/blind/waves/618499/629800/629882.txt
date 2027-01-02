@@ -1,0 +1,70 @@
+#1 frame 9783
+Bedroom PC withdrawn; bag IDs [181]
+battle lab wins=0 map=4003 | KECLEON L5 HP 27/27 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[27, 18, 6, 9, 19, 6] status=00
+vs LOTAD L8 bar 48/48 public types=[11, 12] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=9 slower=32. Not observed enemy speed.
+1: SUNNY DAY power=0 acc=0 type=10 prio=0 PP 5 status ability-adjusted acc=100
+2: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+3: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+4: ENDURE power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=865 transitions=13704 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=3512,clear=1038,ko=2034 3:n=3072,value=5542,clear=1502,ko=1570
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10696
+level-up: BLIZZARD power=120 acc=70 type=15 prio=0
+1: SUNNY DAY power=0 acc=0 type=10 prio=0
+2: ICICLE SPEAR power=10 acc=100 type=15 prio=0
+3: ICE BEAM power=95 acc=100 type=15 prio=0
+4: ENDURE power=0 acc=0 type=0 prio=3
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 27895
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild GOLDEEN L5: flee or spend medicine; HP 28/35 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 37432
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: KECLEON L7 HYPER CUTTER [35, 23, 7, 11, 25, 7] ["BLIZZARD", "ICICLE SPEAR", "ICE BEAM", "ENDURE"] strength=9317
+Checkpoint: crossing-v1 estimated scout minus keep value -0.003001; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 35/35 status 00 bag [181, 73, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 40171
+battle trainer wins=1 map=1000 | KECLEON L7 HP 35/35 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[35, 23, 7, 11, 25, 7] status=00
+vs ELECTRIKE L9 bar 48/48 public types=[13, 13] BST=295
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=4 slower=34. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+3: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+4: ENDURE power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=2662 transitions=32878 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10488,clear=3789,ko=1347 2:n=2064,value=9502,clear=1397,ko=667 3:n=5136,value=10816,clear=3889,ko=1247
+Alternative: move1
+commit	5	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 40529
+battle trainer wins=1 map=1000 | KECLEON L7 HP 5/35 HYPER CUTTER effective [hp,atk,def,spe,spa,spd]=[35, 23, 7, 11, 25, 7] status=00
+vs ELECTRIKE L9 bar 24/48 public types=[13, 13] BST=295
+Exposure: since previous prompt HP 35 -> 5, opposing bar 48 -> 24. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=4 slower=34. Not observed enemy speed.
+1: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+2: ICICLE SPEAR power=10 acc=100 type=15 prio=0 PP 30 special ability-adjusted acc=100
+3: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+4: ENDURE power=0 acc=0 type=0 prio=3 PP 10 status ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 item2
+Tree: nodes=67 transitions=13234 predictor=smart-partial reply-window-loss=Some(30) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=-653,clear=112,ko=4496 2:n=1536,value=-934,clear=7,ko=1529 3:n=4608,value=-402,clear=193,ko=4415 5:n=1536,value=-829,clear=18,ko=1518
+Alternative: move1
+commit	6	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40637 wins=1 status=t47,45: lead fainted
