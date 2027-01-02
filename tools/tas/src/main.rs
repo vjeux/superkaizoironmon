@@ -261,7 +261,8 @@ fn run() -> Result<()> {
         ),
         [
             mode @ ("frontier-smart" | "frontier-shift" | "frontier-xp-smart" | "frontier-xp-shift"
-            | "rival-xp-smart" | "rival-xp-shift"),
+            | "rival-xp-smart" | "rival-xp-shift" | "vermilion-xp-smart"
+            | "vermilion-xp-shift"),
             stock,
             bank,
             count,

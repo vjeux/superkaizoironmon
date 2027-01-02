@@ -2,6 +2,7 @@
 //! opponent identity, next move, cartridge state or game RNG crosses this API.
 use super::*;
 mod rival;
+mod vermilion;
 const BANK: &str = "d81705a16c0b3e259d75c67faff3804c32f15a7e2e6442c2e130be63ba4a9765";
 // Representative public level sequences. Reinitialize stages between trainers,
 // never restore HP/PP between them. Include the guard on the Hideout exit.
@@ -244,6 +245,9 @@ pub(in crate::school) fn run(
     }
     if bank.each_ref().map(Vec::len) != [7166, 367, 83, 30, 6, 1] || unsupported != 12 {
         return Err("entry reconciliation".into());
+    }
+    if mode.starts_with("vermilion-xp-") {
+        return vermilion::run(t, &bank[2], n, budget, offset, shift);
     }
     let now = std::time::Instant::now();
     let workers = thread::available_parallelism()

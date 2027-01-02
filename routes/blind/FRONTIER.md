@@ -70,6 +70,31 @@ Same cases as above, not an independent replication. The runs took 225 and 227 s
 
 Accounting for trainer EXP moved the Pewter baseline to 7.4% / 8.4%, still below 14%. It **halved the apparent level advantage** in the Smart-style Pewter screen, from 324/80 ≈ 4.1× to 604/304 ≈ 2.0×. Two extra levels still beat the medicine upgrade in every row. This isolates the value of arriving stronger; a real detour can lose the runner before it earns that XP. No live policy was changed by this test.
 
+## Is it worth *earning* the extra level?
+
+**Keep taking the Route 22 rival when healthy.** With one Potion and a Smart-style opponent, 2,396 of 16,384 synthetic runners lost the extra battle. Only **47** of those would have beaten Brock going directly. The rival route gained 382 otherwise missed badges and lost 115, counting *every* death. This is a reason to keep the existing choice, not an improvement over the live player.
+
+Use the first trainer menu on Route 22, not the later Pewter survivors. The same 380,928 closed assignments gave 7,963 entries with six previous wins; 7,194 went on to win the seventh fight. There were no incomplete entrant menus, and 64 had holds somewhere after reaching this menu. As before, export only the runner, not the game identifier, opponent, action or result. SHA-256 `0d3e26957be61ea9100119f8817ccd435412554a6acdc8135e69a55bc9ac2546`. Two runners already had a status unsupported by the simulator; 7,961 remained, **including 15 below full HP**. We start at the first menu, not the town exit, so losses before that menu are outside this comparison.
+
+```
+review-round rival-bank routes/blind/waves rivals.tsv
+skim rival-xp-smart STOCK.gba rivals.tsv 16384 3072 2985010000
+skim rival-xp-shift STOCK.gba rivals.tsv 16384 3072 2995010000
+```
+
+[Matched route test](../../tools/tas/src/school/route/frontier/rival.rs). The direct route goes to the Center and Pewter Gym. The other route must first beat two synthetic level-14 opponents, then heals at a Center. Give both the same initial EXP progress, gym opponents and turn rolls. The Center restores HP and PP, **not** spent medicine. Each supply assumption is a distinct sensitivity check on the same builds, not another independent sample. No new move lessons, wild travel, EVs or evolution are simulated. For the diagnostic column, remove the rival XP (including partial progress) but keep the deaths and item cost.
+
+|Opponent model, one-use supply|Rival beaten|Direct badges|Detour, XP removed|Detour with XP|Gained / lost|
+|---|---:|---:|---:|---:|---:|
+|Smart, none|13,669|540|503|782|312 / 70|
+|Smart, 20 HP|13,988|680|603|947|382 / 115|
+|Smart, 50 HP|14,583|1,277|1,039|1,513|493 / 257|
+|Shifted, none|13,924|613|576|906|348 / 55|
+|Shifted, 20 HP|14,217|804|718|1,123|427 / 108|
+|Shifted, 50 HP|14,742|1,415|1,124|1,683|524 / 256|
+
+The overall advantage survives both opponent models and each supply assumption. There is much less evidence for the smallest subgroup: among 762 Smart-style cases starting at level 16 or below with a Potion, the comparison was 17 vs 19 badges. Do not tune an exception on that margin. **Do not extrapolate to every optional trainer.** The next question is whether taking lower-level outdoor battles near Vermilion helps enough across multiple locked segments to cover the additional risk.
+
 ## Reproduce the first exercise
 
 ```
