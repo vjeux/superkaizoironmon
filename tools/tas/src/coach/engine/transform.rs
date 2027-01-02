@@ -35,7 +35,11 @@ impl Trace {
         }
         let mut announced = None;
         let mut changed = false;
-        for line in lines.lines().filter_map(|l| l.strip_prefix("FOE ")) {
+        for line in lines
+            .lines()
+            .filter(|l| !crate::player::berry_hustle(l))
+            .filter_map(|l| l.strip_prefix("FOE "))
+        {
             if let Some((who, name)) = line.split_once(" USED ") {
                 announced = (name == "TRANSFORM!").then_some(who);
                 if let Some(active) = self.active.as_mut() {

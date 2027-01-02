@@ -511,10 +511,19 @@ pub(crate) fn tempo(v: &View) -> (usize, usize) {
     }
     (before, equal)
 }
+/// The held-item text contains USED, but does not announce another move.
+/// Keep it in the journal without supplying a spurious turn to the model.
+pub(crate) fn berry_hustle(line: &str) -> bool {
+    line.trim_end().ends_with(" USED LANSAT BERRY TO HUSTLE!")
+}
+
 impl Notes {
     /// Use lines from completed actions. A named immunity is much stronger
     /// evidence than a miss. Remember effects across attacks, not switches.
     pub fn record(&mut self, line: &str) {
+        if berry_hustle(line) {
+            return;
+        }
         if line.contains(" SENT OUT ") || line.ends_with(" FAINTED! ") {
             *self = Self::default();
             return;

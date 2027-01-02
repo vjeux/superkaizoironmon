@@ -132,13 +132,11 @@ pub fn battle_event(text: &str, hp: u32) {
             }
         });
     }
-    if let Some((actor, _)) = text.split_once(" USED ") {
-        SEAT.with_borrow_mut(|s| {
-            if let Some(s) = s {
-                s.intel.observed.move_start(actor.starts_with("FOE "), hp);
-            }
-        });
-    }
+    SEAT.with_borrow_mut(|s| {
+        if let Some(s) = s {
+            s.intel.observed.announced(text, hp);
+        }
+    });
     event(text)
 }
 pub fn event(text: &str) {

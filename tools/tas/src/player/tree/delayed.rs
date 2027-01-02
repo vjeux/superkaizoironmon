@@ -33,7 +33,7 @@ impl Clock {
             if line.contains(" WOULD LIKE TO BATTLE!") {
                 *self = Self::default();
             }
-            if line.contains(" USED ")
+            if (line.contains(" USED ") && !crate::player::berry_hustle(line))
                 || line.contains("CAN'T MOVE!")
                 || line.contains("FLINCHED!")
                 || line.contains("HURT ITSELF")

@@ -12,7 +12,14 @@ pub(super) struct Reply {
     end: Option<u32>,
 }
 impl Reply {
-    pub fn move_start(&mut self, foe: bool, hp: u32) {
+    pub fn announced(&mut self, text: &str, hp: u32) {
+        if let Some((actor, _)) = text.split_once(" USED ")
+            && !crate::player::berry_hustle(text)
+        {
+            self.move_start(actor.starts_with("FOE "), hp);
+        }
+    }
+    fn move_start(&mut self, foe: bool, hp: u32) {
         if foe {
             self.start = Some(hp);
             self.end = None
@@ -161,8 +168,32 @@ fn update_stage(stage: i8, l: &str) -> i8 {
         })
     .clamp(-6, 6)
 }
+#[test]
+fn lansat_does_not_erase_the_water_spout_window() {
+    let mut reply = Reply::default();
+    let berry = "FOE MEWTWO USED LANSAT BERRY TO HUSTLE!";
+    reply.announced("BLAZIKEN USED CROSS CHOP!", 18);
+    reply.announced("FOE MEWTWO USED WATER SPOUT!", 18);
+    reply.announced(berry, 8);
+    assert_eq!(reply.loss(8), Some(10));
+    reply.announced(berry, 8);
+    assert_eq!(reply.loss(8), None);
+    let mut notes = Notes::default();
+    notes.record("FOE MEWTWO USED DESTINY BOND!");
+    notes.record(berry);
+    assert!(notes.destiny);
+    notes.record("FOE MEWTWO USED BONEMERANG!");
+    assert!(!notes.destiny);
+    assert!(charged_solar(&format!(
+        "FOE MEWTWO TOOK IN SUNLIGHT!\n{berry}"
+    )));
+}
 fn charged_solar(lines: &str) -> bool {
-    for l in lines.lines().rev() {
+    for l in lines
+        .lines()
+        .rev()
+        .filter(|l| !crate::player::berry_hustle(l))
+    {
         if l.contains(" SENT OUT ") {
             break;
         }
@@ -449,7 +480,10 @@ impl Intel {
         self.solar_release = charged_solar(lines);
         let mut recharging_move = false;
         let mut foe_missed = false;
-        for l in lines.lines() {
+        for l in lines
+            .lines()
+            .filter(|line| !crate::player::berry_hustle(line))
+        {
             self.storm.observe(l);
             if let Some(w) = read_weather(l) {
                 if self.weather != Some(w) {
