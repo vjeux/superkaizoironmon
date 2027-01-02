@@ -1,0 +1,81 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [80]
+battle lab wins=0 map=4003 | POLIWAG L5 HP 19/19 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[19, 14, 10, 13, 9, 7] status=00
+vs TOGETIC L8 bar 48/48 public types=[0, 2] BST=405
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1571 transitions=12015 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=-146,clear=147,ko=2157 2:n=2304,value=-444,clear=96,ko=2208 3:n=768,value=-479,clear=30,ko=738 4:n=768,value=-514,clear=28,ko=740
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10323
+battle lab wins=0 map=4003 | POLIWAG L5 HP 15/19 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[19, 14, 10, 8, 9, 7] status=00
+vs TOGETIC L8 bar 22/48 public types=[0, 2] BST=405
+Exposure: since previous prompt HP 19 -> 15, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: FAINT ATTACK power=60 acc=0 type=17 prio=0 PP 20 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=245 transitions=8490 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=3576,clear=784,ko=1520 2:n=768,value=690,clear=97,ko=671 3:n=2304,value=871,clear=322,ko=1982 4:n=768,value=708,clear=98,ko=670
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11224
+level-up: SUPER FANG power=1 acc=90 type=0 prio=0 contact
+1: VOLT TACKLE power=120 acc=100 type=13 prio=0 contact
+2: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact
+4: FAINT ATTACK power=60 acc=0 type=17 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36396
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: POLIWAG L7 SHED SKIN [23, 18, 13, 17, 10, 8] ["VOLT TACKLE", "DRAGON CLAW", "ICE BALL", "FAINT ATTACK"] strength=8568
+Checkpoint: crossing-v1 estimated scout minus keep value +0.050191; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 23/23 status 00 bag [80, 107, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37310
+Forest: GEODUDE L8; commit on capture, without checking its stats | map 1000 level 7 HP 23/23 status 00 bag [80, 107, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 8, public BST 300, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38074
+Forest: WINGULL L8; commit on capture, without checking its stats | map 1000 level 7 HP 23/23 status 00 bag [80, 107, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 270, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38847
+Forest: ARIADOS L8; commit on capture, without checking its stats | map 1000 level 7 HP 23/23 status 00 bag [80, 107, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 390, encounter 3. Compare potential to capture exposure without seeing stats.
+#8 frame 39065
+wild ARIADOS L8: flee or spend medicine; HP 12/23 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+#9 frame 39833
+Forest: NINETALES L8; commit on capture, without checking its stats | map 1000 level 7 HP 12/23 status 00 bag [80, 107, 13]
+legal: catch pass keep
+Alternative: pass
+commit	9	catch	Forest candidate: level 8, public BST 505, encounter 4. Compare potential to capture exposure without seeing stats.
+#10 frame 39833
+wild capture: 4 throws in budget, HP 12/23; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+legal: ball flee item2
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=40538 wins=1 status=lead fainted during capture

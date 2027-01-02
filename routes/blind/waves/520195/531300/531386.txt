@@ -1,0 +1,286 @@
+#1 frame 9878
+Bedroom PC withdrawn; bag IDs [206]
+battle lab wins=0 map=4003 | SHUCKLE L5 HP 27/27 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[27, 13, 19, 6, 12, 14] status=00
+vs MAGMAR L8 bar 48/48 public types=[10, 10] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 5 special ability-adjusted acc=100
+2: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2899 transitions=16800 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2304,value=6869,clear=1354,ko=950 2:n=768,value=3510,clear=260,ko=508 3:n=2304,value=5528,clear=1126,ko=1178 4:n=768,value=4158,clear=297,ko=471
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10389
+battle lab wins=0 map=4003 | SHUCKLE L5 HP 21/27 DRIZZLE effective [hp,atk,def,spe,spa,spd]=[27, 13, 19, 6, 12, 14] status=00
+vs MAGMAR L8 bar 15/48 public types=[10, 10] BST=495
+Exposure: since previous prompt HP 27 -> 21, opposing bar 48 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: WATER SPOUT power=150 acc=100 type=11 prio=0 PP 4 special ability-adjusted acc=100
+2: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ROCK TOMB power=50 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+4: CRUNCH power=80 acc=100 type=17 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=331 transitions=9727 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(2) 1:n=2304,value=8982,clear=1711,ko=593 2:n=768,value=6077,clear=406,ko=362 3:n=2304,value=9135,clear=1739,ko=565 4:n=768,value=6501,clear=430,ko=338
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 28262
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild CHINCHOU L5: flee or spend medicine; HP 21/37 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 28566
+wild CHINCHOU L5: flee or spend medicine; HP 18/37 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28930
+wild CHINCHOU L5: flee or spend medicine; HP 17/37 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 29884
+wild CHINCHOU L5: flee or spend medicine; HP 17/37 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 30187
+wild CHINCHOU L5: flee or spend medicine; HP 15/37 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 30491
+wild CHINCHOU L5: flee or spend medicine; HP 11/37 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	8	item1	Treat urgent damage or status in battle before attempting another escape.
+#9 frame 41078
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SHUCKLE L8 DRIZZLE [37, 18, 27, 8, 17, 18] ["WATER SPOUT", "HOWL", "ROCK TOMB", "CRUNCH"] strength=13680
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 37/37 status 00 bag [206]
+legal: keep scout
+Alternative: keep
+commit	9	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#10 frame 42062
+Forest: AERODACTYL L6; commit on capture, without checking its stats | map 1000 level 8 HP 37/37 status 00 bag [206]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 515, encounter 1. Compare potential to capture exposure without seeing stats.
+#11 frame 44229
+Forest: ESPEON L8; commit on capture, without checking its stats | map 1000 level 8 HP 34/37 status 00 bag [206]
+legal: catch pass keep
+Alternative: pass
+commit	11	catch	Forest candidate: level 8, public BST 525, encounter 2. Compare potential to capture exposure without seeing stats.
+#12 frame 44229
+wild capture: 4 throws in budget, HP 34/37; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	12	ball	Spend one reserved capture attempt without attacking the wild target.
+#13 frame 57634
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | ESPEON L8 HP 38/38 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[38, 14, 8, 25, 17, 18] status=00
+vs ALTARIA L9 bar 48/48 public types=[16, 2] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+2: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+4: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=29010 transitions=80628 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=5145,clear=1491,ko=2082 3:n=2064,value=5039,clear=664,ko=973 4:n=5136,value=5023,clear=1573,ko=2304
+Alternative: move4
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 57952
+battle trainer wins=1 map=1000 | ESPEON L8 HP 34/38 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[38, 14, 8, 25, 17, 18] status=00
+vs ALTARIA L9 bar 48/48 public types=[16, 2] BST=490
+Exposure: since previous prompt HP 38 -> 34, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 14 status ability-adjusted acc=55
+2: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+4: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=27709 transitions=79782 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=5765,clear=1746,ko=1917 3:n=5136,value=5648,clear=1890,ko=2219 4:n=2064,value=5534,clear=704,ko=848
+Alternative: move3
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 58187
+battle trainer wins=1 map=1000 | ESPEON L8 HP 34/38 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[38, 14, 8, 25, 17, 18] status=00
+vs ALTARIA L9 bar 48/48 public types=[16, 2] BST=490
+Exposure: since previous prompt HP 34 -> 34, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 13 status ability-adjusted acc=55
+2: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+4: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=22350 transitions=80081 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 3:n=12288,value=7506,clear=5905,ko=3799
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 58399
+battle trainer wins=1 map=1000 | ESPEON L8 HP 34/38 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[38, 14, 8, 25, 17, 18] status=00
+vs ALTARIA L9 bar 40/48 public types=[16, 2] BST=490
+Exposure: since previous prompt HP 34 -> 34, opposing bar 48 -> 40. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 13 status ability-adjusted acc=55
+2: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 24 physical ability-adjusted acc=95
+4: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=9385 transitions=65124 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 3:n=12288,value=11198,clear=9812,ko=2460
+Alternative: move1
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 58613
+battle trainer wins=1 map=1000 | ESPEON L8 HP 34/38 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[38, 14, 8, 25, 17, 18] status=00
+vs ALTARIA L9 bar 32/48 public types=[16, 2] BST=490
+Exposure: since previous prompt HP 34 -> 34, opposing bar 40 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 13 status ability-adjusted acc=55
+2: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 23 physical ability-adjusted acc=95
+4: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=4410 transitions=53259 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 3:n=12288,value=12084,clear=10435,ko=1853
+Alternative: move1
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 58826
+battle trainer wins=1 map=1000 | ESPEON L8 HP 34/38 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[38, 14, 8, 25, 17, 18] status=00
+vs ALTARIA L9 bar 24/48 public types=[16, 2] BST=490
+Exposure: since previous prompt HP 34 -> 34, opposing bar 32 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 13 status ability-adjusted acc=55
+2: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 22 physical ability-adjusted acc=95
+4: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=1328 transitions=42358 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 3:n=12288,value=13006,clear=11072,ko=1216
+Alternative: move1
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 59205
+battle trainer wins=1 map=1000 | ESPEON L8 HP 30/38 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[38, 14, 8, 25, 17, 18] status=00
+vs ALTARIA L9 bar 16/48 public types=[16, 2] BST=490
+Exposure: since previous prompt HP 34 -> 30, opposing bar 24 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 13 status ability-adjusted acc=55
+2: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 21 physical ability-adjusted acc=95
+4: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=1380 transitions=37841 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12140,clear=4420,ko=716 3:n=5136,value=11971,clear=4380,ko=756 4:n=2064,value=11156,clear=1655,ko=409
+Alternative: move3
+commit	19	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 59439
+battle trainer wins=1 map=1000 | ESPEON L8 HP 30/38 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[38, 14, 8, 25, 17, 18] status=00
+vs ALTARIA L9 bar 16/48 public types=[16, 2] BST=490
+Exposure: since previous prompt HP 30 -> 30, opposing bar 16 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 12 status ability-adjusted acc=55
+2: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 21 physical ability-adjusted acc=95
+4: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=441 transitions=31717 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 3:n=12288,value=13411,clear=11463,ko=825
+Alternative: move1
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 59841
+battle trainer wins=1 map=1000 | ESPEON L8 HP 30/38 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[38, 14, 8, 25, 17, 18] status=00
+vs ALTARIA L9 bar 9/48 public types=[16, 2] BST=490
+Exposure: since previous prompt HP 30 -> 30, opposing bar 16 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=2 slower=9. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 12 status ability-adjusted acc=55
+2: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 20 physical ability-adjusted acc=95
+4: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=129 transitions=23885 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=true reflect=false heal=None cure=None weather=None 3:n=12288,value=14070,clear=11918,ko=370
+Alternative: move1
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 60899
+battle trainer wins=1 map=1000 | ESPEON L10 HP 37/45 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[45, 18, 9, 30, 20, 22] status=00
+vs DEWGONG L9 bar 48/48 public types=[11, 15] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 12 status ability-adjusted acc=55
+2: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 19 physical ability-adjusted acc=95
+4: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=20618 transitions=71854 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9288,clear=3335,ko=1346 3:n=5136,value=9039,clear=3326,ko=1496 4:n=2064,value=8843,clear=1302,ko=611
+Alternative: move3
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 61164
+battle trainer wins=1 map=1000 | ESPEON L10 HP 37/45 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[45, 18, 9, 30, 20, 22] status=00
+vs DEWGONG L9 bar 48/48 public types=[11, 15] BST=475
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 11 status ability-adjusted acc=55
+2: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 19 physical ability-adjusted acc=95
+4: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=19351 transitions=73897 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10494,clear=3717,ko=935 3:n=5136,value=10507,clear=3809,ko=1038 4:n=2064,value=10448,clear=1518,ko=412
+Alternative: move1
+commit	23	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 61596
+battle trainer wins=1 map=1000 | ESPEON L10 HP 26/45 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[45, 18, 9, 30, 20, 22] status=00
+vs DEWGONG L9 bar 35/48 public types=[11, 15] BST=475
+Exposure: since previous prompt HP 37 -> 26, opposing bar 48 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 11 status ability-adjusted acc=55
+2: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 18 physical ability-adjusted acc=95
+4: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=2104 transitions=44115 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12219,clear=4570,ko=566 3:n=5136,value=12147,clear=4548,ko=588 4:n=2064,value=11564,clear=1752,ko=312
+Alternative: move3
+commit	24	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 61856
+battle trainer wins=1 map=1000 | ESPEON L10 HP 14/45 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[45, 18, 9, 30, 20, 22] status=00
+vs DEWGONG L9 bar 35/48 public types=[11, 15] BST=475
+Exposure: since previous prompt HP 26 -> 14, opposing bar 35 -> 35. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 10 status ability-adjusted acc=55
+2: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 18 physical ability-adjusted acc=95
+4: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=751 transitions=33818 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=6805,clear=2819,ko=2317 3:n=5136,value=5048,clear=2198,ko=2938 4:n=2064,value=3919,clear=718,ko=1346
+Alternative: move3
+commit	25	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 62112
+battle trainer wins=1 map=1000 | ESPEON L10 HP 3/45 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[45, 18, 9, 30, 20, 22] status=00
+vs DEWGONG L9 bar 35/48 public types=[11, 15] BST=475
+Exposure: since previous prompt HP 14 -> 3, opposing bar 35 -> 35. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: SING power=0 acc=55 type=0 prio=0 PP 9 status ability-adjusted acc=55
+2: SNORE power=40 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100 unavailable
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 18 physical ability-adjusted acc=95
+4: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=82 transitions=19571 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=2591,clear=1336,ko=3800 3:n=2064,value=-959,clear=6,ko=2058 4:n=5136,value=-744,clear=95,ko=5041
+Alternative: move4
+commit	26	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=62338 wins=1 status=t47,45: lead fainted

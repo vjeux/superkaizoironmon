@@ -1,0 +1,245 @@
+#1 frame 10013
+Bedroom PC withdrawn; bag IDs [38]
+battle lab wins=0 map=4003 | GRANBULL L5 HP 25/25 HUSTLE effective [hp,atk,def,spe,spa,spd]=[25, 8, 13, 14, 9, 17] status=00
+vs KABUTO L8 bar 48/48 public types=[5, 11] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=3 slower=23. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: IMPRISON power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100
+3: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=72
+4: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2591 transitions=17712 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=7604,clear=1979,ko=1093 4:n=3072,value=6608,clear=1753,ko=1319
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10714
+battle lab wins=0 map=4003 | GRANBULL L5 HP 1/25 HUSTLE effective [hp,atk,def,spe,spa,spd]=[25, 8, 13, 14, 9, 17] status=00
+vs KABUTO L8 bar 17/48 public types=[5, 11] BST=355
+Exposure: since previous prompt HP 25 -> 1, opposing bar 48 -> 17. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=3 slower=23. Not observed enemy speed.
+1: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: IMPRISON power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100
+3: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=72
+4: TAIL WHIP power=0 acc=100 type=0 prio=0 PP 30 status ability-adjusted acc=80
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=16 transitions=6664 predictor=pressure reply-window-loss=Some(24) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=8753,clear=2228,ko=844 4:n=3072,value=168,clear=268,ko=2804
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26776
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild DRAGONITE L5: flee or spend medicine; HP 28/31 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27762
+wild MEOWTH L6: flee or spend medicine; HP 28/31 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 37342
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GRANBULL L7 HUSTLE [31, 10, 17, 18, 11, 22] ["BATON PASS", "IMPRISON", "BONEMERANG", "TAIL WHIP"] strength=4590
+Checkpoint: crossing-v1 estimated scout minus keep value +0.071103; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 31/31 status 00 bag [38, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 38291
+Forest: STARMIE L8; commit on capture, without checking its stats | map 1000 level 7 HP 31/31 status 00 bag [38, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 520, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 38291
+wild capture: 4 throws in budget, HP 31/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39002
+wild capture: 3 throws in budget, HP 22/31; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 9 HP loss repeats: failed throw or failed escape -> 13 HP; heal 20 then take a hit -> 22 HP; heal then two hits -> 13 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 51759
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | STARMIE L8 HP 29/29 LIMBER effective [hp,atk,def,spe,spa,spd]=[29, 30, 13, 12, 21, 27] status=00
+vs ANORITH L9 bar 48/48 public types=[5, 6] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=3 slower=34. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 10 special ability-adjusted acc=85
+2: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1132 transitions=25192 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14545,clear=4464,ko=144 2:n=4608,value=13738,clear=4263,ko=345 3:n=1536,value=12722,clear=1350,ko=186 4:n=1536,value=13364,clear=1392,ko=144
+Alternative: move2
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 52102
+battle trainer wins=1 map=1000 | STARMIE L8 HP 29/29 LIMBER effective [hp,atk,def,spe,spa,spd]=[29, 20, 13, 12, 21, 27] status=00
+vs ANORITH L9 bar 48/48 public types=[5, 6] BST=355
+Exposure: since previous prompt HP 29 -> 29, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=3 slower=34. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 9 special ability-adjusted acc=85
+2: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1020 transitions=25975 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15110,clear=4566,ko=42 2:n=4608,value=14844,clear=4527,ko=81 3:n=1536,value=14331,clear=1481,ko=55 4:n=1536,value=14586,clear=1492,ko=44
+Alternative: move2
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 52999
+battle trainer wins=1 map=1000 | STARMIE L9 HP 32/32 LIMBER effective [hp,atk,def,spe,spa,spd]=[32, 22, 14, 13, 23, 29] status=00
+vs SCEPTILE L9 bar 48/48 public types=[12, 12] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=1 slower=39. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 8 special ability-adjusted acc=85
+2: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=8431 transitions=44105 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=8947,clear=1003,ko=528 2:n=4608,value=9294,clear=3085,ko=1447 3:n=1536,value=8642,clear=976,ko=546 4:n=4608,value=10081,clear=3323,ko=1257
+Alternative: move2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53325
+battle trainer wins=1 map=1000 | STARMIE L9 HP 26/32 LIMBER effective [hp,atk,def,spe,spa,spd]=[32, 22, 14, 13, 23, 29] status=00
+vs SCEPTILE L9 bar 34/48 public types=[12, 12] BST=530
+Exposure: since previous prompt HP 32 -> 26, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=1 slower=39. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 8 special ability-adjusted acc=85
+2: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1689 transitions=38541 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11143,clear=1246,ko=290 2:n=4608,value=11939,clear=3934,ko=674 3:n=1536,value=11074,clear=1244,ko=292 4:n=4608,value=11917,clear=3923,ko=685
+Alternative: move4
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 53589
+battle trainer wins=1 map=1000 | STARMIE L9 HP 20/32 LIMBER effective [hp,atk,def,spe,spa,spd]=[32, 22, 14, 13, 23, 29] status=00
+vs SCEPTILE L9 bar 34/48 public types=[12, 12] BST=530
+Exposure: since previous prompt HP 26 -> 20, opposing bar 34 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=1 slower=39. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 8 special ability-adjusted acc=85
+2: SING power=0 acc=55 type=0 prio=0 PP 14 status ability-adjusted acc=55
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1541 transitions=37257 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9971,clear=1149,ko=387 2:n=4608,value=10822,clear=3688,ko=920 3:n=1536,value=9818,clear=1140,ko=396 4:n=4608,value=10859,clear=3679,ko=929
+Alternative: move2
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 53914
+battle trainer wins=1 map=1000 | STARMIE L9 HP 14/32 LIMBER effective [hp,atk,def,spe,spa,spd]=[32, 22, 14, 13, 23, 29] status=00
+vs SCEPTILE L9 bar 20/48 public types=[12, 12] BST=530
+Exposure: since previous prompt HP 20 -> 14, opposing bar 34 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=1 slower=39. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 8 special ability-adjusted acc=85
+2: SING power=0 acc=55 type=0 prio=0 PP 14 status ability-adjusted acc=55
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 13 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=299 transitions=26789 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10257,clear=1183,ko=353 2:n=4608,value=10713,clear=3699,ko=909 3:n=1536,value=10266,clear=1195,ko=341 4:n=4608,value=10946,clear=3741,ko=867
+Alternative: move2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54428
+battle trainer wins=1 map=1000 | STARMIE L9 HP 8/32 LIMBER effective [hp,atk,def,spe,spa,spd]=[32, 22, 14, 13, 23, 29] status=00
+vs SCEPTILE L9 bar 6/48 public types=[12, 12] BST=530
+Exposure: since previous prompt HP 14 -> 8, opposing bar 20 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=1 slower=39. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 8 special ability-adjusted acc=85
+2: SING power=0 acc=55 type=0 prio=0 PP 14 status ability-adjusted acc=55
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 12 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=66 transitions=16071 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=864,value=12380,clear=796,ko=68 2:n=864,value=11364,clear=723,ko=141 3:n=4320,value=13454,clear=4320,ko=0 4:n=4320,value=13554,clear=4320,ko=0 5:n=2256,value=13104,clear=2097,ko=159
+Alternative: move3
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 55622
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 13/37 status 00 bag [38, 13, 18, 206, 24]
+legal: press center
+Alternative: press
+commit	16	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#17 frame 63659
+battle trainer wins=2 map=1000 | STARMIE L11 HP 37/37 LIMBER effective [hp,atk,def,spe,spa,spd]=[37, 40, 16, 15, 27, 35] status=00
+vs CRADILY L11 bar 48/48 public types=[5, 12] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 10 special ability-adjusted acc=85
+2: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=8369 transitions=43278 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11035,clear=3548,ko=1059 2:n=4608,value=10774,clear=3476,ko=1130 3:n=1536,value=10140,clear=1113,ko=423 4:n=1536,value=10695,clear=1154,ko=382
+Alternative: move2
+commit	17	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 63993
+battle trainer wins=2 map=1000 | STARMIE L11 HP 26/37 LIMBER effective [hp,atk,def,spe,spa,spd]=[37, 40, 16, 15, 27, 35] status=00
+vs CRADILY L11 bar 31/48 public types=[5, 12] BST=495
+Exposure: since previous prompt HP 37 -> 26, opposing bar 48 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 9 special ability-adjusted acc=85
+2: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=2435 transitions=32043 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=9316,clear=3193,ko=1415 2:n=4608,value=8347,clear=2908,ko=1700 3:n=1536,value=7136,clear=854,ko=682 4:n=1536,value=7947,clear=929,ko=607
+Alternative: move2
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 64331
+battle trainer wins=2 map=1000 | STARMIE L11 HP 9/37 LIMBER effective [hp,atk,def,spe,spa,spd]=[37, 40, 16, 15, 27, 35] status=00
+vs CRADILY L11 bar 13/48 public types=[5, 12] BST=495
+Exposure: since previous prompt HP 26 -> 9, opposing bar 31 -> 13. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 8 special ability-adjusted acc=85
+2: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=130 transitions=17488 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=100,clear=330,ko=3990 2:n=864,value=-331,clear=39,ko=825 3:n=2256,value=-87,clear=145,ko=2111 4:n=864,value=-117,clear=53,ko=811 5:n=4320,value=3637,clear=1389,ko=2931
+Alternative: move1
+commit	19	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 65026
+battle trainer wins=2 map=1000 | STARMIE L11 HP 3/37 LIMBER effective [hp,atk,def,spe,spa,spd]=[37, 40, 16, 15, 27, 35] status=00
+vs CRADILY L11 bar 13/48 public types=[5, 12] BST=495
+Exposure: since previous prompt HP 9 -> 3, opposing bar 13 -> 13. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=1 slower=38. Not observed enemy speed.
+1: CRABHAMMER power=90 acc=85 type=11 prio=0 contact PP 8 special ability-adjusted acc=85
+2: SING power=0 acc=55 type=0 prio=0 PP 15 status ability-adjusted acc=55
+3: DOUBLE-EDGE power=120 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: POISON FANG power=50 acc=100 type=3 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=17 transitions=12678 predictor=smart-partial reply-window-loss=Some(26) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-60,clear=309,ko=4299 2:n=1536,value=-536,clear=51,ko=1485 3:n=1536,value=-1000,clear=0,ko=1536 4:n=4608,value=-422,clear=190,ko=4418
+Alternative: move4
+commit	20	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=65133 wins=2 status=done: lead fainted

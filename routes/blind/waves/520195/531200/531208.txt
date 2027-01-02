@@ -1,0 +1,155 @@
+#1 frame 9859
+Bedroom PC withdrawn; bag IDs [212]
+battle lab wins=0 map=4003 | GENGAR L5 HP 22/22 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[22, 16, 17, 13, 13, 10] status=00
+vs LUNATONE L8 bar 48/48 public types=[5, 14] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=4 slower=31. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3210 transitions=17447 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=1991,clear=237,ko=818 3:n=2592,value=3355,clear=848,ko=1743 4:n=2592,value=4301,clear=1029,ko=1563
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10948
+level-up: FISSURE power=1 acc=30 type=4 prio=0
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact
+2: FOLLOW ME power=0 acc=100 type=0 prio=3
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 36020
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GENGAR L8 RAIN DISH [30, 23, 24, 18, 18, 13] ["FIRE PUNCH", "FOLLOW ME", "BODY SLAM", "HYDRO CANNON"] strength=22464
+Checkpoint: crossing-v1 estimated scout minus keep value -0.032420; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 30/30 status 00 bag [212, 95, 13]
+legal: keep scout
+Alternative: scout
+commit	3	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#4 frame 38695
+battle trainer wins=1 map=1000 | GENGAR L8 HP 30/30 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[30, 23, 24, 18, 18, 13] status=00
+vs WHISCASH L9 bar 48/48 public types=[11, 4] BST=468
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=8763 transitions=46897 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8325,clear=1253,ko=776 3:n=5136,value=10072,clear=3699,ko=1435 4:n=5136,value=8881,clear=3316,ko=1784
+Alternative: move4
+commit	4	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#5 frame 39097
+battle trainer wins=1 map=1000 | GENGAR L8 HP 24/30 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[30, 23, 24, 18, 18, 13] status=00
+vs WHISCASH L9 bar 32/48 public types=[11, 4] BST=468
+Exposure: since previous prompt HP 30 -> 24, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=1230 transitions=31812 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10366,clear=3844,ko=1292 3:n=5136,value=11441,clear=4164,ko=972 4:n=2064,value=10081,clear=1524,ko=540
+Alternative: move1
+commit	5	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#6 frame 39496
+battle trainer wins=1 map=1000 | GENGAR L8 HP 18/30 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[30, 23, 24, 18, 18, 13] status=00
+vs WHISCASH L9 bar 16/48 public types=[11, 4] BST=468
+Exposure: since previous prompt HP 24 -> 18, opposing bar 32 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=184 transitions=19176 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12273,clear=1838,ko=226 3:n=5136,value=13790,clear=4974,ko=162 4:n=5136,value=12500,clear=4780,ko=356
+Alternative: move4
+commit	6	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 39924
+battle trainer wins=1 map=1000 | GENGAR L8 HP 12/30 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[30, 23, 24, 18, 18, 13] status=00
+vs WHISCASH L9 bar 2/48 public types=[11, 4] BST=468
+Exposure: since previous prompt HP 18 -> 12, opposing bar 16 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=22 tied=1 slower=25. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=6 transitions=12497 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13886,clear=5136,ko=0 3:n=5136,value=13886,clear=5136,ko=0 4:n=2064,value=12769,clear=2029,ko=35
+Alternative: move1
+commit	7	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40889
+battle trainer wins=1 map=1000 | GENGAR L10 HP 17/35 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[35, 27, 29, 22, 22, 15] status=00
+vs DODRIO L9 bar 48/48 public types=[0, 2] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=31 tied=5 slower=12. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 11 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item2
+Tree: nodes=1863 transitions=31002 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=9364,clear=3754,ko=1382 3:n=5136,value=9888,clear=3943,ko=1193 4:n=2064,value=8785,clear=1445,ko=619
+Alternative: move1
+commit	8	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41158
+battle trainer wins=1 map=1000 | GENGAR L10 HP 5/35 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[35, 27, 29, 22, 22, 15] status=00
+vs DODRIO L9 bar 20/48 public types=[0, 2] BST=460
+Exposure: since previous prompt HP 17 -> 5, opposing bar 48 -> 20. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=31 tied=5 slower=12. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4 item2
+Tree: nodes=39 transitions=16831 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=1536,value=2394,clear=366,ko=1170 3:n=4608,value=13268,clear=4608,ko=0 4:n=1536,value=8744,clear=1122,ko=414 5:n=4608,value=12981,clear=4484,ko=124
+Alternative: item2
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 42077
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 7/37 status 00 bag [212, 95, 13, 63]
+legal: press center
+Alternative: press
+commit	10	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#11 frame 50046
+battle trainer wins=2 map=1000 | GENGAR L11 HP 37/37 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[37, 29, 31, 24, 24, 16] status=00
+vs LOTAD L11 bar 48/48 public types=[11, 12] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FIRE PUNCH power=75 acc=100 type=10 prio=0 contact PP 15 special ability-adjusted acc=100
+2: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+3: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HYDRO CANNON power=150 acc=90 type=11 prio=0 PP 5 special ability-adjusted acc=90
+Exposure: a hit with HYDRO CANNON costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=973 transitions=28266 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14925,clear=5103,ko=33 3:n=5136,value=15048,clear=5126,ko=10 4:n=2064,value=13606,clear=1913,ko=151
+Alternative: move1
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=50512 wins=2 status=done: lead fainted

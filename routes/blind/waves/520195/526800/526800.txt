@@ -1,0 +1,129 @@
+#1 frame 9855
+Bedroom PC withdrawn; bag IDs [25]
+battle lab wins=0 map=4003 | CHARMELEON L5 HP 24/24 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[24, 13, 9, 7, 17, 12] status=00
+vs ABRA L8 bar 48/48 public types=[14, 14] BST=310
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+3: TAUNT power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2668 transitions=17855 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=2084,clear=601,ko=1991 2:n=2592,value=3210,clear=818,ko=1774 4:n=1056,value=1896,clear=230,ko=826
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10522
+battle lab wins=0 map=4003 | CHARMELEON L5 HP 23/24 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[24, 13, 9, 7, 17, 12] status=00
+vs ABRA L8 bar 16/48 public types=[14, 14] BST=310
+Exposure: since previous prompt HP 24 -> 23, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 24 special ability-adjusted acc=100
+3: TAUNT power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=70 transitions=10000 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2592,value=7151,clear=1576,ko=1016 2:n=2592,value=9745,clear=2073,ko=519 4:n=1056,value=6678,clear=605,ko=451
+Alternative: move1
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11440
+level-up: LOW KICK power=1 acc=100 type=1 prio=0 contact
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact
+2: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact
+3: TAUNT power=0 acc=100 type=17 prio=0
+4: PSYCHIC power=90 acc=100 type=14 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 27014
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild ONIX L6: flee or spend medicine; HP 5/30 status=01
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	4	item1	Treat urgent damage or status in battle before attempting another escape.
+#5 frame 38011
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CHARMELEON L7 OWN TEMPO [30, 16, 11, 9, 22, 14] ["POISON TAIL", "FLAME WHEEL", "TAUNT", "PSYCHIC"] strength=12870
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [25]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 38922
+Forest: LILEEP L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [25]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 355, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 39701
+Forest: CUBONE L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [25]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 320, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 40577
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 14/30 status 00 bag [25]
+legal: press center
+Alternative: press
+commit	8	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#9 frame 48895
+battle trainer wins=1 map=1000 | CHARMELEON L7 HP 30/30 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[30, 16, 11, 9, 22, 14] status=00
+vs CHANSEY L9 bar 48/48 public types=[0, 0] BST=450
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 25 special ability-adjusted acc=100
+3: TAUNT power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=6706 transitions=43368 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=7154,clear=1092,ko=972 2:n=5136,value=7584,clear=2846,ko=2290 4:n=5136,value=7435,clear=2795,ko=2341
+Alternative: move4
+commit	9	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 49235
+battle trainer wins=1 map=1000 | CHARMELEON L7 HP 30/30 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[30, 16, 11, 9, 22, 14] status=00
+vs CHANSEY L9 bar 36/48 public types=[0, 0] BST=450
+Exposure: since previous prompt HP 30 -> 30, opposing bar 48 -> 36. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 24 special ability-adjusted acc=100
+3: TAUNT power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2115 transitions=37877 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=9784,clear=1424,ko=640 2:n=5136,value=10257,clear=3684,ko=1452 4:n=5136,value=10268,clear=3682,ko=1454
+Alternative: move2
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 49575
+battle trainer wins=1 map=1000 | CHARMELEON L7 HP 30/30 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[30, 16, 11, 9, 22, 14] status=00
+vs CHANSEY L9 bar 24/48 public types=[0, 0] BST=450
+Exposure: since previous prompt HP 30 -> 30, opposing bar 36 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 24 special ability-adjusted acc=100
+3: TAUNT power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=533 transitions=28662 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=10981,clear=1567,ko=497 2:n=5136,value=11567,clear=4074,ko=1062 4:n=5136,value=11567,clear=4074,ko=1062
+Alternative: move4
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 51014
+battle trainer wins=1 map=1000 | CHARMELEON L10 HP 13/39 OWN TEMPO effective [hp,atk,def,spe,spa,spd]=[39, 20, 13, 10, 29, 19] status=00
+vs LUNATONE L9 bar 48/48 public types=[5, 14] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+2: FLAME WHEEL power=60 acc=100 type=10 prio=0 contact PP 23 special ability-adjusted acc=100
+3: TAUNT power=0 acc=100 type=17 prio=0 PP 20 status ability-adjusted acc=100
+4: PSYCHIC power=90 acc=100 type=14 prio=0 PP 9 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=5296 transitions=35769 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=2801,clear=550,ko=1513 2:n=5136,value=3263,clear=1530,ko=3603 4:n=5136,value=3274,clear=1534,ko=3599
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=51136 wins=1 status=t47,45: lead fainted

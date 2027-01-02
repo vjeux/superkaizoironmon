@@ -1,0 +1,129 @@
+#1 frame 9795
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | SUNKERN L5 HP 20/20 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[20, 8, 8, 7, 7, 8] status=00
+vs VIGOROTH L8 bar 48/48 public types=[0, 0] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: THUNDER WAVE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: SWORDS DANCE power=0 acc=0 type=0 prio=0 PP 30 status ability-adjusted acc=100
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=126 transitions=8887 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=7023,clear=1380,ko=924 2:n=2304,value=7089,clear=1386,ko=918 3:n=768,value=2678,clear=211,ko=557 4:n=768,value=2627,clear=208,ko=560
+Alternative: move1
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10560
+level-up: TRIPLE KICK power=10 acc=90 type=1 prio=0 contact
+1: THUNDER WAVE power=0 acc=100 type=13 prio=0
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0
+3: SWORDS DANCE power=0 acc=0 type=0 prio=0
+4: REVENGE power=60 acc=100 type=1 prio=-4 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	2	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 27294
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild DONPHAN L5: flee or spend medicine; HP 8/26 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	3	item1	Treat urgent damage or status in battle before attempting another escape.
+#4 frame 38980
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SUNKERN L8 VOLT ABSORB [26, 11, 11, 9, 9, 10] ["TRIPLE KICK", "DRAGON RAGE", "SWORDS DANCE", "REVENGE"] strength=3150
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 26/26 status 00 bag [111]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 39883
+Forest: TYROGUE L9; commit on capture, without checking its stats | map 1000 level 8 HP 26/26 status 00 bag [111]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 9, public BST 210, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 40656
+Forest: HUNTAIL L8; commit on capture, without checking its stats | map 1000 level 8 HP 26/26 status 00 bag [111]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 485, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 40656
+wild capture: 4 throws in budget, HP 26/26; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 53433
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | HUNTAIL L8 HP 38/38 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[38, 14, 23, 22, 8, 18] status=00
+vs MARILL L9 bar 48/48 public types=[11, 11] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+2: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 15 physical ability-adjusted acc=100
+4: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=4248 transitions=46571 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=14494,clear=6042,ko=102 3:n=6144,value=14602,clear=6067,ko=77
+Alternative: move2
+commit	8	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 53907
+battle trainer wins=1 map=1000 | HUNTAIL L8 HP 30/38 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[38, 7, 23, 22, 8, 18] status=10
+vs MARILL L9 bar 33/48 public types=[11, 11] BST=250
+Exposure: since previous prompt HP 38 -> 30, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+2: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 14 physical ability-adjusted acc=100
+4: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=527 transitions=36638 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=12068,clear=5482,ko=662 3:n=6144,value=12795,clear=5742,ko=402
+Alternative: move2
+commit	9	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 54371
+battle trainer wins=1 map=1000 | HUNTAIL L8 HP 18/38 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[38, 7, 23, 22, 8, 18] status=10
+vs MARILL L9 bar 24/48 public types=[11, 11] BST=250
+Exposure: since previous prompt HP 30 -> 18, opposing bar 33 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+2: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 13 physical ability-adjusted acc=100
+4: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=316 transitions=34774 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=4522,clear=2406,ko=3738 3:n=6144,value=6685,clear=3339,ko=2805
+Alternative: move2
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 54713
+battle trainer wins=1 map=1000 | HUNTAIL L8 HP 14/38 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[38, 7, 23, 22, 8, 18] status=10
+vs MARILL L9 bar 14/48 public types=[11, 11] BST=250
+Exposure: since previous prompt HP 18 -> 14, opposing bar 24 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+2: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 12 physical ability-adjusted acc=100
+4: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=33 transitions=24057 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=10805,clear=5112,ko=1032 3:n=6144,value=11750,clear=5509,ko=635
+Alternative: move2
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 55297
+battle trainer wins=1 map=1000 | HUNTAIL L8 HP 7/38 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[38, 7, 23, 22, 8, 18] status=10
+vs MARILL L9 bar 5/48 public types=[11, 11] BST=250
+Exposure: since previous prompt HP 14 -> 7, opposing bar 14 -> 5. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: FOLLOW ME power=0 acc=100 type=0 prio=3 PP 20 status ability-adjusted acc=100 unavailable
+2: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+3: SIGNAL BEAM power=75 acc=100 type=6 prio=0 PP 11 physical ability-adjusted acc=100
+4: SHEER COLD power=1 acc=30 type=15 prio=0 PP 5 special ability-adjusted acc=30
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move2 move3 move4
+Tree: nodes=2 transitions=12834 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=11425,clear=5409,ko=735 3:n=6144,value=13109,clear=6142,ko=2
+Alternative: move2
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=55410 wins=1 status=t47,45: lead fainted

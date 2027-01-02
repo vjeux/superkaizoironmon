@@ -1,0 +1,103 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [83]
+battle lab wins=0 map=4003 | NIDORAN♂ L5 HP 23/23 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[23, 9, 12, 7, 10, 7] status=00
+vs LILEEP L8 bar 48/48 public types=[5, 12] BST=355
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+2: POISON GAS power=0 acc=55 type=3 prio=0 PP 40 status ability-adjusted acc=55
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3025 transitions=16322 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=448,clear=115,ko=940 3:n=2592,value=2732,clear=724,ko=1867 4:n=2592,value=1352,clear=456,ko=2132
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10237
+battle lab wins=0 map=4003 | NIDORAN♂ L5 HP 23/23 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[23, 9, 12, 7, 10, 7] status=00
+vs LILEEP L8 bar 19/48 public types=[5, 12] BST=355
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+2: POISON GAS power=0 acc=55 type=3 prio=0 PP 40 status ability-adjusted acc=55
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 4 special ability-adjusted acc=70
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=597 transitions=11321 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=2178,clear=251,ko=804 3:n=2592,value=8550,clear=1842,ko=750 4:n=2592,value=4668,clear=1097,ko=1495
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36056
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: NIDORAN♂ L7 RUN AWAY [29, 10, 15, 8, 12, 7] ["SKY ATTACK", "POISON GAS", "BLIZZARD", "AEROBLAST"] strength=1792
+Checkpoint: crossing-v1 estimated scout minus keep value +0.045738; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 29/29 status 00 bag [83, 85, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36956
+Forest: WEEPINBELL L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [83, 85, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 390, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37725
+Forest: WEEPINBELL L9; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [83, 85, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 9, public BST 390, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38502
+Forest: FERALIGATR L8; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [83, 85, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 530, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 38502
+wild capture: 4 throws in budget, HP 29/29; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39495
+wild capture: 3 throws in budget, HP 20/29; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 9 HP loss repeats: failed throw or failed escape -> 11 HP; heal 20 then take a hit -> 20 HP; heal then two hits -> 11 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40196
+wild capture: 2 throws in budget, HP 4/29; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 16 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 8 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	9	item2	Survive another observed hit before risking a throw.
+#10 frame 40896
+wild capture: 2 throws in budget, HP 10/29; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	10	flee	Break off a catch when another observed hit would knock out the lead.
+#11 frame 41048
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 10/29 status 00 bag [83, 85]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#12 frame 49316
+battle trainer wins=1 map=1000 | NIDORAN♂ L7 HP 29/29 RUN AWAY effective [hp,atk,def,spe,spa,spd]=[29, 10, 15, 8, 12, 7] status=00
+vs RHYDON L9 bar 48/48 public types=[4, 5] BST=485
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: SKY ATTACK power=140 acc=90 type=2 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: SKY ATTACK requires a charging turn under ordinary conditions.
+2: POISON GAS power=0 acc=55 type=3 prio=0 PP 40 status ability-adjusted acc=55
+3: BLIZZARD power=120 acc=70 type=15 prio=0 PP 5 special ability-adjusted acc=70
+4: AEROBLAST power=100 acc=95 type=2 prio=0 PP 5 physical ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=13467 transitions=48043 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=4366,clear=695,ko=1276 3:n=5136,value=6158,clear=2310,ko=2595 4:n=5136,value=4962,clear=1951,ko=3007
+Alternative: move4
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=49472 wins=1 status=t47,45: lead fainted

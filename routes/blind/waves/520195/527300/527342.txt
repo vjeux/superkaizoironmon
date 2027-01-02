@@ -1,0 +1,50 @@
+#1 frame 9786
+Bedroom PC withdrawn; bag IDs [22]
+battle lab wins=0 map=4003 | MARILL L5 HP 22/22 THICK FAT effective [hp,atk,def,spe,spa,spd]=[22, 10, 7, 9, 12, 7] status=00
+vs PARAS L8 bar 48/48 public types=[6, 12] BST=285
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+4: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 5 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4
+Tree: nodes=1082 transitions=14559 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=4630,clear=1295,ko=1777 4:n=3072,value=6830,clear=1802,ko=1269
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10717
+battle lab wins=0 map=4003 | MARILL L5 HP 10/22 THICK FAT effective [hp,atk,def,spe,spa,spd]=[22, 10, 7, 6, 12, 7] status=00
+vs PARAS L8 bar 1/48 public types=[6, 12] BST=285
+Exposure: since previous prompt HP 22 -> 10, opposing bar 48 -> 1. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SYNTHESIS power=0 acc=0 type=12 prio=0 PP 5 status ability-adjusted acc=100 unavailable
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+3: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+4: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 4 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=22 heal=50
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move3 move4 item0
+Tree: nodes=62 transitions=10661 predictor=pressure reply-window-loss=Some(12) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=None 3:n=2592,value=12450,clear=2592,ko=0 4:n=1056,value=11608,clear=994,ko=62 5:n=2592,value=11806,clear=2480,ko=112
+Alternative: item0
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11228
+level-up: SILVER WIND power=60 acc=100 type=6 prio=0
+1: SYNTHESIS power=0 acc=0 type=12 prio=0
+2: MIRROR MOVE power=0 acc=0 type=2 prio=0
+3: SLUDGE BOMB power=90 acc=100 type=3 prio=0
+4: BOUNCE power=85 acc=85 type=2 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 25655
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild HITMONTOP L5: flee or spend medicine; HP 2/26 status=40
+item0: id=22 heal=50
+legal: flee item0
+Alternative: flee
+commit	4	item0	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=26612 wins=1 status=sample: lead fainted in field or wild encounter

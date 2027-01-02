@@ -389,6 +389,14 @@ The [stopping-rule study](../FOREST-STOPS.md) rejected two easier walks that gav
 
 The [longer Forest search](../FOREST-EXTEND.md) earned a prospective test in two synthetic screens. It did not affect this wave. Jolteon was caught on the first ball, not at the search limit.
 
+## Wave 520,195: practice the whole segment
+
+[Games 520,195–532,482](520195/README.md): 101,222 reviewed decisions on 12,288 draws, 177 flags, 143 holds and three no-starter records. 364 beat both opening Forest trainers, 191 reached Pewter Gym, 28 beat Brock, five reached Route 25 and none beat Surge. [Rolling review](520195/STRATEGY.md).
+
+[Blissey #524573](520195/524500/524573.txt) reached the third Vermilion Gym trainer with poison, 17/152 HP, a Potion and Berry Juice. It moved first but Thunder did not finish Entei; Sludge Bomb ended the game at 47 wins. The two available 20-HP heals were separate actions in combat, not a free 40-HP recovery. A route policy should consider the cost of arriving here so low, not just optimize the last menu.
+
+The new [entry bank and segment practice](../FRONTIER.md) separate learning from real attempts. There was no 147,456-draw scouting experiment. The earlier [320-step screen](../FOREST-EXTEND.md) is hypothetical only.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

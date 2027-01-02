@@ -1,0 +1,96 @@
+#1 frame 9783
+Bedroom PC withdrawn; bag IDs [179]
+battle lab wins=0 map=4003 | LANTURN L5 HP 24/24 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[24, 14, 15, 14, 14, 6] status=00
+vs SMEARGLE L8 bar 48/48 public types=[0, 0] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=3 slower=8. Not observed enemy speed.
+1: SUPERSONIC power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=71
+2: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2652 transitions=17584 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=4729,clear=331,ko=437 2:n=2304,value=6742,clear=1337,ko=967 3:n=2304,value=5284,clear=1086,ko=1218 4:n=768,value=4513,clear=318,ko=450
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10127
+battle lab wins=0 map=4003 | LANTURN L5 HP 19/24 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[24, 14, 15, 14, 14, 6] status=00
+vs SMEARGLE L8 bar 16/48 public types=[0, 0] BST=250
+Exposure: since previous prompt HP 24 -> 19, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=37 tied=3 slower=8. Not observed enemy speed.
+1: SUPERSONIC power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=71
+2: ICE BEAM power=95 acc=100 type=15 prio=0 PP 9 special ability-adjusted acc=100
+3: FRENZY PLANT power=150 acc=90 type=12 prio=0 PP 5 special ability-adjusted acc=100
+Exposure: a hit with FRENZY PLANT costs the next turn even after a KO if the trainer has another opponent.
+4: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=41 transitions=7704 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=11979,clear=744,ko=24 2:n=2304,value=12450,clear=2304,ko=0 3:n=2304,value=12450,clear=2304,ko=0 4:n=768,value=11872,clear=738,ko=30
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 35206
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LANTURN L7 COMPOUNDEYES [30, 17, 19, 18, 17, 7] ["SUPERSONIC", "ICE BEAM", "FRENZY PLANT", "PURSUIT"] strength=10962
+Checkpoint: crossing-v1 estimated scout minus keep value +0.046078; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [179, 203, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36111
+Forest: RELICANTH L8; commit on capture, without checking its stats | map 1000 level 7 HP 30/30 status 00 bag [179, 203, 13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 8, public BST 485, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 36111
+wild capture: 4 throws in budget, HP 30/30; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 36814
+wild capture: 3 throws in budget, HP 25/30; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 5 HP loss repeats: failed throw or failed escape -> 20 HP; heal 20 then take a hit -> 25 HP; heal then two hits -> 20 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 48743
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild TYRANITAR L8: flee or spend medicine; HP 37/40 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 50064
+battle trainer wins=1 map=1000 | RELICANTH L8 HP 37/40 OVERGROW effective [hp,atk,def,spe,spa,spd]=[40, 16, 36, 8, 13, 8] status=00
+vs MAREEP L9 bar 48/48 public types=[13, 13] BST=280
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+3: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=3186 transitions=34747 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=10523,clear=3781,ko=1355 2:n=5136,value=10219,clear=3691,ko=1445 3:n=2064,value=9701,clear=1419,ko=645
+Alternative: move2
+commit	8	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 50411
+battle trainer wins=1 map=1000 | RELICANTH L8 HP 3/40 OVERGROW effective [hp,atk,def,spe,spa,spd]=[40, 16, 36, 8, 13, 8] status=00
+vs MAREEP L9 bar 32/48 public types=[13, 13] BST=280
+Exposure: since previous prompt HP 37 -> 3, opposing bar 48 -> 32. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: BODY SLAM power=85 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+2: ERUPTION power=150 acc=100 type=10 prio=0 PP 5 special ability-adjusted acc=100
+3: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+4: DISABLE power=0 acc=55 type=0 prio=0 PP 20 status ability-adjusted acc=55
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=59 transitions=13636 predictor=smart-partial reply-window-loss=Some(34) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=4608,value=-798,clear=66,ko=4542 2:n=1536,value=-1000,clear=0,ko=1536 3:n=1536,value=-1000,clear=0,ko=1536 5:n=4608,value=-990,clear=3,ko=4605
+Alternative: item2
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=50516 wins=1 status=t47,45: lead fainted
