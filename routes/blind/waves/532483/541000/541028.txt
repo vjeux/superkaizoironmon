@@ -1,0 +1,110 @@
+#1 frame 9758
+Bedroom PC withdrawn; bag IDs [103]
+battle lab wins=0 map=4003 | SEALEO L5 HP 23/23 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[23, 14, 9, 14, 13, 11] status=00
+vs SEEL L8 bar 48/48 public types=[11, 11] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=100
+4: HYPER FANG power=80 acc=90 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3032 transitions=16925 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=3484,clear=776,ko=1528 2:n=768,value=2133,clear=181,ko=587 3:n=2304,value=4307,clear=917,ko=1387 4:n=768,value=3297,clear=248,ko=520
+Alternative: move1
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10255
+battle lab wins=0 map=4003 | SEALEO L5 HP 23/23 COMPOUNDEYES effective [hp,atk,def,spe,spa,spd]=[23, 14, 9, 14, 13, 11] status=00
+vs SEEL L8 bar 30/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=3 slower=20. Not observed enemy speed.
+1: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+2: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+3: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 24 special ability-adjusted acc=100
+4: HYPER FANG power=80 acc=90 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=652 transitions=13212 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=9086,clear=579,ko=189 2:n=768,value=6351,clear=423,ko=345 3:n=2304,value=10831,clear=2034,ko=270 4:n=2304,value=9462,clear=1802,ko=502
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11058
+level-up: BONE RUSH power=25 acc=80 type=4 prio=0
+1: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact
+2: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact
+3: RAZOR LEAF power=55 acc=95 type=12 prio=0
+4: HYPER FANG power=80 acc=90 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36478
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SEALEO L7 COMPOUNDEYES [28, 17, 11, 17, 17, 13] ["SKY UPPERCUT", "BONE RUSH", "RAZOR LEAF", "HYPER FANG"] strength=17765
+Checkpoint: crossing-v1 estimated scout minus keep value +0.010292; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 28/28 status 00 bag [103, 43, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37376
+Forest: MACHAMP L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [103, 43, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 505, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38125
+Forest: AGGRON L6; commit on capture, without checking its stats | map 1000 level 7 HP 28/28 status 00 bag [103, 43, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 530, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38408
+wild AGGRON L6: flee or spend medicine; HP 15/28 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 38690
+wild AGGRON L6: flee or spend medicine; HP 1/28 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	8	item2	Treat urgent damage or status in battle before attempting another escape.
+#9 frame 40457
+Forest: MACHAMP L6; commit on capture, without checking its stats | map 1000 level 7 HP 21/28 status 00 bag [103, 43]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 505, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 41230
+Forest: MACHAMP L6; commit on capture, without checking its stats | map 1000 level 7 HP 21/28 status 00 bag [103, 43]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 6, public BST 505, encounter 4. Compare potential to capture exposure without seeing stats.
+#11 frame 42307
+Forest: AIPOM L5; commit on capture, without checking its stats | map 1000 level 7 HP 21/28 status 00 bag [103, 43]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 5, public BST 360, encounter 5. Compare potential to capture exposure without seeing stats.
+#12 frame 43000
+Forest: AGGRON L6; commit on capture, without checking its stats | map 1000 level 7 HP 21/28 status 00 bag [103, 43]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 6, public BST 530, encounter 6. Compare potential to capture exposure without seeing stats.
+#13 frame 43773
+Forest: MACHAMP L5; commit on capture, without checking its stats | map 1000 level 7 HP 21/28 status 00 bag [103, 43]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 5, public BST 505, encounter 7. Compare potential to capture exposure without seeing stats.
+#14 frame 44546
+Forest: MACHAMP L8; commit on capture, without checking its stats | map 1000 level 7 HP 21/28 status 00 bag [103, 43]
+legal: catch pass keep
+Alternative: pass
+commit	14	catch	Forest candidate: level 8, public BST 505, encounter 8. Compare potential to capture exposure without seeing stats.
+#15 frame 44546
+wild capture: 4 throws in budget, HP 21/28; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	15	ball	Spend one reserved capture attempt without attacking the wild target.
+#16 frame 45539
+wild capture: 3 throws in budget, HP 1/28; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: ball
+commit	16	flee	Break off a catch when another observed hit would knock out the lead.
+ended: frames=45926 wins=1 status=lead fainted in field or wild encounter

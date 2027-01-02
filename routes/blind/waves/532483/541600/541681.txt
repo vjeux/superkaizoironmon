@@ -1,0 +1,69 @@
+#1 frame 9843
+Bedroom PC withdrawn; bag IDs [68]
+battle lab wins=0 map=4003 | LAPRAS L5 HP 29/29 SWARM effective [hp,atk,def,spe,spa,spd]=[29, 18, 13, 7, 8, 19] status=00
+vs TOTODILE L8 bar 48/48 public types=[11, 11] BST=314
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 20 physical ability-adjusted acc=85
+4: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7552 transitions=24568 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=5210,clear=357,ko=403 2:n=768,value=4936,clear=342,ko=422 3:n=2304,value=6381,clear=1277,ko=1022 4:n=2304,value=6023,clear=1214,ko=1082
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10268
+battle lab wins=0 map=4003 | LAPRAS L5 HP 17/29 SWARM effective [hp,atk,def,spe,spa,spd]=[29, 18, 13, 7, 8, 19] status=00
+vs TOTODILE L8 bar 23/48 public types=[11, 11] BST=314
+Exposure: since previous prompt HP 29 -> 17, opposing bar 48 -> 23. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+2: FLAIL power=1 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+3: MEGA PUNCH power=80 acc=85 type=0 prio=0 contact PP 19 physical ability-adjusted acc=85
+4: ANCIENTPOWER power=60 acc=100 type=5 prio=0 contact PP 5 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=585 transitions=12310 predictor=pressure reply-window-loss=Some(12) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=1393,clear=138,ko=630 2:n=2304,value=5870,clear=1180,ko=1124 3:n=2304,value=3285,clear=737,ko=1567 4:n=768,value=2082,clear=177,ko=591
+Alternative: move3
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 27881
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild DEWGONG L5: flee or spend medicine; HP 25/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 28822
+wild DEWGONG L3: flee or spend medicine; HP 25/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 38365
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LAPRAS L6 SWARM [33, 20, 14, 8, 9, 22] ["CALM MIND", "FLAIL", "MEGA PUNCH", "ANCIENTPOWER"] strength=7952
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 33/33 status 00 bag [68, 13]
+legal: keep scout
+Alternative: keep
+commit	5	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#6 frame 39286
+Forest: SUDOWOODO L6; commit on capture, without checking its stats | map 1000 level 6 HP 33/33 status 00 bag [68, 13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 410, encounter 1. Compare potential to capture exposure without seeing stats.
+#7 frame 39576
+wild SUDOWOODO L6: flee or spend medicine; HP 14/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 39776
+wild SUDOWOODO L6: flee or spend medicine; HP 8/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	8	item1	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=40379 wins=1 status=lead fainted in field or wild encounter

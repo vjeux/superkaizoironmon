@@ -1,0 +1,338 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [215]
+battle lab wins=0 map=4003 | PINSIR L5 HP 26/26 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[26, 16, 13, 13, 11, 12] status=00
+vs RALTS L8 bar 48/48 public types=[14, 14] BST=198
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=5 slower=2. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2252 transitions=17983 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=10629,clear=2006,ko=298 2:n=768,value=8117,clear=526,ko=242 3:n=2304,value=10337,clear=1955,ko=349 4:n=768,value=9929,clear=629,ko=139
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10288
+battle lab wins=0 map=4003 | PINSIR L5 HP 20/26 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[26, 16, 13, 13, 11, 8] status=00
+vs RALTS L8 bar 32/48 public types=[14, 14] BST=198
+Exposure: since previous prompt HP 26 -> 20, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=5 slower=2. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: STRING SHOT power=0 acc=95 type=6 prio=0 PP 40 status ability-adjusted acc=95
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+Exposure: own stages [0, 0, 0, 0, -1] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=262 transitions=12010 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=12032,clear=748,ko=20 2:n=768,value=11957,clear=744,ko=24 3:n=2304,value=12406,clear=2298,ko=6 4:n=2304,value=12118,clear=2259,ko=45
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10966
+level-up: MIST BALL power=70 acc=100 type=14 prio=0
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact
+2: STRING SHOT power=0 acc=95 type=6 prio=0
+3: HYPER BEAM power=150 acc=90 type=0 prio=0
+4: ICY WIND power=55 acc=95 type=15 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36400
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: PINSIR L7 INSOMNIA [33, 20, 16, 17, 13, 15] ["VICEGRIP", "MIST BALL", "HYPER BEAM", "ICY WIND"] strength=15300
+Checkpoint: crossing-v1 estimated scout minus keep value -0.043738; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 33/33 status 00 bag [215, 42, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38124
+wild PELIPPER L5: flee or spend medicine; HP 28/33 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39452
+battle trainer wins=1 map=1000 | PINSIR L7 HP 28/33 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[33, 20, 16, 17, 13, 15] status=00
+vs CRADILY L9 bar 48/48 public types=[5, 12] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 15 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=17258 transitions=59765 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=6883,clear=791,ko=715 2:n=4608,value=7311,clear=2510,ko=2026 3:n=1536,value=6784,clear=783,ko=722 4:n=4608,value=7836,clear=2671,ko=1903
+Alternative: move2
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 39990
+battle trainer wins=1 map=1000 | PINSIR L7 HP 18/33 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[33, 20, 16, 17, 13, 15] status=00
+vs CRADILY L9 bar 33/48 public types=[5, 12] BST=495
+Exposure: since previous prompt HP 28 -> 18, opposing bar 48 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 14 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1546 transitions=33673 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=5883,clear=715,ko=821 2:n=4608,value=7688,clear=2709,ko=1899 3:n=1536,value=5016,clear=626,ko=910 4:n=4608,value=8242,clear=2877,ko=1731
+Alternative: move2
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40460
+battle trainer wins=1 map=1000 | PINSIR L7 HP 18/33 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[33, 20, 16, 17, 13, 15] status=00
+vs CRADILY L9 bar 22/48 public types=[5, 12] BST=495
+Exposure: since previous prompt HP 18 -> 18, opposing bar 33 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 13 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=1125 transitions=33479 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9114,clear=1048,ko=488 2:n=4608,value=9465,clear=3251,ko=1357 3:n=1536,value=7013,clear=832,ko=704 4:n=4608,value=10253,clear=3487,ko=1121
+Alternative: move2
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41027
+battle trainer wins=1 map=1000 | PINSIR L7 HP 18/33 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[33, 20, 16, 8, 13, 15] status=00
+vs CRADILY L9 bar 9/48 public types=[5, 12] BST=495
+Exposure: since previous prompt HP 18 -> 18, opposing bar 22 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 12 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=223 transitions=19643 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10846,clear=1217,ko=319 2:n=4608,value=11387,clear=3816,ko=792 3:n=1536,value=10502,clear=1210,ko=326 4:n=4608,value=13598,clear=4408,ko=200
+Alternative: move2
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 42508
+battle trainer wins=1 map=1000 | PINSIR L10 HP 17/43 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[43, 27, 21, 11, 17, 20] status=00
+vs AGGRON L9 bar 48/48 public types=[8, 5] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 11 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=20737 transitions=62688 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=410,clear=42,ko=1116 2:n=1536,value=553,clear=51,ko=1116 3:n=4608,value=638,clear=193,ko=3281 4:n=4608,value=761,clear=268,ko=3331
+Alternative: move3
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 42961
+battle trainer wins=1 map=1000 | PINSIR L10 HP 17/43 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[43, 27, 21, 11, 17, 20] status=00
+vs AGGRON L9 bar 45/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 17 -> 17, opposing bar 48 -> 45. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 10 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=27711 transitions=77196 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=1776,clear=101,ko=804 2:n=4608,value=1955,clear=366,ko=2429 3:n=4608,value=1990,clear=403,ko=2402 4:n=1536,value=1612,clear=83,ko=826
+Alternative: move2
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 43475
+battle trainer wins=1 map=1000 | PINSIR L10 HP 17/43 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[43, 27, 21, 11, 17, 20] status=00
+vs AGGRON L9 bar 41/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 17 -> 17, opposing bar 45 -> 41. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 5 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 10 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=25853 transitions=77024 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=1002,clear=8,ko=848 2:n=4608,value=1834,clear=379,ko=2508 3:n=4608,value=1391,clear=199,ko=2537 4:n=1536,value=982,clear=5,ko=851
+Alternative: move3
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 43933
+battle trainer wins=1 map=1000 | PINSIR L10 HP 17/43 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[43, 27, 21, 11, 17, 20] status=00
+vs AGGRON L9 bar 38/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 17 -> 17, opposing bar 41 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 10 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=27560 transitions=78206 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=986,clear=0,ko=847 2:n=4608,value=1011,clear=1,ko=2545 3:n=1536,value=967,clear=0,ko=849 4:n=4608,value=1012,clear=1,ko=2545
+Alternative: move2
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 44457
+battle trainer wins=1 map=1000 | PINSIR L10 HP 17/43 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[43, 27, 21, 11, 17, 20] status=00
+vs AGGRON L9 bar 32/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 17 -> 17, opposing bar 38 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 9 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=27416 transitions=77826 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=1538,clear=99,ko=2500 2:n=1536,value=1351,clear=4,ko=847 3:n=1536,value=1294,clear=1,ko=850 4:n=4608,value=1415,clear=43,ko=2536
+Alternative: move4
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 44765
+battle trainer wins=1 map=1000 | PINSIR L10 HP 17/43 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[43, 27, 21, 11, 17, 20] status=00
+vs AGGRON L9 bar 31/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 17 -> 17, opposing bar 32 -> 31. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 4 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 9 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=26214 transitions=78275 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=1278,clear=0,ko=849 2:n=4608,value=1353,clear=1,ko=2543 3:n=1536,value=1292,clear=0,ko=850 4:n=4608,value=1346,clear=2,ko=2545
+Alternative: move4
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 45221
+battle trainer wins=1 map=1000 | PINSIR L10 HP 17/43 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[43, 27, 21, 11, 17, 20] status=00
+vs AGGRON L9 bar 28/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 17 -> 17, opposing bar 31 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 3 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 9 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=26591 transitions=78304 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=1446,clear=3,ko=848 2:n=4608,value=1515,clear=7,ko=2536 3:n=1536,value=1453,clear=1,ko=849 4:n=4608,value=1512,clear=9,ko=2538
+Alternative: move4
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 45675
+battle trainer wins=1 map=1000 | PINSIR L10 HP 17/43 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[43, 27, 21, 11, 17, 20] status=00
+vs AGGRON L9 bar 25/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 17 -> 17, opposing bar 28 -> 25. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 2 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 9 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=24816 transitions=78339 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=1631,clear=8,ko=848 2:n=4608,value=1742,clear=50,ko=2526 3:n=1536,value=1619,clear=6,ko=849 4:n=4608,value=1762,clear=61,ko=2524
+Alternative: move2
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 46199
+battle trainer wins=1 map=1000 | PINSIR L10 HP 17/43 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[43, 27, 21, 11, 17, 20] status=00
+vs AGGRON L9 bar 19/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 17 -> 17, opposing bar 25 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 2 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 8 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=16589 transitions=76839 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=3051,clear=231,ko=809 2:n=1536,value=3167,clear=250,ko=802 3:n=4608,value=3714,clear=1065,ko=2380 4:n=4608,value=4139,clear=1288,ko=2322
+Alternative: move3
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 46651
+battle trainer wins=1 map=1000 | PINSIR L10 HP 17/43 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[43, 27, 21, 11, 17, 20] status=00
+vs AGGRON L9 bar 17/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 17 -> 17, opposing bar 19 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 2 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 4 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 7 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=16083 transitions=77712 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=3516,clear=303,ko=781 2:n=4608,value=4084,clear=1258,ko=2302 3:n=4608,value=4113,clear=1279,ko=2311 4:n=1536,value=3694,clear=341,ko=777
+Alternative: move2
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 47330
+battle trainer wins=1 map=1000 | PINSIR L10 HP 11/43 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[43, 27, 21, 11, 17, 20] status=80
+vs AGGRON L9 bar 13/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 17 -> 11, opposing bar 17 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 2 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 3 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 7 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=3371 transitions=31251 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(2) cure=None weather=None 1:n=864,value=-1000,clear=0,ko=864 2:n=4320,value=-965,clear=12,ko=4308 3:n=864,value=-1000,clear=0,ko=864 4:n=2256,value=-983,clear=3,ko=2253 5:n=4320,value=-854,clear=50,ko=4270
+Alternative: move2
+commit	20	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 48091
+battle trainer wins=1 map=1000 | PINSIR L10 HP 7/43 INSOMNIA effective [hp,atk,def,spe,spa,spd]=[43, 27, 21, 11, 17, 20] status=80
+vs AGGRON L9 bar 13/48 public types=[8, 5] BST=530
+Exposure: since previous prompt HP 11 -> 7, opposing bar 13 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=2 slower=41. Not observed enemy speed.
+1: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 29 physical ability-adjusted acc=100
+2: MIST BALL power=70 acc=100 type=14 prio=0 PP 2 special ability-adjusted acc=100
+3: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 3 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+4: ICY WIND power=55 acc=95 type=15 prio=0 PP 7 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7 transitions=12300 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-1000,clear=0,ko=1536 2:n=4608,value=-1000,clear=0,ko=4608 3:n=4608,value=-1000,clear=0,ko=4608 4:n=1536,value=-1000,clear=0,ko=1536
+Alternative: move2
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=48536 wins=1 status=t47,45: lead fainted

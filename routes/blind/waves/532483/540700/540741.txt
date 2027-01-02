@@ -1,0 +1,67 @@
+#1 frame 9919
+Bedroom PC withdrawn; bag IDs [21]
+battle lab wins=0 map=4003 | QUAGSIRE L5 HP 20/20 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[20, 15, 14, 11, 12, 12] status=00
+vs TYROGUE L8 bar 48/48 public types=[1, 1] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=7 slower=18. Not observed enemy speed.
+1: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+2: TAIL GLOW power=0 acc=100 type=6 prio=0 PP 20 status ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1975 transitions=16924 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2592,value=8159,clear=1776,ko=816 2:n=1056,value=5536,clear=518,ko=538 4:n=2592,value=6908,clear=1536,ko=1056
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10617
+battle lab wins=0 map=4003 | QUAGSIRE L5 HP 14/20 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[20, 15, 14, 11, 12, 12] status=00
+vs TYROGUE L8 bar 11/48 public types=[1, 1] BST=210
+Exposure: since previous prompt HP 20 -> 14, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=7 slower=18. Not observed enemy speed.
+1: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 9 physical ability-adjusted acc=100
+2: TAIL GLOW power=0 acc=100 type=6 prio=0 PP 20 status ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item0: bag id=21 heal=200
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=18 transitions=7671 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 1:n=2304,value=12438,clear=2302,ko=2 2:n=768,value=12295,clear=762,ko=6 4:n=2304,value=12438,clear=2302,ko=2 5:n=768,value=12330,clear=764,ko=4
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 26761
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SQUIRTLE L5: flee or spend medicine; HP 22/24 status=00
+item0: id=21 heal=200
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 27682
+wild SQUIRTLE L6: flee or spend medicine; HP 22/24 status=00
+item0: id=21 heal=200
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 37335
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: QUAGSIRE L7 SAND STREAM [24, 18, 18, 14, 15, 15] ["SLUDGE BOMB", "TAIL GLOW", "MINIMIZE", "THUNDERPUNCH"] strength=13020
+Checkpoint: crossing-v1 estimated scout minus keep value -0.006850; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 24/24 status 00 bag [21, 17, 13]
+legal: keep scout
+Alternative: scout
+commit	5	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#6 frame 40187
+battle trainer wins=1 map=1000 | QUAGSIRE L7 HP 24/24 SAND STREAM effective [hp,atk,def,spe,spa,spd]=[24, 18, 18, 14, 15, 15] status=00
+vs KADABRA L9 bar 48/48 public types=[14, 14] BST=400
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=4 slower=30. Not observed enemy speed.
+1: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+2: TAIL GLOW power=0 acc=100 type=6 prio=0 PP 20 status ability-adjusted acc=100
+3: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100 unavailable
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4
+Tree: nodes=8422 transitions=42642 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=5136,value=9193,clear=3397,ko=1735 2:n=2064,value=8384,clear=1228,ko=835 4:n=5136,value=8846,clear=3294,ko=1830
+Alternative: move4
+commit	6	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=40532 wins=1 status=t47,45: lead fainted

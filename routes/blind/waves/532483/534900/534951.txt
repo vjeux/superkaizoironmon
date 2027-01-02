@@ -1,0 +1,259 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs [77]
+battle lab wins=0 map=4003 | SPOINK L5 HP 18/18 PLUS effective [hp,atk,def,spe,spa,spd]=[18, 14, 14, 11, 9, 9] status=00
+vs NINCADA L8 bar 48/48 public types=[6, 4] BST=266
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=4 slower=26. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 5 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+2: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+4: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3648 transitions=22031 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=6802,clear=1512,ko=1054 2:n=1056,value=3920,clear=392,ko=664 4:n=2592,value=4490,clear=1070,ko=1516
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10493
+battle lab wins=0 map=4003 | SPOINK L5 HP 18/18 PLUS effective [hp,atk,def,spe,spa,spd]=[18, 14, 14, 11, 9, 9] status=00
+vs NINCADA L8 bar 11/48 public types=[6, 4] BST=266
+Exposure: since previous prompt HP 18 -> 18, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=4 slower=26. Not observed enemy speed.
+1: BOUNCE power=85 acc=85 type=2 prio=0 contact PP 4 physical ability-adjusted acc=85
+Exposure: BOUNCE requires a charging turn under ordinary conditions.
+2: DOUBLESLAP power=15 acc=85 type=0 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+4: SWIFT power=60 acc=0 type=0 prio=0 PP 20 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=267 transitions=11257 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2592,value=12211,clear=2558,ko=34 2:n=1056,value=11504,clear=985,ko=71 4:n=2592,value=11665,clear=2444,ko=148
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36279
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SPOINK L6 PLUS [19, 16, 16, 12, 9, 10] ["BOUNCE", "DOUBLESLAP", "THUNDER", "SWIFT"] strength=6000
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 19/19 status 00 bag [77, 183, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37192
+Forest: WIGGLYTUFF L6; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [77, 183, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 6, public BST 425, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37958
+Forest: DEWGONG L5; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [77, 183, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 5, public BST 475, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38831
+Forest: CROBAT L8; commit on capture, without checking its stats | map 1000 level 6 HP 19/19 status 00 bag [77, 183, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 535, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 38831
+wild capture: 4 throws in budget, HP 19/19; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39836
+wild capture: 3 throws in budget, HP 10/19; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 9 HP loss repeats: failed throw or failed escape -> 1 HP; heal 20 then take a hit -> 10 HP; heal then two hits -> 1 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item2
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40653
+wild capture: 2 throws in budget, HP 4/19; a failed throw gives the opponent a turn.
+item2: id=13 heal=20
+Exposure: item2: If the observed 9 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 10 HP; heal then two hits -> 1 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item2
+Alternative: ball
+commit	9	item2	Survive another observed hit before risking a throw.
+#10 frame 41377
+wild capture: 2 throws in budget, HP 19/19; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 54392
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | CROBAT L8 HP 29/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 16, 20, 34, 15, 22] status=00
+vs ARON L9 bar 48/48 public types=[8, 5] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=31558 transitions=82218 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=5645,clear=641,ko=797 3:n=5136,value=6329,clear=1901,ko=1912 4:n=5136,value=6692,clear=2054,ko=1836
+Alternative: move3
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 54918
+battle trainer wins=1 map=1000 | CROBAT L8 HP 22/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 16, 20, 22, 15, 22] status=00
+vs ARON L9 bar 43/48 public types=[8, 5] BST=330
+Exposure: since previous prompt HP 29 -> 22, opposing bar 48 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=2 slower=2. Not observed enemy speed.
+1: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 15 physical ability-adjusted acc=100
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 29 special ability-adjusted acc=100
+Exposure: own stages [0, 0, -1, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=12558 transitions=58309 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=-509,clear=5,ko=1905 3:n=5136,value=-373,clear=72,ko=4728 4:n=5136,value=-399,clear=58,ko=4726
+Alternative: move4
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 55890
+battle trainer wins=1 map=1000 | CROBAT L8 HP 14/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 16, 20, 17, 15, 22] status=00
+vs ARON L9 bar 37/48 public types=[8, 5] BST=330
+Exposure: since previous prompt HP 22 -> 14, opposing bar 43 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=30 tied=6 slower=12. Not observed enemy speed.
+1: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 14 physical ability-adjusted acc=100
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 29 special ability-adjusted acc=100
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=4748 transitions=48608 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=1411,clear=226,ko=1591 3:n=5136,value=2008,clear=927,ko=3955 4:n=5136,value=2026,clear=935,ko=3950
+Alternative: move3
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 56413
+battle trainer wins=1 map=1000 | CROBAT L8 HP 8/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 16, 20, 13, 15, 22] status=00
+vs ARON L9 bar 32/48 public types=[8, 5] BST=330
+Exposure: since previous prompt HP 14 -> 8, opposing bar 37 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=3 slower=28. Not observed enemy speed.
+1: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 14 physical ability-adjusted acc=100
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 28 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -3, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=2857 transitions=52609 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=3819,clear=664,ko=1341 3:n=5136,value=4067,clear=1790,ko=3310 4:n=5136,value=4082,clear=1798,ko=3308
+Alternative: move3
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 56725
+battle trainer wins=1 map=1000 | CROBAT L8 HP 8/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 16, 20, 13, 15, 22] status=00
+vs ARON L9 bar 27/48 public types=[8, 5] BST=330
+Exposure: since previous prompt HP 8 -> 8, opposing bar 32 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=3 slower=28. Not observed enemy speed.
+1: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 14 physical ability-adjusted acc=100
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 27 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -3, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1826 transitions=65453 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8395,clear=1344,ko=718 3:n=5136,value=8609,clear=3412,ko=1724 4:n=5136,value=8521,clear=3384,ko=1752
+Alternative: move4
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 57223
+battle trainer wins=1 map=1000 | CROBAT L8 HP 8/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 16, 20, 13, 15, 22] status=00
+vs ARON L9 bar 24/48 public types=[8, 5] BST=330
+Exposure: since previous prompt HP 8 -> 8, opposing bar 27 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=3 slower=28. Not observed enemy speed.
+1: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 13 physical ability-adjusted acc=100
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 27 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -3, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1338 transitions=57850 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8618,clear=1373,ko=691 3:n=5136,value=8843,clear=3486,ko=1650 4:n=5136,value=8806,clear=3473,ko=1663
+Alternative: move4
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 57883
+battle trainer wins=1 map=1000 | CROBAT L8 HP 8/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 16, 20, 13, 15, 22] status=00
+vs ARON L9 bar 20/48 public types=[8, 5] BST=330
+Exposure: since previous prompt HP 8 -> 8, opposing bar 24 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=3 slower=28. Not observed enemy speed.
+1: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 12 physical ability-adjusted acc=100
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 27 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -3, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=798 transitions=51114 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=8893,clear=1407,ko=657 3:n=5136,value=9102,clear=3568,ko=1568 4:n=5136,value=9009,clear=3538,ko=1598
+Alternative: move4
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 58476
+battle trainer wins=1 map=1000 | CROBAT L8 HP 8/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 16, 20, 13, 15, 22] status=00
+vs ARON L9 bar 15/48 public types=[8, 5] BST=330
+Exposure: since previous prompt HP 8 -> 8, opposing bar 20 -> 15. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=3 slower=28. Not observed enemy speed.
+1: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 11 physical ability-adjusted acc=100
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 27 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -3, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=383 transitions=40370 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=9291,clear=1458,ko=606 3:n=5136,value=9483,clear=3688,ko=1448 4:n=5136,value=9417,clear=3666,ko=1470
+Alternative: move4
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 58973
+battle trainer wins=1 map=1000 | CROBAT L8 HP 8/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 16, 20, 13, 15, 22] status=00
+vs ARON L9 bar 12/48 public types=[8, 5] BST=330
+Exposure: since previous prompt HP 8 -> 8, opposing bar 15 -> 12. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=3 slower=28. Not observed enemy speed.
+1: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 27 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -3, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=211 transitions=34780 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=9458,clear=1479,ko=585 3:n=5136,value=9736,clear=3770,ko=1366 4:n=5136,value=9728,clear=3767,ko=1369
+Alternative: move4
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 59476
+battle trainer wins=1 map=1000 | CROBAT L8 HP 8/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 16, 20, 13, 15, 22] status=00
+vs ARON L9 bar 9/48 public types=[8, 5] BST=330
+Exposure: since previous prompt HP 8 -> 8, opposing bar 12 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=3 slower=28. Not observed enemy speed.
+1: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 27 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -3, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=92 transitions=33364 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12542,clear=1911,ko=153 3:n=5136,value=12678,clear=4790,ko=346 4:n=5136,value=12658,clear=4783,ko=353
+Alternative: move4
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 60070
+battle trainer wins=1 map=1000 | CROBAT L8 HP 8/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 16, 20, 13, 15, 22] status=00
+vs ARON L9 bar 4/48 public types=[8, 5] BST=330
+Exposure: since previous prompt HP 8 -> 8, opposing bar 9 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=3 slower=28. Not observed enemy speed.
+1: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 8 physical ability-adjusted acc=100
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 27 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -3, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=12 transitions=17536 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=12721,clear=1928,ko=136 3:n=5136,value=12800,clear=4810,ko=326 4:n=5136,value=12797,clear=4807,ko=329
+Alternative: move4
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 60560
+battle trainer wins=1 map=1000 | CROBAT L8 HP 2/29 CHLOROPHYLL effective [hp,atk,def,spe,spa,spd]=[29, 16, 20, 13, 15, 22] status=00
+vs ARON L9 bar 1/48 public types=[8, 5] BST=330
+Exposure: since previous prompt HP 8 -> 2, opposing bar 4 -> 1. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=17 tied=3 slower=28. Not observed enemy speed.
+1: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+2: GUILLOTINE power=1 acc=30 type=0 prio=0 contact PP 5 physical ability-adjusted acc=30
+3: SPIKE CANNON power=20 acc=100 type=0 prio=0 PP 7 physical ability-adjusted acc=100
+4: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 27 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, -3, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1 transitions=12336 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=-1000,clear=0,ko=5136 3:n=2064,value=-1000,clear=0,ko=2064 4:n=5136,value=-1000,clear=0,ko=5136
+Alternative: move1
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=60669 wins=1 status=t47,45: lead fainted

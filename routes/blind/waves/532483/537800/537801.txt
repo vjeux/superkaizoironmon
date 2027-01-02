@@ -1,0 +1,238 @@
+#1 frame 9886
+Bedroom PC withdrawn; bag IDs [35]
+battle lab wins=0 map=4003 | HAUNTER L5 HP 25/25 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[25, 16, 14, 6, 8, 12] status=00
+vs BLISSEY L8 bar 48/48 public types=[0, 0] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: DOUBLE TEAM power=0 acc=0 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2615 transitions=16802 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=3072,value=3074,clear=938,ko=2134 4:n=3072,value=2182,clear=734,ko=2338
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10744
+battle lab wins=0 map=4003 | HAUNTER L5 HP 16/25 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[25, 16, 14, 6, 8, 12] status=00
+vs BLISSEY L8 bar 27/48 public types=[0, 0] BST=540
+Exposure: since previous prompt HP 25 -> 16, opposing bar 48 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: DOUBLE TEAM power=0 acc=0 type=0 prio=0 PP 15 status ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 9 physical ability-adjusted acc=100
+3: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 255 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=480 transitions=12782 predictor=pressure reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=3072,value=5504,clear=1490,ko=1582 4:n=3072,value=3466,clear=1024,ko=2048
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 12313
+level-up: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact
+1: DOUBLE TEAM power=0 acc=0 type=0 prio=0
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0
+3: FEATHERDANCE power=0 acc=100 type=2 prio=0
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 39250
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HAUNTER L9 VOLT ABSORB [37, 25, 21, 9, 11, 19] ["SHADOW PUNCH", "SLUDGE BOMB", "FEATHERDANCE", "EARTHQUAKE"] strength=34542
+Checkpoint: crossing-v1 estimated scout minus keep value -0.226332; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 37/37 status 00 bag [35, 216, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 40896
+wild CASCOON L6: flee or spend medicine; HP 36/37 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 42211
+battle trainer wins=1 map=1000 | HAUNTER L9 HP 36/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 25, 21, 9, 11, 19] status=00
+vs KABUTOPS L9 bar 48/48 public types=[5, 11] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=846 transitions=26578 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=13497,clear=1886,ko=178 2:n=5136,value=13418,clear=4673,ko=463 4:n=5136,value=14193,clear=4895,ko=241
+Alternative: move2
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 42562
+battle trainer wins=1 map=1000 | HAUNTER L9 HP 36/37 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[37, 25, 21, 9, 11, 19] status=00
+vs KABUTOPS L9 bar 20/48 public types=[5, 11] BST=495
+Exposure: since previous prompt HP 36 -> 36, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 9 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item2
+Tree: nodes=78 transitions=19567 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15078,clear=5132,ko=4 2:n=2064,value=15074,clear=2063,ko=1 4:n=5136,value=15289,clear=5136,ko=0
+Alternative: move1
+commit	7	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 43674
+battle trainer wins=1 map=1000 | HAUNTER L11 HP 42/43 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[43, 30, 25, 9, 12, 22] status=00
+vs TORKOAL L9 bar 48/48 public types=[10, 10] BST=470
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 10 physical ability-adjusted acc=100
+3: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 0 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=474 transitions=24317 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=14491,clear=6042,ko=102 2:n=6144,value=14739,clear=6113,ko=31
+Alternative: move1
+commit	8	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 44048
+battle trainer wins=1 map=1000 | HAUNTER L11 HP 42/43 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[43, 30, 25, 4, 12, 22] status=00
+vs TORKOAL L9 bar 19/48 public types=[10, 10] BST=470
+Exposure: since previous prompt HP 42 -> 42, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 9 physical ability-adjusted acc=100
+3: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 0 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=11 transitions=14238 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=14958,clear=6135,ko=9 2:n=6144,value=15033,clear=6143,ko=1
+Alternative: move1
+commit	9	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 45075
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 12 HP 46/47 status 00 bag [35, 216, 13, 64]
+legal: press center
+Alternative: center
+commit	10	press	Preserve high health and avoid extra wild encounters on the return trip.
+#11 frame 46200
+battle trainer wins=2 map=1000 | HAUNTER L12 HP 46/47 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[47, 33, 27, 10, 13, 23] status=00
+vs BLISSEY L11 bar 48/48 public types=[0, 0] BST=540
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=2 slower=45. Not observed enemy speed.
+1: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 8 physical ability-adjusted acc=100
+3: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 0 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=709 transitions=27662 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=12288,value=13736,clear=11509,ko=779
+Alternative: move1
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 46987
+battle trainer wins=2 map=1000 | HAUNTER L12 HP 37/47 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[47, 33, 27, 10, 13, 23] status=00
+vs BLISSEY L11 bar 19/48 public types=[0, 0] BST=540
+Exposure: since previous prompt HP 46 -> 37, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=2 slower=45. Not observed enemy speed.
+1: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 7 physical ability-adjusted acc=100
+3: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 0 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 2 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=183 transitions=17498 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=12288,value=13739,clear=11912,ko=376
+Alternative: move1
+commit	12	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 48045
+level-up: MEGA DRAIN power=40 acc=100 type=12 prio=0
+1: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0
+3: FEATHERDANCE power=0 acc=100 type=2 prio=0
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	13	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#14 frame 48620
+battle trainer wins=2 map=1000 | HAUNTER L14 HP 41/53 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[53, 37, 31, 11, 14, 27] status=00
+vs BELLOSSOM L11 bar 48/48 public types=[12, 12] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=1 slower=43. Not observed enemy speed.
+1: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 6 physical ability-adjusted acc=100
+3: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 0 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=769 transitions=22934 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=6144,value=13045,clear=5731,ko=413 2:n=6144,value=13708,clear=5944,ko=200
+Alternative: move1
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 49259
+battle trainer wins=2 map=1000 | HAUNTER L14 HP 23/53 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[53, 37, 31, 11, 14, 27] status=00
+vs BELLOSSOM L11 bar 46/48 public types=[12, 12] BST=480
+Exposure: since previous prompt HP 41 -> 23, opposing bar 48 -> 46. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=1 slower=43. Not observed enemy speed.
+1: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 5 physical ability-adjusted acc=100
+3: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 0 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 item2
+Tree: nodes=193 transitions=19678 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=6144,value=6941,clear=3422,ko=2722 2:n=6144,value=10206,clear=4799,ko=1345
+Alternative: move1
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 49857
+battle trainer wins=2 map=1000 | HAUNTER L14 HP 5/53 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[53, 37, 31, 11, 14, 27] status=00
+vs BELLOSSOM L11 bar 44/48 public types=[12, 12] BST=480
+Exposure: since previous prompt HP 23 -> 5, opposing bar 46 -> 44. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=1 slower=43. Not observed enemy speed.
+1: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 5 physical ability-adjusted acc=100
+3: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 0 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item2: bag id=13 heal=20
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 item2
+Tree: nodes=152 transitions=18146 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(false) asleep=false reflect=false heal=Some(2) cure=None weather=Some(0) 1:n=2064,value=-498,clear=75,ko=1989 2:n=5136,value=331,clear=495,ko=4641 5:n=5136,value=1596,clear=969,ko=4167
+Alternative: move2
+commit	16	item2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 50773
+battle trainer wins=2 map=1000 | HAUNTER L14 HP 11/53 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[53, 37, 31, 11, 14, 27] status=00
+vs BELLOSSOM L11 bar 43/48 public types=[12, 12] BST=480
+Exposure: since previous prompt HP 5 -> 11, opposing bar 44 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=1 slower=43. Not observed enemy speed.
+1: SHADOW PUNCH power=60 acc=0 type=7 prio=0 contact PP 20 physical ability-adjusted acc=100
+2: SLUDGE BOMB power=90 acc=100 type=3 prio=0 PP 5 physical ability-adjusted acc=100
+3: FEATHERDANCE power=0 acc=100 type=2 prio=0 PP 15 status ability-adjusted acc=100
+4: EARTHQUAKE power=100 acc=100 type=4 prio=0 PP 0 physical ability-adjusted acc=100 unavailable
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 3 HP per turn, up to 255 more ticks. Another send-out expected after KO: true.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3
+Tree: nodes=29 transitions=13829 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=6144,value=-401,clear=261,ko=5883 2:n=6144,value=1203,clear=961,ko=5183
+Alternative: move1
+commit	17	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=50892 wins=2 status=done: lead fainted

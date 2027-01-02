@@ -397,6 +397,15 @@ The [longer Forest search](../FOREST-EXTEND.md) earned a prospective test in two
 
 The new [entry bank and segment practice](../FRONTIER.md) separate learning from real attempts. There was no 147,456-draw scouting experiment. The earlier [320-step screen](../FOREST-EXTEND.md) is hypothetical only.
 
+## Wave 532,483: level growth changes the training result
+
+[Games 532,483–544,770](532483/README.md): 12,288 independent assignments, 103,325 decisions, 159 flags, 122 holds and three no-starter records. 440 beat both opening trainers, 238 reached Pewter Gym, 34 beat Brock, ten reached Route 25 and two beat Surge. In the [rolling review](532483/STRATEGY.md) the Boulder totals were 198 versus 189, and one runner in each window entered Celadon Gym.
+
+* [Jolteon #537108](532483/537100/537108.txt) was a physical attacker with Chlorophyll, unlike the earlier special attacker at Giovanni. At 59/202 HP with poison and no Aeroblast PP, it missed Bonemerang against Hariyama, took Sacred Fire and fainted after the poison tick. [Stock badge audit](532483/537100/537108.badges.tsv), 56 wins and 384,310 masks, LE16 SHA-256 `f57f59dd93a12e910f50485cbfeb34270771315e6b25b2184efce4ee13c2f224`.
+* [Lapras #538200](532483/538200/538200.txt) had 92/126 HP but just 37 Special Defense. Ice Beam projected 4,604/4,608 clears against Clefable on Route 9. Clefable moved first and knocked it out with Thunder. The generic pressure model was overconfident in this case. [Stock badge audit](532483/538200/538200.badges.tsv), 49 wins and 342,469 masks, LE16 SHA-256 `50ba646ea3cb9eb79e835fef3f6cb080c759cb3f615820329908fce37cbb1c75`.
+
+The [same practice cases with trainer XP](../FRONTIER.md) reduced the estimated advantage of two extra levels at Pewter from roughly 4× to 2×. This illustrates why a synthetic gain needs calibration before a real route change. Neither calibration run altered the live controller.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

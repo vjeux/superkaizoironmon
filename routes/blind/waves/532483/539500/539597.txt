@@ -1,0 +1,68 @@
+#1 frame 9845
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | CARVANHA L5 HP 19/19 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[19, 11, 8, 10, 13, 9] status=00
+vs ZUBAT L8 bar 48/48 public types=[3, 2] BST=245
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=6 slower=29. Not observed enemy speed.
+1: THIEF power=40 acc=100 type=17 prio=0 contact PP 10 special ability-adjusted acc=100
+2: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+3: ACID power=40 acc=100 type=3 prio=0 PP 30 physical ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 5 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2497 transitions=15171 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=842,clear=319,ko=1985 2:n=768,value=244,clear=72,ko=696 3:n=768,value=175,clear=68,ko=700 4:n=2304,value=1517,clear=435,ko=1869
+Alternative: move1
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10352
+battle lab wins=0 map=4003 | CARVANHA L5 HP 19/19 WATER VEIL effective [hp,atk,def,spe,spa,spd]=[19, 11, 8, 10, 13, 9] status=00
+vs ZUBAT L8 bar 14/48 public types=[3, 2] BST=245
+Exposure: since previous prompt HP 19 -> 19, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=6 slower=29. Not observed enemy speed.
+1: THIEF power=40 acc=100 type=17 prio=0 contact PP 10 special ability-adjusted acc=100
+2: SUPERPOWER power=120 acc=100 type=1 prio=0 contact PP 5 physical ability-adjusted acc=100
+3: ACID power=40 acc=100 type=3 prio=0 PP 30 physical ability-adjusted acc=100
+4: SACRED FIRE power=100 acc=95 type=10 prio=0 PP 4 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=245 transitions=9862 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=10116,clear=1910,ko=394 2:n=768,value=8572,clear=549,ko=219 3:n=768,value=8552,clear=548,ko=220 4:n=2304,value=11291,clear=2108,ko=196
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 16579
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild ALTARIA L5: flee or spend medicine; HP 3/21 status=40
+item0: id=22 heal=50
+legal: flee item0
+Alternative: flee
+commit	3	item0	Treat urgent damage or status in battle before attempting another escape.
+#4 frame 26494
+wild WOOPER L5: flee or spend medicine; HP 11/21 status=40
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27366
+wild ALTARIA L3: flee or spend medicine; HP 11/21 status=40
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 36948
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: CARVANHA L6 WATER VEIL [21, 12, 9, 12, 15, 10] ["THIEF", "SUPERPOWER", "ACID", "SACRED FIRE"] strength=10908
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 21/21 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 37853
+Forest: MUK L6; commit on capture, without checking its stats | map 1000 level 6 HP 21/21 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 500, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 38626
+Forest: FLAAFFY L8; commit on capture, without checking its stats | map 1000 level 6 HP 21/21 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 8, public BST 365, encounter 2. Compare potential to capture exposure without seeing stats.
+ended: frames=38849 wins=1 status=lead fainted in field or wild encounter
