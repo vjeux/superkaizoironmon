@@ -1,0 +1,84 @@
+#1 frame 9837
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | HARIYAMA L5 HP 26/26 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[26, 8, 15, 14, 7, 17] status=00
+vs SILCOON L8 bar 48/48 public types=[6, 6] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=3 slower=1. Not observed enemy speed.
+1: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 10 physical ability-adjusted acc=80
+2: SAND TOMB power=15 acc=70 type=4 prio=0 PP 15 physical ability-adjusted acc=70
+3: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3267 transitions=18753 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=11414,clear=2139,ko=165 2:n=768,value=9706,clear=617,ko=151 3:n=768,value=10393,clear=656,ko=112 4:n=2304,value=10535,clear=1994,ko=310
+Alternative: move4
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10856
+battle lab wins=0 map=4003 | HARIYAMA L5 HP 25/26 WATER ABSORB effective [hp,atk,def,spe,spa,spd]=[26, 8, 15, 14, 7, 17] status=00
+vs SILCOON L8 bar 13/48 public types=[6, 6] BST=205
+Exposure: since previous prompt HP 26 -> 25, opposing bar 48 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=44 tied=3 slower=1. Not observed enemy speed.
+1: ROCK BLAST power=25 acc=80 type=5 prio=0 PP 9 physical ability-adjusted acc=80
+2: SAND TOMB power=15 acc=70 type=4 prio=0 PP 15 physical ability-adjusted acc=70
+3: BUBBLEBEAM power=65 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: VICEGRIP power=55 acc=100 type=0 prio=0 contact PP 30 physical ability-adjusted acc=100
+Exposure: observed weather damage, estimate 1 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=309 transitions=11080 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2304,value=12329,clear=2286,ko=18 2:n=768,value=11785,clear=734,ko=34 3:n=768,value=12296,clear=762,ko=6 4:n=2304,value=12300,clear=2287,ko=17
+Alternative: move4
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36783
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HARIYAMA L7 WATER ABSORB [32, 9, 19, 18, 8, 23] ["ROCK BLAST", "SAND TOMB", "BUBBLEBEAM", "VICEGRIP"] strength=10260
+Checkpoint: crossing-v1 estimated scout minus keep value +0.062178; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 32/32 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37711
+Forest: MACHOP L8; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 8, public BST 305, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 38489
+Forest: HUNTAIL L8; commit on capture, without checking its stats | map 1000 level 7 HP 32/32 status 00 bag [13]
+legal: catch pass keep
+Alternative: pass
+commit	5	catch	Forest candidate: level 8, public BST 485, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38489
+wild capture: 4 throws in budget, HP 32/32; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	6	ball	Spend one reserved capture attempt without attacking the wild target.
+#7 frame 39202
+wild capture: 3 throws in budget, HP 32/32; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 40005
+wild capture: 2 throws in budget, HP 26/32; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+Exposure: item0: If the observed 6 HP loss repeats: failed throw or failed escape -> 20 HP; heal 20 then take a hit -> 26 HP; heal then two hits -> 20 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40980
+wild capture: 1 throws in budget, HP 22/32; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+Exposure: item0: If the observed 6 HP loss repeats: failed throw or failed escape -> 16 HP; heal 20 then take a hit -> 26 HP; heal then two hits -> 20 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item0
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 41845
+wild HUNTAIL L8: flee or spend medicine; HP 14/32 status=08
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 41996
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 14/32 status 08 bag [13]
+legal: press center
+Alternative: press
+commit	11	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+ended: frames=43920 wins=1 status=v26,26: lead fainted in field or wild encounter

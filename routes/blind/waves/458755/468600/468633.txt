@@ -1,0 +1,149 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [217]
+battle lab wins=0 map=4003 | POLIWRATH L5 HP 28/28 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[28, 9, 9, 13, 19, 12] status=00
+vs SWINUB L8 bar 48/48 public types=[15, 4] BST=250
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=8 slower=11. Not observed enemy speed.
+1: DREAM EATER power=100 acc=100 type=14 prio=0 PP 15 special ability-adjusted acc=100
+2: AMNESIA power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6734 transitions=24844 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=4403,clear=1045,ko=1512 3:n=2592,value=5015,clear=1166,ko=1407 4:n=1056,value=3253,clear=338,ko=716
+Alternative: move2
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10346
+battle lab wins=0 map=4003 | POLIWRATH L5 HP 28/28 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[28, 13, 9, 13, 19, 12] status=00
+vs SWINUB L8 bar 22/48 public types=[15, 4] BST=250
+Exposure: since previous prompt HP 28 -> 28, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=29 tied=8 slower=11. Not observed enemy speed.
+1: DREAM EATER power=100 acc=100 type=14 prio=0 PP 15 special ability-adjusted acc=100
+2: AMNESIA power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 34 physical ability-adjusted acc=95
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=753 transitions=11790 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=1056,value=7768,clear=693,ko=363 3:n=2592,value=9665,clear=2061,ko=531 4:n=2592,value=9646,clear=2056,ko=536
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36325
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: POLIWRATH L7 MAGMA ARMOR [35, 10, 10, 17, 25, 15] ["DREAM EATER", "AMNESIA", "METAL CLAW", "HYPER BEAM"] strength=3740
+Checkpoint: crossing-v1 estimated scout minus keep value +0.023148; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 35/35 status 00 bag [217, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37227
+Forest: AGGRON L5; commit on capture, without checking its stats | map 1000 level 7 HP 35/35 status 00 bag [217, 13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 5, public BST 530, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37996
+Forest: AGGRON L6; commit on capture, without checking its stats | map 1000 level 7 HP 35/35 status 00 bag [217, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 530, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38769
+Forest: AGGRON L8; commit on capture, without checking its stats | map 1000 level 7 HP 35/35 status 00 bag [217, 13]
+legal: catch pass keep
+Alternative: pass
+commit	6	catch	Forest candidate: level 8, public BST 530, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 38769
+wild capture: 4 throws in budget, HP 35/35; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	7	ball	Spend one reserved capture attempt without attacking the wild target.
+#8 frame 39604
+wild capture: 3 throws in budget, HP 21/35; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 14 HP loss repeats: failed throw or failed escape -> 7 HP; heal 20 then take a hit -> 21 HP; heal then two hits -> 7 HP. Success avoids that reply. No odds assumed.
+legal: ball flee item1
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 40297
+wild capture: 2 throws in budget, HP 8/35; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+Exposure: item1: If the observed 14 HP loss repeats: failed throw or failed escape -> 0 HP; heal 20 then take a hit -> 14 HP; heal then two hits -> 0 HP. Success avoids that reply. No odds assumed.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee item1
+Alternative: ball
+commit	9	item1	Survive another observed hit before risking a throw.
+#10 frame 40974
+wild capture: 2 throws in budget, HP 28/35; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 41689
+wild capture: 1 throws in budget, HP 28/35; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	11	ball	Spend one reserved capture attempt without attacking the wild target.
+#12 frame 42743
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 3/35 status 00 bag [217]
+legal: press center
+Alternative: press
+commit	12	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#13 frame 51037
+battle trainer wins=1 map=1000 | POLIWRATH L7 HP 35/35 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[35, 10, 10, 17, 25, 15] status=00
+vs BALTOY L9 bar 48/48 public types=[4, 14] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=4 slower=8. Not observed enemy speed.
+1: DREAM EATER power=100 acc=100 type=14 prio=0 PP 15 special ability-adjusted acc=100
+2: AMNESIA power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=21480 transitions=69568 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=6370,clear=2302,ko=2044 3:n=2064,value=6295,clear=977,ko=898 4:n=5136,value=6362,clear=2439,ko=2210
+Alternative: move4
+commit	13	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 51467
+battle trainer wins=1 map=1000 | POLIWRATH L7 HP 23/35 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[35, 10, 10, 17, 25, 30] status=00
+vs BALTOY L9 bar 48/48 public types=[4, 14] BST=300
+Exposure: since previous prompt HP 35 -> 23, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=4 slower=8. Not observed enemy speed.
+1: DREAM EATER power=100 acc=100 type=14 prio=0 PP 15 special ability-adjusted acc=100
+2: AMNESIA power=0 acc=0 type=14 prio=0 PP 19 status ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, 0, 2] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=11602 transitions=58069 predictor=smart-partial reply-window-loss=Some(12) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=3065,clear=1341,ko=3397 3:n=5136,value=2056,clear=1042,ko=3872 4:n=2064,value=1819,clear=393,ko=1609
+Alternative: move3
+commit	14	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 52039
+battle trainer wins=1 map=1000 | POLIWRATH L7 HP 13/35 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[35, 10, 10, 17, 16, 45] status=00
+vs BALTOY L9 bar 48/48 public types=[4, 14] BST=300
+Exposure: since previous prompt HP 23 -> 13, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=4 slower=8. Not observed enemy speed.
+1: DREAM EATER power=100 acc=100 type=14 prio=0 PP 15 special ability-adjusted acc=100
+2: AMNESIA power=0 acc=0 type=14 prio=0 PP 18 status ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, -1, 4] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3961 transitions=40544 predictor=smart-partial reply-window-loss=Some(10) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 2:n=5136,value=874,clear=698,ko=4396 3:n=2064,value=416,clear=211,ko=1839 4:n=5136,value=498,clear=557,ko=4548
+Alternative: move4
+commit	15	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 52608
+battle trainer wins=1 map=1000 | POLIWRATH L7 HP 6/35 MAGMA ARMOR effective [hp,atk,def,spe,spa,spd]=[35, 10, 10, 17, 12, 60] status=00
+vs BALTOY L9 bar 48/48 public types=[4, 14] BST=300
+Exposure: since previous prompt HP 13 -> 6, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=36 tied=4 slower=8. Not observed enemy speed.
+1: DREAM EATER power=100 acc=100 type=14 prio=0 PP 15 special ability-adjusted acc=100
+2: AMNESIA power=0 acc=0 type=14 prio=0 PP 17 status ability-adjusted acc=100
+3: METAL CLAW power=50 acc=95 type=8 prio=0 contact PP 35 physical ability-adjusted acc=95
+4: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+Exposure: own stages [0, 0, 0, -2, 6] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=61 transitions=13415 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 3:n=6144,value=-995,clear=2,ko=6142 4:n=6144,value=-956,clear=20,ko=6124
+Alternative: move3
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=52846 wins=1 status=t47,45: lead fainted

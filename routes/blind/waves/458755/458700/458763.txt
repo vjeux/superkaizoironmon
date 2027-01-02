@@ -1,0 +1,118 @@
+#1 frame 9819
+Bedroom PC withdrawn; bag IDs [20]
+battle lab wins=0 map=4003 | BELDUM L5 HP 22/22 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[22, 6, 10, 8, 12, 12] status=00
+vs SHARPEDO L8 bar 48/48 public types=[11, 17] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: MILK DRINK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 20 physical ability-adjusted acc=90
+4: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=1287 transitions=13826 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=1903,clear=230,ko=826 3:n=2592,value=4789,clear=1121,ko=1471 4:n=2592,value=2942,clear=765,ko=1827
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10231
+battle lab wins=0 map=4003 | BELDUM L5 HP 16/22 ROCK HEAD effective [hp,atk,def,spe,spa,spd]=[22, 6, 10, 8, 12, 12] status=00
+vs SHARPEDO L8 bar 18/48 public types=[11, 17] BST=460
+Exposure: since previous prompt HP 22 -> 16, opposing bar 48 -> 18. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: BIND power=15 acc=75 type=0 prio=0 contact PP 20 physical ability-adjusted acc=75
+2: MILK DRINK power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: SONICBOOM power=1 acc=90 type=0 prio=0 PP 19 physical ability-adjusted acc=90
+4: RAZOR LEAF power=55 acc=95 type=12 prio=0 PP 25 special ability-adjusted acc=95
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=20 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4 item0
+Tree: nodes=302 transitions=11075 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=768,value=11442,clear=714,ko=54 3:n=2304,value=11982,clear=2225,ko=79 4:n=768,value=11299,clear=705,ko=63 5:n=2304,value=11644,clear=2176,ko=128
+Alternative: item0
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 25142
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild CLEFAIRY L6: flee or spend medicine; HP 27/29 status=00
+item0: id=20 heal=999
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26733
+wild CLEFAIRY L5: flee or spend medicine; HP 27/29 status=00
+item0: id=20 heal=999
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 27710
+wild CLEFAIRY L5: flee or spend medicine; HP 27/29 status=00
+item0: id=20 heal=999
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 37230
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BELDUM L8 ROCK HEAD [29, 6, 13, 10, 16, 16] ["BIND", "MILK DRINK", "SONICBOOM", "RAZOR LEAF"] strength=4550
+Checkpoint: crossing-v1 estimated scout minus keep value +0.033934; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 29/29 status 00 bag [20, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 38227
+Forest: OMANYTE L8; commit on capture, without checking its stats | map 1000 level 8 HP 29/29 status 00 bag [20, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 8, public BST 355, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 38823
+wild OMANYTE L8: flee or spend medicine; HP 4/29 status=00
+item0: id=20 heal=999
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: flee
+commit	8	item1	Treat urgent damage or status in battle before attempting another escape.
+#9 frame 39524
+wild OMANYTE L8: flee or spend medicine; HP 24/29 status=00
+item0: id=20 heal=999
+legal: flee item0
+Alternative: item0
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 39836
+wild OMANYTE L8: flee or spend medicine; HP 24/29 status=00
+item0: id=20 heal=999
+legal: flee item0
+Alternative: item0
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 40598
+Forest: OMANYTE L5; commit on capture, without checking its stats | map 1000 level 8 HP 24/29 status 00 bag [20]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 5, public BST 355, encounter 2. Compare potential to capture exposure without seeing stats.
+#12 frame 40598
+wild OMANYTE L5: flee or spend medicine; HP 24/29 status=00
+item0: id=20 heal=999
+legal: flee item0
+Alternative: item0
+commit	12	flee	Avoid exposure and preserve medicine on a wild encounter.
+#13 frame 41335
+Forest: VIGOROTH L6; commit on capture, without checking its stats | map 1000 level 8 HP 24/29 status 00 bag [20]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 6, public BST 440, encounter 3. Compare potential to capture exposure without seeing stats.
+#14 frame 41335
+wild VIGOROTH L6: flee or spend medicine; HP 24/29 status=00
+item0: id=20 heal=999
+legal: flee item0
+Alternative: item0
+commit	14	flee	Avoid exposure and preserve medicine on a wild encounter.
+#15 frame 42192
+Forest: OMANYTE L8; commit on capture, without checking its stats | map 1000 level 8 HP 24/29 status 00 bag [20]
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 8, public BST 355, encounter 4. Compare potential to capture exposure without seeing stats.
+#16 frame 42192
+wild OMANYTE L8: flee or spend medicine; HP 24/29 status=00
+item0: id=20 heal=999
+legal: flee item0
+Alternative: item0
+commit	16	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=42512 wins=1 status=lead fainted in field or wild encounter

@@ -1,0 +1,157 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [20]
+battle lab wins=0 map=4003 | URSARING L5 HP 23/23 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[23, 10, 15, 6, 20, 15] status=00
+vs TOGEPI L8 bar 48/48 public types=[0, 0] BST=245
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=2430 transitions=18068 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=6304,clear=1682,ko=1390 4:n=3072,value=7810,clear=2026,ko=1046
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10265
+battle lab wins=0 map=4003 | URSARING L5 HP 23/23 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[23, 10, 15, 6, 20, 15] status=00
+vs TOGEPI L8 bar 26/48 public types=[0, 0] BST=245
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: HAIL power=0 acc=0 type=15 prio=0 PP 10 status ability-adjusted acc=100
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move4
+Tree: nodes=531 transitions=13082 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=9727,clear=2461,ko=611 4:n=3072,value=9904,clear=2500,ko=572
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11121
+level-up: EXTRASENSORY power=80 acc=100 type=14 prio=0
+1: HAIL power=0 acc=0 type=15 prio=0
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact
+3: SPIT UP power=100 acc=100 type=0 prio=0
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36788
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: URSARING L7 VOLT ABSORB [29, 13, 19, 8, 26, 19] ["EXTRASENSORY", "METEOR MASH", "SPIT UP", "BLAZE KICK"] strength=19456
+Checkpoint: crossing-v1 estimated scout minus keep value -0.085548; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 29/29 status 00 bag [20, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38615
+wild PSYDUCK L9: flee or spend medicine; HP 26/29 status=00
+item0: id=20 heal=999
+item1: id=13 heal=20
+legal: flee item0 item1
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 40008
+battle trainer wins=1 map=1000 | URSARING L7 HP 26/29 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[29, 13, 19, 8, 26, 19] status=00
+vs KYOGRE L9 bar 48/48 public types=[11, 11] BST=670
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=20 heal=999
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0 item1
+Tree: nodes=25045 transitions=68485 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=6185,clear=1965,ko=2103 2:n=1536,value=4958,clear=499,ko=775 4:n=4608,value=5240,clear=1613,ko=2271 5:n=1536,value=4000,clear=434,ko=902
+Alternative: move4
+commit	6	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40245
+battle trainer wins=1 map=1000 | URSARING L7 HP 26/29 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[29, 13, 19, 8, 26, 19] status=01
+vs KYOGRE L9 bar 48/48 public types=[11, 11] BST=670
+Exposure: since previous prompt HP 26 -> 26, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=20 heal=999
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0 item1
+Tree: nodes=34173 transitions=80104 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=4692,clear=1257,ko=1894 2:n=1536,value=4443,clear=385,ko=643 4:n=4608,value=4597,clear=1218,ko=1906 5:n=1536,value=3514,clear=312,ko=741
+Alternative: move4
+commit	7	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40469
+battle trainer wins=1 map=1000 | URSARING L7 HP 17/29 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[29, 13, 19, 8, 26, 19] status=01
+vs KYOGRE L9 bar 48/48 public types=[11, 11] BST=670
+Exposure: since previous prompt HP 26 -> 17, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=20 heal=999
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0 item1
+Tree: nodes=29158 transitions=70674 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=2653,clear=879,ko=2885 2:n=4608,value=2508,clear=821,ko=2908 4:n=1536,value=2513,clear=276,ko=963 5:n=1536,value=1893,clear=233,ko=1074
+Alternative: move2
+commit	8	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 40714
+battle trainer wins=1 map=1000 | URSARING L7 HP 24/29 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[29, 13, 19, 8, 26, 19] status=01
+vs KYOGRE L9 bar 48/48 public types=[11, 11] BST=670
+Exposure: since previous prompt HP 17 -> 24, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=20 heal=999
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0 item1
+Tree: nodes=38480 transitions=84758 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=4647,clear=1350,ko=1932 2:n=1536,value=4162,clear=393,ko=674 4:n=4608,value=4363,clear=1250,ko=1988 5:n=1536,value=2214,clear=272,ko=1045
+Alternative: move4
+commit	9	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 40936
+battle trainer wins=1 map=1000 | URSARING L7 HP 16/29 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[29, 13, 19, 8, 26, 19] status=01
+vs KYOGRE L9 bar 48/48 public types=[11, 11] BST=670
+Exposure: since previous prompt HP 24 -> 16, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 30 special ability-adjusted acc=100
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=20 heal=999
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0 item1
+Tree: nodes=37743 transitions=84180 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=4481,clear=1284,ko=1893 2:n=1536,value=4080,clear=379,ko=656 4:n=4608,value=4214,clear=1185,ko=1934 5:n=1536,value=3591,clear=372,ko=786
+Alternative: move4
+commit	10	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 41259
+battle trainer wins=1 map=1000 | URSARING L7 HP 8/29 VOLT ABSORB effective [hp,atk,def,spe,spa,spd]=[29, 13, 19, 8, 26, 19] status=00
+vs KYOGRE L9 bar 41/48 public types=[11, 11] BST=670
+Exposure: since previous prompt HP 16 -> 8, opposing bar 48 -> 41. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: EXTRASENSORY power=80 acc=100 type=14 prio=0 PP 29 special ability-adjusted acc=100
+2: METEOR MASH power=100 acc=85 type=8 prio=0 contact PP 10 physical ability-adjusted acc=85
+3: SPIT UP power=100 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100 unavailable
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=20 heal=999
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move4 item0 item1
+Tree: nodes=19872 transitions=72861 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=4608,value=6667,clear=2403,ko=2143 2:n=1536,value=5869,clear=692,ko=761 4:n=4608,value=6333,clear=2259,ko=2198 5:n=1536,value=5835,clear=712,ko=794
+Alternative: move4
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=41378 wins=1 status=t47,45: lead fainted

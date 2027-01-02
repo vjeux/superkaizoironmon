@@ -1,0 +1,45 @@
+#1 frame 10023
+Bedroom PC withdrawn; bag IDs [22]
+battle lab wins=0 map=4003 | MAROWAK L5 HP 19/19 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[19, 15, 13, 7, 18, 11] status=00
+vs MACHOP L8 bar 48/48 public types=[1, 1] BST=305
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: CONFUSION power=50 acc=100 type=14 prio=0 PP 25 special ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2161 transitions=15371 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=5183,clear=356,ko=412 2:n=2304,value=5621,clear=1143,ko=1161 3:n=768,value=4541,clear=319,ko=449 4:n=2304,value=6068,clear=1219,ko=1085
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10429
+battle lab wins=0 map=4003 | MAROWAK L5 HP 16/19 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[19, 15, 13, 7, 18, 11] status=00
+vs MACHOP L8 bar 20/48 public types=[1, 1] BST=305
+Exposure: since previous prompt HP 19 -> 16, opposing bar 48 -> 20. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: GIGA DRAIN power=60 acc=100 type=12 prio=0 PP 5 special ability-adjusted acc=100
+2: ICE BEAM power=95 acc=100 type=15 prio=0 PP 10 special ability-adjusted acc=100
+3: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+4: CONFUSION power=50 acc=100 type=14 prio=0 PP 24 special ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=22 heal=50
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=103 transitions=9002 predictor=pressure reply-window-loss=Some(3) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=1152,value=12169,clear=1132,ko=20 2:n=2208,value=12286,clear=2183,ko=25 3:n=432,value=12029,clear=420,ko=12 4:n=2208,value=12297,clear=2183,ko=25 5:n=432,value=11915,clear=417,ko=15
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 15261
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SWALOT L5: flee or spend medicine; HP 8/23 status=00
+item0: id=22 heal=50
+legal: flee item0
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 15460
+wild SWALOT L5: flee or spend medicine; HP 5/23 status=00
+item0: id=22 heal=50
+legal: flee item0
+Alternative: flee
+commit	4	item0	Treat urgent damage or status in battle before attempting another escape.
+ended: frames=26988 wins=1 status=sample: lead fainted in field or wild encounter

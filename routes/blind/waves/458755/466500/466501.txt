@@ -1,0 +1,51 @@
+#1 frame 9787
+Bedroom PC withdrawn; bag IDs [98]
+battle lab wins=0 map=4003 | MAGBY L5 HP 21/21 LIMBER effective [hp,atk,def,spe,spa,spd]=[21, 6, 15, 8, 15, 12] status=00
+vs IGGLYBUFF L8 bar 48/48 public types=[0, 0] BST=210
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=6 slower=40. Not observed enemy speed.
+1: TRANSFORM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1340 transitions=15913 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=6034,clear=1619,ko=1453 4:n=3072,value=8112,clear=2091,ko=981
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10146
+battle lab wins=0 map=4003 | MAGBY L5 HP 13/21 LIMBER effective [hp,atk,def,spe,spa,spd]=[21, 6, 15, 8, 15, 12] status=00
+vs IGGLYBUFF L8 bar 10/48 public types=[0, 0] BST=210
+Exposure: since previous prompt HP 21 -> 13, opposing bar 48 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=6 slower=40. Not observed enemy speed.
+1: TRANSFORM power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: MINIMIZE power=0 acc=0 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: AIR CUTTER power=55 acc=95 type=2 prio=0 PP 25 physical ability-adjusted acc=95
+4: BLAZE KICK power=85 acc=90 type=10 prio=0 contact PP 9 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=66 transitions=9160 predictor=pressure+seen-priority reply-window-loss=Some(8) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=2480,clear=797,ko=2275 4:n=3072,value=10785,clear=2692,ko=380
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 25625
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild EXEGGUTOR L3: flee or spend medicine; HP 1/23 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	3	item1	Treat urgent damage or status in battle before attempting another escape.
+#4 frame 36718
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MAGBY L6 LIMBER [23, 7, 17, 9, 17, 13] ["TRANSFORM", "MINIMIZE", "AIR CUTTER", "BLAZE KICK"] strength=8775
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 23/23 status 00 bag [98]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37573
+Forest: WAILMER L6; commit on capture, without checking its stats | map 1000 level 6 HP 23/23 status 00 bag [98]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 400, encounter 1. Compare potential to capture exposure without seeing stats.
+ended: frames=37969 wins=1 status=lead fainted in field or wild encounter

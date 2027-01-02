@@ -347,6 +347,16 @@ The most interesting choice was [decision 135](434179/442700/442747.txt): accept
 
 The run advanced from 18 victories to 29. In Misty's Gym, Nidoking repeatedly used Double Team and survived with five columns on its bar. Sacred Fire was empty; Feraligatr chose Petal Dance at 5/136 HP. Sludge Bomb landed first. No replay of the loss or change to the original held row. The [verified extension](446467/continued-453671/index.tsv) preserved all 209,198 earlier masks, LE16 SHA-256 `a7be467698aaf04037178d3b166f90c96aa4645c532657d18c86872346112243`, and all 93 previous decisions. [Whole tape](446467/continued-453671/453671.route) · [165 choices reviewed](446467/continued-453671/453671.tsv). Both cores matched through frame 289,048, check stream SHA-256 `3b4099e3055a7f435974151c82b9e311da77b7aed54ea179ad3c1f897a3d14d5`. New games use the basement guard from 507,907.
 
+## Wave 458,755: two full windows, still no measured badge gain
+
+[Games 458,755–471,042](458755/README.md) had 106,372 reviewed decisions, 181 flagged runs, 149 holds and two no-starter records across 12,288 assignments. 424 beat Rick and Doug, 235 reached Pewter Gym, 40 beat Brock, five reached Route 25 and one beat Surge.
+
+[The rolling comparison](458755/STRATEGY.md) now has complete evidence on both sides. In two adjacent groups of 73,728 originals, first-two wins went from 2,609 to 2,577, Pewter arrivals from 1,432 to 1,431, Boulder Badges from 200 to 198, and Route 25 menus from 28 to 25. There is no clear badge gain. One Celadon arrival does not change that. The newer window includes 4,548 confirmed losses after the lab but before the first Forest battle menu, which a trainer-only search cannot address.
+
+[Blastoise 469,120](458755/469100/469120.txt) was badly poisoned. It beat Beedrill with Ice Punch at 1/149 HP and fainted before the next trainer. [Stock audit](458755/469100/469120.badges.tsv): 60 victories and three badges in 412,710 frames, LE16 SHA-256 `2b725a7df738f407bd2d63abe3409fb684d2aef906aa27c44c96be01eeec6564`. [Tauros 465,022](458755/465000/465022.txt) had 49 trainer wins but was still in Vermilion Gym. Its [separate stock audit](458755/465000/465022.badges.tsv) confirms only two badges. Trainer wins are not a badge counter.
+
+[Snorlax 463,754](458755/463700/463754.txt) exhausted all three attacks against Gengar. Milk Drink still had PP but was prohibited. [Typhlosion 463,588](458755/463500/463588.txt) also had zero attack PP in Misty's Gym, but its remaining move, Destiny Bond, was excluded by the controller. These are distinct kinds of holds. Neither is a confirmed faint.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.

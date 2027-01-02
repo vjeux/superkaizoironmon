@@ -1,0 +1,69 @@
+#1 frame 9829
+Bedroom PC withdrawn; bag IDs [187]
+battle lab wins=0 map=4003 | BELLSPROUT L5 HP 23/23 LEVITATE effective [hp,atk,def,spe,spa,spd]=[23, 13, 9, 8, 10, 9] status=00
+vs GROWLITHE L8 bar 48/48 public types=[10, 10] BST=350
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 10 special ability-adjusted acc=85
+2: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=3466 transitions=17028 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=1656,clear=459,ko=1845 2:n=2304,value=1636,clear=458,ko=1846 3:n=768,value=834,clear=106,ko=662 4:n=768,value=245,clear=72,ko=696
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10338
+battle lab wins=0 map=4003 | BELLSPROUT L5 HP 23/23 LEVITATE effective [hp,atk,def,spe,spa,spd]=[23, 13, 9, 8, 10, 9] status=00
+vs GROWLITHE L8 bar 3/48 public types=[10, 10] BST=350
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: MUDDY WATER power=95 acc=85 type=11 prio=0 PP 9 special ability-adjusted acc=85
+2: SAND-ATTACK power=0 acc=100 type=4 prio=0 PP 15 status ability-adjusted acc=100
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HEAT WAVE power=100 acc=90 type=10 prio=0 PP 10 special ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=69 transitions=7372 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=12139,clear=2252,ko=52 2:n=768,value=10478,clear=658,ko=110 3:n=2304,value=12450,clear=2304,ko=0 4:n=768,value=11964,clear=741,ko=27
+Alternative: move1
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10789
+level-up: WEATHER BALL power=50 acc=100 type=0 prio=0
+1: MUDDY WATER power=95 acc=85 type=11 prio=0
+2: SAND-ATTACK power=0 acc=100 type=4 prio=0
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact
+4: HEAT WAVE power=100 acc=90 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 24764
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild capture: 5 throws in budget, HP 28/28; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	4	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#5 frame 25553
+wild capture: 4 throws in budget, HP 28/28; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	5	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#6 frame 26321
+wild capture: 3 throws in budget, HP 28/28; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	6	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#7 frame 29144
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+wild MURKROW L5: flee or spend medicine; HP 11/28 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 29992
+wild MURKROW L5: flee or spend medicine; HP 11/28 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	8	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=30187 wins=1 status=n: lead fainted in field or wild encounter

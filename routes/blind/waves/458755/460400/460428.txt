@@ -1,0 +1,55 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [63]
+battle lab wins=0 map=4003 | POLITOED L5 HP 27/27 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[27, 8, 12, 15, 11, 16] status=00
+vs SKITTY L8 bar 48/48 public types=[0, 0] BST=260
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+2: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+3: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=6641 transitions=24076 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=5037,clear=481,ko=575 2:n=2592,value=7654,clear=1687,ko=905 4:n=2592,value=6845,clear=1531,ko=1060
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10153
+battle lab wins=0 map=4003 | POLITOED L5 HP 21/27 RAIN DISH effective [hp,atk,def,spe,spa,spd]=[27, 8, 12, 15, 11, 16] status=00
+vs SKITTY L8 bar 26/48 public types=[0, 0] BST=260
+Exposure: since previous prompt HP 27 -> 21, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=3 slower=5. Not observed enemy speed.
+1: OVERHEAT power=140 acc=90 type=10 prio=0 contact PP 5 special ability-adjusted acc=90
+2: WATER PULSE power=60 acc=100 type=11 prio=0 PP 19 special ability-adjusted acc=100
+3: CAMOUFLAGE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+4: HORN ATTACK power=65 acc=100 type=0 prio=0 contact PP 25 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=311 transitions=13090 predictor=pressure+seen-priority reply-window-loss=Some(6) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1056,value=11529,clear=989,ko=67 2:n=2592,value=12335,clear=2579,ko=13 4:n=2592,value=12215,clear=2557,ko=35
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 36220
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: POLITOED L6 RAIN DISH [31, 8, 14, 17, 12, 18] ["OVERHEAT", "WATER PULSE", "CAMOUFLAGE", "HORN ATTACK"] strength=15946
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 31/31 status 00 bag [63, 13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 37153
+Forest: WEEZING L8; commit on capture, without checking its stats | map 1000 level 6 HP 31/31 status 00 bag [63, 13]
+legal: catch pass keep
+Alternative: pass
+commit	4	catch	Forest candidate: level 8, public BST 490, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37153
+wild capture: 4 throws in budget, HP 31/31; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	5	ball	Spend one reserved capture attempt without attacking the wild target.
+#6 frame 48996
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild WEEZING L8: flee or spend medicine; HP 19/38 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+ended: frames=49195 wins=1 status=t47,45: lead fainted in field or wild encounter

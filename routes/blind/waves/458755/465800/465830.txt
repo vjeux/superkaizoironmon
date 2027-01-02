@@ -1,0 +1,563 @@
+#1 frame 9825
+Bedroom PC withdrawn; bag IDs [215]
+battle lab wins=0 map=4003 | GENGAR L5 HP 25/25 POISON POINT effective [hp,atk,def,spe,spa,spd]=[25, 9, 11, 9, 18, 18] status=00
+vs DUSTOX L8 bar 48/48 public types=[6, 3] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1883 transitions=15012 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=6043,clear=405,ko=363 2:n=768,value=5110,clear=352,ko=416 3:n=2304,value=6239,clear=1249,ko=1055 4:n=2304,value=8246,clear=1590,ko=714
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10232
+battle lab wins=0 map=4003 | GENGAR L5 HP 19/25 POISON POINT effective [hp,atk,def,spe,spa,spd]=[25, 9, 11, 9, 18, 18] status=00
+vs DUSTOX L8 bar 21/48 public types=[6, 3] BST=385
+Exposure: since previous prompt HP 25 -> 19, opposing bar 48 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=449 transitions=12602 predictor=pressure reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=12075,clear=751,ko=17 2:n=2304,value=11983,clear=2237,ko=67 3:n=768,value=12043,clear=749,ko=19 4:n=2304,value=12393,clear=2296,ko=8
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11100
+level-up: FAKE TEARS power=0 acc=100 type=17 prio=0
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact
+2: SILVER WIND power=60 acc=100 type=6 prio=0
+3: HYPER VOICE power=90 acc=100 type=0 prio=0
+4: FIRE BLAST power=120 acc=85 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36247
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: GENGAR L8 POISON POINT [34, 13, 14, 11, 26, 27] ["PURSUIT", "SILVER WIND", "HYPER VOICE", "FIRE BLAST"] strength=18480
+Checkpoint: crossing-v1 estimated scout minus keep value -0.071951; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 8 HP 34/34 status 00 bag [215, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 37789
+wild CHANSEY L6: flee or spend medicine; HP 26/34 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39106
+battle trainer wins=1 map=1000 | GENGAR L8 HP 26/34 POISON POINT effective [hp,atk,def,spe,spa,spd]=[34, 13, 14, 11, 26, 27] status=00
+vs MAROWAK L9 bar 48/48 public types=[4, 4] BST=425
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=3965 transitions=39841 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12261,clear=1327,ko=208 2:n=1536,value=12097,clear=1315,ko=220 3:n=4608,value=12063,clear=3921,ko=685 4:n=4608,value=12413,clear=4008,ko=598
+Alternative: move3
+commit	6	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 39391
+battle trainer wins=1 map=1000 | GENGAR L8 HP 20/34 POISON POINT effective [hp,atk,def,spe,spa,spd]=[34, 13, 14, 11, 26, 27] status=00
+vs MAROWAK L9 bar 4/48 public types=[4, 4] BST=425
+Exposure: since previous prompt HP 26 -> 20, opposing bar 48 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=19 transitions=12548 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13224,clear=4302,ko=306 2:n=1536,value=13202,clear=1435,ko=101 3:n=4608,value=13224,clear=4302,ko=306 4:n=1536,value=13097,clear=1427,ko=109
+Alternative: move1
+commit	7	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 40534
+battle trainer wins=1 map=1000 | GENGAR L10 HP 21/41 POISON POINT effective [hp,atk,def,spe,spa,spd]=[41, 15, 17, 13, 32, 32] status=00
+vs GLOOM L9 bar 48/48 public types=[12, 3] BST=395
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=3 slower=33. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=774 transitions=24434 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12832,clear=1419,ko=117 2:n=1536,value=12727,clear=1411,ko=125 3:n=4608,value=12732,clear=4227,ko=381 4:n=4608,value=13595,clear=4447,ko=161
+Alternative: move3
+commit	8	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 41752
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 24/44 status 00 bag [215, 13, 180]
+legal: press center
+Alternative: press
+commit	9	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#10 frame 49766
+battle trainer wins=2 map=1000 | GENGAR L11 HP 44/44 POISON POINT effective [hp,atk,def,spe,spa,spd]=[44, 16, 18, 14, 35, 35] status=00
+vs OCTILLERY L11 bar 48/48 public types=[11, 11] BST=480
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=15859 transitions=61482 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12365,clear=1305,ko=219 2:n=1536,value=12209,clear=1293,ko=230 3:n=4608,value=12517,clear=3960,ko=621 4:n=4608,value=12398,clear=3930,ko=654
+Alternative: move4
+commit	10	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 50265
+battle trainer wins=2 map=1000 | GENGAR L11 HP 39/44 POISON POINT effective [hp,atk,def,spe,spa,spd]=[44, 16, 18, 14, 52, 35] status=00
+vs OCTILLERY L11 bar 48/48 public types=[11, 11] BST=480
+Exposure: since previous prompt HP 44 -> 39, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=17557 transitions=57269 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11638,clear=3751,ko=769 2:n=1536,value=11270,clear=1216,ko=290 3:n=1536,value=11390,clear=1227,ko=285 4:n=4608,value=11704,clear=3769,ko=752
+Alternative: move1
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 50668
+battle trainer wins=2 map=1000 | GENGAR L11 HP 39/44 POISON POINT effective [hp,atk,def,spe,spa,spd]=[44, 16, 18, 14, 52, 35] status=00
+vs OCTILLERY L11 bar 27/48 public types=[11, 11] BST=480
+Exposure: since previous prompt HP 39 -> 39, opposing bar 48 -> 27. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=2 slower=39. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=542 transitions=28541 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14460,clear=4484,ko=124 2:n=1536,value=14378,clear=1492,ko=44 3:n=4608,value=14440,clear=4484,ko=124 4:n=1536,value=14442,clear=1494,ko=42
+Alternative: move3
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 51606
+battle trainer wins=2 map=1000 | GENGAR L12 HP 42/47 POISON POINT effective [hp,atk,def,spe,spa,spd]=[47, 17, 19, 15, 55, 38] status=00
+vs GRUMPIG L11 bar 48/48 public types=[14, 14] BST=470
+Tempo prior (equal priority, 48 hypothetical spreads): faster=9 tied=2 slower=37. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 19 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 1, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=932 transitions=26797 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13917,clear=4323,ko=285 2:n=1536,value=13871,clear=1445,ko=91 3:n=1536,value=13775,clear=1435,ko=101 4:n=4608,value=14163,clear=4403,ko=205
+Alternative: move1
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 52101
+battle trainer wins=2 map=1000 | GENGAR L12 HP 25/47 POISON POINT effective [hp,atk,def,spe,spa,spd]=[47, 17, 19, 10, 55, 38] status=00
+vs GRUMPIG L11 bar 14/48 public types=[14, 14] BST=470
+Exposure: since previous prompt HP 42 -> 25, opposing bar 48 -> 14. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 19 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 1, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=53 transitions=14711 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12841,clear=4185,ko=423 2:n=1536,value=12683,clear=1387,ko=149 3:n=1536,value=12385,clear=1358,ko=178 4:n=4608,value=12676,clear=4147,ko=461
+Alternative: move4
+commit	14	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 52756
+level-up: FRUSTRATION power=1 acc=100 type=0 prio=0 contact
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact
+2: SILVER WIND power=60 acc=100 type=6 prio=0
+3: HYPER VOICE power=90 acc=100 type=0 prio=0
+4: FIRE BLAST power=120 acc=85 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	15	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#16 frame 53319
+battle trainer wins=2 map=1000 | GENGAR L14 HP 31/53 POISON POINT effective [hp,atk,def,spe,spa,spd]=[53, 19, 21, 11, 64, 44] status=00
+vs SLAKOTH L11 bar 48/48 public types=[0, 0] BST=280
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=3 slower=38. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 18 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, -1, 1, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=489 transitions=22603 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14017,clear=4553,ko=55 2:n=1536,value=13844,clear=1507,ko=29 3:n=1536,value=13948,clear=1512,ko=24 4:n=4608,value=14243,clear=4595,ko=13
+Alternative: move1
+commit	16	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 53986
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 14 HP 22/53 status 00 bag [215, 13, 180]
+legal: press center
+Alternative: press
+commit	17	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#18 frame 63485
+battle trainer wins=3 map=1000 | GENGAR L14 HP 53/53 POISON POINT effective [hp,atk,def,spe,spa,spd]=[53, 19, 21, 17, 43, 44] status=00
+vs AIPOM L11 bar 48/48 public types=[0, 0] BST=360
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1181 transitions=25742 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14420,clear=1502,ko=34 2:n=1536,value=14364,clear=1499,ko=37 3:n=4608,value=14461,clear=4507,ko=101 4:n=4608,value=14788,clear=4561,ko=47
+Alternative: move3
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 63924
+battle trainer wins=3 map=1000 | GENGAR L14 HP 53/53 POISON POINT effective [hp,atk,def,spe,spa,spd]=[53, 19, 21, 17, 43, 44] status=00
+vs AIPOM L11 bar 11/48 public types=[0, 0] BST=360
+Exposure: since previous prompt HP 53 -> 53, opposing bar 48 -> 11. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=3 slower=25. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=154 transitions=15039 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14702,clear=1516,ko=20 2:n=1536,value=14864,clear=1531,ko=5 3:n=4608,value=15058,clear=4601,ko=7 4:n=4608,value=14915,clear=4580,ko=28
+Alternative: move4
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 64982
+battle trainer wins=3 map=1000 | GENGAR L15 HP 55/56 POISON POINT effective [hp,atk,def,spe,spa,spd]=[56, 20, 23, 18, 45, 46] status=00
+vs UMBREON L12 bar 48/48 public types=[17, 17] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=2576 transitions=31420 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=12428,clear=1340,ko=196 2:n=4608,value=13749,clear=4384,ko=224 3:n=1536,value=13134,clear=1403,ko=133 4:n=4608,value=13994,clear=4429,ko=178
+Alternative: move2
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 65797
+level-up: OUTRAGE power=90 acc=100 type=16 prio=0 contact
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact
+2: SILVER WIND power=60 acc=100 type=6 prio=0
+3: HYPER VOICE power=90 acc=100 type=0 prio=0
+4: FIRE BLAST power=120 acc=85 type=10 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	21	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#22 frame 66134
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 16 HP 58/59 status 00 bag [215, 13, 180, 36]
+legal: press center
+Alternative: center
+commit	22	press	Preserve high health and avoid extra wild encounters on the return trip.
+#23 frame 67846
+wild PILOSWINE L6: flee or spend medicine; HP 58/59 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	23	flee	Avoid exposure and preserve medicine on a wild encounter.
+#24 frame 68962
+battle trainer wins=4 map=1000 | GENGAR L16 HP 58/59 POISON POINT effective [hp,atk,def,spe,spa,spd]=[59, 22, 24, 18, 48, 49] status=00
+vs RATTATA L11 bar 48/48 public types=[0, 0] BST=253
+Tempo prior (equal priority, 48 hypothetical spreads): faster=39 tied=1 slower=8. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 3 special ability-adjusted acc=85
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=436 transitions=21124 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14983,clear=1533,ko=3 2:n=1536,value=14927,clear=1533,ko=3 3:n=4608,value=15061,clear=4608,ko=0 4:n=4608,value=15231,clear=4607,ko=1
+Alternative: move3
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 69499
+battle trainer wins=4 map=1000 | GENGAR L16 HP 58/59 POISON POINT effective [hp,atk,def,spe,spa,spd]=[59, 22, 24, 18, 48, 49] status=00
+vs MASQUERAIN L11 bar 48/48 public types=[6, 2] BST=414
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 2 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=838 transitions=22432 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14532,clear=1515,ko=21 2:n=1536,value=14442,clear=1510,ko=24 3:n=4608,value=14635,clear=4572,ko=34 4:n=4608,value=14978,clear=4587,ko=20
+Alternative: move3
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 70417
+battle trainer wins=4 map=1000 | GENGAR L16 HP 48/59 POISON POINT effective [hp,atk,def,spe,spa,spd]=[59, 11, 24, 18, 48, 49] status=10
+vs REGIROCK L11 bar 48/48 public types=[5, 5] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 1 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=13912 transitions=52587 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=6078,clear=2122,ko=2198 2:n=2256,value=4394,clear=862,ko=1394 3:n=864,value=3999,clear=306,ko=558 4:n=4320,value=5980,clear=2091,ko=2229 5:n=864,value=4073,clear=310,ko=554
+Alternative: move4
+commit	26	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 70750
+battle trainer wins=4 map=1000 | GENGAR L16 HP 37/59 POISON POINT effective [hp,atk,def,spe,spa,spd]=[59, 11, 24, 18, 48, 49] status=10
+vs REGIROCK L11 bar 34/48 public types=[5, 5] BST=580
+Exposure: since previous prompt HP 48 -> 37, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 19 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 1 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=1675 transitions=44491 predictor=pressure reply-window-loss=Some(4) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4320,value=13177,clear=4257,ko=63 2:n=864,value=12470,clear=820,ko=44 3:n=864,value=12270,clear=810,ko=54 4:n=2256,value=13164,clear=2210,ko=46 5:n=4320,value=13233,clear=4272,ko=48
+Alternative: move1
+commit	27	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 71706
+battle trainer wins=4 map=1000 | GENGAR L16 HP 47/59 POISON POINT effective [hp,atk,def,spe,spa,spd]=[59, 11, 24, 18, 48, 49] status=10
+vs REGIROCK L11 bar 34/48 public types=[5, 5] BST=580
+Exposure: since previous prompt HP 37 -> 47, opposing bar 34 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 19 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 1 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1020 transitions=37480 predictor=pressure reply-window-loss=Some(3) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13744,clear=4583,ko=25 2:n=1536,value=13222,clear=1491,ko=45 3:n=1536,value=13039,clear=1475,ko=61 4:n=4608,value=13736,clear=4562,ko=46
+Alternative: move4
+commit	28	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 72101
+battle trainer wins=4 map=1000 | GENGAR L16 HP 35/59 POISON POINT effective [hp,atk,def,spe,spa,spd]=[59, 11, 24, 18, 48, 49] status=10
+vs REGIROCK L11 bar 21/48 public types=[5, 5] BST=580
+Exposure: since previous prompt HP 47 -> 35, opposing bar 34 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 18 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 1 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=340 transitions=27500 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=13709,clear=4592,ko=16 2:n=1536,value=12939,clear=1480,ko=56 3:n=1536,value=12780,clear=1467,ko=69 4:n=4608,value=13666,clear=4577,ko=31
+Alternative: move4
+commit	29	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 73007
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 17 HP 36/62 status 10 bag [215, 180, 36]
+legal: press center
+Alternative: press
+commit	30	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#31 frame 87310
+battle trainer wins=5 map=1000 | GENGAR L17 HP 48/62 POISON POINT effective [hp,atk,def,spe,spa,spd]=[62, 23, 25, 19, 51, 52] status=00
+vs LEDIAN L14 bar 48/48 public types=[6, 2] BST=390
+Tempo prior (equal priority, 48 hypothetical spreads): faster=16 tied=2 slower=30. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=697 transitions=22638 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13071,clear=1413,ko=123 2:n=1536,value=12976,clear=1406,ko=130 3:n=4608,value=13181,clear=4275,ko=333 4:n=4608,value=14339,clear=4541,ko=67
+Alternative: move3
+commit	31	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 97780
+Route 22 rival: trade a full-health optional battle for XP before the locked Pewter gym | map 3001 level 18 HP 65/65 status 00 bag [215, 208, 180, 36]
+legal: rival skip
+Alternative: skip
+commit	32	rival	Take the two level-14 opponents for XP, then heal before the eight-foe Pewter commitment.
+#33 frame 100079
+battle trainer wins=6 map=3041 | GENGAR L18 HP 65/65 POISON POINT effective [hp,atk,def,spe,spa,spd]=[65, 24, 26, 20, 54, 55] status=00
+vs CYNDAQUIL L14 bar 48/48 public types=[10, 10] BST=309
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=2 slower=22. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+legal: move1 move2 move3 move4
+Tree: nodes=1766 transitions=30220 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14672,clear=1521,ko=15 2:n=1536,value=14380,clear=1509,ko=27 3:n=4608,value=14896,clear=4600,ko=8 4:n=4608,value=14777,clear=4579,ko=29
+Alternative: move4
+commit	33	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 100420
+battle trainer wins=6 map=3041 | GENGAR L18 HP 65/65 POISON POINT effective [hp,atk,def,spe,spa,spd]=[65, 24, 26, 20, 54, 55] status=00
+vs CYNDAQUIL L14 bar 32/48 public types=[10, 10] BST=309
+Exposure: since previous prompt HP 65 -> 65, opposing bar 48 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=24 tied=2 slower=22. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+legal: move1 move2 move3 move4
+Tree: nodes=788 transitions=24782 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=15116,clear=4605,ko=3 2:n=1536,value=14786,clear=1524,ko=12 3:n=1536,value=15042,clear=1534,ko=2 4:n=4608,value=15163,clear=4604,ko=4
+Alternative: move1
+commit	34	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 100986
+battle trainer wins=6 map=3041 | GENGAR L18 HP 65/65 POISON POINT effective [hp,atk,def,spe,spa,spd]=[65, 24, 26, 20, 54, 55] status=00
+vs DUSTOX L14 bar 48/48 public types=[6, 3] BST=385
+Tempo prior (equal priority, 48 hypothetical spreads): faster=18 tied=2 slower=28. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 9 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=592 transitions=21976 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=14496,clear=1505,ko=31 2:n=1536,value=14393,clear=1499,ko=37 3:n=4608,value=14664,clear=4566,ko=42 4:n=4608,value=15050,clear=4584,ko=23
+Alternative: move3
+commit	35	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 118745
+battle trainer wins=7 map=6002 | GENGAR L19 HP 69/69 POISON POINT effective [hp,atk,def,spe,spa,spd]=[69, 25, 27, 21, 57, 58] status=00
+vs ELECTABUZZ L15 bar 48/48 public types=[13, 13] BST=490
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=1 slower=35. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=2811 transitions=31192 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=13084,clear=1341,ko=195 2:n=1536,value=13186,clear=1358,ko=178 3:n=4608,value=13865,clear=4238,ko=370 4:n=4608,value=14534,clear=4404,ko=204
+Alternative: move3
+commit	36	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#37 frame 119114
+battle trainer wins=7 map=6002 | GENGAR L19 HP 62/69 POISON POINT effective [hp,atk,def,spe,spa,spd]=[69, 25, 27, 21, 57, 58] status=00
+vs ELECTABUZZ L15 bar 48/48 public types=[13, 13] BST=490
+Exposure: since previous prompt HP 69 -> 62, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=1 slower=35. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=8738 transitions=39006 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=10342,clear=1111,ko=425 2:n=1536,value=10331,clear=1115,ko=421 3:n=4608,value=10835,clear=3471,ko=1136 4:n=4608,value=11538,clear=3659,ko=948
+Alternative: move3
+commit	37	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#38 frame 119457
+battle trainer wins=7 map=6002 | GENGAR L19 HP 55/69 POISON POINT effective [hp,atk,def,spe,spa,spd]=[69, 25, 27, 21, 57, 58] status=00
+vs ELECTABUZZ L15 bar 48/48 public types=[13, 13] BST=490
+Exposure: since previous prompt HP 62 -> 55, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=1 slower=35. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=8322 transitions=38157 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=9214,clear=1012,ko=524 2:n=1536,value=9267,clear=1022,ko=514 3:n=4608,value=10008,clear=3270,ko=1338 4:n=4608,value=10878,clear=3506,ko=1102
+Alternative: move3
+commit	38	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#39 frame 119813
+battle trainer wins=7 map=6002 | GENGAR L19 HP 48/69 POISON POINT effective [hp,atk,def,spe,spa,spd]=[69, 25, 27, 21, 57, 58] status=00
+vs ELECTABUZZ L15 bar 48/48 public types=[13, 13] BST=490
+Exposure: since previous prompt HP 55 -> 48, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=1 slower=35. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=7313 transitions=36592 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=8502,clear=952,ko=584 2:n=1536,value=8255,clear=931,ko=605 3:n=4608,value=8925,clear=2977,ko=1631 4:n=4608,value=9795,clear=3217,ko=1391
+Alternative: move3
+commit	39	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#40 frame 120142
+battle trainer wins=7 map=6002 | GENGAR L19 HP 36/69 POISON POINT effective [hp,atk,def,spe,spa,spd]=[69, 25, 27, 21, 57, 58] status=00
+vs ELECTABUZZ L15 bar 48/48 public types=[13, 13] BST=490
+Exposure: since previous prompt HP 48 -> 36, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=12 tied=1 slower=35. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 5 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=6481 transitions=39376 predictor=pressure reply-window-loss=Some(5) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=11232,clear=1239,ko=297 2:n=1536,value=11055,clear=1226,ko=310 3:n=4608,value=11331,clear=3740,ko=868 4:n=4608,value=11660,clear=3822,ko=786
+Alternative: move3
+commit	40	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#41 frame 120924
+battle trainer wins=7 map=6002 | GENGAR L19 HP 36/69 POISON POINT effective [hp,atk,def,spe,spa,spd]=[69, 25, 27, 21, 57, 58] status=00
+vs RAICHU L17 bar 48/48 public types=[13, 13] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=1 slower=37. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=3397 transitions=32650 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=8410,clear=960,ko=576 2:n=1536,value=8163,clear=937,ko=598 3:n=4608,value=8949,clear=3042,ko=1565 4:n=4608,value=9992,clear=3337,ko=1270
+Alternative: move3
+commit	41	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#42 frame 121158
+battle trainer wins=7 map=6002 | GENGAR L19 HP 36/69 POISON POINT effective [hp,atk,def,spe,spa,spd]=[69, 25, 27, 21, 57, 58] status=01
+vs RAICHU L17 bar 48/48 public types=[13, 13] BST=475
+Exposure: since previous prompt HP 36 -> 36, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=1 slower=37. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=11493 transitions=46643 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=5074,clear=618,ko=883 2:n=1536,value=5011,clear=612,ko=888 3:n=4608,value=5366,clear=1946,ko=2558 4:n=4608,value=5656,clear=2029,ko=2476
+Alternative: move3
+commit	42	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#43 frame 121616
+battle trainer wins=7 map=6002 | GENGAR L19 HP 15/69 POISON POINT effective [hp,atk,def,spe,spa,spd]=[69, 25, 27, 21, 57, 58] status=01
+vs RAICHU L17 bar 48/48 public types=[13, 13] BST=475
+Exposure: since previous prompt HP 36 -> 15, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=1 slower=37. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=1808 transitions=20022 predictor=pressure reply-window-loss=Some(21) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=-211,clear=83,ko=1453 2:n=1536,value=-252,clear=79,ko=1457 3:n=4608,value=-279,clear=227,ko=4381 4:n=4608,value=-45,clear=299,ko=4309
+Alternative: move3
+commit	43	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+#44 frame 122063
+battle trainer wins=7 map=6002 | GENGAR L19 HP 4/69 POISON POINT effective [hp,atk,def,spe,spa,spd]=[69, 25, 27, 21, 57, 58] status=01
+vs RAICHU L17 bar 48/48 public types=[13, 13] BST=475
+Exposure: since previous prompt HP 15 -> 4, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=10 tied=1 slower=37. Not observed enemy speed.
+1: PURSUIT power=40 acc=100 type=17 prio=0 contact PP 20 special ability-adjusted acc=100
+2: SILVER WIND power=60 acc=100 type=6 prio=0 PP 5 physical ability-adjusted acc=100
+3: HYPER VOICE power=90 acc=100 type=0 prio=0 PP 10 physical ability-adjusted acc=100
+4: FIRE BLAST power=120 acc=85 type=10 prio=0 PP 4 special ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+legal: move1 move2 move3 move4
+Tree: nodes=250 transitions=15231 predictor=pressure reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-952,clear=15,ko=4593 2:n=1536,value=-990,clear=1,ko=1535 3:n=1536,value=-990,clear=1,ko=1535 4:n=4608,value=-713,clear=90,ko=4518
+Alternative: move1
+commit	44	move4	Maximize survival against 48 hypothetical spreads; protect PP and medicine through the next forced fights.
+ended: frames=122171 wins=7 status=done: lead fainted

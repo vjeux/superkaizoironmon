@@ -1,0 +1,242 @@
+#1 frame 9744
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | ARIADOS L5 HP 22/22 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[22, 10, 9, 14, 8, 17] status=00
+vs CYNDAQUIL L8 bar 48/48 public types=[10, 10] BST=309
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=5 slower=18. Not observed enemy speed.
+1: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4654 transitions=20091 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=4304,clear=1033,ko=1559 3:n=1056,value=3379,clear=348,ko=708 4:n=2592,value=3735,clear=924,ko=1668
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10232
+battle lab wins=0 map=4003 | ARIADOS L5 HP 11/22 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[22, 10, 9, 14, 8, 17] status=00
+vs CYNDAQUIL L8 bar 20/48 public types=[10, 10] BST=309
+Exposure: since previous prompt HP 22 -> 11, opposing bar 48 -> 20. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=5 slower=18. Not observed enemy speed.
+1: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 19 physical ability-adjusted acc=85
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=85 transitions=9828 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 2:n=2592,value=9714,clear=2065,ko=527 3:n=2592,value=2083,clear=596,ko=1996 4:n=1056,value=1933,clear=231,ko=825
+Alternative: move3
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10948
+level-up: GUILLOTINE power=1 acc=30 type=0 prio=0 contact
+1: SANDSTORM power=0 acc=0 type=5 prio=0
+2: BONE CLUB power=65 acc=85 type=4 prio=0
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36010
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: ARIADOS L6 LIQUID OOZE [24, 12, 11, 17, 8, 19] ["SANDSTORM", "BONE CLUB", "BRICK BREAK", "HEADBUTT"] strength=10846
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 24/24 status 00 bag [66, 13]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 36925
+Forest: NIDOKING L6; commit on capture, without checking its stats | map 1000 level 6 HP 24/24 status 00 bag [66, 13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 495, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 37379
+wild NIDOKING L6: flee or spend medicine; HP 22/24 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 38158
+Forest: NIDOKING L8; commit on capture, without checking its stats | map 1000 level 6 HP 22/24 status 00 bag [66, 13]
+legal: catch pass keep
+Alternative: pass
+commit	7	catch	Forest candidate: level 8, public BST 495, encounter 2. Compare potential to capture exposure without seeing stats.
+#8 frame 38158
+wild capture: 4 throws in budget, HP 22/24; a failed throw gives the opponent a turn.
+item1: id=13 heal=20
+legal: ball flee item1
+Alternative: flee
+commit	8	ball	Spend one reserved capture attempt without attacking the wild target.
+#9 frame 43412
+wild LEDYBA L9: flee or spend medicine; HP 22/24 status=00
+item1: id=13 heal=20
+item2: id=27 heal=60
+legal: flee item1 item2
+Alternative: item1
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 44882
+battle trainer wins=1 map=1000 | ARIADOS L6 HP 22/24 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[24, 12, 11, 17, 8, 19] status=00
+vs LATIAS L9 bar 48/48 public types=[16, 14] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item2: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=26315 transitions=59807 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=4608,value=1492,clear=333,ko=2983 3:n=1536,value=1312,clear=94,ko=1000 4:n=4608,value=1561,clear=349,ko=2971 5:n=1536,value=980,clear=89,ko=1092
+Alternative: move2
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 45093
+battle trainer wins=1 map=1000 | ARIADOS L6 HP 22/24 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[24, 12, 11, 17, 8, 19] status=00
+vs LATIAS L9 bar 42/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 22 -> 22, opposing bar 48 -> 42. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 14 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item2: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=19201 transitions=58884 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=4608,value=3723,clear=1275,ko=2970 3:n=1536,value=3421,clear=372,ko=991 4:n=4608,value=3906,clear=1356,ko=2951 5:n=1536,value=2660,clear=313,ko=1088
+Alternative: move2
+commit	11	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 45373
+battle trainer wins=1 map=1000 | ARIADOS L6 HP 22/24 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[24, 12, 11, 17, 8, 19] status=00
+vs LATIAS L9 bar 37/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 22 -> 22, opposing bar 42 -> 37. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 13 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item2: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=19671 transitions=58789 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=4608,value=2542,clear=823,ko=3238 3:n=1536,value=1777,clear=168,ko=1111 4:n=4608,value=2565,clear=830,ko=3226 5:n=1536,value=1308,clear=123,ko=1155
+Alternative: move2
+commit	12	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 45580
+battle trainer wins=1 map=1000 | ARIADOS L6 HP 22/24 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[24, 12, 11, 17, 8, 19] status=00
+vs LATIAS L9 bar 32/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 22 -> 22, opposing bar 37 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 12 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item2: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=15215 transitions=56756 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=4608,value=3890,clear=1393,ko=3050 3:n=1536,value=3218,clear=383,ko=1063 4:n=4608,value=4253,clear=1537,ko=2988 5:n=1536,value=2679,clear=330,ko=1107
+Alternative: move2
+commit	13	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 45986
+battle trainer wins=1 map=1000 | ARIADOS L6 HP 16/24 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[24, 12, 11, 17, 8, 19] status=00
+vs LATIAS L9 bar 26/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 22 -> 16, opposing bar 32 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 11 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item2: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=15655 transitions=53077 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=4608,value=3855,clear=1402,ko=2998 3:n=1536,value=3287,clear=407,ko=1051 4:n=4608,value=4202,clear=1509,ko=2901 5:n=1536,value=3454,clear=436,ko=1046
+Alternative: move2
+commit	14	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 46295
+battle trainer wins=1 map=1000 | ARIADOS L6 HP 10/24 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[24, 12, 11, 17, 8, 19] status=00
+vs LATIAS L9 bar 21/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 16 -> 10, opposing bar 26 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item2: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=18412 transitions=60063 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=1536,value=4316,clear=515,ko=938 3:n=1536,value=3861,clear=453,ko=966 4:n=4608,value=4431,clear=1583,ko=2779 5:n=4608,value=4301,clear=1520,ko=2787
+Alternative: item1
+commit	15	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 46502
+battle trainer wins=1 map=1000 | ARIADOS L6 HP 10/24 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[24, 12, 11, 17, 8, 19] status=00
+vs LATIAS L9 bar 16/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 10 -> 10, opposing bar 21 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+item2: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1 item2
+Tree: nodes=11841 transitions=53266 predictor=smart-partial reply-window-loss=None next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=4608,value=5981,clear=2138,ko=2409 3:n=1536,value=5358,clear=650,ko=867 4:n=1536,value=5928,clear=710,ko=814 5:n=4608,value=6129,clear=2168,ko=2373
+Alternative: move2
+commit	16	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 47243
+battle trainer wins=1 map=1000 | ARIADOS L6 HP 18/24 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[24, 12, 11, 17, 8, 19] status=00
+vs LATIAS L9 bar 16/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 10 -> 18, opposing bar 16 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=11729 transitions=53843 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=4608,value=7165,clear=2442,ko=2092 3:n=1536,value=6590,clear=760,ko=752 4:n=4608,value=7487,clear=2545,ko=2000 5:n=1536,value=6094,clear=721,ko=796
+Alternative: move2
+commit	17	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 47526
+battle trainer wins=1 map=1000 | ARIADOS L6 HP 18/24 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[24, 12, 11, 17, 8, 19] status=00
+vs LATIAS L9 bar 10/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 18 -> 18, opposing bar 16 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -1, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=2675 transitions=33698 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=4608,value=10586,clear=3458,ko=1150 3:n=1536,value=8870,clear=989,ko=546 4:n=4608,value=11137,clear=3615,ko=992 5:n=1536,value=8989,clear=1001,ko=535
+Alternative: move2
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 47932
+battle trainer wins=1 map=1000 | ARIADOS L6 HP 12/24 LIQUID OOZE effective [hp,atk,def,spe,spa,spd]=[24, 12, 11, 17, 8, 19] status=00
+vs LATIAS L9 bar 5/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 18 -> 12, opposing bar 10 -> 5. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=13 tied=3 slower=32. Not observed enemy speed.
+1: SANDSTORM power=0 acc=0 type=5 prio=0 PP 10 status ability-adjusted acc=100
+2: BONE CLUB power=65 acc=85 type=4 prio=0 PP 20 physical ability-adjusted acc=85
+3: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+4: HEADBUTT power=70 acc=100 type=0 prio=0 contact PP 7 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=27 heal=60
+Exposure: own stages [0, 0, 0, 0, 0] accuracy -2, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=2730 transitions=35142 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 2:n=4608,value=9823,clear=3301,ko=1300 3:n=1536,value=8847,clear=1001,ko=533 4:n=4608,value=9397,clear=3179,ko=1424 5:n=1536,value=8514,clear=954,ko=577
+Alternative: move4
+commit	19	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=48167 wins=1 status=t47,45: lead fainted

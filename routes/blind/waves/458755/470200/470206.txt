@@ -1,0 +1,196 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [44]
+battle lab wins=0 map=4003 | LEDIAN L5 HP 22/22 AIR LOCK effective [hp,atk,def,spe,spa,spd]=[22, 15, 9, 9, 12, 14] status=00
+vs SEEDOT L8 bar 48/48 public types=[12, 12] BST=220
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=9 slower=32. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 25 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2186 transitions=16584 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=5271,clear=361,ko=407 2:n=768,value=6091,clear=408,ko=360 3:n=2304,value=7245,clear=1426,ko=878 4:n=2304,value=7777,clear=1511,ko=793
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10229
+battle lab wins=0 map=4003 | LEDIAN L5 HP 17/22 AIR LOCK effective [hp,atk,def,spe,spa,spd]=[22, 15, 9, 9, 12, 14] status=00
+vs SEEDOT L8 bar 22/48 public types=[12, 12] BST=220
+Exposure: since previous prompt HP 22 -> 17, opposing bar 48 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=9 slower=32. Not observed enemy speed.
+1: HYPER BEAM power=150 acc=90 type=0 prio=0 PP 5 physical ability-adjusted acc=90
+Exposure: a hit with HYPER BEAM costs the next turn even after a KO if the trainer has another opponent.
+2: HOWL power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: GLARE power=0 acc=75 type=0 prio=0 PP 30 status ability-adjusted acc=75
+4: POISON TAIL power=50 acc=100 type=3 prio=0 contact PP 24 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=44 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=135 transitions=9027 predictor=pressure reply-window-loss=Some(5) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=2208,value=12341,clear=2191,ko=17 2:n=432,value=11992,clear=419,ko=13 3:n=1152,value=12143,clear=1131,ko=21 4:n=2208,value=12407,clear=2201,ko=7 5:n=432,value=12055,clear=421,ko=11
+Alternative: move1
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 25571
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild SEEDOT L5: flee or spend medicine; HP 20/27 status=00
+item0: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	3	flee	Avoid exposure and preserve medicine on a wild encounter.
+#4 frame 26623
+wild SEEDOT L6: flee or spend medicine; HP 20/27 status=00
+item0: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 26832
+wild SEEDOT L6: flee or spend medicine; HP 20/27 status=00
+item0: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 27250
+wild SEEDOT L6: flee or spend medicine; HP 13/27 status=00
+item0: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 37029
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LEDIAN L7 AIR LOCK [27, 18, 10, 10, 15, 18] ["HYPER BEAM", "HOWL", "GLARE", "POISON TAIL"] strength=3700
+Checkpoint: crossing-v1 estimated scout minus keep value +0.024774; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 27/27 status 00 bag [44, 85, 13]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 37826
+Forest: DUSCLOPS L5; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [44, 85, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 455, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 38058
+wild capture: 11 throws in budget, HP 27/27; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	9	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#10 frame 38893
+wild DUSCLOPS L5: flee or spend medicine; HP 20/27 status=00
+item0: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	10	flee	Avoid exposure and preserve medicine on a wild encounter.
+#11 frame 38910
+wild capture: 10 throws in budget, HP 20/27; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	11	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#12 frame 40719
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+Forest: DUSCLOPS L5; commit on capture, without checking its stats | map 1000 level 7 HP 20/27 status 00 bag [44, 85, 13]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 5, public BST 455, encounter 2. Compare potential to capture exposure without seeing stats.
+#13 frame 40719
+wild DUSCLOPS L5: flee or spend medicine; HP 20/27 status=00
+item0: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	13	flee	Avoid exposure and preserve medicine on a wild encounter.
+#14 frame 41471
+Forest: LARVITAR L8; commit on capture, without checking its stats | map 1000 level 7 HP 20/27 status 00 bag [44, 85, 13]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 8, public BST 300, encounter 3. Compare potential to capture exposure without seeing stats.
+#15 frame 41471
+wild LARVITAR L8: flee or spend medicine; HP 20/27 status=00
+item0: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	15	flee	Avoid exposure and preserve medicine on a wild encounter.
+#16 frame 42246
+Forest: MUK L6; commit on capture, without checking its stats | map 1000 level 7 HP 20/27 status 00 bag [44, 85, 13]
+legal: catch pass keep
+Alternative: catch
+commit	16	pass	Forest candidate: level 6, public BST 500, encounter 4. Compare potential to capture exposure without seeing stats.
+#17 frame 42246
+wild MUK L6: flee or spend medicine; HP 20/27 status=00
+item0: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	17	flee	Avoid exposure and preserve medicine on a wild encounter.
+#18 frame 43304
+Forest: PORYGON L5; commit on capture, without checking its stats | map 1000 level 7 HP 20/27 status 00 bag [44, 85, 13]
+legal: catch pass keep
+Alternative: catch
+commit	18	pass	Forest candidate: level 5, public BST 395, encounter 5. Compare potential to capture exposure without seeing stats.
+#19 frame 43304
+wild PORYGON L5: flee or spend medicine; HP 20/27 status=00
+item0: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	19	flee	Avoid exposure and preserve medicine on a wild encounter.
+#20 frame 44013
+Forest: LARVITAR L8; commit on capture, without checking its stats | map 1000 level 7 HP 20/27 status 00 bag [44, 85, 13]
+legal: catch pass keep
+Alternative: catch
+commit	20	pass	Forest candidate: level 8, public BST 300, encounter 6. Compare potential to capture exposure without seeing stats.
+#21 frame 44013
+wild LARVITAR L8: flee or spend medicine; HP 20/27 status=00
+item0: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	21	flee	Avoid exposure and preserve medicine on a wild encounter.
+#22 frame 44230
+wild LARVITAR L8: flee or spend medicine; HP 20/27 status=00
+item0: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: item0
+commit	22	flee	Avoid exposure and preserve medicine on a wild encounter.
+#23 frame 44510
+wild LARVITAR L8: flee or spend medicine; HP 8/27 status=00
+item0: id=44 heal=20
+item2: id=13 heal=20
+legal: flee item0 item2
+Alternative: flee
+commit	23	item0	Treat urgent damage or status in battle before attempting another escape.
+#24 frame 45975
+Forest: PORYGON L5; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [85, 13]
+legal: catch pass keep
+Alternative: catch
+commit	24	pass	Forest candidate: level 5, public BST 395, encounter 7. Compare potential to capture exposure without seeing stats.
+#25 frame 46748
+Forest: DUSCLOPS L6; commit on capture, without checking its stats | map 1000 level 7 HP 27/27 status 00 bag [85, 13]
+legal: catch pass keep
+Alternative: catch
+commit	25	pass	Forest candidate: level 6, public BST 455, encounter 8. Compare potential to capture exposure without seeing stats.
+#26 frame 47040
+wild DUSCLOPS L6: flee or spend medicine; HP 9/27 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	26	flee	Avoid exposure and preserve medicine on a wild encounter.
+#27 frame 47209
+wild DUSCLOPS L6: flee or spend medicine; HP 9/27 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	27	flee	Avoid exposure and preserve medicine on a wild encounter.
+#28 frame 47358
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 9/27 status 00 bag [85, 13]
+legal: press center
+Alternative: press
+commit	28	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+Checkpoint: trapped after rejected Run. Ball types [4], bag [31, 85, 13], available medicines [].
+ended: frames=54642 wins=1 status=t49,60: confirmed wild escape lock: review remaining legal resources
