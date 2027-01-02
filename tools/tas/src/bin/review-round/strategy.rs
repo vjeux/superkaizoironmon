@@ -6,6 +6,8 @@ use super::{
 };
 use std::{collections::BTreeMap, fmt::Write, fs, path::Path};
 
+#[path = "strategy/approach.rs"]
+mod approach;
 #[path = "strategy/design.rs"]
 pub(super) mod design;
 #[path = "strategy/opening.rs"]

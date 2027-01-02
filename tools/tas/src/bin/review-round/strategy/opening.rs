@@ -13,7 +13,7 @@ const NAMES: [&str; 6] = [
 ];
 const FIRST: &str = "battle trainer wins=1 map=1000 ";
 #[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
-pub(super) struct Profile([[usize; 7]; 6]);
+pub(super) struct Profile([[usize; 7]; 6], super::approach::Approach);
 fn group(log: &str) -> usize {
     let Some((_, tail)) = log
         .lines()
@@ -35,7 +35,11 @@ fn group(log: &str) -> usize {
 }
 impl Profile {
     pub(super) fn record(&mut self, wins: usize, state: &str, log: &str, brock: bool) {
-        let r = &mut self.0[group(log)];
+        let band = group(log);
+        if band == 0 && wins == 1 {
+            self.1.record(state, log);
+        }
+        let r = &mut self.0[band];
         r[0] += 1;
         r[1] += usize::from(wins == 1 && state == "faint");
         r[2] += usize::from(wins >= 2);
@@ -45,6 +49,7 @@ impl Profile {
         r[6] += usize::from(wins == 1 && state == "hold");
     }
     pub(super) fn merge(&mut self, other: Self) {
+        self.1.merge(other.1);
         for (a, b) in self.0.iter_mut().zip(other.0) {
             for (x, y) in a.iter_mut().zip(b) {
                 *x += y;
@@ -89,7 +94,7 @@ impl Profile {
             "\nMultiple scored moves at entry: {reach}/{observed} observed starts ({:.2}%). Among confirmed faints after the lab but before the first trainer win, {exposed} had that opportunity and {others} did not. This is a measure of reach, not avoidable losses. The groups have different runners, and the no-menu group includes travel and failed catches. Holds may occur after wins.\n\n**Diagnostic priority:** {direction} Require progress through Brock, not just favorable opening scores. [Simply increasing the HP penalty](../../FOREST-CARRY.md) did not improve badge totals in either synthetic screen.",
             100. * reach as f64 / observed as f64
         )?;
-        Ok(())
+        self.1.append(out, self.0[0][1], self.0[0][6])
     }
 }
 #[test]
