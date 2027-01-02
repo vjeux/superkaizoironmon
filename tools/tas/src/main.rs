@@ -308,6 +308,9 @@ fn run() -> Result<()> {
             coach::serve(clean, "adapter/game.gba", "block120", "000001")
         }
         ["rebuild-route3-254897", tools, clean] => randomize::rebuild_route3(tools, clean),
+        ["resume-moon-453671", clean] => {
+            coach::serve(clean, "adapter/game.gba", "moon453671", "000001")
+        }
         ["resume-moon-424916", clean] => {
             coach::serve(clean, "adapter/game.gba", "moon424916", "000001")
         }

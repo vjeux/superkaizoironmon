@@ -66,19 +66,21 @@ fn avoid_repeated_residual_damage_before_a_throw() {
     assert!(helper_detour(20, 151, 0, 1));
     assert!(!helper_detour(20, 151, 0, 3));
 }
-// The only ordinary early pivot in this route is in the Forest. Mt Moon
-// 1F has no scripted catch. A successful emergency throw anywhere consumes
-// the sole helper slot and blocks any second catch, even on another floor.
+// The only ordinary early pivot in this route is in the Forest. No Mt
+// Moon floor has a scripted catch. A successful rescue anywhere consumes
+// the sole helper slot and blocks another catch, even on a different floor.
 pub(crate) fn rescue_map(map: u32, forest_used: bool) -> bool {
-    matches!(map, 3019 | 1001) || map == 1000 && !forest_used
+    matches!(map, 3019 | 1001..=1003) || map == 1000 && !forest_used
 }
 #[test]
-fn first_floor_bind_never_reopens_the_forest_or_other_maps() {
+fn mt_moon_never_reopens_the_forest_or_other_maps() {
     for caught in [true, false] {
-        assert!(rescue_map(1001, caught));
+        for floor in 1001..=1003 {
+            assert!(rescue_map(floor, caught));
+        }
         assert_eq!(rescue_map(1000, caught), !caught);
         assert!(rescue_map(3019, caught));
-        for other in [1002, 1003, 1081, 3024, 4003] {
+        for other in [1004, 1081, 3024, 4003] {
             assert!(!rescue_map(other, caught));
         }
     }

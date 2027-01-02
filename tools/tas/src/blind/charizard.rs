@@ -1,13 +1,117 @@
-//! #424916. Alakazam used Bind in Mt Moon and the next Run was refused.
-//! No restore, no scouting and no replacement of an earlier decision. Both
-//! previously verified replays and the handoff state must still match.
+//! Two sealed Mt Moon interruptions. No restore, no scouting and no
+//! replacement of a previous decision. The two originals and two new
+//! passive replays must agree before we can append any controller input.
 use super::*;
-const CHECKS: &str = "4fe2b350a88f43df2e7c863a949003e2879ac0c060a63b1d48f933b7a294d2f2";
-const END: &str = "d4d233642c17824a5df1dc741ca7caa565bb0ebc2b0f57fea05259a3b89cf80f";
-const STOP: &str = "frames=178679 wins=18 status=v5,6: confirmed wild escape lock: review remaining legal resources";
-const BIND: &str = "CHARIZARD WAS SQUEEZED BY WILD ALAKAZAM'S BIND!";
-pub(crate) fn resume(clean: &str) -> Result<()> {
-    let old = "../coached424916";
+
+struct Hold {
+    old: &'static str,
+    order: &'static str,
+    frames: usize,
+    committed: usize,
+    text_start: usize,
+    stop: &'static str,
+    effect: &'static str,
+    map: u32,
+    lead: usize,
+    opponent: &'static str,
+    balls: &'static [u32],
+    after: &'static str,
+    checks: &'static str,
+    end: &'static str,
+    game: &'static str,
+    tape: &'static str,
+    results: &'static str,
+    transcript: &'static str,
+    deal: &'static str,
+}
+const FIRST: Hold = Hold {
+    old: "../coached424916",
+    order: "321",
+    frames: 178679,
+    committed: 176209,
+    text_start: 176208,
+    stop: "frames=178679 wins=18 status=v5,6: confirmed wild escape lock: review remaining legal resources",
+    effect: "CHARIZARD WAS SQUEEZED BY WILD ALAKAZAM'S BIND!",
+    map: 1001,
+    lead: 6,
+    opponent: "ALAKAZAM",
+    balls: &[7, 4, 3],
+    after: "v19,5\n",
+    checks: "4fe2b350a88f43df2e7c863a949003e2879ac0c060a63b1d48f933b7a294d2f2",
+    end: "d4d233642c17824a5df1dc741ca7caa565bb0ebc2b0f57fea05259a3b89cf80f",
+    game: "f8a3b2909b8a08251c4b79a8c0f0be9582f41af953233d8a7baf826e111509c5",
+    tape: "f1a8ff402d8a8d0404560cdb009f4d6e1e29ed2956092ac3e4cb590d11f1ad4e",
+    results: "ed5f183a12bb785a7f891d7bd3074c5b78295c646701ff2dba631b438ec46d8e",
+    transcript: "9e153f4b52be471a76b8e8c638bf0d01935e5eab4eaa5d0d47698e25fc9adf5b",
+    deal: "1b282ea20e9842ea8f4a4648ab931d1440e46bc0bf902958269a3563c50de1f0",
+};
+const BASEMENT: Hold = Hold {
+    old: "../coached453671",
+    order: "123",
+    frames: 209198,
+    committed: 209183,
+    text_start: 208967,
+    stop: "frames=209198 wins=18 status=v22,18: confirmed wild escape lock: review remaining legal resources",
+    effect: "FERALIGATR CAN'T ESCAPE NOW!",
+    map: 1002,
+    lead: 160,
+    opponent: "SANDSLASH",
+    balls: &[4, 12],
+    after: "v5,6 ",
+    checks: "c3b6152c0fa2078280ff1d6d25b5f32985ac0fe868d3ea854950679f5a1fc2d8",
+    end: "bacd7eddac99fb65ed215945e7558eb6846e390cf14af364165984868cc26a89",
+    game: "36936f2e6e0ed591d672a5d038d7bcb468bc1199710defb35e037f709acb07bd",
+    tape: "de04cc6b4169218f7855d63ee1ec8ef4d4ac4657b4d84d29b956ba008f3537e4",
+    results: "cec16714b318a305f3ab80a3545fdd8b89129b89fc30c8f7f942278601fec075",
+    transcript: "9e64519a8623744c4b93ee5b7e432fb5ea39fe5c4fc6533257444140f9121721",
+    deal: "dc8d8db68d250b20c3a990a81c9a7cee6c1b4eb6d369835409f6b05318c23763",
+};
+fn history(log: &str, pivot: bool) -> bool {
+    let used = |token: &str| {
+        log.lines()
+            .filter(|l| l.starts_with("commit\t") && l.split('\t').nth(2) == Some(token))
+            .count()
+    };
+    if used("ball") != usize::from(pivot)
+        || used("catch") != usize::from(pivot)
+        || !log.contains("Checkpoint: paid 1200 for six")
+    {
+        return false;
+    }
+    if pivot {
+        log.contains("Checkpoint: JOLTEON L7 DAMP ")
+            && log.contains("Forest: FERALIGATR L9; commit on capture")
+            && log.contains("commit\t14\tcatch\t")
+            && log.contains("commit\t15\tball\t")
+            && log.contains("WILD SANDSLASH USED MEAN LOOK!\nFERALIGATR CAN'T ESCAPE NOW!")
+            && log.contains("commit\t93\tflee\t")
+    } else {
+        log.contains("Checkpoint: CHARIZARD L7 SHIELD DUST ")
+            && log.contains("commit\t3\tkeep\t")
+            && log.contains("commit\t85\tmove2\t")
+            && log.contains(&format!(
+                "{}\nCAN'T ESCAPE!\nCheckpoint: trapped after rejected Run.",
+                FIRST.effect
+            ))
+    }
+}
+#[test]
+fn a_forest_catch_does_not_disappear_at_the_next_trap() {
+    let p = "Checkpoint: paid 1200 for six\nCheckpoint: JOLTEON L7 DAMP notes\nForest: FERALIGATR L9; commit on capture\ncommit\t14\tcatch\tgo\ncommit\t15\tball\tgo\nWILD SANDSLASH USED MEAN LOOK!\nFERALIGATR CAN'T ESCAPE NOW!\ncommit\t93\tflee\tgo\n";
+    assert!(history(p, true));
+    assert!(!history(p, false));
+    assert!(!history(&format!("{p}commit\t31\tball\tgo\n"), true));
+    assert!(!history(&p.replace("MEAN LOOK", "SAND ATTACK"), true));
+    assert!(!history(&p.replace("\tball\t", "\tflee\t"), true));
+}
+pub(crate) fn resume(clean: &str, order: &str) -> Result<()> {
+    let spec = match order {
+        "moon424916" => &FIRST,
+        "moon453671" => &BASEMENT,
+        _ => return Err("unrecognized Moon hold".into()),
+    };
+    let pivot = spec.lead == 160;
+    let old = spec.old;
     let cart = fs::read(clean)?;
     let source = fs::read_to_string(format!("{old}/000001.route"))?;
     let prior = fs::read_to_string(format!("{old}/results.tsv"))?;
@@ -15,47 +119,37 @@ pub(crate) fn resume(clean: &str) -> Result<()> {
     if !crate::coach::active()
         || digest(&cart) != STOCK
         || std::env::var_os("SKIM_RUN").is_some()
-        || digest(source.as_bytes())
-            != "f1a8ff402d8a8d0404560cdb009f4d6e1e29ed2956092ac3e4cb590d11f1ad4e"
-        || digest(prior.as_bytes())
-            != "ed5f183a12bb785a7f891d7bd3074c5b78295c646701ff2dba631b438ec46d8e"
-        || digest(&fs::read(format!("{old}/000001.log"))?)
-            != "9e153f4b52be471a76b8e8c638bf0d01935e5eab4eaa5d0d47698e25fc9adf5b"
-        || digest(&fs::read("draws.tsv")?)
-            != "1b282ea20e9842ea8f4a4648ab931d1440e46bc0bf902958269a3563c50de1f0"
+        || digest(source.as_bytes()) != spec.tape
+        || digest(prior.as_bytes()) != spec.results
+        || digest(&fs::read(format!("{old}/000001.log"))?) != spec.transcript
+        || digest(&fs::read("draws.tsv")?) != spec.deal
         || fs::read("draws.tsv")? != fs::read(format!("{old}/draws.tsv"))?
-        || fs::read(format!("{old}/000001.start"))? != b"321"
-        || fs::read_to_string(format!("{old}/000001.result"))? != STOP
-        || !log.contains("Checkpoint: CHARIZARD L7 SHIELD DUST ")
-        || !log.contains("commit\t3\tkeep\t")
-        || !log.contains("Checkpoint: paid 1200 for six")
-        || log.contains("\tball\t")
-        || log.contains("\tcatch\t")
-        || !log.contains("commit\t85\tmove2\t")
-        || !log.contains(&format!(
-            "{BIND}\nCAN'T ESCAPE!\nCheckpoint: trapped after rejected Run."
-        ))
-        || !log.ends_with(&format!("ended: {STOP}\n"))
+        || fs::read(format!("{old}/000001.start"))? != spec.order.as_bytes()
+        || fs::read_to_string(format!("{old}/000001.result"))? != spec.stop
+        || !history(&log, pivot)
+        || !log.ends_with(&format!("ended: {}\n", spec.stop))
     {
-        return Err("not the preserved Mt Moon bind".into());
+        return Err("not the preserved Mt Moon trap".into());
     }
     for dir in [old, "replay-proof"] {
         for name in ["reference.check", "native.check"] {
-            if digest(&fs::read(format!("{dir}/{name}"))?) != CHECKS {
+            if digest(&fs::read(format!("{dir}/{name}"))?) != spec.checks {
                 return Err("prior replay check mismatch".into());
             }
         }
     }
     let (mut c, h) = start("./core.so", "adapter/game.gba")?;
-    if h != "SKIM1 f8a3b2909b8a08251c4b79a8c0f0be9582f41af953233d8a7baf826e111509c5 a6166491282a490e4a1544544616675208d493ceace4d7cc5fb987203d2280b4"
-    {
+    if h != format!(
+        "SKIM1 {} a6166491282a490e4a1544544616675208d493ceace4d7cc5fb987203d2280b4",
+        spec.game
+    ) {
         return Err("wrong Mt Moon replay".into());
     }
     c.forward_only();
     let inputs = crate::tape::expand(&source)?;
     let committed = fs::read(format!("{old}/committed.keys"))?;
-    if inputs.len() != 178679
-        || committed.len() != 176209 * 2
+    if inputs.len() != spec.frames
+        || committed.len() != spec.committed * 2
         || !inputs
             .iter()
             .flat_map(|k| k.to_le_bytes())
@@ -72,19 +166,20 @@ pub(crate) fn resume(clean: &str) -> Result<()> {
         if (i + 1) % 128 == 0 {
             crate::speed::mirror::send(&inputs[..=i]);
         }
-        if i >= 176208 {
+        if i >= spec.text_start {
             if c.read(0x20242da, 2)? == 0 {
                 return Err("previous faint".into());
             }
             if let Some(line) = text.line(&c)? {
-                seen |= line.contains(BIND);
+                seen |= line.contains(spec.effect);
                 denied |= seen && line.contains("CAN'T ESCAPE!");
             }
         }
     }
-    if !denied || c.fingerprint() != END {
-        return Err("missing Bind, refusal or exact endpoint".into());
+    if !denied || c.fingerprint() != spec.end {
+        return Err("missing trap, refusal or exact endpoint".into());
     }
+    let spent = u32::from(pivot);
     let mut p = Play {
         c,
         inputs,
@@ -94,7 +189,9 @@ pub(crate) fn resume(clean: &str) -> Result<()> {
                 wins: 18,
                 pewter_wins: 2,
                 route3_wins: 8,
-                runners: vec![6],
+                runners: if pivot { vec![135, 160] } else { vec![6] },
+                pivoted: pivot,
+                rescue_throws: spent,
                 route_balls: true,
                 bought_balls: 6,
                 resume_trapped: true,
@@ -103,28 +200,29 @@ pub(crate) fn resume(clean: &str) -> Result<()> {
             ..Default::default()
         }),
     };
-    if p.map() != 1001
+    if p.map() != spec.map
         || p.cb() != 0x8011115
         || p.control() != 0x802e44d
         || p.r(0x2022b4c, 4) & 8 != 0
         || p.r(0x2024029, 1) != 1
         || p.r(p.sb() + 0xfe4, 1) != 1
-        || p.r(MY, 2) != 6
+        || p.r(MY, 2) as usize != spec.lead
         || p.r(MY + 40, 2) == 0
         || p.r(MY + 42, 1) != 27
-        || Rom::open(&p.cart)?.species(p.r(MY + 88, 2) as usize)?.name != "ALAKAZAM"
+        || Rom::open(&p.cart)?.species(p.r(MY + 88, 2) as usize)?.name != spec.opponent
         || p.r(MY + 130, 1) > 31
-        || p.ball_types() != [7, 4, 3]
+        || p.ball_types() != spec.balls
+        || (pivot && (p.r(MY + 130, 1) != 11 || p.r(MY + 40, 2) != 90))
     {
         return Err("wrong trap or no legal ball".into());
     }
-    new_file("000001.start", b"321")?;
+    new_file("000001.start", spec.order.as_bytes())?;
     let res = (|| -> Result<()> {
         let (_, path) = include_str!("../../../../routes/blind/ship.inputs")
-            .split_once("v19,5\n")
+            .split_once(spec.after)
             .ok_or("missing Mt Moon route")?;
         p.settle(false)?;
-        if p.blind_mut().rescue_throws == 0 {
+        if p.blind_mut().rescue_throws <= spent {
             return Err("emergency throw not committed".into());
         }
         p.fixed(path)?;

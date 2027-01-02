@@ -272,6 +272,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
             | "power161241"
             | "route3254897"
             | "moon424916"
+            | "moon453671"
             | "block120"
             | "pickup151"
             | "thief192"
@@ -298,7 +299,15 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         if game != "adapter/game.gba" || out != "000001" {
             return Err("only the pinned field interruption can be extended".into());
         }
-        let (prior, log_sha, keys_sha, count, explanation) = if order == "moon424916" {
+        let (prior, log_sha, keys_sha, count, explanation) = if order == "moon453671" {
+            (
+                "../coached453671",
+                "e331a64371908bc3978123737c274fa2f0b064cf00a5563872665d18e919c6e3",
+                "34923ea1707255ce2ff0570de60d78faa035768216fe6efe51ba5d0df024788a",
+                93,
+                "Checkpoint: preserve all 209198 inputs, one ball already spent on the Forest pivot. Wild Sandslash used Mean Look and the next Run was refused in Mt Moon B1F. Emergency ball only for the sole uninspected field partner.\n",
+            )
+        } else if order == "moon424916" {
             (
                 "../coached424916",
                 "8e95f4abab0c23a5644197aa4e43aa3f69a2c0946698524e4198e1f5c4868dc8",
@@ -427,6 +436,7 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
             | "power161241"
             | "route3254897"
             | "moon424916"
+            | "moon453671"
     ) {
         let stock = "../core.so";
         if crate::digest(&fs::read(stock)?)
@@ -444,8 +454,8 @@ pub fn serve(clean: &str, game: &str, order: &str, out: &str) -> Result<()> {
         crate::speed::mirror::start(stock, "./core.so", game, &format!("{out}.route"))?;
     }
     SEAT.set(Some(seat));
-    let result = if order == "moon424916" {
-        blind::charizard::resume(clean)
+    let result = if matches!(order, "moon424916" | "moon453671") {
+        blind::charizard::resume(clean, order)
     } else if order == "route3254897" {
         blind::lapras::resume(clean)
     } else if order == "power161241" {
