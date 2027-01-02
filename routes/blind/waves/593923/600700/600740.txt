@@ -1,0 +1,228 @@
+#1 frame 9908
+Bedroom PC withdrawn; bag IDs []
+battle lab wins=0 map=4003 | POLIWHIRL L5 HP 24/24 SOUNDPROOF effective [hp,atk,def,spe,spa,spd]=[24, 6, 12, 9, 7, 20] status=00
+vs GRIMER L8 bar 48/48 public types=[3, 3] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=3 slower=40. Not observed enemy speed.
+1: SUBSTITUTE power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+3: THUNDER WAVE power=0 acc=100 type=13 prio=0 PP 20 status ability-adjusted acc=100
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact PP 10 physical ability-adjusted acc=85
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=69 transitions=10097 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(2) 2:n=2592,value=11604,clear=2429,ko=163 3:n=2592,value=11518,clear=2423,ko=169 4:n=1056,value=9226,clear=806,ko=250
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10792
+level-up: COUNTER power=1 acc=100 type=1 prio=-5 contact
+1: SUBSTITUTE power=0 acc=0 type=0 prio=0
+2: DRAGON RAGE power=1 acc=100 type=16 prio=0
+3: THUNDER WAVE power=0 acc=100 type=13 prio=0
+4: MEGAHORN power=120 acc=85 type=6 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	2	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#3 frame 35816
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: POLIWHIRL L7 SOUNDPROOF [29, 6, 16, 10, 8, 27] ["SUBSTITUTE", "DRAGON RAGE", "THUNDER WAVE", "MEGAHORN"] strength=3520
+Checkpoint: crossing-v1 estimated scout minus keep value +0.053981; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 29/29 status 00 bag [13]
+legal: keep scout
+Alternative: keep
+commit	3	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#4 frame 36720
+Forest: PSYDUCK L5; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	4	pass	Forest candidate: level 5, public BST 320, encounter 1. Compare potential to capture exposure without seeing stats.
+#5 frame 37490
+Forest: WYNAUT L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 260, encounter 2. Compare potential to capture exposure without seeing stats.
+#6 frame 38233
+Forest: UMBREON L6; commit on capture, without checking its stats | map 1000 level 7 HP 29/29 status 00 bag [13]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 6, public BST 525, encounter 3. Compare potential to capture exposure without seeing stats.
+#7 frame 38436
+wild UMBREON L6: flee or spend medicine; HP 24/29 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 39225
+Forest: JOLTEON L8; commit on capture, without checking its stats | map 1000 level 7 HP 24/29 status 00 bag [13]
+legal: catch pass keep
+Alternative: pass
+commit	8	catch	Forest candidate: level 8, public BST 525, encounter 4. Compare potential to capture exposure without seeing stats.
+#9 frame 39225
+wild capture: 4 throws in budget, HP 24/29; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+legal: ball flee item0
+Alternative: flee
+commit	9	ball	Spend one reserved capture attempt without attacking the wild target.
+#10 frame 40050
+wild capture: 3 throws in budget, HP 24/29; a failed throw gives the opponent a turn.
+item0: id=13 heal=20
+legal: ball flee item0
+Alternative: flee
+commit	10	ball	Spend one reserved capture attempt without attacking the wild target.
+#11 frame 52104
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | JOLTEON L8 HP 41/41 PICKUP effective [hp,atk,def,spe,spa,spd]=[41, 21, 18, 17, 19, 13] status=00
+vs KIRLIA L9 bar 48/48 public types=[14, 14] BST=278
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=2 slower=6. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+2: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=1322 transitions=35290 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=14604,clear=6127,ko=17 3:n=6144,value=14528,clear=6092,ko=52
+Alternative: move3
+commit	11	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 52510
+battle trainer wins=1 map=1000 | JOLTEON L8 HP 41/41 PICKUP effective [hp,atk,def,spe,spa,spd]=[41, 21, 18, 17, 19, 13] status=00
+vs KIRLIA L9 bar 48/48 public types=[14, 14] BST=278
+Exposure: since previous prompt HP 41 -> 41, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=2 slower=6. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 4 physical ability-adjusted acc=100
+2: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=1152 transitions=35274 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=14714,clear=6138,ko=6 3:n=6144,value=14646,clear=6109,ko=35
+Alternative: move3
+commit	12	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 52880
+battle trainer wins=1 map=1000 | JOLTEON L8 HP 41/41 PICKUP effective [hp,atk,def,spe,spa,spd]=[41, 21, 18, 8, 19, 13] status=00
+vs KIRLIA L9 bar 19/48 public types=[14, 14] BST=278
+Exposure: since previous prompt HP 41 -> 41, opposing bar 48 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=3 slower=44. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 3 physical ability-adjusted acc=100
+2: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=40 transitions=16575 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=15074,clear=6144,ko=0 3:n=6144,value=14882,clear=6144,ko=0
+Alternative: move3
+commit	13	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 53889
+battle trainer wins=1 map=1000 | JOLTEON L10 HP 49/49 PICKUP effective [hp,atk,def,spe,spa,spd]=[49, 25, 21, 10, 23, 15] status=00
+vs ARMALDO L9 bar 48/48 public types=[5, 6] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 2 physical ability-adjusted acc=100
+2: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4
+Tree: nodes=8291 transitions=53525 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=13466,clear=5831,ko=313 3:n=6144,value=13763,clear=5904,ko=240
+Alternative: move1
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 54438
+battle trainer wins=1 map=1000 | JOLTEON L10 HP 38/49 PICKUP effective [hp,atk,def,spe,spa,spd]=[49, 25, 21, 10, 23, 15] status=00
+vs ARMALDO L9 bar 28/48 public types=[5, 6] BST=495
+Exposure: since previous prompt HP 49 -> 38, opposing bar 48 -> 28. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 2 physical ability-adjusted acc=100
+2: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+item0: bag id=13 heal=20
+item1: bag id=19 heal=999
+Exposure: own stages [0, 0, -2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move3 move4 item0 item1
+Tree: nodes=10492 transitions=47494 predictor=smart-partial reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=5136,value=10427,clear=4024,ko=1108 3:n=5136,value=10864,clear=4145,ko=987 5:n=2064,value=10075,clear=1577,ko=487
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 56311
+Checkpoint: lead Summary confirmed no Pickup item after the trainer.
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 31/53 status 00 bag [13, 19, 69]
+legal: press center
+Alternative: press
+commit	16	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#17 frame 64321
+battle trainer wins=2 map=1000 | JOLTEON L11 HP 53/53 PICKUP effective [hp,atk,def,spe,spa,spd]=[53, 27, 23, 23, 25, 16] status=00
+vs LUNATONE L11 bar 48/48 public types=[5, 14] BST=440
+Tempo prior (equal priority, 48 hypothetical spreads): faster=27 tied=2 slower=19. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+2: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=11549 transitions=57099 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=12774,clear=5545,ko=599 3:n=6144,value=13149,clear=5658,ko=486
+Alternative: move1
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 64553
+battle trainer wins=2 map=1000 | JOLTEON L11 HP 32/53 PICKUP effective [hp,atk,def,spe,spa,spd]=[53, 27, 23, 23, 25, 16] status=00
+vs LUNATONE L11 bar 48/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 53 -> 32, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=27 tied=2 slower=19. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+2: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 15 special ability-adjusted acc=100
+4: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+item0: bag id=13 heal=20
+item1: bag id=19 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4 item0 item1
+Tree: nodes=9690 transitions=55185 predictor=smart-partial reply-window-loss=Some(21) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=5136,value=6840,clear=2783,ko=2350 3:n=5136,value=7533,clear=3018,ko=2117 5:n=2064,value=6261,clear=1022,ko=1042
+Alternative: move1
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 64973
+battle trainer wins=2 map=1000 | JOLTEON L11 HP 12/53 PICKUP effective [hp,atk,def,spe,spa,spd]=[53, 27, 23, 23, 25, 16] status=00
+vs LUNATONE L11 bar 43/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 32 -> 12, opposing bar 48 -> 43. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=27 tied=2 slower=19. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+2: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+item0: bag id=13 heal=20
+item1: bag id=19 heal=999
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4 item0 item1
+Tree: nodes=1566 transitions=26757 predictor=smart-partial reply-window-loss=Some(20) next-order-hint=Some(false) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=5136,value=-942,clear=21,ko=5115 3:n=2064,value=-965,clear=5,ko=2059 5:n=5136,value=4158,clear=1851,ko=3285
+Alternative: move1
+commit	19	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 65657
+battle trainer wins=2 map=1000 | JOLTEON L11 HP 35/53 PICKUP effective [hp,atk,def,spe,spa,spd]=[53, 27, 23, 23, 25, 16] status=00
+vs LUNATONE L11 bar 43/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 12 -> 35, opposing bar 43 -> 43. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=27 tied=2 slower=19. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+2: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 14 special ability-adjusted acc=100
+4: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item0
+Tree: nodes=3481 transitions=41146 predictor=smart-partial reply-window-loss=Some(18) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=5119,clear=2590,ko=3554 3:n=6144,value=6656,clear=3216,ko=2928
+Alternative: move1
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 65942
+battle trainer wins=2 map=1000 | JOLTEON L11 HP 14/53 PICKUP effective [hp,atk,def,spe,spa,spd]=[53, 27, 23, 23, 25, 16] status=00
+vs LUNATONE L11 bar 12/48 public types=[5, 14] BST=440
+Exposure: since previous prompt HP 35 -> 14, opposing bar 43 -> 12. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=27 tied=2 slower=19. Not observed enemy speed.
+1: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+2: BATON PASS power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100 unavailable
+3: ICE PUNCH power=75 acc=100 type=15 prio=0 contact PP 13 special ability-adjusted acc=100
+4: SPIDER WEB power=0 acc=100 type=6 prio=0 PP 10 status ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4 item0
+Tree: nodes=22 transitions=17249 predictor=smart-partial reply-window-loss=Some(21) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=None 1:n=5136,value=1368,clear=848,ko=4288 3:n=2064,value=-891,clear=16,ko=2048 5:n=5136,value=1208,clear=816,ko=4320
+Alternative: item0
+commit	21	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=66235 wins=2 status=done: lead fainted

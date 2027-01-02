@@ -1,0 +1,141 @@
+#1 frame 9791
+Bedroom PC withdrawn; bag IDs [76]
+battle lab wins=0 map=4003 | BLASTOISE L5 HP 28/28 SUCTION CUPS effective [hp,atk,def,spe,spa,spd]=[28, 18, 14, 9, 12, 11] status=00
+vs EEVEE L8 bar 48/48 public types=[0, 0] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=3 slower=40. Not observed enemy speed.
+1: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+4: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1840 transitions=15554 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=5529,clear=376,ko=392 2:n=2304,value=9554,clear=1815,ko=489 3:n=2304,value=7578,clear=1479,ko=825 4:n=768,value=6362,clear=424,ko=344
+Alternative: move3
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10375
+battle lab wins=0 map=4003 | BLASTOISE L5 HP 27/28 SUCTION CUPS effective [hp,atk,def,spe,spa,spd]=[28, 18, 14, 9, 12, 11] status=00
+vs EEVEE L8 bar 6/48 public types=[0, 0] BST=325
+Exposure: since previous prompt HP 28 -> 27, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=5 tied=3 slower=40. Not observed enemy speed.
+1: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+2: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 14 physical ability-adjusted acc=90
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+4: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=142 transitions=7965 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=8856,clear=565,ko=203 2:n=2304,value=11681,clear=2173,ko=131 3:n=2304,value=12105,clear=2245,ko=59 4:n=768,value=9571,clear=606,ko=162
+Alternative: move2
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11214
+level-up: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact
+1: GROWTH power=0 acc=0 type=0 prio=0
+2: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0
+4: GROWL power=0 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36745
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: BLASTOISE L7 SUCTION CUPS [36, 23, 17, 11, 16, 14] ["QUICK ATTACK", "SKY UPPERCUT", "FLAMETHROWER", "GROWL"] strength=16478
+Checkpoint: crossing-v1 estimated scout minus keep value -0.049442; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 36/36 status 00 bag [76, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 38802
+wild VENUSAUR L8: flee or spend medicine; HP 17/36 status=80
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 40188
+battle trainer wins=1 map=1000 | BLASTOISE L7 HP 14/36 SUCTION CUPS effective [hp,atk,def,spe,spa,spd]=[36, 23, 17, 11, 16, 14] status=80
+vs WAILORD L9 bar 48/48 public types=[11, 11] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+2: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+4: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+item1: bag id=13 heal=20
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=10815 transitions=44309 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2256,value=497,clear=243,ko=2013 2:n=4320,value=1000,clear=616,ko=3704 3:n=864,value=-154,clear=53,ko=811 4:n=864,value=57,clear=67,ko=797 5:n=4320,value=1337,clear=720,ko=3600
+Alternative: move2
+commit	6	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 40868
+battle trainer wins=1 map=1000 | BLASTOISE L7 HP 32/36 SUCTION CUPS effective [hp,atk,def,spe,spa,spd]=[36, 23, 17, 11, 16, 14] status=80
+vs WAILORD L9 bar 48/48 public types=[11, 11] BST=500
+Exposure: since previous prompt HP 14 -> 32, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+2: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 15 physical ability-adjusted acc=90
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+4: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=11702 transitions=47768 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=1186,clear=695,ko=3913 2:n=4608,value=2277,clear=1036,ko=3572 3:n=1536,value=713,clear=183,ko=1353 4:n=1536,value=699,clear=182,ko=1354
+Alternative: move1
+commit	7	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 41436
+battle trainer wins=1 map=1000 | BLASTOISE L7 HP 12/36 SUCTION CUPS effective [hp,atk,def,spe,spa,spd]=[36, 23, 17, 11, 16, 14] status=80
+vs WAILORD L9 bar 9/48 public types=[11, 11] BST=500
+Exposure: since previous prompt HP 32 -> 12, opposing bar 48 -> 9. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=0 slower=41. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 30 physical ability-adjusted acc=100
+2: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 14 physical ability-adjusted acc=90
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+4: GROWL power=0 acc=100 type=0 prio=0 PP 40 status ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: expect another foe before the fight ends; allow for burn or poison after the KO.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=7 transitions=12645 predictor=smart-partial reply-window-loss=Some(16) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=12192,clear=4197,ko=411 2:n=4608,value=283,clear=409,ko=4199 3:n=1536,value=237,clear=134,ko=1402 4:n=1536,value=171,clear=127,ko=1409
+Alternative: move2
+commit	8	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 42377
+level-up: ZAP CANNON power=100 acc=50 type=13 prio=0
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact
+2: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0
+4: GROWL power=0 acc=100 type=0 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	9	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#10 frame 43222
+battle trainer wins=1 map=1000 | BLASTOISE L10 HP 17/47 SUCTION CUPS effective [hp,atk,def,spe,spa,spd]=[47, 32, 23, 14, 21, 18] status=80
+vs KINGLER L9 bar 48/48 public types=[11, 11] BST=475
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 29 physical ability-adjusted acc=100
+2: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 14 physical ability-adjusted acc=90
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 5 special ability-adjusted acc=50
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=766 transitions=26821 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=4788,clear=618,ko=918 2:n=4608,value=6041,clear=2243,ko=2365 3:n=1536,value=3443,clear=477,ko=1059 4:n=4608,value=6478,clear=2381,ko=2227
+Alternative: move2
+commit	10	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#11 frame 43604
+battle trainer wins=1 map=1000 | BLASTOISE L10 HP 9/47 SUCTION CUPS effective [hp,atk,def,spe,spa,spd]=[47, 32, 23, 14, 21, 18] status=80
+vs KINGLER L9 bar 24/48 public types=[11, 11] BST=475
+Exposure: since previous prompt HP 17 -> 9, opposing bar 48 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=11 tied=2 slower=35. Not observed enemy speed.
+1: QUICK ATTACK power=40 acc=100 type=0 prio=1 contact PP 29 physical ability-adjusted acc=100
+2: SKY UPPERCUT power=85 acc=90 type=1 prio=0 contact PP 14 physical ability-adjusted acc=90
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+4: ZAP CANNON power=100 acc=50 type=13 prio=0 PP 4 special ability-adjusted acc=50
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=15 transitions=17368 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=4334,clear=574,ko=962 2:n=4608,value=5867,clear=2204,ko=2404 3:n=1536,value=1810,clear=304,ko=1232 4:n=4608,value=4880,clear=1887,ko=2721
+Alternative: move4
+commit	11	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=43718 wins=1 status=t47,45: lead fainted

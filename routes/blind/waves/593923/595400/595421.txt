@@ -1,0 +1,423 @@
+#1 frame 9821
+Bedroom PC withdrawn; bag IDs [205]
+battle lab wins=0 map=4003 | HITMONTOP L5 HP 24/24 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[24, 9, 13, 10, 15, 14] status=00
+vs KRABBY L8 bar 48/48 public types=[11, 11] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=8 tied=3 slower=37. Not observed enemy speed.
+1: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=846 transitions=15500 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=9273,clear=2364,ko=708 4:n=3072,value=10175,clear=2566,ko=506
+Alternative: move3
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10457
+battle lab wins=0 map=4003 | HITMONTOP L5 HP 8/24 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[24, 9, 13, 15, 15, 14] status=00
+vs KRABBY L8 bar 29/48 public types=[11, 11] BST=325
+Exposure: since previous prompt HP 24 -> 8, opposing bar 48 -> 29. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=28 tied=5 slower=15. Not observed enemy speed.
+1: SPIKES power=0 acc=0 type=4 prio=0 PP 20 status ability-adjusted acc=100
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=48 transitions=12700 predictor=pressure reply-window-loss=Some(16) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 3:n=3072,value=7433,clear=1938,ko=1134 4:n=3072,value=10208,clear=2569,ko=503
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11223
+level-up: BONEMERANG power=50 acc=90 type=4 prio=0
+1: SPIKES power=0 acc=0 type=4 prio=0
+2: ROLE PLAY power=0 acc=100 type=14 prio=0
+3: CALM MIND power=0 acc=0 type=14 prio=0
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 37647
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: HITMONTOP L7 SPEED BOOST [30, 11, 16, 12, 20, 18] ["BONEMERANG", "ROLE PLAY", "CALM MIND", "THUNDERPUNCH"] strength=12096
+Checkpoint: crossing-v1 estimated scout minus keep value -0.026267; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 30/30 status 00 bag [205, 13]
+legal: keep scout
+Alternative: scout
+commit	4	keep	Take the known runner into Forest rather than risk encounters and an unknown moveset.
+#5 frame 39444
+wild NOCTOWL L6: flee or spend medicine; HP 23/30 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 40724
+battle trainer wins=1 map=1000 | HITMONTOP L7 HP 23/30 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[30, 11, 16, 12, 20, 18] status=00
+vs BELDUM L9 bar 48/48 public types=[8, 14] BST=300
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=5 slower=29. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=2304 transitions=33431 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12679,clear=4471,ko=665 3:n=2064,value=12157,clear=1707,ko=357 4:n=5136,value=12374,clear=4364,ko=772
+Alternative: move4
+commit	6	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#7 frame 41503
+battle trainer wins=1 map=1000 | HITMONTOP L7 HP 23/30 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[30, 11, 8, 18, 20, 18] status=00
+vs BELDUM L9 bar 16/48 public types=[8, 14] BST=300
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=40 tied=1 slower=7. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, -2, 1, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=184 transitions=20084 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14573,clear=5067,ko=69 3:n=5136,value=14327,clear=4903,ko=233 4:n=2064,value=13963,clear=1960,ko=104
+Alternative: move3
+commit	7	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#8 frame 42927
+battle trainer wins=1 map=1000 | HITMONTOP L9 HP 29/36 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[36, 13, 10, 30, 24, 21] status=00
+vs BLAZIKEN L9 bar 48/48 public types=[10, 1] BST=530
+Tempo prior (equal priority, 48 hypothetical spreads): faster=41 tied=2 slower=5. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 8 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, -2, 2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=4747 transitions=37092 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=11787,clear=4334,ko=802 3:n=2064,value=10015,clear=1515,ko=549 4:n=5136,value=10886,clear=4045,ko=1091
+Alternative: move4
+commit	8	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#9 frame 43812
+battle trainer wins=1 map=1000 | HITMONTOP L9 HP 29/36 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[36, 13, 10, 37, 24, 21] status=00
+vs BLAZIKEN L9 bar 4/48 public types=[10, 1] BST=530
+Exposure: since previous prompt HP 29 -> 29, opposing bar 48 -> 4. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 3 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, -2, 3, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=63 transitions=14990 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=14517,clear=5118,ko=18 3:n=2064,value=13888,clear=2003,ko=61 4:n=5136,value=14634,clear=5136,ko=0
+Alternative: move1
+commit	9	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#10 frame 44939
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 11 HP 35/42 status 00 bag [205, 13, 208, 36]
+legal: press center
+Alternative: press
+commit	10	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#11 frame 52926
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 42/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 18, 28, 25] status=00
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Tempo prior (equal priority, 48 hypothetical spreads): faster=46 tied=2 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=566 transitions=30460 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15847,clear=5128,ko=8 3:n=5136,value=16500,clear=5127,ko=9 4:n=2064,value=15775,clear=2059,ko=5
+Alternative: move1
+commit	11	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#12 frame 53433
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 39/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 27, 28, 25] status=00
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 42 -> 39, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 1, 0, 0] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=536 transitions=30737 predictor=smart-partial reply-window-loss=Some(3) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15667,clear=5121,ko=15 3:n=5136,value=16177,clear=5077,ko=59 4:n=2064,value=15568,clear=2052,ko=12
+Alternative: move1
+commit	12	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#13 frame 54157
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 39/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 36, 42, 37] status=01
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 39 -> 39, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 19 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 2, 1, 1] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4 item1
+Tree: nodes=6701 transitions=55503 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=14569,clear=4168,ko=83 3:n=4608,value=14734,clear=4165,ko=86 4:n=1536,value=14621,clear=1399,ko=23 5:n=1536,value=14032,clear=1346,ko=29
+Alternative: move1
+commit	13	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#14 frame 54677
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 39/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 45, 42, 37] status=01
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 39 -> 39, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 19 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: announced Future Sight due in 2 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 3, 1, 1] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4 item1
+Tree: nodes=10048 transitions=54559 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=13585,clear=1362,ko=88 3:n=4608,value=13864,clear=4099,ko=236 4:n=4608,value=13680,clear=4099,ko=236 5:n=1536,value=12848,clear=1308,ko=104
+Alternative: move4
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 55458
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 39/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 54, 56, 50] status=00
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 39 -> 39, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 18 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: announced Future Sight due in 1 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 4, 2, 2] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=143 transitions=24174 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=15423,clear=5136,ko=0 3:n=5136,value=16132,clear=5136,ko=0 4:n=2064,value=15268,clear=2064,ko=0
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 56347
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 34/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 63, 70, 62] status=01
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 39 -> 34, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 17 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 5, 3, 3] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4 item1
+Tree: nodes=6475 transitions=49793 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=13628,clear=1424,ko=22 3:n=4608,value=13815,clear=4257,ko=64 4:n=4608,value=13676,clear=4257,ko=64 5:n=1536,value=13280,clear=1387,ko=8
+Alternative: move4
+commit	16	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 56866
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 34/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 72, 70, 62] status=01
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 34 -> 34, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 17 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: announced Future Sight due in 2 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 6, 3, 3] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4 item1
+Tree: nodes=7342 transitions=49783 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=13114,clear=1421,ko=24 3:n=4608,value=13281,clear=4248,ko=73 4:n=4608,value=13175,clear=4248,ko=73 5:n=1536,value=12796,clear=1385,ko=13
+Alternative: move4
+commit	17	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 57085
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 34/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 72, 70, 62] status=01
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 34 -> 34, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 17 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: announced Future Sight due in 1 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 6, 3, 3] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4 item1
+Tree: nodes=6904 transitions=49921 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=13122,clear=1421,ko=27 3:n=4608,value=13311,clear=4250,ko=79 4:n=4608,value=13172,clear=4250,ko=79 5:n=1536,value=12786,clear=1386,ko=13
+Alternative: move4
+commit	18	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 57467
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 31/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 72, 70, 62] status=01
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 34 -> 31, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 17 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 6, 3, 3] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4 item1
+Tree: nodes=6908 transitions=49913 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=1536,value=13087,clear=1421,ko=29 3:n=4608,value=13270,clear=4244,ko=84 4:n=4608,value=13132,clear=4244,ko=84 5:n=1536,value=12936,clear=1387,ko=8
+Alternative: move4
+commit	19	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 57951
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 31/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 72, 84, 75] status=00
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 16 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: announced Future Sight due in 2 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 6, 4, 4] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=82 transitions=21120 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14267,clear=2064,ko=0 3:n=5136,value=14941,clear=5136,ko=0 4:n=5136,value=14557,clear=5136,ko=0
+Alternative: move4
+commit	20	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 58366
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 31/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 72, 98, 87] status=00
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 31 -> 31, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 15 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: announced Future Sight due in 1 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 6, 5, 5] accuracy 0, estimated remaining after this foe 2.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move3 move4 item1
+Tree: nodes=68 transitions=21092 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=2064,value=14283,clear=2064,ko=0 3:n=5136,value=14962,clear=5136,ko=0 4:n=5136,value=14422,clear=5136,ko=0
+Alternative: move4
+commit	21	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 58956
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 28/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 72, 112, 100] status=01
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 31 -> 28, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 14 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 6, 6, 6] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4 item1
+Tree: nodes=4967 transitions=52615 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2064,value=13035,clear=1918,ko=23 4:n=5136,value=13024,clear=4751,ko=46 5:n=5136,value=13018,clear=4641,ko=8
+Alternative: item1
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 59170
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 23/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 72, 112, 100] status=01
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 28 -> 23, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 14 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 6, 6, 6] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4 item1
+Tree: nodes=6747 transitions=53831 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=2064,value=12239,clear=1859,ko=84 4:n=5136,value=12290,clear=4614,ko=151 5:n=5136,value=12771,clear=4645,ko=7
+Alternative: move4
+commit	23	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 59763
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 37/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 72, 112, 100] status=01
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 23 -> 37, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 14 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 6, 6, 6] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=3603 transitions=47345 predictor=smart-partial reply-window-loss=Some(5) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=13317,clear=5710,ko=24 4:n=6144,value=13367,clear=5710,ko=24
+Alternative: move1
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 59987
+battle trainer wins=2 map=1000 | HITMONTOP L11 HP 37/42 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[42, 14, 23, 72, 112, 100] status=01
+vs KAKUNA L11 bar 48/48 public types=[6, 3] BST=205
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 14 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: announced Future Sight due in 2 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 6, 6, 6] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move3 move4
+Tree: nodes=4345 transitions=47595 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=13205,clear=5703,ko=42 4:n=6144,value=13279,clear=5703,ko=42
+Alternative: move1
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 60990
+battle trainer wins=2 map=1000 | HITMONTOP L12 HP 35/45 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[45, 15, 25, 72, 124, 108] status=00
+vs ARBOK L11 bar 48/48 public types=[3, 3] BST=438
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: ROLE PLAY power=0 acc=100 type=14 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 14 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 14 special ability-adjusted acc=100
+Exposure: announced Future Sight due in 1 turn(s), even if its user has fainted. Damage is estimated from the original matchup.
+Exposure: own stages [0, 0, 6, 6, 6] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move3 move4
+Tree: nodes=194 transitions=20314 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=14294,clear=6113,ko=31 4:n=6144,value=14460,clear=6120,ko=24
+Alternative: move1
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 61517
+level-up: SMOG power=20 acc=70 type=3 prio=0
+1: BONEMERANG power=50 acc=90 type=4 prio=0
+2: ROLE PLAY power=0 acc=100 type=14 prio=0
+3: CALM MIND power=0 acc=0 type=14 prio=0
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	27	replace2	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#28 frame 62406
+battle trainer wins=2 map=1000 | HITMONTOP L13 HP 36/48 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[48, 16, 27, 80, 132, 116] status=00
+vs MAGNEMITE L11 bar 48/48 public types=[13, 8] BST=325
+Tempo prior (equal priority, 48 hypothetical spreads): faster=48 tied=0 slower=0. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: SMOG power=20 acc=70 type=3 prio=0 PP 20 physical ability-adjusted acc=70
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 14 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 13 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 6, 6, 6] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=130 transitions=16295 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=14729,clear=6144,ko=0 4:n=6144,value=14664,clear=6138,ko=6
+Alternative: move4
+commit	28	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 63218
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 13 HP 36/48 status 00 bag [205, 208, 36]
+legal: press center
+Alternative: press
+commit	29	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#30 frame 72674
+battle trainer wins=3 map=1000 | HITMONTOP L13 HP 48/48 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[48, 16, 27, 20, 33, 29] status=00
+vs MAGMAR L11 bar 48/48 public types=[10, 10] BST=495
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=1 slower=28. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 10 physical ability-adjusted acc=90
+2: SMOG power=20 acc=70 type=3 prio=0 PP 20 physical ability-adjusted acc=70
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3676 transitions=33927 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=14869,clear=4535,ko=73 2:n=1536,value=13903,clear=1428,ko=108 3:n=1536,value=14165,clear=1433,ko=103 4:n=4608,value=14764,clear=4504,ko=104
+Alternative: move4
+commit	30	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 73568
+battle trainer wins=3 map=1000 | HITMONTOP L13 HP 48/48 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[48, 16, 27, 30, 33, 29] status=00
+vs MAGMAR L11 bar 3/48 public types=[10, 10] BST=495
+Exposure: since previous prompt HP 48 -> 48, opposing bar 48 -> 3. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=38 tied=1 slower=9. Not observed enemy speed.
+1: BONEMERANG power=50 acc=90 type=4 prio=0 PP 9 physical ability-adjusted acc=90
+2: SMOG power=20 acc=70 type=3 prio=0 PP 20 physical ability-adjusted acc=70
+3: CALM MIND power=0 acc=0 type=14 prio=0 PP 20 status ability-adjusted acc=100
+4: THUNDERPUNCH power=75 acc=100 type=13 prio=0 contact PP 15 special ability-adjusted acc=100
+Exposure: own stages [0, 0, 1, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=59 transitions=18227 predictor=pressure reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=1536,value=15427,clear=1535,ko=1 2:n=1536,value=15238,clear=1535,ko=1 3:n=4608,value=15597,clear=4596,ko=12 4:n=4608,value=15445,clear=4604,ko=4
+Alternative: move4
+commit	31	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=73991 wins=3 status=done: lead fainted

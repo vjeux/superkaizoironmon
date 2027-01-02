@@ -1,0 +1,289 @@
+#1 frame 9788
+Bedroom PC withdrawn; bag IDs [77]
+battle lab wins=0 map=4003 | LAPRAS L5 HP 29/29 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[29, 14, 14, 7, 13, 19] status=00
+vs PARAS L8 bar 48/48 public types=[6, 12] BST=285
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=14561 transitions=34858 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=2020,clear=1098,ko=4239
+Alternative: move2
+commit	1	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10193
+battle lab wins=0 map=4003 | LAPRAS L5 HP 19/29 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[29, 14, 14, 7, 13, 19] status=00
+vs PARAS L8 bar 30/48 public types=[6, 12] BST=285
+Exposure: since previous prompt HP 29 -> 19, opposing bar 48 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 9 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=659 transitions=15515 predictor=pressure reply-window-loss=Some(10) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=8402,clear=4317,ko=1827
+Alternative: move2
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10524
+battle lab wins=0 map=4003 | LAPRAS L5 HP 19/29 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[29, 14, 14, 7, 13, 19] status=00
+vs PARAS L8 bar 10/48 public types=[6, 12] BST=285
+Exposure: since previous prompt HP 19 -> 19, opposing bar 30 -> 10. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=1 slower=47. Not observed enemy speed.
+1: SWALLOW power=0 acc=0 type=0 prio=0 PP 10 status ability-adjusted acc=100 unavailable
+2: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 8 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=64 transitions=8578 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 4:n=6144,value=11357,clear=5651,ko=493
+Alternative: move2
+commit	3	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 11358
+level-up: CROSS CHOP power=100 acc=80 type=1 prio=0 contact
+1: SWALLOW power=0 acc=0 type=0 prio=0
+2: TEETER DANCE power=0 acc=100 type=0 prio=0
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6
+4: THUNDER power=120 acc=70 type=13 prio=0
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	4	replace1	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#5 frame 28296
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild VICTREEBEL L3: flee or spend medicine; HP 15/37 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: item2
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 28499
+wild VICTREEBEL L3: flee or spend medicine; HP 11/37 status=00
+item2: id=13 heal=20
+legal: flee item2
+Alternative: flee
+commit	6	item2	Treat urgent damage or status in battle before attempting another escape.
+#7 frame 40822
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: LAPRAS L7 SHED SKIN [37, 17, 17, 8, 16, 25] ["CROSS CHOP", "TEETER DANCE", "WHIRLWIND", "THUNDER"] strength=6256
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 7 HP 37/37 status 00 bag [77, 43]
+legal: keep scout
+Alternative: keep
+commit	7	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#8 frame 41727
+Forest: SWABLU L5; commit on capture, without checking its stats | map 1000 level 7 HP 37/37 status 00 bag [77, 43]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 310, encounter 1. Compare potential to capture exposure without seeing stats.
+#9 frame 42501
+Forest: WHISCASH L5; commit on capture, without checking its stats | map 1000 level 7 HP 37/37 status 00 bag [77, 43]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 5, public BST 468, encounter 2. Compare potential to capture exposure without seeing stats.
+#10 frame 43247
+Forest: SWABLU L5; commit on capture, without checking its stats | map 1000 level 7 HP 37/37 status 00 bag [77, 43]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 5, public BST 310, encounter 3. Compare potential to capture exposure without seeing stats.
+#11 frame 44046
+Forest: WHISCASH L8; commit on capture, without checking its stats | map 1000 level 7 HP 37/37 status 00 bag [77, 43]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 8, public BST 468, encounter 4. Compare potential to capture exposure without seeing stats.
+#12 frame 45131
+Forest: MEDITITE L8; commit on capture, without checking its stats | map 1000 level 7 HP 37/37 status 00 bag [77, 43]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 8, public BST 280, encounter 5. Compare potential to capture exposure without seeing stats.
+#13 frame 45816
+Forest: WHISCASH L6; commit on capture, without checking its stats | map 1000 level 7 HP 37/37 status 00 bag [77, 43]
+legal: catch pass keep
+Alternative: catch
+commit	13	pass	Forest candidate: level 6, public BST 468, encounter 6. Compare potential to capture exposure without seeing stats.
+#14 frame 46617
+Forest: CLAYDOL L6; commit on capture, without checking its stats | map 1000 level 7 HP 37/37 status 00 bag [77, 43]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 6, public BST 500, encounter 7. Compare potential to capture exposure without seeing stats.
+#15 frame 47400
+Forest: WHISCASH L5; commit on capture, without checking its stats | map 1000 level 7 HP 37/37 status 00 bag [77, 43]
+legal: catch pass keep
+Alternative: catch
+commit	15	pass	Forest candidate: level 5, public BST 468, encounter 8. Compare potential to capture exposure without seeing stats.
+#16 frame 48300
+Forest: WHISCASH L6; commit on capture, without checking its stats | map 1000 level 7 HP 33/37 status 00 bag [77, 43]
+legal: catch pass keep
+Alternative: catch
+commit	16	pass	Forest candidate: level 6, public BST 468, encounter 9. Compare potential to capture exposure without seeing stats.
+#17 frame 49502
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 7 HP 15/37 status 00 bag [77, 43]
+legal: press center
+Alternative: press
+commit	17	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#18 frame 57841
+battle trainer wins=1 map=1000 | LAPRAS L7 HP 37/37 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[37, 17, 17, 8, 16, 25] status=00
+vs TROPIUS L9 bar 48/48 public types=[12, 2] BST=460
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 10 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=30089 transitions=70809 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=7394,clear=3070,ko=2177 4:n=6144,value=8149,clear=3387,ko=1943
+Alternative: move1
+commit	18	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#19 frame 58179
+battle trainer wins=1 map=1000 | LAPRAS L7 HP 37/37 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[37, 17, 17, 8, 16, 25] status=00
+vs TROPIUS L9 bar 38/48 public types=[12, 2] BST=460
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 9 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=21405 transitions=68401 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=10241,clear=4417,ko=1444 4:n=6144,value=10763,clear=4638,ko=1306
+Alternative: move1
+commit	19	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 58436
+battle trainer wins=1 map=1000 | LAPRAS L7 HP 37/37 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[37, 17, 17, 8, 16, 25] status=00
+vs TROPIUS L9 bar 29/48 public types=[12, 2] BST=460
+Exposure: since previous prompt HP 37 -> 37, opposing bar 38 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 8 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=15663 transitions=63413 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=12029,clear=5160,ko=857 4:n=6144,value=12148,clear=5198,ko=829
+Alternative: move1
+commit	20	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 58832
+battle trainer wins=1 map=1000 | LAPRAS L7 HP 37/37 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[37, 17, 17, 8, 16, 25] status=00
+vs TROPIUS L9 bar 48/48 public types=[12, 2] BST=460
+Exposure: since previous prompt HP 37 -> 37, opposing bar 29 -> 48. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 7 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=37710 transitions=88683 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=8534,clear=3247,ko=1285 4:n=6144,value=8810,clear=3373,ko=1223
+Alternative: move1
+commit	21	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 59087
+battle trainer wins=1 map=1000 | LAPRAS L7 HP 37/37 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[37, 17, 17, 8, 16, 25] status=00
+vs TROPIUS L9 bar 38/48 public types=[12, 2] BST=460
+Exposure: since previous prompt HP 37 -> 37, opposing bar 48 -> 38. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 6 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=21683 transitions=71171 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=10950,clear=4613,ko=1020 4:n=6144,value=11230,clear=4709,ko=936
+Alternative: move1
+commit	22	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 59340
+battle trainer wins=1 map=1000 | LAPRAS L7 HP 37/37 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[37, 17, 17, 8, 16, 25] status=00
+vs TROPIUS L9 bar 30/48 public types=[12, 2] BST=460
+Exposure: since previous prompt HP 37 -> 37, opposing bar 38 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 5 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=21357 transitions=71724 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=10949,clear=4613,ko=1017 4:n=6144,value=11123,clear=4664,ko=957
+Alternative: move1
+commit	23	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 59598
+battle trainer wins=1 map=1000 | LAPRAS L7 HP 37/37 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[37, 17, 17, 8, 16, 25] status=00
+vs TROPIUS L9 bar 21/48 public types=[12, 2] BST=460
+Exposure: since previous prompt HP 37 -> 37, opposing bar 30 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 4 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=8851 transitions=51382 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=12477,clear=5338,ko=706 4:n=6144,value=12643,clear=5401,ko=658
+Alternative: move1
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 59853
+battle trainer wins=1 map=1000 | LAPRAS L7 HP 29/37 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[37, 17, 17, 8, 16, 25] status=00
+vs TROPIUS L9 bar 21/48 public types=[12, 2] BST=460
+Exposure: since previous prompt HP 37 -> 29, opposing bar 21 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 3 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=9504 transitions=53836 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=12387,clear=5470,ko=425 4:n=6144,value=12540,clear=5520,ko=386
+Alternative: move1
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 60069
+battle trainer wins=1 map=1000 | LAPRAS L7 HP 20/37 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[37, 17, 17, 8, 16, 25] status=00
+vs TROPIUS L9 bar 21/48 public types=[12, 2] BST=460
+Exposure: since previous prompt HP 29 -> 20, opposing bar 21 -> 21. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 3 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=5674 transitions=49123 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=8933,clear=4221,ko=1832 4:n=6144,value=9330,clear=4374,ko=1665
+Alternative: move1
+commit	26	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 60391
+battle trainer wins=1 map=1000 | LAPRAS L7 HP 12/37 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[37, 17, 17, 8, 16, 25] status=00
+vs TROPIUS L9 bar 2/48 public types=[12, 2] BST=460
+Exposure: since previous prompt HP 20 -> 12, opposing bar 21 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=2 slower=46. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 2 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=46 transitions=16152 predictor=smart-partial reply-window-loss=Some(8) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=11513,clear=5397,ko=747 4:n=6144,value=11215,clear=5270,ko=874
+Alternative: move4
+commit	27	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 61565
+battle trainer wins=1 map=1000 | LAPRAS L9 HP 10/45 SHED SKIN effective [hp,atk,def,spe,spa,spd]=[45, 21, 21, 10, 19, 31] status=00
+vs ESPEON L9 bar 48/48 public types=[14, 14] BST=525
+Tempo prior (equal priority, 48 hypothetical spreads): faster=3 tied=2 slower=43. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 4 physical ability-adjusted acc=80
+2: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+3: WHIRLWIND power=0 acc=100 type=0 prio=-6 PP 20 status ability-adjusted acc=100
+4: THUNDER power=120 acc=70 type=13 prio=0 PP 2 special ability-adjusted acc=70
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7895 transitions=34620 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=6144,value=976,clear=600,ko=4744 4:n=6144,value=1243,clear=703,ko=4608
+Alternative: move1
+commit	28	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=61687 wins=1 status=t47,45: lead fainted

@@ -1,0 +1,127 @@
+#1 frame 9857
+Bedroom PC withdrawn; bag IDs [93]
+battle lab wins=0 map=4003 | XATU L5 HP 25/25 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[25, 12, 16, 8, 14, 14] status=00
+vs TYRANITAR L8 bar 48/48 public types=[5, 17] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=1 tied=1 slower=46. Not observed enemy speed.
+1: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+3: POISON GAS power=0 acc=55 type=3 prio=0 PP 40 status ability-adjusted acc=55
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=4843 transitions=19185 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=2948,clear=910,ko=2160 4:n=3072,value=2163,clear=729,ko=2337
+Alternative: move4
+commit	1	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10699
+battle lab wins=0 map=4003 | XATU L5 HP 14/25 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[25, 12, 16, 12, 14, 14] status=00
+vs TYRANITAR L8 bar 29/48 public types=[5, 17] BST=600
+Exposure: since previous prompt HP 25 -> 14, opposing bar 48 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 9 physical ability-adjusted acc=80
+3: POISON GAS power=0 acc=55 type=3 prio=0 PP 40 status ability-adjusted acc=55
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 1, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=738 transitions=12798 predictor=pressure reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=3232,clear=970,ko=2102 4:n=3072,value=1046,clear=471,ko=2601
+Alternative: move4
+commit	2	move2	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11638
+battle lab wins=0 map=4003 | XATU L5 HP 3/25 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[25, 12, 16, 16, 14, 14] status=00
+vs TYRANITAR L8 bar 3/48 public types=[5, 17] BST=600
+Exposure: since previous prompt HP 14 -> 3, opposing bar 29 -> 3. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=14 tied=3 slower=31. Not observed enemy speed.
+1: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 8 physical ability-adjusted acc=80
+3: POISON GAS power=0 acc=55 type=3 prio=0 PP 40 status ability-adjusted acc=55
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 2, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=7 transitions=6181 predictor=pressure reply-window-loss=Some(11) next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=3072,value=6333,clear=1675,ko=1397 4:n=3072,value=6416,clear=1694,ko=1378
+Alternative: move2
+commit	3	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#4 frame 27659
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild VIGOROTH L5: flee or spend medicine; HP 15/37 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 28226
+wild VIGOROTH L5: flee or spend medicine; HP 8/37 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	5	item1	Treat urgent damage or status in battle before attempting another escape.
+#6 frame 39768
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: XATU L9 SPEED BOOST [37, 16, 25, 10, 22, 21] ["TEETER DANCE", "BONE RUSH", "POISON GAS", "ROCK SLIDE"] strength=8400
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 37/37 status 00 bag [93]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 40663
+Forest: SHELLDER L5; commit on capture, without checking its stats | map 1000 level 9 HP 37/37 status 00 bag [93]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 5, public BST 305, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 41373
+Forest: AIPOM L5; commit on capture, without checking its stats | map 1000 level 9 HP 37/37 status 00 bag [93]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 5, public BST 360, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 42505
+Forest: SHELLDER L5; commit on capture, without checking its stats | map 1000 level 9 HP 36/37 status 00 bag [93]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 5, public BST 305, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 43268
+Forest: SHELLDER L5; commit on capture, without checking its stats | map 1000 level 9 HP 36/37 status 00 bag [93]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 5, public BST 305, encounter 4. Compare potential to capture exposure without seeing stats.
+#11 frame 44051
+Forest: AIPOM L8; commit on capture, without checking its stats | map 1000 level 9 HP 36/37 status 00 bag [93]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 8, public BST 360, encounter 5. Compare potential to capture exposure without seeing stats.
+#12 frame 44601
+wild capture: 11 throws in budget, HP 30/37; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	12	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#13 frame 45715
+wild capture: 10 throws in budget, HP 20/37; RUN blocked, HM partner only, never attack.
+legal: ball
+Alternative: forced
+commit	13	ball	Run was blocked while bound. Use a ball to escape; any catch becomes the sole field partner.
+#14 frame 47846
+Checkpoint: emergency escape catch is the sole HM friend. No inspection or second catch.
+Forest: JUMPLUFF L8; commit on capture, without checking its stats | map 1000 level 9 HP 20/37 status 00 bag [93]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 8, public BST 450, encounter 6. Compare potential to capture exposure without seeing stats.
+#15 frame 48356
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 9 HP 12/37 status 00 bag [93]
+legal: press center
+Alternative: press
+commit	15	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#16 frame 58108
+battle trainer wins=1 map=1000 | XATU L9 HP 15/37 SPEED BOOST effective [hp,atk,def,spe,spa,spd]=[37, 16, 25, 10, 22, 21] status=00
+vs METANG L9 bar 48/48 public types=[8, 14] BST=420
+Tempo prior (equal priority, 48 hypothetical spreads): faster=4 tied=3 slower=41. Not observed enemy speed.
+1: TEETER DANCE power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+2: BONE RUSH power=25 acc=80 type=4 prio=0 PP 10 physical ability-adjusted acc=80
+3: POISON GAS power=0 acc=55 type=3 prio=0 PP 40 status ability-adjusted acc=55
+4: ROCK SLIDE power=75 acc=90 type=5 prio=0 PP 10 physical ability-adjusted acc=90
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=3638 transitions=36674 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 2:n=6144,value=10771,clear=4822,ko=1320 4:n=6144,value=10093,clear=4529,ko=1614
+Alternative: move4
+commit	16	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=58606 wins=1 status=t47,45: lead fainted

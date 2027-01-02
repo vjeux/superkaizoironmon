@@ -1,0 +1,168 @@
+#1 frame 10021
+Bedroom PC withdrawn; bag IDs [211]
+battle lab wins=0 map=4003 | MURKROW L5 HP 23/23 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[23, 14, 6, 11, 10, 16] status=00
+vs FLYGON L8 bar 48/48 public types=[4, 16] BST=520
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 20 special ability-adjusted acc=100
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=1790 transitions=13507 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=2304,value=3523,clear=780,ko=1524 2:n=768,value=2612,clear=208,ko=560 3:n=2304,value=2676,clear=635,ko=1669 4:n=768,value=2088,clear=178,ko=590
+Alternative: move3
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10752
+battle lab wins=0 map=4003 | MURKROW L5 HP 22/23 INTIMIDATE effective [hp,atk,def,spe,spa,spd]=[23, 14, 6, 11, 10, 16] status=00
+vs FLYGON L8 bar 16/48 public types=[4, 16] BST=520
+Exposure: since previous prompt HP 23 -> 22, opposing bar 48 -> 16. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=7 tied=1 slower=40. Not observed enemy speed.
+1: AURORA BEAM power=65 acc=100 type=15 prio=0 PP 19 special ability-adjusted acc=100
+2: GROWTH power=0 acc=0 type=0 prio=0 PP 40 status ability-adjusted acc=100
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact PP 20 special ability-adjusted acc=90
+4: BRICK BREAK power=75 acc=100 type=1 prio=0 contact PP 15 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: observed weather damage, estimate 1 HP per turn, up to 4 more ticks. Another send-out expected after KO: false.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=105 transitions=8122 predictor=pressure reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=2304,value=7720,clear=1494,ko=810 2:n=768,value=4127,clear=294,ko=474 3:n=2304,value=6127,clear=1223,ko=1081 4:n=768,value=4532,clear=317,ko=451
+Alternative: move3
+commit	2	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 12050
+level-up: HARDEN power=0 acc=0 type=0 prio=0
+1: AURORA BEAM power=65 acc=100 type=15 prio=0
+2: GROWTH power=0 acc=0 type=0 prio=0
+3: ICE BALL power=30 acc=90 type=15 prio=0 contact
+4: BRICK BREAK power=75 acc=100 type=1 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: replace1
+commit	3	decline	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 28554
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild CLEFABLE L3: flee or spend medicine; HP 32/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 29615
+wild DEWGONG L5: flee or spend medicine; HP 32/33 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 39360
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MURKROW L9 INTIMIDATE [33, 22, 7, 18, 14, 25] ["AURORA BEAM", "GROWTH", "ICE BALL", "BRICK BREAK"] strength=10962
+Checkpoint: crossing-v1 estimated scout minus keep value +0.035646; synthetic estimate, before any Forest scouting.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 9 HP 33/33 status 00 bag [211, 13]
+legal: keep scout
+Alternative: keep
+commit	6	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#7 frame 40469
+Forest: NIDORINO L6; commit on capture, without checking its stats | map 1000 level 9 HP 33/33 status 00 bag [211, 13]
+legal: catch pass keep
+Alternative: catch
+commit	7	pass	Forest candidate: level 6, public BST 365, encounter 1. Compare potential to capture exposure without seeing stats.
+#8 frame 41447
+Forest: NIDORINO L6; commit on capture, without checking its stats | map 1000 level 9 HP 33/33 status 00 bag [211, 13]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 6, public BST 365, encounter 2. Compare potential to capture exposure without seeing stats.
+#9 frame 42613
+Forest: BAYLEEF L6; commit on capture, without checking its stats | map 1000 level 9 HP 33/33 status 00 bag [211, 13]
+legal: catch pass keep
+Alternative: catch
+commit	9	pass	Forest candidate: level 6, public BST 405, encounter 3. Compare potential to capture exposure without seeing stats.
+#10 frame 43598
+Forest: PERSIAN L8; commit on capture, without checking its stats | map 1000 level 9 HP 33/33 status 00 bag [211, 13]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 8, public BST 440, encounter 4. Compare potential to capture exposure without seeing stats.
+#11 frame 45087
+Forest: BAYLEEF L8; commit on capture, without checking its stats | map 1000 level 9 HP 33/33 status 00 bag [211, 13]
+legal: catch pass keep
+Alternative: catch
+commit	11	pass	Forest candidate: level 8, public BST 405, encounter 5. Compare potential to capture exposure without seeing stats.
+#12 frame 45877
+Forest: PINSIR L8; commit on capture, without checking its stats | map 1000 level 9 HP 33/33 status 00 bag [211, 13]
+legal: catch pass keep
+Alternative: pass
+commit	12	catch	Forest candidate: level 8, public BST 500, encounter 6. Compare potential to capture exposure without seeing stats.
+#13 frame 45877
+wild capture: 4 throws in budget, HP 33/33; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	13	ball	Spend one reserved capture attempt without attacking the wild target.
+#14 frame 58898
+Checkpoint: Summary confirmed empty held item slot before travel.
+battle trainer wins=1 map=1000 | PINSIR L8 HP 25/25 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[25, 16, 21, 15, 19, 31] status=00
+vs SWABLU L9 bar 48/48 public types=[0, 2] BST=310
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=4 slower=19. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 15 special ability-adjusted acc=100
+4: SWEET SCENT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=1890 transitions=36614 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=13442,clear=4700,ko=436 2:n=2064,value=13308,clear=1876,ko=188 3:n=5136,value=13570,clear=4733,ko=403
+Alternative: move1
+commit	14	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#15 frame 59175
+battle trainer wins=1 map=1000 | PINSIR L8 HP 25/25 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[25, 16, 21, 15, 19, 31] status=01
+vs SWABLU L9 bar 26/48 public types=[0, 2] BST=310
+Exposure: since previous prompt HP 25 -> 25, opposing bar 48 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=4 slower=19. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 14 special ability-adjusted acc=100
+4: SWEET SCENT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=7621 transitions=51108 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=12337,clear=4207,ko=589 2:n=2064,value=12340,clear=1690,ko=236 3:n=5136,value=12338,clear=4208,ko=588
+Alternative: move1
+commit	15	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#16 frame 59408
+battle trainer wins=1 map=1000 | PINSIR L8 HP 10/25 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[25, 16, 21, 15, 19, 31] status=01
+vs SWABLU L9 bar 26/48 public types=[0, 2] BST=310
+Exposure: since previous prompt HP 25 -> 10, opposing bar 26 -> 26. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=4 slower=19. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 14 special ability-adjusted acc=100
+4: SWEET SCENT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+item1: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4 item1
+Tree: nodes=915 transitions=23710 predictor=smart-partial reply-window-loss=Some(15) next-order-hint=Some(true) asleep=false reflect=false heal=Some(1) cure=None weather=None 1:n=4608,value=818,clear=559,ko=4041 2:n=1536,value=501,clear=153,ko=1380 3:n=1536,value=549,clear=158,ko=1375 5:n=4608,value=2131,clear=948,ko=3640
+Alternative: move1
+commit	16	item1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#17 frame 60102
+battle trainer wins=1 map=1000 | PINSIR L8 HP 8/25 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[25, 16, 21, 15, 19, 31] status=01
+vs SWABLU L9 bar 26/48 public types=[0, 2] BST=310
+Exposure: since previous prompt HP 10 -> 8, opposing bar 26 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=4 slower=19. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 14 special ability-adjusted acc=100
+4: SWEET SCENT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=98 transitions=15773 predictor=smart-partial reply-window-loss=Some(17) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=440,clear=504,ko=4632 2:n=2064,value=158,clear=163,ko=1901 3:n=5136,value=233,clear=432,ko=4704
+Alternative: move3
+commit	17	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#18 frame 60326
+battle trainer wins=1 map=1000 | PINSIR L8 HP 8/25 LIGHTNINGROD effective [hp,atk,def,spe,spa,spd]=[25, 16, 21, 15, 19, 31] status=01
+vs SWABLU L9 bar 26/48 public types=[0, 2] BST=310
+Exposure: since previous prompt HP 8 -> 8, opposing bar 26 -> 26. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=25 tied=4 slower=19. Not observed enemy speed.
+1: DRAGON CLAW power=80 acc=100 type=16 prio=0 contact PP 15 special ability-adjusted acc=100
+2: ARM THRUST power=15 acc=100 type=1 prio=0 contact PP 20 physical ability-adjusted acc=100
+3: FLAMETHROWER power=95 acc=100 type=10 prio=0 PP 14 special ability-adjusted acc=100
+4: SWEET SCENT power=0 acc=100 type=0 prio=0 PP 20 status ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=98 transitions=15773 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=5136,value=440,clear=504,ko=4632 2:n=2064,value=158,clear=163,ko=1901 3:n=5136,value=233,clear=432,ko=4704
+Alternative: move3
+commit	18	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=60636 wins=1 status=t47,45: lead fainted

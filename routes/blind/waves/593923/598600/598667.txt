@@ -1,0 +1,452 @@
+#1 frame 9905
+Bedroom PC withdrawn; bag IDs [13]
+battle lab wins=0 map=4003 | MAGNETON L5 HP 29/29 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[29, 12, 13, 13, 7, 12] status=00
+vs DITTO L8 bar 48/48 public types=[0, 0] BST=288
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=6 slower=19. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+3: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=2282 transitions=15986 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(70) 1:n=2304,value=10000,clear=1894,ko=410 2:n=2304,value=9608,clear=1828,ko=476 3:n=768,value=7564,clear=493,ko=275 4:n=768,value=7740,clear=503,ko=265
+Alternative: move2
+commit	1	move1	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10504
+battle lab wins=0 map=4003 | MAGNETON L5 HP 15/29 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[29, 12, 13, 13, 7, 12] status=00
+vs DITTO L8 bar 6/48 public types=[0, 0] BST=288
+Exposure: since previous prompt HP 29 -> 15, opposing bar 48 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=6 slower=19. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 4 physical ability-adjusted acc=80
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+3: COVET power=40 acc=100 type=0 prio=0 PP 40 physical ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=65 transitions=7901 predictor=pressure reply-window-loss=Some(14) next-order-hint=Some(true) asleep=false reflect=false heal=Some(0) cure=None weather=Some(70) 1:n=432,value=12002,clear=418,ko=14 2:n=432,value=11702,clear=408,ko=24 3:n=2208,value=12368,clear=2195,ko=13 4:n=2208,value=12450,clear=2208,ko=0 5:n=1152,value=12152,clear=1131,ko=21
+Alternative: move3
+commit	2	move4	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 10959
+level-up: WATER PULSE power=60 acc=100 type=11 prio=0
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact
+3: COVET power=40 acc=100 type=0 prio=0
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace3	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 36752
+Checkpoint: Summary confirmed empty held item slot before travel.
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: MAGNETON L6 SWIFT SWIM [32, 14, 15, 15, 7, 13] ["CROSS CHOP", "JUMP KICK", "WATER PULSE", "SMELLINGSALT"] strength=11310
+Checkpoint: outside crossing-v1 band; use the original 20000 strength rule.
+First Forest trainer has two level 9 opponents. Keep starter or look for a replacement? | map 1000 level 6 HP 32/32 status 00 bag [13, 215]
+legal: keep scout
+Alternative: keep
+commit	4	scout	The pre-encounter comparison favors scouting. Accept travel risk for a better chance through the first two trainers.
+#5 frame 37695
+Forest: MAKUHITA L6; commit on capture, without checking its stats | map 1000 level 6 HP 32/32 status 00 bag [13, 215]
+legal: catch pass keep
+Alternative: catch
+commit	5	pass	Forest candidate: level 6, public BST 237, encounter 1. Compare potential to capture exposure without seeing stats.
+#6 frame 38505
+Forest: NUZLEAF L8; commit on capture, without checking its stats | map 1000 level 6 HP 32/32 status 00 bag [13, 215]
+legal: catch pass keep
+Alternative: catch
+commit	6	pass	Forest candidate: level 8, public BST 340, encounter 2. Compare potential to capture exposure without seeing stats.
+#7 frame 38775
+wild NUZLEAF L8: flee or spend medicine; HP 28/32 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 39582
+Forest: MAKUHITA L8; commit on capture, without checking its stats | map 1000 level 6 HP 28/32 status 00 bag [13, 215]
+legal: catch pass keep
+Alternative: catch
+commit	8	pass	Forest candidate: level 8, public BST 237, encounter 3. Compare potential to capture exposure without seeing stats.
+#9 frame 39582
+wild MAKUHITA L8: flee or spend medicine; HP 28/32 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	9	flee	Avoid exposure and preserve medicine on a wild encounter.
+#10 frame 40391
+Forest: NUZLEAF L5; commit on capture, without checking its stats | map 1000 level 6 HP 28/32 status 00 bag [13, 215]
+legal: catch pass keep
+Alternative: catch
+commit	10	pass	Forest candidate: level 5, public BST 340, encounter 4. Compare potential to capture exposure without seeing stats.
+#11 frame 40391
+wild NUZLEAF L5: flee or spend medicine; HP 28/32 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	11	flee	Avoid exposure and preserve medicine on a wild encounter.
+#12 frame 41523
+Forest: MAKUHITA L6; commit on capture, without checking its stats | map 1000 level 6 HP 28/32 status 00 bag [13, 215]
+legal: catch pass keep
+Alternative: catch
+commit	12	pass	Forest candidate: level 6, public BST 237, encounter 5. Compare potential to capture exposure without seeing stats.
+#13 frame 41523
+wild MAKUHITA L6: flee or spend medicine; HP 28/32 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	13	flee	Avoid exposure and preserve medicine on a wild encounter.
+#14 frame 42268
+Forest: NUZLEAF L6; commit on capture, without checking its stats | map 1000 level 6 HP 28/32 status 00 bag [13, 215]
+legal: catch pass keep
+Alternative: catch
+commit	14	pass	Forest candidate: level 6, public BST 340, encounter 6. Compare potential to capture exposure without seeing stats.
+#15 frame 42268
+wild NUZLEAF L6: flee or spend medicine; HP 28/32 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	15	flee	Avoid exposure and preserve medicine on a wild encounter.
+#16 frame 42738
+wild NUZLEAF L6: flee or spend medicine; HP 15/32 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	16	flee	Avoid exposure and preserve medicine on a wild encounter.
+#17 frame 42947
+wild NUZLEAF L6: flee or spend medicine; HP 15/32 status=00
+item0: id=13 heal=20
+legal: flee item0
+Alternative: item0
+commit	17	flee	Avoid exposure and preserve medicine on a wild encounter.
+#18 frame 43095
+After optional scouting: heal the hurt starter before the first Forest trainer? | map 1000 level 6 HP 15/32 status 00 bag [13, 215]
+legal: press center
+Alternative: press
+commit	18	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#19 frame 51466
+battle trainer wins=1 map=1000 | MAGNETON L6 HP 32/32 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[32, 14, 15, 15, 7, 13] status=00
+vs CHINCHOU L9 bar 48/48 public types=[11, 13] BST=330
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=18592 transitions=61353 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=11459,clear=3608,ko=889 2:n=4608,value=11373,clear=3590,ko=920 3:n=1536,value=11046,clear=1166,ko=333 4:n=1536,value=11244,clear=1186,ko=324
+Alternative: move2
+commit	19	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#20 frame 51998
+battle trainer wins=1 map=1000 | MAGNETON L6 HP 32/32 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[32, 14, 15, 15, 7, 13] status=00
+vs CHINCHOU L9 bar 34/48 public types=[11, 13] BST=330
+Exposure: since previous prompt HP 32 -> 32, opposing bar 48 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 4 physical ability-adjusted acc=80
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+legal: move1 move2 move3 move4
+Tree: nodes=6658 transitions=49959 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=13238,clear=4130,ko=478 2:n=4608,value=13106,clear=4089,ko=519 3:n=1536,value=12934,clear=1348,ko=188 4:n=1536,value=13066,clear=1358,ko=178
+Alternative: move2
+commit	20	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#21 frame 52498
+battle trainer wins=1 map=1000 | MAGNETON L6 HP 28/32 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[32, 14, 15, 15, 7, 13] status=00
+vs CHINCHOU L9 bar 24/48 public types=[11, 13] BST=330
+Exposure: since previous prompt HP 32 -> 28, opposing bar 34 -> 24. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 3 physical ability-adjusted acc=80
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=2028 transitions=37982 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=13239,clear=4179,ko=429 2:n=1536,value=13027,clear=1373,ko=163 3:n=1536,value=13055,clear=1380,ko=156 4:n=4608,value=13136,clear=4151,ko=457
+Alternative: move4
+commit	21	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#22 frame 53035
+battle trainer wins=1 map=1000 | MAGNETON L6 HP 28/32 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[32, 14, 15, 15, 7, 13] status=00
+vs CHINCHOU L9 bar 22/48 public types=[11, 13] BST=330
+Exposure: since previous prompt HP 28 -> 28, opposing bar 24 -> 22. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 2 physical ability-adjusted acc=80
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=2690 transitions=41227 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=13039,clear=4143,ko=465 2:n=4608,value=12857,clear=4088,ko=520 3:n=1536,value=12790,clear=1359,ko=177 4:n=1536,value=12790,clear=1357,ko=179
+Alternative: move2
+commit	22	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#23 frame 53538
+battle trainer wins=1 map=1000 | MAGNETON L6 HP 24/32 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[32, 14, 15, 15, 7, 13] status=00
+vs CHINCHOU L9 bar 13/48 public types=[11, 13] BST=330
+Exposure: since previous prompt HP 28 -> 24, opposing bar 22 -> 13. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 1 physical ability-adjusted acc=80
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=629 transitions=28975 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=13358,clear=4274,ko=334 2:n=4608,value=13427,clear=4298,ko=310 3:n=1536,value=13213,clear=1415,ko=121 4:n=1536,value=13258,clear=1416,ko=120
+Alternative: move1
+commit	23	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#24 frame 54243
+battle trainer wins=1 map=1000 | MAGNETON L6 HP 20/32 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[32, 14, 15, 15, 7, 13] status=00
+vs CHINCHOU L9 bar 6/48 public types=[11, 13] BST=330
+Exposure: since previous prompt HP 24 -> 20, opposing bar 13 -> 6. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 1 physical ability-adjusted acc=80
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 24 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=49 transitions=16475 predictor=smart-partial reply-window-loss=Some(4) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=13877,clear=1487,ko=49 2:n=4608,value=13960,clear=4490,ko=118 3:n=1536,value=13588,clear=1467,ko=69 4:n=4608,value=13999,clear=4505,ko=103
+Alternative: move2
+commit	24	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#25 frame 54753
+battle trainer wins=1 map=1000 | MAGNETON L6 HP 11/32 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[32, 14, 15, 15, 7, 13] status=00
+vs CHINCHOU L9 bar 1/48 public types=[11, 13] BST=330
+Exposure: since previous prompt HP 20 -> 11, opposing bar 6 -> 1. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=23 tied=3 slower=22. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 1 physical ability-adjusted acc=80
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 24 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 9 physical ability-adjusted acc=100
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 1.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=1 transitions=12288 predictor=smart-partial reply-window-loss=Some(9) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=1536,value=13183,clear=1478,ko=58 2:n=1536,value=13618,clear=1518,ko=18 3:n=4608,value=13782,clear=4602,ko=6 4:n=4608,value=13782,clear=4602,ko=6
+Alternative: move3
+commit	25	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#26 frame 55933
+battle trainer wins=1 map=1000 | MAGNETON L8 HP 19/40 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[40, 17, 19, 18, 8, 15] status=00
+vs AMPHAROS L9 bar 45/48 public types=[13, 13] BST=500
+Tempo prior (equal priority, 48 hypothetical spreads): faster=20 tied=2 slower=26. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 1 physical ability-adjusted acc=80
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 24 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+Exposure: conserve the only Potion above quarter HP without observed lethal pressure.
+legal: move1 move2 move3 move4 item0
+Tree: nodes=7113 transitions=49782 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=Some(0) 1:n=4608,value=10146,clear=3510,ko=1096 2:n=4608,value=10049,clear=3480,ko=1124 3:n=1536,value=9917,clear=1147,ko=389 4:n=1536,value=9981,clear=1153,ko=382
+Alternative: move2
+commit	26	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#27 frame 56406
+battle trainer wins=1 map=1000 | MAGNETON L8 HP 19/40 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[40, 17, 19, 4, 8, 15] status=40
+vs AMPHAROS L9 bar 33/48 public types=[13, 13] BST=500
+Exposure: since previous prompt HP 19 -> 19, opposing bar 45 -> 33. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 0 physical ability-adjusted acc=80 unavailable
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 24 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4 item0
+Tree: nodes=10683 transitions=55204 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 2:n=1536,value=10966,clear=1245,ko=287 3:n=1536,value=10861,clear=1234,ko=298 4:n=4608,value=11078,clear=3774,ko=827 5:n=4608,value=11905,clear=3912,ko=684
+Alternative: move4
+commit	27	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#28 frame 57248
+battle trainer wins=1 map=1000 | MAGNETON L8 HP 33/40 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[40, 17, 19, 4, 8, 15] status=40
+vs AMPHAROS L9 bar 30/48 public types=[13, 13] BST=500
+Exposure: since previous prompt HP 19 -> 33, opposing bar 33 -> 30. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 0 physical ability-adjusted acc=80 unavailable
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 24 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4 item0
+Tree: nodes=10798 transitions=50629 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=None asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 2:n=4608,value=12528,clear=4159,ko=445 3:n=1536,value=12528,clear=1388,ko=146 4:n=4608,value=12500,clear=4154,ko=450 5:n=1536,value=11620,clear=1309,ko=227
+Alternative: move4
+commit	28	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#29 frame 57895
+battle trainer wins=1 map=1000 | MAGNETON L8 HP 27/40 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[40, 17, 19, 4, 8, 15] status=40
+vs AMPHAROS L9 bar 44/48 public types=[13, 13] BST=500
+Exposure: since previous prompt HP 33 -> 27, opposing bar 30 -> 44. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 0 physical ability-adjusted acc=80 unavailable
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 23 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4 item0
+Tree: nodes=25345 transitions=68951 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 2:n=4608,value=10726,clear=3653,ko=830 3:n=1536,value=10439,clear=1187,ko=303 4:n=4608,value=10676,clear=3640,ko=840 5:n=1536,value=9519,clear=1094,ko=416
+Alternative: move4
+commit	29	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#30 frame 58437
+battle trainer wins=1 map=1000 | MAGNETON L8 HP 27/40 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[40, 17, 19, 4, 8, 15] status=40
+vs AMPHAROS L9 bar 34/48 public types=[13, 13] BST=500
+Exposure: since previous prompt HP 27 -> 27, opposing bar 44 -> 34. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 0 physical ability-adjusted acc=80 unavailable
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 22 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4 item0
+Tree: nodes=13266 transitions=57706 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 2:n=4608,value=13237,clear=4399,ko=197 3:n=1536,value=13162,clear=1460,ko=72 4:n=4608,value=13216,clear=4396,ko=202 5:n=1536,value=13189,clear=1447,ko=78
+Alternative: move4
+commit	30	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#31 frame 58955
+battle trainer wins=1 map=1000 | MAGNETON L8 HP 27/40 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[40, 17, 19, 4, 8, 15] status=40
+vs AMPHAROS L9 bar 32/48 public types=[13, 13] BST=500
+Exposure: since previous prompt HP 27 -> 27, opposing bar 34 -> 32. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 0 physical ability-adjusted acc=80 unavailable
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 22 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+item0: bag id=13 heal=20
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4 item0
+Tree: nodes=12214 transitions=57665 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(false) asleep=false reflect=false heal=Some(0) cure=None weather=Some(0) 2:n=1536,value=13262,clear=1468,ko=66 3:n=4608,value=13264,clear=4410,ko=191 4:n=1536,value=13254,clear=1468,ko=67 5:n=4608,value=13346,clear=4389,ko=210
+Alternative: move3
+commit	31	item0	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#32 frame 59798
+battle trainer wins=1 map=1000 | MAGNETON L8 HP 34/40 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[40, 17, 19, 4, 8, 15] status=40
+vs AMPHAROS L9 bar 29/48 public types=[13, 13] BST=500
+Exposure: since previous prompt HP 27 -> 34, opposing bar 32 -> 29. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 0 physical ability-adjusted acc=80 unavailable
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 22 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=7213 transitions=48924 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=5136,value=13550,clear=4891,ko=244 3:n=2064,value=13454,clear=1957,ko=106 4:n=5136,value=13523,clear=4886,ko=249
+Alternative: move4
+commit	32	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#33 frame 60307
+battle trainer wins=1 map=1000 | MAGNETON L8 HP 28/40 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[40, 17, 19, 4, 8, 15] status=40
+vs AMPHAROS L9 bar 19/48 public types=[13, 13] BST=500
+Exposure: since previous prompt HP 34 -> 28, opposing bar 29 -> 19. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 0 physical ability-adjusted acc=80 unavailable
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 21 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=2018 transitions=35515 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=5136,value=13492,clear=4919,ko=217 3:n=2064,value=13454,clear=1976,ko=88 4:n=5136,value=13505,clear=4927,ko=209
+Alternative: move2
+commit	33	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#34 frame 60792
+battle trainer wins=1 map=1000 | MAGNETON L8 HP 22/40 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[40, 17, 19, 4, 8, 15] status=40
+vs AMPHAROS L9 bar 17/48 public types=[13, 13] BST=500
+Exposure: since previous prompt HP 28 -> 22, opposing bar 19 -> 17. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 0 physical ability-adjusted acc=80 unavailable
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 21 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 8 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=1603 transitions=32602 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=5136,value=12984,clear=4843,ko=293 3:n=2064,value=12883,clear=1936,ko=128 4:n=5136,value=13013,clear=4856,ko=280
+Alternative: move2
+commit	34	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#35 frame 61445
+battle trainer wins=1 map=1000 | MAGNETON L8 HP 15/40 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[40, 11, 19, 4, 8, 15] status=40
+vs AMPHAROS L9 bar 9/48 public types=[13, 13] BST=500
+Exposure: since previous prompt HP 22 -> 15, opposing bar 17 -> 9. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 0 physical ability-adjusted acc=80 unavailable
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 21 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 7 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=262 transitions=23102 predictor=smart-partial reply-window-loss=Some(7) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=5136,value=11949,clear=4570,ko=566 3:n=2064,value=11372,clear=1758,ko=306 4:n=5136,value=11892,clear=4554,ko=582
+Alternative: move4
+commit	35	move2	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#36 frame 61951
+battle trainer wins=1 map=1000 | MAGNETON L8 HP 9/40 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[40, 11, 19, 4, 8, 15] status=40
+vs AMPHAROS L9 bar 2/48 public types=[13, 13] BST=500
+Exposure: since previous prompt HP 15 -> 9, opposing bar 9 -> 2. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=0 tied=0 slower=48. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 0 physical ability-adjusted acc=80 unavailable
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 20 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 7 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [-1, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move2 move3 move4
+Tree: nodes=10 transitions=12902 predictor=smart-partial reply-window-loss=Some(6) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=Some(0) 2:n=2064,value=11540,clear=1802,ko=262 3:n=5136,value=11641,clear=4520,ko=616 4:n=5136,value=11641,clear=4520,ko=616
+Alternative: move3
+commit	36	move4	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#37 frame 63568
+Between trainers: free Center vs travel and wild encounter risk | map 1000 level 10 HP 11/48 status 40 bag [215, 86, 196]
+legal: press center
+Alternative: press
+commit	37	center	Recover lost health, status or scarce PP before the next trainer while a Center is legal.
+#38 frame 71580
+battle trainer wins=2 map=1000 | MAGNETON L10 HP 48/48 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[48, 20, 22, 23, 9, 18] status=00
+vs RAIKOU L11 bar 48/48 public types=[13, 13] BST=580
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 5 physical ability-adjusted acc=80
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=27438 transitions=69637 predictor=smart-partial reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=11252,clear=3386,ko=654 2:n=4608,value=11224,clear=3391,ko=672 3:n=1536,value=11057,clear=1107,ko=232 4:n=1536,value=11178,clear=1125,ko=228
+Alternative: move2
+commit	38	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#39 frame 71921
+battle trainer wins=2 map=1000 | MAGNETON L10 HP 23/48 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[48, 20, 22, 23, 9, 18] status=00
+vs RAIKOU L11 bar 48/48 public types=[13, 13] BST=580
+Exposure: since previous prompt HP 48 -> 23, opposing bar 48 -> 48. A repeat net loss would be lethal; check immediate finish, disruption, or medicine.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 4 physical ability-adjusted acc=80
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1143 transitions=18897 predictor=smart-partial reply-window-loss=Some(25) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-209,clear=244,ko=4364 2:n=4608,value=-421,clear=179,ko=4429 3:n=1536,value=-498,clear=52,ko=1484 4:n=1536,value=-389,clear=63,ko=1473
+Alternative: move2
+commit	39	move1	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+#40 frame 72178
+battle trainer wins=2 map=1000 | MAGNETON L10 HP 23/48 SWIFT SWIM effective [hp,atk,def,spe,spa,spd]=[48, 20, 22, 23, 9, 18] status=00
+vs RAIKOU L11 bar 39/48 public types=[13, 13] BST=580
+Exposure: since previous prompt HP 23 -> 23, opposing bar 48 -> 39. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=19 tied=3 slower=26. Not observed enemy speed.
+1: CROSS CHOP power=100 acc=80 type=1 prio=0 contact PP 3 physical ability-adjusted acc=80
+2: JUMP KICK power=70 acc=95 type=1 prio=0 contact PP 25 physical ability-adjusted acc=95
+3: WATER PULSE power=60 acc=100 type=11 prio=0 PP 20 special ability-adjusted acc=100
+4: SMELLINGSALT power=60 acc=100 type=0 prio=0 contact PP 10 physical ability-adjusted acc=100
+Exposure: no positive-priority attack offered; account for a hit before acting.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 2.
+legal: move1 move2 move3 move4
+Tree: nodes=1188 transitions=19488 predictor=smart-partial reply-window-loss=Some(0) next-order-hint=Some(true) asleep=false reflect=false heal=None cure=None weather=None 1:n=4608,value=-822,clear=56,ko=4552 2:n=1536,value=-905,clear=10,ko=1526 3:n=4608,value=-692,clear=96,ko=4512 4:n=1536,value=-850,clear=16,ko=1520
+Alternative: move1
+commit	40	move3	Maximize survival against 48 hypothetical spreads; carry health into the next foe.
+ended: frames=72416 wins=2 status=done: lead fainted

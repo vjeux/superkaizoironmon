@@ -1,0 +1,138 @@
+#1 frame 10078
+Bedroom PC withdrawn; bag IDs [64]
+battle lab wins=0 map=4003 | SMOOCHUM L5 HP 23/23 PICKUP effective [hp,atk,def,spe,spa,spd]=[23, 7, 13, 9, 11, 8] status=00
+vs LATIOS L8 bar 48/48 public types=[16, 14] BST=600
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: CLAMP power=35 acc=75 type=11 prio=0 contact PP 10 special ability-adjusted acc=75
+2: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 10 special ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=356 transitions=10262 predictor=pressure reply-window-loss=None next-order-hint=None asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=3216,clear=242,ko=526 2:n=768,value=1742,clear=158,ko=610 3:n=2304,value=8039,clear=1550,ko=754 4:n=2304,value=3497,clear=774,ko=1530
+Alternative: move4
+commit	1	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#2 frame 10508
+battle lab wins=0 map=4003 | SMOOCHUM L5 HP 12/23 PICKUP effective [hp,atk,def,spe,spa,spd]=[23, 7, 13, 9, 11, 8] status=00
+vs LATIOS L8 bar 8/48 public types=[16, 14] BST=600
+Exposure: since previous prompt HP 23 -> 12, opposing bar 48 -> 8. Net changes include healing/status.
+Tempo prior (equal priority, 48 hypothetical spreads): faster=2 tied=2 slower=44. Not observed enemy speed.
+1: CLAMP power=35 acc=75 type=11 prio=0 contact PP 10 special ability-adjusted acc=75
+2: SOLARBEAM power=120 acc=100 type=12 prio=0 PP 10 special ability-adjusted acc=100
+Exposure: SOLARBEAM requires a charging turn under ordinary conditions.
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0 PP 9 special ability-adjusted acc=100
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact PP 5 physical ability-adjusted acc=100
+Exposure: check whether priority can prevent a lethal reply.
+Exposure: own stages [0, 0, 0, 0, 0] accuracy 0, estimated remaining after this foe 0.
+legal: move1 move2 move3 move4
+Tree: nodes=94 transitions=9611 predictor=pressure reply-window-loss=Some(11) next-order-hint=Some(false) asleep=false reflect=false heal=None cure=None weather=None 1:n=768,value=2156,clear=181,ko=587 2:n=768,value=-270,clear=42,ko=726 3:n=2304,value=10663,clear=1998,ko=306 4:n=2304,value=5940,clear=1193,ko=1111
+Alternative: move4
+commit	2	move3	Maximize survival against 48 hypothetical spreads; finish the lab.
+#3 frame 11589
+level-up: LUSTER PURGE power=70 acc=100 type=14 prio=0
+1: CLAMP power=35 acc=75 type=11 prio=0 contact
+2: SOLARBEAM power=120 acc=100 type=12 prio=0
+3: DRAGON RAGE power=1 acc=100 type=16 prio=0
+4: EXTREMESPEED power=80 acc=100 type=0 prio=1 contact
+legal: decline replace1 replace2 replace3 replace4
+Alternative: decline
+commit	3	replace4	Compare coverage, offensive stats, accuracy and PP across public types before committing a move slot.
+#4 frame 15830
+Checkpoint: Summary confirmed empty held item slot before travel.
+wild AERODACTYL L6: flee or spend medicine; HP 29/34 status=00
+item1: id=20 heal=999
+legal: flee item1
+Alternative: item1
+commit	4	flee	Avoid exposure and preserve medicine on a wild encounter.
+#5 frame 16109
+wild AERODACTYL L6: flee or spend medicine; HP 16/34 status=00
+item1: id=20 heal=999
+legal: flee item1
+Alternative: item1
+commit	5	flee	Avoid exposure and preserve medicine on a wild encounter.
+#6 frame 17174
+wild AERODACTYL L5: flee or spend medicine; HP 16/34 status=00
+item1: id=20 heal=999
+legal: flee item1
+Alternative: item1
+commit	6	flee	Avoid exposure and preserve medicine on a wild encounter.
+#7 frame 17394
+wild AERODACTYL L5: flee or spend medicine; HP 16/34 status=00
+item1: id=20 heal=999
+legal: flee item1
+Alternative: item1
+commit	7	flee	Avoid exposure and preserve medicine on a wild encounter.
+#8 frame 17610
+wild AERODACTYL L5: flee or spend medicine; HP 3/34 status=00
+item1: id=20 heal=999
+legal: flee item1
+Alternative: flee
+commit	8	item1	Treat urgent damage or status in battle before attempting another escape.
+#9 frame 28980
+wild HOPPIP L3: flee or spend medicine; HP 5/34 status=00
+item1: id=13 heal=20
+legal: flee item1
+Alternative: flee
+commit	9	item1	Treat urgent damage or status in battle before attempting another escape.
+#10 frame 40321
+Checkpoint: paid 1200 for six Poké Balls in Viridian. Keep the four-throw scouting limit; reserve extra balls for traps and the field partner.
+Checkpoint: SMOOCHUM L9 PICKUP [34, 9, 21, 14, 17, 11] ["CLAMP", "SOLARBEAM", "DRAGON RAGE", "LUSTER PURGE"] strength=13706
+Checkpoint: replacement required; no voluntary comparison.
+Restricted ability: a new runner is required before the next trainer. | map 1000 level 9 HP 34/34 status 00 bag [64]
+legal: scout
+Alternative: forced
+commit	10	scout	A restricted starter needs a legal replacement before another trainer.
+#11 frame 41223
+Forest: KABUTOPS L6; commit on capture, without checking its stats | map 1000 level 9 HP 34/34 status 00 bag [64]
+legal: catch pass
+Alternative: catch
+commit	11	pass	Forest candidate: level 6, public BST 495, encounter 1. Compare potential to capture exposure without seeing stats.
+#12 frame 41992
+Forest: KABUTOPS L6; commit on capture, without checking its stats | map 1000 level 9 HP 34/34 status 00 bag [64]
+legal: catch pass
+Alternative: catch
+commit	12	pass	Forest candidate: level 6, public BST 495, encounter 2. Compare potential to capture exposure without seeing stats.
+#13 frame 42751
+Forest: SEVIPER L6; commit on capture, without checking its stats | map 1000 level 9 HP 34/34 status 00 bag [64]
+legal: catch pass
+Alternative: catch
+commit	13	pass	Forest candidate: level 6, public BST 458, encounter 3. Compare potential to capture exposure without seeing stats.
+#14 frame 43527
+Forest: KABUTOPS L6; commit on capture, without checking its stats | map 1000 level 9 HP 34/34 status 00 bag [64]
+legal: catch pass
+Alternative: catch
+commit	14	pass	Forest candidate: level 6, public BST 495, encounter 4. Compare potential to capture exposure without seeing stats.
+#15 frame 44607
+Forest: RELICANTH L5; commit on capture, without checking its stats | map 1000 level 9 HP 34/34 status 00 bag [64]
+legal: catch pass
+Alternative: catch
+commit	15	pass	Forest candidate: level 5, public BST 485, encounter 5. Compare potential to capture exposure without seeing stats.
+#16 frame 45214
+Forest: RELICANTH L5; commit on capture, without checking its stats | map 1000 level 9 HP 34/34 status 00 bag [64]
+legal: catch pass
+Alternative: pass
+commit	16	catch	Forest candidate: level 5, public BST 485, encounter 6. Compare potential to capture exposure without seeing stats.
+#17 frame 45214
+wild capture: 4 throws in budget, HP 34/34; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	17	ball	Spend one reserved capture attempt without attacking the wild target.
+#18 frame 46047
+wild capture: 3 throws in budget, HP 27/34; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	18	ball	Spend one reserved capture attempt without attacking the wild target.
+#19 frame 46854
+wild capture: 2 throws in budget, HP 20/34; a failed throw gives the opponent a turn.
+legal: ball flee
+Alternative: flee
+commit	19	ball	Spend one reserved capture attempt without attacking the wild target.
+#20 frame 47731
+wild capture: 1 throws in budget, HP 7/34; a failed throw gives the opponent a turn.
+Exposure: another hit of that size is lethal. Reconsider the catch before spending a ball.
+legal: ball flee
+Alternative: flee
+commit	20	ball	Spend one reserved capture attempt without attacking the wild target.
+ended: frames=48450 wins=1 status=lead fainted during capture

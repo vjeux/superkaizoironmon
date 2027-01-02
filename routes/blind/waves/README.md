@@ -443,6 +443,12 @@ Five of six had poison or paralysis at the last decision. With so few entrants t
 
 **Route change starting with game 630,787.** After the Tower rival and Route 8, go to Celadon’s Pokémon Center on entering town, before the walk to Tea and Fly. [Arcanine #573147](569347/573100/573147.txt) was poisoned and fainted on that walk. The new detour uses a legal outdoor Center and does not skip a trainer or enter the gym early. `field-test ... celadon-first-center` on the ineligible UI fixture checked the Center exit at (48,12), full HP and no status, then the Tea building exit at (30,12), with the same two party members and no trainer battles. The 2,922-frame fixture checks navigation, not whether the lost Arcanine would have survived. No earlier tape or assignment was changed.
 
+## Wave 593,923: a revealed immunity is not a prediction
+
+[Games 593,923–606,210](593923/README.md) contain 12,288 assignments, 102,699 reviewed decisions, 167 flags, 134 holds and five no-starter records. 408 beat the first two Forest trainers, 226 entered Pewter Gym, 33 beat Brock and two reached Route 25. None beat Surge. [Rolling comparison](593923/STRATEGY.md).
+
+[Nidoqueen #598763](593923/598700/598763.txt) had 22/81 HP and a Potion in Vermilion Gym after 44 victories. Against a full-health Kecleon the search preferred Earthquake, ahead of the Potion and Ice Beam. Kecleon revealed Levitate **after** the commitment, then used Hydro Pump. It would be wrong to feed that ability back into the choice. The testable question is how often to trade power for reliability under a prior over unrevealed abilities; we do not know that healing or Ice Beam would have saved this game.
+
 ## Protocol
 
 1. Build `skim`, `blind-deal`, `coach-log`, `one-game`, `review-round` and `wave-pack` from the Rust workspace. Use a private copy of the required stock US 1.1 game and pinned tools as in [the blind setup](../README.md). Never distribute ROMs or save files.
